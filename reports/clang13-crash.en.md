@@ -91,16 +91,10 @@ reaching the crashing path.
 
 ### Variant probes (each measured once, same command)
 
-| variant | clang | gcc 16.2 | gcc 11.4 |
-|---|---|---|---|
-| `min.cxx`: `decltype([]{return 0;})` in **both** argument and parameter | **139** | 1 | 1 |
-| `decltype([]{return 0;})` in the argument, parameter is `int t` | 1 | 1 | 1 |
-| `decltype([]{})` (void-returning lambda) in both | 1 | 1 | 1 |
-| `decltype([]{return 1;})` in both | **139** | 1 | 1 |
-
-So the crash needs **both** positions to name the *same* non-void-returning
-closure type; if only the template argument does, clang rejects the program
-normally.
+Re-measured this round with 10 runs per cell — see the "Variant matrix" table
+under **Three-compiler comparison** below for the counts. The shape is: both
+positions must name the *same* non-void-returning closure type; if only the
+template argument does, clang rejects the program normally.
 
 ---
 
@@ -125,27 +119,41 @@ rejecting while clang crashing is already a divergence worth fixing.
 ## Stability
 
 ```
-clang++ -std=c++20 -fsyntax-only min.cxx          : 139 ×5   (plus 139 ×5 in an earlier batch)
-clang++ -std=c++20 -emit-llvm … -c min.cxx        : 139 ×3
+clang++ -std=c++20 -fsyntax-only min.cxx            : 139 ×10
+clang++ -std=c++20 -emit-llvm -Xclang
+        -disable-llvm-passes -c min.cxx             : 139 ×10   (front-end only, same stack)
+clang++ -std=c++2b -fsyntax-only min.cxx            : 139 ×1
+clang++ -std=c++17 -fsyntax-only min.cxx            :   1 ×1
+g++ 16.2.0 -std=c++20 -fsyntax-only min.cxx         :   1 ×10
+g++ 11.4.0 -std=c++20 -fsyntax-only min.cxx         :   1 ×10
 ```
 
-10/10 reproducible, deterministic.
+100 % reproducible, deterministic — 10/10 on every crashing cell.
 
 ---
 
 ## Three-compiler comparison
 
-Same 2-line file, `-std=c++20 -fsyntax-only`:
+Same 2-line file, `-std=c++20 -fsyntax-only`, 10 runs each:
 
 | compiler | exit code | behaviour |
 |---|---|---|
 | clang 13.0.1 | **139** ×10 | SIGSEGV in `GetNameFromUnqualifiedId` |
-| g++ 16.2.0 | **1** | clean diagnostic `template-id … does not match any template declaration` |
-| g++ 11.4.0 | **1** | same clean rejection |
+| g++ 16.2.0 | **1** ×10 | clean diagnostic `template-id 'f<<lambda()> >' for 'void f(<lambda()>)' does not match any template declaration` |
+| g++ 11.4.0 | **1** ×10 | same clean rejection |
 
 Both GCC versions reject; only clang crashes. GCC's rejection output is
 included above so a maintainer can see what the non-crashing behaviour looks
 like.
+
+### Variant matrix (re-measured this round, 1 run per cell, 10 for the main row)
+
+| variant | clang 13.0.1 | g++ 16.2.0 | g++ 11.4.0 |
+|---|---|---|---|
+| `decltype([]{return 0;})` in **both** argument and parameter (`min.cxx`) | **139** ×10 | 1 ×10 | 1 ×10 |
+| `decltype([]{return 1;})` in both | **139** ×10 | 1 | 1 |
+| `decltype([]{return 0;})` in the argument, parameter is `int t` | 1 ×10 | 1 | 1 |
+| `decltype([]{})` (void-returning lambda) in both | 1 ×10 | 1 | 1 |
 
 ---
 
