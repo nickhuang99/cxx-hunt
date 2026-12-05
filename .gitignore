@@ -1,0 +1,10 @@
+# 生成的用例与输出：可再生，仓库存生成器
+cases/gen/
+*.log
+*.trace
+core
+core.*
+__pycache__/
+*.pyc
+# 编译出的二进制
+*.o  *.so  *.a
