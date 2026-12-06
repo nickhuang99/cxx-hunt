@@ -1,4 +1,4 @@
-# clang 13.0.1 前端崩溃（可提交上游）
+# clang 13–16 前端崩溃（clang 17.0.1 已修复）
 
 实测环境
 - clang: `clang version 13.0.1 (https://github.com/llvm/llvm-project 75e33f71c2dae584b13a7d1186ae0a038ba98838)`
@@ -68,6 +68,37 @@ template<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}
 收敛结论：**触发需同时满足** —— (a) C++20 及以后（lambda 出现在未求值语境，
 P0315R4）；(b) lambda 的推导/声明返回类型是**非 void**；(c) 该 lambda 闭包类型
 同时出现在模板实参列表和声明符里。
+
+## 版本边界（godbolt 独立实测，2026-12-07 补）
+
+本机只有 clang 13，无法判定缺陷是否仍在。用 godbolt API 在**不改任何本地环境**的前提下
+拿到完整矩阵（合法两行版，`-std=c++20`，取返回 JSON 的 `code` 字段）：
+
+| 编译器 | 退出码 | 结论 |
+|---|---|---|
+| clang 13.0.1 | **139** | SIGSEGV |
+| clang 14.0.0 | **139** | SIGSEGV |
+| clang 16.0.0 | **139** | SIGSEGV |
+| **clang 17.0.1** | **1** | **已修复** —— clean error，无崩溃 |
+| clang 18.1.0 | 1 | clean error |
+| clang 19.1.0 | 1 | clean error |
+| GCC 13.1 / 14.1 / 16.1 | 1 | 自始干净拒绝 `'f' is not a function template` |
+
+**⇒ 崩溃区间 = clang 13 … 16；修复发生在 17.0.1。**
+
+复现命令（无需 key）：
+
+```bash
+curl -s -X POST "https://godbolt.org/api/compiler/clang1600/compile" \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"source":"template<class T> void f(T t){}\ntemplate<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}",
+       "options":{"userArguments":"-std=c++20","filters":{"execute":false}},"lang":"c++"}' \
+  | grep -oE '"code": ?[0-9]*'     # 期望 "code":139
+```
+
+**这对 issue 定位的影响**：这是已修复的历史缺陷（13–16），不是当前 trunk 的问题。
+上报时应写明版本区间与修复版本，并把「单行版无主模板」标注为不合法输入——
+它仍能触发崩溃（不合法代码应报错而非段错误），但**主用例必须用带主模板的两行版**。
 
 ## 排除项
 

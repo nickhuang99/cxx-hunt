@@ -43,3 +43,31 @@ CLANG=/usr/local/bin/clang++
 
 已确认 7 个 GCC PR 的修复状态（3 修 4 未修），其中 p99505 与 p102624 在
 GCC 16.2.0 上仍段错误。详见 findings/。
+
+## findings 索引
+
+| 文档 | 内容 | 关键结论 |
+|---|---|---|
+| [clang13-crash.md](findings/clang13-crash.md) | clang 前端崩溃 | **clang 13–16 段错误，17.0.1 已修复**；GCC 自始干净拒绝 |
+| [gcc-pr-verification.md](findings/gcc-pr-verification.md) | 7 个 PR 的修复判定 | 101402/104091/104113/104358 已修；**102624/99505/102728/104255 未修** |
+| [gcc-hunt-exhaustive.md](findings/gcc-hunt-exhaustive.md) | 735 变异用例边界穷尽 | 102624 的 `-quiet` 遮蔽机制（原创发现） |
+| [gcc-40bugs-verdict.md](findings/gcc-40bugs-verdict.md) | 40 个 Bugzilla 条目真实状态 | 25 已结案，**15 未结**（10 NEW / 3 UNCONFIRMED / 2 SUSPENDED） |
+| [gcc16.2.0-build-report.md](findings/gcc16.2.0-build-report.md) | GCC 16.2.0 源码构建 | gcc.sum **42178 PASS / 0 FAIL**；g++.sum **162837 PASS / 0 FAIL** |
+| [p102728-verdict.md](findings/p102728-verdict.md) | requires 中 lambda 被误拒 | **rejects-valid**，四轴 × 三编译器矩阵 |
+| [p99505-root-cause.md](findings/p99505-root-cause.md) | 诊断路径栈溢出 | gcc11 rc=4、gcc16 rc=139，四通道全崩 |
+| [cxx-bug-hunting-sop.md](findings/cxx-bug-hunting-sop.md) | 判定方法论 | 七关 + 两条假阳性陷阱 |
+| [compiler-inventory.md](findings/compiler-inventory.md) | 本机编译器盘点 | GCC 7.5/9.5/11.4/12.3/16.2 + Clang 12/13 + 自建 14-17 |
+| [llvm-issue-body.md](findings/llvm-issue-body.md) | LLVM issue 正文 | 待提交 |
+
+## 验证方法：godbolt API
+
+不装多版本编译器也能拿到版本边界（无需 key）：
+
+```bash
+curl -s -X POST "https://godbolt.org/api/compiler/clang1600/compile" \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"source":"int main(){}","options":{"userArguments":"-std=c++20","filters":{"execute":false}},"lang":"c++"}'
+```
+
+`GET https://godbolt.org/api/compilers/c++` 列出全部编译器 id。
+返回 JSON 的 `code` 字段即退出码（139 = SIGSEGV 崩溃），`stderr[].text` 是诊断原文。
