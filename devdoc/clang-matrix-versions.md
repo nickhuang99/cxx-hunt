@@ -80,13 +80,37 @@ cmake -G Ninja \
 
 ## 3. 已知答案点（p99505 / h3mtxt-opv）
 
-| 用例 | 期望 | clang13 | clang14 | clang15 | clang16 | clang17 |
-|---|---|---|---|---|---|---|
-| `p99505` (`[] (decltype([]{})) {} ();`) | 拒绝（lambda 出现在求值上下文之外的 decltype 内） | 未测 | 未测 | 未测 | 未测 | 未测 |
-| `h3mtxt-opv`（类作用域 consteval 静态成员模板，定义前调用） | 拒绝 | 未测 | 未测 | 未测 | 未测 | 未测 |
+**实测**（`tools/matrix.sh` 跑 `tools/matrix/cases.list` 的四例，`-m fsyntax -s c++20`）：
 
-判定规程见 `devdoc/clang-matrix-recipe.md` §判定；本轮只提供 runner 与用例，
-判定结论由最后一个子任务（收口）填。
+| 用例 | 期望 | clang13 (13.0.1) | clang14 (14.0.0 包) | clang15 | clang16 | clang17 |
+|---|---|---|---|---|---|---|
+| `p99505` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
+| `h3mtxt-opv` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
+| `ctl_hello`（对照，应 ok） | 0 | **0 / ok** | **0 / ok** | 未测 | 未测 | 未测 |
+| `neg_illegal`（对照，应拒） | 1 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
+
+诊断首行（原文取自 `matrix-baseline/diag/*.err`，未截断）：
+
+- `p99505.clang13.err` / `.clang14.err`（两者逐字相同）：
+  ```
+  cases/orig/p99505_mem_decltype.C:2:3: error: no matching function for call to object of type '(lambda at cases/orig/p99505_mem_decltype.C:2:3)'
+  ```
+  结论：**clang 13 与 14 都拒绝**，与 13→14 的版本差异无关（不是矩阵能区分出来的点）。
+
+- `h3mtxt-opv.clang13.err`：
+  ```
+  cases/openpr/h3mtxt_opv.C:33:48: error: non-type template argument is not a constant expression
+      using AlternativeImpl = std::conditional_t<isInline<T>(), ...
+  ```
+  结论：**clang 13/14 都拒绝**，报的是「非类型模板实参不是常量表达式」——
+  与预期一致，是**类作用域 consteval 静态成员模板在定义前被别名模板使用**导致的。
+  （对照：同一用例在 MSVC 上被接受，在 g++-13.4 上也被拒绝。）
+
+`clang14` 一行指的是**系统包 `/usr/local/bin/clang-14`（14.0.0）**，
+不是本矩阵要从源码构建的 `14.0.6`；两者不能混写。
+
+判定规程与「差异 vs 缺陷」的区分见 `devdoc/clang-matrix-recipe.md` §9。
+clang15/16/17 三列的空格由收口子任务填。
 
 ---
 
