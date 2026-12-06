@@ -72,10 +72,10 @@ if ! phase_done download; then
     echo "sha256 $(sha256sum "$SRC/$TARBALL" | cut -d' ' -f1)"
     echo "at    $(date -Is)"; } | tee "$LOGDIR/download.txt"
   mark download
-  stop_after download
 else echo "--- download: 已有"; fi
 
 # ---------------------------------------------------------------- 2. extract
+stop_after download
 if ! phase_done extract; then
   if [ ! -d "$SRC/$NAME" ]; then
     echo "--- extract $TARBALL"
@@ -83,10 +83,10 @@ if ! phase_done extract; then
   fi
   du -sh "$SRC/$NAME" | tee "$LOGDIR/extract.txt"
   mark extract
-  stop_after extract
 else echo "--- extract: 已有"; fi
 
 # ---------------------------------------------------------------- 3. configure
+stop_after extract
 CMAKE_ARGS=(
   -G Ninja
   -DCMAKE_BUILD_TYPE=Release
@@ -111,10 +111,10 @@ if ! phase_done configure; then
   echo "configure rc=$rc"
   [ $rc -eq 0 ] || { echo "configure FAILED — $LOGDIR/configure.log" >&2; exit 12; }
   mark configure
-  stop_after configure
 else echo "--- configure: 已有"; fi
 
 # ---------------------------------------------------------------- 4. build
+stop_after configure
 if ! phase_done build; then
   echo "--- build (-j$JOBS)  $(date -Is)"
   /usr/bin/time -v ninja -C "$BLD" -j "$JOBS" clang \
@@ -125,20 +125,20 @@ if ! phase_done build; then
   echo "build rc=$rc  $(date -Is)"
   [ $rc -eq 0 ] || { echo "build FAILED — $LOGDIR/build.log" >&2; exit 13; }
   mark build
-  stop_after build
 else echo "--- build: 已有"; fi
 
 # ---------------------------------------------------------------- 5. install
+stop_after build
 if ! phase_done install; then
   echo "--- install -> $PREFIX"
   /usr/bin/time -v ninja -C "$BLD" install > "$LOGDIR/install.log" 2>&1 || { echo "install FAILED" >&2; exit 14; }
   du -sh "$PREFIX" | tee "$LOGDIR/install.txt"
   "$PREFIX/bin/clang++" --version 2>&1 | head -2 | tee "$LOGDIR/version.txt"
   mark install
-  stop_after install
 else echo "--- install: 已有"; fi
 
 # ---------------------------------------------------------------- 6. check-clang
+stop_after install
 if ! phase_done test; then
   echo "--- check-clang  $(date -Is)"
   # 结果文件是流式追加的：跑完再看 Summary 块，中途 grep 得到空不等于失败
@@ -154,7 +154,6 @@ if ! phase_done test; then
     grep -h '^  Expectedly Failed\|^  Unexpectedly Failed\|^  # of ' "$BLD"/tools/clang/test/Testing/Temporary/LastTest.log 2>/dev/null | head -20
   } | tee -a "$LOGDIR/check-clang.summary"
   mark test
-  stop_after test
 else echo "--- test: 已有"; fi
 
 echo "=== clang-$VER DONE $(date -Is)  — 日志：$LOGDIR"
