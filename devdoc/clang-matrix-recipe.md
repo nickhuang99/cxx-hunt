@@ -341,16 +341,28 @@ tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
 
 ---
 
-## 10. 状态：本 session 完成了什么
+## 10. 状态：本 session（01a2484c-dcad，2026-12-06 第 2 轮）完成了什么
 
-已完成并实测（可复跑）：
+**已完成并实测（可复跑）**：
 
-1. 四个 tarball **下载完成**、字节数与 GitHub API 声明**逐一比对一致**、sha256 记录在案。
-2. 四份源码**解包完成**（1.4 / 1.5 / 1.6 / 1.8 G）。
-3. `llvm-project-14.0.6` 的 **configure 实跑通过**（23.46 s / 239 MB）。
-4. `tools/clang-build.sh`（六阶段、可续跑、`--until` 分次执行）与
-   `tools/matrix.sh`（含 registry 与用例清单）落库。
+1. `tools/matrix.sh` 注册表扩到 `gcc11 / gcc16 / clang13 / clang14 / clang15 /
+   clang16 / clang17`（+ `clang14-sys` 系统包对照），新增第 6 字段「源码版本」，
+   install 未就绪时**显式 exit 4** 并打印 `tools/clang-build.sh <ver>` 补齐命令。
+   实测：`-C clang14,clang15` → rc=4，两条未就绪信息，各只报一次。
+   （修了一个真 bug：去重前内层按「用例 × 编译器」展开，4 例把 3 个未就绪报成 12 个。）
+2. `clang14` 语义修正：上一轮的 `clang14` 实为系统包 **14.0.0**，现改名
+   `clang14-sys`；`clang14` 专指源码构建的 **14.0.6**。两份文档的表格已同步。
+3. clang 14.0.6 的 build 实测数字：目标 **2208** 步（`ninja -n clang`），
+   43 min 时 1803/2208；**合计峰值 RSS 8,313,972 kB（7.93 GB）vs 单进程峰值
+   1,780,592 kB（1.70 GB）**；build 目录 587 MB。
+4. 长构建四条工程坑（§4）：120 s 无输出安全网会杀整组、job 随 session 死、
+   `systemd-run --user` 可脱离（实测 active）、RSS 必须分合计/单进程。
 
-未完成（父 epic 已 TOO_BIG 拆为 5 个串行子任务，原因见 §4）：
-build / install / check-clang 四版本、matrix registry 扩到 5 个 clang、
-矩阵实测、`clang-matrix-versions.md` 的空格回填。
+**未完成，已交接到跨 session 的后台 unit**：
+install / `clang++ --version` / check-clang 由
+`gopi-clang14-chain`（systemd --user，脚本 `$EVIDENCE/wrk/chain14b.sh`）接手，
+每步写 `.meta`；下一轮**先读 `$EVIDENCE/wrk/chain14.state`**，
+出现 `DONE CHECK_RC=0` 即数字齐备，只做回填，**不要重跑 build**。
+
+其余三个版本（15.0.7 / 16.0.6 / 17.0.6）由子任务 `01a248d0-afb3/afc8/afdb`
+逐个补齐，收口由 `01a248d0-aff1` 做。
