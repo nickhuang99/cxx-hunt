@@ -43,7 +43,7 @@ github.com 在本机**直连不可达**（`curl` 返回 `000`，连接超时）�
 
 | 版本 | 构建器 | configure | build 墙钟 | build 峰值 RSS | install 体积 | `bin/clang++ --version` 首行 | check-clang |
 |---|---|---|---|---|---|---|---|
-| 14.0.6 | g++-11 (11.4.0) | **23.46 s** / 239,396 kB | **进行中**（43 min 时到 1803/2208 步） | **合计 8,313,972 kB / 单进程 1,780,592 kB** | 见下方接力说明 | 见下方接力说明 | 见下方接力说明 |
+| 14.0.6 | g++-11 (11.4.0)／断言 ON | **23.46 s** / 239,396 kB | **3766.3 s = 1:02:46**（`-j8`；BUILD_RC=0） | **合计 8,313,972 kB（采样）/ 单进程 2,061,988 kB / `time -v` 主进程 1,790,076 kB** | **2,519,582,299 B = 2.4 G**（`du -sb`/`-sh`） | `clang version 14.0.6 (.../clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)` ✅ | **622 s**（29883 tests；Passed 28245 / Skipped 3 / Unsupported 1609 / **Expectedly Failed 26 / Unexpectedly Failed 0**；CHECK_RC=0）✅ |
 | 15.0.7 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 | 16.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 | 17.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
@@ -76,30 +76,42 @@ cmake -G Ninja \
 |---|---|---|
 | clang13 | `/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++` | `clang version 13.0.1 (https://github.com/llvm/llvm-project 75e33f71c2dae584b13a7d1186ae0a038ba98838)` |
 
-### 14.0.6 本轮进度与接力（如实记录，不写估计值）
+### 14.0.6 全链路实测（已完成；2026-12-06 由 `01a248d0-af96` 回填收口）
 
 | 环节 | 状态 | 实测证据 |
 |---|---|---|
-| configure | ✅ 完成 | `23.46 s` / 峰值 239,396 kB |
-| build | ⏳ **未跑完**（session 预算到） | 43 min 时 1803/2208 步；合计峰值 RSS 8,313,972 kB、单进程峰值 1,780,592 kB；build 目录 587 MB |
-| install | ⏳ 接力中 | 目标共 3392 步（`ninja -n install`） |
-| `--version` | ⏳ 接力中 | — |
-| check-clang | ⏳ 接力中 | 目标共 2267 步（`ninja -n check-clang`） |
+| configure | ✅ 完成 | `23.46 s` / 峰值 239,396 kB；CXX=GNU 11.4.0；断言 ON（`CMakeCache`） |
+| build | ✅ **3766.3 s = 1:02:46**（`-j8`，BUILD_RC=0） | 2208 步；合计峰值 RSS 8,313,972 kB / 单进程采样 2,061,988 kB / `time -v` 主进程 1,790,076 kB；build 目录 587 MB@1803→705 MB@1958 步 |
+| install | ✅ **2 s**（INSTALL_RC=0，峰值 76,424 kB） | 3392 步；install 体积 2,519,582,299 B = 2.4 G（`clang14.du.txt`） |
+| `--version` | ✅ 首行含 `14.0.6` | 任意 cwd（`/`）绝对路径复核：`clang version 14.0.6 (.../clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)`；需 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64` |
+| check-clang | ✅ **622 s = 10:21.73**（CHECK_RC=0） | 29883 tests / 8 workers；Passed 28245 / Skipped 3 / Unsupported 1609 / **Expectedly Failed 26 / Unexpectedly Failed 0** |
 
-接力方式（**已实测可用**，不依赖本 session 存活）：
+产物落盘证明（本轮任意 cwd 独立复核）：
+
+```
+$ df -h /mnt/sda1
+/dev/sda1       237G   23G  202G  11% /mnt/sda1
+$ du -sh /mnt/sda1/gccdev/clangdev/install/clang-14.0.6
+2.4G    /mnt/sda1/gccdev/clangdev/install/clang-14.0.6
+```
+
+后台执行链（历史产生方式，数字已落盘，勿重跑）：
 
 ```
 systemd-run --user --unit=gopi-clang14-chain --collect --same-dir \
   /bin/bash /home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/wrk/chain14b.sh
-systemctl --user is-active gopi-clang14-chain    # 实测 active
 ```
 
 脚本按「等前一个 build 结束 → 补建 → install → `clang++ --version` → `du` →
-check-clang → 抓 `LastTest.log` Summary」串行执行，每步写一个 `.meta` 到
-`$EVIDENCE/wrk/`。下一轮 session **先读这些文件**，数字已在就只做回填，
-不要重跑（重跑一次 build 就要 40+ 分钟）。
+check-clang → 抓 Summary」串行执行，每步写 `.meta` 到 `$EVIDENCE/wrk/`。
+`chain14.state` 末行实测 `DONE CHECK_RC=0`。证据已逐文件复制到本 session
+`/home/nick/.gopi/sessions/01a248d0-af96-7d0b-b369-998702cba611/wrk/`，
+check-clang 的 lit Summary 抽取到 `check-clang.lit-summary.txt`
+（原 `check-clang.summary.txt` 为 `MISSING_LASTTESTLOG`——LastTest.log 已被
+后续构建覆盖，故以 `check-clang.log` 的 lit 输出为权威来源）。
 
-> Rerun 判据：`wrk/chain14.state` 最后一行是 `DONE CHECK_RC=0` 才算全绿。
+> Rerun 判据：`wrk/chain14.state` 末行是 `DONE CHECK_RC=0` —— **实测已满足**。
+> 不要重跑 build（单项就要 1:02:46）。
 
 ---
 
@@ -144,7 +156,14 @@ clang15/16/17 三列的空格由收口子任务填。
 ## 4. 证据文件位置（不在 git 内）
 
 - 每版本的 `download.txt` / `extract.txt` / `configure.log` / `build.log` /
-  `check-clang.log` 全部落在
+  `check-clang.log` 原始产生在
   `/home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/clang-build-<ver>/`
 - 本文件第 1 节的字节数/sha256 来自上述目录的实测记录；
   第 2 节的 configure 数字来自 `clang-build-14.0.6/configure.summary`。
+- **14.0.6 全链路证据已逐文件复制到本 session**
+  `/home/nick/.gopi/sessions/01a248d0-af96-7d0b-b369-998702cba611/wrk/`
+  （`build14.meta` / `build14.time` / `rss14.max` / `rss14.single.max` /
+  `rss14.samples` / `install14.meta` / `clang14.version.txt` /
+  `clang14.du.txt` / `check-clang.meta` / `check-clang.time` /
+  `check-clang.log` / `check-clang.lit-summary.txt` / `chain14.state`），
+  并在任意 cwd 独立复核 `clang++ --version`、`df -h /mnt/sda1`、`du -sh`。

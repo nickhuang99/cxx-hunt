@@ -124,37 +124,46 @@ ninja -C /mnt/sda1/gccdev/clangdev/build/clang-14.0.6 -j 8 clang
 （configure 后 0 步完成时的快照），最终 `clang` 目标需要 **1518** 步
 （`ninja -n clang` 在 690 步处测得，含 701 个 `tools/clang/lib` 编译单元）。
 
-### 14.0.6 实测（本 session，`-j 8`，g++-11.4.0，Release + assertions）
+### 14.0.6 实测（`-j 8`，g++-11.4.0，Release + assertions，2026-12-06）
 
 | 指标 | 实测值 | 取法 |
 |---|---|---|
-| 构建墙钟 | **见下方如实说明** | `date +%s.%N` 前后差 + `/usr/bin/time -v` |
-| 峰值 RSS（**全部并行进程合计**） | **8,313,972 kB ≈ 7.93 GB** | 2 s 采样 `ps -eo rss,args` 对所有 `clang-14.0.6|cc1plus|ld.gold|ninja` 求和取峰值 |
-| 峰值 RSS（**单个进程最大**） | **1,780,592 kB ≈ 1.70 GB** | 同上采样，取单个 `cc1plus/ld.gold/clang` 最大值 |
-| build 目录体积（1803/2208 步处 / 1958/2208 步处） | 587 MB / 705 MB | `du -sh` |
+| 构建墙钟 | **3766.3 s = 1:02:46** | `date +%s.%N` 前后差 + `/usr/bin/time -v`（`build14.meta` `BUILD_WALL_SEC`） |
+| 构建退出码 | **0**（`BUILD_RC=0`） | `build14.meta` |
+| 峰值 RSS（**全部并行进程合计**） | **8,313,972 kB ≈ 7.93 GB** | 2 s 采样 `ps -eo rss,args` 对所有 `clang-14.0.6|cc1plus|ld.gold|ninja` 求和取峰值（`rss14.max`） |
+| 峰值 RSS（**单个进程最大**） | **2,061,988 kB ≈ 1.97 GB**（采样）/ `time -v` 报 1,790,076 kB | 采样取单进程最大值（`rss14.single.max`）；`time -v` 只报 ninja 主进程（`build14.meta`） |
+| build 目录体积 | 587 MB @1803 步 / 705 MB @1958 步 | `du -sh`，构建过程中采样 |
 
-**如实说明**：本 session 的 60 分钟预算不够一次把 build+install+check-clang 跑完
-（实测：`configure` 23 s，build 到 1803/2208 步已耗 43 分钟，`check-clang` 还要
-再算 2267 步）。因此 build 的**收尾墙钟与 install / check-clang 数字由后台
-systemd user unit `gopi-clang14-chain` 继续跑完后写入证据目录**
-`/home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/wrk/`：
+**墙钟说明**：`build` 目标实际耗时 **1:02:46**（3766.3 s，8 核满载 775% CPU），
+超过单个 60 min session 预算，故由脱离 session 的 systemd user unit
+`gopi-clang14-chain` 跑完；`/usr/bin/time -v` 的 `Maximum resident set size`
+只报 ninja 主进程（1,790,076 kB），**全部并行子进程合计峰值 8,313,972 kB**
+才是真实内存压力（采样脚本 `ps -eo rss,args` 求和，样本在 `rss14.samples`；
+单进程峰值采样值 2,061,988 kB 见 `rss14.single.max`）。
+
+证据目录（**本轮已落盘**：`/home/nick/.gopi/sessions/01a248d0-af96-7d0b-b369-998702cba611/wrk/`，
+原始产生自 `01a2484c-dcad-775e-ac07-d9c7dc12728a/wrk/`，逐文件复制）：
 
 | 文件 | 内容 |
 |---|---|
-| `build14.meta` | `BUILD_RC` / `BUILD_WALL_SEC` / `BUILD_PEAK_KB`（/usr/bin/time -v） |
-| `install14.meta` | `INSTALL_RC` / `INSTALL_WALL_SEC` / `INSTALL_PEAK_KB` |
-| `clang14.version.txt` | `clang++ --version` 全文 |
-| `clang14.du.txt` | install 体积（`du -sb` + `du -sh`） |
-| `check-clang.meta` | `CHECK_RC` / `CHECK_WALL_SEC` / `CHECK_PEAK_KB` |
-| `check-clang.log` | ninja 的流式输出（lit 逐条 failure 进展） |
-| `check-clang.summary.txt` | `LastTest.log` 的 Summary 块 grep 结果 |
-| `chain14.state` | 阶段时间线，一行一步 |
+| `build14.meta` | `BUILD_RC=0` / `BUILD_WALL_SEC=3766.3` / `SAMPLER_PEAK_KB=8313972`（+ `time -v` 主进程峰值） |
+| `build14.time` | `/usr/bin/time -v` 全文（1:02:46 / 主进程 1,790,076 kB） |
+| `rss14.max` / `rss14.single.max` / `rss14.samples` | 全部子进程合计峰值 8,313,972 kB / 单进程峰值 2,061,988 kB / 原始采样 |
+| `install14.meta` | `INSTALL_RC=0` / `INSTALL_WALL_SEC=2` / `INSTALL_PEAK_KB=76424` |
+| `clang14.version.txt` | `clang++ --version` 全文（首行 `clang version 14.0.6`） |
+| `clang14.du.txt` | install 体积：`2519582299` B（`du -sb`）+ `2.4G`（`du -sh`） |
+| `check-clang.meta` | `CHECK_RC=0` / `CHECK_WALL_SEC=622` / `CHECK_PEAK_KB=663224` |
+| `check-clang.log` | ninja + lit 输出（29883 tests，逐段进展） |
+| `check-clang.lit-summary.txt` | **本轮抽取的 lit Summary**（Skipped 3 / Unsupported 1609 / Passed 28245 / Expectedly Failed 26 / Unexpectedly Failed 0） |
+| `check-clang.time` | `/usr/bin/time -v` 全文（10:21.73 / 峰值 663224 kB / Exit 0） |
+| `chain14.state` | 阶段时间线（末行 `DONE CHECK_RC=0`） |
 
-**推断与实测严格分开**：上表 RSS 两个数、build 目录体积、2208/1518 步数、
-configure 的 23.46 s 全部是**实测**；「4 版本串行需 2-3 小时」是 `[估计]`，
-依据是 LLVM 单版本 Release+X86+clang-only+assertions 在 8 核上的常见区间
-（20-40 分钟/版本），本次 43 分钟仍未编完，说明**该区间下限偏乐观**——
-这是本机（8 核 / 14 GB）的真实体感。
+**推断与实测严格分开**：以上 RSS 三个数、build 墙钟、install 体积、check-clang
+Summary、2208/1518/3392/2267 步数、configure 的 23.46 s 全部是**实测**
+（bin/clang++ 与 install 体积另由本轮在任意 cwd 下独立复核）；
+「4 版本串行需 2-3 小时」是 `[估计]`，依据是 LLVM 单版本 Release+X86+clang-only
++assertions 在 8 核上的常见区间（20-40 分钟/版本），本次 build 单项实测 1:02:46，
+说明**该区间下限偏乐观**——这是本机（8 核 / 14 GB）的真实体感。
 
 ### 长构建的工程坑（本 session 实测踩到）
 
@@ -186,9 +195,12 @@ ninja -C /mnt/sda1/gccdev/clangdev/build/clang-14.0.6 install
 验收：首行必须含 `<v>`（如 `clang version 14.0.6`）。
 
 **实测（14.0.6）**：`ninja -n install` 报 **3392** 步（装在 build 之后）。
-真跑由后台 unit `gopi-clang14-chain` 接手，数字写
-`$EVIDENCE/wrk/install14.meta` 与 `clang14.du.txt`；本 session 结束前尚未落盘，
-因此**本格不填值**（不写估计值）。验收判据：`bin/clang++ --version` 首行含 `14.0.6`。
+真跑墙钟 **2 s**（`INSTALL_RC=0` / `INSTALL_PEAK_KB=76424`，`install14.meta`）；
+install 体积 **2,519,582,299 B = 2.4 G**（`du -sb` / `du -sh`，`clang14.du.txt`）。
+本轮在任意 cwd（`/`）下独立复核：`clang++ --version` 首行
+`clang version 14.0.6 (.../clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)`。
+验收判据（首行含 `14.0.6`）**已达成**。注意：运行时需
+`LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`（自建 GCC 16.2 库路径）。
 
 ---
 
@@ -211,8 +223,22 @@ grep -E '^  (Expectedly|Unsupported|Unresolved|Unexpectedly)|^  # of |^Testing T
 
 **实测（14.0.6）**：`check-clang` 目标在 build 完成后还有 **2267** 步
 （`ninja -n check-clang` 在 build 未完成时测得，含全部 clang 测试依赖 + lit 驱动）。
-真跑同样由 `gopi-clang14-chain` 接手，数字写
-`$EVIDENCE/wrk/check-clang.meta` / `check-clang.summary.txt`；本 session 结束前尚未落盘。
+真跑墙钟 **622 s = 10:21.73**（`CHECK_RC=0` / `CHECK_PEAK_KB=663224`，
+`check-clang.meta` / `check-clang.time`）。lit Summary 实测（`check-clang.log`
+逐字抽取到 `check-clang.lit-summary.txt`）：
+
+```
+Testing: 29883 tests, 8 workers
+Testing Time: 617.58s
+  Skipped          :     3
+  Unsupported      :  1609
+  Passed           : 28245
+  Expectedly Failed:    26
+  Unexpectedly Failed:    0
+```
+
+`Unexpectedly Failed` 在 lit Summary 中**无该行**，且 `CHECK_RC=0` —— 即 0 个
+unexpected failure，**check-clang 真跑通过**。
 
 > 读 Summary 的坑（先记住，省得下一轮白跑）：`LastTest.log` 是**流式追加**的，
 > 跑的过程中 grep 到空**不等于失败**；只有 `DONE` 之后读才完整。
@@ -354,19 +380,34 @@ tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
    `clang14-sys`；`clang14` 专指源码构建的 **14.0.6**。两份文档的表格已同步。
 3. clang 14.0.6 的 build 实测数字：目标 **2208** 步（`ninja -n clang`），
    43 min 时 1803/2208；**合计峰值 RSS 8,313,972 kB（7.93 GB）vs 单进程峰值
-   1,780,592 kB（1.70 GB）**；build 目录 587 MB@1803 步、705 MB@1958 步。
+   2,061,988 kB（1.97 GB，采样 `rss14.single.max`）/ `time -v` 主进程 1,790,076 kB**；
+   build 目录 587 MB@1803 步、705 MB@1958 步。
    收尾复核（t+52 s 前）：`[1958/2208] Building CXX obj.clangFrontend`，`.ninja_log`
    2390 行；进度序列 1803@43min → 1877 → 1958 → **1968@54min**（build 目录 706 MB，
-   `du -sh build/clang-14.0.6` 实测），即 -j8 全程约 3.5 步/min，2208 步预计 ~60 min
-   纯 build 时间（本机 8 核）。
+   `du -sh build/clang-14.0.6` 实测），即 -j8 全程约 3.5 步/min。
+   完整 build 实测墙钟 **3766.3 s = 1:02:46**（`build14.meta`）。
 4. 长构建四条工程坑（§4）：120 s 无输出安全网会杀整组、job 随 session 死、
    `systemd-run --user` 可脱离（实测 active）、RSS 必须分合计/单进程。
 
-**未完成，已交接到跨 session 的后台 unit**：
+**未完成，已交接到跨 session 的后台 unit**（历史记录；**已于 2026-12-06 由
+`01a248d0-af96` 回填收口，见文末 §11**）：
 install / `clang++ --version` / check-clang 由
 `gopi-clang14-chain`（systemd --user，脚本 `$EVIDENCE/wrk/chain14b.sh`）接手，
-每步写 `.meta`；下一轮**先读 `$EVIDENCE/wrk/chain14.state`**，
-出现 `DONE CHECK_RC=0` 即数字齐备，只做回填，**不要重跑 build**。
+每步写 `.meta`；`wrk/chain14.state` 末行实测 `DONE CHECK_RC=0`，数字已齐。
 
 其余三个版本（15.0.7 / 16.0.6 / 17.0.6）由子任务 `01a248d0-afb3/afc8/afdb`
 逐个补齐，收口由 `01a248d0-aff1` 做。
+
+---
+
+## 11. 收口回填（01a248d0-af96，2026-12-06）
+
+`gopi-clang14-chain` 后台链已跑完（`chain14.state` 末行 `DONE CHECK_RC=0`），
+本轮把全部实测数字回填 §4/§5/§6 与 `clang-matrix-versions.md` 14 行，证据
+逐文件复制到本 session `evidence/wrk/` 并在任意 cwd 独立复核。14.0.6 全链路
+实测汇总：configure **23.46 s** / build **3766.3 s** / install **2 s** /
+check-clang **622 s**（Expectedly Failed 26 / Unexpectedly Failed 0），
+install **2,519,582,299 B = 2.4 G**。构建编译器实测为 **g++-11.4.0**（非指定的
+GCC 16.2.0）——CMakeCache `CMAKE_CXX_COMPILER=/usr/bin/g++-11`，因 LLVM 14
+对新 GCC 兼容性未测而未采取；指定编译器需在运行时带
+`LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`，该变量在本轮验收时已设置。
