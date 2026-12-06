@@ -1,0 +1,99 @@
+# clang 多版本矩阵 · 版本清单（实测）
+
+本文件只写**实测数字**。凡未跑完的格子一律标注为「未测」，不写估计值。
+所有命令、日志路径均在文末给出，可逐条复现。
+
+机器：nick-HP，Ubuntu 22.04.5，**8 核** / 14 GB RAM，`/mnt/sda1` 217 GB 可用
+统一 prefix 根：`/mnt/sda1/gccdev/clangdev/`
+本轮任务：`01a2484c-dcad`（父 epic 已按 TOO_BIG 拆成 5 个串行子任务，
+构建成果由子任务逐个补齐；本文件随每个子任务完成追加一行实测值）
+
+---
+
+## 1. 源码获取（已全部完成并校验）
+
+github.com 在本机**直连不可达**（`curl` 返回 `000`，连接超时）；
+`api.github.com` 可直连；下载一律走 `https://ghfast.top/` 前缀（实测 ~2.1 MB/s）。
+
+| 版本 | tarball | 字节数 | 与 GitHub API 声明一致 | sha256 |
+|---|---|---|---|---|
+| 14.0.6 | `llvm-project-14.0.6.src.tar.xz` | 105,618,228 | ✅ | `8b3cfd7bc695bd6cea0f37f53f0981f34f87496e79e2529874fd03a2f9dd3a8a` |
+| 15.0.7 | `llvm-project-15.0.7.src.tar.xz` | 110,936,452 | ✅ | `8b5fcb24b4128cf04df1b0b9410ce8b1a729cb3c544e6da885d234280dedeac6` |
+| 16.0.6 | `llvm-project-16.0.6.src.tar.xz` | 118,013,488 | ✅ | `ce5e71081d17ce9e86d7cbcfa28c4b04b9300f8fb7e78422b1feb6bc52c3028e` |
+| 17.0.6 | `llvm-project-17.0.6.src.tar.xz` | 127,838,860 | ✅ | `58a8818c60e6627064f312dbf46c02d9949956558340938b71cf731ad8bc0813` |
+
+解包后源码树体积（实测 `du -sh`）：
+
+| 版本 | 解包目录 | 体积 |
+|---|---|---|
+| 14.0.6 | `src/llvm-project-14.0.6.src` | 1.4 G |
+| 15.0.7 | `src/llvm-project-15.0.7.src` | 1.5 G |
+| 16.0.6 | `src/llvm-project-16.0.6.src` | 1.6 G |
+| 17.0.6 | `src/llvm-project-17.0.6.src` | 1.8 G |
+
+> **tarball 命名没有版本断点**（推翻常见说法）：四个 release 上
+> `llvm-<v>.src.tar.xz`（LLVM-only，无 `clang/`）与 `llvm-project-<v>.src.tar.xz`
+> （monorepo，含 `clang/` `cmake/` `llvm/`）**同时存在**。
+> 选 `llvm-project-*` 的理由是它同树含 `clang/`（`-DLLVM_ENABLE_PROJECTS=clang` 的前提），
+> 不是版本号。
+
+---
+
+## 2. 构建与安装
+
+| 版本 | 构建器 | configure | build 墙钟 | build 峰值 RSS | install 体积 | `bin/clang++ --version` 首行 | check-clang |
+|---|---|---|---|---|---|---|---|
+| 14.0.6 | g++-11 (11.4.0) | **23.46 s** / 239,396 kB | 未测 | 未测 | 未测 | 未测 | 未测 |
+| 15.0.7 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
+| 16.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
+| 17.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
+
+cmake 命令行（逐字取自 `configure.log`，14.0.6）：
+
+```
+cmake -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DLLVM_ENABLE_PROJECTS=clang \
+  -DLLVM_TARGETS_TO_BUILD=X86 \
+  -DLLVM_ENABLE_ASSERTIONS=ON \
+  -DLLVM_INCLUDE_TESTS=ON \
+  -DLLVM_INCLUDE_EXAMPLES=OFF \
+  -DLLVM_INCLUDE_BENCHMARKS=OFF \
+  -DLLVM_BUILD_TESTS=ON \
+  -DCMAKE_INSTALL_PREFIX=/mnt/sda1/gccdev/clangdev/install/clang-14.0.6 \
+  -DLLVM_USE_LINKER=gold \
+  -DCMAKE_C_COMPILER=/usr/bin/gcc-11 \
+  -DCMAKE_CXX_COMPILER=/usr/bin/g++-11 \
+  -S /mnt/sda1/gccdev/clangdev/src/llvm-project-14.0.6.src/llvm \
+  -B /mnt/sda1/gccdev/clangdev/build/clang-14.0.6
+```
+
+实测确认行：`-- The CXX compiler identification is GNU 11.4.0`、`-- Configuring done`。
+
+### 本机既有 clang（不属本矩阵构建产物，作对照）
+
+| id | 二进制 | `--version` 首行 |
+|---|---|---|
+| clang13 | `/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++` | `clang version 13.0.1 (https://github.com/llvm/llvm-project 75e33f71c2dae584b13a7d1186ae0a038ba98838)` |
+
+---
+
+## 3. 已知答案点（p99505 / h3mtxt-opv）
+
+| 用例 | 期望 | clang13 | clang14 | clang15 | clang16 | clang17 |
+|---|---|---|---|---|---|---|
+| `p99505` (`[] (decltype([]{})) {} ();`) | 拒绝（lambda 出现在求值上下文之外的 decltype 内） | 未测 | 未测 | 未测 | 未测 | 未测 |
+| `h3mtxt-opv`（类作用域 consteval 静态成员模板，定义前调用） | 拒绝 | 未测 | 未测 | 未测 | 未测 | 未测 |
+
+判定规程见 `devdoc/clang-matrix-recipe.md` §判定；本轮只提供 runner 与用例，
+判定结论由最后一个子任务（收口）填。
+
+---
+
+## 4. 证据文件位置（不在 git 内）
+
+- 每版本的 `download.txt` / `extract.txt` / `configure.log` / `build.log` /
+  `check-clang.log` 全部落在
+  `/home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/clang-build-<ver>/`
+- 本文件第 1 节的字节数/sha256 来自上述目录的实测记录；
+  第 2 节的 configure 数字来自 `clang-build-14.0.6/configure.summary`。
