@@ -336,7 +336,34 @@ Testing Time: 1608.69s
 | 类型 | 数量 | 根因 | 是否 clang 缺陷 |
 |---|---|---|---|
 | `Clang-Unit :: */failed_to_discover_tests_from_gtest` | 27 | `GLIBCXX_3.4.32 not found` | **否**，环境 |
-| `Clang :: CodeGenCXX/mangle-nttp-anon-union.cpp` | 1 | 全量并行时抖动 | **否**（单独复跑 PASS） |
+| `Clang :: CodeGenCXX/mangle-nttp-anon-union.cpp` | 1 | 同一个库版本问题 | **否**，环境 |
+
+**第二次全量（修好 LD_LIBRARY_PATH 后）证明全部 28 个都是环境问题**：
+
+```
+$ export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64:<clang>/lib
+$ ninja check-clang
+Testing Time: 2273.47s
+  Skipped          :    32
+  Unsupported      :  3040
+  Passed           : 31018
+  Expectedly Failed:    25
+
+Failed 一行根本不存在 → 0
+```
+
+### 我在这里连续犯了两次错，两次都是「用一个观察外推到全体」
+
+**第一次**：看到 27/28 是 `Clang-Unit`，就下结论「零语义失败」。漏掉了那一条 `Clang ::`。
+**第二次**：发现那条 `Clang ::` 单独复跑 PASS，就判定它是「并发时序抖动」。
+
+**第二次比第一次更难发现，因为它看起来像是做了严谨的验证**——我确实单独复跑了，确实 PASS 了。
+但「单独跑 PASS」这个观察，在环境问题上和真抖动上是**同一种表现**。真正的判据是
+`LD_LIBRARY_PATH`：lit 在不同调用路径下环境不同，单独跑时它没有继承那个坏环境。
+
+**正确的做法**：一个失败项，先问「它的失败是不是环境造成的」，再问「它是不是抖动」。
+环境类失败的信号是**同一条错误文本重复出现在大量不同测试上**——27 个 `GLIBCXX_3.4.32`
+就是那个信号，它在第 27 行的时候我就该怀疑第 28 个。
 
 **环境那一类的机制**（实测三行）：
 ```
@@ -365,7 +392,7 @@ rc=0                                   ← 返回码仍是 0，别只看退出�
 - **孤例失败一律单独复跑**：单独 PASS 就是抖动，不要写进缺陷报告
 - 看详情用 `-v` 不用 `-q`
 
-> 我在这里犯过一次：看到 28 个失败绝大多数是 `Clang-Unit`，就下结论
+> 我在这里犯了两次错，两次都是拿一个观察外推到全体：看到 28 个失败绝大多数是 `Clang-Unit`，就下结论
 > 「零语义失败」。实际漏数了 `mangle-nttp-anon-union.cpp` 这一条。
 > testsuite 的价值正在于它会给出你没预想到的失败项——所以必须逐条分类，
 > 不能抽样后外推。
