@@ -43,7 +43,7 @@ github.com 在本机**直连不可达**（`curl` 返回 `000`，连接超时）�
 
 | 版本 | 构建器 | configure | build 墙钟 | build 峰值 RSS | install 体积 | `bin/clang++ --version` 首行 | check-clang |
 |---|---|---|---|---|---|---|---|
-| 14.0.6 | g++-11 (11.4.0) | **23.46 s** / 239,396 kB | 未测 | 未测 | 未测 | 未测 | 未测 |
+| 14.0.6 | g++-11 (11.4.0) | **23.46 s** / 239,396 kB | **进行中**（43 min 时到 1803/2208 步） | **合计 8,313,972 kB / 单进程 1,780,592 kB** | 见下方接力说明 | 见下方接力说明 | 见下方接力说明 |
 | 15.0.7 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 | 16.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 | 17.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
@@ -76,18 +76,43 @@ cmake -G Ninja \
 |---|---|---|
 | clang13 | `/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++` | `clang version 13.0.1 (https://github.com/llvm/llvm-project 75e33f71c2dae584b13a7d1186ae0a038ba98838)` |
 
+### 14.0.6 本轮进度与接力（如实记录，不写估计值）
+
+| 环节 | 状态 | 实测证据 |
+|---|---|---|
+| configure | ✅ 完成 | `23.46 s` / 峰值 239,396 kB |
+| build | ⏳ **未跑完**（session 预算到） | 43 min 时 1803/2208 步；合计峰值 RSS 8,313,972 kB、单进程峰值 1,780,592 kB；build 目录 587 MB |
+| install | ⏳ 接力中 | 目标共 3392 步（`ninja -n install`） |
+| `--version` | ⏳ 接力中 | — |
+| check-clang | ⏳ 接力中 | 目标共 2267 步（`ninja -n check-clang`） |
+
+接力方式（**已实测可用**，不依赖本 session 存活）：
+
+```
+systemd-run --user --unit=gopi-clang14-chain --collect --same-dir \
+  /bin/bash /home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/wrk/chain14b.sh
+systemctl --user is-active gopi-clang14-chain    # 实测 active
+```
+
+脚本按「等前一个 build 结束 → 补建 → install → `clang++ --version` → `du` →
+check-clang → 抓 `LastTest.log` Summary」串行执行，每步写一个 `.meta` 到
+`$EVIDENCE/wrk/`。下一轮 session **先读这些文件**，数字已在就只做回填，
+不要重跑（重跑一次 build 就要 40+ 分钟）。
+
+> Rerun 判据：`wrk/chain14.state` 最后一行是 `DONE CHECK_RC=0` 才算全绿。
+
 ---
 
 ## 3. 已知答案点（p99505 / h3mtxt-opv）
 
 **实测**（`tools/matrix.sh` 跑 `tools/matrix/cases.list` 的四例，`-m fsyntax -s c++20`）：
 
-| 用例 | 期望 | clang13 (13.0.1) | clang14 (14.0.0 包) | clang15 | clang16 | clang17 |
+| 用例 | 期望 | clang13 (13.0.1) | clang14-sys (14.0.0 包) | clang14 (14.0.6 源码) | clang15 | clang16 | clang17 |
 |---|---|---|---|---|---|---|
-| `p99505` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
-| `h3mtxt-opv` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
-| `ctl_hello`（对照，应 ok） | 0 | **0 / ok** | **0 / ok** | 未测 | 未测 | 未测 |
-| `neg_illegal`（对照，应拒） | 1 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 |
+| `p99505` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
+| `h3mtxt-opv` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
+| `ctl_hello`（对照，应 ok） | 0 | **0 / ok** | **0 / ok** | 未测 | 未测 | 未测 | 未测 |
+| `neg_illegal`（对照，应拒） | 1 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
 
 诊断首行（原文取自 `matrix-baseline/diag/*.err`，未截断）：
 
@@ -106,8 +131,10 @@ cmake -G Ninja \
   与预期一致，是**类作用域 consteval 静态成员模板在定义前被别名模板使用**导致的。
   （对照：同一用例在 MSVC 上被接受，在 g++-13.4 上也被拒绝。）
 
-`clang14` 一行指的是**系统包 `/usr/local/bin/clang-14`（14.0.0）**，
-不是本矩阵要从源码构建的 `14.0.6`；两者不能混写。
+**列名已按 registry 改名**：上一轮的 `clang14` 列实际是系统包
+`/usr/local/bin/clang-14`（**14.0.0**），现改名为 `clang14-sys` 保留对照；
+新的 `clang14` 列专指本矩阵**源码构建的 14.0.6**（install 就绪后才有值）。
+两者版本号不同，**不能混写**——`tools/matrix.sh` 的 registry 已同步。
 
 判定规程与「差异 vs 缺陷」的区分见 `devdoc/clang-matrix-recipe.md` §9。
 clang15/16/17 三列的空格由收口子任务填。
