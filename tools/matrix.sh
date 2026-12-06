@@ -139,6 +139,7 @@ printf 'case\tcompiler\trc\tcategory\n' | tee "$TSV"
 
 missing=0
 notready=0
+NOTREADY_IDS=""
 for line in "${CASE_LINES[@]}"; do
   read -r case_id relpath <<< "$line"
   case_abs="$relpath"
@@ -154,9 +155,13 @@ for line in "${CASE_LINES[@]}"; do
     selected "$cid" || continue
     if [ ! -x "$bin" ]; then
       if [ -n "$cver" ]; then
-        echo "matrix: [未就绪] 编译器 $cid = 源码 clang $cver，install 不存在：$bin" >&2
-        echo "matrix:           补齐命令：tools/clang-build.sh $cver   （或 --until build 分次执行）" >&2
-        notready=$((notready+1))
+        # 每个编译器只报一次（本循环按「用例 × 编译器」展开，重复报会把 1 个说成 12 个）
+        case " $NOTREADY_IDS " in
+          *" $cver "*) ;;
+          *) echo "matrix: [未就绪] 编译器 $cid = 源码 clang $cver，install 不存在：$bin" >&2
+             echo "matrix:           补齐命令：tools/clang-build.sh $cver   （或 --until build 分次执行）" >&2
+             NOTREADY_IDS="$NOTREADY_IDS $cver"; notready=$((notready+1)) ;;
+        esac
       else
         echo "matrix: 编译器 $cid 不可执行：$bin" >&2
         missing=$((missing+1))
