@@ -8,3 +8,10 @@ __pycache__/
 *.pyc
 # 编译出的二进制
 *.o  *.so  *.a
+# zoo.sh 运行产物与基线：原始诊断/out/ 不进 git（Rule 39），仓库只存 runner/注册表/文档
+out/
+*.diag
+*.tsv.bak
+# 基线目录（可放仓库内任意位置，统一忽略）
+*-baseline/
+baselines/

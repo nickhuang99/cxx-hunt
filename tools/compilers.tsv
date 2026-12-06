@@ -1,0 +1,35 @@
+# tools/compilers.tsv — 本机 C++ 编译器注册表（全部字段实测，2026-12-06 HP/Ubuntu 22.04）
+#
+# 这是 zoo.sh 的唯一数据源。新增版本 = 加一行数据，不改任何代码。
+# 字段以 TAB 分隔；以 # 开头或空行忽略。列顺序：
+#   1 name          全矩阵唯一短名（稳定，不用作版本判据）
+#   2 path          C++ 驱动绝对路径（绝对路径 + 完整版本串共同确定身份）
+#   3 triple        -dumpmachine 实测输出
+#   4 default_std   无 -std 时 __cplusplus 实测值；NONE=无 C++ 前端
+#   5 max_std       被接受的最高 -std 拼写（文档用途；判据见 std_accepted）
+#   6 cxx_frontend  present|absent —— 空 TU + 真实 C++ TU 双探测结果；
+#                  absent 的条目不进 C++ 矩阵（gcc7/9/12 只有 C 前端，cc1plus 缺失）
+#   7 extra_env     附加到子进程的环境变量，逗号分隔 VAR=value；
+#                   LD_LIBRARY_PATH 只注入编译器子进程，绝不污染 runner 自身。
+#                   gcc16 必需：源码构建产物裸跑 GLIBCXX_3.4.32 not found。
+#   8 extra_flags   附加编译参数，空格分隔；
+#                   clang 必需：本机没有 libstdc++-12-dev，默认探测选到 gcc-12
+#                   安装去找 /usr/include/c++/12（不存在），必须显式指到 c++/11。
+#   9 std_accepted  该条目接受的 -std 拼写全集（空 TU 逐个探测实测）；
+#                   不在表内的拼写直接判 UNSUPPORTED_STD，不进编译器。
+#                   注意 gcc 接受 c++23 拼写而本机 clang 只接受 c++2b —— 别名按此表区分。
+#  10 notes         身份/来源/坑说明
+#
+# 去重说明：/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++ 是指向
+# /usr/local/bin/clang-13 的软链（readlink -f 实测），不单列，否则矩阵多一列假分歧。
+#
+name	path	triple	default_std	max_std	cxx_frontend	extra_env	extra_flags	std_accepted	notes
+gcc7	/usr/bin/gcc-7	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 7.5.0 仅 C 前端；cc1plus 不存在（仅 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus）
+gcc9	/usr/bin/gcc-9	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 9.5.0 仅 C 前端；驱动认 -std 但无 cc1plus
+gcc11	/usr/bin/g++-11	x86_64-linux-gnu	201703L	c++23	present	-	-	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++23,c++2b	gcc 11.4.0 系统包（Ubuntu 11.4.0-1ubuntu1~22.04.3）
+gcc12	/usr/bin/gcc-12	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 12.3.0 仅 C 前端；-std=c++23 -fsyntax-only /dev/null 会假成功，真实 TU 死于 cc1plus
+gcc16	/mnt/sda1/gccdev/install/bin/g++	x86_64-pc-linux-gnu	202002L	c++26	present	LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64	-	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++23,c++2b,c++26,c++2c	gcc 16.2.0 源码构建；裸跑报 GLIBCXX_3.4.32 not found，运行期库路径注入子进程
+clang12	/usr/local/bin/clang-12	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 12.0.1（/usr/local/bin，无断言）；头文件缺 libstdc++-12-dev 故显式指 c++/11
+clang13	/usr/local/bin/clang-13	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 13.0.1 commit 75e33f71c2dae584b13a7d1186ae0a038ba98838；已知 ICE 校准点
+clang14sys	/usr/local/bin/clang-14	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 14.0.0 系统包 commit 69ba522c58d0cf43097a08087b1b31d6edb46706（与源码 14.0.6 不同）
+clang14src	/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 14.0.6 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e（对称性对照系统 14.0.0）
