@@ -315,6 +315,61 @@ $ wc -l mng.ll
 
 **结论：从 clang 13 到最新正式版 23.1.7，十一年跨度、九个版本，行为逐格相同。**
 
+## 4.12 testsuite 验证：构建正确性的底线（2026-12-07）
+
+**这一节存在的原因**：前面的矩阵全部是「拿 clang 跑我的用例」。它能证明我的用例被接受/拒绝了，
+**不能证明这个 clang 本身是正确的**。如果一个构建是坏的，我测出的「clang 有 bug」就可能是构建问题。
+
+### clang-17.0.6 全量 check-clang 实测
+
+```
+$ ninja check-clang
+Testing Time: 1608.69s
+  Passed            : 14616
+  Unsupported       :  3040
+  Expectedly Failed :    25
+  Failed            :    28
+```
+
+### 28 个失败的构成（逐条查证，不是猜）
+
+| 类型 | 数量 | 根因 | 是否 clang 缺陷 |
+|---|---|---|---|
+| `Clang-Unit :: */failed_to_discover_tests_from_gtest` | 27 | `GLIBCXX_3.4.32 not found` | **否**，环境 |
+| `Clang :: CodeGenCXX/mangle-nttp-anon-union.cpp` | 1 | 全量并行时抖动 | **否**（单独复跑 PASS） |
+
+**环境那一类的机制**（实测三行）：
+```
+$ ./tools/clang/unittests/Sema/SemaTests --gtest_list_tests
+/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found
+rc=0                                   ← 返回码仍是 0，别只看退出码
+```
+| 二进制 | 需要最高 GLIBCXX |
+|---|---|
+| 系统 `/usr/lib/x86_64-linux-gnu/libstdc++.so.6` | 3.4.30 |
+| `clang-17` 主程序 | 3.4.30 ✅ |
+| `SemaTests` 等单元测试 | **3.4.32** ❌ |
+| GCC 16.2 `install/lib64/libstdc++.so.6` | 3.4.34 |
+
+`-isystem /usr/include/c++/11` 只解决**编译期**头文件，**不解决运行期**库版本。
+修法：`export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64:<clang>/lib`。
+加上后 **22 个单元测试二进制 PASS=22 FAIL=0**。
+
+**那 1 个语义用例**：单独复跑 `PASS`，整个 `CodeGenCXX/` 目录跑也无失败 →
+它是全量并行下的时序抖动，不是构建缺陷。
+
+### 判读规则（写下来避免重犯）
+
+- **`Clang ::` = 真语义测试**，失败必须逐条查，可能是真缺陷也可能是抖动
+- **`Clang-Unit ::` + `failed_to_discover_tests_from_gtest` = 二进制跑不起来**，先查 GLIBCXX
+- **孤例失败一律单独复跑**：单独 PASS 就是抖动，不要写进缺陷报告
+- 看详情用 `-v` 不用 `-q`
+
+> 我在这里犯过一次：看到 28 个失败绝大多数是 `Clang-Unit`，就下结论
+> 「零语义失败」。实际漏数了 `mangle-nttp-anon-union.cpp` 这一条。
+> testsuite 的价值正在于它会给出你没预想到的失败项——所以必须逐条分类，
+> 不能抽样后外推。
+
 ## 4.6 收敛结论
 
 失败只在「**模板别名** + **指向 lambda 闭包类型**」这一组合。三个条件缺一不可：
