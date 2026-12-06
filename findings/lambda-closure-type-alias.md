@@ -221,7 +221,97 @@ godbolt（clang trunk）：https://godbolt.org/z/zY5qdf1sY
 仍无法解释；若它们是同一类型，`is_same` 就该是 true，而两个定义就该像 GCC 那样报重定义。
 clang 的姿态在两处互相矛盾。
 
-### 4.6 收敛结论
+## 4.8 clang 23.1.7 官方二进制实机复核（2026-12-07）
+
+不再只依赖 godbolt：下载 `LLVM-23.1.7-Linux-X64.tar.xz`（2015 MB，2026-12-02 发布），
+解包 12 GB 到 `/mnt/sda1/gccdev/clangdev/install/clang-23.1.7-bin`，本地实跑：
+
+```
+$ clang++ --version
+clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+```
+
+三个症状**全部在 23.1.7 上复现**：
+
+| 用例 | rc | 说明 |
+|---|---|---|
+| `12-is-same-23.1.7.cxx` | 1 | `static assertion failed ... 'alias-template specializations differ'` |
+| `06-silently-dropped.cxx` | 1 | `no matching function for call to 'g'` |
+| `07-dup-definitions-accepted.cxx` | **0** | 同一签名两个定义被接受 |
+
+23.1.7 的诊断比 godbolt(clang 16) 版更直白，直接说出了矛盾：
+
+```
+error: no matching function for call to 'g'
+note: candidate function not viable: no known conversion from 'LN<...>' to 'LN<...>' for 1st argument
+```
+
+**「同一种类型不能转换为同一种类型」**——它自己把矛盾写在了诊断里。
+
+## 4.9 根因层的直接证据：打印相同，比较不等
+
+**AST dump（23.1.7，`09`）**：两个声明底层类型逐字相同
+```
+|-VarDecl ... a 'LN<1>':'(lambda at ast23.cxx:1:37)'
+`-VarDecl ... b 'LN<1>':'(lambda at ast23.cxx:1:37)'
+```
+
+**`__PRETTY_FUNCTION__`（`10`）**：`Nm<LN<1>>` 的两次实例化输出**完全相同**
+```
+static const char *Nm<(lambda at canon3.cxx:1:37)>::get() [T = (lambda at canon3.cxx:1:37)]
+static const char *Nm<(lambda at canon3.cxx:1:37)>::get() [T = (lambda at canon3.cxx:1:37)]
+```
+且它们命中了**同一个特化**（`Nm<T>` 只有一份）。
+
+⇒ 打印与 mangling 都回落到「同一处 lambda 源码位置」，但 `is_same` 判 false。
+**差异不在语法层，在 canonical type 的身份（uniquing）**：两次代入 `defining-type-id`
+各自建了一个闭包 `CXXRecordDecl`，canonical 比较不等，而打印/mangling 都按源码位置归并。
+这解释了为什么诊断信息看起来自相矛盾。
+
+**代码生成层（`11`）**：两个平凡函数定义，IR 里 `define` 行数 = 0
+```console
+$ clang++ -std=c++20 -S -emit-llvm -o mng.ll mng.cxx   # 静默，rc=0
+$ wc -l mng.ll
+13                      # 只有 module header，没有任何 define
+```
+`void f(LN<1>)` 与 `void g(LN<1>)` 的函数体**完全没有生成**。这是 4.4 在 23.1.7 上的确认。
+
+## 4.10 上游源码检索（23.1.7 源码树）
+
+- `clang/lib/AST/ASTContext.cpp:7518`：`ProfileLambdaExpr=true` 只出现在
+  **UniqueType 类**（如 `AutoType`/`DeducedTemplateSpecializationType`）的 profile 调用里，
+  不在普通闭包类型的 canonical profile 中。
+- `clang/lib/Sema/SemaTemplate.cpp`：`TypeAliasTemplateDecl` 相关处理（行 3829/3845/3870）
+  是别名模板代入的通用路径，未见针对「别名体展开成闭包类型」的同一化特判。
+
+⇒ 推断（**未 bisect**）：缺陷在别名模板代入时对 `defining-type-id` 中 lambda 的
+`CXXRecordDecl` 重复创建，而 canonical profile 未按 lambda 位置归并。
+确认需在 `ASTContext::getCanonicalType` / `Profile` 路径上 instrumented 构建。
+**带 assertions 的 23.1.7 源码构建已在 `/mnt/sda1/gccdev/clangdev/build/clang-23.1.7`
+后台进行**（`LLVM_ENABLE_ASSERTIONS=ON`，配置与现有 14-17 一致，保证可比），
+用于验证是否有 assertion 在 23.1.7 上就抓到该不一致。
+
+## 4.11 完整对照矩阵（全部在本机实跑，非 godbolt）
+
+`findings/lambda-alias/` 下 7 个用例 × 5 个编译器（4 个 clang + GCC 16.2）：
+
+| 用例 | C13 | C16 | C17 | **C23.1.7** | GCC16 | 判读 |
+|---|---|---|---|---|---|---|
+| `01-works` | 0 | 0 | 0 | 0 | 0 | 对照：一切正常 |
+| `02-divergence-tmpl-alias-spec` | 1 | 1 | 1 | **1** | 0 | 函数模板特化被拒 |
+| `03-is-same-fails` | 1 | 1 | 1 | **1** | 0 | 同一特化 is_same 为 false |
+| `04-nontmpl-alias-ok` | 0 | 0 | 0 | 0 | 0 | 非模板别名没事 |
+| `05-class-template-ok` | 0 | 0 | 0 | 0 | 0 | 类模板特化没事 |
+| `06-silently-dropped` | 1 | 1 | 1 | **1** | 0 | 定义与调用同写一处却不匹配 |
+| `07-dup-definitions-accepted` | **0** | **0** | **0** | **0** | 1 | clang 接受重复定义，GCC 正确报错 |
+
+**这是最强的证据形式**：clang 一侧 13→23.1.7 四个版本逐格相同，GCC 一侧除 07 外全绿，
+且 07 恰恰是 GCC 报错、clang 放行的那一格。
+**两个编译器不可能都对**——07 行就是矛盾的落点。
+
+每个格子都是本机真实进程的退出码，不是 godbolt 的转述。
+
+## 4.6 收敛结论
 
 失败只在「**模板别名** + **指向 lambda 闭包类型**」这一组合。三个条件缺一不可：
 
