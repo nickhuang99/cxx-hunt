@@ -1,0 +1,26 @@
+# tools/matrix/cases.list — 矩阵用例清单
+#
+# 每行：<case-id> <仓库相对路径>
+# 以 # 开头或空行忽略。case-id 用于诊断文件名与 TSV 行，不含空格与斜杠。
+# 选例原则：每个用例必须能在三点上给出"可解释"的结果——
+# 要么是已知答案校准点，要么是一个真实的历史 PR 复现，要么是应当全绿的对照。
+
+# --- 已知答案校准点（A3 用；rc 由 devdoc/clang-matrix-recipe.md 记录）----------
+p99505          cases/orig/p99505_mem_decltype.C
+h3mtxt-opv      cases/openpr/h3mtxt_opv.C
+
+# --- 真实历史 PR 复现（cxx-hunt 已有语料）--------------------------------------
+p99505-pr       cases/openpr/p99505.C
+p102624         cases/orig/p102624.C
+p102728         cases/openpr/p102728.C
+p104358         cases/openpr/p104358.C
+p102235         cases/openpr/p102235.C
+p91262          cases/openpr/p91262.C
+
+# --- 应当全绿的对照（三者都应 ok；任何一个非零就是回归信号）-------------------
+ctl-hello       cases/matrix/ctl_hello.C
+ctl-variant     cases/matrix/ctl_variant.C
+ctl-consteval   cases/matrix/ctl_consteval.C
+
+# --- 应当全红但一致（正常拒绝，rc 应当都是 1 或 4 以外的"拒绝"类）---------------
+neg-illegal     cases/matrix/neg_illegal.C
