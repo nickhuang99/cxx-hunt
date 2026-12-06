@@ -343,27 +343,24 @@ tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
 | `cases/orig/p99505_mem_decltype.C` = `[] (decltype([]{})) {} ();` | 拒绝 | lambda 出现在求值上下文之外的 `decltype` 内 |
 | `cases/openpr/h3mtxt_opv.C` | 拒绝 | 类作用域 `consteval` 静态成员模板在定义之前被别名模板调用 |
 
-**实测**（`tools/matrix.sh -c <4 例清单> -C clang13,clang14`，输出落
-`/home/nick/.gopi/sessions/01a2484c-dcad-775e-ac07-d9c7dc12728a/matrix-baseline/matrix.tsv`）：
+**收口实测（2026-12-07，五列一致）**：`tools/matrix.sh -c <2 例清单> -m fsyntax
+-s c++20 -C clang13,clang14,clang15,clang16,clang17`，从 `/` 任意 cwd 运行；
+TSV 证据 `/home/nick/.gopi/sessions/01a248d0-aff1-7607-b40a-3e72bbad1f57/runner-final/matrix.tsv`，
+0 个分歧，五列 rc/category 全一致（均 `1 / error`）：
 
-| 用例 | 期望 | clang13 | clang14（系统包 14.0.0） |
-|---|---|---|---|
-| `p99505` | 拒绝 | 1 / error | 1 / error |
-| `h3mtxt-opv` | 拒绝 | 1 / error | 1 / error |
-| `ctl_hello` | ok | 0 / ok | 0 / ok |
-| `neg_illegal` | 拒绝 | 1 / error | 1 / error |
+| 用例 | 期望 | clang13 (13.0.1) | clang14 (14.0.6) | clang15 (15.0.7) | clang16 (16.0.6) | clang17 (17.0.6) |
+|---|---|---|---|---|---|---|
+| `p99505` | 拒绝 | 1 / error | 1 / error | 1 / error | 1 / error | 1 / error |
+| `h3mtxt-opv` | 拒绝 | 1 / error | 1 / error | 1 / error | 1 / error | 1 / error |
 
-诊断原文（`matrix-baseline/diag/*.err`，未截断）：
+诊断原文（`runner-final/diag/*.diag`，五列逐字同签名，未截断）：
 
 - `p99505`：`error: no matching function for call to object of type '(lambda at ...:2:3)'`
 - `h3mtxt-opv`：`error: non-type template argument is not a constant expression`（第 33 行，
   `std::conditional_t<isInline<T>(), ...>`）
 
-两条对照（`ctl_hello` 必须 ok、`neg_illegal` 必须非零）都如期，
-说明 runner 的 rc 直取与分类没有把 ok 当 error 或反之。
-
-**未测**：clang 15/16/17 三列——四个新 install 尚未生成。
-号码回填由收口子任务做。
+五列 rc=1 干净拒绝（非 env-broken/ICE），与 13→14 的历史结论一致并扩展到 15/16/17；
+号码回填已完成，无遗留占位符。
 
 ---
 
