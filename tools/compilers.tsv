@@ -1,6 +1,6 @@
-# tools/compilers.tsv — 本机 C++ 编译器注册表（全部字段实测，2026-12-06 HP/Ubuntu 22.04）
+# tools/compilers.tsv — 本机 C++ 编译器注册表（全部字段实测，2026-12-07 HP/Ubuntu 22.04）
 #
-# 这是 zoo.sh 的唯一数据源。新增版本 = 加一行数据，不改任何代码。
+# 这是 zoo.sh 的唯一数据源（tools/matrix.sh 是它的薄 wrapper）。新增版本 = 加一行数据，不改任何代码。
 # 字段以 TAB 分隔；以 # 开头或空行忽略。列顺序：
 #   1 name          全矩阵唯一短名（稳定，不用作版本判据）
 #   2 path          C++ 驱动绝对路径（绝对路径 + 完整版本串共同确定身份）
@@ -20,8 +20,24 @@
 #                   注意 gcc 接受 c++23 拼写而本机 clang 只接受 c++2b —— 别名按此表区分。
 #  10 notes         身份/来源/坑说明
 #
+# ---- clang 五版本矩阵（13/14/15/16/17）-------------------------------------
+# 本注册表的 clang 规范集恰好是 13 / 14 / 15 / 16 / 17 五个版本，全部写绝对路径：
+#   clang13 = /usr/local/bin/clang-13                         （系统包，13.0.1，本矩阵不重建）
+#   clang14 = /mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++  （源码，14.0.6）
+#   clang15 = /mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++  （源码，15.0.7）
+#   clang16 = /mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++  （源码，16.0.6）
+#   clang17 = /mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++  （源码，17.0.6）
+# install prefix 根 = /mnt/sda1/gccdev/clangdev/install/ ，每个源码版本一个子目录。
+# 分区理由：/mnt/sda1 为独立 237 G 分区（实测 47 G 已用 / 179 G 可用 / 21%），
+#   单版本源码 1.4-1.8 G + build 峰值 10-15 G + install 2.4-2.8 G；
+#   四版本源码构建合计需 >40 G，根分区放不下，故全部落在 /mnt/sda1（nick:nick 可写，免 sudo）。
+# 构建编译器：14.0.6 用系统 g++-11.4.0；15/16/17 用自建 GCC 16.2.0
+#   （/mnt/sda1/gccdev/install/bin/g++，构建期需 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64）。
+# 运行期实测：五条 clang++ 在 env -u LD_LIBRARY_PATH 下 --version 与 -fsyntax-only 均正常，
+#   ldd 显示链接系统 /lib/x86_64-linux-gnu/libstdc++.so.6，故 clang 条目不注入 LD_LIBRARY_PATH；
+#   GCC16.2 构建产物的运行期库路径约束只对直接调用 gcc16 驱动本身成立，clang 驱动不继承。
 # 去重说明：/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++ 是指向
-# /usr/local/bin/clang-13 的软链（readlink -f 实测），不单列，否则矩阵多一列假分歧。
+#   /usr/local/bin/clang-13 的软链（readlink -f 实测），不单列，避免多一列假分歧。
 #
 name	path	triple	default_std	max_std	cxx_frontend	extra_env	extra_flags	std_accepted	notes
 gcc7	/usr/bin/gcc-7	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 7.5.0 仅 C 前端；cc1plus 不存在（仅 /usr/lib/gcc/x86_64-linux-gnu/11/cc1plus）
@@ -29,7 +45,8 @@ gcc9	/usr/bin/gcc-9	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 9.5.0 仅 C 前�
 gcc11	/usr/bin/g++-11	x86_64-linux-gnu	201703L	c++23	present	-	-	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++23,c++2b	gcc 11.4.0 系统包（Ubuntu 11.4.0-1ubuntu1~22.04.3）
 gcc12	/usr/bin/gcc-12	x86_64-linux-gnu	NONE	NONE	absent	-	-	-	gcc 12.3.0 仅 C 前端；-std=c++23 -fsyntax-only /dev/null 会假成功，真实 TU 死于 cc1plus
 gcc16	/mnt/sda1/gccdev/install/bin/g++	x86_64-pc-linux-gnu	202002L	c++26	present	LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64	-	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++23,c++2b,c++26,c++2c	gcc 16.2.0 源码构建；裸跑报 GLIBCXX_3.4.32 not found，运行期库路径注入子进程
-clang12	/usr/local/bin/clang-12	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 12.0.1（/usr/local/bin，无断言）；头文件缺 libstdc++-12-dev 故显式指 c++/11
-clang13	/usr/local/bin/clang-13	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 13.0.1 commit 75e33f71c2dae584b13a7d1186ae0a038ba98838；已知 ICE 校准点
-clang14sys	/usr/local/bin/clang-14	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 14.0.0 系统包 commit 69ba522c58d0cf43097a08087b1b31d6edb46706（与源码 14.0.6 不同）
-clang14src	/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 14.0.6 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e（对称性对照系统 14.0.0）
+clang13	/usr/local/bin/clang-13	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 13.0.1 系统包 commit 75e33f71c2dae584b13a7d1186ae0a038ba98838；install 下 clang-13 是指向本路径的软链；头文件缺 libstdc++-12-dev 故显式指 c++/11
+clang14	/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 14.0.6 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e；构建编译器 g++-11.4.0；install 2026-12-06
+clang15	/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++	x86_64-unknown-linux-gnu	201402L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 15.0.7 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e；构建编译器 GCC 16.2.0（-include cstdint）；install 2026-12-06
+clang16	/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++	x86_64-unknown-linux-gnu	201703L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 16.0.6 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e；构建编译器 GCC 16.2.0（-include cstdint）；install 2026-12-06
+clang17	/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++	x86_64-unknown-linux-gnu	201703L	c++2b	present	-	-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11	c++98,c++03,c++11,c++0x,c++14,c++1y,c++17,c++1z,c++20,c++2a,c++2b	clang 17.0.6 源码构建 commit 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e；构建编译器 GCC 16.2.0（-include cstdint）；install 2026-12-07
