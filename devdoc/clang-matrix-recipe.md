@@ -131,7 +131,7 @@ ninja -C /mnt/sda1/gccdev/clangdev/build/clang-14.0.6 -j 8 clang
 | 构建墙钟 | **见下方如实说明** | `date +%s.%N` 前后差 + `/usr/bin/time -v` |
 | 峰值 RSS（**全部并行进程合计**） | **8,313,972 kB ≈ 7.93 GB** | 2 s 采样 `ps -eo rss,args` 对所有 `clang-14.0.6|cc1plus|ld.gold|ninja` 求和取峰值 |
 | 峰值 RSS（**单个进程最大**） | **1,780,592 kB ≈ 1.70 GB** | 同上采样，取单个 `cc1plus/ld.gold/clang` 最大值 |
-| build 目录体积（1803/2208 步处） | 587 MB | `du -sh` |
+| build 目录体积（1803/2208 步处 / 1958/2208 步处） | 587 MB / 705 MB | `du -sh` |
 
 **如实说明**：本 session 的 60 分钟预算不够一次把 build+install+check-clang 跑完
 （实测：`configure` 23 s，build 到 1803/2208 步已耗 43 分钟，`check-clang` 还要
@@ -354,7 +354,9 @@ tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
    `clang14-sys`；`clang14` 专指源码构建的 **14.0.6**。两份文档的表格已同步。
 3. clang 14.0.6 的 build 实测数字：目标 **2208** 步（`ninja -n clang`），
    43 min 时 1803/2208；**合计峰值 RSS 8,313,972 kB（7.93 GB）vs 单进程峰值
-   1,780,592 kB（1.70 GB）**；build 目录 587 MB。
+   1,780,592 kB（1.70 GB）**；build 目录 587 MB@1803 步、705 MB@1958 步。
+   收尾复核（t+52 s 前）：`[1958/2208] Building CXX obj.clangFrontend`，`.ninja_log`
+   2390 行；进度序列 1803@43min → 1877 → 1958，即 -j8 约 3.5 步/min。
 4. 长构建四条工程坑（§4）：120 s 无输出安全网会杀整组、job 随 session 死、
    `systemd-run --user` 可脱离（实测 active）、RSS 必须分合计/单进程。
 
