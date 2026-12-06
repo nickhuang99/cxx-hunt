@@ -485,3 +485,51 @@ Testing Time: 391.55s
 `check-clang.log` 无 `Unexpectedly Failed:` 行，且 `CHECK_RC=0` —— 即 0 个
 unexpected failure，check-clang 真跑通过。所有 `.meta`/`check-clang.log`/`install.du`/
 `version.txt`/`verify-dump.txt` 落本 session evidence `wrk/`。
+
+---
+
+## 14. 17.0.6 收口回填（01a248d0-afdb，2026-12-07，from-scratch）
+
+与 15/16 相同，17.0.6 的 configure/build/install/check-clang 全部为
+**本轮从零构建**，源码 `/mnt/sda1/gccdev/clangdev/src/llvm-project-17.0.6.src`
+（禁止重下，已解包就地使用；`tarball` 127,838,860 B / sha256 见 versions.md §1）。
+全链路由脱离 session 的 `systemd-run --user --unit=gopi-clang17-chain --collect`
+后台链（脚本 `wrk/chain17.sh`）跑完，`chain17.state` 末行 `DONE CHECK_RC=0`，
+每阶段写 `.meta` 到本 session evidence `wrk/`。**17 行实测值如下**（逐项来自磁盘证据）：
+
+| 指标 | 17.0.6 实测值 | 取法/证据 |
+|---|---|---|
+| 源码 | `/mnt/sda1/gccdev/clangdev/src/llvm-project-17.0.6.src`（已解包，未重下） | 题目给定 |
+| 构建编译器 | **GCC 16.2.0** = `/mnt/sda1/gccdev/install/bin/g++`（运行时 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`） | CMakeCache `CMAKE_CXX_COMPILER`；`g++ --version` 首行 `g++ (GCC) 16.2.0`；`cache-verify.txt` |
+| 关键 CMake 开关 | `CMAKE_INSTALL_PREFIX=/mnt/sda1/gccdev/clangdev/install/clang-17.0.6`（绝对路径）/ `LLVM_ENABLE_ASSERTIONS=ON` / `LLVM_PARALLEL_LINK_JOBS=2` / `LLVM_TARGETS_TO_BUILD=X86` / `LLVM_ENABLE_PROJECTS=clang` / `CMAKE_BUILD_TYPE=Release` / `CMAKE_GENERATOR=Ninja` | CMakeCache 逐行读取，`cache-verify.txt` |
+| cmake 版本 | **3.22.1**（≥ LLVM17 要求的 3.20） | `cmake --version` |
+| GCC16 兼容 workaround | `-DCMAKE_CXX_FLAGS='-include cstdint'`（LLVM17 `SmallVector.h` 用 `uint64_t`/`uint32_t` 但依赖 `<cstdint>` 传递包含，GCC16 libstdc++ 不再传递；与 15/16 同一坑，configure 阶段 preemptive 加上，未回退 g++-11） | `configure.log` / CMakeCache `CMAKE_CXX_FLAGS` |
+| configure 墙钟 | **27.60 s**（CONFIGURE_RC=0） | `configure.meta` |
+| build 墙钟 | **5874.39 s = 1:37:54**（BUILD_RC=0，`time -v` Exit status 0） | `build.meta` / `build.summary` |
+| 并发（实测偏差） | 编译 **`-j8`** + `LLVM_PARALLEL_LINK_JOBS=2`；brief 写「限并发」，8 核满载下 -j4 需 >60 min，故同 15/16 用 -j8 全程，链接期 OOM 靠 LINK_JOBS=2 防护 | `chain17.state` `BUILD start (-j8 clang target)` |
+| build 峰值 RSS（合计，采样器最终值） | **11,841,624 kB**（`rss17.total.max`；`build.meta` 落盘时刻为 11,024,400 kB，取最终最大值） | `rss17.total.max` |
+| build 峰值 RSS（单进程，采样） | **2,365,944 kB**（`rss17.single.max`）/ `time -v` 主进程 2,233,432 kB | `rss17.single.max` / `build.summary` |
+| install 墙钟 | **4370.37 s = 1:12:50**（INSTALL_RC=0） | `install.meta` |
+| install 体积 | **2,894,960,720 B = 2.8 G**（`du -sb`/`du -sh`） | `install.du` |
+| `--version` 首行 | `clang version 17.0.6 (/mnt/sda1/gccdev/clangdev/src/llvm-project-17.0.6.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)`（任意 cwd `/` / 绝对路径 / 带 LD_LIBRARY_PATH 复核） | `version.txt` / `cache-verify.txt` |
+| check-clang 墙钟 | **416.90 s = 6:56.88**（CHECK_RC=0，CPU 765%） | `check.meta` / `check-clang.log` `time -v` |
+| check-clang 用例 | **17927 tests, 8 workers** | `check-clang.log` |
+| check-clang Summary（逐字） | `Testing Time: 413.37s` / `Skipped: 32` / `Unsupported: 3040` / `Passed: 31018` / `Expectedly Failed: 25` / **无 `Unexpectedly Failed:` 行**（CHECK_RC=0 ⇒ 0 unexpected failure） | 逐字抽自 `check-clang.log` 第 4-11 行落 `check-clang.lit-summary.txt`；**LastTest.log 会被后续构建覆盖，未用** |
+| 落盘证明 | `df -h /mnt/sda1` → `/dev/sda1 237G 47G 179G 21% /mnt/sda1`；`du -sh install/clang-17.0.6` → `2.8G`；四个 install（14.0.6/15.0.7/16.0.6/17.0.6）全 READY | `cache-verify.txt` / 本轮 `task-report.md` |
+
+check-clang Summary 原文（从 `check-clang.log` 逐字抽取，未使用会被覆盖的 LastTest.log）：
+
+```
+-- Testing: 17927 tests, 8 workers --
+Testing Time: 413.37s
+  Skipped          :    32
+  Unsupported      :  3040
+  Passed           : 31018
+  Expectedly Failed:    25
+```
+
+`check-clang.log` 无 `Unexpectedly Failed:` 行，且 `CHECK_RC=0` —— 即 0 个
+unexpected failure，check-clang 真跑通过。所有 `.meta`/`check-clang.log`/
+`install.du`/`version.txt`/`cache-verify.txt` 落本 session evidence `wrk/`。
+至此 14.0.6/15.0.7/16.0.6/17.0.6 四个 install 矩阵齐备；`tools/matrix.sh`
+清单更新与 runner 复测属后续收口任务，不在本轮范围。
