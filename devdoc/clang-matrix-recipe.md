@@ -356,7 +356,9 @@ tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
    43 min 时 1803/2208；**合计峰值 RSS 8,313,972 kB（7.93 GB）vs 单进程峰值
    1,780,592 kB（1.70 GB）**；build 目录 587 MB@1803 步、705 MB@1958 步。
    收尾复核（t+52 s 前）：`[1958/2208] Building CXX obj.clangFrontend`，`.ninja_log`
-   2390 行；进度序列 1803@43min → 1877 → 1958，即 -j8 约 3.5 步/min。
+   2390 行；进度序列 1803@43min → 1877 → 1958 → **1968@54min**（build 目录 706 MB，
+   `du -sh build/clang-14.0.6` 实测），即 -j8 全程约 3.5 步/min，2208 步预计 ~60 min
+   纯 build 时间（本机 8 核）。
 4. 长构建四条工程坑（§4）：120 s 无输出安全网会杀整组、job 随 session 死、
    `systemd-run --user` 可脱离（实测 active）、RSS 必须分合计/单进程。
 
