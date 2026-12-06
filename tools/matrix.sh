@@ -1,6 +1,14 @@
 #!/bin/bash
 # tools/matrix.sh — 兼容包装层（薄 wrapper）
 #
+# 编译器注册表在 tools/compilers.tsv（本 wrapper 与 zoo.sh 共用唯一数据源）。
+# clang 规范集 = 13/14/15/16/17 五个版本，注册表写绝对路径、不依赖 PATH/cwd：
+#   clang13 = /usr/local/bin/clang-13 （系统包 13.0.1）
+#   clang14..17 = /mnt/sda1/gccdev/clangdev/install/clang-<ver>/bin/clang++ （源码构建）
+# install 根 = /mnt/sda1/gccdev/clangdev/install/ —— 独立 237 G 分区（47 G 用/179 G 可用，21%），
+# 单版本源码 1.4-1.8 G + build 峰值 >10 G + install 2.4-2.8 G，四版本合计 >40 G 放不进根分区。
+# 详见 devdoc/clang-matrix-versions.md 与 tools/compilers.tsv 头部注释。
+#
 # 历史的 matrix.sh 是 clang 矩阵底座 runner。统一 runner 已经搬到 tools/zoo.sh
 # （注册表从内联文本升级为 tools/compilers.tsv，新增结果分类/分歧标注/基线回归）。
 # 为避免并排维护两套 runner，本文件只做参数翻译后 exec 到 zoo.sh：
@@ -29,7 +37,7 @@ OUT_DIR=""
 STD=""
 LIST=0
 
-usage() { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 
 while getopts "c:m:C:t:o:s:lh" opt; do
   case $opt in
