@@ -38,28 +38,71 @@ evaluated in the same declaration. Per [temp.alias]/2 the associated type is
 obtained by substituting the template-arguments into the defining-type-id —
 same arguments, same substitution, so the same type.
 
-Measured: GCC 13.1 / 14.1 / 16.1 all pass the assertion.
-clang 13.0.1 / 14.0.0 / 16.0.0 / 17.0.1 / 18.1.0 / 19.1.0 / 20.1.0 all fail it.
+Measured: GCC 13.1 / 14.1 / 15.1 / 16.1 all pass the assertion.
+clang 13.0.1 / 14.0.0 / 15.0.0 / 16.0.0 / 17.0.1 / 18.1.0 / 19.1.0 / 20.1.0 /
+21.1.0 / 22.1.0 / 23.1.0 **and trunk** all fail it. Checked as of today; the
+assertions builds (`clang-*-assert`) fail it identically, so this is not a
+debug-only artefact and it is not fixed. I also searched llvm-project for a PR
+touching it and found none.
 
-### The downstream symptom: specialization on that alias is rejected
+### The downstream symptom is worse than a rejected specialization: a definition
+clang accepted is silently not emitted
 
 ```cpp
 template<int N> using LN = decltype([](int x){ return x + N; });
-template<class T> void f(T) {}
-template<> void f<LN<1>>(LN<1>) {}
+int g(LN<1> a) { return 42; }     // accepted
+int main(){ return g(LN<1>{}); }  // same spelling
 ```
 
-[godbolt, clang 16](https://godbolt.org/z/hcPWbzcKM) → rejected; GCC accepts.
+[godbolt, trunk](https://godbolt.org/z/8eMP47bsc)
 
 ```
-error: no function template matches function template specialization 'f'
-note: candidate template ignored: could not match
-      'void ((lambda at 1:37))' against 'void (LN<1>)'
-      (aka 'void ((lambda at 1:37))')
+error: no matching function for call to 'g'
 ```
 
-The note is the interesting part: clang prints the same type on both sides of
-"could not match" and refuses anyway.
+And compiling the definition alone succeeds **with no diagnostic at all**, while
+the object file contains no `g`:
+
+```
+$ clang++ -std=c++20 -c -o m.o m.cxx    # exit 0, silent
+$ nm -C m.o | grep g                    # nothing
+$ clang++ -std=c++20 -S -emit-llvm m.cxx && grep -c '^define' m.ll
+0
+```
+
+So `TL<1>` is treated as one type when the definition is parsed and a different
+one at the call. The function body simply disappears.
+
+### Two definitions of the "same" signature are accepted
+
+```cpp
+template<int N> using LN = decltype([](int x){ return x + N; });
+int g(LN<1>) { return 1; }
+int g(LN<1>) { return 2; }
+```
+
+GCC: `error: redefinition of 'int g(LN<1>)'`. clang: accepted.
+[godbolt, trunk](https://godbolt.org/z/zY5qdf1sY)
+
+The two behaviours cannot both be coherent: if the types differ, accepting two
+definitions is fine but then the loss above is unexplained; if they are the
+same, `is_same` must be true and the second definition must be an error. clang
+takes both positions at once.
+
+### AST evidence, for whoever fixes it
+
+`-Xclang -ast-dump` prints both declarations with the **same** underlying type:
+
+```
+|-VarDecl ... a 'LN<1>':'(lambda at ast.cxx:1:37)'
+`-VarDecl ... b 'LN<1>':'(lambda at ast.cxx:1:37)'
+```
+
+Same printed name, `is_same` false — so the inconsistency is in canonical-type
+identity (profile/uniquing) for a closure type produced by substituting an alias
+template's defining-type-id, not in anything syntactic. I checked
+`SemaTemplate.cpp` on main and found no aliasing-specific handling there, and
+found no upstream PR for it. That is my inference, not a bisect.
 
 ### Bisected: which ingredient makes it fail
 

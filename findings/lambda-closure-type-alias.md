@@ -108,10 +108,22 @@ static_assert(std::is_same_v<LN<1>, LN<1>>, "alias-template specializations diff
 
 | 编译器 | 结果 |
 |---|---|
-| GCC 13.1 / 14.1 / 16.1 | **rc=0**（断言成立） |
-| clang 13.0.1 / 14.0.0 / 16.0.0 / 17.0.1 / 18.1.0 / 19.1.0 / 20.1.0 | **rc=1（断言失败）** |
+| GCC 13.1 / 14.1 / 15.1 / 16.1 | **rc=0**（断言成立） |
+| clang 13.0.1 → **23.1.0**（12 个版本）+ **trunk** | **rc=1（断言失败）** |
 
-godbolt：https://godbolt.org/z/hf447M185
+**截至 clang 23.1.0 与 trunk（含带 assertions 的构建），此问题仍未修复。**
+
+完整版本列表（全部实测 rc=1）：
+`13.0.1 · 14.0.0 · 15.0.0 · 16.0.0 · 17.0.1 · 18.1.0 · 19.1.0 · 20.1.0 · 21.1.0 · 22.1.0 · 23.1.0 · trunk`
+另测 `clang211assert` / `clang221assert` / `clang231assert`（assertions 构建）同样 rc=1
+——**说明这不是「debug 构建才暴露」的断言不一致，而是 release 与 debug 一致地判 false。**
+
+godbolt（clang trunk）：https://godbolt.org/z/fdYvvY8fa
+godbolt（clang 16）：https://godbolt.org/z/hf447M185
+
+**上游检索结果**：llvm-project 内没有任何 PR 触及此问题
+（`alias+template+lambda+is_same is:pr` 命中 9 条，逐一核对均为无关；
+`CWG2794 is:pr` → 0 条）。故这不是「已修但未发布」。
 
 clang 的完整输出：
 
@@ -159,13 +171,63 @@ template<> void f<L>(L) {}
 clang 13–20 与 GCC 13/14/16 **全部 rc=0**。
 godbolt：https://godbolt.org/z/Ezj9r45hc
 
-### 4.4 收敛结论
+### 4.4 最严重的后果：函数定义被静默丢弃
+
+`is_same` 为 false 不只是「类型比较失败」，它让**同一个函数定义既存在又不可调用**。
+
+```cpp
+template<int N> using LN = decltype([](int x){ return x + N; });
+int g(LN<1> a) { return 42; }     // 定义在此
+int main(){ return g(LN<1>{}); }  // 调用同一写法
+```
+
+clang 13 实测：
+
+```
+error: no matching function for call to 'g'
+```
+
+而 `-c` 编译通过、**不报任何警告**，生成的 `.o` 里 `g` 一个符号都没有：
+
+```console
+$ clang++ -std=c++20 -c -o mech3.o mech3.cxx   # rc=0，无输出
+$ nm -C mech3.o | grep g                        # 空
+$ clang++ -std=c++20 -S -emit-llvm mech3.cxx && grep -c '^define' mech3.ll
+0
+```
+
+**定义被接受的类型写出来，调用时却按不相等的类型不匹配，函数体整个消失。**
+这不是 rejects-valid 的「拒绝」——它是**接受了一个用户写下的函数，然后静默不生成它**。
+
+godbolt（clang trunk）：https://godbolt.org/z/8eMP47bsc
+
+### 4.5 同一类型的两个定义可以共存（GCC 报重定义，clang 不报）
+
+```cpp
+template<int N> using LN = decltype([](int x){ return x + N; });
+int g(LN<1>) { return 1; }
+int g(LN<1>) { return 2; }
+```
+
+| 编译器 | 结果 |
+|---|---|
+| GCC 16.2 | `error: redefinition of 'int g(LN<1>)'`（正确：同一类型就是重定义） |
+| clang 13 | **rc=0，接受** |
+
+godbolt（clang trunk）：https://godbolt.org/z/zY5qdf1sY
+
+**两者必有一错**，且不能同时自洽：若两个 `LN<1>` 是不同类型，clang 接受两个定义是对的、
+但 `is_same` 就该是 false（它确实是 false）——可那样 4.4 的「定义与调用同写一处却不匹配」
+仍无法解释；若它们是同一类型，`is_same` 就该是 true，而两个定义就该像 GCC 那样报重定义。
+clang 的姿态在两处互相矛盾。
+
+### 4.6 收敛结论
 
 失败只在「**模板别名** + **指向 lambda 闭包类型**」这一组合。三个条件缺一不可：
 
 1. 别名必须是**模板**别名（非模板别名没事 → 4.3）
 2. 别名体必须展开成**闭包类型**（否则没事）
-3. 必须是**函数模板**的特化（用**类**模板特化时 clang rc=0，实测）
+3. 必须是**函数模板**的特化，或函数签名中该类型出现两次（用**类**模板特化时 clang rc=0，实测）
 
 第 3 条是实测出来的反直觉点：
 
@@ -175,7 +237,24 @@ template<class T> struct S {};
 template<> struct S<LN<1>> {};        // clang rc=0 ✅
 ```
 
-⇒ 限缩在「模板别名 + 闭包类型 + **函数模板**特化」。
+⇒ 限缩在「模板别名 + 闭包类型 + **函数**语境」。
+
+### 4.7 机制（AST 实测）
+
+clang 的 AST dump 显示，两个 `LN<1>` 的底层类型其实**指向同一个 lambda 位置**：
+
+```
+|-VarDecl ... a 'LN<1>':'(lambda at ast.cxx:1:37)'
+`-VarDecl ... b 'LN<1>':'(lambda at ast.cxx:1:37)'
+```
+
+打印出来的名字相同，`is_same` 却为 false —— 说明不一致发生在**类型身份（profile /
+uniquing）**层面，而非语法层面：两次代入 `defining-type-id` 各自重建了一个闭包类型，
+它们在 canonical type 比较时不等，但 dump 时都回落到同一处源码位置。
+
+**这是推断，未做 bisect**：我核对了 clang `main` 的 `SemaTemplate.cpp`，未找到针对
+别名模板 × lambda 的类型同一化处理；上游也无相关 PR。根因确认需在 `ASTContext` 的
+profile 路径上做 instrumented 构建，超出目前可做的范围。
 
 ---
 
