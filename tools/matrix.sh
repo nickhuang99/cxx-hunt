@@ -23,7 +23,9 @@
 #   tools/matrix.sh -o /path/outdir         # 诊断落盘目录（默认 $GOPI_MATRIX_OUT 或 mktemp）
 #   tools/matrix.sh -l                      # 列出注册的编译器并退出
 #
-# 退出码：0 = 矩阵跑完（无论各格 rc 为何）；2 = 用法/环境错误；3 = 有用例文件缺失。
+# 退出码：0 = 矩阵跑完（无论各格 rc 为何）；2 = 用法/环境错误；3 = 有用例文件缺失；
+#         4 = 有编译器 install 未就绪（注册表第 6 字段标了源码版本但二进制不存在）——
+#             这是显式失败，不是静默跳过：格子留 '-'，并打印补齐命令。
 
 set -u
 set -o pipefail
@@ -39,15 +41,24 @@ STD=c++20
 ONLY=""
 
 # ---------------------------------------------------------------- 编译器注册表
-# 字段：id|显示名|二进制|额外环境|额外参数
+# 字段：id|显示名|二进制|额外环境|额外参数|源码版本
+#   第 6 字段「源码版本」为空 = 系统/预装包（install 未就绪时只说路径不存在）；
+#   非空 = 本矩阵从源码构建的版本号，install 未就绪时打印**显式报错**
+#   并给出补齐命令 tools/clang-build.sh <版本>，绝不静默跳过（见 exit 4）。
 # 新增版本只需加一行 —— 这是整个矩阵唯一需要改的地方。
 REGISTRY=$(cat <<'EOF'
-gcc11|g++-11 11.4.0|/usr/bin/g++-11||
-gcc16|g++ 16.2.0 (/mnt/sda1/gccdev)|/mnt/sda1/gccdev/install/bin/g++|LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64|
-clang13|clang++ 13.0.1|/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11
-clang14|clang++ 14.0.0|/usr/local/bin/clang-14||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11
+gcc11|g++-11 11.4.0|/usr/bin/g++-11|||
+gcc16|g++ 16.2.0 (/mnt/sda1/gccdev)|/mnt/sda1/gccdev/install/bin/g++|LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64||
+clang13|clang++ 13.0.1 (/mnt/sda1/gccdev/clangdev)|/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|
+clang14|clang++ 14.0.6 (源码构建)|/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|14.0.6
+clang15|clang++ 15.0.7 (源码构建)|/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|15.0.7
+clang16|clang++ 16.0.6 (源码构建)|/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|16.0.6
+clang17|clang++ 17.0.6 (源码构建)|/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|17.0.6
+clang14-sys|clang++ 14.0.0 (系统包 /usr/local/bin)|/usr/local/bin/clang-14||-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11|
 EOF
 )
+# 第 6 字段缺省时补空，统一成 6 列，下游 read 才不会把参数吃进错位字段
+REGISTRY=$(echo "$REGISTRY" | awk -F'|' 'BEGIN{OFS="|"} {while (NF<6) $(NF+1)=""; print}')
 
 usage() { sed -n '2,32p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 
@@ -59,7 +70,7 @@ while getopts "c:m:C:t:o:ls:h" opt; do
     t) TIMEOUT=$OPTARG ;;
     o) OUT_DIR=$OPTARG ;;
     s) STD=$OPTARG ;;
-    l) echo "$REGISTRY" | awk -F'|' '{printf "%-9s %-32s %s\n", $1, $2, $3}'; exit 0 ;;
+    l) echo "$REGISTRY" | awk -F'|' '{printf "%-11s %-40s %-58s %s\n", $1, $2, $3, ($6=="" ? "ready(外部)" : ($3 ~ /./ && system("test -x \"" $3 "\"")==0 ? "READY" : "MISSING(源码 " $6 " 未 install)"))}'; exit 0 ;;
     *) usage ;;
   esac
 done
@@ -119,13 +130,15 @@ mapfile -t CASE_LINES < <(grep -vE '^[[:space:]]*(#|$)' "$CASES_FILE")
 echo "=== matrix run $(date -Is)"
 echo "    repo      : $REPO_DIR"
 echo "    cases     : ${#CASE_LINES[@]} (from $CASES_FILE)"
-echo "    mode      : $MODE${MODE/full/ (-c, 完整编译)}, std=$STD, timeout=${TIMEOUT}s"
+if [ "$MODE" = full ]; then modedesc="full (-c, 完整编译)"; else modedesc="fsyntax (-fsyntax-only)"; fi
+echo "    mode      : $modedesc, std=$STD, timeout=${TIMEOUT}s"
 echo "    output    : $OUT_DIR"
 echo
 
 printf 'case\tcompiler\trc\tcategory\n' | tee "$TSV"
 
 missing=0
+notready=0
 for line in "${CASE_LINES[@]}"; do
   read -r case_id relpath <<< "$line"
   case_abs="$relpath"
@@ -136,11 +149,18 @@ for line in "${CASE_LINES[@]}"; do
     continue
   fi
 
-  while IFS='|' read -r cid cname bin cenv cargs; do
+  while IFS='|' read -r cid cname bin cenv cargs cver; do
     [ -z "$cid" ] && continue
     selected "$cid" || continue
     if [ ! -x "$bin" ]; then
-      echo "matrix: 编译器 $cid 不可执行：$bin" >&2
+      if [ -n "$cver" ]; then
+        echo "matrix: [未就绪] 编译器 $cid = 源码 clang $cver，install 不存在：$bin" >&2
+        echo "matrix:           补齐命令：tools/clang-build.sh $cver   （或 --until build 分次执行）" >&2
+        notready=$((notready+1))
+      else
+        echo "matrix: 编译器 $cid 不可执行：$bin" >&2
+        missing=$((missing+1))
+      fi
       continue
     fi
 
@@ -202,4 +222,9 @@ awk -F'\t' '
 echo
 echo "=== 结果文件：$TSV"
 [ "$missing" -eq 0 ] || { echo "matrix: $missing 个用例缺失" >&2; exit 3; }
+if [ "$notready" -gt 0 ]; then
+  echo "matrix: $notready 个编译器 install 未就绪（已显式报错跳过，未计入矩阵）" >&2
+  echo "         它们的格子在上表里显示为 '-'；补齐后重跑即可，不要误读成 ok/error。" >&2
+  exit 4
+fi
 exit 0
