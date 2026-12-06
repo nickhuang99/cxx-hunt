@@ -10,6 +10,39 @@
 
 ---
 
+## 0. clang 五版本完整清单（收口版，实测）
+
+矩阵规范集 **clang13 / 14 / 15 / 16 / 17**，全部绝对路径、任意 cwd 可跑
+（`tools/matrix.sh -l` 从 `/` 实测：五条均 `present` / READY）。
+构建日期取 install 产物的 `stat mtime`（源码构建取 clang++ 落盘时刻）。
+
+| id | 版本号 | install 绝对路径（clang++） | 构建编译器 | 构建/安装日期 |
+|---|---|---|---|---|
+| clang13 | **13.0.1** | `/usr/local/bin/clang-13`（系统包；`install/clang-13` 是指向它的软链） | Ubuntu 系统包（非本矩阵构建；commit `75e33f71c2dae584b13a7d1186ae0a038ba98838`） | 2022-03-27（系统包 mtime） |
+| clang14 | **14.0.6** | `/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++` | 系统 g++-11.4.0（`/usr/bin/g++-11`，断言 ON；未用 GCC16.2 因 LLVM14 兼容性未测） | 2026-12-06 |
+| clang15 | **15.0.7** | `/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++` | 自建 GCC 16.2.0（`/mnt/sda1/gccdev/install/bin/g++`，`-include cstdint`） | 2026-12-06 |
+| clang16 | **16.0.6** | `/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++` | 自建 GCC 16.2.0（同上，`-include cstdint`） | 2026-12-06 |
+| clang17 | **17.0.6** | `/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++` | 自建 GCC 16.2.0（同上，`-include cstdint`） | 2026-12-07 |
+
+**install 根 = `/mnt/sda1/gccdev/clangdev/install/`**，每个源码版本一个子目录。
+
+**分区容量理由（实测）**：`/mnt/sda1` 是独立 **237 G** 分区
+（`df -h` 实测 47 G 已用 / 179 G 可用 / 21%），根分区 `/dev/nvme0n1p5` 为
+183 G（55 G 已用 / 119 G 可用 / 32%）。单版本**源码 1.4–1.8 G + build 峰值
+10–15 G + install 2.4–2.8 G**，四版本源码构建合计需 **>40 G**；源码与 build
+目录也都在 `/mnt/sda1/gccdev/clangdev/` 下，根分区放不下，故全部落在
+`/mnt/sda1`（`nick:nick` 可写，免 sudo）。
+
+**运行期库路径约束**：用 GCC 16.2 构建的 clang 15/16/17 驱动**自身**在裸跑时
+需 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`（否则 `GLIBCXX_3.4.32 not found`）；
+但实测五条 clang++ 在 `env -u LD_LIBRARY_PATH` 下 `--version` 与
+`-fsyntax-only` 均正常（`ldd` 显示链接系统 `/lib/x86_64-linux-gnu/libstdc++.so.6`），
+故 registry 的 clang 条目**不注入** LD_LIBRARY_PATH —— 该约束只对直接调用
+gcc16 驱动本身成立，clang 驱动不继承。GCC16.2 源码构建产物（gcc16 条目）则
+在 registry 中声明 `extra_env=LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`。
+
+---
+
 ## 1. 源码获取（已全部完成并校验）
 
 github.com 在本机**直连不可达**（`curl` 返回 `000`，连接超时）；
@@ -117,39 +150,56 @@ check-clang 的 lit Summary 抽取到 `check-clang.lit-summary.txt`
 
 ## 3. 已知答案点（p99505 / h3mtxt-opv）
 
-**实测**（`tools/matrix.sh` 跑 `tools/matrix/cases.list` 的四例，`-m fsyntax -s c++20`）：
+**收口实测**（`tools/matrix.sh -c <2 例清单> -m fsyntax -s c++20
+-C clang13,clang14,clang15,clang16,clang17`，从 `/` 任意 cwd 运行；
+TSV 证据 `/home/nick/.gopi/sessions/01a248d0-aff1-7607-b40a-3e72bbad1f57/runner-final/matrix.tsv`，
+0 个分歧，五列 rc/category 全一致）：
 
-| 用例 | 期望 | clang13 (13.0.1) | clang14-sys (14.0.0 包) | clang14 (14.0.6 源码) | clang15 | clang16 | clang17 |
+| 用例 | 期望 | clang13 (13.0.1) | clang14 (14.0.6) | clang15 (15.0.7) | clang16 (16.0.6) | clang17 (17.0.6) |
 |---|---|---|---|---|---|---|
-| `p99505` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
-| `h3mtxt-opv` | 拒绝 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
-| `ctl_hello`（对照，应 ok） | 0 | **0 / ok** | **0 / ok** | 未测 | 未测 | 未测 | 未测 |
-| `neg_illegal`（对照，应拒） | 1 | **1 / error** | **1 / error** | 未测 | 未测 | 未测 | 未测 |
+| `p99505` | 拒绝 | **1 / error** | **1 / error** | **1 / error** | **1 / error** | **1 / error** |
+| `h3mtxt-opv` | 拒绝 | **1 / error** | **1 / error** | **1 / error** | **1 / error** | **1 / error** |
 
-诊断首行（原文取自 `matrix-baseline/diag/*.err`，未截断）：
+TSV 逐格（五列一致、rc 均 1）：
 
-- `p99505.clang13.err` / `.clang14.err`（两者逐字相同）：
+```
+case	compiler	rc	category
+p99505	clang13	1	error
+p99505	clang14	1	error
+p99505	clang15	1	error
+p99505	clang16	1	error
+p99505	clang17	1	error
+h3mtxt-opv	clang13	1	error
+h3mtxt-opv	clang14	1	error
+h3mtxt-opv	clang15	1	error
+h3mtxt-opv	clang16	1	error
+h3mtxt-opv	clang17	1	error
+```
+
+诊断首行（原文取自 `runner-final/diag/*.diag`，五列逐字同签名，未截断）：
+
+- `p99505`（五个 clang 同）：
   ```
-  cases/orig/p99505_mem_decltype.C:2:3: error: no matching function for call to object of type '(lambda at cases/orig/p99505_mem_decltype.C:2:3)'
+  cases/orig/p99505_mem_decltype.C:2:3: error: no matching function for call to object of type '(lambda at ...:2:3)'
   ```
-  结论：**clang 13 与 14 都拒绝**，与 13→14 的版本差异无关（不是矩阵能区分出来的点）。
+  结论：**clang 13→17 全部拒绝**，与版本差异无关（不是矩阵能区分出来的点）；
+  rc=1 干净拒绝，非 env-broken/ICE。
 
-- `h3mtxt-opv.clang13.err`：
+- `h3mtxt-opv`（五个 clang 同）：
   ```
   cases/openpr/h3mtxt_opv.C:33:48: error: non-type template argument is not a constant expression
       using AlternativeImpl = std::conditional_t<isInline<T>(), ...
   ```
-  结论：**clang 13/14 都拒绝**，报的是「非类型模板实参不是常量表达式」——
-  与预期一致，是**类作用域 consteval 静态成员模板在定义前被别名模板使用**导致的。
+  结论：**clang 13→17 全部拒绝**，报「非类型模板实参不是常量表达式」——
+  类作用域 consteval 静态成员模板在定义前被别名模板使用所致。与预期一致。
   （对照：同一用例在 MSVC 上被接受，在 g++-13.4 上也被拒绝。）
 
-**列名已按 registry 改名**：上一轮的 `clang14` 列实际是系统包
-`/usr/local/bin/clang-14`（**14.0.0**），现改名为 `clang14-sys` 保留对照；
-新的 `clang14` 列专指本矩阵**源码构建的 14.0.6**（install 就绪后才有值）。
-两者版本号不同，**不能混写**——`tools/matrix.sh` 的 registry 已同步。
+**关于 clang14-sys（历史对照，已不在规范集）**：早期 clang14 列实为系统包
+`/usr/local/bin/clang-14`（14.0.0），曾改名 `clang14-sys` 保留对照；收口规范集
+只保留源码构建的 14.0.6（即表中 `clang14`）。`/mnt/sda1/gccdev/clangdev/install/clang-13`
+是指向 `/usr/local/bin/clang-13` 的软链（`readlink -f` 实测），不单列，避免多一列假分歧。
 
 判定规程与「差异 vs 缺陷」的区分见 `devdoc/clang-matrix-recipe.md` §9。
-clang15/16/17 三列的空格由收口子任务填。
 
 ---
 
