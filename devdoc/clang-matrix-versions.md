@@ -44,7 +44,7 @@ github.com 在本机**直连不可达**（`curl` 返回 `000`，连接超时）�
 | 版本 | 构建器 | configure | build 墙钟 | build 峰值 RSS | install 体积 | `bin/clang++ --version` 首行 | check-clang |
 |---|---|---|---|---|---|---|---|
 | 14.0.6 | g++-11 (11.4.0)／断言 ON | **23.46 s** / 239,396 kB | **3766.3 s = 1:02:46**（`-j8`；BUILD_RC=0） | **合计 8,313,972 kB（采样）/ 单进程 2,061,988 kB / `time -v` 主进程 1,790,076 kB** | **2,519,582,299 B = 2.4 G**（`du -sb`/`-sh`） | `clang version 14.0.6 (.../clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)` ✅ | **622 s**（29883 tests；Passed 28245 / Skipped 3 / Unsupported 1609 / **Expectedly Failed 26 / Unexpectedly Failed 0**；CHECK_RC=0）✅ |
-| 15.0.7 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
+| 15.0.7 | GCC16.2 (g++ 16.2.0)／断言 ON／`-include cstdint` | **23.39 s 首配 + 7.54 s workaround 重配**（均 rc=0；GNU 16.2.0） | **5022.02 s**（`-j8` 编译 / link jobs=2；BUILD_RC=0） | **合计 9426948 kB（采样）/ 单进程 1905656 kB / time -v 主进程 1912784 kB** | **956018971 B = 918M**（`du -sb`/`-sh`） | `clang version 15.0.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-15.0.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)` ✅ | **1465.07 s**（15570 tests；Passed 29395 / Skipped 31 / Unsupported 1626 / Expectedly Failed 27 / Unexpectedly Failed 0；CHECK_RC=0）✅ |
 | 16.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 | 17.0.6 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 

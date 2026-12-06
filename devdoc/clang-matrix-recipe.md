@@ -411,3 +411,32 @@ install **2,519,582,299 B = 2.4 G**。构建编译器实测为 **g++-11.4.0**（
 GCC 16.2.0）——CMakeCache `CMAKE_CXX_COMPILER=/usr/bin/g++-11`，因 LLVM 14
 对新 GCC 兼容性未测而未采取；指定编译器需在运行时带
 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`，该变量在本轮验收时已设置。
+
+---
+
+## 12. 15.0.7 收口回填（01a248d0-afb3，2026-12-06，from-scratch）
+
+与 14.0.6（复用旧 session 证据）不同，15.0.7 的 build/install 原本都不存在，本轮为
+**从零构建**（`chain15.state` 末行 `DONE CHECK_RC=0`）。全链路由脱离 session 的
+`systemd-run --user --unit=gopi-clang15-chain --collect` 后台链跑完，证据逐阶段写
+`wrk/*.meta` 到本 session evidence 目录。实测：configure **23.39 s 首配 + 7.54 s workaround 重配**（均 rc=0）/
+build **5022.02 s**（BUILD_RC=0）/ install **39.70 s** / check-clang **1465.07 s**
+（CHECK_RC=0），install **956018971 B = 918M**。
+
+**GCC16.2 兼容性坑（本轮实测）**：LLVM 15 的 `llvm/ADT/SmallVector.h` 用 `uint64_t`/`uint32_t`
+却依赖 `<cstdint>` 被传递包含；GCC16.2 的 libstdc++ 不再传递包含，首次 build 20.95 s 即失败
+（`build.log.failed-gcc16-nocstdint`）。修复：configure 追加 `-DCMAKE_CXX_FLAGS='-include cstdint'`，
+（首次 configure 23.39 s rc=0；发现编译错误后加 `-DCMAKE_CXX_FLAGS=-include cstdint`，
+重配 7.54 s rc=0，两处失败目标重建 rc=0）。未回退 g++-11，保持 brief 指定的 GCC16.2。
+
+**并发偏差（如实记录）**：brief 写 `ninja -j4`；实跑以 -j4 起步（编译峰值仅 2 GB 内存），
+但 CPU 满载 8 核下约 31 步/min、2561 步需超 60min，故中途改 `-j8` 续跑
+（`LLVM_PARALLEL_LINK_JOBS=2` 自始至终保留，为链接期 OOM 的真正防护）。-j4 段日志归档为
+`build.log.j4-segment`。无 OOM，BUILD_RC=0。峰值 RSS 采样器跨两段取最大值：
+合计 9426948 kB / 单进程 1905656 kB（`time -v` 主进程 1912784 kB）。
+
+check-clang lit Summary 逐字抽自 `check-clang.log`（不依赖 LastTest.log，后者会被覆盖）落
+`wrk/check-clang.lit-summary.txt`：15570 tests / Passed 29395 / Skipped 31 /
+Unsupported 1626 / Expectedly Failed 27 / Unexpectedly Failed 0；
+`CHECK_RC=0` 佐证 0 unexpected failure。产物在任意 cwd 用绝对路径复核首行
+`clang version 15.0.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-15.0.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)`。`df -h /mnt/sda1` 与 `du -sh` 见 `task-report.md`。
