@@ -197,8 +197,58 @@ tools/matrix.sh -C clang13,clang14 -c tools/matrix/cases.list
 诊断原文整段落盘不截断、每个 (case,compiler) 一个 err 文件、
 环境变量（`LD_LIBRARY_PATH`、`-isystem`）由 registry 声明而非全局。
 
-**实测**：注册表当前只有 `gcc11 gcc16 clang13 clang14`，**尚未扩到 clang14/15/16/17
-四个新构建**（等 install 齐备后由收口子任务改为 clang13/14/15/16/17 并跑通）。
+### registry 字段（第 6 字段是本轮新增的关键）
+
+```
+id|显示名|二进制|额外环境|额外参数|源码版本
+```
+
+前 5 个字段原有；**第 6 字段「源码版本」区分两类条目**：
+
+- 空 → 外部/系统包（如 `gcc11` / `gcc16` / `clang13` / `clang14-sys`），
+  二进制不存在只算普通缺失（`matrix: 编译器 X 不可执行`），计入 `missing`（exit 3）。
+- 非空 → **本矩阵从源码构建**的版本号（`14.0.6` / `15.0.7` / `16.0.6` / `17.0.6`），
+  二进制不存在时打印**显式报错 + 补齐命令**，计入 `notready`（**exit 4**）：
+
+```
+matrix: [未就绪] 编译器 clang15 = 源码 clang 15.0.7，install 不存在：.../install/clang-15.0.7/bin/clang++
+matrix:           补齐命令：tools/clang-build.sh 15.0.7   （或 --until build 分次执行）
+matrix: 1 个编译器 install 未就绪（已显式报错跳过，未计入矩阵）
+         它们的格子在上表里显示为 '-'；补齐后重跑即可，不要误读成 ok/error。
+```
+
+设计意图：**install 未就绪必须是显式失败，不能静默跳过**。
+静默 `continue` 会让矩阵表里少一列而跑到 exit 0，读表的人会把「缺列」
+误当成「该版本没问题」。
+
+`-l` 也加了就绪列（实测输出，本轮）：
+
+```
+gcc11       g++-11 11.4.0                             /usr/bin/g++-11                                        ready(外部)
+gcc16       g++ 16.2.0 (/mnt/sda1/gccdev)             /mnt/sda1/gccdev/install/bin/g++                       ready(外部)
+clang13     clang++ 13.0.1 (/mnt/sda1/gccdev/clangdev) /mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++  ready(外部)
+clang14     clang++ 14.0.6 (源码构建)                  .../install/clang-14.0.6/bin/clang++                   READY
+clang15     clang++ 15.0.7 (源码构建)                  .../install/clang-15.0.7/bin/clang++                   MISSING(源码 15.0.7 未 install)
+clang16     clang++ 16.0.6 (源码构建)                  .../install/clang-16.0.6/bin/clang++                   MISSING(源码 16.0.6 未 install)
+clang17     clang++ 17.0.6 (源码构建)                  .../install/clang-17.0.6/bin/clang++                   MISSING(源码 17.0.6 未 install)
+clang14-sys clang++ 14.0.0 (系统包 /usr/local/bin)      /usr/local/bin/clang-14                                ready(外部)
+```
+
+> **别把 `clang14` 与 `clang14-sys` 混写**：前者是本矩阵**源码构建的 14.0.6**，
+> 后者是系统包 `/usr/local/bin/clang-14`（**14.0.0**）。两者版本号不同，
+> 矩阵表里必须是两列 —— 上一轮的 `clang14` 列实际是 14.0.0，
+> 本轮已改名为 `clang14-sys` 保留对照，`clang14` 指 14.0.6。
+
+**实测（未就绪路径，2026-12-06）**：
+
+```bash
+printf 'ctl-hello cases/matrix/ctl_hello.C\n' > /tmp/mini15.list
+tools/matrix.sh -c /tmp/mini15.list -C clang15 -o /tmp/m15out
+```
+
+→ `rc=4`，矩阵表无 clang15 列，stderr 给出上面 4 行未就绪信息。
+同一份清单换成 `-C clang13` → `rc=0`，`ctl-hello clang13 0 ok`，
+说明未就绪判定没有把能用的编译器一起挡掉。
 
 ---
 
