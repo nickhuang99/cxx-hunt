@@ -19,6 +19,8 @@
 | [07-dejagnu-directives.md](07-dejagnu-directives.md) | onlinedocs/gccint/Directives.html | dg-do/dg-options/dg-ice/dg-error/dg-skip-if 等 12 类指令语法与顺序 | 全文读完 |
 | [08-internals-generic-and-cxx-trees.md](08-internals-generic-and-cxx-trees.md) | gccint/GENERIC.html + C-and-C++-Trees.html + Types-for-C++.html | GENERIC 目的、C++ tree 表示、cv-qual 与 RECORD_TYPE/TYPEOF_TYPE 等 | 读完 3 页 |
 | [09-configure-build-passes.md](09-configure-build-passes.md) | gcc.gnu.org/install/configure.html + build.html + gccint/Passes.html | srcdir/objdir 分离、git clone 必须指 MAINTAINERS 顶层、三阶段 bootstrap、BUILD_CONFIG 变体 | 读完关键段 |
+| [10-prerequisites.md](10-prerequisites.md) | gcc.gnu.org/install/prerequisites.html | C++14 bootstrap、GMP/MPFR/MPC、POSIX shell、flex/texinfo、各语言前端依赖 | 读完 |
+| [11-git-workflow-migration.md](11-git-workflow-migration.md) | 本会话实操 | partial clone 空索引修复(read-tree 90s/checkout 20s)、git 工作流迁移、17.0.0 configure | 实操记录 |
 
 ## 已纠正的方法论错误（operator 批评的具体落实）
 
