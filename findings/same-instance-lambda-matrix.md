@@ -197,3 +197,56 @@ $C17 -std=c++20 -fsyntax-only $INC m1.cxx; echo "clang17 m1 rc=$?" # 1 = 不同
 $G16 -std=c++20 -fsyntax-only ctl.cxx; echo "GCC16  ctl rc=$?"  # 1 (必须)
 $C17 -std=c++20 -fsyntax-only $INC ctl.cxx; echo "clang17 ctl rc=$?" # 0 (必须)
 ```
+
+---
+
+## 四、三个后果症状在 clang 23.1.7 上逐条复核（2026-12-07）
+
+矩阵只证明"判定不同"，不证明后果。三个症状在**最新版**上重新跑了一遍：
+
+### 症状 1：`is_same_v` 判 false
+
+```cpp
+template<int N> using LN = decltype([]{ return N; });
+int main(){ return std::is_same_v<LN<1>,LN<1>> ? 0 : 1; }
+```
+
+**实测 `rc=1`（判不同）。** GCC 16.2.0 同一代码 `rc=0`。
+
+### 症状 2（最严重）：函数定义被**静默丢弃**
+
+```cpp
+template<int N> using LN = decltype([]{ return N; });
+void g(LN<1>){ }
+int main(){}
+```
+
+| 项 | 实测 |
+|---|---|
+| clang 23.1.7 编译 | **`rc=0`，零诊断** |
+| `nm s2.o \| grep ' T _Z1g'` | **0 个符号** |
+
+**编译"成功"，目标文件里却没有这个函数。** 这不是诊断质量问题，是
+**静默代码丢失**：一个定义了函数的 TU 编译通过，链接时才会以
+"undefined reference" 的形式在别处爆炸，而错误信息指向调用方，
+不指向真正的原因。
+
+### 症状 3：同一签名两个定义被**接受**
+
+```cpp
+void h(LN<1>){}
+void h(LN<1>){}
+```
+
+| 编译器 | 结果 |
+|---|---|
+| clang 23.1.7 | **`rc=0`，接受** |
+| GCC 16.2.0 | `error: redefinition of 'void h(LN<1>)` ✓ |
+
+**两个闭包类型"不同"，所以两个 `h` 是不同重载 —— clang 的内部一致性
+在这里暴露了**：它接受了一对唯一合理的解释就是"类型相同"的定义。
+
+### 结论
+
+三个症状同源于一个缺陷：**同一实例的闭包类型在每次出现时被重新创建**。
+跨 clang 13 → 23.1.7 六个版本、十一年，全部一致，**最新正式版未修**。
