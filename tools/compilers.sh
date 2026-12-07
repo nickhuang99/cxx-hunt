@@ -28,6 +28,7 @@ CLANG_LIST=(
   "21.1.8|/mnt/sda1/gccdev/clangdev/install/clang-21.1.8-bin/LLVM-21.1.8-Linux-X64/bin/clang++"
   "22.1.8|/mnt/sda1/gccdev/clangdev/install/clang-22.1.8-bin/LLVM-22.1.8-Linux-X64/bin/clang++"
   "23.1.7|/mnt/sda1/gccdev/clangdev/install/clang-23.1.7-bin/LLVM-23.1.7-Linux-X64/bin/clang++"
+  "22.1.8-assert|/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++"
   "23.1.7-assert|/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23"
 )
 
