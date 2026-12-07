@@ -99,7 +99,14 @@
   其参数类型 `decltype([]{})` 求回闭包类型自身 → `dump_aggr_type → dump_scope → dump_parameters →
   dump_aggr_type` 4 帧循环（与 p99505-root-cause.md 实测栈一致）。
 
+### Namespaces（11.10.2）
+- IR 根是 `global_namespace` 变量（对应 `::`）；其它 namespace/type/var/func 都从这里可达。
+- namespace = `NAMESPACE_DECL`；`DECL_NAME`（global 是 `::`，未命名是 `anonymous_namespace_name`）、
+  `DECL_CONTEXT`（global 为 NULL_TREE）、`DECL_NAMESPACE_ALIAS`（别名链）、`DECL_NAMESPACE_STD_P`。
+- `cp_namespace_decls()` 返回 namespace 内的声明（TREE_CHAIN 串联）；**别名 namespace 不能调用它**，
+  要先跟 `DECL_NAMESPACE_ALIAS` 链到非别名。无 `FIELD_DECL`/`LABEL_DECL`/`PARM_DECL`。
+
 ## 阅读状态
 - 已读首页与 Types for C++、Declarations/Working with declarations、Functions for C++、
-  C++ Expressions、Classes；**Types 首页 / Expressions / Statements / Namespaces 子页尚未读**。
+  C++ Expressions、Classes、Namespaces；**Types 首页 / Expressions / Statements 子页尚未读**。
 - 官方手册对 C++ testsuite 明确标 FIXME（见 05 笔记），故实际写 testcase 要看 `gcc/testsuite/g++.dg/README` 与现有用例。
