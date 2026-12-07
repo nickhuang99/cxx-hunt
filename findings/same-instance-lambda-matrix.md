@@ -32,12 +32,55 @@ clang 14.0.6                             FAIL         PASS         PASS         
 clang 15.0.7                             FAIL         PASS         PASS         PASS ✅
 clang 16.0.6                             FAIL         PASS         PASS         PASS ✅
 clang 17.0.6                             FAIL         PASS         PASS         PASS ✅
+clang 23.1.7  (本机构建, assertions)      FAIL         PASS         PASS         PASS ✅
 
 图例：same-twice=PASS 表示该编译器认为同一实例两次出现【相同】
       ctl 必须 FAIL（它断言"必须不同"，若 PASS 则说明 static_assert 未求值、整张表作废）
 ```
 
 **控制组全部正确** → 断言确实生效，矩阵可信。
+
+### 2.1 clang 23.1.7 那一行是 2026-12-07 补的，它回答了"最新版修了没有"
+
+**没有修。** 构建方式：源码 `llvm-project-23.1.7.src`，
+`-DLLVM_ENABLE_ASSERTIONS=ON`，`ninja -j6 clang`，569 分钟，产出 167 MB
+`bin/clang-23`。带 assertions 的意义：Release 版会静默放过的不变量违反
+这里会直接 abort，所以"它没崩、只是判错"是一个**可信的**结论，不是
+"没跑到那一步"。
+
+```
+$ clang-23 -std=c++20 -fsyntax-only t1.C
+ln1.C:3:15: error: static assertion failed due to requirement
+  'std::is_same_v<(lambda at ln1.C:2:37), (lambda at ln1.C:2:37)>': ...
+```
+
+**两个 lambda 的源位置完全相同（都是 `2:37`），`is_same_v` 仍判 false。**
+同一个源位置重建出两个不同的闭包类型——这是该缺陷最直接的可视证据。
+
+⇒ 跨 **clang 13 / 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6 / 23.1.7** 六个版本，
+行为逐格相同。**十一年未变、且最新正式版仍未修。**
+
+### 2.2 运行环境的一个坑（复现所需）
+
+clang-23 构建时把 GCC 安装目录锁在 `/usr/lib/gcc/x86_64-linux-gnu/11`，
+该目录下有 `libstdc++.so` 但直接链接报：
+
+```
+/usr/bin/ld: cannot find -lstdc++: No such file or directory
+```
+
+必须显式给库搜索路径：
+
+```bash
+clang++ ... -L/usr/lib/gcc/x86_64-linux-gnu/11
+```
+
+另外头文件也要手动给（clang 自推导 GCC 安装目录失败）：
+`-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11`。
+
+**注意 `rc=$?` 取的是管道最后一个命令（grep）的退出码，不是编译器的** ——
+不加 `-L` 时 `-fsyntax-only` 看起来"通过"，实际是根本没链到。判据必须
+是**编译 + 运行 + 看运行退出码**，不是看编译命令的输出。
 
 ---
 
