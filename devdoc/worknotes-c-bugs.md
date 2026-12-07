@@ -106,3 +106,18 @@ worker 只能由 operator 启动（`gopi-worker-up.sh` 头部 OPERATOR-ONLY / WO
 B1/B5 两条任务的前提错误，根源都是**我把 p99505 的用例 a.C 当成 PR102624**——
 与笔记 4 记录的 A3 误判同源。一个用例张冠李戴，污染了 A3 结论 + 2 条任务 briefing。
 教训：**用例身份是整条证据链的锚点**，一旦错了，下游所有结论和任务都跟着错。
+
+### 最终队列状态（2026-12-08）
+6 条 pending，全部无 parent 依赖、可立即认领：
+- B2 01a251c5-702c  GCC 14.4.0 三套件（briefing 就绪）
+- B3 01a251c5-7777  clang 23/21/20 check-clang（就绪）
+- B4 01a251c5-7c57  clang 14/15/16 check-clang（就绪）
+- B5 01a2524a-652b  PR102624+p99505 上游材料（新建，用例已纠正）
+- C1 01a251ad-b056  chat fence（更新：先澄清 no fence 含义）
+- C2 01a25080-b68e  job 信号通知（更新：killCalled 修法+回归测试）
+
+取消 2 条前提错误的旧行：B1 6a16、B5旧 83df。
+5 条 in_progress 僵尸行（holder 全死）本轮不动——不属 operator 指定的 B/C 范围。
+
+**阻塞**：worker 未运行，6 条全卡 pending。worker 只能 operator 起
+（gopi-worker-up.sh OPERATOR-ONLY）。已请 operator 起 worker。
