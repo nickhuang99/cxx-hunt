@@ -32,6 +32,7 @@ clang 14.0.6                             FAIL         PASS         PASS         
 clang 15.0.7                             FAIL         PASS         PASS         PASS ✅
 clang 16.0.6                             FAIL         PASS         PASS         PASS ✅
 clang 17.0.6                             FAIL         PASS         PASS         PASS ✅
+clang 22.1.8  (本机构建, assertions)      FAIL         PASS         PASS         PASS ✅
 clang 23.1.7  (本机构建, assertions)      FAIL         PASS         PASS         PASS ✅
 
 图例：same-twice=PASS 表示该编译器认为同一实例两次出现【相同】
@@ -39,6 +40,24 @@ clang 23.1.7  (本机构建, assertions)      FAIL         PASS         PASS    
 ```
 
 **控制组全部正确** → 断言确实生效，矩阵可信。
+
+### 2.1b clang 22.1.8 那一行是 2026-12-08 补的（源码构建，assertions ON）
+
+构建：`llvm-project-llvmorg-22.1.8` 源码，`-DCMAKE_BUILD_TYPE=Release`
+`-DLLVM_ENABLE_ASSERTIONS=ON`，`ninja -j4 clang`，3163/3163 目标，14509 秒
+（约 4 小时），产出 `/mnt/sda2/clangdev/install/clang-22.1.8`。
+
+```
+$ clang++-22 -std=c++20 -fsyntax-only is_same_22.cxx
+is_same_22.cxx:3:15: error: static assertion failed due to requirement
+  'std::is_same_v<(lambda at is_same_22.cxx:2:37), (lambda at is_same_22.cxx:2:37)>': ...
+```
+
+**与 23.1.7 完全相同的指纹：两个 lambda 源位置同为 `2:37`，`is_same_v` 判 false。**
+
+⇒ 现在跨 **7 个 clang 版本**（13.0.1 / 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6 /
+22.1.8 / 23.1.7）逐格相同。接入 22.1.8 的价值：把"未修"的证明从单点
+（23.1.7）扩成**区间**，排除"23.1.7 是某个特殊构建"的质疑。
 
 ### 2.1 clang 23.1.7 那一行是 2026-12-07 补的，它回答了"最新版修了没有"
 
