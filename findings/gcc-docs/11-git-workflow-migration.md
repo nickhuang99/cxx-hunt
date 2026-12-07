@@ -53,8 +53,26 @@ GMP/MPFR 检测通过。
 **不是**提交上游补丁用的配置。contribute.html 要求提交补丁必须三阶段 bootstrap，
 那要用 `make bootstrap-lean` 或 `BOOT_CFLAGS='-O'`（09-configure-build-passes.md）。
 
-## 三、待续（A3）
-- `make configure-gcc` → `make -C gcc -j4 cc1plus`
-- 用 `findings/verify-me/a.C`（3 行 `[] (decltype([]{})) {} ();`）在 17.0.0 cc1plus 上判定
+## 三、从 master 构建 cc1plus 的正确 make 顺序（踩坑记录）
+
+直接 `make -C gcc -j4 cc1plus` 会连续失败，因为缺前置库。正确顺序（实测）：
+```bash
+cd /mnt/sda1/gccdev/gcc17-build
+make configure-gcc          # 生成 gcc/Makefile，约 80s
+make -j4 all-build          # 构建 build-x86_64-pc-linux-gnu 下的 libiberty/libcpp，约 30s
+make -j4 all-gcc            # 按正确顺序构建 cc1/cc1plus + 所有 host 库，15-25min
+```
+失败序列（不要重蹈）：
+1. `make -C gcc cc1plus` → 缺 `../build-x86_64-pc-linux-gnu/libiberty/libiberty.a` → 需 `make all-build`
+2. 再试 → 缺 `../libcpp/libcpp.a`（build 根级，非 build-x86_64 那级）→ 需 `make all-host`/`all-gcc`
+3. 正解：直接 `make all-gcc`（顶层目标自动处理所有依赖顺序）
+
+**注意**：这里用 `--disable-bootstrap` 只为 A3（快速判定 PR102624 在 trunk 是否仍崩）产 cc1plus，
+**不是**提交上游补丁用的配置。contribute.html 要求提交补丁必须三阶段 bootstrap，
+那要用 `make bootstrap-lean` 或 `BOOT_CFLAGS='-O'`（09-configure-build-passes.md）。
+
+## 四、待续（A3）
+- `make -j4 all-gcc` 完成后用 `findings/verify-me/a.C`（3 行 `[] (decltype([]{})) {} ();`）在 17.0.0 cc1plus 上判定
   - 仍崩 → trunk 未修，用 git 历史追溯引入 commit
   - 已修 → `git bisect` 找修复 commit
+- 基线对照（本会话实测）：16.2.0 rc=139（SIGSEGV）、11.4 rc=4，均有 ICE。
