@@ -50,6 +50,7 @@ GCC 16.2.0 上仍段错误。详见 findings/。
 |---|---|---|
 | [clang13-crash.md](findings/clang13-crash.md) | clang 前端崩溃 | **clang 13–16 段错误，17.0.1 已修复**；GCC 自始干净拒绝 |
 | [gcc-pr-verification.md](findings/gcc-pr-verification.md) | 7 个 PR 的修复判定 | 101402/104091/104113/104358 已修；**102624/99505/102728/104255 未修** |
+| [pr102624-trunk-verdict.md](findings/pr102624-trunk-verdict.md) | **master 17.0.0 trunk 第一手判定** | 官方 git 工作流重建 cc1plus，三通道 rc=139；gdb 栈证实 4 帧循环递归五年未变 |
 | [gcc-hunt-exhaustive.md](findings/gcc-hunt-exhaustive.md) | 735 变异用例边界穷尽 | 102624 的 `-quiet` 遮蔽机制（原创发现） |
 | [gcc-40bugs-verdict.md](findings/gcc-40bugs-verdict.md) | 40 个 Bugzilla 条目真实状态 | 25 已结案，**15 未结**（10 NEW / 3 UNCONFIRMED / 2 SUSPENDED） |
 | [gcc16.2.0-build-report.md](findings/gcc16.2.0-build-report.md) | GCC 16.2.0 源码构建 | gcc.sum **42178 PASS / 0 FAIL**；g++.sum **162837 PASS / 0 FAIL** |
