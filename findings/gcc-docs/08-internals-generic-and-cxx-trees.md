@@ -80,7 +80,26 @@
 - thunk：`this += THUNK_DELTA; if (THUNK_VCALL_OFFSET) this += ...;` 然后跳 `DECL_INITIAL`。
 - `DECL_LINKONCE_P`（模板实例化，链接器去重）标 FIXME 尚未实现。
 
+### Classes（11.10.3，与闭包类型递归直接相关）
+- 类类型 = `RECORD_TYPE`（struct/class）或 `UNION_TYPE`（union）；
+  `CLASSTYPE_DECLARED_CLASS` 区分 class tag vs struct tag。
+- 成员都在 `TYPE_FIELDS` 链表（`TREE_CHAIN` 串联），**不要依赖字段顺序**；
+  `FIELD_DECL`=非静态数据成员、`VAR_DECL`=静态成员、`TYPE_DECL`=类型。
+  **重载函数各自出现（无 OVERLOAD 节点）**；隐式声明的构造函数/赋值/析构也在此列。
+- `TYPE_VFIELD` = 编译器生成的 vtable 指针字段。
+- 每个类有 `TYPE_BINFO`；`BINFO_TYPE (TYPE_BINFO (x))` 未必等于 x（typedef/限定类型所致）。
+- 关键谓词：
+  - **`LOCAL_CLASS_P`**：类在函数体内声明（lambda 闭包类型正是这种）。
+  - **`TYPE_OVERLOADS_CALL_EXPR`**：类重载了 `operator()`（**闭包类型的定义特征**）。
+  - `TYPE_POLYMORPHIC_P`（有虚函数）、`TYPE_HAS_DEFAULT_CONSTRUCTOR`、
+    `CLASSTYPE_NON_POD_P`、`TYPE_HAS_NEW_OPERATOR` / `TYPE_HAS_ARRAY_NEW_OPERATOR`、
+    `TYPE_OVERLOADS_ARRAY_REF` / `TYPE_OVERLOADS_ARROW`。
+- **PR102624 的 IR 机制（推断，需 gdb 实证）**：闭包类型是 `RECORD_TYPE` + `LOCAL_CLASS_P` +
+  `TYPE_OVERLOADS_CALL_EXPR`；pretty-print 打印它时遍历 `TYPE_FIELDS` 里的 `operator()`，
+  其参数类型 `decltype([]{})` 求回闭包类型自身 → `dump_aggr_type → dump_scope → dump_parameters →
+  dump_aggr_type` 4 帧循环（与 p99505-root-cause.md 实测栈一致）。
+
 ## 阅读状态
-- 已读首页与 Types for C++、Declarations/Working with declarations、Functions for C++、C++ Expressions；
-  **Types 首页 / Expressions / Statements / Classes / Namespaces 子页尚未读**。
+- 已读首页与 Types for C++、Declarations/Working with declarations、Functions for C++、
+  C++ Expressions、Classes；**Types 首页 / Expressions / Statements / Namespaces 子页尚未读**。
 - 官方手册对 C++ testsuite 明确标 FIXME（见 05 笔记），故实际写 testcase 要看 `gcc/testsuite/g++.dg/README` 与现有用例。
