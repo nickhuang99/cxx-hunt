@@ -1,0 +1,61 @@
+<!-- doc-class: historical -->
+# GCC 官方文档阅读笔记 — Internals: GENERIC / C and C++ Trees / Types for C++
+
+来源：
+- https://gcc.gnu.org/onlinedocs/gccint/GENERIC.html
+- https://gcc.gnu.org/onlinedocs/gccint/C-and-C_002b_002b-Trees.html
+- https://gcc.gnu.org/onlinedocs/gccint/Types-for-C_002b_002b.html
+读取时间：2026-12-08
+
+## 1. GENERIC（11 章首页）
+- 目的：提供**语言无关**的方式在 tree 里表示整个函数。
+- 若要表达的東西能用 `gcc/tree.def` 里的 tree code 表示，那就是 GENERIC。
+- **statement 定义**：值被忽略的 expression；statement 总有 `TREE_SIDE_EFFECTS`（否则被丢弃），
+  但非 statement 的 expression 也可能有副作用（如 CALL_EXPR）。
+- 当前编译器在 lowering 到 GIMPLE 后才做 inlining（front end 在交给 `tree_rest_of_compilation` 前就 lowering 了）。
+- 子节：Deficiencies / Overview / Types / Declarations / Attributes in trees / Expressions /
+  Statements / Functions / Language-dependent trees / C and C++ Trees。
+
+## 2. C and C++ Trees（11.10）
+- 描述 GCC 表示 C/C++ 源程序的内部表示：解析 → 语义分析（含报错）→ 生成 IR。
+- IR 完整表示整个 translation unit；可被代码生成器用来生成机器码，也可用于源码浏览器/智能编辑器/自动文档生成器/解释器。
+- **C++ 表示基本是 C 表示的超集**；唯一 C 有而 C++ 没有的构造是 GNU "nested function" 扩展。
+- C/C++ 前端生成 GENERIC tree 与语言特定 tree 的混合；语言特定 tree 比 GENERIC 更高层，为方便 parser。
+- 后端开发者若发现文档没记的接口，**gcc 很可能已支持该功能只是没写文档**，应发邮件 gcc@gcc.gnu.org 要求补文档。
+
+## 3. Types for C++（11.10.1，最相关）
+### cv-qualification
+- C++ 里数组类型本身不带限定，限定在元素类型上；IR 里宏会自动检查底层元素类型的限定。
+  例：`CP_TYPE_CONST_P` 对 `const int ()[7]`（七个 int 的数组）成立。
+- `cp_type_quals()` → 返回 `cv_qualifier` 集合；当前 C++ 前端不支持 address space 限定。
+- `CP_TYPE_CONST_P` / `CP_TYPE_VOLATILE_P` / `CP_TYPE_RESTRICT_P` / `CP_TYPE_CONST_NON_VOLATILE_P`。
+
+### 通用 type 宏
+- `TYPE_SIZE`：表示类型所需位数（INTEGER_CST），不完整类型为 NULL_TREE。
+- `TYPE_ALIGN`：对齐位数（int）。
+- `TYPE_NAME`：返回类型的 **TYPE_DECL**（不是 IDENTIFIER_NODE！）；用 `DECL_NAME` 取真名；
+  对非内建/typedef/命名类类型返回 NULL_TREE。
+- `CP_INTEGRAL_TYPE`（注意：C++ 里枚举不是 integral）、`ARITHMETIC_TYPE_P`、`CLASS_TYPE_P`、
+  `TYPE_BUILT_IN`、`TYPE_PTRDATAMEM_P`、`TYPE_PTR_P`、`TYPE_PTRFN_P`、`TYPE_PTROB_P`
+  （不含 `void*`，用 `TYPE_PTROBV_P`）。
+
+### 具体 tree node
+- `POINTER_TYPE`：指针与指向数据成员的指针；`T X::*` 时 `TYPE_PTRMEM_CLASS_TYPE`=X、
+  `TYPE_PTRMEM_POINTED_TO_TYPE`=T。
+- `RECORD_TYPE`：struct/class；若 `TYPE_PTRMEMFUNC_P` 则是指向成员函数的指针
+  （`TYPE_PTRMEMFUNC_FN_TYPE` 是指向 METHOD_TYPE 的 POINTER_TYPE）；否则是类类型。
+- `UNKNOWN_TYPE`：**"a type the knowledge of which is insufficient for a sound processing"**。
+- `TYPENAME_TYPE`：`typename T::A`；`TYPE_CONTEXT`=T、`TYPE_NAME`=A 的 IDENTIFIER_NODE；
+  template-id 形式时 `TYPENAME_TYPE_FULLNAME` 是 TEMPLATE_ID_EXPR。
+- `TYPEOF_TYPE`：`__typeof__` 扩展；`TYPE_FIELDS` 是要求类型的表达式。
+
+## 与 PR102624 的关联
+我的崩溃是 pretty-print（`dump_aggr_type`）打印闭包类型时自引用递归。闭包类型是 class 类型 →
+在 IR 里是 `RECORD_TYPE`。`decltype([]{})` 是 `TYPEOF_TYPE`？——**这是推断，尚未实测**，
+需要 gdb 打印崩溃时的 `TREE_CODE (t)` 才能确认。文档本身没有描述 lambda 闭包类型的特殊 tree code，
+说明它复用普通 class 类型表示（RECORD_TYPE），这与"打印时递归进 operator() 签名再回到自身"一致，
+但是否有专门的 lambda 标记字段仍需查 `gcc/cp/` 源码。
+
+## 阅读状态
+- 已读首页与 Types for C++；**Declarations / C++ Expressions / Classes / Functions for C++ 子页尚未读**。
+- 官方手册对 C++ testsuite 明确标 FIXME（见 05 笔记），故实际写 testcase 要看 `gcc/testsuite/g++.dg/README` 与现有用例。
