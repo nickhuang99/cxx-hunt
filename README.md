@@ -59,6 +59,8 @@ GCC 16.2.0 上仍段错误。详见 findings/。
 | [compiler-inventory.md](findings/compiler-inventory.md) | 本机编译器盘点 | GCC 7.5/9.5/11.4/12.3/16.2 + Clang 12/13 + 自建 14-17 |
 | [llvm-issue-body.md](findings/llvm-issue-body.md) | LLVM issue 正文 | 待提交 |
 | [lambda-closure-type-alias.md](findings/lambda-closure-type-alias.md) | lambda 闭包类型起别名 | **C++20 起可行**；`using L=decltype([]{...})` 后可特化。模板别名+函数模板特化 clang 13-20 全拒、GCC 全收 |
+| [same-instance-lambda-matrix.md](findings/same-instance-lambda-matrix.md) | 13 编译器 × 12 用例矩阵 | **clang 7 个版本全判「同实例两次不同」、GCC 全判相同**；GCC 11/14.4/15.3/16.2 |
+| [clang22-check-clang-verdict.md](findings/clang22-check-clang-verdict.md) | clang-22.1.8 全量 check-clang | **54 个失败全部源于本机 gcc-12/g++-12 不配对**，非 clang 缺陷 |
 
 ## 验证方法：godbolt API
 
