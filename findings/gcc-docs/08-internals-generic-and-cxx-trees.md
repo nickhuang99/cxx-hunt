@@ -56,6 +56,31 @@
 说明它复用普通 class 类型表示（RECORD_TYPE），这与"打印时递归进 operator() 签名再回到自身"一致，
 但是否有专门的 lambda 标记字段仍需查 `gcc/cp/` 源码。
 
+## 补充阅读（Working with declarations / Functions for C++）
+
+### Working with declarations（11.4.1）
+- 通用 declaration 宏：`DECL_NAME`（IDENTIFIER_NODE）、`TREE_TYPE`、`EXPR_FILENAME`（隐式声明为 `"<internal>"`）、
+  `EXPR_LINENO`、`DECL_ARTIFICIAL`（编译器隐式生成的声明，如隐式成员函数、类的 TYPE_DECL）。
+- `PARM_DECL`：函数参数；**只出现在 FUNCTION_DECL 的 `DECL_ARGUMENTS` 里**。
+  **`DECL_ARG_TYPE` 是实际传参用的类型，可能比 `TREE_TYPE` 宽**（如 short→int）。
+  → 与 PR102624 相关：pretty-print `operator()` 参数签名时可能取 `DECL_ARG_TYPE`，
+  而 `decltype([]{})` 参数的类型求值回到闭包类型自身，形成递归。**这是推断，需 gdb 实证**。
+- `FIELD_DECL`：非静态数据成员；位置由 `DECL_FIELD_OFFSET` + `DECL_FIELD_BIT_OFFSET` + `DECL_OFFSET_ALIGN` 三者决定。
+- `TYPE_DECL`、`VAR_DECL`（用 `DECL_SIZE`/`DECL_ALIGN` 而非 TREE_TYPE 的）、`RESULT_DECL`、`CONST_DECL`、
+  `LABEL_DECL`、`DEBUG_EXPR_DECL`、`NAMESPACE_DECL`。
+
+### Functions for C++（11.10.4）
+- 函数 = `FUNCTION_DECL`；重载集 = `OVERLOAD`（不是 declaration，不能用 DECL_ 宏；
+  用 `OVL_CURRENT`/`OVL_NEXT`，它们对 FUNCTION_DECL 也多态）。
+- `DECL_CONTEXT` = 函数所属的类（RECORD_TYPE/UNION_TYPE）或 namespace（NAMESPACE_DECL）；
+  虚函数返回实际定义它的类；友元用 `DECL_FRIEND_CONTEXT`。
+- 类成员谓词：`DECL_FUNCTION_MEMBER_P` / `DECL_STATIC_FUNCTION_P` / `DECL_NONSTATIC_MEMBER_FUNCTION_P` /
+  `DECL_CONST_MEMFUNC_P` / `DECL_VOLATILE_MEMFUNC_P` / `DECL_CONSTRUCTOR_P` / `DECL_COPY_CONSTRUCTOR_P` /
+  `DECL_DESTRUCTOR_P` / `DECL_OVERLOADED_OPERATOR_P` / `DECL_CONV_FN_P`。
+- thunk：`this += THUNK_DELTA; if (THUNK_VCALL_OFFSET) this += ...;` 然后跳 `DECL_INITIAL`。
+- `DECL_LINKONCE_P`（模板实例化，链接器去重）标 FIXME 尚未实现。
+
 ## 阅读状态
-- 已读首页与 Types for C++；**Declarations / C++ Expressions / Classes / Functions for C++ 子页尚未读**。
+- 已读首页与 Types for C++、Declarations/Working with declarations、Functions for C++、C++ Expressions；
+  **Types 首页 / Expressions / Statements / Classes / Namespaces 子页尚未读**。
 - 官方手册对 C++ testsuite 明确标 FIXME（见 05 笔记），故实际写 testcase 要看 `gcc/testsuite/g++.dg/README` 与现有用例。
