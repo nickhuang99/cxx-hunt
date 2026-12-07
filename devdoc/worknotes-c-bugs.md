@@ -1,0 +1,82 @@
+<!-- doc-class: historical -->
+# 工作笔记：C 类两条 bug 行研究（session 84e3daea，2026-12-08）
+
+## C2 — job 被信号杀死不发通知，空闲 chat 永久挂死（01a25080-b68e）
+
+### 研究结论：真 bug，仍在 master（22c818dcb）上
+`internal/tools/job.go:227` 仍是 `if job.Status == JobExited { ... append notice ... NotifyJobNoticeWaiters() }`。
+`JobKilled` 状态被排除在 notice 之外。
+
+### 根因（读代码，逐帧）
+reaper goroutine（`cmd.Wait()` 后）：
+- `err == nil` → JobExited
+- `err.(*exec.ExitError)` + `exitWasSignalled` → **JobKilled**（含 OOM/外部 SIGKILL）
+- 其它 → **JobKilled**
+只有 `JobExited` 发 notice。`JobKilled` 静默。
+
+唤醒链：`job_notice_wake.go` 的 LEVEL(`JobNoticePending`)+EDGE(channel)，
+`cli_chat.go:4748/4795` 的 idle select 靠 `case <-tools.JobNoticeWake()` 唤醒。
+该 select 的其他 arm（interruptCh/replayAbort/lineCh/SessionInboxIdleWake）**无超时 ticker**
+→ level 恒 false → 永久阻塞。
+
+### 为什么注释的理由只对一半成立
+注释："the kill action is synchronous — the caller already knows the outcome"。
+这只对 **`JobKill` action 显式调用**成立。看 `JobKill`（job.go:312）：
+它 signal 后 `select { case <-job.done: ... }` 等 reaper，caller 同步知道结果，确实不需要 notice。
+但**外部信号/OOM** 时 caller 是空闲 select，从没调过 JobKill，不知道结果，最需要通知。
+
+核心缺陷：`JobKilled` 一个 status 承担两种语义（"我杀的" / "别人杀的"），
+而 notice 条件只看 status 值，不看"是不是本进程发起的 kill"。
+
+### 修法（研究给出，待 worker 落地）
+给 `Job` struct 加 `killCalled bool`：
+1. `JobKill` 在发信号前置 `job.killCalled = true`（mutex 内）
+2. reaper notice 条件改为：
+   `if job.Status == JobExited || (job.Status == JobKilled && !job.killCalled)`
+   → 显式 kill 不发（caller 已知），外部 kill 发（唤醒等待者）
+3. 回归测试：起一个 job，用 SIGKILL 从外部杀其子进程，
+   断言 `JobNoticePending()` 变 true；另测显式 `JobKill` 不发 notice。
+
+### 相关缺口（本行不要求修）
+`GOPI_SESSION_MAX_WALLCLOCK`（8h，loop.go:418/4855）只约束引擎循环，
+idle select 不走该循环 → 对"等通知的 console"无效。可选加 wallclock 臂兜底。
+
+---
+
+## C1 — chat 只读 git 命令被 fence 拦（01a251ad-b056）
+
+### 研究结论：大部分已被 master `a355c08e1` 修复，残留一个设计问题
+briefing 基于旧 session `a0d54ba5`（2026-12-08 02:04）。查 master（22c818dcb）：
+- `internal/chatpolicy/defaults.go:23` 默认 posture 从 `prompt *` 改成 `allow *`（operator 2026-12-07 裁定）
+- `internal/tools/chat_write_guard.go:41` 明写 "READ-ONLY GIT IS NOT REFUSED (status/log/show/diff/ls-files/rev-parse)"
+- `:199` 明写 "EVERY DECISION RUNS NOW, INCLUDING forbidden"
+
+所以 briefing 的核心现象"只读 git status/log 被判 prompt 拒绝"在**默认 posture 下已不复现**。
+（注意：当前 session 用 `--policy allow` yolo，实测无法区分，故以代码判定为准。）
+
+### 残留问题（briefing 第三条验收标准仍成立）
+`prompt` decision 值**仍保留**：`chat_write_guard.go:169-171` 注释
+"prompt -> chatBashPolicyText: NOT run, NOT refused. A human is the only authority"。
+operator 2026-12-07 的原话是"不应该有任何 fence"，而 `prompt`（发问）和 `forbidden`（拒绝）
+都还是 fence。这是一个**设计抉择**：要不要彻底删除 prompt decision、让所有事都跑。
+- 主的裁定 `a355c08e1` 只改了默认 posture，没删 decision 值（chat_write_guard.go 仍支持三种 verdict）。
+- 但 `:199` 的注释说"三个 verdict 映射到三个结果的差异被这个裁定移除了"，措辞上像是要收敛，
+  而代码里 prompt/forbidden 分支仍在。
+  → **需要向 operator 确认**：briefing 的验收标准 3（删除 prompt decision）是否与 `a355c08e1` 的
+  设计意图一致，还是那条裁定只想要"默认全放行、显式 fence 仍有效"。
+
+### 授权句式问题（briefing 第二条）
+`chat_approval_authorization.go` 的 affirmative 解析是否覆盖 "I authorize to merge and delete branch"
+——这一条需要在 prompt 仍存在的前提下才有意义。若最终删除 prompt，此问题自动消解。
+
+### 结论：C1 不宜直接按 briefing 修（前提已变）
+正确动作：先向 operator 澄清"no fence"是要删 decision 值还是只改默认 posture。
+在澄清前，代码层面 C1 的"只读 git 被拦"已修复，无需动手。
+
+---
+
+## 分工决定（operator 2026-12-08 指令）
+- **B 类 5 条测试套件缺口** = 事务性 → 提 task 让 worker 跑（需 operator 起 worker）
+- **C 类 2 条 bug** = 研究学习 → 我自己读源码定位根因、写清修法（本笔记）
+  - C2：研究完成，修法明确，待 worker 落地
+  - C1：研究完成，发现前提已变，待 operator 澄清后再决定是否落地
