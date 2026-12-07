@@ -240,18 +240,110 @@ int main(){ LN<1> a; LN<1> b; f(a,b); }
 
 ---
 
-## 五、下一步验证
+## 四之四、【重要】我踩过的一个假证据陷阱，必须记下来
 
-1. **等 job-30**（`git log -S dependent_opaque_alias_p` 在 `gcc-14.4.0..gcc-15.3.0` 范围内）——
-   找出引入它的 commit 及其提交者说明
-2. **二分定位 GCC 的早期机制**：在 GCC 11 源码里找处理 alias template + lambda 的代码
-   ```bash
-   git grep -n "LAMBDA_EXPR" releases/gcc-11.5.0 -- gcc/cp/pt.cc
-   ```
-3. **构建完的 clang RelWithDebInfo 用 gdb 验证**：
-   在 `TransformLambdaExpr` 打断点，跑 `LN<1> a; LN<1> b;`
-   确认它被调用 **2 次** ⇒ 两次重建的直接证据
-4. **查 CWG 2794 的官方立场**（本地 `cxx` 无 CWG 页，需官网 wg21.link）
+**我用 `SAME<LN<1>, LN<1>>` 的报错信息判断类型是否相同，这个方法是错的。**
+
+GCC 输出：
+```
+error: aggregate 'SAME<<lambda()>, <lambda()> > s' has incomplete type
+```
+clang 输出：
+```
+error: implicit instantiation of undefined template 'SAME<(lambda at d1.cxx:1:37), (lambda at d1.cxx:1:37)>'
+```
+
+**两家都打印两次**，看起来像"两个不同类型"。但我据此怀疑 `is_same=1` 的实测结论，
+然后做了对照实验，发现**诊断输出根本不能用来判定**：
+
+```cpp
+template<class A, class B> const char* probe() { return __PRETTY_FUNCTION__; }
+probe<LN<1>, LN<1>>()
+```
+
+| 编译器 | `is_same_v` | `__PRETTY_FUNCTION__` |
+|---|---|---|
+| GCC 16.2 | **1** | `[with A = <lambda()>; B = <lambda()>]` |
+| clang 17.0.6 | **0** | `[A = (lambda at p2.cxx:3:37), B = (lambda at p2.cxx:3:37)]` |
+
+**GCC 判相同（1）却也打印两个 `<lambda()>`** —— 因为两个闭包类型**同名**，诊断渲染无法区分。
+
+**教训**：
+- `SAME<>` / `__PRETTY_FUNCTION__` 的**文字输出**不是类型身份的证据
+- 唯一可靠判据是 **`std::is_same_v` 的编译结果**
+- clang 的 `(lambda at p2.cxx:3:37)` 两个位置**完全相同**却判 `is_same=0`，
+  这反而是"同一处源码、每次替换重建"的最直接运行时证据
+
+---
+
+## 五、gdb 实测：GCC 的调用路径（不是推断）
+
+用 `cc1plus` 直接跑 gdb（已先校准空 TU `rc=0`）：
+
+### 5.1 `dependent_opaque_alias_p` 被调用 2 次
+
+```
+=== call 1 ===
+#0  dependent_opaque_alias_p (t=0x7ffff7b55d20) at pt.cc:6882
+#1  push_template_decl at pt.cc:6401
+#2  build_self_reference at class.cc:9465
+#3  begin_class_definition at semantics.cc:4239
+#4  begin_lambda_type at lambda.cc:165
+#5  cp_parser_lambda_expression at parser.cc:12781
+
+=== call 2 ===
+#0  dependent_opaque_alias_p (t=0x7ffff7b55738) at pt.cc:6882
+#1  push_template_decl at pt.cc:6401
+#2  start_decl at decl.cc:6798
+TOTAL CALLS = 2
+```
+
+- **call 1**：解析 lambda 本身（`cp_parser_lambda_expression` → `begin_lambda_type`）
+- **call 2**：声明 `LN<1> a` 时（`start_decl`）
+
+### 5.2 但对本用例它返回 `false`
+
+```
+Value returned is $1 = false
+```
+
+⇒ **本用例不是靠 `dependent_opaque_alias_p` 命中解决的。** 我上一轮"分支2 正是本用例"
+的结论**在语义上解释了设计意图，但不是 gdb 测到的实际路径**。这个区别必须保留。
+
+### 5.3 GCC 实际执行的代码：`push_template_decl` 里的手动标记
+
+`pt.cc:6398-6408`（call 2 的落点）：
+
+```cpp
+if (is_typedef_decl (decl)
+    && (dependent_opaque_alias_p (TREE_TYPE (decl))
+        || dependent_alias_template_spec_p (TREE_TYPE (decl), nt_opaque)))
+  {
+    /* Manually mark such aliases as dependent so that dependent_type_p_r
+       doesn't have to handle them.  */
+    TYPE_DEPENDENT_P_VALID (TREE_TYPE (decl)) = true;
+    TYPE_DEPENDENT_P (TREE_TYPE (decl)) = true;
+    /* The identity of such aliases is hairy; see structural_comptypes.  */
+    SET_TYPE_STRUCTURAL_EQUALITY (TREE_TYPE (decl));
+  }
+```
+
+**第二个条件 `dependent_alias_template_spec_p(..., nt_opaque)` 才是本用例的入口**
+（`dependent_opaque_alias_p` 返回 false，`||` 转到下一个）。
+它命中后执行 `SET_TYPE_STRUCTURAL_EQUALITY` —— **这才是"判相同"的机制**。
+
+> **诚实标注**：我用 gdb 只数了 `dependent_opaque_alias_p` 的调用（2 次、返回 false），
+> 以及 `structural_comptypes` 的调用（1 次，来自 `ctp_hasher` 的哈希表查找）。
+> **`dependent_alias_template_spec_p` 的返回值我没有单独测**——
+> 从 `||` 短路语义 + 最终 `is_same=1` 推出它必然返回 true，这是**推断**。
+
+### 5.4 GCC 11.4 为何也判相同
+
+**仍未定位。** `blob:none` 克隆没有 gcc-11 release tag 的 blob
+（`fatal: Not a valid object name releases/gcc-11.5.0:gcc/cp/pt.cc`），
+该 tag 的历史里 `dependent_opaque_alias_p` 不存在，但等价机制可能在
+`dependent_alias_template_spec_p` / `alias_template_specialization_p` 的早期形态里。
+**这一条保持为未解问题，不硬下结论。**
 
 ---
 
