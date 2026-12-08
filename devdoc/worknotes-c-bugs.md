@@ -204,3 +204,21 @@ C2 当时状态仍 in_progress：result=verdict=DOABLE items=0，ground master=5
 **复核方法固化**：bug 行的交付验收不能只读 worker 的 task-report（那是它自己的陈述），
 要到 ground 里 (1) 确认 commit 存在且工作树干净 (2) 亲自 grep 修复符号
 (3) 亲自跑测试命令。判据是实测输出，不是报告文字。
+
+### worker 自主 bug 行的重复判别（2026-12-08 21:31）
+C1(01a251ad-b056) 被取消前提交了多条 bug 行，后续 worker 又各自发现并提交同类行，
+出现两组重复，均靠"同一 bug + 同一 repo + 已完成行已有交付"判据消除：
+- B5 上游材料：旧行 01a2524a 被取消前已完成(commit a24411a)，重提行 01a2558e-a334 取消。
+- TestToolResultCapCostMeasure 计时门槛：01a255c8(由 01a25591 提交,21:12)已交付
+  zbook master commit d4f6a59c(绝对毫秒→相对基线ratio判据)；01a255bb-8834(由 C1 20:58
+  提交)重复，取消。
+
+**判据（取消重复行前必查）**：
+1. summary 描述的是不是同一个 bug/测试？（字面措辞可能不同，看被测对象）
+2. deliverable.repo 是否相同？（都是 /home/nick/work/gopi）
+3. 已完成行的修复是否真落地交付点？（到 ground/master 用 git cat-file 或 grep 符号确认，
+   不能只看行 status=completed——C2 就出现过 completed 但 push 未完成）
+三条全中 → 取消重复行，reason 写明已完成行的 commit hash。
+
+注意 delivered commit 在 rebase 后 hash 会变（C2: ground 5cf51e92 → zbook d886ca8f），
+故判据是"交付点 master 上有同一修复内容"，不是"hash 相同"。
