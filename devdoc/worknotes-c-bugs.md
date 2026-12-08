@@ -255,3 +255,25 @@ clang 23/21/20 行(01a251c5-7777) completed 后，GitHub 远端仍停在旧 comm
 
 **判据**：行 completed + 本地 master 领先 GitHub ≠ delivery 失败；先看 delivery 日志
 确认 push 到了 local origin，再由 chat 补推 GitHub。不要因为"GitHub 没动"就重派任务。
+
+### GCC14.4 三套件长跑的时序误判与 linger 风险（2026-12-08 22:21 实测）
+背景：我写的 [1/2] 收口行(01a255da-644f) 与 [2/2] FAIL分类行(01a255da-646b) 串行链。
+
+**我 briefing 的时序误判**：我给 [2/2] 的前提是"三套件已收口有 FAIL 可分类"，
+但 [1/2] 实测发现链串行仍停在套件1(check-gcc-c)，g++.sum/libstdc++.sum 根本不存在，
+gcc.sum 只是 4 个并行分片之一（gcc/gcc1/gcc2/gcc3，均无 unexpected failures 汇总行）。
+1002 PASS/min 推算剩余 342min≈5.7h。故 [2/2] 的前提不成立，执行者(turns=1)已自行
+识别并考虑 reframe —— 它做得对，没硬造数字。教训：长跑任务拆串行链时，
+下游 briefing 不能假设上游的长跑已完成，必须写明"若上游数据未就绪则如何处理"。
+
+**Linger=no 风险（待 operator 决策，未擅自改）**：
+`loginctl show-user nick | grep Linger` → `Linger=no`。
+systemd-run --user 的 unit 依赖 user manager；当最后一个 login session 退出，
+user manager 终止，unit 连同 5.7h 长跑一起死。当前有 5 个活跃 session(pts/1-4+seat0)，
+我这个 chat 是 pts/3，风险不迫近。
+`loginctl enable-linger nick`（普通用户对自己开启，无需 root，可逆：disable-linger）
+可保长跑，但它是持久化的主机级状态改动(Rule 35 persistent dependency)，
+operator 未授权，我不擅自改。若长跑跨夜，需 operator 决定。
+
+**实测进度快照**：unit active 42min，gcc 四分片 PASS 合计约13.4万且实时增长，
+mtime 每次查询都在变 —— 长跑健康，无 OOM。
