@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 16.2.0 | 曾跑全绿（42178/162837 PASS），但**构建目录已删，无法复验** | 未跑完 | 不再引用旧数字 | 无现存 .sum |
 | 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
-| 14.4.0 | check-gcc-c 四分片 PASS ~5.4万仍在长跑（systemd unit gopi-gcc14-check），未收口 | 未跑 | 91 FAIL 全在 gcc.dg/guality，真实语义回归 0（分片态归类，行号待收口后重取） | `findings/gcc-14.4.0-dejagnu.md` + `gcc-14.4.0-dejagnu-sum-status.md` |
+| 14.4.0 | check-gcc-c **已收口**：197990 PASS/91 FAIL/17 XPASS，91 FAIL 全 guality、真实语义回归 0，行号全部实测可引用（80 optimized-out / 11 value-mismatch） | g++ 通道 6146 PASS 未收口；libstdc++ 未跑 | 收口后逐条归类已完成；g++/libstdc++ 待后续任务 | `findings/gcc-14.4.0-dejagnu.md`（收口表）+ `gcc-14.4.0-dejagnu-sum-status.md` |
 | 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
 
 ## Clang（源码构建 + 官方二进制）
