@@ -372,3 +372,27 @@ libstdc++ 14469s/rc=0(sum在 x86_64-pc-linux-gnu/libstdc++-v3/testsuite/，
 
 判据固化：worker idle 退出先看日志的逐条 gate 拒绝原因，不要归咎 notify；
 零提交 TOO_BIG 行用 --force 写回 completed；cancelled parent 用 --clear-parent 解 child。
+
+### failed 任务成果审计（2026-12-09 05:26，操作员要求查昨日 failed 有无丢工作）
+全库 failed=5 条，逐条查 session 目录 + ground + cxx-hunt master：
+
+**11-30 三条 suyu（01a228f0-8fa8/8f66/8e6b）**：API key 占位符错，run 5s 即退，
+session 只有 5 个标准文件 + 1134B 空骨架 report → 零成果，无可抢救。
+
+**12-06 两条 clang（网络中断 no route to host / connection timed out，跑 3-5min）**：
+- 01a2484c-bbe4：有 matrix.tsv(20行中间数据)、HANDOFF、wip deposit(3文件,tracked.patch=0字节)。
+  HANDOFF 明说 cases/matrix/ 与 tools/matrix/ 两目录**不在** deposit 里，只在 source worktree；
+  而 source worktree /home/nick/workspace/gopi-01a2484c... 已被回收 → 那两目录当时看着丢了。
+- 01a2484d-0100：evidence/ 4个条文文件(HTML/TXT, ~500KB)，从本地标准库抓的，report 空骨架。
+
+**核查结果：实质成果全部已由后续成功任务继承到 cxx-hunt master，无丢失**：
+- tools/matrix.sh、cases/matrix/(ctl_consteval/hello/variant,neg_illegal)、
+  cases/openpr/h3mtxt_opv.C、cases/orig/p99505_mem_decltype.C → 全在 HEAD
+- 标准分析 → findings/cwg-2794-standard-defect.md、findings/standard-analysis-temp-alias-5.md 在 HEAD
+- 0100 的条文副本：3个在别处也有2份，唯一单份 dcl.type.txt 可从 /mnt/sda3/diabloforum/cxx/dcl.type.html
+  (240682B) 随时重生成；master 文档引用的是成功重派任务 01a2484c-dcad 的 session，非这俩 failed，无死链。
+- 真正没进 master 的只有 matrix.tsv(采集中间态,20行) 和一堆 0 字节 .err 占位——均被后来完整矩阵取代，非交付物。
+
+**判据固化**：审计 failed 任务先看①session目录非标准文件②source worktree 是否还在③成果是否已由后续任务
+落 master(git cat-file -e HEAD:path)④deposit 未携带的目录要单独追。网络中断类 run 的 report 常是空骨架，
+但成果可能在 wip deposit 或已被继承——不能只看 report。
