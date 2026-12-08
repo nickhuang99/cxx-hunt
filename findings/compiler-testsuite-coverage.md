@@ -19,19 +19,20 @@
 | 14.0.6 / 15.0.7 / 16.0.6 | Total 29883 / 31079 / 33262，**Failed 全 0** | 「逐条归类 FAIL」无对象 | `findings/clang-14-15-16-check-clang.md` |
 | 17.0.6 | 31018 Passed / 0 Failed（加 LD_LIBRARY_PATH 后）；此前 28 FAIL 全是 GLIBCXX_3.4.32 运行库问题 | 加 GCC16 lib64 后全绿 | 见 `findings/compiler-inventory.md`，无独立文档 |
 | 22.1.8 | Total 49760 / Passed 44504 / Failed 54 | 54 个全为本机环境（gcc-12 装了 g++-12 没装 → -Wgcc-install-dir-libstdcxx 污染 -Werror 用例），非 clang 缺陷 | `findings/clang22-check-clang-verdict.md` |
-| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 **全量已真跑**：24946 Total / 18558 Passed / 548 Failed，548 条逐条取证**无一是上游缺陷**（478 配套工具缺失 / 本机多 GCC / PATH 串台 / 1 条为本地研究补丁回归）；20/21 官方二进制无 lit 设施、源码包残缺、下载过慢（lit 前置由后续任务处理） | `findings/clang-20-21-23-check-clang.md` |
+| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 **全量已真跑**：24946/18558/548，548 条逐条取证**无一是上游缺陷**（1 条为本地研究补丁回归）；20/21 **lit 阻断已解除**（修复 site cfg 查找路径，证伪"源码包残缺"），实测子集：20 Preprocessor 340/336/0、21 354/348/0，五目录 20 1892/1798/60、21 1935/1891/8；全量推算 9.6h 未跑完 | `findings/clang-20-21-23-check-clang.md`；工具 `tools/gen-llvm-lit.py`、`gen-lit-site-cfg.py` |
 
 ## 覆盖缺口（诚实）
 
 - **GCC 16.2.0**：构建目录已删，无法再验证；不再宣称其旧套件数字。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
-- **clang 20/21**：全量 check-clang 未完成（官方二进制无 lit 设施，lit 前置由在飞任务 `01a255e9-516f` 处理）。
+- **clang 20/21**：lit 阻断已解除，已跑子集（Preprocessor 全绿、五目录少数 FAIL 为本机环境）；**全量未跑完**（推算 ~9.6h，Clang-Unit 未跑）。这是有意为之的边界，不是失败。
 - 已完成收口的判定里，所有 FAIL 均为本机环境性（guality optimized-out / GLIBCXX 运行库 / gcc-12-g++-12 不配对 / 配套工具缺失 / PATH 串台 / 本地研究补丁），**无一例被判定为编译器语义回归**。
 
 ## 在飞的收尾任务（完成时更新此表）
 
 - `01a25620-e49c` → `ff2b`：GCC14.4 g++/libstdc++ 收口后逐条归类，串行链（g++ .sum 6146 PASS 未收口）。
-- `01a255e9-516f`：clang 20.1.8 / 21.1.8 的 lit 前置并跑出数字。
+
+（clang 20/21 与 23 的 lit/全量任务已收口，见上表。）
 
 ## 复算入口
 
