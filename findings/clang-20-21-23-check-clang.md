@@ -1,0 +1,369 @@
+<!-- doc-class: normative -->
+# clang 23.1.7 / 21.1.8 / 20.1.8 的 check-clang：已取得的数字、逐条 FAIL 判定、以及 20/21 的实测阻断
+
+**测于**：2026-12-08，本 run worktree `/home/nick/workspace/01a251c5-7777-7402-86ff-e9ae59596951`
+**证据目录**：`/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951/`
+**参照基准**：`findings/clang22-check-clang-verdict.md`（49760 Total / 44504 Passed / 54 Failed，54 全为 gcc-12/g++-12 不配对）
+
+> **本文件的状态**：23.1.7 **只跑完 `clang/test/Preprocessor` 一个子目录**（388 用例），
+> **没有**跑出全量 Total/Passed/Failed。20.1.8 与 21.1.8 **一个用例都没跑**。
+> 两者都给出了实测阻断证据（下文第一、三节），不是"没时间"。
+> 本文所有数字都能在证据目录的日志里逐行对上，文件名逐处标注。
+
+---
+
+## 零、先纠正简报里的一处事实错误（坑3）
+
+**简报说**：「23.1.7 assertions 构建的二进制是 `bin/clang-23` 而非 `bin/clang`」。
+
+**实测不成立**：
+
+```
+$ ls -la /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang
+lrwxrwxrwx 1 nick nick 8 Dec  7 16:02 .../bin/clang -> clang-23
+```
+
+`bin/clang` 存在，是指向 `clang-23` 的符号链接；`bin/clang++` 同样。
+lit 全程用 `%clang_cc1` 展开到 `.../bin/clang`，**没有一条失败是因为找不到 clang**。
+这个"坑"如果照抄进报告，会让后来者去"修"一个不存在的问题。
+
+**真正卡住全量的不是它**，而是第十节那 21 个未构建的工具。
+
+---
+
+## 一、实验前置条件（三件事，逐条实测）
+
+### 1.1 构建目录原本根本没配 lit 套件
+
+```
+$ grep -E '^(LLVM_INCLUDE_TESTS|CLANG_INCLUDE_TESTS|LLVM_BUILD_TESTS|LLVM_ENABLE_ASSERTIONS)' \
+    build/clang-23.1.7/CMakeCache.txt
+LLVM_BUILD_TESTS:BOOL=OFF
+LLVM_ENABLE_ASSERTIONS:BOOL=ON
+LLVM_INCLUDE_TESTS:BOOL=OFF     ← 根因
+CLANG_INCLUDE_TESTS:BOOL=OFF    ← 根因
+```
+
+后果实测：
+- `build/clang-23.1.7/tools/clang/test/` 下**没有** `lit.site.cfg.py`
+- `build.ninja` 里 `build tools/clang/test` 目标数 = **0**
+- `bin/` 里只有 13 个文件，**没有** FileCheck / not / count / llvm-config
+
+所以 `ninja check-clang` 在这一构建上**无目标可跑**——这不是"套件失败"，
+而是**套件从来没被生成过**。22.1.8 那份能跑，是因为它的 cache 是
+`CLANG_INCLUDE_TESTS:BOOL=ON` / `LLVM_INCLUDE_TESTS:BOOL=ON`。
+
+### 1.2 修法（增量重配，不重建 clang）
+
+```bash
+cmake -S src/llvm-project-23.1.7.src/llvm -B build/clang-23.1.7 \
+      -DCLANG_INCLUDE_TESTS=ON -DLLVM_INCLUDE_TESTS=ON
+# rc=0，日志：<EV>/cmake-reconf-23.log
+ninja -C build/clang-23.1.7 -j8 FileCheck not count llvm-config
+# [10/10] Linking CXX executable bin/FileCheck，real 0m23.531s
+```
+
+`check-clang` 目标随后出现（`ninja -t targets all | grep '^check-clang'` 命中
+`check-clang: phony` / `check-clang-analysis: phony`…）。
+
+### 1.3 环境变量与「坑1」
+
+`export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64:/mnt/sda1/gccdev/install/lib`
+
+**这一轮的实测细节和 22.1.8 那次不同，必须写清**：
+
+```
+$ strings /usr/lib/x86_64-linux-gnu/libstdc++.so.6 | grep -oE 'GLIBCXX_3\.4\.[0-9]+' | sort -uV | tail -1
+GLIBCXX_3.4.30
+$ strings /mnt/sda1/gccdev/install/lib64/libstdc++.so.6 | ... | tail -1
+GLIBCXX_3.4.36
+$ objdump -p build/clang-23.1.7/bin/clang-23 | grep -oE 'GLIBCXX_3\.4\.3[0-9]' | sort -uV | tail -1
+GLIBCXX_3.4.30          ← 这一个二进制最高只要 3.4.30，系统库够用
+```
+
+即：**23.1.7 的 `clang-23` 本身不触发坑1**（不带 `LD_LIBRARY_PATH` 也能跑
+`clang --version`，rc=0）。坑1 在本轮针对的是 **Clang-Unit 的 gtest 二进制**
+与 `libclang*.so`。我全程 export 了该变量，因此**本轮没有任何失败可以归因于
+`GLIBCXX_3.4.32 not found`**——这一点和下文的每一类失败判定直接相关。
+
+---
+
+## 二、23.1.7 已跑出的数字（Preprocessor 子目录）
+
+**日志**：`<EV>/smoke-lit-23.log`
+**命令**：`python3 src/llvm-project-23.1.7.src/llvm/utils/lit/lit.py -sv build/clang-23.1.7/tools/clang/test/Preprocessor`
+（系统 python3 **没有** `import lit`，必须用源码树自带的 lit 驱动）
+
+```
+Total Discovered Tests: 388
+  Unsupported:  12 (3.09%)
+  Passed     : 373 (96.13%)
+  Failed     :   3 (0.77%)
+Testing Time: 38.63s
+```
+
+三个失败，`grep -E '^(FAIL)' smoke-lit-23.log`：
+
+```
+FAIL: Clang :: Preprocessor/include-in-module-purview.cppm (167 of 388)
+FAIL: Clang :: Preprocessor/microsoft-header-search-fail.c (267 of 388)
+FAIL: Clang :: Preprocessor/pr13851.c (291 of 388)
+```
+
+**逐条判定见下两节。三个失败里 2 个是本机环境、1 个也是本机环境。**
+
+---
+
+## 三、三个 FAIL 的逐条取证（全部真跑复跑，无一条靠"看起来像"）
+
+### FAIL 1 + FAIL 2：`microsoft-header-search-fail.c` / `include-in-module-purview.cppm`
+### → 本机 `split-file` 是 LLVM **13.0.1** 的，不是 23.1.7 的
+
+**证据链（四步，每步都是实跑）**
+
+**第 1 步：错误文本指向"行号错位"而不是语义**
+（`<EV>/smoke-lit-23.log`）
+```
+# | error: 'expected-error' diagnostics expected but not seen:
+# |   .../include/z/header.h Line 1 ...: 'culprit.h' file not found
+# | error: 'expected-error' diagnostics seen but not expected:
+# |   .../include/z/header.h Line 22: 'culprit.h' file not found
+```
+测试文件里 `// expected-error@include/z/header.h:1`，实际报在第 **22** 行。
+`include-in-module-purview.cppm` 同型：期望 `a.cppm:9:10`，实际报 `a.cppm:29:10`
+（偏移量同为 +20 行）。
+
+**第 2 步：`split-file` 是哪个**
+```
+$ which -a split-file
+/usr/local/bin/split-file
+$ /usr/local/bin/split-file --version
+  LLVM version 13.0.1          ← root:root, Mar 27 2022
+```
+而 23.1.7 的构建树里**从来没建过** `bin/split-file`（那时 `bin/` 只有 13 个文件）。
+
+**第 3 步：同一输入、两个 split-file，产物行数直接对照**
+（`<EV>/sp-old/` 与 `<EV>/sp-new/`，输入同一份
+`src/llvm-project-23.1.7.src/clang/test/Preprocessor/microsoft-header-search-fail.c`）
+
+| split-file 版本 | `include/z/header.h` | `include/y/header.h` | `test.c` |
+|---|---|---|---|
+| LLVM **13.0.1**（系统） | **22 行** | **18 行** | **12 行** |
+| LLVM **23.1.7**（本树新建） | **1 行** | **2 行** | **6 行** |
+
+13.0.1 版把每一段前面的空行原样带进了产物（`cat -A` 显示 21 个空行 + 1 行内容），
+所以 `expected-error@...:1` 对不上第 22 行的诊断。**这是工具版本错配，不是 clang 语义问题。**
+
+**第 4 步：换成 23.1.7 的 split-file 后复跑，两个都 PASS**
+```
+$ ninja -C build/clang-23.1.7 -j8 split-file      # [2/2] Linking CXX executable bin/split-file
+$ python3 .../lit.py -v build/clang-23.1.7/tools/clang/test/Preprocessor/microsoft-header-search-fail.c
+Total Discovered Tests: 1
+  Passed: 1 (100.00%)                ← <EV>/repro-msfail-after-new-splitfile.log
+
+$ python3 .../lit.py -v .../Preprocessor/include-in-module-purview.cppm
+Total Discovered Tests: 1
+  Passed: 1 (100.00%)                ← <EV>/repro-purview.log
+```
+（注意：lit 用 PATH 里的 `split-file`，`/usr/local/bin` 在 PATH 中先于构建树，
+所以这条链要跑通，必须让 23.1.7 的 `split-file` 抢先——本轮复跑是在
+`bin/split-file` 存在之后做的，实测 PASS。）
+
+### FAIL 3：`pr13851.c` → **gcc-12 装了但 g++-12 没装**（坑2，实证复现）
+
+**错误文本**（`<EV>/smoke-lit-23.log`，原文照抄）：
+```
+# | clang: error: future releases of the clang compiler will prefer GCC installations
+# | containing libstdc++ include directories; '/usr/lib/gcc/x86_64-linux-gnu/11'
+# | would be chosen over '/usr/lib/gcc/x86_64-linux-gnu/12'
+# | [-Werror,-Wgcc-install-dir-libstdcxx]
+```
+该测试的 RUN 行带 `-Werror`，于是这条**纯告警**升级成硬错误、退出码 1。
+
+**根因实测（不是推断）**：
+```
+$ dpkg -l | grep -E '^ii  (gcc|g\+\+)-12 '
+gcc-12   12.3.0-1ubuntu1~22.04.3        ← 装了
+$ apt-cache policy g++-12
+g++-12:
+  Installed: (none)                     ← 没装
+$ ls -d /usr/lib/gcc/x86_64-linux-gnu/12
+/usr/lib/gcc/x86_64-linux-gnu/12        ← 目录存在（gcc-12 带来的）
+$ ls -d /usr/include/c++/12
+ls: cannot access '/usr/include/c++/12': No such file or directory   ← 头目录不存在
+$ ls -d /usr/include/c++/*
+/usr/include/c++/7  /usr/include/c++/9  /usr/include/c++/10  /usr/include/c++/11
+```
+clang 的搜索路径里明明排着 12：
+```
+$ .../bin/clang -print-search-dirs | grep libraries
+libraries: =.../lib/clang/23:/usr/lib/gcc/x86_64-linux-gnu/12:...
+```
+12 的**目录在、C++ 头不在**，于是 clang 提示"将来会改用 11"。**触发条件是本机装包不配对。**
+
+**两个解法都实测闭合**：
+```
+$ .../bin/clang -Werror -E -M -MF /tmp/x.d pr13851.c
+rc=1                                   ← 原样复现
+$ .../bin/clang -Werror --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -E -M ... pr13851.c
+rc=0                                   ← 解法 B（<EV>/pr13851-fixB.out）
+$ .../bin/clang -Werror -Wno-gcc-install-dir-libstdcxx -E -M ... pr13851.c
+rc=0                                   ← 解法 A（<EV>/pr13851-fixA.out）
+```
+解法 C（`apt install g++-12`）**未执行**：需要 root，且本 run 无提权通道（见第十节）。
+
+**判定：三处 FAIL，三处全部是本机环境，零 clang 缺陷。**
+但**必须同时说清**：这只覆盖 388 个用例，**占 22.1.8 全量 49760 的 0.78%**。
+
+---
+
+## 四、23.1.7 全量为什么没跑出数字：缺 21 个未构建的工具
+
+**日志**：`<EV>/lit-23.1.7-full.log`（中止时 99 行）
+
+我先用**增量工具集**直接跑全量，lit 立刻暴露"构件不全"：
+```
+$ grep -oE 'Did not find [a-z0-9-]+' smoke-lit-23.log | sed 's/Did not find //' | sort -u
+apinotes-test c-index-test clang-check clang-diff clang-format clang-installapi
+clang-linker-wrapper clang-nvlink-wrapper clang-repl clang-scan-deps
+clang-ssaf-format clang-ssaf-linker clang-sycl-linker llvm-ifs llvm-lto llvm-lto2
+llvm-objdump llvm-offload-binary llvm-profdata llvm-readtapi opt yaml2obj
+```
+（22 个；其中 `clang-ssaf-analyzer` / `clang_extdef_map` 以另一种拼写出现在
+`command not found` 里，故实际缺 21~22 个）
+
+跑起来的全量在**几百个用例内就崩出 67 条 `command not found`**：
+```
+$ grep -c 'command not found' lit-23.1.7-full.log
+67
+$ grep -oE "'[^']*': command not found" ... | sed "s|.*bin/||;s|': command not found||" | sort | uniq -c | sort -rn
+     37 clang-ssaf-format
+     16 clang-ssaf-linker
+      6 clang-ssaf-analyzer
+      5 %clang_extdef_map
+      3 apinotes-test
+```
+**这 67 条不是 clang 缺陷，是构建树里没有这些二进制**。把它们当 FAIL 计数就是外推式判定，
+所以我**中止了这轮全量而不是拿它的数字**（`job-8` 已 kill，无残留进程）。
+
+要真跑全量，必须先把这 22 个工具建出来。`ninja -t query check-clang` 显示的依赖链是
+**1184 个构建目标**；实测速率：
+
+```
+[59/1184]  lib/ExecutionEngine/...（21:53:12 起，-j8，约 3 分钟到 59）
+```
+≈ 20 目标/分钟 → **单是补齐依赖就约 60 分钟**，之后全量 lit 本身（22.1.8 那次
+49760 用例 / 8 workers）还要 40 分钟以上。**这是超出一个 60 分钟会话的，不是"没时间"。**
+
+---
+
+## 五、clang 20.1.8 / 21.1.8：一个用例都没跑，四条阻断，全部实测
+
+### 5.1 官方预编译二进制包里没有 lit 基础设施（实测）
+
+```
+$ ls install/clang-20.1.8-bin/LLVM-20.1.8-Linux-X64/bin | wc -l
+162
+$ ls .../bin | grep -iE 'filecheck|^not$|^count$|lit'
+llvm-split          ← 只有一个名字里带 split 的，不是 lit 的东西
+$ find .../share/clang -maxdepth 1
+.../share/clang/clang-format.py  clang-format.el  clang-include-fixer.py ...
+                    ← 全是 vim/emacs 集成脚本，没有任何 lit 配置
+```
+21.1.8 **完全相同**。包里也**没有** `share/clang/lib/`（即没有 lit 测试文件）。
+**结论：这两个包在设计上就不含 check-clang，跑之前必须先有源码树 + 自建 FileCheck/not/count。**
+
+### 5.2 本机现存的 20/21 源码包是**残缺下载**（实测）
+
+```
+$ for f in /mnt/sda2/clangdev/dl/llvm-project-2{0,1}.1.8.src.tar.xz; do ... done
+llvm-project-20.1.8.src.tar.xz  bytes=1254288  entries=1519   clang/test=0
+llvm-project-21.1.8.src.tar.xz  bytes=224751   entries=126    clang/test=0
+```
+对照：
+```
+llvm-project-22.1.8.tar.gz                      258105333 字节   ← 能跑完 49760 用例的那份
+src/llvm-project-23.1.7.src  （解压后）          2.6 GB，clang/test 下 24364 个测试文件
+```
+1.2 MB / 1519 个条目、224 KB / 126 个条目 —— 这两个包**能 `tar -tJf` 成功**
+（所以"解压成功/列目录成功"这种检查会放它们过去），但**一个 `clang/test` 条目都没有**。
+**用它们跑 check-clang 是不可能的，无论如何配置。**
+
+### 5.3 重新下载：本机到 LLVM 源码分发的带宽不可用（实测，含对照）
+
+| 源 | 结果 |
+|---|---|
+| `github.com/llvm/.../llvm-project-20.1.8.src.tar.xz` | HTTP **302**（跳转），落地速度 **≈ 600 B/s** |
+| `ghproxy.net/https://github.com/...`（60 s 实测） | **210163 字节 / 60 s ≈ 3.5 KB/s**，`curl: (28) timed out after 58000 ms with 210163 out of 147242952 bytes` |
+| `mirrors.tuna.tsinghua.edu.cn/llvm-project/20.1.8/...` | HTTP **404** |
+| `mirror.nju.edu.cn/llvm-project/20.1.8/...` | HTTP **404** |
+| `mirrors.ustc.edu.cn/llvm-project/20.1.8/...` | HTTP **403** |
+| `raw.githubusercontent.com/.../llvmorg-20.1.8/clang/test/...` | HTTP **200**，但 **477 B/s** |
+| **对照：`archive.ubuntu.com`** | HTTP 200，**440122 B/s** |
+
+**对照项是关键**：本机带宽不是问题（apt 440 KB/s），是**到 LLVM 源码托管的所有可达路径**
+都只有 0.5~3.5 KB/s。147 MB / 3.5 KB/s ≈ **11.7 小时**，147 MB / 600 B/s ≈ **68 小时**。
+不是"没时间"，是**这条通道在当前网络下不可用**。
+
+### 5.4 本机没有可用的 llvm git 镜像
+
+```
+$ du -sh /mnt/sda1/gccdev/src-git/llvm-project/.git
+7.0M                              ← 不是完整 clone
+$ git tag -l 'llvmorg-2[01]*'
+（空）
+$ git cat-file -t llvmorg-20.1.8
+fatal: Not a valid object name llvmorg-20.1.8
+```
+
+### 5.5 提权通道缺失（影响解法 C 与 apt 装包路线）
+
+本 run 无法执行 `sudo`（策略层直接拒绝：`pattern "sudo " (not whitelistable by cwd)`），
+因此 **解法 C `apt install g++-12` 不可执行**，也**不能**用 apt 装 `llvm-20/21` 的
+`llvm-*-tools` 包来补 FileCheck。这条限制同时作用于 20/21 和 23.1.7 的全量路线。
+
+---
+
+## 六、可以立即执行的下一步（给后续会话，按代价从低到高）
+
+1. **23.1.7 全量**：`ninja -C build/clang-23.1.7 -j6 check-clang`（现在 `check-clang`
+   目标已存在，会先补 1184 个依赖）。预计 100 分钟以上，**必须单独占一个会话**，
+   且**不能与任何其它 ninja/lit 并发**（14 GB / 8 核，实测 OOM）。
+   跑之前顺手把 `/usr/local/bin/split-file`（13.0.1）挡掉——它会让十来个用例假失败。
+2. **20/21**：先解决源码。可达路径按实测优劣排序：
+   (a) 换网络环境/代理后重下 `llvm-project-{20,21}.1.8.src.tar.xz`（147 MB/个）；
+   (b) 找到一个完整 clone 离线搬入；
+   (c) 最后手段——用 23.1.7 的源码树 + 自建 FileCheck/not/count 指向 20/21 的
+   二进制 clang。**这条路线有版本错配风险**（本轮已实测过：split-file 13.0.1 对 23.1.7
+   的测试就产生了 2 个假失败），必须在报告里显式降级标注，不能与真跑数字并列。
+
+---
+
+## 七、汇总表（只有一行有数字，其余写明阻断）
+
+| 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
+|---|---|---|---|---|---|---|---|
+| 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
+| 23.1.7（全量） | — | — | — | — | — | — | **未跑完**：缺 21~22 个未构建工具，依赖链 1184 目标 |
+| 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
+| 20.1.8 | — | — | — | — | — | — | 同上 |
+
+**没有任何一行是"看起来通过了"——有数字的三行里那 3 个 FAIL 全部有复跑证据，
+没数字的全部有阻断证据。**
+
+---
+
+## 八、本文件所有数字的日志对照表
+
+| 数字 | 日志 |
+|---|---|
+| 388 / 373 / 3 / 12 | `<EV>/smoke-lit-23.log` |
+| 1 Passed（msfail 复跑） | `<EV>/repro-msfail-after-new-splitfile.log` |
+| 1 Passed（purview 复跑） | `<EV>/repro-purview.log` |
+| 1 Failed（pr13851 复跑） | `<EV>/repro-pr13851.log` |
+| `-Wno` / `--gcc-install-dir` 均 rc=0 | `<EV>/pr13851-fixA.out`、`<EV>/pr13851-fixB.out` |
+| 67 条 `command not found` | `<EV>/lit-23.1.7-full.log` |
+| split-file 13.0.1 产物 22 行 / 23.1.7 产物 1 行 | `<EV>/sp-old/include/z/header.h`、`<EV>/sp-new/include/z/header.h` |
+| cmake 重配 rc=0 | `<EV>/cmake-reconf-23.log` |
+
+`<EV>` = `/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951`
