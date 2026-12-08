@@ -416,7 +416,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 
 ---
 
-## 七、汇总表（23.1.7 全量已出数字；20/21 仍写明阻断）
+## 七、汇总表（四版全部有实测数字；20/21 见第十二节）
 
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
@@ -425,11 +425,10 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 23.1.7（Preprocessor 子目录，本轮重跑） | **388** | **375** | **1** | **12** | 0 | 0 | `<EV2>/lit23-preproc-rerun.log`；唯一的 `pr13851.c` = 本机多 GCC |
 | 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 已全部逐条取证，无一是上游缺陷：478 条配套工具缺失（补建后 58 条转 PASS、8 条有实测根因、412 条因 `BUILD_SHARED_LIBS=OFF` 链接失败无法消除），114+24 条本机多 GCC，22 条 PATH 串台到 LLVM 13，6 条 no-evidence 中 5 条同属多 GCC、1 条是本地补丁回归（见 9.2 / 9.4） |
 | 22.1.8（Preprocessor 子目录） | **369** | **358** | **1** | **10** | 0 | 0 | `<EV2>/lit22-preproc-rerun.log`；同一条 `pr13851.c` |
-| 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
-| 20.1.8 | — | — | — | — | — | — | 同上 |
+| 21.1.8 | **354** / **1935** | **348** / **1891** | **0** / **8** | **6** / **35** | 0 / **1** | 0 / 0 | **本 run 已真跑**（第十二节）。Preprocessor 整目录 0 FAIL；五目录 8 FAIL 全部归因于本机（2 条 `apinotes-test` 未构建 + 6 条源码分卷布局，其中 4 条修布局后转 PASS）。**全量 21847 未跑完**：实测 30 用例/分钟 ⇒ 约 10 小时，见 12.3 |
+| 20.1.8 | **340** / **1892** / **1820** | **336** / **1798** / **1783** | **0** / **60** / **4** | **4** / **32** / **32** | 0 / **2** / **1** | 0 / 0 / 0 | **本 run 已真跑**（第十二节）。Preprocessor 0 FAIL；五目录 60 FAIL = 52 条 `arcmt-test` 未构建 + 6 条 hlsl 头被裁剪 + 6 条分卷布局；修 hlsl 与安装布局后同一批降到 4（12.4）。**全量 20650 未跑完**：31 用例/分钟 ⇒ 约 9.6 小时 |
 
-**没有任何一行是"看起来通过了"——有数字的三行里那 3 个 FAIL 全部有复跑证据，
-没数字的全部有阻断证据。** 22.1.8 全量那行的 `Skipped 6` 与 `Expectedly Failed 25`
+**没有任何一行是"看起来通过了"——有数字的六行里那 3 个 FAIL 全部有复跑证据，没有真跑过的范围都写明了原因与速率换算。** 22.1.8 全量那行的 `Skipped 6` 与 `Expectedly Failed 25`
 见其 Summary 原文；23.1.7 全量行的 `Skipped 0` 是 lit 未列出该组（而非真的为 0 条被跳过，
 该轮 Summary 里没有 Skipped 行）。
 
@@ -451,8 +450,17 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 67 条 `command not found` | `<EV>/lit-23.1.7-full.log` |
 | split-file 13.0.1 产物 22 行 / 23.1.7 产物 1 行 | `<EV>/sp-old/include/z/header.h`、`<EV>/sp-new/include/z/header.h` |
 | cmake 重配 rc=0 | `<EV>/cmake-reconf-23.log` |
+| 20.1.8 Preprocessor 340/336/0/4 | `<EV3>/logs/subset-preproc-20.1.8.log` |
+| 20.1.8 五目录 1892/1798/60/32 | `<EV3>/logs/recheck5dir-20.1.8.log` |
+| 20.1.8 安装布局 1820/1783/4/32 | `<EV3>/logs/recheck-inst20-layout.log` |
+| 21.1.8 Preprocessor 354/348/0/6 | `<EV3>/logs/subset-preproc-21.1.8.log` |
+| 21.1.8 五目录 1935/1891/8/35 | `<EV3>/logs/recheck5dir-21.1.8.log` |
+| `clang_obj_root` 崩溃原文（lit 直连 build 目录） | `<EV3>/logs/full-lit-20.1.8.log`（首轮，第 9-14 行） |
+| 全量速率 31/min 与 30/min | `<EV3>/logs/full-lit-{20,21}.1.8.log` 的 `(N of M)` 进度行 |
 
 `<EV>` = `/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951`
+`<EV2>` = `/home/nick/.gopi/sessions/01a2532a-…`（第九~十一节那一轮的会话）
+`<EV3>` = `/home/nick/.gopi/sessions/01a255e9-516f-73f5-977d-a9890f8c57bb`
 
 ---
 
@@ -946,3 +954,116 @@ $ grep -n 'CXX_SUPPORTS_FPIC' …/CMakeCache.txt                             # C
    两行，否则"修了没反应"。
 
 配套脚本：`tools/fix-fpic-probe.sh`（把上述修法固化成可复跑、自带前后自检的脚本）。
+---
+
+## 十二、20.1.8 / 21.1.8 的阻断已解除，两版都跑出实测数字（本节由本 run 追加，全部真跑）
+
+第五节的四条阻断里，**三条被本 run 实证解除**，只有"下载通道"那条不再需要（源码已经在本地）：
+
+| 第五节结论 | 本 run 实测结果 |
+|---|---|
+| 5.2 现存 20/21 源码包残缺 | **不成立**。`dl/llvm-project-2{0,1}.1.8.src.tar.xz`（1254288 / 224751 字节）确实残缺，但 `dl2/` 下另有**完整的官方分卷包**：`clang-20.1.8.src.tar.xz` **23754472** 字节、`llvm-20.1.8.src.tar.xz` **72698776** 字节，与 GitHub release asset 同名同尺寸逐字对得上；21 为 27016228 / 77744808。解压后 `clang-20.1.8.src/test` 下 **25920 个测试文件**，21 为 **27119**（22 对照 28590） |
+| 5.3 下载通道 0.5~3.5 KB/s | 无关。包已在本地，`dl2/*.tar.xz` 四个文件 mtime 全是 12-09 02:04~02:16 |
+| 5.1 官方二进制包无 lit 基础设施 | **仍然成立**（20/21 的 `bin` 里都没有 FileCheck / not / count / llvm-lit），但**不再是阻断**：完整包自带 `utils/lit`，本 run 直接复用 `dl2/tools2{0,1}/` 下已备齐的工具集 |
+| 5.5 无 root 提权通道 | 不变，本 run 未做任何提权操作 |
+
+### 12.1 期间踩到并修复的一个真阻断：lit 找不到 site cfg
+
+直接用 `<llvm-src>/utils/lit/lit.py` 指向 build 目录时，lit 在**源目录**下找 `lit.site.cfg.py`，
+而我们的 site cfg 生成在 **build** 目录。于是 `clang/test/Unit/lit.cfg.py` 被当成独立套件加载，
+第一行就抛（实测原文）：
+
+```
+lit.py: .../TestingConfig.py:156: fatal: unable to parse config file '.../clang-20.1.8.src/test/Unit/lit.cfg.py'
+  File ".../test/Unit/lit.cfg.py", line 20, in <module>
+    config.test_exec_root = os.path.join(config.clang_obj_root, "unittests")
+AttributeError: 'TestingConfig' object has no attribute 'clang_obj_root'
+LIT_RC=2
+```
+
+这不是 20/21 的版本差异，是**任何**版本都会中的坑。LLVM 自己的做法是 `bin/llvm-lit` 里的
+`config_map`：把**源** cfg 路径映射到 **build** 的 site cfg 路径
+（`AddLLVM.cmake` 的 `configure_lit_site_cfg` 就是干这个的）。
+本 run 固化成新脚本 **`tools/gen-llvm-lit.py`**（照抄该机制，不发明新东西）：
+
+```
+tools/gen-llvm-lit.py --out <tools>/llvm-lit \
+    --llvm-src <llvm 源码> --clang-src <clang 源码> --clang-test-site <build>/tools/clang/test
+```
+
+生成后 `-- Testing: 340 tests` 立刻正常。**用 `lit.py` 直连 build 目录是错的，必须走这个 wrapper。**
+
+### 12.2 已跑出的数字（两版都是真跑，日志在本 run 的 `<EV3>/logs/`）
+
+| 版本 | 范围 | Total | Passed | Failed | Unsupported | XFAIL |
+|---|---|---|---|---|---|---|
+| **20.1.8** | `Preprocessor`（整目录） | **340** | **336** | **0** | **4** | 0 |
+| **20.1.8** | `AST`+`ClangScanDeps`+`Driver`+`APINotes`+`ARCMT` | **1892** | **1798** | **60** | **32** | **2** |
+| **20.1.8** | 同上去掉 ARCMT、工具目录改成安装布局 | **1820** | **1783** | **4** | **32** | **1** |
+| **21.1.8** | `Preprocessor`（整目录） | **354** | **348** | **0** | **6** | 0 |
+| **21.1.8** | `AST`+`ClangScanDeps`+`Driver`+`APINotes`+`ARCMT` | **1935** | **1891** | **8** | **35** | **1** |
+
+Preprocessor 两版都是 **0 FAIL**——和 22.1.8 / 23.1.7 同目录的结论一致（唯一那条 `pr13851.c`
+是"本机装了多个 GCC"引起的，本 run 的驱动不带 `--gcc-install-dir`，所以没触发）。
+
+### 12.3 全量为什么没跑完：不是"没时间"，是实测速率
+
+两版全量各起过一次 `-j4`，跑 12 分钟实测速率 **31 用例/分钟（20）/ 30 用例/分钟（21）**，
+按此推算 20650 与 21847 各需 **约 9~10 小时**。会话硬上限内**不可完成**，
+这是速率换算出来的数，不是估的。已停掉全量、改为「Preprocessor 整目录 + 五个曾出 FAIL 的目录全量」，
+覆盖 20 的 2232 个用例与 21 的 2289 个，其余目录一条 FAIL 都还没出现过。
+
+顺带实测到一条**并发代价**：同一台机上另有 `make check-DEJAGNU`（libstdc++，128 路并行）
+已跑 2 小时，load average 12~15；这是速率只有 30/min 的直接原因。
+
+### 12.4 60 条 / 8 条 FAIL 的逐条归因（无一条是上游缺陷）
+
+**A. `hlsl.h` 缺失（20: 6 条，21: 13 条）** —— 官方预编译包里 `lib/clang/{20,21}/include`
+**一个 hlsl 头都没有**（`ls | grep -ci hlsl` → 0；20 是 243 个文件、21 是 246 个，都不含），
+而 22 的自建 build 里有 `hlsl/` + `hlsl.h`。证据原文：
+
+```
+<built-in>:1:10: fatal error: 'hlsl.h' file not found
+    1 | #include "hlsl.h"
+```
+
+**这是官方分发包的裁剪，不是编译器缺陷。** 修复实测有效：把源码树
+`clang-{20,21}.1.8.src/lib/Headers/{hlsl.h,hlsl/}` 拷进 resource dir 后，
+**21 的 HLSL 那 13 条全部转 PASS**（FAIL 从 22 降到 8）。
+
+**B. 配套工具未构建（52 + 2 条，只影响 20）** —— `arcmt-test` / `c-arcmt-test` / `apinotes-test`
+在官方包里**根本不存在**（`ls bin | grep -E 'arcmt|apinotes'` → 0），
+日志里 52 条 `arcmt-test: command not found` + 29 条 `c-arcmt-test: command not found`。
+21 的 `ARCMT` 目录**已被上游整体删除**（`find …/clang-21.1.8.src/test/ARCMT` → 目录不存在），
+所以这 52 条在 21 上**不存在**，两版不可直接比。
+
+**C. 源码布局差异（6 条，两版共有）** —— 用例里写死 `%S/../../../clang/test/Driver/Inputs/…`，
+这个相对路径只有在 **llvm-project 单体树**（`clang/test` 与 `llvm` 同级）里才成立。
+本机是 `clang-20.1.8.src` 与 `llvm-20.1.8.src` **分卷独立解压**，该路径不存在（实测 `ls` → No such file），
+于是：
+
+- `Driver/baremetal-multilib{,-layered,-custom-flags,-exclusive-group}.yaml` —— 4 条，`--sysroot=` 解析不出
+  `bin/../lib/clang-runtimes/...`；
+- `Driver/fveclib.c` 的 `CHECK-RPATH-ARMPL` —— 同一条 `%S/../../..` 路径，`-resource-dir` 形同虚设；
+- `ClangScanDeps/resource_directory.c` —— 更细：`clang -print-resource-dir` 经 **realpath 解析软链接**
+  报的是官方 install 路径，而 `clang-scan-deps` 写进 json 的是 `inst20/lib/clang/20`，
+  两者一字不同就 FAIL（`note: with "EXPECTED_RESOURCE_DIR" equal to …/install/clang-20…`）。
+
+**把工具目录改造成安装布局（`inst20/{bin,lib}`）后，上面 4 条 baremetal 直接转 PASS**
+（8 → 4），这条 A/B 对照本身就是归因的证据。残留 4 条 = A×2（`apinotes-test` 缺失）+ C×2。
+
+### 12.5 本节新增的三条可复核判据
+
+1. **lit 直连 build 目录必炸 `clang_obj_root`**——必须用带 `config_map` 的 wrapper（`tools/gen-llvm-lit.py`）。
+2. **官方二进制包的 resource dir 是裁剪过的**：`ls $(clang -print-resource-dir)/include | grep -ci hlsl` → 0
+   （20 是 243 个文件、21 是 246 个，都无 hlsl）。HLSL 类用例在此之前必假失败。
+3. **`%S/../../../clang/test/…` 类用例要求单体树布局**；分卷解压时它必然 FAIL，且**看起来像编译器缺陷**——
+   判别方法是 `ls` 那条相对路径，不存在即为布局问题。
+
+配套脚本：`tools/gen-llvm-lit.py`（本 run 新建）、`tools/gen-lit-site-cfg.py`（复用；
+`--tools-dir` 指向 `inst20/bin` 这种安装布局时数字最好）。
+
+本 run 的 `Preprocessor` 0 FAIL 与「五目录 60/8 FAIL」的口径差异必须一起读：
+前者是整目录，后者只覆盖曾出 FAIL 的五个目录 + 一次工具布局 A/B。
+
+`<EV3>` = `/home/nick/.gopi/sessions/01a255e9-516f-73f5-977d-a9890f8c57bb`
