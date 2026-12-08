@@ -150,3 +150,30 @@ Full matrix and runnable cases: https://github.com/nickhuang99/cxx-hunt/tree/mas
 - [x] 说明与 #123414 的关系（同一家族，更小形态）
 - [x] 标明非崩溃（rejects-valid），避免与崩溃家族混淆
 - [x] 附带 matrix 与可运行用例的仓库链接
+
+---
+
+## 提交状态（2026-12-09 实测更新）
+
+**已提交**，不再只是草稿：
+- 评论 URL: https://github.com/llvm/llvm-project/issues/123414#issuecomment-7533478379
+- 评论 ID: `7533478379`，作者 `nickhuang99`，创建 `2026-12-08T22:37:00Z`
+- POST 返回 HTTP 201；回读确认：正文 5274 字符、含 CWG 2794 论证、4 个 godbolt 链接完整
+- issue 评论数 2 → 3，issue 仍 open
+
+### 提交前的关键修正（现实反馈让自己进步）
+
+原草稿写于 CWG 2794 研究**之前**，核心论证是"per [temp.alias]/2 same arguments
+same substitution so same type"——这与后来确认的"CWG 2794 标准空白、clang 读法
+可辩护"直接冲突。若照原样提交，等于向 LLVM 核心开发者 cor3ntin 断言 clang 违反
+既定规则，而我自己已推翻该强断言。
+
+提交前核实发现冲突后，把论证改为：
+1. 明确承认 CWG 2794 仍 open、[temp.alias]/5 条文对"同一实例两次拼写"沉默，
+   **不声称 clang 违反既定规则**；
+2. 主张的真正问题 = clang 自身三症状自相矛盾（is_same false + 静默丢定义
+   "different" vs 重复定义被接受 "same"）+ 静默代码丢失——这是无论标准如何
+   裁定都成立的编译器缺陷。
+
+**教训**：草稿会过时，提交前必须拿最新结论逐条对照；"发现论证冲突→修正"比
+"照旧发出"更重要。这是"从更新入手"在提交环节的体现。

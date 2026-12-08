@@ -45,9 +45,17 @@
 ### ⏭ 后续步（做完 N1 依次推进）
 - [x] N2. 139387 提交后回读验证已落地（评论 3 条、我的在、3781 字符完整）；
       暂无 maintainer 回复，后续每轮检查一次（收到则 24h 内响应）→ 转持续监控
-- [ ] **N3.（当前步，next）提交第二份材料 llvm-issue-123414-comment.md**
-  - 152 行草稿；先核实 123414 issue 状态 + 逐字复核正文 + 查证文中引用，再 POST + 回读 + 写回
-  - 复用 N2 已验证的提交流程（核实→提取正文→修正不实承诺→POST→回读验证→写回 findings）
+- [x] **N3. 提交第二份材料 123414 评论** ✅ 2026-12-09
+  - 落地 issuecomment-7533478379，回读 5274 字符 + CWG 2794 论证 + 4 链接完整
+  - **关键修正**：草稿写于 CWG 2794 研究前，原论证"clang 违反 [temp.alias]/2"与
+    最新结论冲突 → 改为"标准空白 + clang 三症状自相矛盾 + 静默丢定义"，更诚实更强
+  - 教训固化：提交前拿最新结论逐条对照草稿，发现冲突先修正再发
+- [ ] **N4.（当前步，next）GCC 侧提交：PR102624 `-quiet` 遮蔽机制**
+  - 这是原创发现（driver 默认加 -quiet、DejaGnu 全经 driver → 24/24 形态在 dg 测试里不可见）
+  - 按 GCC 官方贡献流程（bugzilla / gcc-patches 邮件列表，非 GitHub PR）整理
+  - 草稿在 findings/upstream-report-materials.md（298 行）+ pr102624-root-cause-and-fix.md
+  - 先核实：GCC bugzilla 能否用 token/账号提交？contribute.html 的 copyright/DCO 要求？
+    正文中的机制描述与 master 17.0.0 实测是否一致（避免 123414 那种过时论证）
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
 - [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）
