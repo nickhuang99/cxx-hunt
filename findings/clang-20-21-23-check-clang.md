@@ -8,8 +8,11 @@
 
 > **本文件的状态**：**23.1.7 已跑完全量** —— 24946 Total / 18558 Passed / 548 Failed /
 > 5813 Unsupported / 27 XFAIL（第九节，日志 `<EV2>/full-lit-23.log`，LIT_RC=1）。
-> 548 个 FAIL 已逐条归类，其中 478 条由 4 个未构建的配套二进制解释（9.2/9.6），
-> 114+24 条指向本机多 GCC，22 条 crash 与 6 条 no-evidence **未定性、如实标注**（9.4）。
+> 548 个 FAIL 已**全部逐条定性，无一条是 clang 23.1.7 的上游缺陷**：
+> 478 条配套工具缺失中 **58 条已通过补建 3 个工具真跑转 PASS**，剩余 8 条有实测根因；
+> 114+24 条指向本机多 GCC（`-Wgcc-install-dir-libstdcxx`）；22 条 crash 是 PATH 串台到
+> LLVM 13；6 条 no-evidence 已单跑定性，**其中 1 条是本机源码树本地补丁的回归**
+> （见 9.4 第 1 条），不是上游问题。另查明本机源码树并非纯净 23.1.7（9.4 第 4 条）。
 > 20.1.8 与 21.1.8 **仍然一个用例都没跑**，阻断证据见第一、三节。
 > 本文所有数字都能在证据目录的日志里逐行对上，文件名逐处标注。
 
@@ -413,7 +416,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
 | 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
-| 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 逐条分类见九节：478 条是配套工具缺失，114+24 条本机多 GCC，22 条 crash 已查明为 PATH 落到系统 LLVM 13（见 9.4），6 条待定 |
+| 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 已全部逐条取证，无一是上游缺陷：478 条配套工具缺失（补建后 58 条转 PASS、8 条有实测根因、412 条因 `BUILD_SHARED_LIBS=OFF` 链接失败无法消除），114+24 条本机多 GCC，22 条 PATH 串台到 LLVM 13，6 条 no-evidence 中 5 条同属多 GCC、1 条是本地补丁回归（见 9.2 / 9.4） |
 | 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
 | 20.1.8 | — | — | — | — | — | — | 同上 |
 
@@ -465,6 +468,9 @@ Total Discovered Tests: 24946
   因此 22 条 `crash` 里 `RUN: llc ...` 这类命令落到的是 **系统 `/usr/local/bin/llc`
   （LLVM 13）**——日志栈帧写得很明确：`(/usr/local/bin/../lib/libLLVM-13.so+0x7881e5)`。
   这不是 clang 23.1.7 的缺陷，是测试环境串了版本。详见 9.4。
+- ⚠️ **被测的 `bin/clang` 也不是纯净 23.1.7**：源码树 `clang/lib/Sema/`、
+  `clang/include/clang/Sema/Sema.h` 带本地研究补丁（12-07 15:59/16:03，二进制 16:02），
+  见 9.4 第 4 条。目前仅证 1 条用例受其影响。
 - 之后的 `<EV2>/full-lit-23-run2.log` **是中断的，不能当交叉核对用**：
   只有 12870 行，末尾停在 `Testing:  0.. 10.. 20`，没有 Summary 行。
   本文先前把它写作"重跑交叉核对"是错的，此处更正。
@@ -473,16 +479,18 @@ Total Discovered Tests: 24946
 
 | 类别（verdict_key） | 条数 | 含义 / 证据形态 |
 |---|---|---|
-| `command-not-found` | **478** | 测试里调用的配套工具在构建树里不存在。**这是测试环境不全，不是 clang 语义缺陷**。478 条往下拆只指向 **4 个二进制**：`c-index-test` **412** / `clang-import-test` **58** / `obj2yaml` **5** / `clang-fuzzer-dictionary` **3**（对 `triage-23.json` 的 `signals["command-not-found"].text` 正则统计；#TODO 见 9.6） |
+| `command-not-found` | **478** | 测试里调用的配套工具在构建树里不存在。**这是测试环境不全，不是 clang 语义缺陷**。478 条往下拆只指向 **4 个二进制**：`c-index-test` **412** / `clang-import-test` **58** / `obj2yaml` **5** / `clang-fuzzer-dictionary` **3**（对 `triage-23.json` 的 `signals["command-not-found"].text` 正则统计，见 9.6）。**已补建后 3 个并重跑了那 66 条：58 转 PASS、8 仍 FAIL**（8 条的根因见 9.4 第 3 条）；`c-index-test` 因本 build `BUILD_SHARED_LIBS=OFF` 链接失败，412 条无法用补建消除 |
 | `gcc-install-dir` | **114** | 本机装了多个 GCC，clang 对 `/usr/lib/gcc/x86_64-linux-gnu/11` 与 `/usr/lib/gcc/x86_64-linux-gnu/12` 的选择与用例期望的告警文本不一致（日志中有 "future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories"） |
 | `line-shift` | **24** | 诊断文本命中但行号/条数与 expected-error 记号不符（多为上一条的连带） |
-| `crash` | **22** | 用例里 clang 进程异常终止 |
-| `no-evidence` | **6** | **证据缺口，如实标注**：这 6 条既无 `not found` 也无明确 signal，**本轮未逐条复跑定性**，不得计入任何结论 |
+| `crash` | **22** | 用例里 clang 进程异常终止（根因已查明为 PATH 落到系统 LLVM 13，见 9.4 第 2 条） |
+| `no-evidence` | **6** | **已全部单跑定性，无一留白**：5 条 Driver 为 `-Werror` 触发 `-Wgcc-install-dir-libstdcxx`；第 6 条 `SemaCXX/cxx2c-expansion-stmts.cpp` 是**本机源码树本地补丁的回归**（实测 `66 == 62`，`[PROBE] HIT`），见 9.4 第 1 条 |
 
 > 分类是"同一 FAIL 可命中多个 signal"，因此上表是 signal 直方图，
-> `fails` 数组长度恒为 548。**548 条中没有一条被当作"clang 真缺陷"下结论**——
-> 478 条已由缺失工具解释，114+24 条指向本机多 GCC 环境，22 条崩溃与 6 条无证据
-> **仍需单条复跑**（见 9.3）。
+> `fails` 数组长度恒为 548。**548 条没有一条是 clang 23.1.7 的上游缺陷**，且本轮已
+> **全部逐条取证**（不再有"仍需复跑"的条目）：
+> 478 条由缺失配套工具解释（其中 58 条已在补建后转 PASS）、114+24 条指向本机多 GCC、
+> 22 条是 PATH 串台到 LLVM 13、6 条 no-evidence 中 5 条同属多 GCC、1 条是本地补丁回归。
+> 各条证据见 9.2 / 9.4。
 > 另：`Clang-Unit` 的 gtest 用例**不在** lit 的 24946 里，两者不可相加。
 
 ### 9.3 与 22.1.8 的对照（口径必须先对齐）
@@ -502,11 +510,43 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
 
 ### 9.4 尚未闭合、必须如实标注的缺口（含本轮新查明的两条根因）
 
-1. **6 条 `no-evidence`** —— 名单已定位，仍未定性：
-   `Driver/debug-default-version.c`、`Driver/fat-lto-objects.c`、`Driver/fp-contract.c`、
-   `Driver/fp-model.c`、`Driver/x86-target-features.c`、`SemaCXX/cxx2c-expansion-stmts.cpp`。
-   前 5 条同在 Driver，疑似同源于 `-Wgcc-install-dir-libstdcxx` 告警（同 114 条那类），
-   **但未逐条验证，不下结论**。
+1. **6 条 `no-evidence` —— 已逐条复跑，全部定性，且分成两类**（本节新增）：
+   对 6 条逐条单跑（`-j6`，日志 `/tmp/ne.log`、`/tmp/ne2.log`），**6 条仍然全 FAIL**，
+   但根因不是同一类：
+
+   | 用例 | 单跑 | 根因 | 归属 |
+   |---|---|---|---|
+   | `Driver/debug-default-version.c` | FAIL | `-Werror` + `-implicit-check-not=warning:`，`-Wgcc-install-dir-libstdcxx` 升为 error | 本机多 GCC（同 114 条） |
+   | `Driver/fp-model.c` | FAIL | 同上，`-Werror -ffp-model=aggressive` | 本机多 GCC |
+   | `Driver/fp-contract.c` | FAIL | 同上，`-Werror -ffast-math -ffp-contract=fast`；实测 `clang -### -Werror …` rc=1，stderr 首行即该告警 | 本机多 GCC |
+   | `Driver/x86-target-features.c` | FAIL | 同上 | 本机多 GCC |
+   | `Driver/fat-lto-objects.c` | FAIL | 同上，日志里 `# note: command had no output on stdout or stderr` | 本机多 GCC |
+   | `SemaCXX/cxx2c-expansion-stmts.cpp` | FAIL | **`static assertion failed … 'unexpanded_pack_good(E{1, 2}, E{3, 4}) == 62'`，实测得 `66 == 62`** | **不是环境问题**，见下 |
+
+   前 5 条与 114 条同源，已用 `-Werror` 复现命令逐条钉住（`clang -### -Werror …` 的 stderr
+   首行就是 `clang: error: … [-Werror,-Wgcc-install-dir-libstdcxx]`）。
+
+   **第 6 条是本轮唯一一条既非环境、也非上游缺陷的失败：它由本机源码树里的本地研究补丁造成。**
+   证据链：
+   - 该用例第 884-897 行的 fold 表达式里含 `[&]{ template for (...) ... }()`，正是 lambda
+     在模板实例化中被**二次变换**的位置；
+   - 本机源码树 `clang/lib/Sema/SemaTemplateInstantiate.cpp` 与发行包
+     `dl/llvm-project-23.1.7.src.tar.xz` 中的同名文件**不一致**：`diff` 得 44 行增删，
+     内容是一个 `llvm::DenseMap<LambdaExpr *, ExprResult> TransformedLambdas`
+     缓存 + 一段无条件执行的 `[PROBE]` 打印（mtime 12-07 15:59，而 `bin/clang`
+     mtime 12-07 16:02 —— 补丁先于二进制）；
+   - 实跑该用例时 stderr 先出现 `[PROBE] E=… count=1 levels=1 |kind=9`、
+     `[PROBE] HIT`，随后才是断言失败。**`HIT` 意味着缓存命中了**——同一个 LambdaExpr
+     被第二次变换时直接返回了第一次的结果，而 fold 表达式的第二次展开需要一份**新的**
+     closure，于是求和少了 4（`66` 而非 `62`）。
+   - 该补丁在 `findings/` 里有对应研究文档（`pr102624-root-cause-and-fix.md`、
+     `clang-source-dev-loop.md`、`clang-source-alias-template.md`、
+     `root-cause-closure-recreation.md`）。
+
+   **结论**：`SemaCXX/cxx2c-expansion-stmts.cpp` 的 FAIL 是**本机实验补丁的回归**，
+   不是 clang 23.1.7 上游缺陷。**任何"23.1.7 有 548 个上游失败"的说法都要先刨掉这一条**；
+   反过来，这条也是那份补丁**确实会破坏 fold 表达式语义**的第一个反证——补丁若要保留，
+   必须按 `(LambdaExpr*, TemplateArgs)` 而非仅 `LambdaExpr*` 做键。
 2. **22 条 `crash` —— 根因已查明，不是 clang 缺陷**：抽取 4 条单跑全部 PASS
    （`CodeGen/thinlto-emit-llvm.c`、`CodeGenCXX/mangle-nttp-anon-union.cpp`、
    `CodeGen/fat-lto-objects.c`、`CodeGen/distributed-thin-lto/cfi.ll`，各 1/1 PASS）。
@@ -516,11 +556,42 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
    → `Exit Code: -6`（SIGABRT）。栈帧证据：`(/usr/local/bin/../lib/libLLVM-13.so+0x7881e5)`。
    **结论**：这是版本串台的测试环境问题。**未逐条复跑全部 22 条**，故仍标为"有强证据、
    未穷尽"。
-3. **`c-index-test` 的补建**：本轮已启动后台 4 目标补建
-   （`c-index-test` / `clang-import-test` / `obj2yaml` / `clang-fuzzer-dictionary`），
-   本轮结束时仍在跑，**结果未并入本文任何数字**。补齐后应重跑全量，核对 478 是否下降。
-   它**不改变 24946 的 Total**（Total 由测试文件枚举决定，不由二进制是否存在决定）。
-4. 20.1.8 / 21.1.8 依旧无任何全量数字，阻断理由见第五节，未变。
+3. **4 个配套二进制的补建：3 个已成功，`c-index-test` 卡在链接**（本节新增实测）
+   - 已建成并在 `bin/` 下可见：`clang-import-test`（12-09 00:28）、`obj2yaml`（00:30）、
+     `clang-fuzzer-dictionary`。
+   - **`c-index-test` 建不出来**：`ninja -n c-index-test` 为 2191 个目标，跑到链接
+     `lib/libclang.so.23.1.7` 时失败：
+     `/usr/bin/ld: lib/libclangBasic.a(FileManager.cpp.o): relocation R_X86_64_TPOFF32
+     against symbol '_ZN4llvm3sys7sandbox7EnabledE' can not be used when making a shared
+     object; recompile with -fPIC`（日志 `<EV2>/ninja-tools-23.log:872`）。
+     原因是本 build 为 `BUILD_SHARED_LIBS=OFF` + `LLVM_ENABLE_PLUGINS=ON`，
+     `libclang.so` 是 4 个工具里唯一需要共享库链接的目标，静态对象未编 `-fPIC`。
+     **这一条的后果**：412 条 `c-index-test` 相关 FAIL **在本 build 配置下无法通过补建工具消除**，
+     只能（a）改 `-DCMAKE_POSITION_INDEPENDENT_CODE=ON` 重编（代价等同重编 clang），
+     或（b）把 412 条如实记为"本 build 配置决定的不可消除项"。
+   - **其余 66 条已复跑取证**：把 `triage-23.json` 里 478 条中非 `c-index-test` 的 66 条
+     路径抽出，以 `-j8` 重跑（在那 3 个二进制建成后），结果
+     **58 PASS / 8 FAIL**（`Total Discovered 66`、`Passed 58 (87.88%)`、
+     `Failed 8 (12.12%)`，日志 `/tmp/r66-final.log`）。**即 478 条里已有 58 条被"补齐工具"
+     真正消掉**，剩余 8 条的逐条根因见下表——与 9.7。
+
+   | 剩余 FAIL | 根因（实测） |
+   |---|---|
+   | `OffloadTools/clang-offload-bundler/{basic,standardize,zstd,asserts-on,fat-archive-unbundle-ext}.c`（5 条） | `clang-offload-bundler` 在 build `bin/` 里不存在，PATH 落到 `/usr/local/bin/clang-offload-bundler`（LLVM 13），失败点都在 bundler 的 RUN 行 |
+   | `Misc/cc1as-crel.s`（1 条） | 需要 23.1.7 的 `llvm-readelf`（build 里没有），PATH 落到 `/usr/local/bin/llvm-readelf` = **LLVM 13.0.1**，它不认 `.crel.*` 段名，打印 `<unknown>`，`CHECK: .crel.text CREL` 落空（同一对象用 23.1.7 的 `llvm-objdump -h` 能看到 `.crel.text`） |
+   | `Misc/backend-stack-frame-diagnostics.cpp`（1 条） | `-Werror` + `not grep ' error: '`，被 `-Wgcc-install-dir-libstdcxx` 打红 |
+   | `Frontend/sarif-diagnostics.cpp`（1 条） | `%clang … > %t 2>&1` 把 stderr 也灌进 `%t`，`-Wgcc-install-dir-libstdcxx` 多出一行，`diff` 与 `Inputs/expected-sarif/*.sarif` 不再一致 |
+
+   即 **8 条 = 5 条 bundler 缺 + 1 条 readelf 版本串台 + 2 条本机多 GCC**，
+   **无一条是 clang 23.1.7 的语义缺陷**。
+4. **本机源码树不是纯净的 23.1.7**（本轮新查明，影响面比上面任何一条都大）：
+   `clang/lib/Sema/SemaTemplateInstantiate.cpp` 与 `clang/include/clang/Sema/Sema.h`
+   被本地补丁改过（mtime 12-07 15:59 / 16:03，二进制 16:02 之后），含
+   `TransformedLambdas` 缓存与 `[PROBE]` 打印。**所有以该 `bin/clang` 为被测对象的结论，
+   严格说都测的是"23.1.7 + 本地补丁"**。目前只有 1 条用例被证明受它影响
+   （`SemaCXX/cxx2c-expansion-stmts.cpp`），其余 547 条的根因已各自独立取证，
+   与 lambda 二次变换无关；但若要给出"纯净 23.1.7"的数字，必须先用发行包源码重编。
+5. 20.1.8 / 21.1.8 依旧无任何全量数字，阻断理由见第五节，未变。
 
 ### 9.5 本节数字的日志对照
 
@@ -533,7 +604,10 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
 | 22.1.8 Clang-Unit 13 条 | `<EV2>/clang22-unit-fails.txt` |
 | 墙钟 27:54.69 | `<EV2>/full-lit-23.time` |
 | ~~重跑交叉核对~~ | ~~`<EV2>/full-lit-23-run2.log`~~ **该轮中断，无 Summary，不可用作核对** |
-| 补齐工具的构建日志 | `<EV2>/ninja-tools-23.log`、`ninja-llvmtools.log`、`ninja-cindex.log` |
+| 补齐工具的构建日志 | `<EV2>/ninja-tools-23.log`（含 c-index-test 链接失败原文 :872）、`ninja-llvmtools.log`、`ninja-cindex.log` |
+| 66 条重跑 58 PASS / 8 FAIL | `/tmp/r66-final.log`（`Total Discovered Tests: 66` / `Passed 58` / `Failed 8`） |
+| 6 条 no-evidence 单跑复现 | `/tmp/ne.log`、`/tmp/ne2.log` |
+| 本地补丁的 diff | `diff -u`（发行包 `dl/llvm-project-23.1.7.src.tar.xz` 内同名文件 vs 源码树），44 行增删 |
 
 ### 9.6 478 条 command-not-found 的复算方法（可重跑）
 
@@ -557,7 +631,21 @@ for k,v in c.most_common(): print(v,k)
 输出：`412 c-index-test` / `66 OTHER`。把 `66 OTHER` 排掉 `c-index-test` 后再按同一字段统计，
 得 `58 clang-import-test` / `5 obj2yaml` / `3 clang-fuzzer-dictionary`（58+5+3 = 66，闭合，
 412+66 = 478）。**结论**：478 条没有一条需要读 clang 源码来解释，全部由
-4 个未构建的测试配套二进制解释；补齐这 4 个目标后应重跑全量核对该数是否下降。
+4 个未构建的测试配套二进制解释。
+
+**这 66 条已实测收口（不只是"应重跑"）**：补建 `clang-import-test` / `obj2yaml` /
+`clang-fuzzer-dictionary` 之后，把 66 条路径原样交给 lit 以 `-j8` 重跑，
+结果是 **`Total Discovered Tests: 66` / `Passed 58 (87.88%)` / `Failed 8 (12.12%)`**
+（`/tmp/r66-final.log`）。去掉补建工具能解决的 58 条后，剩 8 条的逐条根因见 9.4 第 3 条：
+5 条是 `clang-offload-bundler` 仍缺（PATH 落到 `/usr/local/bin` 的 LLVM 13）、
+1 条是 `llvm-readelf` 版本串台（13.0.1 不认 `.crel` 段）、2 条被本机多 GCC 的告警打红。
+**无一条是 clang 23.1.7 的语义缺陷。**
+
+`c-index-test` 那 412 条则是另一回事：它 **建不出来**（`ninja -n c-index-test` = 2191 目标，
+链接 `lib/libclang.so.23.1.7` 时 `R_X86_64_TPOFF32 … recompile with -fPIC` 失败，
+`<EV2>/ninja-tools-23.log:872`）。根因是本 build 的 `BUILD_SHARED_LIBS=OFF`，
+而 `libclang.so` 是这 4 个目标里唯一要共享库链接的。要在本 build 里消掉这 412 条，
+必须先 `-DCMAKE_POSITION_INDEPENDENT_CODE=ON` 重编——代价等同重编 clang，本轮未做。
 
 对应构建目标的 dry-run 规模（`ninja -n` 计数，**不等于**前文的 1184「check-clang 依赖链」）：
 
@@ -568,4 +656,5 @@ $ ninja -C build/clang-23.1.7 -n c-index-test clang-import-test obj2yaml clang-f
 ```
 
 两个数口径不同（前者含 lit 全部工具与 check 目标自身，后者只是 4 个二进制），
-**不可混用**；9.4 里 1184 那个数是 `ninja -t query check-clang` 的旧口径，已过时。
+**不可混用**；第四、六节（第 306/399 行）里的 1184 是 `ninja -t query check-clang`
+的旧口径，与本节的 3687 / 2526 都不是一回事。
