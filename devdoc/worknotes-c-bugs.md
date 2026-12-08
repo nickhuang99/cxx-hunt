@@ -233,6 +233,12 @@ C1(01a251ad-b056) 被取消前提交了多条 bug 行，后续 worker 又各自�
    据此算单套件~3h、三套件~6h —— TOO_BIG 是定义性结论，不是拍脑袋。
 2. **半截 .sum 陷阱**：timeout 后 libstdc++.sum 留 `# of expected passes 58`（全量~2万）。
    判据：**.sum 可信与否只看有无 `# of unexpected failures` 汇总行**，没有=半成品不可引用。
+
+   > **[纠错 2026-12-09 —— 上面这条判据是错的，勿再采用]** DejaGnu `framework.exp:448-464`
+   > 的 `if { $val > 0 }` 让零计数类整行不写，所以零 FAIL 的**已收口** `.sum` 永远没有
+   > `# of unexpected failures`。正确的四条收口判据（C1-C4）与实测反例见
+   > `devdoc/gcc-dejagnu-check-recipe.md` §3 / §3.1，脚本化实现在 `tools/sum-fail-triage.sh`。
+   > 本段是当时的现场记录，保留原文以存证，结论以上述纠正为准。
 3. **长跑脱离 session**：`systemd-run --user --unit=gopi-gcc14-check` 包串行脚本
    （-j4 不叠加并行守 14GB 内存），session 结束后仍推进。这是 Rule 24 的正解
    （真 cgroup 脱离），不是 setsid。实测 active running、gcc.sum PASS 持续增长。
@@ -264,6 +270,10 @@ clang 23/21/20 行(01a251c5-7777) completed 后，GitHub 远端仍停在旧 comm
 **我 briefing 的时序误判**：我给 [2/2] 的前提是"三套件已收口有 FAIL 可分类"，
 但 [1/2] 实测发现链串行仍停在套件1(check-gcc-c)，g++.sum/libstdc++.sum 根本不存在，
 gcc.sum 只是 4 个并行分片之一（gcc/gcc1/gcc2/gcc3，均无 unexpected failures 汇总行）。
+**（2026-12-09 纠正）**「无 unexpected failures 汇总行」不能作为「是分片之一」的证据，理由同上：
+零 FAIL 就整行不写。真正能判分片的判据是 mtime 排序 —— 分片比 `.sum` 新 = 合并未发生，
+见 `devdoc/gcc-dejagnu-check-recipe.md` §3（C3）。本例当时确实是分片态（合并在 23:19:28 才完成），
+结论没错，但判据错了。
 1002 PASS/min 推算剩余 342min≈5.7h。故 [2/2] 的前提不成立，执行者(turns=1)已自行
 识别并考虑 reframe —— 它做得对，没硬造数字。教训：长跑任务拆串行链时，
 下游 briefing 不能假设上游的长跑已完成，必须写明"若上游数据未就绪则如何处理"。
@@ -364,6 +374,14 @@ gcc 6029s/summary_line=1、g++ 4297s/summary_line=1(259420 PASS)、
 libstdc++ 14469s/rc=0(sum在 x86_64-pc-linux-gnu/libstdc++-v3/testsuite/，
 19562 PASS、#of=3、summary_line=0——libstdc++ 格式不同)。unit inactive 是正常收尾非失败。
 故三条 pending 数据全就绪，是启动 worker 的正确时机。
+
+> **[纠错 2026-12-09 — `summary_line=0` 不是「格式不同」]** 它不是 libstdc++ 的特殊格式，而是
+> DejaGnu `framework.exp:448-464` 的 `if { $val > 0 }` 在起作用：**零 FAIL 就整行不写
+> `# of unexpected failures`**。这份 libstdc++ 结果恰好是零回归（`grep -c '^FAIL'`=0），
+> 所以 `summary_line=0`，但它**已收口**（`.log` 末行 `runtest completed at Wed Dec  9 04:32:16 2026`）。
+> 旧链脚本的 `has_done` 把它记成 `summary_line=0`，下一轮就会把这份完美结果读成「没跑完」——
+> 这是本 epic 要修的第二个假阴性。判收口请看 `.meta` 的 `closed` 字段（C1-C4），
+> 语义见 `devdoc/gcc-dejagnu-check-recipe.md` §4；`summary_line` 只表示 FAIL 计数非零。
 
 **worker 启动边界（诚实）**：从 agent shell 起 worker 被代码层 agent-spawn guard 拒
 (exit 3, GOPI_AGENT_SESSION 客观存在)，operator 的话语授权改变不了"进程由 agent 派生"。
