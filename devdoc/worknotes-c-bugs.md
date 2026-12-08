@@ -139,3 +139,26 @@ worker 起来后复核 master，发现 **C1 已被彻底修复**，我上一轮"
 下判断前必须重读当前 master 的实际代码状态，不能拿几小时前的截图当现状——
 我在 02:04 整理的"C1 残留问题"到 20:05 已被 a355c08e1 之后的两条提交解决。
 这与"用例身份是证据链锚点"同源：**结论必须锚定到实测时刻的代码，不是记忆里的代码**。
+
+### 5 条 in_progress 僵尸行真相（2026-12-08 20:10 核实）——不是"成果丢失"
+HANDOFF D 类写的"工作已完成只差写终态"不准确。实测：
+- 5 条行（01a245e8-61f2/620d/6229/625d + 01a24849-02b3）holder 全死，
+  session state=ended，但 **delivery-proof 拒绝写回**，理由：成果只在各自 ground 的
+  task/ 分支，不在 `origin/master`（cxx-hunt bare = 06604eb）。
+- 但这些成果**已经通过我历轮手动 commit 落地 GitHub master**（7abe764）：
+  9 个交付文件（reports/*.en.md、findings/p99505-root-cause.md、p102728-verdict.md、
+  tools/tridiff.sh、devdoc/tridiff-harness.md 等）全部 `git cat-file -e master:<f>` 存在。
+- 4 条 task 分支 `git merge-base --is-ancestor <branch> master` 全为真（已合并），
+  第 5 条 6243 零提交。
+- **根因**：cxx-hunt 有两个 remote——`github`（真正备份，7abe764 最新）和
+  `origin`（本地 bare，停在 06604eb）。delivery-proof 检查的是 origin/master，
+  而成果一直推 github，故 writeback 永久被拒。
+
+**处置（未执行，不在 operator 指定的 B/C 范围）**：
+把 origin bare 快进到 master（`git -C /home/nick/work/cxx-hunt.git fetch ...` 或 push），
+再给 5 条行写终态 + `gopi task archive` 清理 task/ 分支。
+这是 ref 操作 + 事务性清理，等 operator 指示或 worker 空闲时做。
+
+**教训**：判断"成果是否丢失"要看**真正的内容落地**（git cat-file + merge-base），
+不能只看 delivery-proof 的拒绝文本——它检查的是特定 remote（origin），
+成果可能在另一个 remote（github）上完整存在。
