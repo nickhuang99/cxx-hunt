@@ -240,3 +240,18 @@ C1(01a251ad-b056) 被取消前提交了多条 bug 行，后续 worker 又各自�
 
 **libstdc++ .sum 路径纠错**：落在 `<build>/x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum`，
 不在 `<build>/gcc/testsuite/*/` 下。
+
+### cxx-hunt 交付只到 local origin，GitHub 需 chat 手动推（2026-12-08 22:10 实测）
+clang 23/21/20 行(01a251c5-7777) completed 后，GitHub 远端仍停在旧 commit，
+一度疑似 delivery 失败。读 delivery 日志确认为**正常的两层 remote 结构**：
+- clone channel 的 delivery 目标 = ground 的 origin = `/home/nick/work/cxx-hunt`(本地)，
+  日志 `push accepted — this push moved /home/nick/work/cxx-hunt — the GROUND's origin`，
+  推的是 `task/<id>` 分支到 local origin，随后合并进 local master。
+- `clone channel: upstream hop: ... declares no upstream ... delivery target is the end
+  of the line` —— 本地 origin 是终点，不转发 GitHub。
+- cxx-hunt 在 settings repos 表无 build 声明，delivery loop 也不碰 GitHub。
+故 **GitHub 同步一直是 chat 会话的收尾动作**：`git push github master`，推后须回读
+`git ls-remote github refs/heads/master` 与本地 HEAD 一致。本轮推 9dac88b..5750b39，两端同 sha。
+
+**判据**：行 completed + 本地 master 领先 GitHub ≠ delivery 失败；先看 delivery 日志
+确认 push 到了 local origin，再由 chat 补推 GitHub。不要因为"GitHub 没动"就重派任务。
