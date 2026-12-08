@@ -162,3 +162,26 @@ HANDOFF D 类写的"工作已完成只差写终态"不准确。实测：
 **教训**：判断"成果是否丢失"要看**真正的内容落地**（git cat-file + merge-base），
 不能只看 delivery-proof 的拒绝文本——它检查的是特定 remote（origin），
 成果可能在另一个 remote（github）上完整存在。
+
+### task_submit 两个陷阱（2026-12-08 20:20 实测踩到）
+新建 B5 材料任务时连踩两坑，均靠执行日志/回读发现：
+
+1. **漏传 repo 参数 → deliverable.repo 默认成 cwd（gopi），briefing 正文写 cxx-hunt 无效**。
+   执行者 output.log 明写 `repo="/home/nick/work/gopi"`、clone source=`zbook:/home/nick/work/gopi`——
+   deliverable.repo 由 **task_submit 的 repo 参数**决定，不是 payload 里的文字。
+   证据：行 01a2524a-652b 的 `deliverable.repo: /home/nick/work/gopi`。
+   修法：`gopi task_submit ... --repo /home/nick/work/cxx-hunt`（工具参数/repo 字段），
+   取消错误行重提。
+
+2. **连续 submit 自动串链**：本 run 第二次 submit 自动挂到上一次提交的行下
+   （`parent_task_id=01a2524a`），而上一条刚被 cancelled（不在释放集 completed|verified）
+   → 新行永久 parked。修法：`--clear-parent`
+   （`gopi task update <id> --clear-parent --reason ...`），解绑为独立可认领。
+   这与之前记录的"连续 submit 要传 parent_task_id=independent"是同一机制的不同解法。
+
+**判据（提交后必回读）**：`gopi task show <id>` 确认两行——
+`deliverable.repo:` 是否是目标仓库、`parent_task_id:` 是否是 `—`（无依赖时）。
+
+最终：B5 重提为 01a2558e-a334-741a-b02e-3620e89c820c，
+deliverable.repo=/home/nick/work/cxx-hunt，parent 已清，pending 可认领。
+（cxx-hunt 未在 settings repos 表声明 build，无 build 命令——纯文档仓库，无害。）
