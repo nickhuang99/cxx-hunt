@@ -62,6 +62,8 @@ GCC 16.2.0 上仍段错误。详见 findings/。
 | [lambda-closure-type-alias.md](findings/lambda-closure-type-alias.md) | lambda 闭包类型起别名 | **C++20 起可行**；`using L=decltype([]{...})` 后可特化。模板别名+函数模板特化 clang 13-20 全拒、GCC 全收 |
 | [same-instance-lambda-matrix.md](findings/same-instance-lambda-matrix.md) | 13 编译器 × 12 用例矩阵 | **clang 7 个版本全判「同实例两次不同」、GCC 全判相同**；GCC 11/14.4/15.3/16.2 |
 | [clang22-check-clang-verdict.md](findings/clang22-check-clang-verdict.md) | clang-22.1.8 全量 check-clang | **54 个失败全部源于本机 gcc-12/g++-12 不配对**，非 clang 缺陷 |
+| [clang-14-15-16-check-clang.md](findings/clang-14-15-16-check-clang.md) | clang 14.0.6/15.0.7/16.0.6 全量 check-clang | **三版本 Failed 全为 0**（Total 29883/31079/33262），故「逐条归类 FAIL」无对象 |
+| [clang-20-21-23-check-clang.md](findings/clang-20-21-23-check-clang.md) | clang 23.1.7/21.1.8/20.1.8 的 check-clang（含 20/21 阻断） | 23.1.7 只跑完 Preprocessor 子目录 **388 / 373 / 3 Failed**（3 个均为本机环境）；20.1.8、21.1.8 **零用例**，两者都有实测阻断证据非"没时间" |
 
 ## 验证方法：godbolt API
 
