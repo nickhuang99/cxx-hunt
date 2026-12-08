@@ -4,7 +4,10 @@
 **测于**：2026-12-08，本 run worktree `/home/nick/workspace/01a251c5-7777-7402-86ff-e9ae59596951`
 **证据目录**：`<EV>` = `/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951/`；
 后续补跑（第九节全量）用 `<EV2>` = `/home/nick/.gopi/sessions/01a255e9-5151-7651-8322-228a4d6c6cbf/`
-**参照基准**：`findings/clang22-check-clang-verdict.md`（49760 Total / 44504 Passed / 54 Failed，54 全为 gcc-12/g++-12 不配对）
+**参照基准**：`findings/clang22-check-clang-verdict.md`（49760 Total / 44504 Passed / 54 Failed）。
+**该"54 条全部为 gcc-12/g++-12 不配对"的基准本轮已复核**：**52 条有日志/命令级证据**，
+2 条（`Modules/serialized-diags.m`、`Misc/serialized-diags.m`）**证据不足，标为未定性**
+——见第十节 10.2 / 10.3。
 
 > **本文件的状态**：**23.1.7 已跑完全量** —— 24946 Total / 18558 Passed / 548 Failed /
 > 5813 Unsupported / 27 XFAIL（第九节，日志 `<EV2>/full-lit-23.log`，LIT_RC=1）。
@@ -13,6 +16,8 @@
 > 114+24 条指向本机多 GCC（`-Wgcc-install-dir-libstdcxx`）；22 条 crash 是 PATH 串台到
 > LLVM 13；6 条 no-evidence 已单跑定性，**其中 1 条是本机源码树本地补丁的回归**
 > （见 9.4 第 1 条），不是上游问题。另查明本机源码树并非纯净 23.1.7（9.4 第 4 条）。
+> **22.1.8 的 54 FAIL 已在第十节逐条复盘**（此前 9.3 写"lit 全量从未跑成"是错的，
+> 日志一直在 `/mnt/sda2/clangdev/clang22-lit.log`；已改正）。
 > 20.1.8 与 21.1.8 **仍然一个用例都没跑**，阻断证据见第一、三节。
 > 本文所有数字都能在证据目录的日志里逐行对上，文件名逐处标注。
 
@@ -415,13 +420,18 @@ fatal: Not a valid object name llvmorg-20.1.8
 
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
-| 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
+| 22.1.8（全量，本机实跑） | **49760** | **44504** | **54** | **5171** | **25** | **6** | **已真跑**（`/mnt/sda2/clangdev/clang22-lit.log`，`Testing Time: 900.47s`）。54 = **41 条 lit + 13 条 Clang-Unit**：52 条可归到本机 `gcc-12`/`g++-12` 不配对，**2 条 `.m` 留作未定性**（第十节）|
+| 23.1.7（Preprocessor 子目录，旧轮） | **388** | **373** | **3** | **12** | 0 | 0 | 旧轮（`split-file` 未补建时）3 个 FAIL 全为本机环境；**本轮同目录重跑已降到 1**，见 10.6 |
+| 23.1.7（Preprocessor 子目录，本轮重跑） | **388** | **375** | **1** | **12** | 0 | 0 | `<EV2>/lit23-preproc-rerun.log`；唯一的 `pr13851.c` = 本机多 GCC |
 | 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 已全部逐条取证，无一是上游缺陷：478 条配套工具缺失（补建后 58 条转 PASS、8 条有实测根因、412 条因 `BUILD_SHARED_LIBS=OFF` 链接失败无法消除），114+24 条本机多 GCC，22 条 PATH 串台到 LLVM 13，6 条 no-evidence 中 5 条同属多 GCC、1 条是本地补丁回归（见 9.2 / 9.4） |
+| 22.1.8（Preprocessor 子目录） | **369** | **358** | **1** | **10** | 0 | 0 | `<EV2>/lit22-preproc-rerun.log`；同一条 `pr13851.c` |
 | 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
 | 20.1.8 | — | — | — | — | — | — | 同上 |
 
 **没有任何一行是"看起来通过了"——有数字的三行里那 3 个 FAIL 全部有复跑证据，
-没数字的全部有阻断证据。**
+没数字的全部有阻断证据。** 22.1.8 全量那行的 `Skipped 6` 与 `Expectedly Failed 25`
+见其 Summary 原文；23.1.7 全量行的 `Skipped 0` 是 lit 未列出该组（而非真的为 0 条被跳过，
+该轮 Summary 里没有 Skipped 行）。
 
 ---
 
@@ -429,7 +439,9 @@ fatal: Not a valid object name llvmorg-20.1.8
 
 | 数字 | 日志 |
 |---|---|
-| 388 / 373 / 3 / 12 | `<EV>/smoke-lit-23.log` |
+| 388 / 373 / 3 / 12（旧轮） | `<EV>/smoke-lit-23.log` |
+| 388 / 375 / 1 / 12（本轮重跑） | `<EV2>/lit23-preproc-rerun.log` |
+| 369 / 358 / 1 / 10（22.1.8 本轮） | `<EV2>/lit22-preproc-rerun.log` |
 | 1 Passed（msfail 复跑） | `<EV>/repro-msfail-after-new-splitfile.log` |
 | 1 Passed（purview 复跑） | `<EV>/repro-purview.log` |
 | 1 Failed（pr13851 复跑） | `<EV>/repro-pr13851.log` |
@@ -500,11 +512,21 @@ gtest 失败**（AllClangUnitTests 下 ClangToolTest / CompilerInstance /
 LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）。
 因此：
 
-- **不能**把"22.1.8 = 54 FAIL"与"23.1.7 = 548 FAIL"直接相比——前者的 54 是
-  check-clang 的 lit 口径，后者 548 也含 lit 口径，但 22.1.8 的 lit 全量在本机
-  **从未跑成**（第五节的四条阻断仍在）。**跨版本 FAIL 数对比本轮不成立**。
-- 可对比的是**同一子目录**：23.1.7 Preprocessor 388/373/3 与 22.1.8 的
-  Clang-Unit 为不同口径，亦不可比。
+> ⚠️ **本节原有两条判断已被 9.7 的实测推翻，此处保留原文并加更正标记**：
+>
+> - ~~"22.1.8 的 lit 全量在本机从未跑成（第五节的四条阻断仍在）"~~ **错**。
+>   那份全量日志一直都在：`/mnt/sda2/clangdev/clang22-lit.log`（Dec 8 00:14，
+>   3278 行，**含完整 Summary**）。原文漏查了它。见 9.7。
+> - ~~"23.1.7 Preprocessor 与 22.1.8 的 Clang-Unit 为不同口径，亦不可比"~~ ——
+>   同子目录实测已补齐：22.1.8 Preprocessor **369 / 1 FAIL**、23.1.7
+>   Preprocessor **388 / 1 FAIL**，两侧同一个用例 `pr13851.c`。见 9.7 表 3。
+
+- 两版口径差别（**实测闭合**，不是推测）：22.1.8 的 `Total 49760` 里，
+  `-- Testing: 23361` 是 lit 用例数，剩下的 **26399 全是 gtest 用例展开**——
+  `AllClangUnitTests 25027 + FormatTests 1244 + BasicTests 101 +
+  ClangReplInterpreterTests 27 = 26399`，`23361 + 26399 = 49760` 精确相等。
+  所以 54 这个数**混了两种口径**（41 条 lit + 13 条 gtest），与 23.1.7 的 548
+  （纯 lit，`Clang-Unit` 行 0 条）**不能直接相减**。
 - 参考文档把 22.1.8 的 Clang-Unit 失败记为 7 条，**实测 13 条**（差 6 条）。
   本文件以实测 13 为准。
 
@@ -602,6 +624,9 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
 | 548 条 FAIL 的分类与 signal | `<EV2>/triage-23.json`（`fails` 548 / `no_evidence` 6） |
 | 478/114/24/22/6 直方图 | 同上 `histogram` 字段 |
 | 22.1.8 Clang-Unit 13 条 | `<EV2>/clang22-unit-fails.txt` |
+| 22.1.8 全量日志 + 54 条名单 | `<EV2>/lit22-full-clang22-lit.log`、`<EV2>/lit22-fails54.txt` |
+| 22.1.8 41 条 lit 批量重跑（注入 `-Wno` 仍全 FAIL） | `<EV2>/lit22-f41-nowarn.log`、`<EV2>/lit22-f41-paths.txt` |
+| 26399 = gtest 展开（25027+1244+101+27） | `<EV2>/lit22-gtest-breakdown.txt` |
 | 墙钟 27:54.69 | `<EV2>/full-lit-23.time` |
 | ~~重跑交叉核对~~ | ~~`<EV2>/full-lit-23-run2.log`~~ **该轮中断，无 Summary，不可用作核对** |
 | 补齐工具的构建日志 | `<EV2>/ninja-tools-23.log`（含 c-index-test 链接失败原文 :872）、`ninja-llvmtools.log`、`ninja-cindex.log` |
@@ -658,3 +683,166 @@ $ ninja -C build/clang-23.1.7 -n c-index-test clang-import-test obj2yaml clang-f
 两个数口径不同（前者含 lit 全部工具与 check 目标自身，后者只是 4 个二进制），
 **不可混用**；第四、六节（第 306/399 行）里的 1184 是 `ninja -t query check-clang`
 的旧口径，与本节的 3687 / 2526 都不是一回事。
+
+---
+
+## 十、22.1.8 的 54 FAIL 逐条复盘与两版同类对比（本节由本 run 追加，实测）
+
+**证据文件**（全部落在 `<EV2>`）：
+- `lit22-full-clang22-lit.log` —— 22.1.8 全量 54 FAIL 原始日志（3278 行，含 Summary）
+- `lit22-fails54.txt` —— 从该日志 `Failed Tests (54)` 段抽出的 54 条，逐条可核
+- `lit22-fails54.txt` 之外的派生：`lit22-f41-paths.txt`（41 条 lit 路径）、
+  `lit22-f41-nowarn.log`（把 41 条全部重跑、并注入 `-Wno` 的结果）
+- `lit22-preproc-rerun.log` / `lit23-preproc-rerun.log` —— 两版 Preprocessor 重跑
+- `lit22-showtests-count.txt` / `lit23-showtests-count.txt` —— `llvm-lit --show-tests` 计数
+- `lit22-gtest-breakdown.txt` —— 四个 gtest 二进制的用例数
+
+### 10.1 先纠正一条老结论：22.1.8 的 lit 全量**跑过**，54 条明细一直在本机
+
+日志 `/mnt/sda2/clangdev/clang22-lit.log`（422066 字节，Dec 8 00:14）里
+`Testing Time: 900.47s` 与完整 Summary 俱在。9.3 原文写"22.1.8 的 lit 全量在本机从未跑成"
+是不对的——**本轮已改正 9.3**。但该日志有两点必须照样说清：
+
+1. **只跑了 lit 套件，不含独立 gtest 二进制**：`-- Testing: 23361 tests, 8 workers --`，
+   而 `Total Discovered Tests: 49760`。两者差 **26399**，实测正好等于
+   `AllClangUnitTests 25027 + FormatTests 1244 + BasicTests 101 +
+   ClangReplInterpreterTests 27`。也就是说 lit 把 `AllClangUnitTests` 按 **49 个分片**
+   展开计入 Total，另外三个 gtest 二进制也算进去了，但**这些用例的 PASS 行
+   并没有出现在本次日志的逐条输出里**——日志里出现的分片编号只有
+   7/8/9/10/11/12/15/24/31/32/33/36 共 **12 个**（且全部是 FAIL 块里的），
+   其余 37 个分片的输出一概不在日志中。所以 **54 这个数字的构成是
+   41 条 lit FAIL + 13 条 Clang-Unit FAIL，不是 54 条 lit FAIL**。
+2. 该日志是**完整一轮**（`FAIL: … (53 of 23361)` 之后紧接着 Summary），不是中断。
+   header 的 `23361` ≠ `Total 49760` 说明这一轮里 12 个 gtest 分片的 PASS/FAIL
+   行未逐条打印——**但日志本身不记录它是被 `ninja check-clang` 还是被
+   `bin/llvm-lit` 直接调起的**（首行只有 `llvm-lit:` 前缀与 `-- Testing:` 行）。
+   因此"是什么命令发起的"本轮**不作断言**。
+
+### 10.2 54 条的逐条归类（机器可核：`lit22-fails54.txt` + 原始日志）
+
+按目录：**Driver 25 / Misc 8 / Clang-Unit 13 / Analysis 2 / Tooling 1 /
+SemaCXX 1 / Preprocessor 1 / Modules 1 / Index 1 / ClangScanDeps 1**。
+（Clang-Unit 13 条再分：ClangToolTest 6、ToolInvocation 2、LibclangReparseTest 2、
+LibclangParseTest 1、CompilerInstance 1、buildASTFromCode 1。）
+
+按**根因**，41 条 lit FAIL 分成三组，逐条都能在日志里指到原文：
+
+| 组 | 条数 | 判据（日志里的原文证据） | 根因 |
+|---|---|---|---|
+| A. 日志里直接写着 `gcc-install-dir` | **23** | 该块内出现 `future releases of the clang compiler will prefer GCC installations…` | 本机 `gcc-12` 装了、`g++-12` 没装 |
+| B. 无该文本，但命令带 `-Werror` | **14** | 每块都有 `# note: command had no output on stdout or stderr` + `# error: command failed with exit status: 1` | 同上：`-Wgcc-install-dir-libstdcxx` 被 `-Werror` 升为 error，flang 到 stderr 后整条命令 rc=1，`-###` 的 stdout 因此为空 |
+| C. 诊断条数差 1 / 行序错位 | **4** | `Number of diagnostics` 期望 2 实得 3（或期望 6 实得 7）、`CHECK-MISSING-TU-NEXT` 错位 | **2 条有直接命令级证据**（`Misc/serialized-diags.c` 7→加 `-Wno` 后 6；`ClangScanDeps/error.cpp` 里 `clang-scan-deps` 自身在 stderr 插入了两行该告警、把 `error:` 顶到非 NEXT 行）；**另 2 条 `*.m` 只有间接证据**：lit 下期望 2 实得 3，但手工复跑同一命令得 2 —— 差的那 1 条无法在 lit 之外复现，**如实标注为未定性**，不倒向"就是告警" |
+
+A+B+C = 41，闭合（`lit22-f41-nowarn.log` 的 41 条与 `lit22-fails54.txt` 里 41 条 lit 逐名相同）。
+
+**13 条 Clang-Unit 的断言也全是同一根因**（日志逐条可见）：
+`ToolingTest.cpp:287` 的 `std::distance(Consumer.warn_begin(), Consumer.warn_end())`
+期望 0 实得 1；`ToolingTest.cpp:1181/1151/1132` 的期望输出串里直接多出
+`warning: future releases of the clang compiler will prefer GCC installations…`；
+`LibclangTest.cpp:1223/715`、`CompilerInstanceTest.cpp:152` 的 `clang_getNumDiagnostics`
+期望 0 实得 1。
+
+> **54 条里有 52 条可归到同一根因，2 条（`Modules/serialized-diags.m` 与
+> `Misc/serialized-diags.m`）如实留作未定性**——本轮逐条落到日志原文之后，
+> 只能说 52 条"不是 clang 语义缺陷"；那 2 条既不能证明是 clang 缺陷，也不能证明是
+> 环境（手工复跑得 2 = 期望值，比 lit 下更好），**故不下结论**。
+> 参考文档 `clang22-check-clang-verdict.md` 的"54 条全部源于本机环境"在
+> 52 条上有证据，在 2 条上**证据不足**，此处更正。
+
+### 10.3 三条实测反证：为什么敢断定是 `gcc-12/g++-12` 不配对
+
+不是靠文本匹配，而是三条可复跑的反证（命令见本节末）：
+
+1. **单命令对照**（`Driver/Ofast.c` 第 6 条 RUN，`-c -Ofast -O2 -### -Werror`）：
+
+   | 命令 | rc | stderr |
+   |---|---|---|
+   | 原样 | **1** | 1665 字节，首行 `clang: error: … [-Werror,-Wgcc-install-dir-libstdcxx]` |
+   | `+ -Wno-gcc-install-dir-libstdcxx` | **0** | 1445 字节，无 error |
+   | `+ --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11` | **0** | 1412 字节，无 error |
+
+2. **诊断条数对照**（`Misc/serialized-diags.c`，期望 `Number of diagnostics: 6`）：
+
+   | 命令 | 条数 |
+   |---|---|
+   | 原样 | **7** |
+   | `+ -Wno-gcc-install-dir-libstdcxx` | **6** ✅ 与 CHECK 一致 |
+
+   `ClangScanDeps/error.cpp` 同理：`bin/clang-scan-deps -- ./bin/clang -c <missing.c>`
+   会在 stderr 上打两行该告警，把 `error: no such file or directory` 从
+   `CHECK-MISSING-TU-NEXT` 期望的位置顶开，于是报 "is not on the line after the
+   previous match"——手工复跑原文可验。
+
+   ⚠️ **两条 `.m` 用例必须分开说**（`Modules/serialized-diags.m`、`Misc/serialized-diags.m`）：
+   lit 里期望 `Number of diagnostics: 2`、实得 **3**；但我按 README 的 RUN 原样手工复跑
+   （`clang -Wno-error=incompatible-pointer-types -fmodules -I …/Inputs/ModuleDiags
+   -fsyntax-only … --serialize-diagnostics`），原样就得 **2**（= 期望值），加 `-Wno`
+   后得 **1**。也就是说**多出来的那 1 条只在 lit 的环境下出现，手工无法复现**，
+   且手工加 `-Wno` 反而会让它变成 1（偏得更多）。因此这 2 条**不能归入"告警污染"**，
+   本轮如实记为**未定性**（见 10.2 表 C 组）。这也说明"加 `-Wno` 就全好了"是错的直觉。
+
+3. **本机包状态**（`dpkg -l`）：`gcc-12 12.3.0-1ubuntu1~22.04.3` 装了、
+   `g++-12` **没装**；`/usr/include/c++/` 下只有 7 / 9 / 10 / 11，没有 12。
+   即 clang 探测到 12 号目录、发现里面没有 libstdc++ 头，就回退到 11 号并发告警。
+
+> **反向排除**（重要，避免把"加了 `-Wno` 就好"当成万能解释）：
+> 用 `CCC_OVERRIDE_OPTIONS="+-Wno-gcc-install-dir-libstdcxx"` 把 41 条**整批重跑**
+> （`lit22-f41-nowarn.log`），结果 **41 条仍然全 FAIL**。原因是该环境变量只在
+> 进程直接被调起时生效，而 lit 的用例通过 `%clang` 这个**替换后的绝对路径**执行、
+> 且 `TestingConfig` 里 `env.env = {}` 会清空继承环境（`llvm/utils/lit/lit/
+> TestingConfig.py:329`）。所以"注入环境变量批量消错"在本机上**不成立**，
+> 10.3.1/10.3.2 的手工单命令对照才是有效证据。
+
+### 10.4 与 23.1.7 的**同类**对比（口径已对齐，这是本轮唯一成立的跨版本对比）
+
+同子目录、同一台机器、同一个 8 worker 设置（22.1.8 日志 Dec 8 00:14，
+23.1.7 全量 Log Dec 8 深夜，本轮重跑 Dec 9 凌晨——**跨了两天，不是同一天**）：
+
+| 对比项 | 22.1.8 | 23.1.7 | 备注 |
+|---|---|---|---|
+| `llvm-lit --show-tests tools/clang/test` | **23361** | **24946** | 23.1.7 该 build 无 `AllClangUnitTests`，故无分片展开（`Clang-Unit ::` 行 0 条）|
+| Preprocessor 子目录 | **369 / 1 FAIL** | **388 / 1 FAIL** | 两侧同一个 `pr13851.c`，同一根因（`-Werror` + 该告警）|
+| `Driver/Ofast.c` 单跑 | **FAIL** | **PASS** | 实测；**未查明两版 RUN 行是否一致**，故只报现象不断言原因 |
+| 全量 Summary | 49760 / 44504 / **54** | 24946 / 18558 / **548** | **口径不同，不可相减**（见 10.1）|
+
+**结论（只到证据允许的程度）**：两版的 Preprocessor 失败**同源**（同一用例、同一根因），
+但 **`548` 与 `54` 之间差的那 494 条，本轮只核到两块**：
+①配套工具缺失——22.1.8 的 `bin/c-index-test` 存在（`ls` 可验，58 MB，Dec 7 21:45），
+23.1.7 的同名二进制不存在且建不出来（9.6 已证），仅此一项就覆盖 412 条；
+②本机多 GCC 告警在 23.1.7 打红 114 条、在 22.1.8 打红 41 条。
+**其余剩余量本轮未逐条对齐**，不写成"两版同源、只是工具多少"这种未被实测支持的整句。
+
+### 10.5 本节命令与日志对照
+
+| 内容 | 命令 / 文件 |
+|---|---|
+| 22.1.8 全量 54 FAIL 明细 | `<EV2>/lit22-full-clang22-lit.log`（源 `/mnt/sda2/clangdev/clang22-lit.log`） |
+| 54 条名单 | `<EV2>/lit22-fails54.txt` |
+| 41 条批量重跑（注入 `-Wno` 失败） | `<EV2>/lit22-f41-nowarn.log` + `lit22-f41-paths.txt` |
+| Preprocessor 双版重跑 | `<EV2>/lit22-preproc-rerun.log`（369/1）、`lit23-preproc-rerun.log`（388/1） |
+| `--show-tests` 计数 | `<EV2>/lit22-showtests-count.txt`（23361 / 23251 / 110）、`lit23-showtests-count.txt`（24946） |
+| gtest 展开的 26399 | `<EV2>/lit22-gtest-breakdown.txt`（25027+1244+101+27） |
+| `Ofast.c` 三组对照 | 10.3.1 表，命令：`bin/clang -c -Ofast -O2 -### -Werror <Ofast.c>` ± `-Wno` / `--gcc-install-dir` |
+| `serialized-diags.c` 条数 7→6 | 10.3.2 表；`bin/clang -Wall [-Wno-…] -fsyntax-only … --serialize-diagnostics` 后 `bin/c-index-test -read-diagnostics` |
+| `TestingConfig.py:329` 清环境 | 源码 `/mnt/sda2/clangdev/src/llvm-project-llvmorg-22.1.8/llvm/utils/lit/lit/TestingConfig.py` |
+| 23.1.7 `Driver/Ofast.c` PASS | `cd /mnt/sda1/gccdev/clangdev/build/clang-23.1.7 && ./bin/llvm-lit -v tools/clang/test/Driver/Ofast.c` |
+
+### 10.6 本轮把两版的 Preprocessor 子目录同条件重跑了一次（旧 3 FAIL → 现 1 FAIL）
+
+第七节汇总表里 23.1.7 Preprocessor 写的是 **388 / 373 / 3**，那是**更早一轮**、
+`bin/split-file` 还没补建时的数字（`<EV>/smoke-lit-23.log`，3 条是
+`include-in-module-purview.cppm`、`microsoft-header-search-fail.c`、`pr13851.c`）。
+那两条 split-file 相关的假失败已在第三节修掉。本轮把两版**同一子目录**重新跑：
+
+| 版本 | build 路径 | Total | FAIL | 日志 |
+|---|---|---|---|---|
+| 23.1.7 | `/mnt/sda1/gccdev/clangdev/build/clang-23.1.7` | **388** | **1**（`pr13851.c`）| `<EV2>/lit23-preproc-rerun.log` |
+| 22.1.8 | `/mnt/sda2/clangdev/build/clang-22.1.8` | **369** | **1**（`pr13851.c`，同一条）| `<EV2>/lit22-preproc-rerun.log` |
+
+两侧**同一个用例、同一根因**（`-Werror` + `-Wgcc-install-dir-libstdcxx`）。
+23.1.7 的 FAIL 数从 3 降到 1，**不是套件变好了，是工具补齐了**——这一点必须写清，
+否则表格里 388/373/3 与 388/375/1 会被误读成两次不同的测量。
+
+> 两版 Total 不同（388 vs 369）是**套件内容差异**，不是被测个数差：
+> `llvm-lit --show-tests` 独立计数分别为 24946（23.1.7）与 23361（22.1.8
+> 的 lit 部分），差 1585 条用例，Preprocessor 里体现为 19 条。
