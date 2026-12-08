@@ -165,9 +165,39 @@ $ python3 .../lit.py -v .../Preprocessor/include-in-module-purview.cppm
 Total Discovered Tests: 1
   Passed: 1 (100.00%)                ← <EV>/repro-purview.log
 ```
-（注意：lit 用 PATH 里的 `split-file`，`/usr/local/bin` 在 PATH 中先于构建树，
-所以这条链要跑通，必须让 23.1.7 的 `split-file` 抢先——本轮复跑是在
-`bin/split-file` 存在之后做的，实测 PASS。）
+**机制（我一开始写错成"PATH 里 /usr/local/bin 抢先"，实测推翻了，这里记正确版本）**：
+
+`split-file` **不在** `clang/test/lit.cfg.py` 的 `tools` 列表里（该列表里没有它），
+所以它不走 substitution，而是按 PATH 原样执行。但 lit 在
+`llvm/utils/lit/lit/llvm/config.py:635-637` 有这么一句：
+
+```python
+# Tweak the PATH to include the tools dir and the scripts dir.
+self.with_environment(
+    "PATH", self._get_clang_paths(additional_tool_dirs), append_path=True
+)
+```
+
+`_get_clang_paths()`（同文件 572-586 行）返回
+`[<name>_tools_dir, clang_tools_dir, llvm_tools_dir]`，在本配置里就是
+`build/clang-23.1.7/bin`。即 **lit 会把这个 build bin 前置进子进程的 PATH**，
+于是只要 `bin/split-file` 存在，它就会盖过 `/usr/local/bin` 里那个 13.0.1。
+
+**决定性 A/B 对照（把因果关系钉死，不靠推断）**：
+
+```
+$ mv build/clang-23.1.7/bin/split-file /tmp/split-file-new.bak
+$ python3 .../lit.py .../Preprocessor/microsoft-header-search-fail.c
+FAIL: Clang :: Preprocessor/microsoft-header-search-fail.c (1 of 1)
+  Failed: 1 (100.00%)          ← 退回 13.0.1，假失败重现
+
+$ mv /tmp/split-file-new.bak build/clang-23.1.7/bin/split-file
+$ python3 .../lit.py .../Preprocessor/microsoft-header-search-fail.c
+PASS: Clang :: Preprocessor/microsoft-header-search-fail.c (1 of 1)
+```
+
+同一份测试、同一个 clang、只改 `bin/split-file` 在不在 —— FAIL 与 PASS 互相翻转。
+**这就是"本机环境"这四个字在本条上的全部含金量。**
 
 ### FAIL 3：`pr13851.c` → **gcc-12 装了但 g++-12 没装**（坑2，实证复现）
 
@@ -353,7 +383,10 @@ fatal: Not a valid object name llvmorg-20.1.8
 1. **23.1.7 全量**：`ninja -C build/clang-23.1.7 -j6 check-clang`（现在 `check-clang`
    目标已存在，会先补 1184 个依赖）。预计 100 分钟以上，**必须单独占一个会话**，
    且**不能与任何其它 ninja/lit 并发**（14 GB / 8 核，实测 OOM）。
-   跑之前顺手把 `/usr/local/bin/split-file`（13.0.1）挡掉——它会让十来个用例假失败。
+   跑之前**先把 `bin/split-file` 建出来**（`ninja -C build/clang-23.1.7 split-file`，7.4 s
+   两个目标）。机制见 3 节：lit 会把 `build/bin` 前置进子进程 PATH，所以只要
+   `bin/split-file` 存在就自动盖过 `/usr/local/bin` 里那个 13.0.1；**不需要**去动
+   `/usr/local/bin`（那是 root 的，本 run 也无权改）。不建它，十来个用例会假失败。
 2. **20/21**：先解决源码。可达路径按实测优劣排序：
    (a) 换网络环境/代理后重下 `llvm-project-{20,21}.1.8.src.tar.xz`（147 MB/个）；
    (b) 找到一个完整 clone 离线搬入；
@@ -387,6 +420,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 1 Failed（pr13851 复跑） | `<EV>/repro-pr13851.log` |
 | `-Wno` / `--gcc-install-dir` 均 rc=0 | `<EV>/pr13851-fixA.out`、`<EV>/pr13851-fixB.out` |
 | 24 个未构建工具清单 | 4 节（`Did not find` ∪ `command not found` 并集） |
+| A/B 对照：移走 `bin/split-file` → FAIL，放回 → PASS | 3 节命令，可原样复跑（本 run 已跑两次） |
 | 67 条 `command not found` | `<EV>/lit-23.1.7-full.log` |
 | split-file 13.0.1 产物 22 行 / 23.1.7 产物 1 行 | `<EV>/sp-old/include/z/header.h`、`<EV>/sp-new/include/z/header.h` |
 | cmake 重配 rc=0 | `<EV>/cmake-reconf-23.log` |
