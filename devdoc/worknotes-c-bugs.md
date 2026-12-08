@@ -185,3 +185,22 @@ HANDOFF D 类写的"工作已完成只差写终态"不准确。实测：
 最终：B5 重提为 01a2558e-a334-741a-b02e-3620e89c820c，
 deliverable.repo=/home/nick/work/cxx-hunt，parent 已清，pending 可认领。
 （cxx-hunt 未在 settings repos 表声明 build，无 build 命令——纯文档仓库，无害。）
+
+### C2 交付独立复核（2026-12-08 21:00）——我亲自跑测试，不只信报告
+worker 报告（task-report.md）质量很高：三臂测试、red proof、Rule 42 合规、
+诚实标注 pre-existing red。但按 Rule 31「没亲自跑过的 surface 不算交付」，
+我在 ground（/home/nick/workspace/01a25080-b68e-7d43-a79a-d767ccff4b9f）独立验证：
+- commit 5cf51e92 真实存在，工作树干净；
+- job.go 修复齐全：job.killRequested 字段(:99)、JobKill 置位(:356)、
+  reaper 条件 `if job.Status == JobExited || !job.killRequested`(:256)；
+- **我亲自跑** `GOPI_SUITE_PACKAGE_LOCK=0 go test ./internal/tools/ -run 'TestJobNoticeOnExternalKill|...FromAnotherProcess|...Wake_AnExternalKillRaisesTheEdge|TestJobNoNoticeOnKill' -count=1 -v`
+  → 4/4 PASS，`ok github.com/nick/gopi/internal/tools 5.623s`。
+与 worker 报告一致（报告 7.293s，同一批测试时长波动正常）。修复真实有效。
+
+C2 当时状态仍 in_progress：result=verdict=DOABLE items=0，ground master=5cf51e92
+尚未推到主仓 master=f5afe71a8。看进程树 worker 3411189 仍在跑 make/tools.test
+（close-out 前的完整测试阶段），非卡死，不干扰。delivery loop 推送是框架职责（Rule 6c）。
+
+**复核方法固化**：bug 行的交付验收不能只读 worker 的 task-report（那是它自己的陈述），
+要到 ground 里 (1) 确认 commit 存在且工作树干净 (2) 亲自 grep 修复符号
+(3) 亲自跑测试命令。判据是实测输出，不是报告文字。
