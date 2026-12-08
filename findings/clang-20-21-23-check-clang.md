@@ -229,8 +229,9 @@ clang-linker-wrapper clang-nvlink-wrapper clang-repl clang-scan-deps
 clang-ssaf-format clang-ssaf-linker clang-sycl-linker llvm-ifs llvm-lto llvm-lto2
 llvm-objdump llvm-offload-binary llvm-profdata llvm-readtapi opt yaml2obj
 ```
-（22 个；其中 `clang-ssaf-analyzer` / `clang_extdef_map` 以另一种拼写出现在
-`command not found` 里，故实际缺 21~22 个）
+（22 个。`command not found` 里另有两个它没报名的：`clang-ssaf-analyzer` 与
+`%clang_extdef_map`；后者是 lit substitution，按 `clang/test/lit.cfg.py:143-146`
+展开为 **`clang-extdef-mapping`**。两集合并集去重后 = **24 个**。）
 
 跑起来的全量在**几百个用例内就崩出 67 条 `command not found`**：
 ```
@@ -246,7 +247,21 @@ $ grep -oE "'[^']*': command not found" ... | sed "s|.*bin/||;s|': command not f
 **这 67 条不是 clang 缺陷，是构建树里没有这些二进制**。把它们当 FAIL 计数就是外推式判定，
 所以我**中止了这轮全量而不是拿它的数字**（`job-8` 已 kill，无残留进程）。
 
-要真跑全量，必须先把这 22 个工具建出来。`ninja -t query check-clang` 显示的依赖链是
+**精确清单（24 个，可直接照单构建）**：
+```
+apinotes-test c-index-test clang-check clang-diff clang-format clang-installapi
+clang-linker-wrapper clang-nvlink-wrapper clang-repl clang-scan-deps
+clang-ssaf-analyzer clang-ssaf-format clang-ssaf-linker clang-sycl-linker
+clang-extdef-mapping llvm-ifs llvm-lto llvm-lto2 llvm-objdump
+llvm-offload-binary llvm-profdata llvm-readtapi opt yaml2obj
+```
+（`clang-extdef-mapping` 与 `clang-ssaf-analyzer` 是 `command not found` 单独暴露出来的，
+`Did not find` 那一轮没点名它们——**只看 `Did not find` 会漏掉 2 个**，这是本轮的一个具体教训。）
+其中 `clang-ssaf-analyzer` 与 `clang-extdef-mapping` 在 build.ninja 里都**有**目标声明
+（`grep -c 'bin/clang-ssaf-analyzer:'` = 1，`bin/clang-extdef-mapping:` = 1），
+说明它们是"生成了构建规则但从未被编译过"，不是这个版本没有。
+
+要真跑全量，必须先把这 24 个工具建出来。`ninja -t query check-clang` 显示的依赖链是
 **1184 个构建目标**；实测速率：
 
 ```
@@ -344,7 +359,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
 | 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
-| 23.1.7（全量） | — | — | — | — | — | — | **未跑完**：缺 21~22 个未构建工具，依赖链 1184 目标 |
+| 23.1.7（全量） | — | — | — | — | — | — | **未跑完**：缺 24 个未构建工具，依赖链 1184 目标 |
 | 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
 | 20.1.8 | — | — | — | — | — | — | 同上 |
 
