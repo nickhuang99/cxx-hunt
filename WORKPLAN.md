@@ -33,19 +33,25 @@
 - [x] failed 任务成果审计：无丢失；worker claim gate 障碍已解除
 
 ### 🔴 当前步（next，从这里继续）
-- [ ] **N1. 系统学 bible：把 4 个已定性 bug 的"条文依据"从推断升级为逐字原文引用**
+- [x] **N1. 系统学 bible：把 4 个已定性 bug 的"条文依据"从推断升级为逐字原文引用** ✅ 2026-12-09
+  - 产出 `findings/bible-notes-temp-alias-cwg2794.md`：从"更新"入手核实 CWG 2794 仍 open
+    （2023-04-19 提交近 3 年未决）、[temp.alias]/5 条文未变 → 既有结论全部成立无需修订。
+  - 方法：本地 bible 离线检索 + 在线源核实状态/版本，二者分工。
   - 已有 findings 是散点，缺一份"条文 → 案例"的逐条对照笔记
   - 先做 lambda 别名 × CWG 2794：`[temp.alias]/5` 原文 + cppreference 对照 +
     CWG 2794 当前状态（open?）→ 落 `findings/bible-notes-*.md`
   - 判据：每条结论都能贴出 bible 里的原文行，不再写"标准推断"
 
 ### ⏭ 后续步（做完 N1 依次推进）
-- [ ] N2. 用 N1 的知识复核 139387 收到的任何上游反馈（若有 maintainer 回复，24h 内响应）
-- [ ] N3. 提交第二份材料：llvm-issue-123414-comment.md（152 行草稿，需先逐字复核 +
-  确认 123414 issue 状态）——同样走"核实→POST→回读→写回"
-- [ ] N4. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
+- [x] N2. 139387 提交后回读验证已落地（评论 3 条、我的在、3781 字符完整）；
+      暂无 maintainer 回复，后续每轮检查一次（收到则 24h 内响应）→ 转持续监控
+- [ ] **N3.（当前步，next）提交第二份材料 llvm-issue-123414-comment.md**
+  - 152 行草稿；先核实 123414 issue 状态 + 逐字复核正文 + 查证文中引用，再 POST + 回读 + 写回
+  - 复用 N2 已验证的提交流程（核实→提取正文→修正不实承诺→POST→回读验证→写回 findings）
+- [ ] N4. GCC 侧提交草稿整理（原 N4）
+- [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）
-- [ ] N5. 从 bible 更新入手找**下一个**候选 bug：对比旧条文 vs 最新草案的 feature，
+- [ ] N6. 从 bible 更新入手找**下一个**候选 bug：对比旧条文 vs 最新草案的 feature，
   用 14 编译器矩阵验证，走完整 learn→discover→confirm→submit 闭环
 
 ## 环境事实（别重查）
