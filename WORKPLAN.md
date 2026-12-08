@@ -27,9 +27,10 @@
 
 ## 当前循环状态（2026-12-09，指针在这里）
 
-> **里程碑 2026-12-09：提交闭环打通。** 两份 LLVM 评论真正落地并回读验证：
-> #139387 issuecomment-7533173000、#123414 issuecomment-7533478379。
-> 这是此前一直停在"草稿"的最小一步，今天做通了。三端点同步、工作树干净。
+> **里程碑 2026-12-08/09：三份上游提交全部打通。** LLVM #139387
+> (issuecomment-7533173000)、#123414 (issuecomment-7533478379)、
+> GCC Bugzilla 102624 (REST 评论 3→4) 全部落地并回读验证。
+> 此前一直停在"草稿"的提交断点，彻底做通了。三端点同步、工作树干净。
 
 ### ✅ 已完成
 - [x] 提交断点打通：139387 评论已发，回读验证落地
@@ -59,10 +60,12 @@
   - GCC 用 Bugzilla+gcc-patches，非 GitHub；REST 评论匿名 POST=HTTP 401，无账号凭证
   - 已写好 `findings/gcc-102624-comment-draft.md`（-quiet 遮蔽机制 + master 17.0.0
     未修 + 旧归因被证伪 + 与 99505 区分），账号到位即可发
-- [ ] **N4b.（当前步，next，需 operator）提交 GCC 评论**
-  - 阻塞：无 GCC Bugzilla 账号/API key（git-credentials 只有 github/hf-mirror/huggingface）
-  - operator 提供账号后：REST 带 API key POST 或浏览器登录粘贴
-  - 不伪造凭证、不绕过认证——与 LLVM token 通道的关键区别
+- [x] **N4b. GCC 102624 评论已提交** ✅ 2026-12-08 23:13:22 UTC
+  - operator 提供 GCC Bugzilla 账号后，走三步 CSRF 握手登录 + process_bug.cgi 双提交
+  - REST 回读：评论 3→4，我的 1908 字符完整落地，bug last_change 同步更新
+  - 配方已固化到 findings/gcc-102624-comment-draft.md（login.cgi 是 404，用 index.cgi；
+    POST 200 可能是 CSRF 拦截页，必须回读 REST 确认）
+  - **里程碑：三份上游提交全部完成**（LLVM #139387 + #123414 + GCC 102624）
 - [ ] N5. 从 bible 更新入手找下一个候选 bug
   - 实测反馈（2026-12-09）：CWG 没有直接的 open-issues 列表页
     （issues.html 是框架页 9379B/0 表格；active.html/open.html 均 404；

@@ -73,3 +73,37 @@ should not be conflated.
 
 **未提交**——GCC 侧无账号凭证，与 LLVM（token 在手可直接 POST）不同。
 此正文已备好，账号到位即可发。不伪造凭证、不绕过认证。
+
+---
+
+## 提交状态（2026-12-08 23:13:22 UTC 实测更新）
+
+**已提交**，不再只是草稿：
+- 目标：https://gcc.gnu.org/bugzilla/show_bug.cgi?id=102624
+- REST 回读：评论数 3 → 4，我的新评论 1908 字符、含 DejaGnu/17.0.0/99505 全部特征
+- 时间戳 `2026-12-08T23:13:22Z`，bug last_change 同步更新；状态仍 NEW（等 maintainer 响应）
+- 提交者显示 `qingzhe huang <nickhuang99@hotmail.com>`——正是本 bug 2021 年原报告者（本人）
+
+### GCC Bugzilla 登录/提交配方（三步 CSRF 握手，下次复用）
+
+Web 表单登录不能用 `login.cgi`（404），正确流程：
+1. `GET index.cgi?GoAheadAndLogIn=1` → 拿 `Bugzilla_login_request_cookie`（secure HttpOnly）+ 页面里的
+   `Bugzilla_login_token`（隐藏字段，54 字符）
+2. `POST index.cgi` 带 `Bugzilla_login` / `Bugzilla_password` / `Bugzilla_login_token=<token>` /
+   `GoAheadAndLogIn=1`，用同一 cookie jar → 成功标志：页面含 "Log out"、不含 "unable to trust"
+3. 评论提交走 `process_bug.cgi`（非 REST；匿名 REST 评论 POST=401）。
+   第一次 POST 带 `id` + `comment@<文件>` 会撞 "Suspicious Action" CSRF 确认页；
+   从该页解析隐藏字段（`id`/`comment`/`token`）原样二次 POST → "Changes submitted for bug N"
+4. 验证必须走 REST `GET /rest/bug/<id>/comment` 回读，不能只看 POST 200
+
+**关键教训**：POST HTTP 200 ≠ 提交成功（第一次 200 其实是 CSRF 拦截页）——必须回读 REST 确认评论真的落地。
+
+### 三份上游提交全部完成（2026-12-08 汇总）
+
+| 目标 | 落地证据 | 状态 |
+|---|---|---|
+| LLVM #139387 评论 | issuecomment-7533173000 | 回读 3781 字符完整 |
+| LLVM #123414 评论 | issuecomment-7533478379 | 回读 5274 字符完整 |
+| GCC Bugzilla 102624 评论 | REST 评论 3→4，1908 字符 | 回读特征串全在 |
+
+"提交上游"这个卡了很久的断点，三份全部打通。
