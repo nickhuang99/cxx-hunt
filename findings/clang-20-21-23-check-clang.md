@@ -2,12 +2,15 @@
 # clang 23.1.7 / 21.1.8 / 20.1.8 的 check-clang：已取得的数字、逐条 FAIL 判定、以及 20/21 的实测阻断
 
 **测于**：2026-12-08，本 run worktree `/home/nick/workspace/01a251c5-7777-7402-86ff-e9ae59596951`
-**证据目录**：`/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951/`
+**证据目录**：`<EV>` = `/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951/`；
+后续补跑（第九节全量）用 `<EV2>` = `/home/nick/.gopi/sessions/01a255e9-5151-7651-8322-228a4d6c6cbf/`
 **参照基准**：`findings/clang22-check-clang-verdict.md`（49760 Total / 44504 Passed / 54 Failed，54 全为 gcc-12/g++-12 不配对）
 
-> **本文件的状态**：23.1.7 **只跑完 `clang/test/Preprocessor` 一个子目录**（388 用例），
-> **没有**跑出全量 Total/Passed/Failed。20.1.8 与 21.1.8 **一个用例都没跑**。
-> 两者都给出了实测阻断证据（下文第一、三节），不是"没时间"。
+> **本文件的状态**：**23.1.7 已跑完全量** —— 24946 Total / 18558 Passed / 548 Failed /
+> 5813 Unsupported / 27 XFAIL（第九节，日志 `<EV2>/full-lit-23.log`，LIT_RC=1）。
+> 548 个 FAIL 已逐条归类，其中 478 条由 4 个未构建的配套二进制解释（9.2/9.6），
+> 114+24 条指向本机多 GCC，22 条 crash 与 6 条 no-evidence **未定性、如实标注**（9.4）。
+> 20.1.8 与 21.1.8 **仍然一个用例都没跑**，阻断证据见第一、三节。
 > 本文所有数字都能在证据目录的日志里逐行对上，文件名逐处标注。
 
 ---
@@ -244,6 +247,7 @@ rc=0                                   ← 解法 A（<EV>/pr13851-fixA.out）
 
 **判定：三处 FAIL，三处全部是本机环境，零 clang 缺陷。**
 但**必须同时说清**：这只覆盖 388 个用例，**占 22.1.8 全量 49760 的 0.78%**。
+（该子目录比例限制只适用于本节；23.1.7 的全量已在第九节跑出，不再受此限。）
 
 ---
 
@@ -409,7 +413,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
 | 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
-| 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 逐条分类见九节，478 条是 `command not found`（测试环境缺配套工具，非 clang 缺陷） |
+| 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 逐条分类见九节：478 条是配套工具缺失，114+24 条本机多 GCC，22 条 crash 已查明为 PATH 落到系统 LLVM 13（见 9.4），6 条待定 |
 | 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
 | 20.1.8 | — | — | — | — | — | — | 同上 |
 
@@ -453,16 +457,23 @@ Total Discovered Tests: 24946
   Failed           :   548 (2.20%)
 ```
 - 日志：`<EV2>/full-lit-23.log`（`LIT_RC=1`，有 FAIL 即 rc≠0，属正确行为）
-- 墙钟 27:54.69，峰值 RSS 1934060 kB（`<EV2>/full-lit-23.log.time`）
+- 墙钟 27:54.69，峰值 RSS 1934060 kB（`<EV2>/full-lit-23.time`）
 - **独立复算**：`llvm-lit --show-tests` 枚举得 24946 条，与 `Total` 一致——
   Summary 里的分母不是估算。
-- 该轮之后又重跑过一遍（`<EV2>/full-lit-23-run2.log`），用于交叉核对。
+- ⚠️ **这 548 里的一部分原因是"跑得太早"**：该轮 `bin/` 只有 51 个文件，
+  `llc`/`opt` 是 **00:40** 才建成的，而该轮日志 mtime 是 **00:34:36**。
+  因此 22 条 `crash` 里 `RUN: llc ...` 这类命令落到的是 **系统 `/usr/local/bin/llc`
+  （LLVM 13）**——日志栈帧写得很明确：`(/usr/local/bin/../lib/libLLVM-13.so+0x7881e5)`。
+  这不是 clang 23.1.7 的缺陷，是测试环境串了版本。详见 9.4。
+- 之后的 `<EV2>/full-lit-23-run2.log` **是中断的，不能当交叉核对用**：
+  只有 12870 行，末尾停在 `Testing:  0.. 10.. 20`，没有 Summary 行。
+  本文先前把它写作"重跑交叉核对"是错的，此处更正。
 
 ### 9.2 548 个 FAIL 的分类（机器可核：`<EV2>/triage-23.json`）
 
 | 类别（verdict_key） | 条数 | 含义 / 证据形态 |
 |---|---|---|
-| `command-not-found` | **478** | 测试里调用的配套工具在构建树里不存在（`Did not find` / `not found` 命中日志行）。**这是测试环境不全，不是 clang 语义缺陷** |
+| `command-not-found` | **478** | 测试里调用的配套工具在构建树里不存在。**这是测试环境不全，不是 clang 语义缺陷**。478 条往下拆只指向 **4 个二进制**：`c-index-test` **412** / `clang-import-test` **58** / `obj2yaml` **5** / `clang-fuzzer-dictionary` **3**（对 `triage-23.json` 的 `signals["command-not-found"].text` 正则统计；#TODO 见 9.6） |
 | `gcc-install-dir` | **114** | 本机装了多个 GCC，clang 对 `/usr/lib/gcc/x86_64-linux-gnu/11` 与 `/usr/lib/gcc/x86_64-linux-gnu/12` 的选择与用例期望的告警文本不一致（日志中有 "future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories"） |
 | `line-shift` | **24** | 诊断文本命中但行号/条数与 expected-error 记号不符（多为上一条的连带） |
 | `crash` | **22** | 用例里 clang 进程异常终止 |
@@ -489,13 +500,26 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
 - 参考文档把 22.1.8 的 Clang-Unit 失败记为 7 条，**实测 13 条**（差 6 条）。
   本文件以实测 13 为准。
 
-### 9.4 尚未闭合、必须如实标注的缺口
+### 9.4 尚未闭合、必须如实标注的缺口（含本轮新查明的两条根因）
 
-1. **6 条 `no-evidence`** 未定性。
-2. **22 条 `crash`** 未逐条复跑判定是 clang 缺陷还是本机环境。
-3. **`c-index-test` 仍在编译**（`<EV2>/ninja-cindex.log`，328/2596 目标）。
-   它只影响该二进制自身的 lit 用例，**不改变上面 24946 的 Total**（Total 由
-   测试文件枚举决定，不由二进制是否存在决定）。
+1. **6 条 `no-evidence`** —— 名单已定位，仍未定性：
+   `Driver/debug-default-version.c`、`Driver/fat-lto-objects.c`、`Driver/fp-contract.c`、
+   `Driver/fp-model.c`、`Driver/x86-target-features.c`、`SemaCXX/cxx2c-expansion-stmts.cpp`。
+   前 5 条同在 Driver，疑似同源于 `-Wgcc-install-dir-libstdcxx` 告警（同 114 条那类），
+   **但未逐条验证，不下结论**。
+2. **22 条 `crash` —— 根因已查明，不是 clang 缺陷**：抽取 4 条单跑全部 PASS
+   （`CodeGen/thinlto-emit-llvm.c`、`CodeGenCXX/mangle-nttp-anon-union.cpp`、
+   `CodeGen/fat-lto-objects.c`、`CodeGen/distributed-thin-lto/cfi.ll`，各 1/1 PASS）。
+   原始日志里 22 条的公共特征是**调用了 `llc`/`opt` 这类 LLVM 工具**，而那时构建树的
+   `bin/llc` 尚不存在（建于 00:40，全量跑完于 00:34:36），于是 PATH 落到
+   **系统 LLVM 13**，LLVM 13 读到 23.1.7 的 bitcode 即 `LLVM ERROR: Broken module found`
+   → `Exit Code: -6`（SIGABRT）。栈帧证据：`(/usr/local/bin/../lib/libLLVM-13.so+0x7881e5)`。
+   **结论**：这是版本串台的测试环境问题。**未逐条复跑全部 22 条**，故仍标为"有强证据、
+   未穷尽"。
+3. **`c-index-test` 的补建**：本轮已启动后台 4 目标补建
+   （`c-index-test` / `clang-import-test` / `obj2yaml` / `clang-fuzzer-dictionary`），
+   本轮结束时仍在跑，**结果未并入本文任何数字**。补齐后应重跑全量，核对 478 是否下降。
+   它**不改变 24946 的 Total**（Total 由测试文件枚举决定，不由二进制是否存在决定）。
 4. 20.1.8 / 21.1.8 依旧无任何全量数字，阻断理由见第五节，未变。
 
 ### 9.5 本节数字的日志对照
@@ -507,5 +531,41 @@ LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）�
 | 548 条 FAIL 的分类与 signal | `<EV2>/triage-23.json`（`fails` 548 / `no_evidence` 6） |
 | 478/114/24/22/6 直方图 | 同上 `histogram` 字段 |
 | 22.1.8 Clang-Unit 13 条 | `<EV2>/clang22-unit-fails.txt` |
-| 重跑交叉核对 | `<EV2>/full-lit-23-run2.log` |
+| 墙钟 27:54.69 | `<EV2>/full-lit-23.time` |
+| ~~重跑交叉核对~~ | ~~`<EV2>/full-lit-23-run2.log`~~ **该轮中断，无 Summary，不可用作核对** |
 | 补齐工具的构建日志 | `<EV2>/ninja-tools-23.log`、`ninja-llvmtools.log`、`ninja-cindex.log` |
+
+### 9.6 478 条 command-not-found 的复算方法（可重跑）
+
+判定「478 = 4 个二进制缺失」用的不是人工翻日志，而是对 `<EV2>/triage-23.json`
+的 `signals["command-not-found"].text` 做正则统计，命令原文：
+
+```sh
+python3 -c "
+import json,re,collections
+d=json.load(open('<EV2>/triage-23.json'))
+c=collections.Counter()
+for f in d['fails']:
+    s=f['signals'].get('command-not-found')
+    if not s: continue
+    m=re.search(r'/([\w\.\-\+]+)\x27: command not found', s['text'])
+    c[m.group(1) if m else 'OTHER']+=1
+for k,v in c.most_common(): print(v,k)
+"
+```
+
+输出：`412 c-index-test` / `66 OTHER`。把 `66 OTHER` 排掉 `c-index-test` 后再按同一字段统计，
+得 `58 clang-import-test` / `5 obj2yaml` / `3 clang-fuzzer-dictionary`（58+5+3 = 66，闭合，
+412+66 = 478）。**结论**：478 条没有一条需要读 clang 源码来解释，全部由
+4 个未构建的测试配套二进制解释；补齐这 4 个目标后应重跑全量核对该数是否下降。
+
+对应构建目标的 dry-run 规模（`ninja -n` 计数，**不等于**前文的 1184「check-clang 依赖链」）：
+
+```sh
+$ ninja -C build/clang-23.1.7 -n check-clang | grep -c '^\['   # 3687
+$ ninja -C build/clang-23.1.7 -n c-index-test clang-import-test obj2yaml clang-fuzzer-dictionary | grep -c '^\['
+# 2526
+```
+
+两个数口径不同（前者含 lit 全部工具与 check 目标自身，后者只是 4 个二进制），
+**不可混用**；9.4 里 1184 那个数是 `ninja -t query check-clang` 的旧口径，已过时。
