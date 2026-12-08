@@ -1,6 +1,8 @@
 <!-- doc-class: historical -->
 # 工作笔记：C 类两条 bug 行研究（session 84e3daea，2026-12-08）
 
+<!-- WORKER-OWNERSHIP: OPERATOR-ONLY — devdoc/worker-ownership.md -->
+
 ## C2 — job 被信号杀死不发通知，空闲 chat 永久挂死（01a25080-b68e）
 
 ### 研究结论：真 bug，仍在 master（22c818dcb）上
@@ -301,3 +303,39 @@ roots: 长跑未收口(5.7h)触发 reframe 路径 + delivery 状态机对"task�
 后两条[queue-skip] parked)。链首 briefing 第5条已写"若未收口则如实re-queue不伪造"，
 故即使数据未就绪被认领也不会硬造数字，无需干预。实测 check-gcc-c 仍未收口
 (PASS 49778,无# of汇总行,gcc-parallel目录在)。
+### clang check-clang「全量」的判据与被推翻的前提（14/15/16 串行实测，2026-12-08 23:05）
+
+任务书给的立项前提是「`.lit_test_times.txt` 里 0 条 Clang-Unit ⇒ 上次没跑单元测试套件」。
+实测**后半句是错的**，纠错如下（它是本轮最重要的产出）：
+
+1. **times 文件按 suite 的 exec_root 分家**（`llvm/utils/lit/lit/TestTimes.py:
+   record_test_times`）：clang 构建有两个 suite —— 源码用例写
+   `<build>/tools/clang/test/.lit_test_times.txt`，gtest 用例写
+   `<build>/tools/clang/unittests/.lit_test_times.txt`。
+   所以 **`test/` 那份按设计永远不会有 Clang-Unit 条目**，用它的 0 条推「没跑单元套件」是从错的文件推结论。
+   实测反证：clang-15.0.7 `unittests/.lit_test_times.txt` = **245 行**、
+   clang-16.0.6 = **237 行**（mtime 2026-12-06），证明那两次确实跑了。
+2. **times 条数也不能当 Passed**：失败用例同样写进 times（只是取负值标记），
+   它只说明「上次 lit 覆盖到哪些 suite 条目」，不说明结果。
+3. **`--show-tests` 的 Unit 条目数跨版本不可比**：clang 14 的
+   `lit/formats/googletest.py` 没有分片逻辑（1 gtest case = 1 lit 条目，15242 条）；
+   15.0.7 / 16.0.6 引入 `init_shard_size = 512` 按核数下切（245 / 237 条 shard）。
+   同一个测试集合换了打包粒度，不是退化了。
+4. **lit 汇总行的 Total ≠ `--show-tests` 条目数**：前者是 shard 展开后的执行粒度
+   （15.0.7：15570 条目 → 31079 Total；16.0.6：17353 → 33262）。
+   14.0.6 两者相等（29883）恰因它没有分片。
+5. **环境 A 只打红 Clang-Unit**：用 `install/bin/g++`（GCC 16.2）构建的 clang，
+   其 gtest 二进制要求 `GLIBCXX_3.4.32`，系统 libstdc++ 只到 3.4.30；
+   而 `clang` 本体只要 3.4.30 —— 所以 lit 用例不受影响，只有 Unit 会红。
+   用 `/usr/bin/g++-11` 构建的 clang-14.0.6 只要 3.4.29/30，不设 LD_LIBRARY_PATH 也过。
+6. **环境 B 在 14/15/16 上不可能发生**：诊断 `-Wgcc-install-dir-libstdcxx`
+   在 14.0.6/15.0.7/16.0.6/17.0.6 的源码里 `grep` 命中 **0 个文件**，是 22.1.8 才引入的。
+   照抄 clang-22 的判据去套 14/15/16 会得到一个「永远不会发生」的归类。
+
+**本轮实测结果**（Failed 全为 0，故「逐条归类 FAIL」无对象）：
+14.0.6 Passed 28245 / 0 Failed / WALL 1244.69s；
+15.0.7 Passed 29395 / 0 Failed / WALL 815.61s；
+16.0.6 Passed 30316 / 0 Failed / WALL 937.78s。
+
+**配方**：`tools/clang-check-full.sh`（串行多版本，落 raw log + xunit + SUMMARY.txt）。
+长跑必须 `systemd-run --user --unit=...` 脱离 session（本轮 14+15+16 共 50 分钟）。

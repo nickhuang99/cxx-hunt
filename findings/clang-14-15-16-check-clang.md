@@ -1,7 +1,7 @@
 <!-- doc-class: normative -->
 # clang 14.0.6 / 15.0.7 / 16.0.6：check-clang **全量**判定
 
-**测于**：2026-12-08 22:15–23:0x（本机 hp），构建目录
+**测于**：2026-12-08 22:15:40 – 23:05:38（本机 hp），构建目录
 `/mnt/sda1/gccdev/clangdev/build/clang-{14.0.6,15.0.7,16.0.6}`
 **跑法**（三个版本串行，一次只跑一个：本机 14 GB 内存，且 `gopi-gcc14-check.service` 同时在跑）：
 
@@ -25,23 +25,37 @@ cd /mnt/sda1/gccdev/clangdev/build/clang-<v>
 |---|---|---|---|---|---|---|---|---|
 | **clang-14.0.6** | 29883 | **28245** | **0** | 1609 | 26 | 3 | 1241.00 s | **1244.69 s**（20m45s） |
 | **clang-15.0.7** | 31079 | **29395** | **0** | 1626 | 27 | 31 | 812.38 s | **815.61 s**（13m36s） |
-| **clang-16.0.6** | 见 §五 | — | — | — | — | — | 运行中 | — |
+| **clang-16.0.6** | 33262 | **30316** | **0** | 2889 | 26 | 31 | 933.61 s | **937.78 s**（15m38s） |
 
-**两个已完成的版本 Failed = 0**，也就是说本任务预设的"逐条归类 FAIL"这一项
-在这两个版本上**没有对象**——不是"看起来像环境就放过"，而是**一条 FAIL 都没产生**：
+三个版本**全部 Failed = 0**，也就是说本任务预设的"逐条归类 FAIL"这一项
+**没有对象**——不是"看起来像环境就放过"，而是**一条 FAIL 都没产生**：
 
 ```
-$ grep -E '^(FAIL|TIMEOUT|UNRESOLVED|XPASS):' raw-clang-14.0.6-full.log | wc -l
+$ for v in 14.0.6 15.0.7 16.0.6; do
+    grep -cE '^(FAIL|TIMEOUT|UNRESOLVED|XPASS):' raw-clang-$v-full.log; done
 0
-$ grep -E '^(FAIL|TIMEOUT|UNRESOLVED|XPASS):' raw-clang-15.0.7-full.log | wc -l
+0
 0
 ```
 
-### Total 的口径
+三个版本串行总耗时 22:15:40 → 23:05:38，共 49 分 58 秒（WALL 合计 2998 s）。
 
-`llvm-lit --show-tests <build>/tools/clang/test` 的条目数（14.0.6 = 29883），
-而 lit 的汇总行 Total/Passed 是在 **gtest shard 解包之后** 的粒度（15.0.7 = 31079），
-所以两者不相等；14.0.6 恰好相等是因为它一个 gtest case 就是一个 lit 条目。见 §四。
+### Total 的口径（重要：两个 Total 不是一回事）
+
+| 版本 | `--show-tests` 条目数（lit 条目） | run 内 Total（shard 展开后） |
+|---|---|---|
+| 14.0.6 | 29883 | 29883 |
+| 15.0.7 | 15570 | 31079 |
+| 16.0.6 | 17353 | 33262 |
+
+`--show-tests` 数的是 **lit 条目**；lit 汇总行数的是 **shard 内实际执行的用例**。
+clang ≥ 15 的 `googletest.py` 把 gtest 切成 shard，一个 lit 条目里跑几百个 case，
+所以 run 内 Total 大得多（15.0.7 差 15509、16.0.6 差 15909）。
+14.0.6 没有 shard，一个 case 一个条目，两者恰好相等。
+
+**表 §一 用的是 run 内 Total**（即 lit 汇总行的口径，与 Passed 可加和：
+14.0.6 28245+26+1609+3=29883 ✓，15.0.7 29395+27+1626+31=31079 ✓，
+16.0.6 30316+26+2889+31=33262 ✓）。
 
 ### 按套件分解（lit 条目层）
 
@@ -98,9 +112,9 @@ clang 的 lit 配置有两个 suite：
 本任务 briefing 里"实测不含任何 Clang-Unit 条目，说明上次根本没跑单元测试套件"
 ——前半句对（在 `test/` 那份里确实 0 条），后半句是**从错的文件推出来的结论**。
 
-（唯一真实的缺口是覆盖度：那两次的 15570 / 17354 条目与今天跑出的条目数一致，
-说明**条目覆盖是完整的**，只是没有留下汇总行，所以"Passed/Failed"无法复核。
-换句话说：以前缺的不是"跑了多少"，是"没有可引用的汇总行"。）
+（唯一真实的缺口是：那两次运行**没有留下任何汇总行**，所以 Passed/Failed 无法复核。
+条目覆盖本身是完整的——旧 times 的 15325 / 17116 条与今天 `--show-tests` 的
+Clang 条目数 15325 / 17116 **逐个相同**（`comm -12` = 全交集）。）
 
 ### 3. `--show-tests` 的 Clang-Unit 条数跨版本不可比
 
@@ -124,11 +138,11 @@ clang-15.0.7 / 16.0.6：init_shard_size = 512，按核数下切
 
 任务书要求三种归类。本轮实测的结果是：
 
-| 归类 | clang-14.0.6 | clang-15.0.7 | 判据（实测） |
-|---|---|---|---|
-| **A：`GLIBCXX_3.4.32 not found`** | 0 例 | 0 例（前提是设了 LD_LIBRARY_PATH） | 该文本在 raw log 中 0 次 |
-| **B：`-Wgcc-install-dir-libstdcxx`** | **不可能**——14.0.6/15.0.7/16.0.6 的源码里根本没有这个诊断 | 同左 | `grep -rl gcc-install-dir-libstdcxx <src>/clang` = **0 文件**（14.0.6/15.0.7/16.0.6/17.0.6 全为 0；该诊断在 22.1.8 才引入，见 `findings/clang22-check-clang-verdict.md`） |
-| 其余 | — | — | 无 |
+| 归类 | clang-14.0.6 | clang-15.0.7 | clang-16.0.6 | 判据（实测） |
+|---|---|---|---|---|
+| **A：`GLIBCXX_3.4.32 not found`** | 0 例 | 0 例 | 0 例 | 该文本在三份 raw log 中均出现 0 次（前提：设了 LD_LIBRARY_PATH） |
+| **B：`-Wgcc-install-dir-libstdcxx`** | 不可能 | 不可能 | 不可能 | `grep -rl gcc-install-dir-libstdcxx <src>/clang` = **0 文件**（14.0.6 / 15.0.7 / 16.0.6 / 17.0.6 全为 0）——该诊断 22.1.8 才引入，见 `findings/clang22-check-clang-verdict.md` |
+| 其余 | — | — | — | 无 |
 
 ### 归类 A 的真实机制（为什么它会、也只会影响 Clang-Unit）
 
@@ -179,11 +193,31 @@ Headers 29、CodeGenCUDA 28、OpenMP 19、Frontend 18 —— 绝大头是 `CodeG
 
 ## 五、clang-16.0.6
 
-**运行中**：2026-12-08 22:50:00 起，`systemd-run --user --unit=gopi-clang141516-check`
-承载（脱离 session 长跑），条目 17354。汇总行落在
-`SUMMARY.txt` 与该版本 `raw-clang-16.0.6-full.log` 尾部，xunit 在 `xunit-clang-16.0.6.xml`。
-截至本文件提交时进度见 `SUMMARY.txt`；**没有拿到汇总行之前，16.0.6 不给出任何 Passed/Failed 数字**
-——按任务书的约束，半截运行不算判定结果。
+| 项 | 值 |
+|---|---|
+| Total（run 内计数） | 33262 |
+| Passed | **30316** |
+| Failed | **0** |
+| Unsupported | 2889 |
+| XFAIL | 26 |
+| Skipped | 31 |
+| Testing Time | 933.61 s |
+| WALL | **937.78 s**（15m38s） |
+
+按套件：Clang {PASS 14201, XFAIL 26, UNSUPPORTED 2889}＝17116 条目；
+Clang-Unit {PASS 237}。
+
+**16 的 Unsupported 是 2889，比 15 的 1626 多 1263，且几乎全在 CodeGen**
+（2409 vs 1178）。三个版本的构建配置相同（`LLVM_TARGETS_TO_BUILD:STRING=X86`），
+所以这不是构建差异；**是 16.0.6 的测试集本身变大了**：
+Clang 条目 17116 − 15325 = **+1791**，其中 PASS 只增 529（13672 → 14201），
+Unsupported 增 1263、XFAIL 减 1 —— 增量用例（如 `CodeGen/RISCV/rvv-intrinsics*`）
+绝大多数 `REQUIRES:` 了一个本机没编的后端，被 lit 主动跳过。
+14 → 15 的 Unsupported 1206 → 1178 则是小幅下降。**Unsupported 增不等于失败。**
+
+**16 与 15 的 XFAIL 差集**：16 比 15 **少一条** `Driver/XRay/xray-instrument-cpu.c`
+（`diff` 实测；其余 26 条与 15 完全相同）。XFAIL 减少是"预期失败变成通过"的方向，
+不是退化。
 
 ---
 
