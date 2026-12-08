@@ -50,12 +50,17 @@
   - **关键修正**：草稿写于 CWG 2794 研究前，原论证"clang 违反 [temp.alias]/2"与
     最新结论冲突 → 改为"标准空白 + clang 三症状自相矛盾 + 静默丢定义"，更诚实更强
   - 教训固化：提交前拿最新结论逐条对照草稿，发现冲突先修正再发
-- [ ] **N4.（当前步，next）GCC 侧提交：PR102624 `-quiet` 遮蔽机制**
-  - 这是原创发现（driver 默认加 -quiet、DejaGnu 全经 driver → 24/24 形态在 dg 测试里不可见）
-  - 按 GCC 官方贡献流程（bugzilla / gcc-patches 邮件列表，非 GitHub PR）整理
-  - 草稿在 findings/upstream-report-materials.md（298 行）+ pr102624-root-cause-and-fix.md
-  - 先核实：GCC bugzilla 能否用 token/账号提交？contribute.html 的 copyright/DCO 要求？
-    正文中的机制描述与 master 17.0.0 实测是否一致（避免 123414 那种过时论证）
+- [x] **N4a. GCC 提交渠道核实 + 评论正文备好** ✅ 2026-12-09
+  - 102624 仍 NEW（last_change 2025-02-18，近 2 年无进展）→ 我的发现有价值
+  - GCC 用 Bugzilla+gcc-patches，非 GitHub；REST 评论匿名 POST=HTTP 401，无账号凭证
+  - 已写好 `findings/gcc-102624-comment-draft.md`（-quiet 遮蔽机制 + master 17.0.0
+    未修 + 旧归因被证伪 + 与 99505 区分），账号到位即可发
+- [ ] **N4b.（当前步，next，需 operator）提交 GCC 评论**
+  - 阻塞：无 GCC Bugzilla 账号/API key（git-credentials 只有 github/hf-mirror/huggingface）
+  - operator 提供账号后：REST 带 API key POST 或浏览器登录粘贴
+  - 不伪造凭证、不绕过认证——与 LLVM token 通道的关键区别
+- [ ] N5. 从 bible 更新入手找下一个候选 bug（本地离线检索 + 在线核实状态）
+  - 可用：CWG open issues 列表逐条对照本地标准，找"标准空白导致编译器分歧"的新案例
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
 - [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）
