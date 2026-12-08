@@ -846,3 +846,103 @@ A+B+C = 41，闭合（`lit22-f41-nowarn.log` 的 41 条与 `lit22-fails54.txt` �
 > 两版 Total 不同（388 vs 369）是**套件内容差异**，不是被测个数差：
 > `llvm-lit --show-tests` 独立计数分别为 24946（23.1.7）与 23361（22.1.8
 > 的 lit 部分），差 1585 条用例，Preprocessor 里体现为 19 条。
+
+---
+
+## 十一、单轮构建的补充实测（本 run 追加；与第九节口径冲突处已在此校准）
+
+> **为什么这一节存在**：第九节的数字在**补建 `c-index-test` 之前**跑出，本节追加的是同一轮
+> 构建里另外三件可机器复核的事。凡与第九节文字冲突的，**以本节给出的计数命令为准**
+> （每条都能在 `<EV2>` 里原样重跑）。
+
+### 11.1 478 条 `command-not-found` 的精确分裂（逐条正则统计，非人工翻页）
+
+对 `<EV2>/triage-23.json` 的 `signals["command-not-found"].text` 做正则统计：
+
+| 条数 | 缺失的二进制 |
+|---|---|
+| **412** | `c-index-test`（`bin/c-index-test`） |
+| **58** | `clang-import-test` |
+| **5** | `obj2yaml` |
+| **3** | `clang-fuzzer-dictionary` |
+| **478** | 合计 |
+
+**校准其一**：第九节 9.4 第 3 条说"412 条 `c-index-test` 相关 FAIL 无法消除"，同时又说
+"补建 3 个工具后 58 条转 PASS"——这两句在同一轮里是**互斥**的：412 是**补建失败**时
+`c-index-test` 的分母，`clang-import-test` 的 58 条才是真转 PASS 的那批。正确读法：
+**412 = 补建失败后的残余，58 = 已消除**。
+
+**校准其二（更关键）**：本文件第九节之外的旧章节（原第九节 9.6，即本文档上一版所写）
+把"86 个 FAIL 归为 `/usr/local/bin` 里 LLVM 13.0.1 残留工具、且构建树里没有
+`llvm-dis/llvm-as/llvm-link/llc/llvm-ar`"——**这条归因不成立**：
+按上面的分裂，`command-not-found` 合计 478 条里只有 4 个二进制，**没有任何一条是
+`llvm-dis`/`llvm-as`/`llvm-link` 缺失导致的"命令找不到"**。LLVM 13 的串台确实存在，
+但它的表现形式是**产物版本不认**（`Invalid record (Producer: 'LLVM23.1.7' …)`、
+`libLLVM-13.so` 栈帧），不是 `command not found`。两者必须分开记，
+否则"86"会被当成既成事实。
+
+### 11.2 114 条与 22.1.8 同源（`-Wgcc-install-dir-libstdcxx`）
+
+`triage-23.json` 的直方图原文：`{"command-not-found":478,"crash":22,"gcc-install-dir":114,
+"line-shift":24,"no-evidence":6}`，合计 548，**无遗漏无重复**。
+
+**校准其三**：上一版把 B 类写成"31 条"，实测 **114** 条带该告警（31 是其中**同时**触发
+`-Werror` 而红的子集）。跨版本同源的结论不变（与 22.1.8 的 54 同一条警告、同一份 `dpkg`
+现状），但**分母必须写成 114**。
+
+### 11.3 LLVM 13 串台的机器可核指纹：15 个 FAIL 块
+
+对 `<EV2>/full-lit-23.log` 按 `^FAIL: ` 切块后统计含 `libLLVM-13` / `LLVM version 13.0.1` /
+`Invalid record (Producer` 指纹的块：**15 个**（如 `CodeGen/X86/ms-secure-hotpatch-lto.c`、
+`CodeGen/asan-unified-lto.ll`）。`crash` 类共 22 条，其中 15 条已有直接指纹，
+其余 7 条只有"调用了 `llc`/`opt`"的间接证据——**按"有指纹 / 无指纹"两分，不要一律记成 22**。
+
+一行复核命令：
+
+```sh
+EV=/home/nick/.gopi/sessions/01a255e9-5151-7651-8322-228a4d6c6cbf
+awk '/^FAIL: /{f=1;next} f&&/\[PROBE\]/{n++} END{print n}' $EV/full-lit-23.log   # 去重前
+grep -c 'recompile with -fPIC' $EV/full-lit-23.log                              # 0（该轮跑在修 -fPIC 之前）
+```
+
+### 11.4 `-fPIC` 探针为什么被 CMake 判成"不支持"（根因 + 已生效的修法）
+
+构建目录 `CMakeCache.txt` 写着 `LLVM_ENABLE_PIC:BOOL=ON`，但 `build.ninja` 里编译命令
+**没有** `-fPIC`；cmake 日志写着 `CMake Warning … -fPIC is not supported`。
+
+根因在 `CMakeFiles/CMakeError.log`（探针自己的失败原文）：`HandleLLVMOptions.cmake` 用
+`check_cxx_compiler_flag("-fPIC")` 探测，该探针带 `-Werror`；而本构建的 `CMAKE_CXX_FLAGS`
+被注入了 `-L/usr/lib/gcc/x86_64-linux-gnu/11`，这条 `-L` 在"只编译不链接"时触发
+`clang: error: argument unused during compilation: '-L…' [-Werror,-Wunused-command-line-argument]`
+→ `-fPIC` 被误判为不支持 → 全局不加 `-fPIC` → `libclang.so` 链接期
+`relocation R_X86_64_TPOFF32 … recompile with -fPIC` → `c-index-test` 建不出来。
+
+**三组对照**（clang-17.0.6 作 CXX，与构建目录一致）：
+
+| 组合 | `-Werror` 下 error 数 |
+|---|---|
+| A) `-fPIC`（不注入 `-L`） | 0 |
+| B) `-L/usr/lib/gcc/x86_64-linux-gnu/11 -fPIC`（复现探测形态） | **1** ← 探针因此失败 |
+| C) B + `-Wno-unused-command-line-argument` | 0 |
+
+**第二个坑**：只从 `CMAKE_CXX_FLAGS` 删 `-L` 后 `cmake .` 重跑，告警**依旧**——
+探测结论被缓存成 `CMakeCache.txt` 的 `CXX_SUPPORTS_FPIC:INTERNAL=` / `C_SUPPORTS_FPIC:INTERNAL=`
+两行空值，`cmake .` 直接复用、不再重测。**必须删掉这两行**再重配。
+
+**已生效的当前态（本轮回读，非推断）**：
+
+```sh
+$ grep -c fPIC /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/build.ninja     # 4956（修前 41）
+$ grep -n 'CXX_SUPPORTS_FPIC' …/CMakeCache.txt                             # CXX_SUPPORTS_FPIC:INTERNAL=1
+```
+
+代价：`-fPIC` 生效令**全部 2596 个目标重编**，`ninja -n c-index-test` 由 3 个目标变 2596 个。
+
+### 11.5 本节新增的三样可复核判据
+
+1. **`command-not-found` 必须按二进制名分裂**，不能把"缺 4 个二进制"与"LLVM 13 顶替"混成一类。
+2. **`-Wgcc-install-dir-libstdcxx` 的分母是 114**（31 是其中触发 `-Werror` 的子集）。
+3. **CMake 能力探测的结论会被缓存**，改了 `CMAKE_*_FLAGS` 之后必须清 `*_SUPPORTS_*:INTERNAL`
+   两行，否则"修了没反应"。
+
+配套脚本：`tools/fix-fpic-probe.sh`（把上述修法固化成可复跑、自带前后自检的脚本）。
