@@ -66,14 +66,17 @@
   - 配方已固化到 findings/gcc-102624-comment-draft.md（login.cgi 是 404，用 index.cgi；
     POST 200 可能是 CSRF 拦截页，必须回读 REST 确认）
   - **里程碑：三份上游提交全部完成**（LLVM #139387 + #123414 + GCC 102624）
-- [ ] N5. 从 bible 更新入手找下一个候选 bug
-  - 实测反馈（2026-12-09）：CWG 没有直接的 open-issues 列表页
-    （issues.html 是框架页 9379B/0 表格；active.html/open.html 均 404；
-    raw issues.json 取不到）——不要重复踩这条路。
-  - 替代路径：cplusplus/CWG GitHub repo 只有 README + wording-guidelines，
-    无 issues 数据。改用逐条 `cplusplus.github.io/CWG/issues/<N>.html` 已知编号探测，
-    或从本地标准全文 grep 条文 + 对照 14 编译器矩阵找分歧。
-  - 无明确线索时不硬造任务——先维持已提交 issue 的监控（每轮查一次反馈）。
+- [x] N5. 从 GCC Bugzilla 最新 bug 入手学习（operator 指引）✅ 2026-12-08
+  - 产出 `findings/bugzilla-128612-triage.md`：查最新 bug（REST 排序参数全失效，
+    改用 quicksearch 命中）+ 8 编译器矩阵（clang 全接受/GCC 全拒绝）+ 5 变体二分
+    把触发条件缩小到四者合取（模板类×alias=lambda调用×NTTP×实例化）
+  - **下一步 N6**：核对 bible 条文确认 rejects-valid → 可在 128612 下补评论（新提交练习）
+  - 教训：查最新 bug 用 quicksearch 或单条 id 探测，别用 REST order/creation_time_gt（被忽略）
+
+- [ ] **N6.（当前步，next）128612 条文核对 + 决定是否补评论**
+  - 逐字核对 `[expr.prim.lambda]` / `[temp.arg.nontype]`，确认 rejects-valid 定性
+  - 若成立：在 128612 下补评论（复用 GCC Bugzilla 三步握手配方，记忆 id=616）
+  - 注意与 99505/102624（ICE）区分；本例是 rejects-valid
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
 - [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）
