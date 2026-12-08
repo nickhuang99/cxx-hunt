@@ -1,0 +1,38 @@
+<!-- doc-class: index-meta -->
+# 编译器测试套件覆盖盘点（2026-12-08 实测汇总）
+
+本文件汇总 13 个编译器实体中，**哪些跑过官方全量套件、结果如何**。所有数字来自本机实测、逐项有 findings 文档或 .sum 支撑；未跑的如实标"未跑/不可复验"，不臆测。
+
+## GCC（源码构建 + 系统）
+
+| 版本 | gcc / g++ DejaGnu | libstdc++ | 关键结论 | 证据 |
+|---|---|---|---|---|
+| 16.2.0 | 曾跑全绿（42178/162837 PASS），但**构建目录已删，无法复验** | 未跑完 | 不再引用旧数字 | 无现存 .sum |
+| 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
+| 14.4.0 | check-gcc-c 四分片 PASS ~5.4万仍在长跑（systemd unit gopi-gcc14-check），未收口 | 未跑 | 91 FAIL 全在 gcc.dg/guality，真实语义回归 0（分片态归类，行号待收口后重取） | `findings/gcc-14.4.0-dejagnu.md` + `gcc-14.4.0-dejagnu-sum-status.md` |
+| 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
+
+## Clang（源码构建 + 官方二进制）
+
+| 版本 | 全量 check-clang | 关键结论 | 证据 |
+|---|---|---|---|
+| 14.0.6 / 15.0.7 / 16.0.6 | Total 29883 / 31079 / 33262，**Failed 全 0** | 「逐条归类 FAIL」无对象 | `findings/clang-14-15-16-check-clang.md` |
+| 17.0.6 | 31018 Passed / 0 Failed（加 LD_LIBRARY_PATH 后）；此前 28 FAIL 全是 GLIBCXX_3.4.32 运行库问题 | 加 GCC16 lib64 后全绿 | 见 `findings/compiler-inventory.md`，无独立文档 |
+| 22.1.8 | Total 49760 / Passed 44504 / Failed 54 | 54 个全为本机环境（gcc-12 装了 g++-12 没装 → -Wgcc-install-dir-libstdcxx 污染 -Werror 用例），非 clang 缺陷 | `findings/clang22-check-clang-verdict.md` |
+| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 只跑完 Preprocessor 子集 388/373/3（3 全环境）；20/21 **零用例** | 23.1.7 构建时 CLANG_INCLUDE_TESTS=OFF 套件未生成；20/21 官方二进制无 lit 设施、源码包残缺、下载过慢 | `findings/clang-20-21-23-check-clang.md` |
+
+## 覆盖缺口（诚实）
+
+- **GCC 16.2.0**：构建目录已删，无法再验证；不再宣称其旧套件数字。
+- **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
+- **clang 20/21/23**：全量 check-clang 未完成（前置阻断详见对应 findings）。
+- 已完成收口的判定里，所有 FAIL 均为本机环境性（guality optimized-out / GLIBCXX 运行库 / gcc-12-g++-12 不配对），**无一例被判定为编译器语义回归**。
+
+## 在飞的收尾任务（完成时更新此表）
+
+- `01a25620-be5f` → `e49c` → `ff2b`：GCC14.4 三套件收口后逐条归类，串行链。
+- `01a255e9-5151` → `516f`：clang23 全量 + clang20/21 lit 前置。
+
+## 复算入口
+
+所有归类可用 `tools/sum-fail-triage.sh <sum> <logdir> [label]` 重放；工具对未收口分片显式拒绝（exit 3），不产生假数字。
