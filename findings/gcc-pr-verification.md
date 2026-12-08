@@ -11,10 +11,10 @@
 
 | PR | 状态 | 证据强度 |
 |---|---|---|
-| 101402 | **已修复**（2021-09-28, Jason Merrill, commit `79802c5dcc0`） | 极强：commit 原文致谢 + 4 个回归测试存在于 16.2.0 |
+| 101402 | **代码已修**（2021-09-28, Jason Merrill, commit `79802c5dcc0`）；**但官方状态仍 RESOLVED/DUPLICATE**（dupe of 51851） | 极强：commit 原文致谢 + 4 个回归测试存在于 16.2.0。⚠️ 更正见 `reporter-nickhuang99-official-check.md` |
 | 102624 | **未修复**，16.2.0 仍段错误 | 极强：实跑崩溃 + 栈回溯 + 代码行仍在 + master 无测试 |
-| 104091 | **已修复**（不再 ICE，改为规范报错） | 强：实跑无崩溃，输出与当年 dg-error 期望一致 |
-| 104113 | **部分改善**，仅剩规范符合性诊断 | 中：实跑无崩溃，但旧写法仍被拒 |
+| 104091 | ⚠️ **更正：未修复**（diagnostic 问题至今存在，官方 NEW） | 原写"已修复（不再 ICE，改为规范报错）"是错的：它从来不是 ICE，而是 meaningless error message，2026-12-08 实测 GCC16.2 仍报同样的错。见 `reporter-nickhuang99-official-check.md` |
+| 104113 | ⚠️ **更正：未关闭**（官方 NEW，diagnostic） | 原写"部分改善，仅剩规范符合性诊断"：2026-12-08 实测现报 `'tttt' was not declared`（比当年略好），但仍 NEW。见 `reporter-nickhuang99-official-check.md` |
 
 ---
 
@@ -167,7 +167,12 @@ nick 当年写不进 testcase 的原因，**恰好就是这个 bug 逃过全部�
 
 ---
 
-## PR104091 —— 已修复（现象已消失）
+## PR104091 —— ⚠️ 已更正：未修复（diagnostic 非 ICE）
+
+> **更正（2026-12-08，据官方 reporter 列表检验）**：本节原判定"ICE 已修复"是**错误的**。
+> 104091 官方 keyword=`diagnostic`，报的是 meaningless error message，**从来不是 ICE**。
+> 用报告者原始用例实测 GCC16.2 仍报 `'auto' not allowed in alias declaration`，与 2022 年一致，
+> 官方状态至今 NEW。详见 `reporter-nickhuang99-official-check.md`。以下为原文保留作历史记录。
 
 测例 `/mnt/sda2/Shared/gcc-dev/104091/tests/104091.cpp`：
 
@@ -210,7 +215,11 @@ rc=1
 
 ---
 
-## PR104113 —— 部分改善
+## PR104113 —— ⚠️ 已更正：未关闭（官方 NEW）
+
+> **更正（2026-12-08）**：104113 官方 keyword=`diagnostic`/`FIXME`，状态 NEW。
+> 原始用例（pinskia 归约 `A<tttt> x = A<short>();`）在 GCC16.2 现报 `'tttt' was not declared in this scope`，
+> 比当年的"cannot convert to int"略好，但问题未正式关闭。详见 `reporter-nickhuang99-official-check.md`。
 
 补丁 `/mnt/sda2/Shared/gcc-dev/104113/patches/patch.diff` 改的是
 `cp_parser_type_id_1`（`gcc/cp/parser.cc` 约 24206 行）。

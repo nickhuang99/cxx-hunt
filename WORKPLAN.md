@@ -73,6 +73,15 @@
   - **下一步 N6**：核对 bible 条文确认 rejects-valid → 可在 128612 下补评论（新提交练习）
   - 教训：查最新 bug 用 quicksearch 或单条 id 探测，别用 REST order/creation_time_gt（被忽略）
 
+- [x] **N7. 用官方 reporter 列表检验我此前的 bug 判定** ✅ 2026-12-08（operator 指引）
+  - 数据源 `rest/bug?reporter=nickhuang99@hotmail.com`：34 条，OPEN 11（UNCONFIRMED4+NEW6+ASSIGNED1）
+  - **抓出两处实质错误**：①104091/104113 被我误判"ICE 已修复"——实为 diagnostic bug（官方 keyword
+    证实），104091 GCC16.2 实测仍报同样错误、官方 NEW；根因是拿了目录里同名不同用例。
+    ②101402 "已修"代码对（commit 79802c5dcc0）但官方状态仍 DUPLICATE。
+  - 六处吻合：102624/99505/102721/102728/104255/104358 与官方 keyword 一致
+  - 已修订 gcc-pr-verification.md 三处结论 + 更正记忆 id=621
+  - 教训：关键词判品类、状态+原始用例双验证、用报告者原始留言用例而非目录同名文件
+
 - [ ] **N6.（当前步，next）128612 条文核对 + 决定是否补评论**
   - 逐字核对 `[expr.prim.lambda]` / `[temp.arg.nontype]`，确认 rejects-valid 定性
   - 若成立：在 128612 下补评论（复用 GCC Bugzilla 三步握手配方，记忆 id=616）
