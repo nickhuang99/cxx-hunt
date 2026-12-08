@@ -15,12 +15,17 @@
 | 套件 | `.sum` 状态 | FAIL | 类别 | **真实语义回归** |
 |---|---|---|---|---|
 | `check-gcc-c` | **已收口**（`2026-12-08 23:19:30`，5 行 `# of`，含 `# of unexpected failures 91`） | **91** | 80 `guality-optimized-out` / 11 `guality-value-mismatch` / 0 诊断类 / 0 超时 | **0**（**收口态实测分类**，见 §3.3） |
-| `check-gcc-c++` | **刚启动、未收口**（`23:27:29`：`g++.sum` 165 599 B，PASS **1825**，`# of` = **0**） | 无数据 | — | 无数据 |
-| `check-target-libstdc++-v3` | **尚未开始**（`libstdc++.{sum,log}` 不存在） | 无数据 | — | 无数据 |
+| `check-gcc-c++` | **已收口**（`2026-12-09 00:31`，`# of` 5 行，含 `# of unexpected failures 1`）；归类由并行行 `01a25620-e49c` 负责 | **1** | 待该行给出（本节只留实测指针，见 §六 开头） | 待该行 |
+| `check-target-libstdc++-v3` | **已收口**（`2026-12-09 04:32:16`，`runtest completed at` 在 `.log:107256`；`# of` **3** 行——零失败的类不写行，见 §6.7） | **0** | 空集（`grep -c '^FAIL'` = 0，§6.3） | **0**（§6.6） |
 
 **结论句**：`check-gcc-c` **已收口**，**91 个 FAIL / 真实语义回归 = 0**，且每条的
 `CATEGORY` + `SUM-LINE` + `LOG-LINE` + 证据原文现在**都可引用**（§3.3，108 行逐条表）；
-`g++` 与 `libstdc++` 本 run 拿不到可用数据（第 1 套件收口后链才进入第 2 套件，收尾时刻只跑了 1825 / 243589 ≈ 0.75%，§四给了实测）。
+`libstdc++` 亦**已收口**，**0 个 FAIL / 真实语义回归 = 0**（§六）；
+`g++` 已收口为 1 个 FAIL（`g++.sum:220722`，guality 类），其逐条归类属并行行 `01a25620-e49c`。
+
+⚠ 上表 `g++`/`libstdc++` 两行在本文档早前版本里是「未收口 / 无数据」——那是 `23:27:29` 的实况，
+链在 `2026-12-09T04:32:22+08:00` 才 `done`（`wrk/chain.log`）。此处按最新实测改写，不改动 §四
+（§四 是那个时刻的过程记录，保留不动）。
 
 收口后 §3.3 给出的是**可引用的行号**，不是「候选集」：
 
@@ -591,7 +596,7 @@ value-mismatch / excess-errors-diag，行距故意拉开 20 行），答案事�
 |---|---|---|---|---|
 | 1 | `01a25620-be5f-7234-8054-b8974514fcd1` | `check-gcc-c` 收口后用 `tools/sum-fail-triage.sh`（**不传** `ALLOW_PARTIAL`）把分片类别换成**可引用的行号** | `gcc/testsuite/gcc/gcc.sum` 出现 `# of unexpected failures` | **本 run 已完成**（§3.3，91 FAIL + 17 XPASS 全表可引用） |
 | 2 | `01a25620-e49c-7ee0-a453-fe8b1544a60e` | `check-gcc-c++` 收口后同法归类，填本文件 §六 的 g++ 子节 | `gcc/testsuite/g++/g++.sum` 含汇总行 | 触发条件未到（`grep -c '^# of'` = 0，PASS 1825） |
-| 3 | `01a25620-ff2b-7cac-84bb-77dbe65063d9` | `check-target-libstdc++-v3` 收口后归类；对「`Excess errors` 为空 + 只有 `exit status is 1`」的条目**必须串行单跑**取证，再判定是超时还是真回归 | `libstdc++.sum` 含汇总行 | 触发条件未到（文件不存在） |
+| 3 | `01a25620-ff2b-7cac-84bb-77dbe65063d9` | `check-target-libstdc++-v3` 收口后归类；对「`Excess errors` 为空 + 只有 `exit status is 1`」的条目**必须串行单跑**取证，再判定是超时还是真回归 | `libstdc++.sum` 含汇总行 | **本文档本次已完成**（§六，0 条 FAIL，故无条目需单跑） |
 
 每个子任务的 payload 里都写明了：如何确认**真收口**（§3.1 的三条判据，不是只看
 `grep -c '^# of'`）、如何交叉复算（`# of` 与 `grep -c '^PASS'` 必须相等）、15.3.0 的对照基准数字、
@@ -672,6 +677,308 @@ for w in 15 40; do WIN=$w tools/sum-fail-triage.sh $B14/gcc/gcc.sum $B14/gcc/gcc
 
 ---
 
-## 六、`g++` / `libstdc++` 归类（待后续任务追加）
+## 六、`g++` / `libstdc++` 归类
 
-（本节由后续子任务填写，方法同 §一，工具同 `tools/sum-fail-triage.sh`。）
+**本节范围**：只写第 3 套件 `check-target-libstdc++-v3`（`libstdc++`）。
+第 2 套件 `check-gcc-c++` 由并行行 `01a25620-e49c-7ee0-a453-fe8b1544a60e` 负责，
+本 run 只做一次交叉核对并留下实测指针，**不重复归类**：
+
+```
+$ grep -n '^# of' /mnt/sda1/gccdev/gccs-build/14.4.0/gcc/testsuite/g++/g++.sum
+273537:# of expected passes		259420
+273538:# of unexpected failures	1
+273539:# of expected failures		2801
+273540:# of unsupported tests		11244
+$ wc -l .../g++/g++.sum → 273542
+```
+（`grep -c '^PASS'` = 259420、`grep -c '^FAIL'` = 1，与官方行一致；那条 FAIL 在
+`g++.sum:220722`，`g++.dg/guality/pr55665.C … line 23 p == 40`，属 §一 的 guality 类。
+**它的逐条归属不属本节**。）
+
+**采集时刻**：`2026-12-09T04:32:17+08:00`（两份文件的 mtime 由两次相隔 20 秒的 `stat` 确认已停止变化：
+`1796761937 1675699` 两次相同）。链 `gopi-gcc14-check` 此后 `inactive`、`NRestarts=0`、
+`ExecMainStatus=0`，`pgrep -af 'runtest|check-target-libstdc'` 无匹配 —— 取证时不与任何进程抢资源。
+
+`B14=/mnt/sda1/gccdev/gccs-build/14.4.0/x86_64-pc-linux-gnu/libstdc++-v3/testsuite`，
+`B15=/mnt/sda1/gccdev/gccs-build/15.3.0/x86_64-pc-linux-gnu/libstdc++-v3/testsuite`。
+
+### 6.1 套件收口证据（三条独立判据，全部实测）
+
+| # | 判据 | 实测输出 | 结论 |
+|---|---|---|---|
+| 1 | `.log` 末尾的 `runtest completed at` | `107256:runtest completed at Wed Dec  9 04:32:16 2026`（且它是全文件**最后一行**，`wc -l` = 107256） | ✓ 真的跑到了结尾 |
+| 2 | 完整 `=== libstdc++ Summary ===` 块 | `.sum:20089` 与 `.log:107251` 各有该头行；其后 `.sum` 三行计数（20091–20093）、`.log` 三行计数（107253–107255） | ✓ 汇总真的写出 |
+| 3 | 链 driver 自己写的收尾行 | `wrk/chain.log`：`suite=libstdc++ rc=0 secs=14469 sum=… sum_bytes=1675699 summary_line=0`，紧随 `done 2026-12-09T04:32:22+08:00` | ✓ `rc=0`，套件跑完 |
+
+**外加两条排除「并行分片」的判据**（这是 §3.1 教训的直接应用，因为 libstdc++ 这套件
+在 GCC 里同样是 `-j4` 分片跑的）：
+
+```
+$ grep -c '^Test run by' $B14/libstdc++.sum  → 1
+$ grep -c '^Test run by' $B14/libstdc++.log  → 1        # 单次 runtest，不是四分片
+$ ls -d $B14/libstdc++*/ $B14/libstdc++-parallel         # 无任何分片目录
+$ ls $B14/libstdc++.sum* $B14/libstdc++.log*             # 只有 libstdc++.sum / libstdc++.log
+```
+即：**本文件引用的每一个行号都是合并后的最终 `.sum`/`.log` 行号，不会因合并失效**。
+
+### 6.2 官方计数行 vs 正文复算（读者可逐条重算）
+
+```
+$ grep -n '^# of' $B14/libstdc++.sum
+20091:# of expected passes		19562
+20092:# of expected failures		127
+20093:# of unsupported tests		385
+```
+`.sum` 只有 **三** 行 `# of`（不是五行）。逐类计数：
+
+| 判定 | `grep -c '^<TAG>'` | 官方计数行 |
+|---|---|---|
+| `PASS` | **19562** | `# of expected passes 19562` ✓ |
+| `XFAIL` | **127** | `# of expected failures 127` ✓ |
+| `UNSUPPORTED` | **385** | `# of unsupported tests 385` ✓ |
+| `FAIL` | **0** | 无 `# of unexpected failures` 行（见 §6.7） |
+| `XPASS` | **0** | 无 `# of unexpected successes` 行（见 §6.7） |
+| `UNRESOLVED` | **0** | 无 `# of unresolved testcases` 行（见 §6.7） |
+| `UNTESTED` / `KFAIL` | **0** / **0** | 无对应行 |
+
+**总数闭合**：`19562 + 127 + 385 = 20074`，与
+`grep -cE '^(PASS|FAIL|XFAIL|XPASS|UNRESOLVED|UNSUPPORTED|UNTESTED|KFAIL):'` = **20074** 相等
+（`.sum` 共 20093 行 = 20074 判定行 + 19 行头部/分段/汇总行）。
+
+**按 `.exp` 分段（`Running … .exp ...` 之间的判定行）逐段也闭合**：
+
+| 段（`.sum` 行区间） | `.exp` | PASS | XFAIL | UNSUPPORTED | FAIL |
+|---|---|---|---|---|---|
+| `L10–L11` | `libstdc++-abi/abi.exp` | 1 | 0 | 0 | 0 |
+| `L12–L19119` | `libstdc++-dg/conformance.exp` | 18596 | 127 | 385 | **0** |
+| `L19120–L19904` | `libstdc++-prettyprinters/prettyprinters.exp` | 784 | 0 | 0 | **0** |
+| `L19905–L20093` | `libstdc++-xmethods/xmethods.exp` | 181 | 0 | 0 | **0** |
+| 合计 | | **19562** | **127** | **385** | **0** |
+
+`1 + 18596 + 784 + 181 = 19562` ✓。
+
+**⚠ 一条复算陷阱（本 run 自己踩到，必须写下来）**：`grep -ci 'fail' $B14/libstdc++.sum` 得
+**182**，看上去像"182 条失败"。实际拆解：127 条是 `^XFAIL`（期望失败＝通过）、
+54 条是**用例名字里带 `fail` 的 `^PASS`**（如 `…/fail.cc`、`failbit` 类用例）、
+1 条是汇总行本身 `# of expected failures 127`。**所以「数 FAIL」只能用锚定的 `grep -c '^FAIL'`**，
+宽松大小写匹配会凭空造出 182 条失败。这条已并入 §一 的方法。
+
+### 6.3 逐条归类表
+
+**本轮条目数 = 0，因此表体为空。** 归类的定义域（"每一条 FAIL"）本身是空集，这不是"没查"，
+下面是空集的证明命令与其真实输出：
+
+```
+$ grep -c '^FAIL' $B14/libstdc++.sum
+0
+$ grep -n '^FAIL' $B14/libstdc++.sum
+$ echo "exit=$?"
+exit=1                     # grep 无匹配的标准退出码，且无任何输出行
+```
+
+| # | 用例 | 类别 | 证据 |
+|---|---|---|---|
+| — | **（空集：0 条）** | — | 上两条命令；`grep -c '^FAIL'` = 0 且 `grep -n '^FAIL'` 无输出、exit=1 |
+
+**为什么不需要「串行单跑取证」**：§一 与任务约束都要求「对 `(test for excess errors)` +
+`compilation failed to produce executable` 这类可疑条目回 `.log` 取证据并串行单跑」——
+这条规矩的触发条件是**存在可疑 FAIL 条目**。本轮 `UNRESOLVED` 也是 0
+（`grep -c '^UNRESOLVED'` = 0），"compilation failed to produce executable" 一条都不存在，
+所以**没有需要单跑取证的条目**；空集不需要取证，只需要证明它是空集（上面两行即是）。
+
+### 6.4 `WARNING: program timed out` 计数
+
+```
+$ grep -c 'WARNING: program timed out' $B14/libstdc++.log
+0
+$ grep -n 'WARNING:' $B14/libstdc++.log ; echo "exit=$?"
+exit=1                     # 连小写形式的 0 条之外，大写 WARNING 一条都没有
+```
+交叉核对：`grep -c 'WARNING'` = **0**；`grep -o 'WARNING: [A-Za-z0-9 _-]*'` 输出为空。
+（做对照：同一台机器上 15.3.0 的同一套件 `.log` 里 `grep -c 'WARNING: program timed out'` = **4**，
+所以这条 grep 本身不是哑的 —— 见 §6.5。）
+
+日志里的 `Execution timeout is: 300` 出现 **6107** 次，即"每个用例都有 300 秒超时预算"，
+**但没有一次真的用满**：这就是 0 条 timeout 的语义。
+
+### 6.5 与 15.3.0 基准的差异（逐条点名，不概括）
+
+15.3.0 的同套件基数是「4 unexpected failures / 4 unresolved」，按 §2.3 已实测定性为
+**全部 timeout-killed**。这里把它和 14.4.0 并排，逐条对上：
+
+| 项 | 15.3.0（基准） | 14.4.0（本轮） | 判读 |
+|---|---|---|---|
+| `# of unexpected failures` | **4**（`.sum:20698`） | **0**（无此行） | 14.4.0 少 4 |
+| `# of unresolved testcases` | **4**（`.sum:20700`） | **0**（无此行） | 14.4.0 少 4 |
+| `WARNING: program timed out` | **4**（`.log:23349 / 53578 / 83299 / 96803`） | **0** | 少 4，与上面的 4+4 一一对应 |
+| 失败用例集合 | 4 个 `28_regex` 用例（各 1 条 FAIL + 1 条 UNRESOLVED） | **同为这 4 个用例，全部 PASS** | 见下 |
+
+15.3.0 的 4 条 FAIL 与其 UNRESOLVED（`.sum` 行号）：
+
+```
+14283:FAIL: 28_regex/algorithms/regex_match/basic/string_range_01_03.cc  -std=gnu++17 (test for excess errors)
+14284:UNRESOLVED: … basic/string_range_01_03.cc  -std=gnu++17 compilation failed to produce executable
+14302:FAIL: 28_regex/algorithms/regex_match/ecma/char/anymatcher.cc  -std=gnu++17 (test for excess errors)
+14303:UNRESOLVED: … ecma/char/anymatcher.cc  -std=gnu++17 compilation failed to produce executable
+14315:FAIL: 28_regex/algorithms/regex_match/ecma/char/ungreedy.cc  -std=gnu++17 (test for excess errors)
+14316:UNRESOLVED: … ecma/char/ungreedy.cc  -std=gnu++17 compilation failed to produce executable
+14336:FAIL: 28_regex/algorithms/regex_match/extended/string_range_01_03.cc  -std=gnu++17 (test for excess errors)
+14337:UNRESOLVED: … extended/string_range_01_03.cc  -std=gnu++17 compilation failed to produce executable
+```
+
+每条的 `.log` 成因（timeout 行 → 判定行，上下文三行逐字）：
+
+```
+[log:23349]  WARNING: program timed out / compiler exited with status 1 / FAIL: … anymatcher.cc …
+[log:53578]  WARNING: program timed out / compiler exited with status 1 / FAIL: … basic/string_range_01_03.cc …
+[log:83299]  WARNING: program timed out / compiler exited with status 1 / FAIL: … extended/string_range_01_03.cc …
+[log:96803]  WARNING: program timed out / compiler exited with status 1 / FAIL: … ungreedy.cc …
+```
+即：**`Excess errors:` 后面是空的**——因为编译根本没跑完，是被 300 秒超时掐掉的。这正是
+§一 说的"`Excess errors` 为空 + 只有 exit status 1 ⇒ 先怀疑超时"那条判据的原始出处。
+
+**同样 4 个用例在 14.4.0 上是 PASS**（`.sum` 与 `.log` 行号都给）：
+
+| 用例 | 14.4.0 `.sum` | 14.4.0 `.log` |
+|---|---|---|
+| `basic/string_range_01_03.cc  -std=gnu++17` | `13828` PASS excess errors / `13829` PASS execution | `95054` / `95058` |
+| `ecma/char/anymatcher.cc  -std=gnu++17` | `13846` / `13847` | `69669` / `69673` |
+| `ecma/char/ungreedy.cc  -std=gnu++17` | `13858` / `13859` | `69723` / `69727` |
+| `extended/string_range_01_03.cc  -std=gnu++17` | `13878` / `13879` | `44052` / `44056` |
+
+**判读（严格）**：15.3.0 的那 4+4 是**本机资源/超时现象**，不是 15.3.0 的语义缺陷；
+14.4.0 这 4 个用例全 PASS 只是"这次没被掐"。两版**不能**由这一项推出"14.4.0 比 15.3.0 更正确"。
+**诚实边界**：本 run **没有**按 §2.3 的承诺去串行单跑 15.3.0 那 4 个用例（那属 15.3.0 的历史数据，
+不是本轮交付面，且会与已完成链抢 CPU）。因此 15.3.0 侧的定性依据仍只有
+"`Excess errors:` 为空 + `WARNING: program timed out` 在其前一行"这两条 `.log` 证据；
+上文"14.4.0 同用例 PASS"是**旁证**，不是 15.3.0 单跑的替代品。
+
+**PASS 总量不可直接相减**：14.4.0 `# of expected passes` **19562**，15.3.0 **20153**（差 591）。
+这**不是**质量差，两版的测试源集本身不同（实测：两棵源码树的 `libstdc++-v3/testsuite` 下 `.cc`
+文件数 **9587 vs 9753**；`17_intro/headers/` 子目录集合 14.4.0 有 `c++2020`、15.3.0 没有；
+按"判定行名去掉 `-std=` 后去重"，两版共有 17332 条、仅 14.4.0 有 116 条、仅 15.3.0 有 510 条）。
+**这是推算**：差 591 的具体构成（各用例 `-std=` 变体数不同 + 测试源增删）未逐条归因，本 run 不做此结论，
+只声明"总量差异不可用作质量判据"。**两版跑的是同一 4 个 `.exp`**（`diff` 无输出，实测）。
+
+### 6.6 结论句
+
+> **`check-target-libstdc++-v3`（GCC 14.4.0）真实语义回归 = 0。**
+
+依据（全部为上面已贴出的实测，无外推）：
+`# of unexpected failures` 无此行（即 0）、`grep -c '^FAIL'` = 0、
+`grep -c '^UNRESOLVED'` = 0、`grep -c 'WARNING: program timed out'` = 0、
+`grep -c '^XPASS'` = 0；且 19562 / 127 / 385 三行官方计数与正文逐类复算完全一致；
+`runtest completed at` 在 `.log:107256`（文件最后一行），汇总块两侧齐全。
+
+### 6.7 判据纠正：**DejaGnu 零计数行省略** —— `summary_line=0` 是判据缺陷，不是未收口
+
+**被纠正的判据**（它同时存在于三处，其中两处是本项目自己写的工具／脚本，必须点名）：
+
+1. 本次任务的 briefing：把「`.sum` 必须含 `# of unexpected failures`」当作收口判据；
+2. `wrk/gcc14-check.sh:28`：
+   `has_done=0; [ -f "$sum" ] && grep -q '# of unexpected failures' "$sum" && has_done=1`
+   —— 这就是 `chain.log` 里 libstdc++ 那行 `summary_line=0` 的**唯一来源**；
+3. `tools/sum-fail-triage.sh:38–45`：无条件把"没有该行"判成"未收口的并行分片"并 `exit 3`。
+   实测（本 run 现场跑一次）：
+   ```
+   $ tools/sum-fail-triage.sh $B14/libstdc++.sum $B14/libstdc++.log libstdc++-14.4.0
+   FATAL: …/libstdc++.sum 没有 '# of unexpected failures' 汇总行 —— 这是未收口的并行分片，
+          合并时行号会全部失效，不可引用（确需只取类别请传 ALLOW_PARTIAL=1）
+   # 退出码 3
+   ```
+   它对一份**已收口、单次 runtest、行号完全可引用**的 `.sum` 给出了错误的"不可引用"判决。
+
+**根因（源码级，可核验）**：DejaGnu 写汇总块时，对每一类计数**只在值大于 0 时才输出该行**。
+`/usr/share/dejagnu/framework.exp`（Debian/Ubuntu `dejagnu` 包，`runtest --version` 报
+`DejaGnu version 1.6.2`；同文件 `:22 set frame_version	1.6.2`），`proc log_summary` 起于 `:391`，
+输出循环在 `:448–464`：
+
+```tcl
+448    foreach x { PASS FAIL XPASS XFAIL KPASS KFAIL UNRESOLVED UNTESTED UNSUPPORTED } {
+449        set val $test_counts($x,$which)
+450        if { $val > 0 } {                       # ← 零计数 = 整行不输出
+451            set mess "# of $test_counts($x,name)"
+...
+462            clone_output "$mess\t$val"
+463        }
+464    }
+```
+`:1000 set test_counts(FAIL,name) "unexpected failures"` 给出名字映射，`if { $val > 0 }`
+就是"零则省略"的**直接成因**：`FAIL` 计数为 0 ⇒ 字符串 `# of unexpected failures` 根本不会被写出。
+
+**等价实测（不需要读 Tcl 也能验证，同机、同一份 runtest）**：取四份 `.sum`，比较
+"`XPASS` 条数"与"是否存在 `# of unexpected successes` 行"：
+
+| `.sum` | `grep -c '^XPASS'` | `grep -c '^# of unexpected successes'` |
+|---|---|---|
+| 14.4.0 `libstdc++.sum` | **0** | **0** |
+| 15.3.0 `libstdc++.sum` | **0** | **0** |
+| 14.4.0 `gcc/gcc.sum` | **17** | **1** |
+| 15.3.0 `gcc/gcc.sum` | **17** | **1** |
+
+同一台机器、同一个 `runtest`、同一版本号：**XPASS=0 的两份都没有那行，XPASS=17 的两份都有**；
+而 15.3.0 的 `libstdc++.sum` 同时**有** `# of unexpected failures 4`（因为它 FAIL≠0）却
+**没有** `# of unexpected successes`（因为它 XPASS=0）——**同一份文件里，行跟着计数走**。
+这条比源码引用更不容易被绕过：它直接证明"行是否存在"由计数决定，而不是由"是否跑完"决定。
+
+**纠正后的收口判据**（本文件此后一律采用）：
+
+| 判据 | 是否必需 | 说明 |
+|---|---|---|
+| `.log` 末行为 `runtest completed at …` | **必需** | 最强的单条判据：它只在整个 runtest 正常退出时写出 |
+| `=== <tool> Summary ===` 块两侧齐全（`.sum` 与 `.log`） | **必需** | 头行 + 其后计数行 |
+| `grep -c '^Test run by'` = 1 且无分片目录／`*.sum.sep` | 必需（本机 `-jN` 场景） | 排除"分片半成品"这一类假收口 |
+| `.sum` 的 mtime 连续两次 `stat` 不变 | 必需（本机 `-jN` 场景） | §3.1 的坑 |
+| 链 driver 的 `rc=0` 收尾行 | 参考 | 见 `wrk/chain.log` |
+| ~~`.sum` 含 `# of unexpected failures`~~ | **不可用** | 零失败时按定义不出现（本节）；**它对 `gcc.sum`/`g++.sum` 仍偶然成立，纯粹因为那两个套件的 FAIL≠0** |
+
+**遗留（本 run 不修，属另一处改动面）**：`wrk/gcc14-check.sh:28` 与
+`tools/sum-fail-triage.sh:38–45` 的判据仍是有缺陷的那一版；它们对零失败套件会误判。
+把 `grep -q '# of unexpected failures'` 换成"`runtest completed at` + Summary 块 + 单次
+`Test run by` + mtime 两次 stat 不变"这一组条件，是独立于本文件的代码改动 ——
+已入队为 `01a257a0-cfe3-7852-b7b8-7555693f6709`（tag `bug`，repo `/home/nick/work/cxx-hunt`，
+payload 内含上面这份源码引用与两条回归用例），**不在本文件的一次提交里改**。
+
+### 6.8 §六 的复算脚本
+
+```bash
+b14=/mnt/sda1/gccdev/gccs-build/14.4.0/x86_64-pc-linux-gnu/libstdc++-v3/testsuite
+b15=/mnt/sda1/gccdev/gccs-build/15.3.0/x86_64-pc-linux-gnu/libstdc++-v3/testsuite
+
+grep -n 'runtest completed at' $b14/libstdc++.log            # 107256，且是最后一行
+grep -n '=== libstdc++ Summary ===' $b14/libstdc++.sum $b14/libstdc++.log   # 20089 / 107251
+grep -n '^# of' $b14/libstdc++.sum                           # 20091–20093，三行
+grep '^# of' $b14/libstdc++.sum
+grep -c '^PASS' $b14/libstdc++.sum                           # 19562
+grep -c '^XFAIL' $b14/libstdc++.sum                          # 127
+grep -c '^UNSUPPORTED' $b14/libstdc++.sum                    # 385
+grep -cE '^(PASS|FAIL|XFAIL|XPASS|UNRESOLVED|UNSUPPORTED|UNTESTED|KFAIL):' $b14/libstdc++.sum  # 20074
+grep -c '^FAIL' $b14/libstdc++.sum                           # 0
+grep -n '^FAIL' $b14/libstdc++.sum ; echo "exit=$?"          # 无输出，exit=1
+grep -c '^UNRESOLVED' $b14/libstdc++.sum                     # 0
+grep -c 'WARNING: program timed out' $b14/libstdc++.log      # 0
+grep -ci 'fail' $b14/libstdc++.sum                           # 182 ← 陷阱：127 XFAIL + 54 名字含 fail 的 PASS + 1 汇总行
+grep -c '^Test run by' $b14/libstdc++.sum $b14/libstdc++.log  # 1 / 1
+
+# 15.3.0 基准
+grep -n '^# of' $b15/libstdc++.sum                           # 20697–20701，五行
+grep -n '^FAIL\|^UNRESOLVED' $b15/libstdc++.sum
+grep -n 'WARNING: program timed out' $b15/libstdc++.log      # 23349 / 53578 / 83299 / 96803
+
+# 零计数行省略：源码 + 等价实测
+grep -n 'proc log_summary' /usr/share/dejagnu/framework.exp  # 391
+sed -n '448,464p' /usr/share/dejagnu/framework.exp           # foreach … if { $val > 0 } … clone_output
+runtest --version | head -1                                  # DejaGnu version 1.6.2
+for f in $b14/libstdc++.sum $b15/libstdc++.sum \
+         /mnt/sda1/gccdev/gccs-build/14.4.0/gcc/testsuite/gcc/gcc.sum \
+         /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/testsuite/gcc/gcc.sum; do
+  printf '%s XPASS=%s has-line=%s\n' "$f" \
+    "$(grep -c '^XPASS' $f)" "$(grep -c '^# of unexpected successes' $f)"; done
+#   → 两份 libstdc++.sum: 0/0 ；两份 gcc.sum: 17/1
+
+# 链收尾
+cat /home/nick/.gopi/sessions/01a251c5-702c-79f0-a3c7-abf211422f25/wrk/chain.log
+```
+本 run 把这些命令整块跑过一遍，完整原始输出另存为
+`/home/nick/.gopi/sessions/01a25620-ff2b-7cac-84bb-77dbe65063d9/s6-libstdcxx-recompute.out`
+（脚本 `s6-libstdcxx-recompute.sh` 同目录；证据目录在 git 之外，不进本仓工作树）。
