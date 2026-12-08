@@ -141,3 +141,15 @@ print(json.load(urllib.request.urlopen(req, timeout=30))["url"])
 返回 `{"url": "https://godbolt.org/z/XXXXXXXXX"}`。每个短链永久保存。
 注意 `compilers[].id` 必须是真实 id（`clang1600` 不行会静默失败），
 可用 `GET https://godbolt.org/api/compilers/c++` 列出全部。
+
+---
+
+## 提交状态（2026-12-09 实测更新）
+
+**已提交**，不再只是草稿：
+- 评论 URL: https://github.com/llvm/llvm-project/issues/139387#issuecomment-7533173000
+- 评论 ID: `7533173000`，作者 `nickhuang99`，创建 `2026-12-08T22:23:52Z`
+- POST 返回 HTTP 201；回读确认：正文 3781 字符、版本矩阵在、5 个 godbolt 链接全在
+- issue 评论数 2 → 3，issue 仍 open
+- 发出前修正了一处不实承诺："stack dump attached" → "available on request"（无实际附件）
+- 发出前核实：#181404 / #183682 两个 PR 真实存在且标题逐字吻合；issue 仍 open
