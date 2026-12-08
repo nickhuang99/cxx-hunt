@@ -27,6 +27,10 @@
 
 ## 当前循环状态（2026-12-09，指针在这里）
 
+> **里程碑 2026-12-09：提交闭环打通。** 两份 LLVM 评论真正落地并回读验证：
+> #139387 issuecomment-7533173000、#123414 issuecomment-7533478379。
+> 这是此前一直停在"草稿"的最小一步，今天做通了。三端点同步、工作树干净。
+
 ### ✅ 已完成
 - [x] 提交断点打通：139387 评论已发，回读验证落地
 - [x] GCC14.4 三套件收口：全绿（真实语义回归 0），成果三端点同步
@@ -59,8 +63,14 @@
   - 阻塞：无 GCC Bugzilla 账号/API key（git-credentials 只有 github/hf-mirror/huggingface）
   - operator 提供账号后：REST 带 API key POST 或浏览器登录粘贴
   - 不伪造凭证、不绕过认证——与 LLVM token 通道的关键区别
-- [ ] N5. 从 bible 更新入手找下一个候选 bug（本地离线检索 + 在线核实状态）
-  - 可用：CWG open issues 列表逐条对照本地标准，找"标准空白导致编译器分歧"的新案例
+- [ ] N5. 从 bible 更新入手找下一个候选 bug
+  - 实测反馈（2026-12-09）：CWG 没有直接的 open-issues 列表页
+    （issues.html 是框架页 9379B/0 表格；active.html/open.html 均 404；
+    raw issues.json 取不到）——不要重复踩这条路。
+  - 替代路径：cplusplus/CWG GitHub repo 只有 README + wording-guidelines，
+    无 issues 数据。改用逐条 `cplusplus.github.io/CWG/issues/<N>.html` 已知编号探测，
+    或从本地标准全文 grep 条文 + 对照 14 编译器矩阵找分歧。
+  - 无明确线索时不硬造任务——先维持已提交 issue 的监控（每轮查一次反馈）。
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
 - [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）
