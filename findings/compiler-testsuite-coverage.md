@@ -19,19 +19,19 @@
 | 14.0.6 / 15.0.7 / 16.0.6 | Total 29883 / 31079 / 33262，**Failed 全 0** | 「逐条归类 FAIL」无对象 | `findings/clang-14-15-16-check-clang.md` |
 | 17.0.6 | 31018 Passed / 0 Failed（加 LD_LIBRARY_PATH 后）；此前 28 FAIL 全是 GLIBCXX_3.4.32 运行库问题 | 加 GCC16 lib64 后全绿 | 见 `findings/compiler-inventory.md`，无独立文档 |
 | 22.1.8 | Total 49760 / Passed 44504 / Failed 54 | 54 个全为本机环境（gcc-12 装了 g++-12 没装 → -Wgcc-install-dir-libstdcxx 污染 -Werror 用例），非 clang 缺陷 | `findings/clang22-check-clang-verdict.md` |
-| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 只跑完 Preprocessor 子集 388/373/3（3 全环境）；20/21 **零用例** | 23.1.7 构建时 CLANG_INCLUDE_TESTS=OFF 套件未生成；20/21 官方二进制无 lit 设施、源码包残缺、下载过慢 | `findings/clang-20-21-23-check-clang.md` |
+| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 **全量已真跑**：24946 Total / 18558 Passed / 548 Failed，548 条逐条取证**无一是上游缺陷**（478 配套工具缺失 / 本机多 GCC / PATH 串台 / 1 条为本地研究补丁回归）；20/21 官方二进制无 lit 设施、源码包残缺、下载过慢（lit 前置由后续任务处理） | `findings/clang-20-21-23-check-clang.md` |
 
 ## 覆盖缺口（诚实）
 
 - **GCC 16.2.0**：构建目录已删，无法再验证；不再宣称其旧套件数字。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
-- **clang 20/21/23**：全量 check-clang 未完成（前置阻断详见对应 findings）。
-- 已完成收口的判定里，所有 FAIL 均为本机环境性（guality optimized-out / GLIBCXX 运行库 / gcc-12-g++-12 不配对），**无一例被判定为编译器语义回归**。
+- **clang 20/21**：全量 check-clang 未完成（官方二进制无 lit 设施，lit 前置由在飞任务 `01a255e9-516f` 处理）。
+- 已完成收口的判定里，所有 FAIL 均为本机环境性（guality optimized-out / GLIBCXX 运行库 / gcc-12-g++-12 不配对 / 配套工具缺失 / PATH 串台 / 本地研究补丁），**无一例被判定为编译器语义回归**。
 
 ## 在飞的收尾任务（完成时更新此表）
 
-- `01a25620-be5f` → `e49c` → `ff2b`：GCC14.4 三套件收口后逐条归类，串行链。
-- `01a255e9-5151` → `516f`：clang23 全量 + clang20/21 lit 前置。
+- `01a25620-e49c` → `ff2b`：GCC14.4 g++/libstdc++ 收口后逐条归类，串行链（g++ .sum 6146 PASS 未收口）。
+- `01a255e9-516f`：clang 20.1.8 / 21.1.8 的 lit 前置并跑出数字。
 
 ## 复算入口
 
