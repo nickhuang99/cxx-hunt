@@ -27,7 +27,7 @@ lrwxrwxrwx 1 nick nick 8 Dec  7 16:02 .../bin/clang -> clang-23
 lit 全程用 `%clang_cc1` 展开到 `.../bin/clang`，**没有一条失败是因为找不到 clang**。
 这个"坑"如果照抄进报告，会让后来者去"修"一个不存在的问题。
 
-**真正卡住全量的不是它**，而是第十节那 21 个未构建的工具。
+**真正卡住全量的不是它**，而是第四节那 24 个未构建的工具。
 
 ---
 
@@ -210,14 +210,14 @@ rc=0                                   ← 解法 B（<EV>/pr13851-fixB.out）
 $ .../bin/clang -Werror -Wno-gcc-install-dir-libstdcxx -E -M ... pr13851.c
 rc=0                                   ← 解法 A（<EV>/pr13851-fixA.out）
 ```
-解法 C（`apt install g++-12`）**未执行**：需要 root，且本 run 无提权通道（见第十节）。
+解法 C（`apt install g++-12`）**未执行**：需要 root，且本 run 无提权通道（见 5.5 节）。
 
 **判定：三处 FAIL，三处全部是本机环境，零 clang 缺陷。**
 但**必须同时说清**：这只覆盖 388 个用例，**占 22.1.8 全量 49760 的 0.78%**。
 
 ---
 
-## 四、23.1.7 全量为什么没跑出数字：缺 21 个未构建的工具
+## 四、23.1.7 全量为什么没跑出数字：缺 24 个未构建的工具
 
 **日志**：`<EV>/lit-23.1.7-full.log`（中止时 99 行）
 
@@ -377,6 +377,7 @@ fatal: Not a valid object name llvmorg-20.1.8
 | 1 Passed（purview 复跑） | `<EV>/repro-purview.log` |
 | 1 Failed（pr13851 复跑） | `<EV>/repro-pr13851.log` |
 | `-Wno` / `--gcc-install-dir` 均 rc=0 | `<EV>/pr13851-fixA.out`、`<EV>/pr13851-fixB.out` |
+| 24 个未构建工具清单 | 4 节（`Did not find` ∪ `command not found` 并集） |
 | 67 条 `command not found` | `<EV>/lit-23.1.7-full.log` |
 | split-file 13.0.1 产物 22 行 / 23.1.7 产物 1 行 | `<EV>/sp-old/include/z/header.h`、`<EV>/sp-new/include/z/header.h` |
 | cmake 重配 rc=0 | `<EV>/cmake-reconf-23.log` |
