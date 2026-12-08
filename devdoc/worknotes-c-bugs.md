@@ -121,3 +121,21 @@ B1/B5 两条任务的前提错误，根源都是**我把 p99505 的用例 a.C �
 
 **阻塞**：worker 未运行，6 条全卡 pending。worker 只能 operator 起
 （gopi-worker-up.sh OPERATOR-ONLY）。已请 operator 起 worker。
+
+### 15h 后复核纠正（2026-12-08 20:05）——重要教训
+worker 起来后复核 master，发现 **C1 已被彻底修复**，我上一轮"C1 残留设计问题待澄清"的判断
+在 15 小时的时间差里过时了：
+- `3e542921c` 删除审批短语通道 `internal/tools/chat_approval_authorization.go`（+test）。
+- `f5afe71a8` 令 `chatBashWriteRefusalMatch` 对 allow/prompt/forbidden 三个 verdict
+  **全部返回空串**（命令照跑）；decision 值保留仅供报告：
+  注释 "The DECISION is still computed for every arm — that is the knowledge a report
+  carries — while the ANSWER is the empty string everywhere."
+- `defaults.go` 默认 `allow *`。
+
+即 C1 三条验收标准全部满足，无需代码改动。worker 刚认领未开跑（claimed、无 session），
+已取消 01a251ad-b056 释放 worker，理由写明 master 已修复。
+
+**教训（新）**：长间隔（>数小时）后，master 可能已被别的 worker 推进。
+下判断前必须重读当前 master 的实际代码状态，不能拿几小时前的截图当现状——
+我在 02:04 整理的"C1 残留问题"到 20:05 已被 a355c08e1 之后的两条提交解决。
+这与"用例身份是证据链锚点"同源：**结论必须锚定到实测时刻的代码，不是记忆里的代码**。
