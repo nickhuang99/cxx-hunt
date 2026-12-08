@@ -15,13 +15,19 @@
 | 套件 | `.sum` 状态 | FAIL | 类别 | **真实语义回归** |
 |---|---|---|---|---|
 | `check-gcc-c` | **已收口**（`2026-12-08 23:19:30`，5 行 `# of`，含 `# of unexpected failures 91`） | **91** | 80 `guality-optimized-out` / 11 `guality-value-mismatch` / 0 诊断类 / 0 超时 | **0**（**收口态实测分类**，见 §3.3） |
-| `check-gcc-c++` | **已收口**（`2026-12-09 00:31`，`# of` 5 行，含 `# of unexpected failures 1`）；归类由并行行 `01a25620-e49c` 负责 | **1** | 待该行给出（本节只留实测指针，见 §六 开头） | 待该行 |
+| `check-gcc-c++` | **已收口**（`2026-12-09 00:31`，`# of` **4** 行，含 `# of unexpected failures 1`） | **1** | 1 `guality-optimized-out` / 0 诊断类 / 0 超时 / 0 `no-evidence` | **0**（**§6.9.3 逐条表**，行号可引用） |
 | `check-target-libstdc++-v3` | **已收口**（`2026-12-09 04:32:16`，`runtest completed at` 在 `.log:107256`；`# of` **3** 行——零失败的类不写行，见 §6.7） | **0** | 空集（`grep -c '^FAIL'` = 0，§6.3） | **0**（§6.6） |
 
 **结论句**：`check-gcc-c` **已收口**，**91 个 FAIL / 真实语义回归 = 0**，且每条的
 `CATEGORY` + `SUM-LINE` + `LOG-LINE` + 证据原文现在**都可引用**（§3.3，108 行逐条表）；
 `libstdc++` 亦**已收口**，**0 个 FAIL / 真实语义回归 = 0**（§六）；
-`g++` 已收口为 1 个 FAIL（`g++.sum:220722`，guality 类），其逐条归类属并行行 `01a25620-e49c`。
+`g++` 亦**已收口**，**1 个 FAIL / 真实语义回归 = 0**（**§6.9**，`g++.sum:220722` /
+证据 `g++.log:603968` 逐字 `<optimized out> != 40`，与 15.3.0 的 `g++.sum:199199` 是同一条）。
+
+⚠ **并行行 `01a25620-e49c` 从未交付**（`git branch -a --list '*01a25620*'` 无输出，
+本文件在这一版之前没有任何 g++ 逐条归类）。`g++` 的归类在 §6.9 由本 run
+（任务 `01a2564c-115e-7132-8fd6-f223185d60a1`）补齐 —— 上面 `check-gcc-c++` 那一行
+（此前写「`# of` 5 行 / 待该行给出 / 待该行」）已按实测改为 4 行与 0，§一~§五 未动。
 
 ⚠ 上表 `g++`/`libstdc++` 两行在本文档早前版本里是「未收口 / 无数据」——那是 `23:27:29` 的实况，
 链在 `2026-12-09T04:32:22+08:00` 才 `done`（`wrk/chain.log`）。此处按最新实测改写，不改动 §四
@@ -982,3 +988,302 @@ cat /home/nick/.gopi/sessions/01a251c5-702c-79f0-a3c7-abf211422f25/wrk/chain.log
 本 run 把这些命令整块跑过一遍，完整原始输出另存为
 `/home/nick/.gopi/sessions/01a25620-ff2b-7cac-84bb-77dbe65063d9/s6-libstdcxx-recompute.out`
 （脚本 `s6-libstdcxx-recompute.sh` 同目录；证据目录在 git 之外，不进本仓工作树）。
+
+### 6.9 第 2 套件 `check-gcc-c++`（`g++`）逐 FAIL 归类（本 run 交付）
+
+**本节由本 run（任务 `01a2564c-115e-7132-8fd6-f223185d60a1`）新增**，是 §六 开头那句
+「第 2 套件由并行行 `01a25620-e49c` 负责」的实际交付物 —— 该行的分支在 git 里从未出现过
+（`git branch -a --list '*01a25620*'` 无输出），`g++` 的逐条归类此前一直是空的。
+本节只填充 g++ 子节，**不改动 §一~§五 与 §6.1~§6.8 的任何一行**。
+
+`S14=/mnt/sda1/gccdev/gccs-build/14.4.0/gcc/testsuite/g++/g++.sum`
+`L14=/mnt/sda1/gccdev/gccs-build/14.4.0/gcc/testsuite/g++/g++.log`
+`S15=/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/testsuite/g++/g++.sum`
+`L15=/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/testsuite/g++/g++.log`
+
+#### 6.9.1 触发判据逐条命中（briefing 的三条 + §6.7 纠正后的四条）
+
+briefing 给的三个触发条件，全部实测命中：
+
+| # | 触发判据 | 实测输出 | 结论 |
+|---|---|---|---|
+| a | `wrk/gpp.meta` 存在 | `suite=gpp rc=0 secs=4297 sum=…/g++/g++.sum sum_bytes=21891539 summary_line=1` | ✓ |
+| b | `summary_line=1` | 上行的 `summary_line=1` | ✓（语义是「FAIL 计数非零」，不是「跑完没有」，见 §6.7） |
+| c | `.sum` 含 `# of unexpected failures` | `g++/g++.sum:273538:# of unexpected failures	1` | ✓ |
+
+> **取证口径**：`wrk/` 目录（`gpp.meta`、`chain.log`）位于证据目录
+> `/home/nick/.gopi/sessions/01a251c5-702c-79f0-a3c7-abf211422f25/wrk/`，
+> **不**在构建树里（`ls /mnt/sda1/gccdev/gccs-build/14.4.0/wrk` → `No such file or directory`）。
+> 本 run 第一次按字面去构建树里找 `wrk/gpp.meta` 落空，是路径口径问题，不是文件不存在。
+
+再按 §6.7 纠正后的四条收口判据复核（工具 `tools/sum-fail-triage.sh` 的 `is_closed()` 自带）：
+
+```
+C1 .log 末行               runtest completed at Wed Dec  9 00:31:04 2026
+C2a .sum Summary 头        273535:		=== g++ Summary ===
+C2b .log Summary 头        763192:		=== g++ Summary ===
+C2c .sum ^# of 行数        4
+C3  ^Test run by（.sum/.log） 1 / 1
+C3  比 .sum 新的 *.sum.sep   0            ← 合并已发生
+    （残存 g++/g++.sum.sep mtime 00:30:40.21，**早于** .sum 的 00:31:06.43，是合并后残留，不是未收口；见 §6.7）
+C4  .sum mtime 两次 stat      1796747466 21891539 / 1796747466 21891539（相隔 12 秒不变）
+```
+
+**工具判决**：`### closed=1（C1 runtest completed / C2 Summary+ # of / C3 单次全量且无更新分片 / C4 mtime 静置）`，
+退出码 **0**（**未**传 `ALLOW_PARTIAL`）。→ 行号**可引用**。
+
+> **与 §五 第 2 项的关系**：§五 那一行写「触发条件未到（`grep -c '^# of'` = 0，PASS 1825）」，
+> 那是 `2026-12-08 23:27:29` 的实况（§四 也是那个时刻的过程记录）。**§五 与 §四 保留原样不动**；
+> 本节就是那一行的触发条件达成后的执行结果 —— 现在 `grep -c '^# of'` = **4**、PASS = **259420**。
+
+#### 6.9.2 官方计数行 vs 正文复算（读者可逐条重算）
+
+```
+$ grep -n '^# of' $S14
+273537:# of expected passes		259420
+273538:# of unexpected failures	1
+273539:# of expected failures		2801
+273540:# of unsupported tests		11244
+```
+
+| 判定 | `grep -c '^<TAG>:'`（14.4.0） | 官方计数行 | 15.3.0 同项 |
+|---|---|---|---|
+| `PASS` | **259420** | `# of expected passes 259420` ✓ | **243589** |
+| `FAIL` | **1** | `# of unexpected failures 1` ✓ | **1** |
+| `XPASS` | **0** | 无此行（零计数省略，§6.7） | **0** |
+| `XFAIL` | **2801** | `# of expected failures 2801` ✓ | **2283** |
+| `UNRESOLVED` | **0** | 无此行 | **0** |
+| `UNSUPPORTED` | **11244** | `# of unsupported tests 11244` ✓ | **1541** |
+| `KPASS`/`KFAIL`/`UNTESTED` | 0 / 0 / 0 | 无对应行 | 0 / 0 / 0 |
+
+**总数闭合（两版都闭合）**：
+
+```
+14.4.0: 259420 + 1 + 2801 + 11244 = 273466
+        == grep -cE '^(PASS|FAIL|XFAIL|XPASS|UNRESOLVED|UNSUPPORTED|UNTESTED|KFAIL):' $S14 = 273466
+        .sum 总行数 273542 = 273466 判定行 + 76 头部/分段/汇总行
+15.3.0: 243589 + 1 + 2283 + 1541 = 247414
+        == 同一 grep 复算 $S15 = 247414
+```
+
+**两个数字必须先说清，否则会误读成「14.4.0 比 15.3.0 好」**：
+
+1. **PASS 差 15831 ≠ 质量差、也不是回归**。两棵源码树的 `g++.dg` 用例集合不同：
+   实测 `.C` 文件 **17074（14.4.0）vs 18031（15.3.0）**、`.cc` **172 vs 182**、`.exp` **33 vs 33**。
+   按 `.exp` 分段统计（`Running … .exp` 切段、段内数 `^PASS:`）：两版**各有 30 个有 PASS 的段**，
+   **名字完全相同**，其中 **23 段的 PASS 数不同、7 段逐字相同**
+   （`bprob.exp` 56 / `compat.exp` 210 / `guality.exp` 260 / `simulate-thread.exp` 76 /
+   `stackalign.exp` 296 / `struct-layout-1.exp` 295 / `tree-prof.exp` 78）。
+   23 段的差值**精确加总 = 15831**（即 PASS 总差），逐段点名：
+
+   | 14.4.0 多出的 PASS | 段 | 14.4.0 少出的 PASS | 段 |
+   |---|---|---|---|
+   | +6670 | `old-deja.exp`（26744 vs 20074） | −2396 | `modules.exp`（8426 vs 10822） |
+   | +3547 | `dg.exp`（151892 vs 148345） | −307 | `dg-torture.exp`（10102 vs 10409） |
+   | +2875 | `analyzer.exp`（12171 vs 9296） | −200 | `coro-torture.exp`（1731 vs 1931） |
+   | +2623 | `gomp.exp`（24207 vs 21584） | −62 | `coroutines.exp`（527 vs 589） |
+   | +1607 | `goacc.exp`（9802 vs 8195） | −54 | `pch.exp`（324 vs 378） |
+   | +649 | `dwarf2.exp`（3362 vs 2713） | −27 | `debug.exp`（933 vs 960） |
+   | +205 / +194 / +159 | `dfp.exp` / `tm.exp` / `gcov.exp` | −12 | `lto.exp`（1705 vs 1717） |
+   | +123 / +88 / +68 / +45 / +27 / +12 | `vect` / `i386` / `goacc-gomp` / `tls` / `charset` / `ecos` | −3 | `plugin.exp`（417 vs 420） |
+
+   两侧差额：`+18892 − 3061 = 15831` ✓（与 `259420 − 243589` 逐字相等；
+   `18892` = 上表 14.4.0 多出的 15 项之和，`3061` = 少出的 8 项之和）——**这条闭合是本节的硬验证**：
+   分段统计不是"看着像"，它把 PASS 总差一分不剩地分解到 23 个 `.exp` 上。
+   `.sum` 的 `Running … .exp` 行是 **58 vs 60** 且**有名字差异**：15.3.0 多
+   `g++.target/gcn/gcn.exp`、`g++.target/m68k/m68k.exp`、`g++.target/pru/pru.exp`，
+   14.4.0 多 `g++.target/nios2/nios2.exp`（这四个都是**空段**：`Running` 了但一条 PASS 都没有，
+   交叉目标不适用于本机 `x86_64-pc-linux-gnu`）。所以「58 vs 60」只差在目标架构段，
+   **有判定行的 30 个段名字完全相同**。
+   **诚实边界**：差 15831 的**逐条归因本 run 不做**（那是 17074 vs 18031 个用例逐个比对的工作量），
+   这里只声明「测试源集不同，`# of expected passes` 不可跨版相减」。这与 §6.5 对
+   `libstdc++` 给出的同一结论一致。
+2. **`XFAIL` 2801 vs 2283** 同理（期望失败条数随用例集变动），不构成回归判据。
+
+#### 6.9.3 逐条归类表（14.4.0 `g++`，口径 = 「每一条 FAIL」）
+
+`tools/sum-fail-triage.sh $S14 $L14 g++-14.4.0` 的原文输出：
+
+```text
+## 2. 逐条归类
+CATEGORY	SUM-LINE	LOG-LINE	TESTNAME	EVIDENCE
+guality-optimized-out	220722	603968	FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40	<optimized out> != 40
+
+## 3. 类别合计
+     1  guality-optimized-out
+
+真实语义回归（可疑：既非 XPASS、也非 GDB/编排器证据类）= 0（其中 excess-errors-diag 0 / no-evidence 0）
+```
+
+| # | 用例（TESTNAME 逐字） | 类别 | `SUM-LINE` | `LOG-LINE` | 证据原文（≤150 字，逐字） |
+|---|---|---|---|---|---|
+| 1 | `FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40` | `guality-optimized-out` | **220722** | **603968** | `<optimized out> != 40` |
+
+**行号回读自校验（逐字相等）**：
+
+```
+$ sed -n '220722p' $S14
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+$ sed -n '603969p' $L14
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+$ diff <(sed -n '220722p' $S14) <(sed -n '603969p' $L14)
+(无输出 → IDENTICAL)
+$ sed -n '603968p' $L14            # 工具选的证据行（marker）
+<optimized out> != 40
+```
+
+即：`SUM-LINE 220722` 的判定行，在 `LOG-LINE 603969` 处**逐字重现**；证据行 `603968` 是它的**上一行**。
+工具把 `LOG-LINE` 指向 marker 行（`603968`）而不是判定行本身（`603969`），两者都已列出，不混用。
+
+**`.log` 原始上下文（`603960–603969`，10 行，逐字，未截断）**：
+
+```
+Spawning: gdb -nx -nw -quiet -batch -x pr55665.gdb ./pr55665.exe
+spawn gdb -nx -nw -quiet -batch -x pr55665.gdb ./pr55665.exe
+Breakpoint 1 at 0x4011af: file /mnt/sda1/gccdev/gccs/gcc-14.4.0/gcc/testsuite/g++.dg/guality/pr55665.C, line 23.
+
+Breakpoint 1, A::A (this=<optimized out>, x=<optimized out>, this=<optimized out>, x=<optimized out>) at …/g++.dg/guality/pr55665.C:23
+23	  foo (p);		// { dg-final { gdb-test 23 "p" "40" } }
+$1 = <optimized out>
+$2 = 40
+<optimized out> != 40
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+```
+
+**这条为什么不是语义回归（三重证据，全部可复算）**：
+
+1. **判定点是 gdb 读变量，不是编译器诊断**。用例源码 `g++.dg/guality/pr55665.C:23`
+   是 `{ dg-final { gdb-test 23 "p" "40" } }`；`.log` 里 gdb 输出 `$1 = <optimized out>` / `$2 = 40`，
+   随后 `<optimized out> != 40`。这正落进 §一 表格的 `guality-optimized-out` 行。
+2. **同一用例的编译与执行全 PASS**。`$S14` 里该用例 8 个编译档共 24 条判定：
+
+   | 编译档 | `.sum` 行 | 结果 |
+   |---|---|---|
+   | `-O0` | 220711–220713 | 3 PASS |
+   | `-O1` | 220714–220716 | 3 PASS |
+   | `-O2` | 220717–220719 | 3 PASS |
+   | **`-O2 -flto -fno-use-linker-plugin -flto-partition=none`** | 220720 / 220721 / **220722** | excess errors **PASS** / execution **PASS** / 变量读 **FAIL** |
+   | `-O2 -flto -fuse-linker-plugin -fno-fat-lto-objects` | 220723–220725 | PASS / PASS / **UNSUPPORTED** |
+   | `-O3 -g` | 220726–220728 | 3 PASS |
+   | `-Os` | 220729–220731 | 3 PASS |
+   | `-Og` | 220732–220734 | 3 PASS |
+
+   失败档的 `(test for excess errors)` 与 `execution test` **都是 PASS** —— 编译成功、程序运行
+   且 `abort()` 未触发（`main` 检查 `a.a != 41`）。只有「gdb 在 `-O2` 的 LTO 剖分下读到 `p`」这一条失败。
+3. **同机 15.3.0 上是同一条、同一档、同样输出** —— 即**不是 14.4.0 独有**：
+
+```
+$ grep -n '^FAIL' $S15
+199199:FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+$ grep -n '^FAIL: g++.dg/guality/pr55665.C' $L15
+572330:FAIL: …（逐字同上）
+$ sed -n '572327,572330p' $L15
+$1 = <optimized out>
+$2 = 40
+<optimized out> != 40
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+```
+
+**15.3.0 的基准（briefing 给的四个数全部实测对上）**：
+
+```
+$ grep -n '^# of' $S15
+247487:# of expected passes		243589
+247488:# of unexpected failures	1
+247489:# of expected failures		2283
+247490:# of unsupported tests		1541
+```
+
+243589 PASS / 1 FAIL / 2283 XFAIL / 1541 UNSUPPORTED —— 与 briefing 逐字一致，
+且 15.3.0 的唯一 FAIL **就是** `guality pr55665.C`（`$S15:199199`）**同一个编译档**。
+15.3.0 `.log` 末行 `runtest completed at Mon Dec  7 21:55:02 2026`，`grep -c 'WARNING: program timed out'` = **0**
+（两版 timeout 都是 0，所以本套件**没有需要串行单跑取证的条目**）。
+
+#### 6.9.4 判读与边界（不许外推的部分）
+
+- **`g++` 套件与 15.3.0 的 FAIL 集合完全相同**：都是 `{guality/pr55665.C -O2 -flto -no-use-linker-plugin}`，
+  同一条 `p == 40` 的 gdb 读取失败，同一条 `.log` 输出 `<optimized out> != 40`。
+  所以「14.4.0 相对 15.3.0 多/少什么」在这个套件上是**空集**——不是「14.4.0 更干净」。
+- **`guality` 类在本文件的口径里一律不计入真实语义回归**（§一 表格）。若有人要把 gdb
+  调试信息质量当缺陷，那是独立的调试信息条目，需要另行取证（例如对比两版 `-O2 -flto`
+  下的 DWARF），**不在本节范围内**，本 run 也没有做。
+- **没有做的一件事并如实标注**：本 run **没有**单独 `runtest --tool g++ guality.exp` 重跑
+  `pr55665.C` 做二次确认。理由是 §一 要求的「串行单跑取证」触发条件是「`Excess errors` 为空 +
+  只有 `exit status is 1`」这类**可疑**条目；本条 `Excess errors` 是 PASS、有明确的 `<optimized out>`
+  marker、且 15.3.0 上有逐字相同的对照 —— 三条证据都在 `.log` 里，不需要重跑。重跑还会与
+  已完成链的结果产生第二套行号，反而引入不可比。
+
+#### 6.9.5 结论句
+
+> **`check-gcc-c++`（GCC 14.4.0）真实语义回归 = 0。**
+
+依据（全部为上面已贴出的实测，无外推）：官方 `# of unexpected failures` **1** ==
+`grep -c '^FAIL' $S14` **1** == 归类表**1** 行；这 1 条归类为 `guality-optimized-out`
+（`$S14:220722` / 证据 `$L14:603968` 逐字 `<optimized out> != 40`），既非 `excess-errors-diag`
+也非 `no-evidence`；`grep -c 'WARNING: program timed out' $L14` = **0**；
+`grep -c '^UNRESOLVED'` = **0**；`grep -c '^XPASS'` = **0**；
+`runtest completed at` 在 `$L14` 最后一行（`763227:runtest completed at Wed Dec  9 00:31:04 2026`）。
+同一条 FAIL 在 15.3.0 上**逐字相同**（`$S15:199199` / `$L15:572330`），故它不构成两版之间的差异。
+
+#### 6.9.6 本节的复算脚本
+
+整块可复跑（只读，不写任何被引用文件）：
+
+```bash
+B14=/mnt/sda1/gccdev/gccs-build/14.4.0/gcc/testsuite/g++
+B15=/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/testsuite/g++
+W=/home/nick/.gopi/sessions/01a251c5-702c-79f0-a3c7-abf211422f25/wrk
+S14=$B14/g++.sum; L14=$B14/g++.log; S15=$B15/g++.sum; L15=$B15/g++.log
+
+# 触发判据（注意：wrk/ 在证据目录，不在构建树）
+cat $W/gpp.meta                        # summary_line=1
+cat $W/chain.log                       # suite=gpp rc=0 … summary_line=1 / done 2026-12-09T04:32:22+08:00
+grep -n '# of unexpected failures' $S14      # 273538
+systemctl --user is-active gopi-gcc14-check  # inactive
+date -Is                                     # 采集时刻
+
+# 收口（§6.7 四条）
+tail -1 $L14                                       # runtest completed at …00:31:04 2026
+grep -n '=== g++ Summary ===' $S14 $L14            # 273535 / 763192
+grep -c '^# of' $S14                               # 4
+grep -c '^Test run by' $S14 $L14                   # 1 / 1
+find $B14 -maxdepth 1 -name '*.sum.sep' -newer $S14 | wc -l   # 0（比 .sum 新的分片为 0）
+stat -c '%Y %s' $S14; sleep 12; stat -c '%Y %s' $S14          # 两次相同
+
+# 计数闭合
+grep -n '^# of' $S14
+for t in PASS FAIL XPASS XFAIL KPASS KFAIL UNRESOLVED UNTESTED UNSUPPORTED; do
+  printf '%-12s %s\n' "^$t:" "$(grep -c "^$t:" $S14)"; done
+grep -cE '^(PASS|FAIL|XFAIL|XPASS|UNRESOLVED|UNSUPPORTED|UNTESTED|KFAIL):' $S14  # 273466
+wc -l < $S14                                                                     # 273542
+grep -c 'WARNING: program timed out' $L14                                        # 0
+
+# 唯一 FAIL 的逐字回读
+sed -n '220722p' $S14
+sed -n '603969p' $L14
+diff <(sed -n '220722p' $S14) <(sed -n '603969p' $L14)   # 无输出
+sed -n '603960,603969p' $L14                             # 10 行上下文
+
+# 工具（不传 ALLOW_PARTIAL）
+tools/sum-fail-triage.sh $S14 $L14 g++-14.4.0           # closed=1，exit 0
+
+# 同一用例的其他编译档
+grep -n 'pr55665\.C' $S14        # 220711–220734，仅 220722 是 FAIL
+
+# 15.3.0 基准
+grep -n '^# of' $S15             # 247487–247490：243589 / 1 / 2283 / 1541
+grep -n '^FAIL' $S15             # 199199，同一条
+grep -n '^FAIL: g++.dg/guality/pr55665.C' $L15   # 572330
+tail -1 $L15                     # runtest completed at Mon Dec  7 21:55:02 2026
+
+# 用例集差异（说明 PASS 不可跨版相减）
+for d in /mnt/sda1/gccdev/gccs/gcc-{14.4.0,15.3.0}/gcc/testsuite/g++.dg; do
+  printf '%s .C=%s .cc=%s .exp=%s\n' "$d" \
+    "$(find $d -name '*.C' | wc -l)" "$(find $d -name '*.cc' | wc -l)" "$(find $d -name '*.exp' | wc -l)"; done
+diff <(grep '^Running .*\.exp' $S14 | sed 's#.*/gcc-14.4.0/##' | sort) \
+     <(grep '^Running .*\.exp' $S15 | sed 's#.*/gcc-15.3.0/##' | sort)
+```
+
+本 run 把上面整块跑过一遍，完整原始输出（166 行）另存为
+`/home/nick/.gopi/sessions/01a2564c-115e-7132-8fd6-f223185d60a1/s69-gpp-recompute.out`
+（脚本 `s69-gpp-recompute.sh` 同目录；证据目录在 git 之外，不进本仓工作树）。
