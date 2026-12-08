@@ -277,3 +277,27 @@ operator 未授权，我不擅自改。若长跑跨夜，需 operator 决定。
 
 **实测进度快照**：unit active 42min，gcc 四分片 PASS 合计约13.4万且实时增长，
 mtime 每次查询都在变 —— 长跑健康，无 OOM。
+
+### delivery 日志误判导致 failed，成果其实已落地（[2/2] 646b，2026-12-08 23:10）
+[2/2] FAIL 分类行 status=failed，output.log 末尾 delivery 铭牌：
+`the merge engine reported "deleted" ... delivery point master DID NOT MOVE (40d1508
+before and after) — a completed row whose trunk is unchanged is the third state this
+leg exists to forbid`。
+但实测核实成果**已在 master**：`git merge-base --is-ancestor 40d1508 master`=真(findings
+431行)、`67d079c`=真(脚本150行)，GitHub 两端同 sha 40d1508。
+即 delivery 把 task 分支合并那步的"master 没动"当成失败，可成果已通过另一路径在 master。
+
+**处置**：failed 不能 `--status` 直接改（只允许 in_progress|verified|completed），
+正规覆盖是 `gopi task archive <id> --reason resolved --detail "<证据>"`，
+打 resolved 标签(status 保留 failed=历史事实，标签表明已处置)。已归档。
+
+**判据（failed 行先查成果再定处置）**：不要只看行 status=failed 就重派；
+先到 deliverable.repo 的 master 查 (1) 成果文件是否存在 (2) 成果 commit 是否 master 祖先
+(3) GitHub 是否同步。三者齐全 = delivery 误判，归档 resolved 而非重派。
+roots: 长跑未收口(5.7h)触发 reframe 路径 + delivery 状态机对"task分支已删但master没动"
+的判定冲突。
+
+**附带**：[2/2] 派生的 3 条后续任务(01a25620-be5f/e49c/ff2b)串行链正确(be5f[next]、
+后两条[queue-skip] parked)。链首 briefing 第5条已写"若未收口则如实re-queue不伪造"，
+故即使数据未就绪被认领也不会硬造数字，无需干预。实测 check-gcc-c 仍未收口
+(PASS 49778,无# of汇总行,gcc-parallel目录在)。
