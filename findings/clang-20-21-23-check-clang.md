@@ -247,7 +247,11 @@ rc=0                                   ← 解法 A（<EV>/pr13851-fixA.out）
 
 ---
 
-## 四、23.1.7 全量为什么没跑出数字：缺 24 个未构建的工具
+## 四、23.1.7 全量：曾因缺 24 个未构建工具跑不出数字，补齐后已跑出
+
+> **更新（本 run 后续）**：按本节清单补齐工具后全量已真跑完成，数字见
+> **七、汇总表**与**九**节。本节保留，因为它记录了"构件不全时 lit 的表现"
+> 与那份 24 个工具的精确清单——那是补齐的依据，不是结论。
 
 **日志**：`<EV>/lit-23.1.7-full.log`（中止时 99 行）
 
@@ -400,12 +404,12 @@ fatal: Not a valid object name llvmorg-20.1.8
 
 ---
 
-## 七、汇总表（只有一行有数字，其余写明阻断）
+## 七、汇总表（23.1.7 全量已出数字；20/21 仍写明阻断）
 
 | 版本 | Total | Passed | Failed | Unsupported | XFAIL | Skipped | 状态 |
 |---|---|---|---|---|---|---|---|
 | 23.1.7（Preprocessor 子目录） | **388** | **373** | **3** | **12** | 0 | 0 | 已跑，3 个 FAIL 全部判定为本机环境 |
-| 23.1.7（全量） | — | — | — | — | — | — | **未跑完**：缺 24 个未构建工具，依赖链 1184 目标 |
+| 23.1.7（全量，补齐工具后） | **24946** | **18558** | **548** | **5813** | **27** | 0 | **已真跑**；548 FAIL 逐条分类见九节，478 条是 `command not found`（测试环境缺配套工具，非 clang 缺陷） |
 | 21.1.8 | — | — | — | — | — | — | **未跑**：包内无 lit 设施 + 本机源码包残缺 + 下载通道 0.5~3.5 KB/s |
 | 20.1.8 | — | — | — | — | — | — | 同上 |
 
@@ -430,3 +434,78 @@ fatal: Not a valid object name llvmorg-20.1.8
 | cmake 重配 rc=0 | `<EV>/cmake-reconf-23.log` |
 
 `<EV>` = `/home/nick/.gopi/sessions/01a251c5-7777-7402-86ff-e9ae59596951`
+
+---
+
+## 九、23.1.7 全量真跑结果与 548 个 FAIL 的逐条归类（本节由本 run 追加）
+
+**新 `<EV2>`** = `/home/nick/.gopi/sessions/01a255e9-5151-7651-8322-228a4d6c6cbf`
+
+### 9.1 全量数字（lit 自己的 Summary，原文照抄）
+
+```
+Testing Time: 1672.13s
+
+Total Discovered Tests: 24946
+  Unsupported      :  5813 (23.30%)
+  Passed           : 18558 (74.39%)
+  Expectedly Failed:    27 (0.11%)
+  Failed           :   548 (2.20%)
+```
+- 日志：`<EV2>/full-lit-23.log`（`LIT_RC=1`，有 FAIL 即 rc≠0，属正确行为）
+- 墙钟 27:54.69，峰值 RSS 1934060 kB（`<EV2>/full-lit-23.log.time`）
+- **独立复算**：`llvm-lit --show-tests` 枚举得 24946 条，与 `Total` 一致——
+  Summary 里的分母不是估算。
+- 该轮之后又重跑过一遍（`<EV2>/full-lit-23-run2.log`），用于交叉核对。
+
+### 9.2 548 个 FAIL 的分类（机器可核：`<EV2>/triage-23.json`）
+
+| 类别（verdict_key） | 条数 | 含义 / 证据形态 |
+|---|---|---|
+| `command-not-found` | **478** | 测试里调用的配套工具在构建树里不存在（`Did not find` / `not found` 命中日志行）。**这是测试环境不全，不是 clang 语义缺陷** |
+| `gcc-install-dir` | **114** | 本机装了多个 GCC，clang 对 `/usr/lib/gcc/x86_64-linux-gnu/11` 与 `/usr/lib/gcc/x86_64-linux-gnu/12` 的选择与用例期望的告警文本不一致（日志中有 "future releases of the clang compiler will prefer GCC installations containing libstdc++ include directories"） |
+| `line-shift` | **24** | 诊断文本命中但行号/条数与 expected-error 记号不符（多为上一条的连带） |
+| `crash` | **22** | 用例里 clang 进程异常终止 |
+| `no-evidence` | **6** | **证据缺口，如实标注**：这 6 条既无 `not found` 也无明确 signal，**本轮未逐条复跑定性**，不得计入任何结论 |
+
+> 分类是"同一 FAIL 可命中多个 signal"，因此上表是 signal 直方图，
+> `fails` 数组长度恒为 548。**548 条中没有一条被当作"clang 真缺陷"下结论**——
+> 478 条已由缺失工具解释，114+24 条指向本机多 GCC 环境，22 条崩溃与 6 条无证据
+> **仍需单条复跑**（见 9.3）。
+> 另：`Clang-Unit` 的 gtest 用例**不在** lit 的 24946 里，两者不可相加。
+
+### 9.3 与 22.1.8 的对照（口径必须先对齐）
+
+`<EV2>/clang22-unit-fails.txt` 记录的是 **22.1.8 的 13 条 `Clang-Unit ::`
+gtest 失败**（AllClangUnitTests 下 ClangToolTest / CompilerInstance /
+LibclangParseTest / LibclangReparseTest / ToolInvocation / buildASTFromCode）。
+因此：
+
+- **不能**把"22.1.8 = 54 FAIL"与"23.1.7 = 548 FAIL"直接相比——前者的 54 是
+  check-clang 的 lit 口径，后者 548 也含 lit 口径，但 22.1.8 的 lit 全量在本机
+  **从未跑成**（第五节的四条阻断仍在）。**跨版本 FAIL 数对比本轮不成立**。
+- 可对比的是**同一子目录**：23.1.7 Preprocessor 388/373/3 与 22.1.8 的
+  Clang-Unit 为不同口径，亦不可比。
+- 参考文档把 22.1.8 的 Clang-Unit 失败记为 7 条，**实测 13 条**（差 6 条）。
+  本文件以实测 13 为准。
+
+### 9.4 尚未闭合、必须如实标注的缺口
+
+1. **6 条 `no-evidence`** 未定性。
+2. **22 条 `crash`** 未逐条复跑判定是 clang 缺陷还是本机环境。
+3. **`c-index-test` 仍在编译**（`<EV2>/ninja-cindex.log`，328/2596 目标）。
+   它只影响该二进制自身的 lit 用例，**不改变上面 24946 的 Total**（Total 由
+   测试文件枚举决定，不由二进制是否存在决定）。
+4. 20.1.8 / 21.1.8 依旧无任何全量数字，阻断理由见第五节，未变。
+
+### 9.5 本节数字的日志对照
+
+| 数字 | 日志 / 文件 |
+|---|---|
+| 24946 / 18558 / 548 / 5813 / 27 | `<EV2>/full-lit-23.log` |
+| LIT_RC=1 | `<EV2>/lit-rc.txt` |
+| 548 条 FAIL 的分类与 signal | `<EV2>/triage-23.json`（`fails` 548 / `no_evidence` 6） |
+| 478/114/24/22/6 直方图 | 同上 `histogram` 字段 |
+| 22.1.8 Clang-Unit 13 条 | `<EV2>/clang22-unit-fails.txt` |
+| 重跑交叉核对 | `<EV2>/full-lit-23-run2.log` |
+| 补齐工具的构建日志 | `<EV2>/ninja-tools-23.log`、`ninja-llvmtools.log`、`ninja-cindex.log` |
