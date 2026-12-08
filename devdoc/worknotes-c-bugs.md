@@ -339,3 +339,36 @@ roots: 长跑未收口(5.7h)触发 reframe 路径 + delivery 状态机对"task�
 
 **配方**：`tools/clang-check-full.sh`（串行多版本，落 raw log + xunit + SUMMARY.txt）。
 长跑必须 `systemd-run --user --unit=...` 脱离 session（本轮 14+15+16 共 50 分钟）。
+
+### worker 空转退出的真因与处置（2026-12-09 05:05 实测）
+现象：用户 `gopi worker` 跑起来后 3 idle rounds 退出，队列 3 条 pending 全 claim 不了。
+worker 日志给出逐条 gate 拒绝原因（这是 golden path，比猜强）：
+- ×2 parent 01a25620-e49c status=in_progress 未 release
+- ×1 parent 01a255bb-8834 status=cancelled 未 release
+
+**注意：不是 notify 漏投**。生效配置 hy4-flash-settings.json 的 notify.events=all，
+event sink 里 claimed/in_progress/completed 齐全，本会话注册在 chat_session_id_5、
+inbox 收到全部事件。没有 worker 在跑就没有新事件 = 上游无生产者。
+
+**处置**：
+1. e49c 是零提交 run（执行者正确判 TOO_BIG + 派生 child 01a2564c，零仓库写入），
+   delivery-proof 因 tip 0a09bc6 在本 run 前就存在而拒绝写回 completed → 卡 in_progress+
+   holder dead(pid gone)。用 `gopi task update <id> --status completed --force` 覆盖
+   (帮助文本明写 --force waives delivery proof)，记 delivery-proof-unverified。释放两 children。
+2. 01a255bb-c000 的 parent 8834 是 cancelled → Rule33 永久 park。
+   `gopi task update <id> --clear-parent` 解绑。
+3. 核实 `gopi task list --status pending | grep -c queue-skip` = 0，全 claimable。
+
+**GCC14.4 链其实已全跑完**（chain.log 有 done，Result=success）：
+gcc 6029s/summary_line=1、g++ 4297s/summary_line=1(259420 PASS)、
+libstdc++ 14469s/rc=0(sum在 x86_64-pc-linux-gnu/libstdc++-v3/testsuite/，
+19562 PASS、#of=3、summary_line=0——libstdc++ 格式不同)。unit inactive 是正常收尾非失败。
+故三条 pending 数据全就绪，是启动 worker 的正确时机。
+
+**worker 启动边界（诚实）**：从 agent shell 起 worker 被代码层 agent-spawn guard 拒
+(exit 3, GOPI_AGENT_SESSION 客观存在)，operator 的话语授权改变不了"进程由 agent 派生"。
+脚本与 `gopi worker` 都明写 OPERATOR-ONLY，override 是 deliberate rule violation。
+唯一合法路径是 operator 自己的终端跑 `/home/nick/bin/gopi-worker-up.sh 3`。我不伪造环境绕过。
+
+判据固化：worker idle 退出先看日志的逐条 gate 拒绝原因，不要归咎 notify；
+零提交 TOO_BIG 行用 --force 写回 completed；cancelled parent 用 --clear-parent 解 child。
