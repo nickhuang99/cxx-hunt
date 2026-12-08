@@ -222,3 +222,21 @@ C1(01a251ad-b056) 被取消前提交了多条 bug 行，后续 worker 又各自�
 
 注意 delivered commit 在 rebase 后 hash 会变（C2: ground 5cf51e92 → zbook d886ca8f），
 故判据是"交付点 master 上有同一修复内容"，不是"hash 相同"。
+
+### 长跑套件任务的正确拆解模式（GCC14.4 B类行 01a251c5-702c 实证，2026-12-08 21:45）
+面对"三套件约6小时 vs session预算60分钟"的测试任务，worker 用 task(action=reframe)
+判 TOO_BIG，拆成"起跑+配方"与两个串行回填子任务，做法正确可复用：
+
+1. **先实测速率再判大小**：check-gcc-c 探活 110s 内 gcc.sum PASS 1457→3156 = 926/min，
+   据此算单套件~3h、三套件~6h —— TOO_BIG 是定义性结论，不是拍脑袋。
+2. **半截 .sum 陷阱**：timeout 后 libstdc++.sum 留 `# of expected passes 58`（全量~2万）。
+   判据：**.sum 可信与否只看有无 `# of unexpected failures` 汇总行**，没有=半成品不可引用。
+3. **长跑脱离 session**：`systemd-run --user --unit=gopi-gcc14-check` 包串行脚本
+   （-j4 不叠加并行守 14GB 内存），session 结束后仍推进。这是 Rule 24 的正解
+   （真 cgroup 脱离），不是 setsid。实测 active running、gcc.sum PASS 持续增长。
+4. **诚实不造空报告**：主行只落配方文档(devdoc/gcc-dejagnu-check-recipe.md)+起跑，
+   findings/gcc-14.4.0-dejagnu.md 刻意不建（无实测数字可写），留给子任务。
+5. **串行依赖链**：回填 644f 挂主行(completed→可认领)，FAIL分类 646b 挂 644f(pending→正确park)。
+
+**libstdc++ .sum 路径纠错**：落在 `<build>/x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum`，
+不在 `<build>/gcc/testsuite/*/` 下。
