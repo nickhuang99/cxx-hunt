@@ -370,9 +370,10 @@ e915c4bdbc09e14e7ab4bee25852c825c25322a67325f9762ff8b0d29ffd4c62  gcc3.sum
     报告里 `SUM over main+shards: PASS=182870 FAIL=86`、`official_missing_summary=yes`、`Test_run_by_lines=1`、
     `g++` 与 `stdc++` 各一行 `state=ABSENT`、末行「至少一套件未收口」（原文 `$GOPI_TASK_REPORT_PATH/readback-2256.txt`）。
   - `tools/sum-fail-triage.sh <sum> <log> <label>` 在冻结副本上逐片调用：`gcc` / `gcc1` / `gcc2` / `gcc3`
-    **四片全 exit 3**，失败判据都是 **C1**（`.log` 末行不是 `runtest completed at <date>`，四片实得都是
-    `spawn -ignore SIGHUP /mnt/sda1/gccdev/build/gcc/xgcc -B/mnt/sda1/gccdev/build/gc…`，
-    逐片末行不同但都不是 runtest 收尾行）。原文 `$GOPI_TASK_REPORT_PATH/triage2256-{gcc,gcc1,gcc2,gcc3}.txt`。
+    **四片全 exit 3**，失败判据都是 **C1**（`.log` 末行不是 `runtest completed at <date>`），
+    在冻结副本上逐片调用（`$GOPI_TASK_REPORT_PATH/triage-frozen-225509-*.txt`）实得：
+    `gcc` / `gcc2` / `gcc3` 都是 `spawn -ignore SIGHUP /mnt/sda1/gccdev/build/gcc/xgcc -B/mnt/sda1/gccdev/build/gc…`，
+    `gcc1` 是 `Execution timeout is: 300`；四片都不是 runtest 收尾行。
     C2/C3/C4 未到达（C1 先失败即返回），故本文件不宣称 C2..C4 的结论。
 - 86 条逐条归类在新副本上重跑生成器（`$GOPI_TASK_REPORT_PATH/gen-table.py`，输入 `frozen-225509/`）：
   **`TABLE_ROWS=86 UNMATCHED=0`**，表数据行 **86** == `cat frozen-225509/*.sum | grep -c '^FAIL:'` **86**，
