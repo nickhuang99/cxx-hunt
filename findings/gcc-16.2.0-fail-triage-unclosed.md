@@ -1,22 +1,26 @@
 <!-- doc-class: findings -->
-# GCC 16.2.0 gcc 套件逐 FAIL 归类（**尚未收口**，2026-12-09 22:40:09 冻结副本）
+# GCC 16.2.0 gcc 套件逐 FAIL 归类（**尚未收口**，2026-12-09 22:49:36 冻结副本）
 
 **状态：尚未收口。** 本表取自 unit `gopi-gcc16-check`（MainPID 2417852，`ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`）
 **仍在运行时**冻结的四片 `.sum`/`.log` 副本
-`frozen-2224009/`（`/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224009/`，`SHA256SUMS` 已落盘）。
+`frozen-2224936/`（`/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936/`，`SHA256SUMS` 已落盘）。
+本表在 22:40:09 的副本 `frozen-2224009/` 上首出，随后在同一口径下用 22:49:36 的副本重出：
+**86 这个 FAIL 数两份副本相同、六类分布逐类相同**，只有 PASS 随分片继续写而增长
+（138080 → 163504），故本表引用 22:49:36 副本的行号。
 
-## 一、四片实测计数（在冻结副本上 `grep -c`）
+## 一、四片实测计数（在冻结副本 `frozen-2224936/` 上 `grep -c`）
 
 | 分片 | `^PASS:` | `^FAIL:` | `^XPASS:` | `^XFAIL:` | `^UNSUPPORTED:` | `^UNRESOLVED:` | `^# of` |
 |---|---|---|---|---|---|---|---|
-| `gcc`（源 `gcc/testsuite/gcc/gcc.sum`） | 34348 | 29 | 1 | 263 | 268 | 0 | 0 |
-| `gcc1` | 36927 | 9 | 0 | 325 | 312 | 0 | 0 |
-| `gcc2` | 32599 | 26 | 18 | 410 | 504 | 0 | 0 |
-| `gcc3` | 34206 | 22 | 0 | 259 | 384 | 0 | 0 |
-| **求和** | **138080** | **86** | **19** | 1257 | 1468 | **0** | **0** |
+| `gcc`（源 `gcc/testsuite/gcc/gcc.sum`） | 40813 | 29 | 1 | 263 | 886 | 0 | 0 |
+| `gcc1` | 42866 | 9 | 0 | 325 | 696 | 0 | 0 |
+| `gcc2` | 38896 | 26 | 18 | 410 | 808 | 0 | 0 |
+| `gcc3` | 40929 | 22 | 0 | 259 | 727 | 0 | 0 |
+| **求和** | **163504** | **86** | **19** | 1257 | 3117 | **0** | **0** |
 
-`sha256`（前 16，全文见 `frozen-2224009/SHA256SUMS`）：`gcc.sum 5265add2b2668c8c` / `gcc1.sum fca04bcadc416943` /
-`gcc2.sum 9c2a2036e4b8acd6` / `gcc3.sum 7da26e15716c67ec`。
+`sha256`（前 16，全文见 `frozen-2224936/SHA256SUMS`）：`gcc.sum a3803e47064f5f8b` / `gcc1.sum 246bc65672ded678` /
+`gcc2.sum d4534f70e15b19c8` / `gcc3.sum c2366084bffb0d73`；`.log` 四片 `530aca4ebe7ac6f1` / `11ef3637dbe802da` /
+`50658542165caf06` / `322aaef19fb3093c`。
 
 **三数校验不适用**：official `# of unexpected failures` 行**根本不存在**（四片 `^# of` 合计 0，`dg-extract-results.sh`
 的合并尚未发生）；`tools/gcc16-readback.sh` 因此输出 `official_missing_summary=yes`，
@@ -118,8 +122,6 @@ FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedde
 ## 五、逐条归类表（86 行；证据 = 该 FAIL 行前 8 行窗口内第一条判定证据）
 
 | # | 分片 | `.sum` 行号 | `.sum` 的 FAIL 行 | 归类 | `.log` 证据（该 FAIL 行前 8 行窗口内第一条判定证据，附 `.log` 行号） |
-|---|---|---|---|---|---|
-
 | 1 | gcc | 30870 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg1 == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
 | 2 | gcc | 30871 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg2 == 2` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
 | 3 | gcc | 30872 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg3 == 3` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
@@ -210,7 +212,7 @@ FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedde
 ## 六、复算入口
 
 ```
-D=/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224009
+D=/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936
 for s in gcc gcc1 gcc2 gcc3; do
   printf '%-6s PASS=%s FAIL=%s of=%s\n' $s \
     "$(grep -c '^PASS:' $D/$s.sum)" "$(grep -c '^FAIL:' $D/$s.sum)" "$(grep -c '^# of' $D/$s.sum)"
