@@ -5,9 +5,9 @@
 **仍在运行时**冻结的四片 `.sum`/`.log` 副本
 `frozen-2224936/`（`/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936/`，`SHA256SUMS` 已落盘）。
 本表在 22:40:09 的副本 `frozen-2224009/` 上首出，随后在同一口径下用 22:49:36 的副本重出，
-再于 22:52:35（`frozen-2252/`）与 22:53:29（`frozen-225329/`）两副本上复核：
-**四次冻结的 FAIL 集合逐条相同（86 行，两两排序后 `diff` 行数均为 0）、六类分布逐类相同**，
-只有 `^PASS:` 随分片继续写而增长（138080 → 163504 → 175775 → 177444），
+再于 22:52:35（`frozen-2252/`）、22:53:29（`frozen-225329/`）与 22:55:29（`frozen-225509/`）三副本上复核：
+**五次冻结的 FAIL 集合逐条相同（86 行，两两排序后 `diff` 行数均为 0）、六类分布逐类相同**，
+只有 `^PASS:` 随分片继续写而增长（138080 → 163504 → 175775 → 177444 → 182028），
 故本表的行号列只对 **22:49:36 副本 `frozen-2224936/`** 有效（未合并分片合并后行号会全部失效）。
 
 ## 一、四片实测计数（在冻结副本 `frozen-2224936/` 上 `grep -c`）
@@ -213,8 +213,13 @@ FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedde
 
 ## 六、复算入口
 
-任一冻结副本都可重放（本表行号锚定 `frozen-2224936`；改 `D` 到 `frozen-2252` / `frozen-225329` 会得到
-同样的 `TABLE_ROWS=86 UNMATCHED=0` 与同样的六类计数，只有 `SHARD … sum_PASS=` 行不同）：
+任一冻结副本都可重放（本表行号锚定 `frozen-2224936`；改 `D` 到 `frozen-2252` / `frozen-225329` / `frozen-225509`
+会得到同样的 `TABLE_ROWS=86 UNMATCHED=0` 与同样的六类计数，只有 `SHARD … sum_PASS=` 行不同。
+22:55:29 副本 `frozen-225509/` 的实测复核原样：`TABLE_ROWS=86 UNMATCHED=0`；
+`CLASS artifact-missing-downstream-of-ice-suppression 6` / `doc-url-versioned 1` /
+`guality-optimized-out 68` / `guality-value-mismatch 5` / `plugin-ice-suppressed-by-release-build 6`；
+`SHARD gcc sum_PASS=44756 sum_FAIL=29` / `gcc1 47399 9` / `gcc2 44411 26` / `gcc3 45462 22`，
+表数据行 86 == `cat frozen-225509/*.sum | grep -c '^FAIL:'` 86）：
 
 ```
 D=/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936
