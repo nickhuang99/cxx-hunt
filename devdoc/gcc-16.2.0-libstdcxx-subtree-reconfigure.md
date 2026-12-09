@@ -305,6 +305,14 @@ FINAL_EXIT=0
 `/mnt/sda1/gccdev/build/./gcc/xg++`（构建树的 xg++，不是系统 g++ —— `grep -o 'Executing on host: [^ ]*xg++'` 实测），
 `-I` 全是 `/mnt/sda1/gccdev/` 下的路径，`.log` 末行 `runtest completed at Wed Dec  9 22:01:47 2026`。
 
+**关于「version 16.2.0 (GCC)」行在 libstdc++ 侧的落点**：libstdc++ 的 DejaGnu 配置
+（`testsuite/libstdc++-dg/libstdc++-dg.exp`）**不往 .sum 里写** `xg++ version ...` 行，
+只有 gcc/g++ 套件写（那两个 .sum 的末行确实是 `xgcc|xg++  version 16.2.0 (GCC)`）。
+所以 libstdc++ 侧的等价证据是两条实测：
+`.log` 里每一行 `Executing on host: /mnt/sda1/gccdev/build/./gcc/xg++ ...`（证明用的是构建树的 xg++），
+以及直接探针 `/mnt/sda1/gccdev/build/gcc/xg++ --version | head -1` → `xg++ (GCC) 16.2.0`。
+`grep -c version libstdc++.sum` = 0 是这套件的正常形态，不是缺失。
+
 注意过滤器写法：`RUNTESTFLAGS="conformance.exp=1.cc"` 在本树上**不是**单用例 —— 它按
 `/1\.cc/` 正则匹配，实际跑了 600+ 条 PASS，单次 8 分钟以上；真正的最小样本是
 `RUNTESTFLAGS="conformance.exp=18_support/50594.cc"`（带路径的完整相对名），约 40 秒出收口。
