@@ -231,3 +231,22 @@ python3 /home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/gen-table
 ```
 
 （未合并分片的 `.sum` 行号在合并后会全部失效，本表的「`.sum` 行号」列只对本冻结副本有效。）
+
+## 七、第六个冻结副本（22:59:28，`frozen-225928/`）复核 + 一处自查更正
+
+- **复核（实测原样）**：`python3 $GOPI_TASK_REPORT_PATH/gen-table.py .../frozen-225928` 得
+  **`TABLE_ROWS=86 UNMATCHED=0`**；六类分布 **`guality-optimized-out 68` / `guality-value-mismatch 5` /
+  `plugin-ice-suppressed-by-release-build 6` / `artifact-missing-downstream-of-ice-suppression 6` /
+  `doc-url-versioned 1`**、UNKNOWN 0（表体 `$GOPI_TASK_REPORT_PATH/table-225928.md`，stderr 空）；
+  分片 `SHARD gcc sum_PASS=46701 sum_FAIL=29` / `gcc1 49164 9` / `gcc2 46400 26` / `gcc3 47517 22`，
+  表数据行 **86** == `cat frozen-225928/*.sum | grep -c '^FAIL:'` **86**。与 22:40:09 / 22:49:36 / 22:52:35 /
+  22:53:29 / 22:55:29 五个副本**逐类相同**、逐条相同（raw FAIL 集合 `diff` 全 0）。
+- **自查更正（本 run 自己造的口径缺陷，记录以免后人踩）**：前几轮落的
+  `$GOPI_TASK_REPORT_PATH/failset-frozen-*.txt` 是**截断产物** —— 每行只保留到 81 列，
+  形如 `gcc.dg/guality/pr54693-2.c … line 21 x == 10` 而真实 `.sum` 行是
+  `… line 21 x == 10 - i`（` - i` / ` - 2 * i` / ` - 3 * i` 尾巴被吃掉）。
+  拿这些截断文件互比会得到 `diff=174` 的**假差异**，看起来像「FAIL 集合在变」。
+  改用 `cat 四片.sum | grep '^FAIL:' | sort` 直接落盘（`failset-raw-frozen-<HHMMSS>.txt`，6 份）后，
+  六份 raw 集合与 `frozen-225928` 的 `diff` **全部为 0 行**（`failset-raw-diff-note.txt` 有原文）。
+  终止规则：**FAIL 集合的相等性一律用 raw 集合判，不再使用 `failset-frozen-*.txt`**；旧文件保留原样作历史，不引用。
+
