@@ -1,5 +1,5 @@
 <!-- doc-class: index-meta -->
-# 编译器测试套件覆盖盘点（2026-12-08 实测汇总）
+# 编译器测试套件覆盖盘点（2026-12-08 实测汇总，2026-12-09 补 GCC 16.2.0 复验现场）
 
 本文件汇总 13 个编译器实体中，**哪些跑过官方全量套件、结果如何**。所有数字来自本机实测、逐项有 findings 文档或 .sum 支撑；未跑的如实标"未跑/不可复验"，不臆测。
 
@@ -7,10 +7,60 @@
 
 | 版本 | gcc / g++ DejaGnu | libstdc++ | 关键结论 | 证据 |
 |---|---|---|---|---|
-| 16.2.0 | 曾跑全绿（42178/162837 PASS），但**构建目录已删，无法复验** | 未跑完 | 不再引用旧数字 | 无现存 .sum |
+| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 22:20:47 四片求和 **PASS=34385 / FAIL=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引 | 未起跑（`libstdc++.sum` ABSENT） | 旧 `gcc16demo` 目录确已删、旧数字 42178/162837 不再引用；本轮数字仅列实测原始输出，收口后填三数+归类 | 无现存 .sum；本轮原始输出见下节「GCC 16.2.0 本轮实测原始输出」 |
 | 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
 | 14.4.0 | check-gcc-c **已收口**：197990 PASS/91 FAIL/17 XPASS，91 FAIL 全 guality、真实语义回归 0，行号全部实测可引用（80 optimized-out / 11 value-mismatch） | g++ 通道 6146 PASS 未收口；libstdc++ 未跑 | 收口后逐条归类已完成；g++/libstdc++ 待后续任务 | `findings/gcc-14.4.0-dejagnu.md`（收口表）+ `gcc-14.4.0-dejagnu-sum-status.md` |
 | 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
+
+## GCC 16.2.0 本轮实测原始输出（2026-12-09，**尚未收口**）
+
+构建树 `/mnt/sda1/gccdev/build`（搬移后重建）。起跑方是脱离 session 的 systemd 瞬态 unit
+`gopi-gcc16-check`（`systemctl --user status`：MainPID **2417852**，`ActiveState=active`
+`SubState=running`，`ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`，
+`ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/gopi-gcc16-check.service`），
+串行执行 `make -j4 check-gcc-c` → `check-gcc-c++` → `check-target-libstdc++-v3`
+（均带 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`）。
+
+起跑方 `.meta` 原样（`chain.sh` 每套件一行，落在上游 session 目录）：
+
+```
+gcc	start=2026-12-09 22:08:41	end=- (RUNNING at this run close)	sum=/mnt/sda1/gccdev/build/gcc/testsuite/gcc/gcc.sum (PASS must be summed over 4 -j shards: gcc/, gcc1/, gcc2/, gcc3/)	pass=15133@22:13:06 (t1 269@22:08:47 -> t4 10768@22:11:46 -> t6 15133@22:13:06)	rate=3519 PASS/min (269@22:08:47 -> 10768@22:11:46, 179s); FAIL=0
+g++	start=pending(chain writes at suite start)	status=queued behind check-gcc-c
+stdc++	start=pending(chain writes at suite start)	status=queued behind check-gcc-c++
+--- chain.log
+2026-12-09 22:08:41 CHAIN START pid=2417852
+2026-12-09 22:08:41 SUITE START gcc target=check-gcc-c
+```
+
+`grep -c` 逐片实测（**最后一条，22:20:47**，也就是本文件写入前的快照）：
+
+| 分片 | `grep -c '^PASS'` | `grep -c '^FAIL'` | `grep -c '^# of'` | mtime |
+|---|---|---|---|---|
+| `gcc/testsuite/gcc/gcc.sum` | 8635 | 0 | 0 | 22:20:47 |
+| `gcc/testsuite/gcc1/gcc.sum` | 8887 | 0 | 0 | 22:20:47 |
+| `gcc/testsuite/gcc2/gcc.sum` | 9301 | 0 | 0 | 22:20:47 |
+| `gcc/testsuite/gcc3/gcc.sum` | 7558 | 0 | 0 | 22:20:47 |
+| **求和** | **34385** | **0** | **0** | — |
+
+- `# of` 行数为 0 ⇒ `dg-extract-results.sh` 的合并**尚未发生**，**没有 official 汇总可引**。
+- `gcc/testsuite/g++/g++.sum` 与 `x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum` 均
+  **ABSENT**（`ls …: No such file or directory`）：该两套件还在队列里，未起跑。
+- `gcc/testsuite/gcc/gcc.sum` 在翻动（22:18:24 → 22:20:47），速率实测区间值 2631 PASS/min、
+  起跑以来平均 2881 PASS/min（28861 PASS / 601 s）。
+
+收口闸门（不带 `ALLOW_PARTIAL`，`tools/sum-fail-triage.sh gcc.sum gcc.log gcc`）实测拒绝：
+
+```
+WARNING: /mnt/sda1/gccdev/build/gcc/testsuite/gcc/gcc.sum 未收口，判据明细:
+WARNING:   - C1 .log 末行不是 'runtest completed at <date>'（实得: spawn -ignore SIGHUP /mnt/sda1/gccdev/build/gcc/xgcc -B …）
+FATAL: … 未收口（见上列判据）。未收口的 .sum 在合并时行号会全部失效，不可引用
+TOOL_EXIT=3
+```
+
+**因此本行只登记上面的实测原始输出：不填 PASS/FAIL 总数、不填归类表，也不复活旧
+`gcc16demo` 的 42178/162837。** 三数（official `# of unexpected failures` == `grep -c '^FAIL'`
+== 归类表 FAIL 行数）要等 unit 退出后由读回任务补齐——已入队
+**`01a25b2b-f95d-7a04-838b-6f224d052115`**（读回单一入口 `tools/gcc16-readback.sh`，exit 0/3/4）。
 
 ## Clang（源码构建 + 官方二进制）
 
@@ -24,7 +74,7 @@
 
 ## 覆盖缺口（诚实）
 
-- **GCC 16.2.0**：构建目录已删，无法再验证；不再宣称其旧套件数字。
+- **GCC 16.2.0**：旧构建目录（`gcc16demo`）已删，**但 `/mnt/sda1/gccdev/build` 已重建并正在跑本轮全量**；截至 2026-12-09 22:20:38 三套件**尚未收口**（gcc 套件在跑、g++/libstdc++ 未起跑），故本文件不填任何 PASS/FAIL 总数，只列实测原始输出；读回任务已入队 `01a25b2b-f95d`。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
 - **clang 13.0.1**：全量 14174 条 Failed=0 已收口，但被测是系统的 **MinSizeRel / assertions OFF / 仅 X86 / 无 zlib** 产物，且伪构建树 `-DLLVM_BUILD_TESTS=OFF` → **Clang-Unit gtest 单测 0 条未跑**。assertions 构建需要整棵重编（实测同机 clang22 assertions 14509 s），已拆为后续任务。
 - **clang 20/21**：lit 阻断已解除，已跑子集（Preprocessor 全绿、五目录少数 FAIL 为本机环境）；**全量未跑完**（推算 ~9.6h，Clang-Unit 未跑）。这是有意为之的边界，不是失败。
@@ -33,6 +83,7 @@
 ## 在飞的收尾任务（完成时更新此表）
 
 - `01a25620-e49c` → `ff2b`：GCC14.4 g++/libstdc++ 收口后逐条归类，串行链（g++ .sum 6146 PASS 未收口）。
+- `01a25b2b-f95d`：GCC 16.2.0 三套件（`check-gcc-c` / `check-gcc-c++` / `check-target-libstdc++-v3`）收口后读回 `.sum`、三数取证、逐 FAIL 归类并回填上表 16.2.0 行；起跑方 unit `gopi-gcc16-check` 仍在跑，读回前须等其退出。
 
 （clang 20/21 与 23 的 lit/全量任务已收口，见上表。）
 
