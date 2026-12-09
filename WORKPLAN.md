@@ -82,10 +82,17 @@
   - 已修订 gcc-pr-verification.md 三处结论 + 更正记忆 id=621
   - 教训：关键词判品类、状态+原始用例双验证、用报告者原始留言用例而非目录同名文件
 
-- [ ] **N6.（当前步，next）128612 条文核对 + 决定是否补评论**
-  - 逐字核对 `[expr.prim.lambda]` / `[temp.arg.nontype]`，确认 rejects-valid 定性
-  - 若成立：在 128612 下补评论（复用 GCC Bugzilla 三步握手配方，记忆 id=616）
+- [x] **N6. 128612 条文核对完成** ✅ 2026-12-08
+  - `[expr.prim.lambda.general]` 无 "shall not appear in unevaluated operand"（P0315R4 已移除）
+    → `decltype([]{return 0;}())` 合法；`[temp.arg.nontype]` 要求 converted constant expression，
+    实参 10 满足 → **确认 rejects-valid，标准站 clang 一边**
+  - 落 findings/bugzilla-128612-triage.md 第八节
+- [ ] **N8.（当前步，next）在 128612 下补评论**（提交练习）
+  - 复用记忆 id=616 三步握手；贡献 8 编译器矩阵 + 5 变体二分 + 条文定性
+  - 该 bug UNCONFIRMED 至今 0 响应，我的评论可帮 maintainer 确认
   - 注意与 99505/102624（ICE）区分；本例是 rejects-valid
+
+- [ ] 已提交任务 01a25873-a646（清查5条僵尸in_progress行成果归属，纯调查）— 等 worker/operator 执行
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
 - [ ] N5. GCC 侧提交：PR102624 的 `-quiet` 遮蔽机制是原创发现，按 GCC 官方
   bugzilla/contribute 流程整理后提交（草稿在 upstream-report-materials.md）

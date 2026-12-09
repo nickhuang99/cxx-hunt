@@ -75,3 +75,39 @@ clang 接受合理，GCC 拒绝疑似 rejects-valid bug。但标准条文需进�
 - [ ] 逐字核对本地 bible `[expr.prim.lambda]` / `[temp.arg.nontype]` 条文，确认 rejects-valid 定性
 - [ ] 若确认，可在 128612 下补一条评论（贡献矩阵 + 二分结果）——这是"提交"环节的新练习
 - [ ] 注意：本 bug 与 99505/102624（都是 ICE）不同，本例是 rejects-valid，勿混淆
+
+---
+
+## 八、N6 条文核对（2026-12-08 补充，确认 rejects-valid 定性）
+
+operator 指引"check newest bugs 是入门学习、检验之前工作"后，按 WORKPLAN N6 逐字核对本地 bible：
+
+### 8.1 lambda 在 unevaluated operand 的合法性
+
+- 查 `/mnt/sda3/diabloforum/cxx/expr.prim.lambda.general.html`（现行标准草案）：
+  **没有** "A lambda-expression shall not appear in an unevaluated operand" 这条限制。
+  C++20 的 P0315R4 已移除该禁止——`decltype([]{return 0;}())` 在 unevaluated 上下文合法。
+- 实测佐证：`simple.C`（去掉模板的 `using ty = decltype([]{return 0;}());`）GCC11/16、clang13 全 rc=0。
+  所以 bug 不是"lambda 在 decltype 里非法"，而是**模板实例化 + NTTP 路径下 GCC 的额外误判**。
+
+### 8.2 NTTP 的常量表达式要求
+
+- `[temp.arg.nontype]`（`/mnt/sda3/diabloforum/cxx/temp.arg.nontype.html`）原文：
+  "If T is not a class type and A is not a braced-init-list, A shall be a **converted constant expression**
+  ([expr.const]) of type T"
+- 结合 8.1：`decltype([]{return 0;}())` 的类型是 int，`fn<10>()` 的实参 10 是整型常量表达式，
+  满足 `[temp.arg.nontype]`。整个用例合法 → **GCC 拒绝是 rejects-valid**。
+
+### 8.3 定性结论
+
+- **确认 rejects-valid**（与官方 keyword 一致：128612 虽 UNCONFIRMED，但标题即 "rejects valid alias-declaration"）
+- clang 13/17/20/23 全接受、GCC 11/14/15/16 全拒绝的分歧，标准站在 clang 一边。
+- 根因假设（仍是推断，未 bisect）：NTTP 要求常量表达式，触发 GCC 对 lambda deduced return (`auto`)
+  的额外求值；模板实例化重解析 `decltype([]{return 0;}())` 时 deduced return 尚未定型，
+  GCC 误报 "invalid use of auto"。
+
+### 8.4 是否补评论
+
+- 该 bug 由 irvsrc@gmail.com 2026-11-11 报告，UNCONFIRMED，至今 0 人响应（仅报告者 1 条评论）。
+- 我可补一条评论，贡献：8 编译器矩阵 + 5 变体二分（NTTP 是关键）+ 条文定性，帮 maintainer 确认。
+- **决定：作为下一个提交练习（N8），复用记忆 id=616 的 GCC Bugzilla 三步握手配方。**
