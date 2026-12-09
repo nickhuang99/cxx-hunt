@@ -42,7 +42,7 @@ stdc++	start=pending(chain writes at suite start)	status=queued behind check-gcc
 | `gcc/testsuite/gcc3/gcc.sum` | 11204 | 0 | 0 | 2026-12-09 22:24:03.226693108 |
 | **求和** | **49372** | **0** | **0** | 快照时刻 `NOW=2026-12-09 22:24:15` |
 
-（本轮共留四条递进快照，同一口径可交叉复算：22:15:59 求和 20125、22:17:24 求和 25361、
+（本轮共留五条递进快照，同一口径可交叉复算：22:15:59 求和 20125、22:17:24 求和 25361、
 22:20:47 求和 34385、22:22:28 求和 38870、**22:24:15 求和 49372**。所有快照 FAIL 恒为 0、
 `# of` 恒为 0、`g++`/`libstdc++` 的 `.sum` 恒 ABSENT。）
 
@@ -85,15 +85,15 @@ TRIAGE_EXIT=3
 
 **因此本行只登记上面的实测原始输出：不填 PASS/FAIL 总数、不填归类表，也不复活旧
 `gcc16demo` 的 42178/162837。** 三数（official `# of unexpected failures` == `grep -c '^FAIL'`
-== 归类表 FAIL 行数）要等 unit 退出后由读回任务补齐——已入队两次（同一读回口径，先执行到哪个
-都行，另一个执行后 supersede）：
+== 归类表 FAIL 行数）要等 unit 退出后由读回任务补齐——已入队三次（同一读回口径，先执行到哪个
+都行，其余执行后 supersede）：
 
 - **`01a25b2b-f95d-7a04-838b-6f224d052115`**（第一次入队 22:18:58，pending）
 - **`01a25b2e-ff8d-7099-b85f-3f7309b4fcae`**（22:22 再入队，pending，parent 指上一行）
 - **`01a25b31-6fe1-7805-bba2-7b1eb39bb727`**（22:25 第三次入队，pending，parent 指上一行；
   这一份的 briefing 里已经写进 22:24:15 的最终快照与 `evidence-canon-222415.txt` 的路径）
 
-两份都用读回单一入口 `tools/gcc16-readback.sh`（分片求和 + C1..C4 闸门，exit 0/3/4）。
+三份都用读回单一入口 `tools/gcc16-readback.sh`（分片求和 + C1..C4 闸门，exit 0/3/4）。
 
 ### 本轮证据文件（每条数字可回溯）
 
