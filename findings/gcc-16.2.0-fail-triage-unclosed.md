@@ -4,9 +4,11 @@
 **状态：尚未收口。** 本表取自 unit `gopi-gcc16-check`（MainPID 2417852，`ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`）
 **仍在运行时**冻结的四片 `.sum`/`.log` 副本
 `frozen-2224936/`（`/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936/`，`SHA256SUMS` 已落盘）。
-本表在 22:40:09 的副本 `frozen-2224009/` 上首出，随后在同一口径下用 22:49:36 的副本重出：
-**86 这个 FAIL 数两份副本相同、六类分布逐类相同**，只有 PASS 随分片继续写而增长
-（138080 → 163504），故本表引用 22:49:36 副本的行号。
+本表在 22:40:09 的副本 `frozen-2224009/` 上首出，随后在同一口径下用 22:49:36 的副本重出，
+再于 22:52:35（`frozen-2252/`）与 22:53:29（`frozen-225329/`）两副本上复核：
+**四次冻结的 FAIL 集合逐条相同（86 行，两两排序后 `diff` 行数均为 0）、六类分布逐类相同**，
+只有 `^PASS:` 随分片继续写而增长（138080 → 163504 → 175775 → 177444），
+故本表的行号列只对 **22:49:36 副本 `frozen-2224936/`** 有效（未合并分片合并后行号会全部失效）。
 
 ## 一、四片实测计数（在冻结副本 `frozen-2224936/` 上 `grep -c`）
 
@@ -210,6 +212,9 @@ FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedde
 | 86 | gcc3 | 31188 | `FAIL: gcc.dg/guality/pr54519-5.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95794） |
 
 ## 六、复算入口
+
+任一冻结副本都可重放（本表行号锚定 `frozen-2224936`；改 `D` 到 `frozen-2252` / `frozen-225329` 会得到
+同样的 `TABLE_ROWS=86 UNMATCHED=0` 与同样的六类计数，只有 `SHARD … sum_PASS=` 行不同）：
 
 ```
 D=/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/frozen-2224936
