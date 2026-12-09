@@ -103,6 +103,20 @@
 - [ ] N6. 从 bible 更新入手找**下一个**候选 bug：对比旧条文 vs 最新草案的 feature，
   用 14 编译器矩阵验证，走完整 learn→discover→confirm→submit 闭环
 
+## 每日固定学习 KPI（操作员 2026-12-09 20:15 指令，独立考核）
+
+> 学习是独立 KPI，与 bug 进度并行，不以"等 maintainer 反馈"为由停学。
+> 每天产出一份 `findings/bible-notes-YYYY-MM-DD.md`，commit+push，主持人在次日 20:15 按量核对。
+
+- **L1 ISO 标准**：每天 ≥1 个完整 clause / ≥20 个 HTML 页面（`/mnt/sda3/diabloforum/cxx`），
+  每页记条款号 + 关键英文原文摘录 + 与在追 bug 的关联（无关联写"今日无关联"）。
+- **L2 cppreference**：每天 ≥10 个条目（`/mnt/sda3/diabloforum/cpp/en/cpp/`），
+  单列一节"cppreference 条目 + 与标准条文的对照"，优先挑与当天 bug 相关的特性。
+- **L3 反哺 bug**：每个新 bug 判定书附 ≥1 条条文号 + 原文摘录，不只靠三家编译器一致；
+  4 个已定性 bug（102624/99505/102728/lambda 别名 CWG2794）的条文升级 4 天内完成，每天 ≥1 个。
+- **第一份**：`bible-notes-2026-12-10.md`，2026-12-10 20:15 前交，含真实页数/条目数。
+- 上报正文已投递主持人（sager session f8a1a660，message 0badd6a9，1428 字符回读确认）。
+
 ## 环境事实（别重查）
 
 - token: `/home/nick/.git-credentials`（nickhuang99，有效，额度充足）
