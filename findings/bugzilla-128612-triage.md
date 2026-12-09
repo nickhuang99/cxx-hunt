@@ -110,4 +110,14 @@ operator 指引"check newest bugs 是入门学习、检验之前工作"后，按
 
 - 该 bug 由 irvsrc@gmail.com 2026-11-11 报告，UNCONFIRMED，至今 0 人响应（仅报告者 1 条评论）。
 - 我可补一条评论，贡献：8 编译器矩阵 + 5 变体二分（NTTP 是关键）+ 条文定性，帮 maintainer 确认。
-- **决定：作为下一个提交练习（N8），复用记忆 id=616 的 GCC Bugzilla 三步握手配方。**
+- **已提交 ✅ 2026-12-09T01:40:10Z**：REST 回读评论 1→2，我的 1843 字符完整
+  （矩阵/条文/推断标注全在），bug last_change 同步更新。这是第四份上游提交，
+  且是"查官方最新 bug → 学习 → 实测 → 提交"完整闭环的第一例。
+
+### 8.5 登录踩坑（更新记忆 id=616）
+
+GCC Bugzilla 登录有个未记录的坑：**需要两次 GET**。第一次 GET `index.cgi?GoAheadAndLogIn=1`
+只建立 `Bugzilla_login_request_cookie`，此时 login form 的 `Bugzilla_login_token` 为空；
+必须带同一 cookie jar **再 GET 一次**，token 才非空（54 字符）。直接拿空 token POST 必
+"unable to trust"。另注意页面有两个 token 字段（login form 的 `Bugzilla_login_token`
+vs forgot-password 的 `name="token"`），别取错。已更新记忆 id=616。

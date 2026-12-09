@@ -87,10 +87,14 @@
     → `decltype([]{return 0;}())` 合法；`[temp.arg.nontype]` 要求 converted constant expression，
     实参 10 满足 → **确认 rejects-valid，标准站 clang 一边**
   - 落 findings/bugzilla-128612-triage.md 第八节
-- [ ] **N8.（当前步，next）在 128612 下补评论**（提交练习）
-  - 复用记忆 id=616 三步握手；贡献 8 编译器矩阵 + 5 变体二分 + 条文定性
-  - 该 bug UNCONFIRMED 至今 0 响应，我的评论可帮 maintainer 确认
-  - 注意与 99505/102624（ICE）区分；本例是 rejects-valid
+- [x] **N8. 128612 评论已提交** ✅ 2026-12-09T01:40:10Z
+  - REST 回读评论 1→2，我的 1843 字符完整；bug last_change 同步更新
+  - **第四份上游提交**，且是"查最新 bug→学习→实测→提交"完整闭环第一例
+  - 登录踩坑"需两次 GET 才拿到非空 token"已更新记忆 id=616
+- [ ] **N9.（当前步，next）等 4 份提交的 maintainer 反馈**
+  - 每轮查一次：LLVM #139387/#123414、GCC 102624/128612 有无新评论
+  - 收到反馈则 24h 内响应（回应质疑/补证据/修论证）
+  - 无反馈时不硬造任务——可从 open bugs reported by me（11 条）里选下一条做判读
 
 - [ ] 已提交任务 01a25873-a646（清查5条僵尸in_progress行成果归属，纯调查）— 等 worker/operator 执行
 - [ ] N4. GCC 侧提交草稿整理（原 N4）
