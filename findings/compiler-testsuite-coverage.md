@@ -75,9 +75,13 @@ TRIAGE_EXIT=3
 `至少一套件未收口 —— 只可引用上面列出的实测原始输出，禁止引用任何 PASS/FAIL 总数`，
 `READBACK_EXIT=3`。
 
-C2/C3 实况（22:24:15）：`.sum` 内 `^Test run by` 四片各 1 行（合格）、
-`gcc/testsuite/*/*.sum.sep` 一个都不存在（`ls: cannot access …: No such file or directory`）；
-挡住闸门的是 **C1（`gcc.log` 末行不是 `runtest completed at <date>`）与 C4（四片 mtime 距快照 <12 s，还在写）**。
+闸门是**短路判定**（`is_closed()` 在第一条不满足的判据处 `return 1`），所以工具**报告的**阻断点
+只有 **C1**（`gcc.log` 末行不是 `runtest completed at <date>`）；C2/C3/C4 它这次根本没走到。
+其中 C2/C3 的实况由本 run 另测（22:24:15）：`.sum` 内 `^Test run by` 四片各 1 行、
+`gcc/testsuite/*/*.sum.sep` 一个都不存在（`ls: cannot access …: No such file or directory`）——
+这两条若单独考，是**满足**的。C4（mtime 静置 ≥10 s）本 run **没有**用工具验到，只另有
+`ls --time-style=full-iso` 的原始 mtime 为证：四片 mtime 为 22:24:03–22:24:15，距快照 `NOW=22:24:15`
+不足 12 s，说明四个分片当时都在写 —— 这是实测 mtime，不是工具判定，也不据此宣称闸门报过 C4。
 
 **因此本行只登记上面的实测原始输出：不填 PASS/FAIL 总数、不填归类表，也不复活旧
 `gcc16demo` 的 42178/162837。** 三数（official `# of unexpected failures` == `grep -c '^FAIL'`
