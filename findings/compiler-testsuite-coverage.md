@@ -21,16 +21,23 @@
 串行执行 `make -j4 check-gcc-c` → `check-gcc-c++` → `check-target-libstdc++-v3`
 （均带 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`）。
 
-起跑方 `.meta` 原样（`chain.sh` 每套件一行，落在上游 session 目录）：
+起跑方自己的记账，**逐字原样**（三份 `.meta` 与 `chain.log`，落在上游 session
+`01a25ab9-7658-7be2-8ccf-08b9a82d44bd/wrk/`，本 run 在 `…/wrk/` 里有同内容副本）：
 
 ```
-gcc	start=2026-12-09 22:08:41	end=- (RUNNING at this run close)	sum=/mnt/sda1/gccdev/build/gcc/testsuite/gcc/gcc.sum (PASS must be summed over 4 -j shards: gcc/, gcc1/, gcc2/, gcc3/)	pass=15133@22:13:06 (t1 269@22:08:47 -> t4 10768@22:11:46 -> t6 15133@22:13:06)	rate=3519 PASS/min (269@22:08:47 -> 10768@22:11:46, 179s); FAIL=0
-g++	start=pending(chain writes at suite start)	status=queued behind check-gcc-c
-stdc++	start=pending(chain writes at suite start)	status=queued behind check-gcc-c++
---- chain.log
-2026-12-09 22:08:41 CHAIN START pid=2417852
+$ cat gcc.meta
+gcc	start=2026-12-09 22:08:41	end=- (RUNNING at this run close)	sum=/mnt/sda1/gccdev/build/gcc/testsuite/gcc/gcc.sum (PASS must be summed over 4 -j shards: gcc/, gcc1/, gcc2/, gcc3/)	pass=15133@22:13:06 (t1 269@22:08:47 -> t4 10768@22:11:46 -> t6 15133@22:13:06)	rate=3519 PASS/min (269@22:08:47 -> 10768@22:11:46, 179s); FAIL=0	cmd=make -j4 check-gcc-c (cwd /mnt/sda1/gccdev/build, LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64)	unit=gopi-gcc16-check MainPID=2417852 ControlGroup=user@1000.service/app.slice/gopi-gcc16-check.service	evidence=wrk/rate.txt, wrk/chain.log, wrk/gcc.out
+$ cat g++.meta
+g++	start=pending(chain writes at suite start)	end=-	sum=/mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum	pass=0	rate=-	cmd=make -j4 check-gcc-c++ (cwd /mnt/sda1/gccdev/build, LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64)	queued_at=2026-12-09 22:08:41 (chain start; suite not yet started)	status=queued behind check-gcc-c
+$ cat stdc++.meta
+stdc++	start=pending(chain writes at suite start)	end=-	sum=/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum	pass=0	rate=-	cmd=make -j4 check-target-libstdc++-v3 (cwd /mnt/sda1/gccdev/build, LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64)	queued_at=2026-12-09 22:08:41 (chain start; suite not yet started)	status=queued behind check-gcc-c++
+$ cat chain.log
+2026-12-09 22:08:41 CHAIN START pid=2417852 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
 2026-12-09 22:08:41 SUITE START gcc target=check-gcc-c
 ```
+
+（`gcc.meta` 里 `pass=15133@22:13:06` / `rate=3519 PASS/min` 是起跑方在 22:13 的快照，
+比本节 22:25:50 的 `53535` 旧得多 —— 引任何一个数字时都写明它属于哪个时刻，不要混用。）
 
 **本轮取证方式（可永久复算）**：22:25:50 把四片 `.sum` 与 `gcc.log` **原样拷进本 run 的证据目录**
 `…/wrk/frozen-222550/`，表里每个数字都是在**冻结副本**上 `grep -c` 出来的（活分片每秒都在变，
