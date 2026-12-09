@@ -1,5 +1,5 @@
 <!-- doc-class: findings -->
-# GCC 16.2.0 gcc 套件逐 FAIL 归类（**尚未收口**，2026-12-09 22:49:36 冻结副本）
+# GCC 16.2.0 gcc 套件逐 FAIL 归类（**尚未收口**；正文表锚定 2026-12-09 22:49:36 冻结副本，第七副本 23:03:07 复核见第八节）
 
 **状态：尚未收口。** 本表取自 unit `gopi-gcc16-check`（MainPID 2417852，`ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`）
 **仍在运行时**冻结的四片 `.sum`/`.log` 副本
@@ -250,3 +250,119 @@ python3 /home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/gen-table
   六份 raw 集合与 `frozen-225928` 的 `diff` **全部为 0 行**（`failset-raw-diff-note.txt` 有原文）。
   终止规则：**FAIL 集合的相等性一律用 raw 集合判，不再使用 `failset-frozen-*.txt`**；旧文件保留原样作历史，不引用。
 
+
+## 八、第七个冻结副本（23:03:07，`frozen-230307/`）—— 86 行归类表在最新副本上的复核
+
+冻结时刻 **23:03:11**（源分片 mtime 23:03:09–23:03:10），副本路径
+`$GOPI_TASK_REPORT_PATH/frozen-230307/`，`SHA256SUMS` 四片 `.sum` + 四片 `.log`。
+
+复核原样（`python3 $GOPI_TASK_REPORT_PATH/gen-table.py $GOPI_TASK_REPORT_PATH/frozen-230307`，stderr 空）：
+**`TABLE_ROWS=86 UNMATCHED=0`**，分布 **68 + 5 + 6 + 6 + 1**、UNKNOWN 0；表体 `$GOPI_TASK_REPORT_PATH/table-230307.md`。
+分片 `SHARD gcc sum_PASS=47499 sum_FAIL=29` / `gcc1 52320 9` / `gcc2 47384 26` / `gcc3 48395 22`；
+表数据行 **86** == `cat frozen-230307/*.sum | grep -c '^FAIL:'` **86**。
+与 22:40:09 / 22:49:36 / 22:52:35 / 22:53:29 / 22:55:29 / 22:59:28 六副本逐条相同（raw FAIL 集合 `diff` = 0 行）。
+
+**行号口径提醒**：下表 `.sum` / `.log` 行号只对 `frozen-230307/` 有效（分片合并后 dg-extract-results.sh
+会重写两份文件，行号全部失效）。
+
+| # | 分片 | `.sum` 行号 | `.sum` 的 FAIL 行 | 归类 | `.log` 证据（该 FAIL 行前 8 行窗口内第一条判定证据，附 `.log` 行号） |
+|---|---|---|---|---|---|
+| 1 | gcc | 30870 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg1 == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 2 | gcc | 30871 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg2 == 2` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 3 | gcc | 30872 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg3 == 3` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 4 | gcc | 30873 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg4 == 4` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 5 | gcc | 30874 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg5 == 5` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 6 | gcc | 30875 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg6 == 6` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 7 | gcc | 30876 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 arg7 == 30` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 8 | gcc | 30878 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg1 == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 9 | gcc | 30879 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg2 == 2` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 10 | gcc | 30880 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg3 == 3` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 11 | gcc | 30881 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg4 == 4` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 12 | gcc | 30882 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg5 == 5` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 13 | gcc | 30883 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg6 == 6` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 14 | gcc | 30884 | `FAIL: gcc.dg/guality/pr36728-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 18 arg7 == 30` | guality-optimized-out | `<optimized out> != 1`（`.log`:91769） |
+| 15 | gcc | 31181 | `FAIL: gcc.dg/guality/pr36728-4.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 14 y == 2` | guality-value-mismatch | `4194368 != 2`（`.log`:94632） |
+| 16 | gcc | 31190 | `FAIL: gcc.dg/guality/pr36728-4.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 16 y == 2` | guality-value-mismatch | `4194368 != 2`（`.log`:94632） |
+| 17 | gcc | 31921 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 21 a.i == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100172） |
+| 18 | gcc | 31922 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 21 a.j == 14` | guality-optimized-out | `<optimized out> != 14`（`.log`:100182） |
+| 19 | gcc | 31923 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 32 a[0] == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100192） |
+| 20 | gcc | 31924 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 32 a[1] == 14` | guality-optimized-out | `<optimized out> != 14`（`.log`:100202） |
+| 21 | gcc | 31925 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 43 a.i == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100212） |
+| 22 | gcc | 31926 | `FAIL: gcc.dg/guality/sra-1.c  -Og -DPREVENT_OPTIMIZATION  line 43 a.j == 14` | guality-optimized-out | `<optimized out> != 14`（`.log`:100222） |
+| 23 | gcc | 31937 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 21 a.i == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 24 | gcc | 31938 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 21 a.j == 14` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 25 | gcc | 31939 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 32 a[0] == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 26 | gcc | 31940 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 32 a[1] == 14` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 27 | gcc | 31941 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 43 a.i == 4` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 28 | gcc | 31942 | `FAIL: gcc.dg/guality/sra-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 43 a.j == 14` | guality-optimized-out | `<optimized out> != 4`（`.log`:100308） |
+| 29 | gcc | 34144 | `FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedded_url` | doc-url-versioned | `FAILED ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/sarif-output/bad-pragma.py::test_messages_have_embedded_urls`（`.log`:107570） |
+| 30 | gcc1 | 33362 | `FAIL: gcc.dg/guality/pr43051-1.c   -O3 -fomit-frame-pointer -funroll-loops -fpeel-loops -ftracer -finline-functions  -DPREVENT_OPTIMIZATION  line 34 c == &a[0]` | guality-optimized-out | `<optimized out> != (struct S *) 0x404060 <a>`（`.log`:107532） |
+| 31 | gcc1 | 33365 | `FAIL: gcc.dg/guality/pr43051-1.c   -O3 -fomit-frame-pointer -funroll-loops -fpeel-loops -ftracer -finline-functions  -DPREVENT_OPTIMIZATION  line 39 c == &a[0]` | guality-optimized-out | `<optimized out> != (struct S *) 0x404060 <a>`（`.log`:107532） |
+| 32 | gcc1 | 34060 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:17 s1.f == 5.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 33 | gcc1 | 34061 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:17 s1.g == 6.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 34 | gcc1 | 34062 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:17 s2.f == 0.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 35 | gcc1 | 34064 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:20 s1.f == 5.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 36 | gcc1 | 34065 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:20 s1.g == 6.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 37 | gcc1 | 34066 | `FAIL: gcc.dg/guality/pr59776.c  -Og -DPREVENT_OPTIMIZATION  line pr59776.c:20 s2.f == 5.0` | guality-optimized-out | `<optimized out> != 5`（`.log`:112754） |
+| 38 | gcc1 | 34284 | `FAIL: gcc.dg/guality/vla-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 17 sizeof (a) == 6` | guality-value-mismatch | `0 != 6`（`.log`:114475） |
+| 39 | gcc2 | 29398 | `FAIL: gcc.dg/guality/loop-1.c   -O2  -DPREVENT_OPTIMIZATION  line 20 i == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:97279） |
+| 40 | gcc2 | 29402 | `FAIL: gcc.dg/guality/loop-1.c   -O3 -fomit-frame-pointer -funroll-loops -fpeel-loops -ftracer -finline-functions  -DPREVENT_OPTIMIZATION  line 20 i == 1` | guality-value-mismatch | `0 != 1`（`.log`:97305） |
+| 41 | gcc2 | 29406 | `FAIL: gcc.dg/guality/loop-1.c   -O3 -g  -DPREVENT_OPTIMIZATION  line 20 i == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:97336） |
+| 42 | gcc2 | 29418 | `FAIL: gcc.dg/guality/loop-1.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 20 i == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:97424） |
+| 43 | gcc2 | 29422 | `FAIL: gcc.dg/guality/loop-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 20 i == 1` | guality-optimized-out | `<optimized out> != 1`（`.log`:97450） |
+| 44 | gcc2 | 29465 | `FAIL: gcc.dg/guality/pr54519-6.c   -Os  -DPREVENT_OPTIMIZATION  line 11 x == 2` | guality-optimized-out | `<optimized out> != 2`（`.log`:97700） |
+| 45 | gcc2 | 29526 | `FAIL: gcc.dg/guality/pr54693-2.c   -O2  -DPREVENT_OPTIMIZATION  line 21 x == 10 - i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98114） |
+| 46 | gcc2 | 29532 | `FAIL: gcc.dg/guality/pr54693-2.c   -O3 -fomit-frame-pointer -funroll-loops -fpeel-loops -ftracer -finline-functions  -DPREVENT_OPTIMIZATION  line 21 x == 10 - i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98158） |
+| 47 | gcc2 | 29538 | `FAIL: gcc.dg/guality/pr54693-2.c   -O3 -g  -DPREVENT_OPTIMIZATION  line 21 x == 10 - i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98202） |
+| 48 | gcc2 | 29556 | `FAIL: gcc.dg/guality/pr54693-2.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 21 x == 10 - i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98337） |
+| 49 | gcc2 | 29562 | `FAIL: gcc.dg/guality/pr54693-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 21 x == 10 - i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98382） |
+| 50 | gcc2 | 29563 | `FAIL: gcc.dg/guality/pr54693-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 21 y == 20 - 2 * i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98382） |
+| 51 | gcc2 | 29564 | `FAIL: gcc.dg/guality/pr54693-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 21 z == 30 - 3 * i` | guality-optimized-out | `<optimized out> != 10`（`.log`:98382） |
+| 52 | gcc2 | 29943 | `FAIL: gcc.dg/guality/pr56154-1.c  -Og -DPREVENT_OPTIMIZATION  line pr56154-1.c:20 x.a == 6` | guality-value-mismatch | `4 != 6`（`.log`:101873） |
+| 53 | gcc2 | 32666 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c -fplugin=./crash_test_plugin.so  dg-regexp 13 not found: "during GIMPLE pass: crash_test"` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice.c:11: confused by earlier errors, bailing out`（`.log`:109778） |
+| 54 | gcc2 | 32667 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c -fplugin=./crash_test_plugin.so (test for excess errors)` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice.c:11: confused by earlier errors, bailing out`（`.log`:109778） |
+| 55 | gcc2 | 32668 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c -fplugin=./crash_test_plugin.so  (test .sarif output for UTF-8-encoded parseable JSON)` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice.c:11: confused by earlier errors, bailing out`（`.log`:109778） |
+| 56 | gcc2 | 32669 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c crash-test-nested-ice-sarif.py::test_execution_faile` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice-sarif.py::test_execution_failed`（`.log`:109797） |
+| 57 | gcc2 | 32670 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c crash-test-nested-ice-sarif.py::test_notificatio` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice-sarif.py::test_execution_failed`（`.log`:109797） |
+| 58 | gcc2 | 32671 | `FAIL: gcc.dg/plugin/crash-test-nested-ice.c crash-test-nested-ice-html.py::test_result` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-ice-html.py::test_results`（`.log`:109813） |
+| 59 | gcc2 | 32674 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c -fplugin=./crash_test_plugin.so  dg-regexp 13 not found: "during GIMPLE pass: crash_test"` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null.c:11: confused by earlier errors, bailing out`（`.log`:109823） |
+| 60 | gcc2 | 32675 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c -fplugin=./crash_test_plugin.so (test for excess errors)` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null.c:11: confused by earlier errors, bailing out`（`.log`:109823） |
+| 61 | gcc2 | 32676 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c -fplugin=./crash_test_plugin.so  (test .sarif output for UTF-8-encoded parseable JSON)` | plugin-ice-suppressed-by-release-build | `/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null.c:11: confused by earlier errors, bailing out`（`.log`:109823） |
+| 62 | gcc2 | 32677 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c crash-test-nested-write-through-null-sarif.py::test_execution_faile` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null-sarif.py::test_notification`（`.log`:109843） |
+| 63 | gcc2 | 32678 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c crash-test-nested-write-through-null-sarif.py::test_notificatio` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null-sarif.py::test_notification`（`.log`:109843） |
+| 64 | gcc2 | 32679 | `FAIL: gcc.dg/plugin/crash-test-nested-write-through-null.c crash-test-nested-write-through-null-html.py::test_result` | artifact-missing-downstream-of-ice-suppression | `ERROR ../../../../gcc-16.2.0/gcc/testsuite/gcc.dg/plugin/crash-test-nested-write-through-null-sarif.py::test_notification`（`.log`:109843） |
+| 65 | gcc3 | 30993 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 20 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:94318） |
+| 66 | gcc3 | 30994 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 20 z == 6` | guality-optimized-out | `<optimized out> != 25`（`.log`:94318） |
+| 67 | gcc3 | 30996 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 23 y == 117` | guality-optimized-out | `<optimized out> != 25`（`.log`:94318） |
+| 68 | gcc3 | 30997 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 23 z == 8` | guality-optimized-out | `<optimized out> != 25`（`.log`:94318） |
+| 69 | gcc3 | 31001 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 20 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:94393） |
+| 70 | gcc3 | 31002 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 20 z == 6` | guality-optimized-out | `<optimized out> != 25`（`.log`:94393） |
+| 71 | gcc3 | 31004 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 23 y == 117` | guality-optimized-out | `<optimized out> != 25`（`.log`:94393） |
+| 72 | gcc3 | 31005 | `FAIL: gcc.dg/guality/pr54519-1.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 23 z == 8` | guality-optimized-out | `<optimized out> != 25`（`.log`:94393） |
+| 73 | gcc3 | 31039 | `FAIL: gcc.dg/guality/pr54519-2.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:94672） |
+| 74 | gcc3 | 31044 | `FAIL: gcc.dg/guality/pr54519-2.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:94711） |
+| 75 | gcc3 | 31097 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 20 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95128） |
+| 76 | gcc3 | 31098 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 20 z == 6` | guality-optimized-out | `<optimized out> != 25`（`.log`:95128） |
+| 77 | gcc3 | 31100 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 23 y == 117` | guality-optimized-out | `<optimized out> != 25`（`.log`:95128） |
+| 78 | gcc3 | 31101 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 23 z == 8` | guality-optimized-out | `<optimized out> != 25`（`.log`:95128） |
+| 79 | gcc3 | 31105 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 20 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95197） |
+| 80 | gcc3 | 31106 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 20 z == 6` | guality-optimized-out | `<optimized out> != 25`（`.log`:95197） |
+| 81 | gcc3 | 31108 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 23 y == 117` | guality-optimized-out | `<optimized out> != 25`（`.log`:95197） |
+| 82 | gcc3 | 31109 | `FAIL: gcc.dg/guality/pr54519-3.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 23 z == 8` | guality-optimized-out | `<optimized out> != 25`（`.log`:95197） |
+| 83 | gcc3 | 31143 | `FAIL: gcc.dg/guality/pr54519-4.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95481） |
+| 84 | gcc3 | 31148 | `FAIL: gcc.dg/guality/pr54519-4.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95516） |
+| 85 | gcc3 | 31183 | `FAIL: gcc.dg/guality/pr54519-5.c   -O2 -flto -fno-use-linker-plugin -flto-partition=none  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95759） |
+| 86 | gcc3 | 31188 | `FAIL: gcc.dg/guality/pr54519-5.c   -O2 -flto -fuse-linker-plugin -fno-fat-lto-objects  -DPREVENT_OPTIMIZATION line 17 y == 25` | guality-optimized-out | `<optimized out> != 25`（`.log`:95794） |
+
+```
+TABLE_ROWS=86 UNMATCHED=0
+CLASS artifact-missing-downstream-of-ice-suppression 6
+CLASS doc-url-versioned                             1
+CLASS guality-optimized-out                         68
+CLASS guality-value-mismatch                        5
+CLASS plugin-ice-suppressed-by-release-build        6
+SHARD gcc   sum_PASS=47499 sum_FAIL=29 log_FAIL=29
+SHARD gcc1  sum_PASS=52320 sum_FAIL=9  log_FAIL=9
+SHARD gcc2  sum_PASS=47384 sum_FAIL=26 log_FAIL=212
+SHARD gcc3  sum_PASS=48395 sum_FAIL=22 log_FAIL=22
+```
