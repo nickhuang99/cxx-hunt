@@ -7,7 +7,7 @@
 
 | 版本 | gcc / g++ DejaGnu | libstdc++ | 关键结论 | 证据 |
 |---|---|---|---|---|
-| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:25:23** 四片求和 **PASS=52703 / FAIL=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引 | 未起跑（`libstdc++.sum` ABSENT） | 旧 `gcc16demo` 目录确已删、旧数字 42178/162837 不再引用；本轮数字仅列实测原始输出，收口后填三数+归类 | 无现存 .sum；本轮原始输出见下节「GCC 16.2.0 本轮实测原始输出」 |
+| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:25:50** 四片求和 **PASS=53535 / FAIL=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引 | 未起跑（`libstdc++.sum` ABSENT） | 旧 `gcc16demo` 目录确已删、旧数字 42178/162837 不再引用；本轮数字仅列实测原始输出，收口后填三数+归类 | 无现存 .sum；本轮原始输出见下节「GCC 16.2.0 本轮实测原始输出」 |
 | 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
 | 14.4.0 | check-gcc-c **已收口**：197990 PASS/91 FAIL/17 XPASS，91 FAIL 全 guality、真实语义回归 0，行号全部实测可引用（80 optimized-out / 11 value-mismatch） | g++ 通道 6146 PASS 未收口；libstdc++ 未跑 | 收口后逐条归类已完成；g++/libstdc++ 待后续任务 | `findings/gcc-14.4.0-dejagnu.md`（收口表）+ `gcc-14.4.0-dejagnu-sum-status.md` |
 | 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
@@ -32,33 +32,38 @@ stdc++	start=pending(chain writes at suite start)	status=queued behind check-gcc
 2026-12-09 22:08:41 SUITE START gcc target=check-gcc-c
 ```
 
-`grep -c` 逐片实测（**本轮最终快照 2026-12-09 22:25:23**；每条命令与原始输出见下文「证据文件」）：
+**本轮取证方式（可永久复算）**：22:25:50 把四片 `.sum` 与 `gcc.log` **原样拷进本 run 的证据目录**
+`…/wrk/frozen-222550/`，表里每个数字都是在**冻结副本**上 `grep -c` 出来的（活分片每秒都在变，
+直接读活文件取不到自洽的三数）。冻结副本的 `sha256` 与 mtime 见下表，任何人可在同一副本上重放：
 
-| 分片 | `grep -c '^PASS:'` | `grep -c '^FAIL:'` | `grep -c '^# of'` | mtime（full-iso） |
-|---|---|---|---|---|
-| `gcc/testsuite/gcc/gcc.sum` | 12926 | 0 | 0 | 2026-12-09 22:25:23.695613193 |
-| `gcc/testsuite/gcc1/gcc.sum` | 13260 | 0 | 0 | 2026-12-09 22:25:23.483610864 |
-| `gcc/testsuite/gcc2/gcc.sum` | 14950 | 0 | 0 | 2026-12-09 22:25:23.411610073 |
-| `gcc/testsuite/gcc3/gcc.sum` | 11561 | 0 | 0 | 2026-12-09 22:25:23.703613280 |
-| **求和** | **52703** | **0** | **0** | 快照时刻 `NOW=2026-12-09 22:25:23` |
+| 分片（冻结副本 `frozen-222550/`） | `grep -c '^PASS:'` | `grep -c '^FAIL:'` | `grep -c '^# of'` | 冻结副本 mtime | sha256 |
+|---|---|---|---|---|---|
+| `gcc.sum`（源 `gcc/testsuite/gcc/gcc.sum`） | 13223 | 0 | 0 | 2026-12-09 22:25:50.623905170 | `68d095c5…7a0e` |
+| `gcc1.sum`（源 `gcc/testsuite/gcc1/gcc.sum`） | 13475 | 0 | 0 | 2026-12-09 22:25:50.631905256 | `6bb50a96…e932` |
+| `gcc2.sum`（源 `gcc/testsuite/gcc2/gcc.sum`） | 15157 | 0 | 0 | 2026-12-09 22:25:50.635905299 | `196dbf9f…e236` |
+| `gcc3.sum`（源 `gcc/testsuite/gcc3/gcc.sum`） | 11680 | 0 | 0 | 2026-12-09 22:25:50.643905385 | `d1ab656a…f792a` |
+| **求和** | **53535** | **0** | **0** | 算术交叉校验：四片之和 `53535` == `cat 四片 \| awk` 的 `SUM_PASS` | — |
 
-（本轮共留六条递进快照，同一口径可交叉复算：22:15:59 求和 20125、22:17:24 求和 25361、
-22:20:47 求和 34385、22:22:28 求和 38870、22:24:15 求和 49372、**22:25:23 求和 52703**。
-所有快照 FAIL 恒为 0、`# of` 恒为 0、`g++`/`libstdc++` 的 `.sum` 恒 ABSENT。）
+（本轮另留七条**活分片**递进快照，用以判时：22:15:59 求和 20125、22:17:24 求和 25361、
+22:20:47 求和 34385、22:22:28 求和 38870、22:24:15 求和 49372、22:25:23 求和 52703、
+22:25:50 求和 53535（= 上表的冻结副本）。所有快照 FAIL 恒为 0、`# of` 恒为 0、
+`g++`/`libstdc++` 的 `.sum` 恒 ABSENT。）
 
 - `# of` 行数为 0 ⇒ `dg-extract-results.sh` 的合并**尚未发生**，**没有 official 汇总可引**。
 - `gcc/testsuite/g++/g++.sum` 与 `x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum` 均
   **ABSENT**（`ls: cannot access …: No such file or directory`）：该两套件还在队列里，未起跑。
-- **分片在翻动，四条分片的 mtime 与快照同一秒**（22:25:23.411–22:25:23.703，`NOW=22:25:23`），
-  即取数当下四个 `runtest` 分片全在写 —— 若单独考 C4（静置 ≥10 s）必然不满足。
+- **分片在翻动**：22:25:23 那次四条分片的 mtime 与快照同一秒（`.411`–`.703`，`NOW=22:25:23`），
+  22:25:50 拷冻结副本时四片 mtime 又前进到同一秒的 `.623`–`.643` —— 四个 `runtest` 分片一直在写，
+  若单独考 C4（静置 ≥10 s）必然不满足。
 - 速率（由上面两条实测快照的差值直接算出，分子分母都在快照表里，可复算）：
   22:20:47→22:22:28 为 34385→38870（+4485 / 101 s ≈ **2664 PASS/min**）；
   22:22:28→22:24:15 为 38870→49372（+10502 / 107 s ≈ **5889 PASS/min**）；
   22:24:15→22:25:23 为 49372→52703（+3331 / 68 s ≈ **2939 PASS/min**）；
-  起跑以来平均 52703 PASS / 1002 s（22:08:41→22:25:23）≈ **3156 PASS/min**。
-  区间速率随分片 flush 节奏抖动（2664–5889），**平均 3156 PASS/min 是与「还要跑多久」匹配的口径**。
+  22:25:23→22:25:50 为 52703→53535（+832 / 27 s ≈ **1849 PASS/min**）；
+  起跑以来平均 53535 PASS / 1029 s（22:08:41→22:25:50）≈ **3125 PASS/min**。
+  区间速率随分片 flush 节奏抖动（1849–5889），**平均 3125 PASS/min 是与「还要跑多久」匹配的口径**。
   按 gcc 整套件约 20–24 万 PASS 推算，gcc 单套件还要 60 分钟以上，三套件收口远在本 session
-  60 分钟预算之外（起跑后 16 分 42 秒才跑到 52703 PASS）。
+  60 分钟预算之外（起跑后 17 分钟才跑到 53535 PASS，不足 14.4.0 实收 197990 的 27%）。
 
 收口闸门（**不带 `ALLOW_PARTIAL`**）实测拒绝，两条入口互证：
 
@@ -109,15 +114,16 @@ TRIAGE_EXIT=3
 | `gcc16-readback.20261209-*.txt` | `tools/gcc16-readback.sh` 五轮调用记录（在跑树恒 exit 3；已收口的 14.4.0 树 exit 0 作双向对照） |
 | `gcc.meta` / `g++.meta` / `stdc++.meta`、`chain.log`、`chain.sh` | 起跑方自己的记账（`.meta` 每套件一行、`chain.log` 起跑方时间线） |
 | `evidence-close2-*.txt` | 22:24:07 的 triage/readback 直调（签名为 `<sum> <logdir>` 的旧调用 → `TOOL_EXIT=2`，已用正确签名重测，见 `evidence-canon-222415.txt`） |
-| **`evidence-canon-final.txt`** | **本轮真正最后一条快照（22:25:23）**：`is-active=active`、`MainPID=2417852`、`ELAPSED=16:41`、四片 PASS 12926/13260/14950/11561 ⇒ `SUM_PASS=52703 SUM_FAIL=0 OFFICIAL=0`、四片 full-iso mtime 与 `NOW=22:25:23`、`gcc.log` 末行、g++/libstdc++ 的 `ls` 失败原文、`TRIAGE_EXIT=3`、`READBACK_EXIT=3` |
+| **`frozen-222550/` + `frozen-222550.txt`** | **本轮取证的锚点**：22:25:50 把四片 `.sum` 与 `gcc.log` 原样冻结（`sha256` 见上表），表里所有数字都是在这份冻结副本上 `grep -c` 得来，可永久重放 |
+| `evidence-canon-final.txt` | 22:25:23 的活分片快照：`is-active=active`、`MainPID=2417852`、`ELAPSED=16:41`、四片 PASS 12926/13260/14950/11561 ⇒ `SUM_PASS=52703 SUM_FAIL=0 OFFICIAL=0`、四片 full-iso mtime 与 `NOW=22:25:23`、`gcc.log` 末行、g++/libstdc++ 的 `ls` 失败原文、`TRIAGE_EXIT=3`、`READBACK_EXIT=3` |
 | `evidence-canon-222415.txt` | 22:24:15 读回现场（同一 9 段结构）（9 段，每条数字的唯一出处）：`systemctl --user show`+`ps`（MainPID/起跑时刻/ELAPSED=15:33）、四片 `grep -c` 与 `awk` 求和、四片 full-iso mtime 与 `NOW`、`^Test run by` 计数与 `*.sum.sep` 缺失、g++/libstdc++ 的 `ls` 失败原文、`gcc16-readback.sh` exit 3、`sum-fail-triage.sh` exit 3、`gcc.log` 末行原文 |
-| `evidence-221724.txt` / `evidence-final.txt` / `evidence-final-222353.txt` / `evidence-close.txt`、`shard-sample-221559.txt`、`rate.txt` | 手工分片采样与递进复验快照（22:15:59 / 22:17:24 / 22:20:47 / 22:22:28 / 22:23:53 / 22:24:15 / 22:25:23）及速率换算 |
+| `evidence-221724.txt` / `evidence-final.txt` / `evidence-final-222353.txt` / `evidence-close.txt`、`shard-sample-221559.txt`、`rate.txt` | 手工分片采样与递进复验快照（22:15:59 / 22:17:24 / 22:20:47 / 22:22:28 / 22:23:53 / 22:24:15 / 22:25:23 / 22:25:50）及速率换算 |
 
 22:24:15 快照 `evidence-canon-222415.txt` 原文摘要：`MainPID=2417852`
 `ActiveState=active` `SubState=running` `ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`；
 四片 PASS 11993/12163/14007/11204 ⇒ `SUM_PASS=49372 SUM_FAIL=0 OFFICIAL_LINES=0`；
-最终快照 `evidence-canon-final.txt`（22:25:23）：`is-active=active` `MainPID=2417852` `ELAPSED=16:41`，
-四片 PASS 12926/13260/14950/11561 ⇒ `SUM_PASS=52703 SUM_FAIL=0 OFFICIAL=0`，四片 mtime 与 `NOW` 同秒；
+22:25:23 活分片快照 `evidence-canon-final.txt`：`is-active=active` `MainPID=2417852` `ELAPSED=16:41`，
+四片 PASS 12926/13260/14950/11561 ⇒ `SUM_PASS=52703 SUM_FAIL=0 OFFICIAL=0`；
 `ls: cannot access … g++.sum / libstdc++.sum: No such file or directory`；
 `READBACK_EXIT=3`、`TRIAGE_EXIT=3`。
 
@@ -133,7 +139,7 @@ TRIAGE_EXIT=3
 
 ## 覆盖缺口（诚实）
 
-- **GCC 16.2.0**：旧构建目录（`gcc16demo`）已删，**但 `/mnt/sda1/gccdev/build` 已重建并正在跑本轮全量**；截至 2026-12-09 22:25:23（起跑后 16m42s）三套件**尚未收口**（gcc 套件四片求和 52703 PASS / 0 FAIL、official `# of` 行 0、`gcc.log` 末行不是 `runtest completed`、四片 mtime 与快照同秒），g++/libstdc++ 两套件的 `.sum` 仍 **ABSENT**。故本文件不填任何 PASS/FAIL 总数、不出归类表，只列实测原始输出；读回任务已两次入队 `01a25b2b-f95d-7a04-838b-6f224d052115` / `01a25b2e-ff8d-7099-b85f-3f7309b4fcae`。
+- **GCC 16.2.0**：旧构建目录（`gcc16demo`）已删，**但 `/mnt/sda1/gccdev/build` 已重建并正在跑本轮全量**；截至 2026-12-09 22:25:50（起跑后 17m09s）三套件**尚未收口**（gcc 套件四片求和 53535 PASS / 0 FAIL、official `# of` 行 0、`gcc.log` 末行不是 `runtest completed`、四片 mtime 一直在前进），g++/libstdc++ 两套件的 `.sum` 仍 **ABSENT**。故本文件不填任何 PASS/FAIL 总数、不出归类表，只列实测原始输出；读回任务已两次入队 `01a25b2b-f95d-7a04-838b-6f224d052115` / `01a25b2e-ff8d-7099-b85f-3f7309b4fcae`。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
 - **clang 13.0.1**：全量 14174 条 Failed=0 已收口，但被测是系统的 **MinSizeRel / assertions OFF / 仅 X86 / 无 zlib** 产物，且伪构建树 `-DLLVM_BUILD_TESTS=OFF` → **Clang-Unit gtest 单测 0 条未跑**。assertions 构建需要整棵重编（实测同机 clang22 assertions 14509 s），已拆为后续任务。
 - **clang 20/21**：lit 阻断已解除，已跑子集（Preprocessor 全绿、五目录少数 FAIL 为本机环境）；**全量未跑完**（推算 ~9.6h，Clang-Unit 未跑）。这是有意为之的边界，不是失败。
@@ -145,7 +151,7 @@ TRIAGE_EXIT=3
 - `01a25b2b-f95d`：GCC 16.2.0 三套件（`check-gcc-c` / `check-gcc-c++` / `check-target-libstdc++-v3`）收口后读回 `.sum`、三数取证、逐 FAIL 归类并回填上表 16.2.0 行；起跑方 unit `gopi-gcc16-check` 仍在跑，读回前须等其退出。
 - `01a25b2e-ff8d-7099-b85f-3f7309b4fcae`：同上读回口径的**再次入队**（会话 01a25ab9 的 60 分钟预算内等不到收口，按 epic 要求重新入队；parent 指 `01a25b2b-f95d`）。两个读回任务都在 pending，执行完一个后另一个 supersede。
 - 读回任务第三次入队 `01a25b31-6fe1-7805-bba2-7b1eb39bb727`（22:25，parent 指 `01a25b2e-ff8d`，串行链）。
-- 本 session 的判定：起跑后 16m42s 只跑到 gcc 单片套件的 52703 PASS（平均 3156 PASS/min，gcc 全套件 14.4.0 实测 197990 PASS ⇒ 单套件仍需 60 分钟量级），三套件收口不在 60 分钟预算内 —— 这正是「再次入队」的理由，也是本文件不填总数的理由。
+- 本 session 的判定：起跑后 17m09s 只跑到 gcc 单片套件的 53535 PASS（平均 3125 PASS/min，gcc 全套件 14.4.0 实测 197990 PASS ⇒ 单套件仍需 60 分钟量级），三套件收口不在 60 分钟预算内 —— 这正是「再次入队」的理由，也是本文件不填总数的理由。
 
 （clang 20/21 与 23 的 lit/全量任务已收口，见上表。）
 
