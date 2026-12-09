@@ -7,7 +7,7 @@
 
 | 版本 | gcc / g++ DejaGnu | libstdc++ | 关键结论 | 证据 |
 |---|---|---|---|---|
-| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:49:36**（冻结副本 `frozen-2224936/`，四片 `.sum` + 四片 `.log` + `SHA256SUMS`）四片求和 **PASS=163504 / FAIL=86 / XPASS=19 / UNRESOLVED=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引；86 条 FAIL 逐条归类 **68 guality-optimized-out + 5 guality-value-mismatch + 6 plugin-ICE-suppressed-by-release-build(CHECKING_P=0) + 6 下游产物缺失 + 1 doc-URL 带版本号 + 0 UNKNOWN + 0 真实语义回归**（22:40:09 与 22:49:36 两个冻结副本上 FAIL=86 与六类分布**逐类相同**） | 未起跑（`libstdc++.sum` ABSENT） | 只列实测原始输出与逐条归类，收口后填 official 三数 | 分片 `.sum` 存在（gcc/gcc1/gcc2/gcc3 四片），但无合并后的单份 gcc.sum、无 g++.sum、无 libstdc++.sum；本轮原始输出、冻结副本 sha256 与 86 行归类表见下节「GCC 16.2.0 本轮实测原始输出」与 `findings/gcc-16.2.0-fail-triage-unclosed.md` |
+| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:53:29**（冻结副本 `frozen-225329/`，四片 `.sum` + `SHA256SUMS`）四片求和 **PASS=177444 / FAIL=86 / XPASS=19 / UNRESOLVED=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引；86 条 FAIL 逐条归类 **68 guality-optimized-out + 5 guality-value-mismatch + 6 plugin-ICE-suppressed-by-release-build(CHECKING_P=0) + 6 下游产物缺失 + 1 doc-URL 带版本号 + 0 UNKNOWN + 0 真实语义回归**（22:40:09 / 22:49:36 / 22:52:35 / 22:53:29 四个冻结副本上 FAIL=86 与六类分布**逐类相同**） | 未起跑（`libstdc++.sum` ABSENT） | 只列实测原始输出与逐条归类，收口后填 official 三数 | 分片 `.sum` 存在（gcc/gcc1/gcc2/gcc3 四片），但无合并后的单份 gcc.sum、无 g++.sum、无 libstdc++.sum；本轮原始输出、四个冻结副本的 sha256 与 86 行归类表见下节「GCC 16.2.0 本轮实测原始输出」（最新锚点 22:53:29）与 `findings/gcc-16.2.0-fail-triage-unclosed.md` |
 | 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
 | 14.4.0 | check-gcc-c **已收口**：197990 PASS/91 FAIL/17 XPASS，91 FAIL 全 guality、真实语义回归 0，行号全部实测可引用（80 optimized-out / 11 value-mismatch） | g++ 通道 6146 PASS 未收口；libstdc++ 未跑 | 收口后逐条归类已完成；g++/libstdc++ 待后续任务 | `findings/gcc-14.4.0-dejagnu.md`（收口表）+ `gcc-14.4.0-dejagnu-sum-status.md` |
 | 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
@@ -280,6 +280,54 @@ sha256 原文见证据目录）：
 - 口径（本轮复测，与上一节一致）：四片 `.log` 的 `^FAIL:` = **272**（= 86 + `guality/guality.h` 伪 FAIL 186），
   含 pytest `FAILED` 行 = **273**，`optimized out` 字样 = **428** —— 三者都不能当作 `unexpected failures` 的等价物。
 
+### 22:53:29 第六次读回（本 run 第三次取证，**仍未收口**）
+
+`systemctl --user show gopi-gcc16-check` 在 22:53:29 仍得 `ActiveState=active` `SubState=running`
+`MainPID=2417852` `ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`（`ps -o etime=` 得 `ETIME=45:10`，
+起跑后 44m48s）⇒ 继续走「未收口分支」。锚点更新为 **22:53:29** 的冻结副本 `frozen-225329/`
+（四片 `.sum` + `SHA256SUMS` + `STAMP.txt`）：
+
+| 分片（`frozen-225329/`） | `^PASS:` | `^FAIL:` | `^XPASS:` | `^XFAIL:` | `^UNSUPPORTED:` | `^UNRESOLVED:` | `^# of unexpected failures` |
+|---|---|---|---|---|---|---|---|
+| `gcc.sum` | 43981 | 29 | 1 | 279 | 989 | 0 | 0 |
+| `gcc1.sum` | 46166 | 9 | 0 | 347 | 736 | 0 | 0 |
+| `gcc2.sum` | 43018 | 26 | 18 | 434 | 882 | 0 | 0 |
+| `gcc3.sum` | 44279 | 22 | 0 | 279 | 746 | 0 | 0 |
+| **求和** | **177444** | **86** | **19** | 1339 | 3353 | **0** | **0** |
+
+sha256（原文 `frozen-225329/SHA256SUMS`）：
+
+```
+d52ef24bef327cad413b3bbd8da71d3f95264cdd358bb596073a806e5b216ad1  gcc.sum
+fc419119385dd97e371141c6c79e3869e048493cecc768ca3c58ad9ea6079d6e  gcc1.sum
+5d79ab2e9545b727bee856cd12d18a97dca4404321d132ec3afb306ee7f2ad07  gcc2.sum
+f2570292ceeab642bfa227cae56f422983725b1b9598935eb3b431fcccc77bad  gcc3.sum
+```
+
+- **FAIL 集合四次冻结逐条不变**：`frozen-2224009` → `frozen-2224936` → `frozen-2252` → `frozen-225329`，
+  四次 `cat *.sum | grep '^FAIL:' | sort` 后的 `diff` 行数均为 **0**，稳定在 **86** 行；
+  变的只有 `^PASS:`（138080 → 163504 → 175775 → 177444）—— 分片仍在被 runtest 就地续写。
+- official `# of unexpected failures` 行数仍为 **0** ⇒ **三数一致校验不适用**（不是「0 失败」）：
+  本文件不填 official 三数、不做三数结论，只登记分片级实测与逐条归类。
+- 闸门（**不置 `ALLOW_PARTIAL`**）本轮重跑：
+  - `tools/gcc16-readback.sh /mnt/sda1/gccdev/build $GOPI_TASK_REPORT_PATH/frozen-2252`
+    → **`READBACK_EXIT=3`**；其中 `SUM over main+shards: PASS=175875 FAIL=86`、
+    `official_missing_summary=yes`、`Test_run_by_lines=1`、`g++` 与 `stdc++` 各一行 `state=ABSENT`、
+    末行「至少一套件未收口」（原文 `$GOPI_TASK_REPORT_PATH/readback-2252.txt`）。
+  - `tools/sum-fail-triage.sh` 在冻结副本上逐片调用：`gcc` / `gcc1` / `gcc2` / `gcc3` **四片全 exit 3**，
+    失败判据都是 **C1**（`.log` 末行不是 `runtest completed at <date>`，实得分别是
+    `…/c-c++-common/ubsan/null-11.c:13:11: ru`、`…/ubsan/null-8.c:`、`spawn -ignore SIGHUP …/xgcc …`、`spawn [open ...]`）。
+    原文 `$GOPI_TASK_REPORT_PATH/triage-2252-{gcc,gcc1,gcc2,gcc3}.txt`。
+    C2/C3/C4 未到达（C1 先失败即返回），故本文件不宣称 C2..C4 的结论。
+- 86 条逐条归类的分布与上一节**逐类相同**（`68 + 5 + 6 + 6 + 1`，UNKNOWN 0、真实语义回归 0），
+  表本体仍是 `findings/gcc-16.2.0-fail-triage-unclosed.md`（行号锚定 `frozen-2224936`）；
+  本轮在 `frozen-2252` 上重跑生成器得 `TABLE_ROWS=86 UNMATCHED=0`，与 `frozen-2224936` 的表体
+  **逐行 diff 只差 PASS 统计行**（`$GOPI_TASK_REPORT_PATH/table-2252.md`）。
+- 活分片读取的一次实测反例（写进证据 `live-read-note.txt`）：同一命令
+  `cat gcc/gcc.sum gcc1/gcc.sum gcc2/gcc.sum gcc3/gcc.sum | grep -c '^FAIL:'` 在 22:52:20 得 **86**、
+  22:53:26 得 **115**、22:53:52 又得 **86** —— 活分片被 runtest 就地重写，单次读取会落在半写状态。
+  这正是本文件每个数字都必须在**冻结副本**上取的理由。
+
 ## Clang（源码构建 + 官方二进制）
 
 | 版本 | 全量 check-clang | 关键结论 | 证据 |
@@ -292,14 +340,16 @@ sha256 原文见证据目录）：
 
 ## 覆盖缺口（诚实）
 
-- **GCC 16.2.0**：`/mnt/sda1/gccdev/build` 正在跑本轮全量。
-  截至 2026-12-09 **22:49:36**（冻结副本 `frozen-2224936/`，起跑后 40m55s）三套件**尚未收口**：
-  gcc 套件四片求和 **163504 PASS / 86 FAIL / 19 XPASS / 0 UNRESOLVED**、official `# of` 行 **0**（合并未发生）、
-  `gcc.log` 末行不是 `runtest completed`；`g++` 与 `libstdc++` 两套件的 `.sum` 仍 **ABSENT**（readback 两行 `state=ABSENT`）。
+- **GCC 16.2.0**：构建树 `/mnt/sda1/gccdev/build` 存在并在跑本轮全量（**不是**已删目录；旧 `gcc16demo` 路径
+  与它的 42178/162837 一律不引用）。截至 2026-12-09 **22:53:29**（冻结副本 `frozen-225329/`，起跑后 44m48s）
+  三套件**尚未收口**：
+  gcc 套件四片求和 **177444 PASS / 86 FAIL / 19 XPASS / 0 UNRESOLVED / 1339 XFAIL / 3353 UNSUPPORTED**、
+  official `# of unexpected failures` 行 **0**（合并未发生）、四片 `.log` 末行都不是 `runtest completed`
+  （闸门 C1 在四片上全部失败）；`g++` 与 `libstdc++` 两套件的 `.sum` 仍 **ABSENT**（readback 两行 `state=ABSENT`）。
   故本文件**不填 official 三数、不做三数一致性结论**，
   只列分片级实测与逐条归类（86 = 68 guality-optimized-out + 5 guality-value-mismatch + 6 ICE-suppressed-by-release-build +
-  6 其下游产物缺失 + 1 doc-URL 带版本号，UNKNOWN 0、真实语义回归 0）；
-  读回任务已**第六次**入队 **`01a25b48-a6e0-783e-8fc5-212ff6a0447e`**（parent 指第五次那份）。
+  6 其下游产物缺失 + 1 doc-URL 带版本号，UNKNOWN 0、真实语义回归 0；该分布已在四个冻结副本上逐条相同）；
+  读回任务已**第七次**入队 **`01a25b4b-6867-7e49-abef-0a3bfe954956`**（parent 指第六次那份）。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
 - **clang 13.0.1**：全量 14174 条 Failed=0 已收口，但被测是系统的 **MinSizeRel / assertions OFF / 仅 X86 / 无 zlib** 产物，且伪构建树 `-DLLVM_BUILD_TESTS=OFF` → **Clang-Unit gtest 单测 0 条未跑**。assertions 构建需要整棵重编（实测同机 clang22 assertions 14509 s），已拆为后续任务。
 - **clang 20/21**：lit 阻断已解除，已跑子集（Preprocessor 全绿、五目录少数 FAIL 为本机环境）；**全量未跑完**（推算 ~9.6h，Clang-Unit 未跑）。这是有意为之的边界，不是失败。
@@ -308,23 +358,26 @@ sha256 原文见证据目录）：
 ## 在飞的收尾任务（完成时更新此表）
 
 - `01a25620-e49c` → `ff2b`：GCC14.4 g++/libstdc++ 收口后逐条归类，串行链（g++ .sum 6146 PASS 未收口）。
-- **`01a25b48-a6e0-783e-8fc5-212ff6a0447e`**：GCC 16.2.0 三套件（`check-gcc-c` / `check-gcc-c++` /
+- **`01a25b4b-6867-7e49-abef-0a3bfe954956`**：GCC 16.2.0 三套件（`check-gcc-c` / `check-gcc-c++` /
   `check-target-libstdc++-v3`）收口后读回 `.sum`、official 三数一致校验、逐 FAIL 归类并回填上表 16.2.0 行
-  （22:52 **第六次入队**，`status: pending`，parent 指第五次那份
-  `01a25b45-4ef3-71a7-b70d-15db349b8fa3`；briefing 已写进 22:49:36 冻结副本 `frozen-2224936/` 的数字、
+  （22:53 **第七次入队**，`status: pending`，parent 指第六次那份
+  `01a25b48-a6e0-783e-8fc5-212ff6a0447e`；briefing 已写进 22:52:35 冻结副本 `frozen-2252/` 的数字、
   86 行归类表分布与两个非 guality 根因的直调复现结论）。
-  起跑方 unit `gopi-gcc16-check` 仍在跑（22:49:36 实测 `active/running`），读回前须等其退出。
-- 同一读回口径的前五次入队：`01a25b2b-f95d-7a04-838b-6f224d052115` 是本 run 自身（前三次入队的链首）；
+  起跑方 unit `gopi-gcc16-check` 仍在跑（22:53:29 实测 `active/running`、`ETIME=45:10`），读回前须等其退出。
+- 同一读回口径的前六次入队：`01a25b2b-f95d-7a04-838b-6f224d052115` 是本 run 自身（前三次入队的链首）；
   `01a25b2e-ff8d-7099-b85f-3f7309b4fcae` 与 `01a25b31-6fe1-7805-bba2-7b1eb39bb727` 实测 `gopi task show` 为
   **`status: cancelled`**（已是终态，无需再 supersede）；`01a25b3d-3f9c-74f6-9d78-3cd24d3487f9` 在 22:46 实测
   **`status: pending`**，`01a25b45-4ef3-…` 在 22:52 实测 **`status: pending`**，两者均被本 run 新提交的
-  `01a25b48-a6e0-…` 排在后面（parent 链：`01a25b3d` → `01a25b45` → `01a25b48`），先执行到哪份都行。
+  `01a25b48-a6e0-…`（22:53 实测 `status: pending`）都排在后面
+  （parent 链：`01a25b3d` → `01a25b45` → `01a25b48` → `01a25b4b`），先执行到哪份都行。
 
-**本 run 的判定（实测，非估计）**：22:36:19 / 22:45:24 / 22:49:36 三次单位状态查询均为 `active` / `running` /
-`MainPID=2417852`（起跑 22:08:41）；两个冻结副本上 **FAIL 恒为 86**而 PASS 从 138080（22:40:09）涨到 163504（22:49:36）
-—— PASS 的差异只证明分片仍在写。本文件一律引用最新冻结副本 `frozen-2224936/`（22:49:36）的数字，
-**不把两个时刻的 PASS 拼在一起**。
-三套件收口不在本 session 60 分钟预算内，这正是「再次入队」的理由，也是本文件不填 official 三数的理由。
+**本 run 的判定（实测，非估计）**：22:36:19 / 22:45:24 / 22:49:36 / 22:53:29 四次单位状态查询均为
+`active` / `running` / `MainPID=2417852`（起跑 22:08:41，`ETIME` 从 27:38 到 45:10）；
+四个冻结副本上 **FAIL 集合逐条不变（86 行，两两 `diff` 均为 0）**，只有 `^PASS:` 在涨
+（138080 → 163504 → 175775 → 177444）—— PASS 的差异只证明分片仍在被续写。
+本文件一律引用**最新**冻结副本 `frozen-225329/`（22:53:29）的数字，**不把两个时刻的 PASS 拼在一起**。
+三套件（gcc → g++ → libstdc++ 串行）在 2026-12-09 22:53 仍未跑完第一个套件，
+其收口不在本 session 60 分钟预算内 —— 这正是第七次入队的理由，也是本文件不填 official 三数的理由。
 
 ## 复算入口
 
