@@ -7,7 +7,7 @@
 
 | 版本 | gcc / g++ DejaGnu | libstdc++ | 关键结论 | 证据 |
 |---|---|---|---|---|
-| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:25:50** 四片求和 **PASS=53535 / FAIL=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引 | 未起跑（`libstdc++.sum` ABSENT） | 旧 `gcc16demo` 目录确已删、旧数字 42178/162837 不再引用；本轮数字仅列实测原始输出，收口后填三数+归类 | 无现存 .sum；本轮原始输出见下节「GCC 16.2.0 本轮实测原始输出」 |
+| 16.2.0 | **已重建并可跑，本轮全量在飞、尚未收口**：systemd 瞬态 unit `gopi-gcc16-check`（MainPID 2417852）自 2026-12-09 22:08:41 串行跑三套件；check-gcc-c 至 **22:25:50** 四片求和 **PASS=53535 / FAIL=0**，official `# of` 行数 **0**（合并没有发生）⇒ 无 official 三数可引 | 未起跑（`libstdc++.sum` ABSENT） | 旧 `gcc16demo` 目录确已删、旧数字 42178/162837 不再引用；本轮数字仅列实测原始输出，收口后填三数+归类 | 分片 `.sum` 存在（gcc/gcc1/gcc2/gcc3 四片），但无合并后的单份 gcc.sum、无 g++.sum、无 libstdc++.sum；本轮原始输出与冻结副本见下节「GCC 16.2.0 本轮实测原始输出」 |
 | 15.3.0 | gcc.sum 209377 PASS/86 FAIL；g++.sum 243589 PASS/1 FAIL | 20153 PASS/4 FAIL/4 UNRESOLVED | 91 个 FAIL 全为 guality `<optimized out>` 环境性，串行重跑 YPASS；非语义回归 | `findings/gcc-15.3.0-dejagnu.md` |
 | 14.4.0 | check-gcc-c **已收口**：197990 PASS/91 FAIL/17 XPASS，91 FAIL 全 guality、真实语义回归 0，行号全部实测可引用（80 optimized-out / 11 value-mismatch） | g++ 通道 6146 PASS 未收口；libstdc++ 未跑 | 收口后逐条归类已完成；g++/libstdc++ 待后续任务 | `findings/gcc-14.4.0-dejagnu.md`（收口表）+ `gcc-14.4.0-dejagnu-sum-status.md` |
 | 11.4.0（系统） | 未跑全量（仅作为对照 compilers） | 未跑 | — | — |
@@ -41,7 +41,7 @@ stdc++	start=pending(chain writes at suite start)	status=queued behind check-gcc
 | `gcc.sum`（源 `gcc/testsuite/gcc/gcc.sum`） | 13223 | 0 | 0 | 2026-12-09 22:25:50.623905170 | `68d095c5…7a0e` |
 | `gcc1.sum`（源 `gcc/testsuite/gcc1/gcc.sum`） | 13475 | 0 | 0 | 2026-12-09 22:25:50.631905256 | `6bb50a96…e932` |
 | `gcc2.sum`（源 `gcc/testsuite/gcc2/gcc.sum`） | 15157 | 0 | 0 | 2026-12-09 22:25:50.635905299 | `196dbf9f…e236` |
-| `gcc3.sum`（源 `gcc/testsuite/gcc3/gcc.sum`） | 11680 | 0 | 0 | 2026-12-09 22:25:50.643905385 | `d1ab656a…f792a` |
+| `gcc3.sum`（源 `gcc/testsuite/gcc3/gcc.sum`） | 11680 | 0 | 0 | 2026-12-09 22:25:50.643905385 | `d1ab656a…792a` |
 | **求和** | **53535** | **0** | **0** | 算术交叉校验：四片之和 `53535` == `cat 四片 \| awk` 的 `SUM_PASS` | — |
 
 （本轮另留七条**活分片**递进快照，用以判时：22:15:59 求和 20125、22:17:24 求和 25361、
