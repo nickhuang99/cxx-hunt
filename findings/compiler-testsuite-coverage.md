@@ -175,8 +175,9 @@ TRIAGE_EXIT=3
   打印断点回显与重试行，同一变量多次出现，按行数计数必然高估；且同一 test+options 在 `.log` 里可重复出现
   （`pr36728-2.c -O2 -flto…` 出现 14 次）。只有「按 `.sum` 的 FAIL 行定位、再回 `.log` 取窗口证据」的口径与
   `grep -c '^FAIL:'` 对得上（`.log` 内 `^FAIL: gcc.dg/guality` 四片合计也是 **73**）。
-- 逐条 73 行归类表（每行带分片、`.sum` 原文、类别、`.log` 证据行）落在本 run 证据目录 `fail-table.md`，
-  生成脚本 `mktable.awk` / `cls3.awk` 同目录；统计原文 `classify-summary.txt`。
+- 逐条 73 行归类表（每行带分片、`.sum` 原文、类别、`.log` 证据行）已随本文件一起入库：
+  `findings/gcc-16.2.0-fail-triage-unclosed.md`（105 行，commit `9dc1d74`）；生成脚本 `mktable.awk` / `cls3.awk`
+  与统计原文 `classify-summary.txt` 在证据目录，可对 `frozen-223639/` 原样重放。
 
 `READBACK_EXIT=3` 的原始输出、`triage` 输出、`SHA256SUMS`、`fail-table.md`、`classify-summary.txt`、
 `frozen-223639/` 全在 `/home/nick/.gopi/sessions/01a25b2b-f95d-7a04-838b-6f224d052115/`。
