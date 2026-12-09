@@ -105,11 +105,12 @@ FAIL: gcc.dg/sarif-output/bad-pragma.c bad-pragma.py::test_messages_have_embedde
 
 **口径坑（已踩过，别再踩）**：
 
-1. 直接 `grep -c 'optimized out'` 四片合计 **428**，比真实 FAIL 数高 5 倍 —— guality 用例在 `.log` 里既打印断点回显
-   （`foo (arg1=1, arg2=2, …)`）又打印重试行。
-2. `.log` 里还有 `guality/guality.h` 的**伪** `^FAIL` 行（如 `FAIL: guality/guality.h: c is -1, not 4210880`，
-   `gcc2.log` 一片就有 198 条）—— 朴素 `grep -c '^FAIL'` 会把 86 推到 259。
-   **只有锚定 `^FAIL: gcc.dg/<用例路径>` + 8 行窗口**才能与 `.sum` 精确对齐。
+1. 直接 `grep -c 'optimized out'` 四片 `.log` 合计 **428**（≈ 真实 FAIL 数 86 的 5 倍）—— guality 用例在 `.log` 里既打印
+   断点回显（`foo (arg1=1, arg2=2, …)`）又打印重试行，两处都含这个词。
+2. `.log` 里还有 `guality/guality.h` 的**伪** `^FAIL:` 行（如 `FAIL: guality/guality.h: c is -1, not 4210880`）：
+   四片 `.log` 的 `^FAIL:` 合计 **272** = `.sum` 的 86 + 这 186 条伪 FAIL（186 条全在 `gcc2.log`）；
+   若去掉冒号用 `grep -c '^FAIL'` 还会计入 pytest 汇总的 `FAILED …::test_…` 行，得 **273**。
+   **只有锚定 `^FAIL: gcc.dg/<用例路径>` + 8 行窗口**才能与 `.sum` 的 86 / 73 精确对齐。
 3. `.sum` 会把长测试名截断：`.sum` 里是 `bad-pragma.py::test_messages_have_embedded_url`，
    `.log` 里是 `bad-pragma.py::test_messages_have_embedded_urls`（少了尾字母 `s`）。所以「`.sum` 行是 `.log` 行的前缀」
    是唯一可靠的对齐方式（本篇 `gen-table.py` 就是这么做的，86 条 `UNMATCHED=0`）。

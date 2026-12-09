@@ -243,9 +243,10 @@ TRIAGE_EXIT=3
 
 - 逐条 86 行归类表（每行带分片、`.sum` 行号与原文、类别、`.log` 证据行及行号）入库为
   **`findings/gcc-16.2.0-fail-triage-unclosed.md`**（219 行），可对 `frozen-2224009/` 原样重放。
-- 口径坑（本轮再次实测确认）：`grep -c 'optimized out'` 四片合计 **428**，比真实 FAIL 数高 5 倍（断点回显 + 重试行）；
-  `.log` 里还有 `guality/guality.h` 的**伪** `^FAIL` 行（`gcc2.log` 一片就 198 条），朴素 `grep -c '^FAIL'` 会把 86 推到 **259**。
-  只有锚定 `^FAIL: gcc.dg/<用例路径>` + 8 行窗口才能与 `.sum` 精确对齐。
+- 口径坑（本轮在四片 `.log` 上实测）：`grep -c 'optimized out'` 合计 **428**（≈ 真实 FAIL 数 86 的 5 倍，断点回显与重试行都含这个词）；
+  四片 `.log` 的 `^FAIL:` 合计 **272** = `.sum` 的 86 + `guality/guality.h` 的**伪** FAIL 行 **186**（全在 `gcc2.log`），
+  再算上 pytest 汇总的 `FAILED …::test_…` 行则 `^FAIL` 得 **273**。只有锚定 `^FAIL: gcc.dg/<用例路径>` + 8 行窗口
+  才能与 `.sum` 的 86 / 73 精确对齐。
 
 ## Clang（源码构建 + 官方二进制）
 
