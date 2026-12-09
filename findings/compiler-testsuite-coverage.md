@@ -524,7 +524,7 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
   故本文件**不填 official 三数、不做三数一致性结论**，
   只列分片级实测与逐条归类（86 = 68 guality-optimized-out + 5 guality-value-mismatch + 6 ICE-suppressed-by-release-build +
   6 其下游产物缺失 + 1 doc-URL 带版本号，UNKNOWN 0、真实语义回归 0；该分布已在**七个**冻结副本上逐条相同）；
-  读回任务已**第十次**入队 **`01a25b55-0fe2-73cb-9ea3-8ab926375b7f`**（`status=pending`，本 run 提交，无 parent 链）。
+  读回任务本 run **第十次**入队 **`01a25b55-0fe2-73cb-9ea3-8ab926375b7f`**，提交 4 秒后即被操作员**`status=cancelled`**（23:03:55，transition 原文：`收口读回轮询循环止损:同上,第10次入队重复任务。全量三套还要数小时,收口改由unit退出后人工一次性完成。`）⇒ **轮询链到此终止，本文件不再入队新读回任务**；收口改由 unit `gopi-gcc16-check` 退出后**人工一次性**完成（判据与命令见下节「23:03:07 第十次读回」）。
 - **GCC 14.4.0**：三套件长跑未收口（预估还需数小时），g++/libstdc++ 通道未跑。
 - **clang 13.0.1**：全量 14174 条 Failed=0 已收口，但被测是系统的 **MinSizeRel / assertions OFF / 仅 X86 / 无 zlib** 产物，且伪构建树 `-DLLVM_BUILD_TESTS=OFF` → **Clang-Unit gtest 单测 0 条未跑**。assertions 构建需要整棵重编（实测同机 clang22 assertions 14509 s），已拆为后续任务。
 - **clang 20/21**：lit 阻断已解除，已跑子集（Preprocessor 全绿、五目录少数 FAIL 为本机环境）；**全量未跑完**（推算 ~9.6h，Clang-Unit 未跑）。这是有意为之的边界，不是失败。
@@ -533,15 +533,20 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
 ## 在飞的收尾任务（完成时更新此表）
 
 - `01a25620-e49c` → `ff2b`：GCC14.4 g++/libstdc++ 收口后逐条归类，串行链（g++ .sum 6146 PASS 未收口）。
-- **`01a25b55-0fe2-73cb-9ea3-8ab926375b7f`**：GCC 16.2.0 三套件（`check-gcc-c` / `check-gcc-c++` /
-  `check-target-libstdc++-v3`）收口后读回 `.sum`、official 三数一致校验、逐 FAIL 归类并回填上表 16.2.0 行
-  （23:03 **第十次入队**，`task_submit` 返回 `status=pending`，tags=`gcc,testsuite,readback,unclosed`，
-  是本 run 的首次提交故**无 parent**、立即可认领；briefing 已写进 23:03:07 冻结副本 `frozen-230307/` 的
-  四片求和数字、86 行归类表分布、两个非 guality 根因的直调复现结论，并写明收口分支与未收口分支各要做什么
-  —— 含「FAIL 集合只用 raw 集合判、不用 81 列截断的 `failset-frozen-*.txt`」这一终止规则）。
-  本 run 即第九次入队的那份 `01a25b52-9136-7a64-83c9-a240ac052f5d` 的执行者，故已把它从在飞表删除。
-  起跑方 unit `gopi-gcc16-check` 仍在跑（23:02:51 实测 `active/running`、`MainPID=2417852`、
-  `ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`），读回前须等其退出。
+- **无人值守的读回轮询已由操作员终止**：本 run 第十次入队 `01a25b55-0fe2-73cb-9ea3-8ab926375b7f`
+  （23:03:51 提交），4 秒后（23:03:55）被 `run:84e3daea-34bc-4246-bcb0-53e691978864` 置 **`status=cancelled`**，
+  reason 原文：`收口读回轮询循环止损:同上,第10次入队重复任务。全量三套还要数小时,收口改由unit退出后人工一次性完成。`
+  ⇒ 该行已是终态、**不会被执行**；本 run 不再入队新的读回任务（与操作员决定相反地续链即违规）。
+- **收口方式（现约定）**：等 unit `gopi-gcc16-check` 退出后**人工一次性**执行 —— 命令与判据已固化在
+  `findings/gcc-16.2.0-fail-triage-unclosed.md` 第六/七/八节与本文「23:03:07 第十次读回」一节里，可直接重放：
+  `tools/gcc16-readback.sh /mnt/sda1/gccdev/build`（收口后应得 exit 0）+ 官方三数校验 + `gen-table.py` 归类。
+  起跑方 unit 至今仍在跑（23:02:51 与 23:04:41 两次实测 `active/running`、`MainPID=2417852`、
+  `ExecMainStartTimestamp=Wed 2026-12-09 22:08:41 CST`）。
+- 已完成/已终止的历史入队（全部实测状态，只作审计）：`01a25b52-9136-7a64-83c9-a240ac052f5d`（第九次）是本 run
+  自身正要执行的那份，已从在飞表删除；`01a25b4e-29e2-7f21-ba39-345e1de0a640`（第八次）、
+  `01a25b4b-6867-7e49-abef-0a3bfe954956`、`01a25b48-a6e0-…`、`01a25b45-4ef3-…`、`01a25b3d-3f9c-74f6-9d78-3cd24d3487f9`
+  均为前几轮的入队号；`01a25b2e-ff8d-7099-b85f-3f7309b4fcae` 与 `01a25b31-6fe1-7805-bba2-7b1eb39bb727` 实测
+  `status: cancelled`。**自此本表不再新增读回轮询行。**
 - 同一读回口径的前七次入队：`01a25b2b-f95d-7a04-838b-6f224d052115` 是本 run 自身（前三次入队的链首）；
   `01a25b2e-ff8d-7099-b85f-3f7309b4fcae` 与 `01a25b31-6fe1-7805-bba2-7b1eb39bb727` 实测 `gopi task show` 为
   **`status: cancelled`**（已是终态）；`01a25b3d-3f9c-74f6-9d78-3cd24d3487f9` 在 22:46 实测 **`status: pending`**，
@@ -549,7 +554,7 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
   `01a25b4b-6867-7e49-abef-0a3bfe954956` 在 22:53 提交（`status: pending`）
   （parent 链：`01a25b3d` → `01a25b45` → `01a25b48` → `01a25b4b` → `01a25b4e`），先执行到哪份都行。
 
-**本 run 的判定（实测，非估计）**：22:36:19 / 22:45:24 / 22:49:36 / 22:53:29 / 22:55:32 / 23:00:33 / 23:02:51 七次单位状态查询
+**本 run 的判定（实测，非估计）**：22:36:19 / 22:45:24 / 22:49:36 / 22:53:29 / 22:55:32 / 23:00:33 / 23:02:51（+ 收口前复查 23:04:41）八次单位状态查询
 均为 `active` / `running` / `MainPID=2417852`（起跑 2026-12-09 22:08:41，`ETIME` 从 27:38 到 54:10）；
 七个冻结副本上 **raw FAIL 集合逐条不变（86 行，两两 `diff` 均为 0）**，只有 `^PASS:`（与 XFAIL/UNSUPPORTED）在涨
 （138080 → 163504 → 175775 → 177444 → 182028 → 189782 → 195598）—— PASS 的差异只证明分片仍在被续写。
