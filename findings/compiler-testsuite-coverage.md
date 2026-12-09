@@ -453,8 +453,9 @@ ecc440d1174def280e7575a46a4c48e0290529b328be0a3709f66d8f7e7ae510  gcc3.log
 
 ## 覆盖缺口（诚实）
 
-- **GCC 16.2.0**：构建树 `/mnt/sda1/gccdev/build` **存在**并在跑本轮全量（**不是**已删目录；旧 `gcc16demo` 路径
-  与它的 42178/162837 一律不引用）。截至 2026-12-09 **22:59:28**（冻结副本 `frozen-225928/`，起跑后 50m47s）
+- **GCC 16.2.0**：构建树 `/mnt/sda1/gccdev/build` **存在且可读**，本轮全量正在其中跑
+  （23:01:20 实测 `gcc/testsuite/gcc/gcc.sum` 仍在被 runtest 续写；旧 `gcc16demo` 路径与它的
+  42178/162837 一律不引用）。截至 2026-12-09 **22:59:28**（冻结副本 `frozen-225928/`，起跑后 50m47s）
   三套件**尚未收口**：
   gcc 套件四片求和 **189782 PASS / 86 FAIL / 19 XPASS / 0 UNRESOLVED / 1542 XFAIL / 3572 UNSUPPORTED**、
   official `# of unexpected failures` 行 **0**（合并未发生，`grep -c '^# of'` 四片合计 0）、
