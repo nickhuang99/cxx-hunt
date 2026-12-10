@@ -665,4 +665,33 @@ f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （与 §3 �
 
 四个连续快照（12:29:15 → 12:29:43 → 12:30:17）PASS 19211 → 20012 → 21030，
 即 ≈2.4 分钟 +1819 PASS；`FAIL/UNRESOLVED/cannot find -lstdc++` 全程 0，汇总行仍缺。
-**本文件的最终结论不变：环境根因已修复且红→绿已取证；全量重跑未收口，故不报 PASS/FAIL 总数。**
+
+### 8.9 收口前最后一枪（2026-12-10 12:30:43 CST）
+
+run 结束前再取一次，作为交接口径的"关闭时现状"：
+
+```
+$ date '+%H:%M:%S' → 12:30:43
+$ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
+$ grep -c '^PASS:'      $D/g++.sum → 21512
+$ grep -c '^FAIL:'      $D/g++.sum → 0
+$ grep -c '^UNRESOLVED:' $D/g++.sum → 0
+$ grep -c '^XFAIL:'     $D/g++.sum → 382
+$ grep -c '^XPASS:'     $D/g++.sum → 0
+$ grep -c '^ERROR:'     $D/g++.sum → 0
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' $D/g++.sum → 21895（结果行）
+$ grep -c '^# of '      $D/g++.sum → 0        ← 仍无汇总行 ⇒ 仍未收口
+$ grep -c 'cannot find -lstdc++' $D/g++.sum → 0
+$ ls -l $D/g++.sum → 2044897 bytes, Dec 10 12:30
+$ systemctl --user is-active check-gcc-cxx-01a25c5a.service → active
+$ systemctl --user show ... -p NRestarts --value → 0
+$ ls -l .../libstdc++-v3/src/.libs/libstdc++.so.6.0.36 → -rwxr-xr-x 23910728 Dec 5 05:58（实体在位）
+$ ls -l .../src/.libs/libstdc++.so.6 → symlink → libstdc++.so.6.0.36
+```
+
+12:30:17 → 12:30:43 的 26 秒内 PASS 21030 → 21512（+482，≈18.5 PASS/秒，本轮最快窗口），
+`FAIL=0 / UNRESOLVED=0 / cannot find -lstdc++=0` 依旧，汇总行依旧缺失。
+
+**本文件的最终结论不变：环境根因已修复且红→绿已取证；全量重跑未收口（unit `check-gcc-cxx-01a25c5a.service`
+在 12:30:43 仍 active、NRestarts=0、`g++.sum` 无 `# of ` 汇总行），故不报 PASS/FAIL 总数——
+只报 unit 名、起跑时间 2026-12-10 12:09:05 CST、冻结快照路径与上面这些实测瞬时值。**
