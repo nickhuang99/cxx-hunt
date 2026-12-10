@@ -829,6 +829,24 @@ $ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestar
 $ test -e .../src/.libs/libstdc++.so.6.0.36 && sha256sum → f342dcba…deedaf0ff（与 install/lib64 一致，修复仍在位）
 ```
 
+### 9.6 run 收尾提交前的最后一次读数（2026-12-10 12:36:27 CST）
+
+```
+$ date → 2026-12-10 12:36:27 CST
+$ T=/mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+$ grep -c '^PASS:'       $T → 31845
+$ grep -c '^FAIL:'       $T → 0
+$ grep -c '^UNRESOLVED:' $T → 0
+$ grep -c '^XFAIL:'      $T → 405
+$ wc -l < $T             → 32664
+$ grep -c 'cannot find -lstdc++' $T → 0        （grep 无命中，退出码 1）
+$ grep -c '^# of '       $T → 0                ← 仍无汇总行 ⇒ 仍未收口
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
+$ sha256sum .../src/.libs/libstdc++.so.6.0.36 → f342dcba…deedaf0ff（修复仍在位）
+```
+
+`g++.sum` 的真实路径是 `<build>/gcc/testsuite/g++/g++.sum`（不是 `x86_64-pc-linux-gnu/libstdc++-v3/testsuite/`，同目录下根本没有 `g++.sum`——之前的路径写法在 §9.3 已更正，此处再确认一次）。
+
 > 说明：`g++.sum` 在套件跑完前是**移动靶**——本 run 关闭后任何人再读都会得到更大的数。
 > 因此上面这组数字只承担一件事：证明「此刻仍在增长、FAIL 仍为 0、仍无汇总行」。
 > **收口判据只能是** `grep '^# of ' g++.sum` 有输出（§9.4 末「收口只需两条命令」）。
