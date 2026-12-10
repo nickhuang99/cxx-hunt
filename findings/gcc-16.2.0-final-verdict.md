@@ -50,3 +50,16 @@ g++ 的 triage 验证：`official # of unexpected failures 11917` = `recount ^FA
 
 - job 的 `tail -8` 截断了 readback 多套件输出，把 libstdc++ 的 "全绿收口" 误读成"三套全绿"——**多套件报告禁止只看 tail**，必须按套件分段取关键行。
 - readback 脚本对 21MB 的 g++ .sum 跑逐行 triage 超过 2 分钟（bash 前台超时）；应后台 job 跑或直接读已产出的 `/tmp/gcc16-triage.<suite>.txt`。
+
+---
+
+## 收口更新（2026-12-10 14:37 CST）：g++ 套重跑完成，三套语义回归 0
+
+任务 `01a25c5a` 挖到 g++ 红态的**真根因**，纠正了本文件上文"链接路径未加入 -L"的浅层判定：实为搬移构建树时 `libstdc++.so` → `libstdc++.so.6.0.36` 的 **symlink 悬空**（实体只在 install 树），使 `g++.exp` 的 `file exists` 判据为假、不加 `-L`，系统 ld 找不到 -lstdc++。补上实体文件（`cp -p install/lib64/libstdc++.so.6.0.36` 到 src/.libs/，sha256 `f342dcba…deedaf0ff`）后：
+
+- 最小样本红→绿：同用例 3 FAIL/0 PASS → 0 FAIL/6 PASS，`cannot find -lstdc++` 6→0。
+- 全量重跑 unit `check-gcc-cxx-01a25c5a.service` 自 12:09:05 起跑，14:37:21 `runtest completed at` 收口：
+  - **268159 PASS / 1 FAIL / 0 UNRESOLVED / 2373 XFAIL**，`cannot find -lstdc++` = 0。
+  - 唯一 FAIL = `g++.dg/guality/pr55665.C -O2 -flto -fno-use-linker-plugin -flto-partition=none line 23 p == 40`，与 14.4.0 唯一 FAIL **逐字相同**，为 gdb `<optimized out>` 环境性用例，**非语义回归**。
+
+至此 GCC 16.2.0 三套全部收口且真实语义回归 **0**：gcc 224167/89（全环境性）、g++ 268159/1（pr55665 环境性）、libstdc++ 19575/0。上文"g++ 不声称语义回归 0"的保留已由本次重跑兑现。根因链逐字取证见 `findings/gcc16-gpp-suite-lstdcxx-link-failure-root-cause.md`。
