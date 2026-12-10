@@ -18,7 +18,7 @@
 
 ## 逐例判定
 
-### ex05 — GCC accepts-invalid（假阴性，真缺陷）★
+### ex05 — GCC 默认模式接受、pedantic-errors 拒绝；已存在 PR43831（非新 bug）★
 源码 `[&, &i] {}`，cppreference 明注 `// Error: by-reference capture when by-reference is the default`。
 最小用例（去掉其余 OK 行）在 HP 本机实测：`[&, &i]` 单行
 - gcc-11.4.0 rc=0（**接受**）、gcc-16.2.0 rc=0（**接受**）
@@ -28,9 +28,10 @@
 > "If a lambda-capture includes a capture-default that is `&`, no identifier in a simple-capture of that lambda-capture shall be preceded by `&`."
 
 故 `[&, &i]` ill-formed，cppreference 标注对，**GCC 两版均漏诊断 = accepts-invalid**。
-这是本轮最有价值的发现：operator 所说的"不一致是 bug 源头"在此坐实。
-- 尚需做：查 GCC Bugzilla 是否已有该 bug（按 reporter 列表/关键词）；若无，备材料上报。
-- 复算：`g++ -std=c++20 -fsyntax-only` 编 `[&, &i]` 单行。
+这是本轮最有价值的发现：operator 所说的"不一致是 bug 源头"在此坐实（但定性已从"无条件漏诊断"降为"默认模式宽松 + pedantic 可诊断"，见下）。
+- **查重结果（2026-12-11）：就是 GCC PR c++/43831**，2010-04-21 报，用例逐字相同（`struct S2`/`[&, &i]`），Jason Merrill r175211 于 2011-06-20 修复、标 FIXED for 4.7.0（last_change 2021-12-17）。故**不能报新 bug**。
+- **关键纠正（避免过度结论）**：默认模式 GCC 接受，但 `-pedantic-errors` 下 gcc11/gcc16 **正确拒绝（rc=1）**。实测 gcc16: -std=c++20→0, -pedantic→0, -pedantic-errors→1；gcc11 同。故这是"默认宽松、pedantic 报错"的诊断策略/QoI 问题，**不是无条件漏诊断**。PM 独立复现的 11/12/13 rc=0 同理需补 pedantic 对照。是否算 regression（4.7 修复后默认模式又放宽）需确认 4.7 当时的修复是否只在 pedantic 下生效。
+- 复算：`g++ -std=c++20 -fsyntax-only [-pedantic-errors]` 编 `[&, &i]` 单行（见本文命令）。
 
 ### ex12 — gcc-11 与 gcc-16/clang 分歧（可能是 gcc-11 false-negative 已修）
 源码是 cppreference 演示"decltype 操作数非 odr-use，故 x/r 不被捕获"。去掉网页注释的干净版实测：
