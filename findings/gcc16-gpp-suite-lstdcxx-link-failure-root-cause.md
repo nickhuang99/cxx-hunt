@@ -274,18 +274,63 @@ ldflags= -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/.libs  
 | 日志 | `/home/nick/.gopi/sessions/01a25c5a-998d-75ae-80da-dc09f7f60745/full-check-g++.log` |
 | 冻结快照 | 同目录 `frozen-snapshot.txt` |
 
-**实测速率（12:12:47，运行 222 秒）**：
+### 5.1 关于 `-j4` 的一处必须说明的事实
+
+`make check-parallel-g++ -j4` 在本树上**并没有真正并行**。`build/gcc/Makefile` 第 628 行：
+
+```make
+lang_checks_parallelized=
+```
+
+为空，因此 `check-parallel-g++` 走的是 `$(filter-out $(lang_checks_parallelized),$(lang_checks))` 那条**串行**规则（第 4751 行），只有一个 `expect -- runtest.exp --tool g++` 进程（实测 ps：仅 PID 3870178 一个 expect，CPU 15%）。`testsuite/g++1`、`g++2`、`g++3` 三个分片目录是 12-09 23:59 的**旧残留**，不参与本次重跑。
+
+这一点同时解释了两件事：内存占用只有 ~102MB（远离 14GB 上限，不违反「不并行多套件」约束），以及总耗时会是**小时级**而非分钟级。
+
+### 5.2 实测速率（两种口径都记录，不取平均掩蔽趋势）
+
+**累计平均**（自 12:09:05 起跑算）：
+
+| 采样时刻 | 已运行 | PASS | FAIL | 累计平均 |
+|---|---|---|---|---|
+| 12:12:20 | 195s | 8333 | 0 | ≈153840 PASS/hour |
+| 12:12:47 | 222s | 9999 | 0 | ≈162146 PASS/hour ≈ 45.0 PASS/s |
+| 12:15:09 | 364s | 11386 | 0 | ≈112620 PASS/hour ≈ 31.3 PASS/s |
+
+累计平均在**下降**——因为前面跑的是 `c-c++-common/analyzer/*`（每个用例产 96~237 条 PASS 行，行数虚高、单条极快），现在进入 `c-c++-common/asan/*`（每个用例要真执行，慢得多）。
+
+**窗口瞬时速率**（更能外推）：
 
 ```
-PASS=9999  FAIL=0  cannot find -lstdc++=0
-rate ≈ 162146 PASS/hour ≈ 45.0 PASS/s
+窗口 12:13:37 → 12:13:57 (20s)：PASS 10537 → 10797  (+260)
+窗口 12:14:0x → 12:15:0x (60s)：PASS 10835 → 11386  (+551)
+                                结果行 11373 → 11961  (+588) ⇒ 9.8 结果行/秒
+                                ⇒ ≈ 33060 PASS/hour
 ```
 
-（同一次重跑在 12:12:20 即运行 195 秒时的读数是 `PASS=8333 FAIL=0 cannot find=0`、≈153840 PASS/hour，两次读数一并在案以显示增长趋势。）
+同刻：`FAIL=0`、`UNRESOLVED=0`、`cannot find -lstdc++` 在 `g++.sum` 与 `g++.log` 中均为 **0** 次。
 
-对照红态同一时段量级：红态全程 11917 FAIL 且 12751 次 `cannot find -lstdc++`。重跑到该时点 **FAIL 为 0、cannot find 为 0**，方向正确。
+对照红态量级：红态是 11917 FAIL / 12751 次 `cannot find -lstdc++`。重跑到该时点 **FAIL 与 cannot find 双零**，方向正确。
 
-**本文件写作时的收口状态：全量重跑仍在运行，未产出最终 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。14.4.0 成功树的对照量级是 259420 PASS / 1 FAIL，可作为最终是否落回正常水位（而非 11917 FAIL）的判据。
+**收口状态：全量重跑仍在运行（`ActiveState=active`），尚未产出 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。
+
+粗估（明确标注为估算，不作结论）：红态总结果行 = 237785 PASS + 11917 FAIL + 2354 XFAIL + 9855 UNRESOLVED + 1883 UNSUPPORTED = **263794 行**；按 9.8 行/秒 ≈ **7.5 小时** 量级。段落差异极大，此数仅供判断「本 session 内不可能跑完」，不作为完成时间承诺。
+
+14.4.0 成功树的对照量级是 259420 PASS / 1 FAIL，可作为最终是否落回正常水位（而非 11917 FAIL）的判据。
+
+### 5.3 如何判断这次重跑最终是否收口
+
+```bash
+# unit 是否还在跑
+systemctl --user status check-gcc-cxx-01a25c5a --no-pager
+
+# 汇总行出现即收口（此前 g++.sum 只有逐条结果行）
+grep '^# of ' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+
+# 红态指标是否归零
+grep -c 'cannot find -lstdc++' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+```
+
+`# of unexpected failures` 若落回个位/百位量级（对照 14.4.0 的 1），即证明 §3.2 那条 `cp` 修掉了整条链；若仍上万，则说明 `.libs` 之外还有第二个缺陷（首查 `TEST_GCC_EXEC_PREFIX`，见 §3.4）。
 
 ---
 
@@ -335,7 +380,9 @@ cd /mnt/sda1/gccdev/build/gcc && make check-g++ RUNTESTFLAGS='dg.exp=init/ctor1.
 | `red-green/red-baseline.extract.txt` | 原全量红态基线（11917 FAIL / 12751 cannot find） |
 | `red-green/red-green-deciding.txt` | 红绿决定性对照汇总 |
 | `frozen-snapshot.txt` | 全量重跑 unit 名、起跑时间、命令、MemoryMax、日志路径 |
+| `rate-measure.txt` | 速率实测原始记录（累计 vs 窗口两种口径 + 外推说明） |
 | `full-check-g++.log` | 全量重跑实时日志（写作时仍在增长） |
+| `task-report.md` | 本轮收口报告 |
 
 ### 7.1 一处必须诚实说明的取证失误
 
