@@ -633,3 +633,36 @@ $ grep '^# of ' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
 
 第一条回到 `inactive`/`failed` 且第二条打印出汇总行，才可宣布收口并引用 `# of unexpected failures`
 的真实数值与红态 11917 比较；在此之前任何"已完成"说法都是编造的。
+
+### 8.8 提交后复核（2026-12-10 12:30:17 CST）—— 本文件最后一次取证
+
+提交本文件之后又取了一次样，用于确认"文件内容"与"磁盘现状"不脱节：
+
+```
+$ date '+%F %T' → 2026-12-10 12:30:17
+
+$ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
+$ grep -c '^PASS:'      $D/g++.sum → 21030
+$ grep -c '^FAIL:'      $D/g++.sum → 0
+$ grep -c '^UNRESOLVED:' $D/g++.sum → 0
+$ grep -c '^XFAIL:'     $D/g++.sum → 382
+$ grep -c '^XPASS:'     $D/g++.sum → 0
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR|WARNING):' $D/g++.sum → 21415（结果行）
+$ grep -c '^# of '      $D/g++.sum → 0        ← 仍无汇总行 ⇒ 仍未收口
+$ grep -c 'cannot find -lstdc' $D/g++.log → 0
+$ ls -l $D/g++.sum → 2011623 bytes, 12:30
+$ systemctl --user is-active check-gcc-cxx-01a25c5a.service → active
+
+$ ls -l .../libstdc++-v3/src/.libs/libstdc++.so.6.0.36
+-rwxr-xr-x 1 nick nick 23910728 Dec  5 05:58 ...   （实体在位）
+$ sha256sum .../src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （与 §3 一致）
+```
+
+注意路径细节（也是给后来者省一次踩坑）：`g++.sum` / `g++.log` 的真实位置是
+`/mnt/sda1/gccdev/build/gcc/testsuite/g++/`（多一层 `g++/`），
+不是 `/mnt/sda1/gccdev/build/gcc/testsuite/`。§8.3 之后的取证均使用带 `g++/` 的路径。
+
+四个连续快照（12:29:15 → 12:29:43 → 12:30:17）PASS 19211 → 20012 → 21030，
+即 ≈2.4 分钟 +1819 PASS；`FAIL/UNRESOLVED/cannot find -lstdc++` 全程 0，汇总行仍缺。
+**本文件的最终结论不变：环境根因已修复且红→绿已取证；全量重跑未收口，故不报 PASS/FAIL 总数。**
