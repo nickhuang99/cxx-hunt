@@ -796,3 +796,40 @@ $ test -e .../src/.libs/libstdc++.so → EXISTS_TRUE
 最新实测速率窗口：12:31:27 → 12:33:47 的 140 秒内 PASS 22700 → 29298（+6598，≈47 PASS/秒）；
 12:30:17 → 12:31:27 是 ≈18.5 PASS/秒；更早的窗口低到 1.85–2.22 PASS/秒。**同一轮里窗口速率相差 25 倍**，
 所以本文件一律不外推总时长、不报最终总数——这正是验收口径要求的行为。
+
+### 9.4 run 关闭时刻的最后一次读数（2026-12-10 12:34:28 CST）
+
+```
+$ date → 2026-12-10 12:34:28 CST
+$ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
+$ grep -c '^PASS:'       $D/g++.sum → 30638
+$ grep -c '^FAIL:'       $D/g++.sum → 0
+$ grep -c '^UNRESOLVED:' $D/g++.sum → 0
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' $D/g++.sum → 31036
+$ grep -c '^# of '       $D/g++.sum → 0        ← 无汇总行 ⇒ 未收口
+$ grep -c 'cannot find -lstdc++' $D/g++.sum → 0
+$ grep -c 'cannot find -lstdc++' $D/g++.log → 0
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
+```
+
+**交付状态（本 run 结束）**
+
+| 项 | 状态 |
+|---|---|
+| 根因（悬空 symlink → `file exists` 假 → `-L` 缺 → `cannot find -lstdc++`） | 已实测确认（§1） |
+| 与 14.4.0 成功树逐项对照 | 已完成（§2） |
+| 环境修复逐字记录（`cp -p`，sha `f342dcba…deedaf0ff`，改前 `ABSENT`/`FALSE` → 改后 `EXISTS_TRUE`/`TRUE`） | 已完成（§3） |
+| 最小样本红→绿（同命令：`red2` 3 FAIL/0 PASS → `green2` 0 FAIL/6 PASS；`ldflags` 无→有 `src/.libs`；`cannot find` 6→0） | 已完成（§4.2、§9.1） |
+| 判据有效性检验（裸 `xg++` 不是有效判据，14.4.0 亦 rc=1） | 已完成（§9.2） |
+| 全量 `check-gcc-c++` 收口 | **未完成**。unit `check-gcc-cxx-01a25c5a.service` active / NRestarts=0 / 起跑 2026-12-10 12:09:05 CST / 冻结快照 `frozen-snapshot.txt`；无 `# of ` 汇总行，故**不报**最终 PASS/FAIL 总数与总时长 |
+| worktree | `git status --porcelain` 空；HEAD `a5dd20c`；相对 cut point `14e7309` 的 diff = 1 file / +798 行（仅本文件） |
+| 发布 | 由 clone 通道 delivery loop 在 run END hook 执行一次；本 run 未手推、未建任何服务端 ref |
+
+收口只需两条命令：
+
+```bash
+systemctl --user is-active check-gcc-cxx-01a25c5a.service
+grep '^# of ' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+```
+
+第二条一旦有输出即为收口；此时 `# of unexpected failures` 应远低于红态的 11917（红态基线见 §4「红态原始基线」存档）。
