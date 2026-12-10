@@ -872,3 +872,32 @@ grep '^# of ' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
 ```
 
 第二条一旦有输出即为收口；此时 `# of unexpected failures` 应远低于红态的 11917（红态基线见 §4「红态原始基线」存档）。
+
+### 9.7 run 关闭前最后一次读数（2026-12-10 12:38 CST）
+
+本 run 停止取证（不再追加窗口），以下为最后一次实测原始读数，命令与 §5/§9.6 完全相同：
+
+```
+$ systemctl --user is-active check-gcc-cxx-01a25c5a.service
+active
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p NRestarts -p ActiveEnterTimestamp
+NRestarts=0
+ActiveEnterTimestamp=Thu 2026-12-10 12:09:05 CST
+$ S=/mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+$ grep -cE '^PASS:'       $S   → 32770
+$ grep -cE '^FAIL:'       $S   → 0
+$ grep -cE '^UNRESOLVED:' $S   → 0
+$ grep -cE '^XFAIL:'      $S   → 405
+$ wc -l < $S                   → 33589
+$ grep -c 'cannot find -lstdc++' $S → 0
+$ grep -c '^# of ' $S          → 0
+$ ls -l .../src/.libs/libstdc++.so.6.0.36
+-rwxr-xr-x 1 nick nick 23910728 Dec  5 05:58 ...  （修复产物仍在位）
+```
+
+判读（与 §5 的收口判据一致，不做任何外推）：
+
+- `FAIL 0`、`UNRESOLVED 0`、`cannot find -lstdc++ 0` —— 红态的 11917 FAIL / 12751 次 `cannot find -lstdc++` 在已跑过的 33589 行里一次也没有复现，修复在真实套件规模下持续成立。
+- `grep -c '^# of ' = 0` —— 套件**仍在运行、未收口**，因此本文件**不报**最终 `# of unexpected failures`、不报总用例数、不报总时长。
+- 速率只以并列多窗口给出（见 §5/§8），拒绝任何单窗口或均值外推；`-j4` 在本构建树未生效（`lang_checks_parallelized` 为空 → 走串行 `check-DEJAGNU` 规则），这一点已实测并记录，故总时长无法在 session 预算内确定。
+- 修复的实体文件在关闭时刻仍在位（sha256 `f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff`，见 §3）；回滚方式仍是删除该实体文件即回到红态。
