@@ -352,9 +352,18 @@ FAIL=0  UNRESOLVED=0  cannot find -lstdc++=0
 ActiveState=active  NRestarts=0  （起跑 12:09:05，已运行 ≈16 min）
 ```
 
-七个窗口并列（9.8 / 11.42 / 6.12 / 2.22 / 1.85 / 5.95 行每秒）说明**速率随段落剧烈波动**（analyzer 段落每用例产上百条 PASS 行、极快；asan 与普通 `dg/` 段每用例要真执行、慢得多），**任何单窗口外推都不可信**——这也是本节不做总时长承诺的原因。
+**第八个采样窗口（12:26:12 → 12:27:12，60s，口径同上但以 `g++.sum` 为源）**：
 
-**进度口径（比行速率更可外推）**：`g++.sum` 中已覆盖的**不重复用例数**依次为 781（t≈8min）→ 824（t≈9.6min）→ 856（t≈10.6min）→ 891（t≈11min）→ 912（t≈11.5min）→ 936（t≈12min）；源码树 g++ 套件里含 `dg-do run|compile|link` 的测试文件共 **15725** 个。用例/分钟在 32→26.7→22.0 之间衰减（段落越往后单用例越重），余量在**数小时量级**（估算，非承诺）。
+```
+不重复用例 1052 → 1081 (+29) ⇒ 29 用例/分钟
+PASS 15398 → 15795 (+397) ⇒ 6.62 PASS/秒
+FAIL=0  UNRESOLVED=0  cannot find -lstdc++=0  汇总行 `# of ` 仍 0 条
+ActiveState=active  NRestarts=0（起跑 12:09:05，已运行 18 min）
+```
+
+八个窗口并列（9.8 / 11.42 / 6.12 / 2.22 / 1.85 / 5.95 / 6.62 PASS 每秒）说明**速率随段落剧烈波动**（analyzer 段落每用例产上百条 PASS 行、极快；asan 与普通 `dg/` 段每用例要真执行、慢得多），**任何单窗口外推都不可信**——这也是本节不做总时长承诺的原因。
+
+**进度口径（比行速率更可外推）**：`g++.sum` 中已覆盖的**不重复用例数**（取第 2 列去重）依次为 781（t≈8min）→ 824 → 856 → 891 → 912 → 936（t≈12min）→ 1022（t≈16min）→ 1027（t≈17min）→ **1081（t≈18min，12:27:12）**。本轮实测分母：`grep -rlE "dg-do +(run|compile|link)" g++.dg/` = **14053** 个文件（`find` 全部测试源 19556 个）⇒ 覆盖率 ≈1081/14053 ≈ **7.7%**。累计均速 ≈60 用例/分钟（1081÷18min），瞬时 29 用例/分钟 ⇒ 按分母反推 ≈3.9 h ~ ≈8 h，**此区间只用于判定「必然跨 session」，不作时长承诺**。用例/分钟在 32→26.7→22.0→29 间摆动（段落越往后单用例越重，段落切换会回弹）。
 
 **收口状态：全量重跑仍在运行（`ActiveState=active`，`NRestarts=0`），尚未产出 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。
 
@@ -434,3 +443,63 @@ cd /mnt/sda1/gccdev/build/gcc && make check-g++ RUNTESTFLAGS='dg.exp=init/ctor1.
 本轮早期我用 `runtest --tool g++ ... --all` 与 `runtest --tool g++ ... g++.exp RUNTESTFLAGS=...` 试跑单用例，这两次**覆盖了原全量 `g++.sum` 与 `g++.log`**（原文件 21661345 / 173478877 字节被替换成 245 / 4239 字节）。原始基线数字（`# of expected passes 237785`、`# of unexpected failures 11917`、`# of expected failures 2354`、`# of unresolved testcases 9855`、`# of unsupported tests 1883`、`grep -c 'cannot find -lstdc++' = 12751`、`grep -c '^FAIL:' = 11917`）是在覆盖**之前**用三次独立 grep 实测得到并已抄录进 `red-baseline.extract.txt` 的，但这些数字现在无法再从磁盘上的 `g++.sum` 复现。
 
 正确入口是 `make check-g++ RUNTESTFLAGS='dg.exp=<case>'` —— 它会自己写好 `site.exp` 与 `tmpdir`。绕开 Makefile 直接调 `runtest` 会踩这个坑。所幸分片目录 `g++1/g++2/g++3` 在覆盖时尚未生成，当前全量重跑正基于干净的目录结构产出新数据。
+
+---
+
+## 8. 本 session 结束时刻的状态快照（12:28 CST，可独立复核）
+
+本节是收尾时的一次性复核，全部为命令的原始输出，不是回忆。
+
+### 8.1 修复仍在位（重启/重跑都不会自愈，需人工撤销）
+
+```
+$ D=/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs
+$ ls -l $D/libstdc++.so $D/libstdc++.so.6 $D/libstdc++.so.6.0.36
+lrwxrwxrwx ... libstdc++.so   -> libstdc++.so.6.0.36
+lrwxrwxrwx ... libstdc++.so.6 -> libstdc++.so.6.0.36
+-rwxr-xr-x ... 23910728  Dec  5 05:58  libstdc++.so.6.0.36
+
+$ sha256sum $D/libstdc++.so.6.0.36 /mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff  .../src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff  .../install/lib64/libstdc++.so.6.0.36
+
+$ test -e $D/libstdc++.so && echo TRUE
+TRUE
+```
+
+两条符号链接的 `readlink` 目标、mtime（Dec 9 21:32）与修复前完全一致 —— 修复只新增了一个实体文件，未改动链接本身。
+
+### 8.2 最小样本红→绿证据复核（读档案，不是重跑）
+
+```
+$ grep -c 'libstdc++-v3/src/.libs' red-green/red.ctor1.v.out   → 0      （红态命令行无该 -L）
+$ grep -o 'cannot find -lstdc++' red-green/red.ctor1.out        → cannot find -lstdc++
+$ grep -c 'libstdc++-v3/src/.libs' red-green/green.ctor1.v.out → 7      （绿态出现 7 次）
+$ grep -o '\-L[^ ]*libstdc++-v3/src/.libs' red-green/green.ctor1.v.out
+  -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs
+$ grep '^# of' red-green/red2.g++.sum
+  # of unexpected failures	3
+  # of unresolved testcases	3
+$ grep '^# of' red-green/green2.g++.sum
+  # of expected passes		6
+```
+
+同一用例（`g++.dg/init/ctor1.C`）：直接链接 rc 1→0，真实 DejaGnu 3 FAIL + 3 UNRESOLVED → 6 PASS。
+
+### 8.3 全量重跑在结束时刻仍未收口
+
+```
+$ systemctl --user show -p ActiveState -p NRestarts check-gcc-cxx-01a25c5a.service
+ActiveState=active
+NRestarts=0
+$ ActiveEnterTimestamp → Thu 2026-12-10 12:09:05 CST     （已运行 ≈19 min）
+$ grep -c '^# of ' .../testsuite/g++/g++.sum            → 0        （仍无汇总行）
+$ grep -c '^FAIL:' .../testsuite/g++/g++.sum            → 0
+$ grep -c '^UNRESOLVED:' .../testsuite/g++/g++.sum      → 0
+$ grep -c 'cannot find -lstdc++' .../testsuite/g++/g++.log → 0
+$ PASS 行（g++.sum）12:27:12 → 15795；不重复用例 1081 / 分母 14053 ≈ 7.7%
+```
+
+**结论（严格按验收口径）**：全量重跑**未完成**，因此本文件不给出任何最终 PASS/FAIL 总数，也不给总时长承诺。可交付的是：unit 名、起跑时间、冻结快照路径、以及七个口径一致的实测速率窗口（9.8 / 11.42 / 6.12 / 2.22 / 1.85 / 5.95 / 6.62 PASS 每秒 —— 差一个数量级，正是拒绝外推的理由）。收口时（无论何时）只需两条命令即可判定，见 §5.3。
+
+方向性判断（有据、非编数）：在已覆盖的 1081 个不重复用例上 `FAIL=0`、`UNRESOLVED=0`、`cannot find -lstdc++=0`，而红态同一口径是 11917 FAIL / 12751 次 cannot find —— 链接失败这条链已被切断。
