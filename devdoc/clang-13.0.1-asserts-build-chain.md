@@ -113,6 +113,7 @@ CONFIGURE_END=2026-12-10T20:42:17+08:00
 | 20:44:17 | 307 | 71M | `progress.log` `snapshot auto-…` |
 | 20:45:15 | 352 | 80M | `snapshot-3.txt` |
 | 20:45:42 | 379 | 82M | `snapshot-4.txt`（`[354/3957]` 边已完成，unit 仍 active，MainPID 183282 不变） |
+| 20:46:18（本阶段终检） | 404 | 85M | `snapshot-5-final.txt`（`[379/3957]`，MainPID 183282 / NRestarts=0） |
 
 早期边（生成头文件、小 TU）便宜，用**同机同配置的完整构建**做判时基线，比外推早期速率可靠：
 
@@ -162,7 +163,7 @@ assert.meta        PENDING → 收口后写 LLVM_CONFIG_ASSERTION_MODE/ASSERTION
 chain.state        单行阶段状态
 chain.log          状态迁移 + CHAIN_START/CHAIN_END
 progress.log       采样器每 120 s 的 .ninja_log 行数 / du -sh / df
-snapshot-1..3.txt  systemctl + 本机规格 + 图规模的定点快照
+snapshot-1..5*.txt systemctl + 本机规格 + 图规模的定点快照（snapshot-5-final.txt 是终检）
 ```
 
 ---
@@ -189,15 +190,21 @@ snapshot-1..3.txt  systemctl + 本机规格 + 图规模的定点快照
 
 ---
 
-## 7. 本阶段收尾时的定点读数（`snapshot-4.txt`，20:45:42）
+## 7. 本阶段收尾时的定点读数（`snapshot-5-final.txt`，20:46:18）
 
 ```
-chain.state: 2026-12-10T20:42:17+08:00 RUNNING stage=build
-MainPID=183282      ActiveState=active   SubState=running
+$ systemctl --user is-active gopi-clang13-asserts
+active
+MainPID=183282   ActiveState=active   SubState=running   NRestarts=0
 ActiveEnterTimestamp=Thu 2026-12-10 20:41:54 CST
-ninja_log_lines=379     du_sh=82M
-last build line: [354/3957] Building CXX object lib/InterfaceStub/CMakeFiles/LLVMInterfaceStub.dir/ELFObjHandler.cpp.o
+ninja_log_lines=404     du_sh=85M
+chain.state: 2026-12-10T20:42:17+08:00 RUNNING stage=build
+build.meta: PENDING     assert.meta: PENDING
+last build line: [379/3957] Building CXX object lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/ExpandPostRAPseudos.cpp.o
 ```
+
+同一 MainPID 在 20:41:59 / 20:44 / 20:45:42 / 20:46:18 四次读数不变、`NRestarts=0`
+—— 单元没有被重启、也没有被 session 结束带走（这正是 §2 的机制验证）。
 
 ninja 自报的 `[354/3957]` 与 `build.ninja` 的 17559 条边不是同一个计数口径
 （前者是 ninja 计划内的"脏边"数，含响应文件/自定义命令的聚合），**两个数都按各自口径引用，不互相换算**。
