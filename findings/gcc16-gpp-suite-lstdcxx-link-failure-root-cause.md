@@ -831,7 +831,7 @@ $ test -e .../src/.libs/libstdc++.so.6.0.36 && sha256sum → f342dcba…deedaf0f
 
 > 说明：`g++.sum` 在套件跑完前是**移动靶**——本 run 关闭后任何人再读都会得到更大的数。
 > 因此上面这组数字只承担一件事：证明「此刻仍在增长、FAIL 仍为 0、仍无汇总行」。
-> **收口判据只能是** `grep '^# of ' g++.sum` 有输出（见 §10 的两条命令）。
+> **收口判据只能是** `grep '^# of ' g++.sum` 有输出（§9.4 末「收口只需两条命令」）。
 
 **交付状态（本 run 结束）**
 
@@ -843,7 +843,7 @@ $ test -e .../src/.libs/libstdc++.so.6.0.36 && sha256sum → f342dcba…deedaf0f
 | 最小样本红→绿（同命令：`red2` 3 FAIL/0 PASS → `green2` 0 FAIL/6 PASS；`ldflags` 无→有 `src/.libs`；`cannot find` 6→0） | 已完成（§4.2、§9.1） |
 | 判据有效性检验（裸 `xg++` 不是有效判据，14.4.0 亦 rc=1） | 已完成（§9.2） |
 | 全量 `check-gcc-c++` 收口 | **未完成**。unit `check-gcc-cxx-01a25c5a.service` active / NRestarts=0 / 起跑 2026-12-10 12:09:05 CST / 冻结快照 `frozen-snapshot.txt`；无 `# of ` 汇总行，故**不报**最终 PASS/FAIL 总数与总时长 |
-| worktree | `git status --porcelain` 空；最终 HEAD `b55a40e`；相对 cut point `14e7309` 的 diff = 1 file / +835 行（仅本文件） |
+| worktree | `git status --porcelain` 空；最终 HEAD `66fe9c9`；相对 cut point `14e7309` 的 diff = 1 file / +856 行（仅本文件） |
 | 发布 | 由 clone 通道 delivery loop 在 run END hook 执行一次；本 run 未手推、未建任何服务端 ref |
 
 收口只需两条命令：
