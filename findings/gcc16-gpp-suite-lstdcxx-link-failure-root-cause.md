@@ -591,3 +591,45 @@ f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （与 §3 �
 
 本 run 到此结束，全量重跑继续在 unit `check-gcc-cxx-01a25c5a.service` 里跑；
 收口判定仍只用 §5.3 的两条命令（`ActiveState` 与 `grep -c '^# of ' g++.sum`）。
+
+### 8.7 本 run 关闭时的最终快照（2026-12-10 12:29:43 CST）
+
+```
+$ date '+now=%F %T %Z'                      → now=2026-12-10 12:29:43 CST
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts
+ActiveState=active        NRestarts=0        ExecMainStartTimestamp=Thu 2026-12-10 12:09:05 CST
+
+$ S=/mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+$ grep -cE '^PASS:' $S        → 20012
+$ grep -cE '^FAIL:' $S        → 0
+$ grep -cE '^UNRESOLVED:' $S  → 0
+$ grep -cE '^XFAIL:' $S       → 381
+$ grep -cE '^XPASS:' $S       → 0
+$ grep -cE '^KFAIL:' $S       → 0
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|KFAIL):' $S → 20393（结果行）
+$ grep -c '^# of ' $S         → 0        ← 仍无汇总行 ⇒ 未收口
+$ grep -c 'cannot find -lstdc++' $S → 0
+$ grep -c 'cannot find -lstdc++' $L → 0
+$ sha256sum .../src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （修复仍在位）
+```
+
+判读（只描述实测，不外推）：
+
+* 链接失败这条链**已彻底切断**：红态 11917 FAIL / 12751 次 `cannot find -lstdc++`，
+  本 run 8 次独立取证的 `.sum` 与 `.log` 里 `cannot find -lstdc++` 恒为 **0**。
+* 进程健康：unit 全程 `active`、`NRestarts=0`、起跑时间未变（无重启掩盖失败）。
+* **未收口**：`grep -c '^# of ' g++.sum → 0`，即 runtest 尚未写出 `# of unexpected failures`
+  汇总行。因此本文件**不给出**最终 PASS/FAIL 总数与总时长（验收口径要求）。
+* 已测速率（多窗口并列，不作外推）：9.8 / 11.42 / 6.12 / 2.22 / 1.85 / 5.95 / 6.62 PASS 每秒；
+  用例级 32 / 26.7 / 22.0 / 29 用例每分钟；分母实测 14053 条 `dg-do( run|compile|link )` 用例。
+
+收口判定（任何人、任何时刻，只需两条命令）：
+
+```
+$ systemctl --user is-active check-gcc-cxx-01a25c5a.service
+$ grep '^# of ' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+```
+
+第一条回到 `inactive`/`failed` 且第二条打印出汇总行，才可宣布收口并引用 `# of unexpected failures`
+的真实数值与红态 11917 比较；在此之前任何"已完成"说法都是编造的。
