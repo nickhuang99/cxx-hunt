@@ -812,21 +812,26 @@ $ grep -c 'cannot find -lstdc++' $D/g++.log → 0
 $ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
 ```
 
-### 9.5 本 run 最后一条命令之前的最新读数（2026-12-10 12:35:08 CST）
+### 9.5 本 run 撰写本文时的最新读数（2026-12-10 12:35:30 CST）
 
 ```
-$ date → 2026-12-10 12:35:08 CST
+$ date → 2026-12-10 12:35:30 CST
 $ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
-$ grep -c '^PASS:'       $D/g++.sum → 30996
+$ grep -c '^PASS:'       $D/g++.sum → 31170
 $ grep -c '^FAIL:'       $D/g++.sum → 0
 $ grep -c '^UNRESOLVED:' $D/g++.sum → 0
-$ grep -c '^XFAIL:'      $D/g++.sum → 401
+$ grep -c '^XFAIL:'      $D/g++.sum → 402
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' $D/g++.sum → 31572
 $ grep -c '^# of '       $D/g++.sum → 0        ← 仍无汇总行 ⇒ 仍未收口
 $ grep -c 'cannot find -lstdc++' $D/g++.sum → 0
 $ grep -c 'cannot find -lstdc++' $D/g++.log → 0
 $ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
 $ test -e .../src/.libs/libstdc++.so.6.0.36 && sha256sum → f342dcba…deedaf0ff（与 install/lib64 一致，修复仍在位）
 ```
+
+> 说明：`g++.sum` 在套件跑完前是**移动靶**——本 run 关闭后任何人再读都会得到更大的数。
+> 因此上面这组数字只承担一件事：证明「此刻仍在增长、FAIL 仍为 0、仍无汇总行」。
+> **收口判据只能是** `grep '^# of ' g++.sum` 有输出（见 §10 的两条命令）。
 
 **交付状态（本 run 结束）**
 
