@@ -273,6 +273,7 @@ ldflags= -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/.libs  
 | MemoryMax | 10G（14GB 物理内存，不并行多套件） |
 | 日志 | `/home/nick/.gopi/sessions/01a25c5a-998d-75ae-80da-dc09f7f60745/full-check-g++.log` |
 | 冻结快照 | 同目录 `frozen-snapshot.txt` |
+| 结果文件（增长中） | `/mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum`、`g++.log`（注意在 `g++/` 子目录，不是 `testsuite/` 根） |
 
 ### 5.1 关于 `-j4` 的一处必须说明的事实
 
@@ -311,7 +312,17 @@ lang_checks_parallelized=
 
 对照红态量级：红态是 11917 FAIL / 12751 次 `cannot find -lstdc++`。重跑到该时点 **FAIL 与 cannot find 双零**，方向正确。
 
-**收口状态：全量重跑仍在运行（`ActiveState=active`），尚未产出 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。
+**第三个采样窗口（12:16:02 → 12:17:02，60s，同口径复测）**：
+
+```
+结果行 12531 → 13216 (+685) ⇒ 11.42 行/秒
+PASS   11957 → 12642 (+685) ⇒ 11.42 PASS/秒（此段 PASS 占结果行 100%，无 FAIL/XFAIL 增量）
+FAIL 仍为 0；cannot find -lstdc++ 在 g++.sum 与 g++.log 中均为 0
+```
+
+**进度口径（比行速率更可外推）**：`g++.sum` 中已覆盖的**不重复用例数 781**；源码树 g++ 套件里含 `dg-do run|compile|link` 的测试文件共 **15725** 个。8 分钟覆盖 781 个 ⇒ ≈98 用例/分钟 ⇒ 余量 ≈2.7 小时量级（估算，非承诺；analyzer/asan 段之后进入普通 `dg/` 大目录，单用例行数与耗时都会变化）。
+
+**收口状态：全量重跑仍在运行（`ActiveState=active`，`NRestarts=0`），尚未产出 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。
 
 粗估（明确标注为估算，不作结论）：红态总结果行 = 237785 PASS + 11917 FAIL + 2354 XFAIL + 9855 UNRESOLVED + 1883 UNSUPPORTED = **263794 行**；按 9.8 行/秒 ≈ **7.5 小时** 量级。段落差异极大，此数仅供判断「本 session 内不可能跑完」，不作为完成时间承诺。
 
