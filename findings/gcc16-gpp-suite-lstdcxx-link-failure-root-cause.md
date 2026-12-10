@@ -536,3 +536,30 @@ $ test -e .../src/.libs/libstdc++.so && echo EXISTS_TRUE   → EXISTS_TRUE
 与窗口口径同量级）。`FAIL`、`UNRESOLVED`、`cannot find -lstdc++` 全程为 0，汇总行仍缺
 ⇒ **仍未收口**，本文件不写总数。unit 名 `check-gcc-cxx-01a25c5a.service`、起跑
 12:09:05 CST、冻结快照 `frozen-snapshot.txt`（本 session 证据目录）、七窗口速率见 §8.3。
+
+### 8.5 run 关闭前最后一次取证（2026-12-10 12:28:46 CST）
+
+```
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts -p ExecMainStartTimestamp
+ActiveState=active
+NRestarts=0
+ExecMainStartTimestamp=Thu 2026-12-10 12:09:05 CST
+
+$ ls -l /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+-rw-rw-r-- 1 nick nick 1595443 Dec 10 12:28 .../g++.sum
+
+$ grep -c '^PASS:'      .../g++.sum  → 16859
+$ grep -c '^FAIL:'      .../g++.sum  → 0
+$ grep -c '^UNRESOLVED:'.../g++.sum  → 0
+$ grep -c 'cannot find -lstdc++' .../g++.sum → 0
+$ grep -c 'cannot find -lstdc++' .../g++.log → 0
+$ grep -c '^# of '      .../g++.sum  → 0      ← 仍无汇总行 ⇒ 未收口
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' .../g++.sum → 17241（结果行总数）
+```
+
+相对 12:28:14 的 +577 PASS，本次 32 秒内 +487 PASS ⇒ ≈15.2 PASS/秒（该区间含 analyzer
+段落，再次说明单窗口速率不可外推，故 §8.3 只并列多窗口而不取单一总时长）。
+
+**本 run 的收口陈述**：环境根因已修复并用最小样本取证红→绿；全量重跑**仍在进行**
+（`ActiveState=active`、`NRestarts=0`），`g++.sum` 至今**没有** `# of ` 汇总行，
+因此本文件不给出最终 PASS/FAIL 总数、不报完成。后续判定只需 §5.3 的两条命令。
