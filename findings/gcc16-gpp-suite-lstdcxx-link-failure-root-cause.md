@@ -1,0 +1,344 @@
+# GCC 16.2.0 g++ DejaGnu 套件全量链接失败（cannot find -lstdc++）根因与修复
+
+- 取证日期：2026-12-10
+- 构建树：`/mnt/sda1/gccdev/build`（GCC 16.2.0，从 `build-x86_64-pc-linux-gnu` 搬移而来）
+- 源码树：`/mnt/sda1/gccdev/gcc-16.2.0`
+- 症状：`make check-g++` 全量 **11917 unexpected failures**，日志中 `cannot find -lstdc++` 出现 **12751** 次
+- 结论：**不是 `-L` 搜索路径语法问题，也不是 `TEST_GCC_EXEC_PREFIX` 指向失效路径**（后两者都是同时存在的独立缺陷，但不是本次链接失败的直接成因）。直接成因是构建树 `src/.libs/` 下的 `libstdc++.so` 是**悬空符号链接**。
+
+---
+
+## 1. 实测根因链（每一步都是实测，不是推断）
+
+### 1.1 悬空的符号链接
+
+```
+$ ls -l /mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs/libstdc++.so*
+lrwxrwxrwx 1 nick nick 19 Dec  9 21:32 libstdc++.so   -> libstdc++.so.6.0.36
+lrwxrwxrwx 1 nick nick 19 Dec  9 21:32 libstdc++.so.6 -> libstdc++.so.6.0.36
+```
+
+链接本身存在，但**目标不存在**：
+
+```
+$ namei -l .../src/.libs/libstdc++.so
+lrwxrwxrwx nick nick libstdc++.so -> libstdc++.so.6.0.36
+                       libstdc++.so.6.0.36 - No such file or directory
+
+$ test -e .../src/.libs/libstdc++.so         → MISSING
+$ test -e .../src/.libs/libstdc++.so.6.0.36  → MISSING
+```
+
+`.libs` 目录里**没有任何 `.so` 实体**，只剩 `.o`、`.la`、`.lai`：
+
+```
+$ ls -la .../src/.libs/
+compatibility-*.o            (8 个)
+libstdc++.la -> ../libstdc++.la
+libstdc++.lai
+libstdc++.so   -> libstdc++.so.6.0.36   ← 悬空
+libstdc++.so.6 -> libstdc++.so.6.0.36   ← 悬空
+libstdc++convenience.la -> ../libstdc++convenience.la
+```
+
+整棵 build 树下，只有这一对悬空链接是本次问题相关的；`find -xtype l` 另外只报出 `libvtv/vtv_start.c`、`vtv_end.c`、`include-fixed/x86_64-linux-gnu/c++/10`（与本次无关）。
+
+唯一的 `libstdc++.so.6.0.36` 实体在 install 树：
+
+```
+$ find /mnt/sda1/gccdev /home/nick/workspace -name 'libstdc++.so.6.0.36*'
+/mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36
+/mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36-gdb.py
+```
+
+### 1.2 `file exists` 判据因此为假
+
+`gcc/testsuite/lib/g++.exp` 的 `g++_link_flags`（源码行 141-144，`/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/lib/g++.exp`）逐字如下：
+
+```tcl
+      # Look for libstdc++.${shlib_ext}.
+      if [file exists "${gccpath}/libstdc++-v3/src/.libs/libstdc++.${shlib_ext}"] {
+	  append flags " -L${gccpath}/libstdc++-v3/src/.libs "
+	  append ld_library_path ":${gccpath}/libstdc++-v3/src/.libs"
+      }
+```
+
+`get_shlib_extension` 在 Linux 上返回 `so`（`target-libpath.exp:290-303`，实测非 darwin/cygwin/hpux 分支）。Tcl 的 `file exists` **跟随符号链接**，悬空链接返回 **0（假）**。于是 `-L${gccpath}/libstdc++-v3/src/.libs` **被静默跳过**——没有报错、没有 warning，`flags` 里只是少了一项。
+
+注意：同一函数里**上一条**判据 `.../src/.libs/libstdc++.a` 也是假（该 `.a` 同样不在 `.libs`，实测 MISS），这是同一次搬移丢的两个产物。
+
+### 1.3 `-L` 缺失 → `-lstdc++` 无法解析
+
+直接用构建树的 `xg++` 链接一个最小 C++ 程序（不经 DejaGnu）：
+
+```
+$ /mnt/sda1/gccdev/build/gcc/xg++ -B/mnt/sda1/gccdev/build/gcc/ /tmp/t1.cc -o /tmp/t1
+collect2 ... -L/mnt/sda1/gccdev/build/gcc -L/lib/x86_64-linux-gnu ... -lstdc++ -lm ...
+/usr/bin/ld: cannot find -lstdc++: No such file or directory
+collect2: error: ld returned 1 exit status
+RC=1
+```
+
+链接命令行里**没有** `-L.../libstdc++-v3/src/.libs`；`-lstdc++` 只能落入系统默认路径，而系统里没有 16.2.0 的 libstdc++。
+
+### 1.4 反证：不是「路径不够」，是「文件不存在」
+
+这是判定根因归属的关键一步。**显式**把 `-L.../src/.libs` 加到命令行，红态下依然失败：
+
+```
+$ xg++ -B... -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs /tmp/t1.cc -o /tmp/t1
+/usr/bin/ld: cannot find -lstdc++: No such file or directory
+collect2: error: ld returned 1 exit status
+```
+
+如果根因是「`-L` 搜索路径缺失」，加了 `-L` 就该好。加了仍失败 ⇒ **根因是那个 `-L` 目录里没有可用的 `.so`**（悬空链接）。这条反证把 brief 里「-L 搜索路径缺失」的描述纠正为「`-L` 被跳过，因为目录里的 `.so` 悬空」。
+
+### 1.5 完整根因链
+
+```
+搬移/安装后 .libs/libstdc++.so.6.0.36 实体丢失
+        ↓
+.libs/libstdc++.so 与 .libs/libstdc++.so.6 成为悬空符号链接
+        ↓
+Tcl [file exists ".../src/.libs/libstdc++.so"] 跟随链接 → 返回假
+        ↓
+g++_link_flags 里该项 -L 被静默跳过（flags 少一项，无任何报错）
+        ↓
+DejaGnu 链接命令行无 -L.../src/.libs
+        ↓
+ld: cannot find -lstdc++ → 每条需链接的用例 FAIL（11917 条）
+```
+
+---
+
+## 2. 与 14.4.0 成功树的逐项对照（全部实测）
+
+14.4.0 树：`/mnt/sda1/gccdev/gccs-build/14.4.0`，源码 `/mnt/sda1/gccdev/gccs/gcc-14.4.0`。它的 g++ 套件是干净的：`# of expected passes 259420 / # of unexpected failures 1`，`cannot find -lstdc++` 出现 **0** 次。
+
+| 对照项 | 16.2.0（失败树） | 14.4.0（成功树） | 判定 |
+|---|---|---|---|
+| `src/.libs/libstdc++.so` 实体 | **不存在**（悬空链接目标缺失） | 存在，20839792 字节 | **决定性差异** |
+| `src/.libs/libstdc++.so.6.0.36` | **不存在** | 存在（版本号 6.0.33） | 决定性差异 |
+| `src/.libs/libstdc++.so.6` | 悬空 | 存在（实体 20839792） | 决定性差异 |
+| `src/.libs/libstdc++.a` | **不存在** | 存在，48552884 字节 | 同时损失 |
+| `src/.libs/*.o` 数量 | 8 | 8 | 相同 |
+| `src/` 下 `*.o` 总数 | 177 | 166 | 同量级 |
+| `TEST_GCC_EXEC_PREFIX` | `/home/nick/workspace/gcc16demo/install/lib/gcc/` | `/mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/` | 见 §4，二者都失效但不致命 |
+| 该前缀指向的目录是否存在 | **不存在**（`gcc16demo` 整个已删） | 存在 | 独立缺陷 |
+| 源码树 `srcdir` | `/mnt/sda1/gccdev/gcc-16.2.0/gcc`（有效） | `/mnt/sda1/gccdev/gccs/gcc-14.4.0/gcc`（有效） | 相同 |
+| `g++.sum` unexpected failures | **11917** | 1 | 决定性差异 |
+
+对照要点：14.4.0 的 `src/.libs/` 里 `.so`、`.so.6`、`.so.6.0.33` 三个都是**实体文件**（同 inode 大小的真实 ELF），`file exists` 返回真，`-L` 正常加入，`-lstdc++` 正常解析。16.2.0 的对应位置三个名字里两个是悬空链接、一个是彻底不存在。
+
+---
+
+## 3. 修复动作（逐字记录）
+
+**修复原则**：只补回缺失的**真实文件**，不修改、不新建、不删除任何符号链接，不触碰源码树与 install 树。
+
+### 3.1 改前判据（存档 `env-before.txt`）
+
+```
+### 改前状态 2026-12-10T12:02:15+08:00
+--- ls -lL (follow) ---
+ls: cannot access '.../src/.libs/libstdc++.so': No such file or directory
+ls: cannot access '.../src/.libs/libstdc++.so.6': No such file or directory
+--- readlink ---
+libstdc++.so.6.0.36
+libstdc++.so.6.0.36
+--- 目标存在性 ---
+ABSENT
+--- file exists 判定 (tcl 等价 test -e) ---
+FALSE
+--- 源文件 install 侧 ---
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff  /mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36
+23910728 2026-12-05 05:58:48.761342574 +0800 /mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36
+--- 同一文件系统? ---
+/dev/sda1
+/dev/sda1
+```
+
+### 3.2 执行的命令（唯一一条）
+
+```bash
+cp -p /mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36 \
+      /mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs/libstdc++.so.6.0.36
+```
+
+选择 `cp -p` 而非 `ln -s`：符号链接的**名字**本来就是正确的（`libstdc++.so.6.0.36`），缺的是这个文件本身。补文件 = 让既有的两个链接自然复活，改动面最小。
+
+### 3.3 改后判据
+
+```
+TARGET EXISTS
+file exists libstdc++.so   = TRUE
+file exists libstdc++.so.6 = TRUE
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff  .../src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff  /mnt/sda1/gccdev/install/lib64/libstdc++.so.6.0.36
+23910728 .../src/.libs/libstdc++.so.6.0.36
+readlink libstdc++.so → libstdc++.so.6.0.36   （链接未被改动）
+```
+
+**sha256 前后**：目标文件补入前不存在（无 sha）；补入后 `f342dcba…deedaf0ff`，与 install 侧源文件**逐字节一致**（`cmp` 等价：同 sha256、同 23910728 字节）。
+
+二进制一致性佐证：`objdump -p` 该文件 `SONAME libstdc++.so.6`，与 `libstdc++.la` 的 `dlname='libstdc++.so.6'`、`library_names='libstdc++.so.6.0.36 libstdc++.so.6 libstdc++.so'` 完全吻合——补进去的确实是 libtool 期待的那个文件，不是随便一个 libstdc++。
+
+### 3.4 未修复、且本次刻意不修的项
+
+- `TEST_GCC_EXEC_PREFIX` 仍指向已删除的 `/home/nick/workspace/gcc16demo/install/lib/gcc/`。
+- `src/.libs/libstdc++.a` 仍缺失。
+
+二者都是真实缺陷，但**实测不构成本次链接失败的成因**（见 §1.4 反证与 §4 实测），且修 `TEST_GCC_EXEC_PREFIX` 需要改 `Makefile` 的 `libdir`（涉及重新 configure，风险与收益不成比例）。记录在此供后续单独处理。
+
+---
+
+## 4. 红→绿实测记录（同一用例，修复前 rc=1 → 修复后 rc=0）
+
+用例：`g++.dg/init/ctor1.C`（`/mnt/sda1/gccdev/gcc-16.2.0/gcc/testsuite/g++.dg/init/ctor1.C`）。选它是因为：自带 `int main()`、无额外依赖、无 dg-require 前置条件，链接成功即判定通过。
+
+### 4.1 直接链接（不经 DejaGnu）
+
+| | 红态（悬空） | 绿态（补回后） |
+|---|---|---|
+| 命令 | `xg++ -B... init/ctor1.C ... -o /tmp/ctor1.red` | 同左，`-o /tmp/ctor1.green` |
+| **rc** | **1** | **0** |
+| 输出 | `/usr/bin/ld: cannot find -lstdc++: No such file or directory`<br>`collect2: error: ld returned 1 exit status` | 无输出 |
+| 产物 | 无 | `/tmp/ctor1.green`，16776 字节 |
+| `-Wl,-t` 解析 | 无 | `.../libstdc++-v3/src/.libs/libstdc++.so` |
+
+绿态链接命令行（`-v` 存档）出现了修复前完全缺失的那一项：
+
+```
+-L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs
+```
+
+### 4.2 真实 DejaGnu 跑同一条用例（关键：这一轮才证明 `g++_link_flags` 真的转真了）
+
+用项目自己的入口，不手搓 runtest 参数：
+
+```bash
+cd /mnt/sda1/gccdev/build/gcc
+make check-g++ RUNTESTFLAGS='dg.exp=init/ctor1.C'
+```
+
+**绿态结果（12:05:34 起跑）**：
+
+```
+# of expected passes		6
+PASS: g++.dg/init/ctor1.C  -std=c++20 (test for excess errors)
+PASS: g++.dg/init/ctor1.C  -std=c++20 execution test
+PASS: g++.dg/init/ctor1.C  -std=c++98 (test for excess errors)
+PASS: g++.dg/init/ctor1.C  -std=c++98 execution test
+PASS: g++.dg/init/ctor1.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/init/ctor1.C  -std=c++26 execution test
+```
+
+**红态结果（临时移走修复文件、跑完立即恢复）**：
+
+```
+FAIL: g++.dg/init/ctor1.C  -std=c++20 (test for excess errors)
+FAIL: g++.dg/init/ctor1.C  -std=c++98 (test for excess errors)
+FAIL: g++.dg/init/ctor1.C  -std=c++26 (test for excess errors)
+# of unexpected failures	3
+# of unresolved testcases	3
+```
+
+### 4.3 决定性证据：`g++_link_flags` 算出的 `ldflags` 前后对比
+
+这是验收标准点名要求的那一项。取自两轮 DejaGnu 的 `g++.log` 里 `ALWAYS_CXXFLAGS` 记录的 `ldflags=` 段：
+
+**红态**（`red2.g++.log`）：
+```
+ldflags= -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/experimental/.libs -B/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libitm/ -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libitm/.libs}
+```
+→ 主 `.libs` 的 `-L` **不在**里面，只有 `experimental/.libs` 和 `libitm/.libs`。
+
+**绿态**（`green2.g++.log`）：
+```
+ldflags= -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/.libs  -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/experimental/.libs -B/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libitm/ -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libitm/.libs}
+```
+→ `-L.../libstdc++-v3/src/.libs` **出现了**。
+
+同一轮红态 `g++.log` 里 `cannot find -lstdc++` 出现 6 次，绿态 0 次。红绿两轮唯一的环境差异就是 §3.2 那条 `cp`，没有改任何 `site.exp`、`Makefile` 或测试脚本。
+
+---
+
+## 5. 全量重跑状态（脱离 session）
+
+| 项 | 值 |
+|---|---|
+| systemd unit（user） | `check-gcc-cxx-01a25c5a.service` |
+| 起跑时间 | `Thu 2026-12-10 12:09:05 CST` |
+| 命令 | `cd /mnt/sda1/gccdev/build/gcc && make check-parallel-g++ -j4` |
+| MemoryMax | 10G（14GB 物理内存，不并行多套件） |
+| 日志 | `/home/nick/.gopi/sessions/01a25c5a-998d-75ae-80da-dc09f7f60745/full-check-g++.log` |
+| 冻结快照 | 同目录 `frozen-snapshot.txt` |
+
+**实测速率（12:12:47，运行 222 秒）**：
+
+```
+PASS=9999  FAIL=0  cannot find -lstdc++=0
+rate ≈ 162146 PASS/hour ≈ 45.0 PASS/s
+```
+
+（同一次重跑在 12:12:20 即运行 195 秒时的读数是 `PASS=8333 FAIL=0 cannot find=0`、≈153840 PASS/hour，两次读数一并在案以显示增长趋势。）
+
+对照红态同一时段量级：红态全程 11917 FAIL 且 12751 次 `cannot find -lstdc++`。重跑到该时点 **FAIL 为 0、cannot find 为 0**，方向正确。
+
+**本文件写作时的收口状态：全量重跑仍在运行，未产出最终 `# of unexpected failures` 汇总行。** 按验收口径，此处只报 unit 名、起跑时间、实测 PASS 速率，**不编造任何 PASS/FAIL 总数**。14.4.0 成功树的对照量级是 259420 PASS / 1 FAIL，可作为最终是否落回正常水位（而非 11917 FAIL）的判据。
+
+---
+
+## 6. 复现与自查方法
+
+想从零确认这条根因链，按顺序执行：
+
+```bash
+D=/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/libstdc++-v3/src/.libs
+
+# 1) 链接目标是否悬空（红态应输出 No such file or directory）
+namei -l $D/libstdc++.so
+
+# 2) tcl file exists 的等价判据（红态应 FALSE）
+test -e $D/libstdc++.so && echo TRUE || echo FALSE
+
+# 3) 最小样本链接（红态 rc=1 且报 cannot find -lstdc++）
+printf 'int main(){return 0;}\n' > /tmp/t1.cc
+/mnt/sda1/gccdev/build/gcc/xg++ -B/mnt/sda1/gccdev/build/gcc/ /tmp/t1.cc -o /tmp/t1; echo "rc=$?"
+
+# 4) 反证：显式加 -L 仍失败 ⇒ 根因是文件不存在，不是路径缺失
+/mnt/sda1/gccdev/build/gcc/xg++ -B/mnt/sda1/gccdev/build/gcc/ -L$D /tmp/t1.cc -o /tmp/t1; echo "rc=$?"
+
+# 5) 真跑单条用例（红→绿判定）
+cd /mnt/sda1/gccdev/build/gcc && make check-g++ RUNTESTFLAGS='dg.exp=init/ctor1.C'
+```
+
+修复只需 §3.2 那一条 `cp`；撤销即 `rm` 掉补入的文件（会恢复成悬空）。本次验证时正是用 `mv` 临时移走再移回完成红态对照，移回后 sha256 与 §3.3 一致。
+
+---
+
+## 7. 证据文件清单
+
+全部位于 `/home/nick/.gopi/sessions/01a25c5a-998d-75ae-80da-dc09f7f60745/`：
+
+| 文件 | 内容 |
+|---|---|
+| `red-green/env-before.txt` | 修复前 `ls -lL`/`readlink`/`test -e`/源文件 sha256/同文件系统判定 |
+| `red-green/red.ctor1.out` | 红态直接链接输出（rc=1，cannot find -lstdc++） |
+| `red-green/green.ctor1.out` | 绿态直接链接输出（rc=0，空） |
+| `red-green/red.ctor1.v.out` | 红态 `-v` 链接命令行（无 src/.libs） |
+| `red-green/green.ctor1.v.out` | 绿态 `-v` 链接命令行（含 src/.libs） |
+| `red-green/red.runtest.log` | 红态 DejaGnu 单用例（3 FAIL / 3 UNRESOLVED） |
+| `red-green/green.runtest2.log` | 绿态 DejaGnu 单用例（6 PASS） |
+| `red-green/red2.g++.log` / `.sum` | 红态 DejaGnu 原始 log/sum（含 ldflags 缺项证据） |
+| `red-green/green2.g++.log` / `.sum` | 绿态 DejaGnu 原始 log/sum（含 ldflags 含项证据） |
+| `red-green/red-baseline.extract.txt` | 原全量红态基线（11917 FAIL / 12751 cannot find） |
+| `red-green/red-green-deciding.txt` | 红绿决定性对照汇总 |
+| `frozen-snapshot.txt` | 全量重跑 unit 名、起跑时间、命令、MemoryMax、日志路径 |
+| `full-check-g++.log` | 全量重跑实时日志（写作时仍在增长） |
+
+### 7.1 一处必须诚实说明的取证失误
+
+本轮早期我用 `runtest --tool g++ ... --all` 与 `runtest --tool g++ ... g++.exp RUNTESTFLAGS=...` 试跑单用例，这两次**覆盖了原全量 `g++.sum` 与 `g++.log`**（原文件 21661345 / 173478877 字节被替换成 245 / 4239 字节）。原始基线数字（`# of expected passes 237785`、`# of unexpected failures 11917`、`# of expected failures 2354`、`# of unresolved testcases 9855`、`# of unsupported tests 1883`、`grep -c 'cannot find -lstdc++' = 12751`、`grep -c '^FAIL:' = 11917`）是在覆盖**之前**用三次独立 grep 实测得到并已抄录进 `red-baseline.extract.txt` 的，但这些数字现在无法再从磁盘上的 `g++.sum` 复现。
+
+正确入口是 `make check-g++ RUNTESTFLAGS='dg.exp=<case>'` —— 它会自己写好 `site.exp` 与 `tmpdir`。绕开 Makefile 直接调 `runtest` 会踩这个坑。所幸分片目录 `g++1/g++2/g++3` 在覆盖时尚未生成，当前全量重跑正基于干净的目录结构产出新数据。
