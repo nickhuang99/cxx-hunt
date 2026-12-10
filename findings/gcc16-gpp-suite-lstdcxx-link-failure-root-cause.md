@@ -812,6 +812,22 @@ $ grep -c 'cannot find -lstdc++' $D/g++.log → 0
 $ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
 ```
 
+### 9.5 本 run 最后一条命令之前的最新读数（2026-12-10 12:35:08 CST）
+
+```
+$ date → 2026-12-10 12:35:08 CST
+$ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
+$ grep -c '^PASS:'       $D/g++.sum → 30996
+$ grep -c '^FAIL:'       $D/g++.sum → 0
+$ grep -c '^UNRESOLVED:' $D/g++.sum → 0
+$ grep -c '^XFAIL:'      $D/g++.sum → 401
+$ grep -c '^# of '       $D/g++.sum → 0        ← 仍无汇总行 ⇒ 仍未收口
+$ grep -c 'cannot find -lstdc++' $D/g++.sum → 0
+$ grep -c 'cannot find -lstdc++' $D/g++.log → 0
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
+$ test -e .../src/.libs/libstdc++.so.6.0.36 && sha256sum → f342dcba…deedaf0ff（与 install/lib64 一致，修复仍在位）
+```
+
 **交付状态（本 run 结束）**
 
 | 项 | 状态 |
@@ -822,7 +838,7 @@ $ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestar
 | 最小样本红→绿（同命令：`red2` 3 FAIL/0 PASS → `green2` 0 FAIL/6 PASS；`ldflags` 无→有 `src/.libs`；`cannot find` 6→0） | 已完成（§4.2、§9.1） |
 | 判据有效性检验（裸 `xg++` 不是有效判据，14.4.0 亦 rc=1） | 已完成（§9.2） |
 | 全量 `check-gcc-c++` 收口 | **未完成**。unit `check-gcc-cxx-01a25c5a.service` active / NRestarts=0 / 起跑 2026-12-10 12:09:05 CST / 冻结快照 `frozen-snapshot.txt`；无 `# of ` 汇总行，故**不报**最终 PASS/FAIL 总数与总时长 |
-| worktree | `git status --porcelain` 空；HEAD `a5dd20c`；相对 cut point `14e7309` 的 diff = 1 file / +798 行（仅本文件） |
+| worktree | `git status --porcelain` 空；最终 HEAD `b55a40e`；相对 cut point `14e7309` 的 diff = 1 file / +835 行（仅本文件） |
 | 发布 | 由 clone 通道 delivery loop 在 run END hook 执行一次；本 run 未手推、未建任何服务端 ref |
 
 收口只需两条命令：
