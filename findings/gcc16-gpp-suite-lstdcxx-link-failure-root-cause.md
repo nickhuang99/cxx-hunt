@@ -503,3 +503,36 @@ $ PASS 行（g++.sum）12:27:12 → 15795；不重复用例 1081 / 分母 14053 
 **结论（严格按验收口径）**：全量重跑**未完成**，因此本文件不给出任何最终 PASS/FAIL 总数，也不给总时长承诺。可交付的是：unit 名、起跑时间、冻结快照路径、以及七个口径一致的实测速率窗口（9.8 / 11.42 / 6.12 / 2.22 / 1.85 / 5.95 / 6.62 PASS 每秒 —— 差一个数量级，正是拒绝外推的理由）。收口时（无论何时）只需两条命令即可判定，见 §5.3。
 
 方向性判断（有据、非编数）：在已覆盖的 1081 个不重复用例上 `FAIL=0`、`UNRESOLVED=0`、`cannot find -lstdc++=0`，而红态同一口径是 11917 FAIL / 12751 次 cannot find —— 链接失败这条链已被切断。
+
+### 8.4 收口时刻的最终实测快照（2026-12-10 12:28:14 CST）
+
+本 run 结束前最后一次取证，命令与原始输出逐字如下：
+
+```
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts
+ActiveState=active
+NRestarts=0
+
+$ ls -l /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+-rw-rw-r-- 1 nick nick 1561217 Dec 10 12:28 .../g++.sum
+
+$ grep -c '^PASS' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum      → 16372
+$ grep -c '^FAIL' /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum      → 0
+$ grep -c '^UNRESOLVED' .../g++.sum                                      → 0
+$ grep -c '^# of ' .../g++.sum                                           → 0     ← 仍无汇总行
+$ grep -c 'cannot find -lstdc++' .../g++.sum                             → 0
+$ grep -c 'cannot find -lstdc++' .../g++.log                             → 0
+
+修复仍在位（同一时刻复核）：
+$ ls -l .../libstdc++-v3/src/.libs/libstdc++.so{,.6}
+libstdc++.so   -> libstdc++.so.6.0.36
+libstdc++.so.6 -> libstdc++.so.6.0.36
+$ sha256sum .../src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （与 §3 修复时一致）
+$ test -e .../src/.libs/libstdc++.so && echo EXISTS_TRUE   → EXISTS_TRUE
+```
+
+累计 PASS 由 12:27:12 的 15795 增至 12:28:14 的 16372（+577，62 秒 ⇒ ≈9.3 PASS/秒，
+与窗口口径同量级）。`FAIL`、`UNRESOLVED`、`cannot find -lstdc++` 全程为 0，汇总行仍缺
+⇒ **仍未收口**，本文件不写总数。unit 名 `check-gcc-cxx-01a25c5a.service`、起跑
+12:09:05 CST、冻结快照 `frozen-snapshot.txt`（本 session 证据目录）、七窗口速率见 §8.3。
