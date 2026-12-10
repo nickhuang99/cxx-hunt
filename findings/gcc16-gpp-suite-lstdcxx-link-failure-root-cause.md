@@ -563,3 +563,31 @@ $ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' .../g++.sum → 17241（
 **本 run 的收口陈述**：环境根因已修复并用最小样本取证红→绿；全量重跑**仍在进行**
 （`ActiveState=active`、`NRestarts=0`），`g++.sum` 至今**没有** `# of ` 汇总行，
 因此本文件不给出最终 PASS/FAIL 总数、不报完成。后续判定只需 §5.3 的两条命令。
+
+### 8.6 本 run 真正最后一刻的取证（2026-12-10 12:29:15 CST）
+
+```
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts
+NRestarts=0
+ActiveState=active
+
+$ ls -l --time-style=+%H:%M:%S /mnt/sda1/gccdev/build/gcc/testsuite/g++/g++.sum
+-rw-rw-r-- 1 nick nick 1849045 12:29:15 .../g++.sum
+
+$ grep -c '^PASS'        .../g++.sum → 19211
+$ grep -c '^FAIL'        .../g++.sum → 0
+$ grep -c '^UNRESOLVED'  .../g++.sum → 0
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR)' .../g++.sum → 19601（结果行）
+$ grep -c '^# of '       .../g++.sum → 0        ← 仍无汇总行 ⇒ 未收口
+$ grep -c 'cannot find -lstdc++' .../g++.sum → 0
+
+$ sha256sum .../libstdc++-v3/src/.libs/libstdc++.so.6.0.36
+f342dcbab81dcfcdcc34393d40a28eccb85c6d37104e6a5cecb2523deedaf0ff   （与 §3 一致，修复在位）
+```
+
+三个连续快照合看（12:28:14 → 12:28:46 → 12:29:15）：PASS 16372 → 16859 → 19211，
+即该 61 秒区间平均 ≈46.5 PASS/秒，与 §8.3 的七个窗口（1.85～11.42）又差一档 ——
+**再次证明单窗口/单区间速率都不能外推**，本文件因此只并列窗口、不给总时长。
+
+本 run 到此结束，全量重跑继续在 unit `check-gcc-cxx-01a25c5a.service` 里跑；
+收口判定仍只用 §5.3 的两条命令（`ActiveState` 与 `grep -c '^# of ' g++.sum`）。
