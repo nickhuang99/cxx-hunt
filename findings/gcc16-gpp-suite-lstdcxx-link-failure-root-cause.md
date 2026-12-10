@@ -200,11 +200,15 @@ readlink libstdc++.so → libstdc++.so.6.0.36   （链接未被改动）
 
 | | 红态（悬空） | 绿态（补回后） |
 |---|---|---|
-| 命令 | `xg++ -B... init/ctor1.C ... -o /tmp/ctor1.red` | 同左，`-o /tmp/ctor1.green` |
+| 命令 | `xg++ -B... init/ctor1.C ... $LD_RED -o /tmp/ctor1.red` | `xg++ -B... init/ctor1.C ... $LD_GREEN -o /tmp/ctor1.green` |
 | **rc** | **1** | **0** |
 | 输出 | `/usr/bin/ld: cannot find -lstdc++: No such file or directory`<br>`collect2: error: ld returned 1 exit status` | 无输出 |
 | 产物 | 无 | `/tmp/ctor1.green`，16776 字节 |
 | `-Wl,-t` 解析 | 无 | `.../libstdc++-v3/src/.libs/libstdc++.so` |
+
+> **更正（见 §9.1）**：红绿两次调用的 flag 集合**不同**——绿态多了一项 `-L.../src/.libs`。
+> 因此这一对**不是**同命令红→绿，它只证明「该目录里有可解析的 .so 时链接成功」。
+> 本文件真正承重的同命令红→绿证据是 §4.2 的 `red2` / `green2`（同一条 `runtest` 命令，只差实体在不在位）。
 
 绿态链接命令行（`-v` 存档）出现了修复前完全缺失的那一项：
 
@@ -695,3 +699,100 @@ $ ls -l .../src/.libs/libstdc++.so.6 → symlink → libstdc++.so.6.0.36
 **本文件的最终结论不变：环境根因已修复且红→绿已取证；全量重跑未收口（unit `check-gcc-cxx-01a25c5a.service`
 在 12:30:43 仍 active、NRestarts=0、`g++.sum` 无 `# of ` 汇总行），故不报 PASS/FAIL 总数——
 只报 unit 名、起跑时间 2026-12-10 12:09:05 CST、冻结快照路径与上面这些实测瞬时值。**
+
+---
+
+## 9. 收口前的两条自我更正与最终状态（2026-12-10 12:33–12:34 CST）
+
+本节是收尾前的**再取证**。它更正了本文件 §4.1 的一处表述，并新增一条对验收判据本身的有效性检验。
+两条都是实测，命令与原始输出都贴出。
+
+### 9.1 更正：§4.1 的「直接链接」红/绿不是同一条命令
+
+§4.1 的表格写「命令：`xg++ -B... init/ctor1.C ... -o /tmp/ctor1.red`｜同左，`-o /tmp/ctor1.green`」，
+暗示红绿两态用的是**同一条命令**。查本 run 的 session 记录（round 22 与 round 24 的 bash 原文）后确认：
+**不是**。两次调用的 flag 集合不同——
+
+- 红态（round 22，`red.ctor1.*`）用的是 `LD_RED`：
+  `-L.../src/experimental/.libs -B.../libitm/ -L.../libitm/.libs`
+- 绿态（round 24，`green.ctor1.*`）用的是 `LD_GREEN`，**多了一项**：
+  `-L.../libstdc++-v3/src/.libs  -B.../src/.libs -L.../src/experimental/.libs -B.../libitm/ -L.../libitm/.libs`
+
+也就是说 `rc 1 → 0` 里混杂了「多了那个 `-L`」这一变量。它仍然是有意义的证据（它证明**该目录里有可解析的
+`.so` 时链接就成功**，即 §1.4 反证的另一面），但它**不是**同命令红→绿。
+
+**同命令、同入口、只差环境的那一对证据是 §4.2 的 `red2` / `green2`**：两次都是
+`runtest --tool g++ --target_board=unix --srcdir ... g++.exp RUNTESTFLAGS='dg.exp=ctor1.C'`，
+唯一的差别是 `.libs/libstdc++.so.6.0.36` 在不在位。那一对才是本文件红→绿判定的承重证据：
+
+| | 红态 `red2`（12:07，实体移走） | 绿态 `green2`（12:05，实体在位） |
+|---|---|---|
+| `# of unexpected failures` | 3 | 0 |
+| `# of unresolved testcases` | 3 | 0 |
+| `# of expected passes` | 0 | **6** |
+| `g++.log` 里 `ldflags=` 是否含 `src/.libs` | **无**（只有 `src/experimental/.libs` 与 `libitm/.libs`） | **有** |
+| spawn 命令行抽取（`awk '/spawn.*ctor1\.C/' \| tr ' ' '\n' \| grep -E '^-L'`） | `-L.../src/experimental/.libs`、`-L.../libitm/.libs` | 上述两项 **+ `-L.../libstdc++-v3/src/.libs`** |
+| `cannot find -lstdc++` 出现次数 | 6 | 0 |
+
+（两轮用时序上绿先红后，因为红态是把已修好的实体临时 `mv` 走跑一轮再 `mv` 回来；见 §4.2。）
+
+### 9.2 新增有效性检验：「裸 xg++ 能否链接」根本不是有效判据
+
+收口前想复核「修复后裸 `xg++` 就能链接」，实测**否**——而且**已知良好的 14.4.0 树同样否**。
+原始输出存档 `close-bare-driver-probe.txt`：
+
+```
+--- GCC 16.2.0 build 树，裸 xg++（无 -L）---
+/usr/bin/ld: cannot find -lstdc++: No such file or directory
+collect2: error: ld returned 1 exit status
+rc=1
+--- GCC 16.2.0 build 树，显式 -L.../src/.libs（修复在位）---
+rc=0
+--- GCC 14.4.0 成功树，裸 xg++（同形态调用）---
+/usr/bin/ld: cannot find -lstdc++: No such file or directory
+collect2: error: ld returned 1 exit status
+rc=1
+--- 14.4.0 裸 xg++ 命令行是否含 src/.libs ---  0
+--- 16.2.0 裸 xg++ 命令行是否含 src/.libs ---  0
+--- 16.2.0 显式 -L 命令行是否含 src/.libs ---  5
+--- specs 内建计数 ---  16.2.0 specs: 0   14.4.0 specs: 0
+```
+
+`dumpspecs | grep -c 'libstdc++-v3/src/\.libs'` 在两棵树都是 **0**：这个 `-L` 从来不由 driver 的 specs 提供，
+只由 `g++_link_flags`（DejaGnu）或人工命令行提供。所以：
+
+- **「裸 `xg++` 修复后应 rc=0」是错的判据**——14.4.0 这棵一切正常的树也 rc=1，用它判会得到假阴性。
+- 验收里「`xg++ -v` 命令行出现 `-L.../src/.libs`」这一条，只在 **`-L` 被提供**的前提下可满足。本文件给的
+  证据是两条，都存档：
+  1. 显式提供时解析成功（`-Wl,-t`，存档 `close-resolution-probe.txt`）：
+     `.../libstdc++-v3/src/.libs/libstdc++.so`（rc=0；同命令去掉 `-L` 仍是 `cannot find -lstdc++`）；
+  2. **DejaGnu 自己算出的**命令行含该项（`green2.g++.log` 的 spawn 行，由 `g++_link_flags` 生成）：
+
+     ```
+     ... -L/mnt/sda1/gccdev/build/x86_64-pc-linux-gnu/./libstdc++-v3/src/.libs
+         -L.../src/experimental/.libs -B.../libitm/ -L.../libitm/.libs -lm -o ./ctor1.exe
+     ```
+
+     红态同一条抽取里**没有**第一项。
+
+结论不变：根因是 `.libs` 里缺实体（悬空链接），修复是补回实体；但判定用的必须是 DejaGnu 这条链，不是裸 driver。
+
+### 9.3 收口前的最终状态（2026-12-10 12:33:47 CST）
+
+```
+$ date → 2026-12-10 12:33:47 CST
+$ D=/mnt/sda1/gccdev/build/gcc/testsuite/g++
+$ grep -c '^PASS:'       $D/g++.sum → 29298
+$ grep -c '^FAIL:'       $D/g++.sum → 0
+$ grep -c '^UNRESOLVED:' $D/g++.sum → 0
+$ grep -c '^XFAIL:'      $D/g++.sum → 397
+$ grep -cE '^(PASS|FAIL|UNRESOLVED|XFAIL|XPASS|ERROR):' $D/g++.sum → 29695
+$ grep -c '^# of '       $D/g++.sum → 0        ← 仍无汇总行 ⇒ 未收口
+$ grep -c 'cannot find -lstdc++' $D/g++.sum → 0
+$ systemctl --user show check-gcc-cxx-01a25c5a.service -p ActiveState -p NRestarts --value → active / 0
+$ test -e .../src/.libs/libstdc++.so → EXISTS_TRUE
+```
+
+最新实测速率窗口：12:31:27 → 12:33:47 的 140 秒内 PASS 22700 → 29298（+6598，≈47 PASS/秒）；
+12:30:17 → 12:31:27 是 ≈18.5 PASS/秒；更早的窗口低到 1.85–2.22 PASS/秒。**同一轮里窗口速率相差 25 倍**，
+所以本文件一律不外推总时长、不报最终总数——这正是验收口径要求的行为。
