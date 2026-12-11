@@ -29,9 +29,20 @@ check-clang unit rc = 0
 
 **没有 Failed，无需分类。** environment / known-fail / real-bug 三类均为 0 条。
 
-主持人特别提醒的核对：clang-22 曾有 54 个 environment 失败（gcc-12 装了 C 没装 g++-12 → `-Wgcc-install-dir-libstdcxx` 告警污染 `-Werror` 和 `-NOT:` 断言）。本版在 build 产物的 `bin/clang.cfg` 注入 `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11`，实测编译空 TU 告警消失（0 输出 rc=0）。**结果证明 clang.cfg 不只覆盖了告警，连实际 libstdc++ 头查找一并覆盖——Failed 从 clang-22 的 54 降到 0。** 不是把 environment 糊成 known-fail，是根因从配置层真消除。
+主持人特别提醒的核对：clang-22 曾有 54 个 environment 失败（gcc-12 装了 C 没装 g++-12 → 新诊断 `-Wgcc-install-dir-libstdcxx` 多输出一条 warning，打乱 FileCheck 逐行断言）。**但 clang-20 与这 54 个失败无关**：源码 grep 该诊断在 clang-20/21 是 0 文件命中（该诊断 22.1.8 才引入），且本节"三·补"的无 cfg 对照实验证明无 cfg 也是 0 Failed。`bin/clang.cfg` 注入 `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11` 对 clang-20 是**多余的**（消除一个不存在的问题），clang-20 的 0 Failed 是它自身基线干净，不是 cfg 的功劳。有效性证据只有 clang-22+cfg 那条（另案，待跑）。
 
 Expectedly Failed 31 是 lit 的 XFAIL（该版本已知预期失败），属 `known-fail` 类别，但它们是"预期内"、不算 Failed——LLVM 官方口径里 XFAIL 单独列、不计入失败。
+
+## 三·补、无 cfg 对照实验（2026-12-11 晚，排除 cfg 对 clang-20 的必要性）
+
+移走 `bin/clang.cfg` 后重跑 check-clang（systemd unit `gopi-clang20-nocfg`，日志 `/mnt/sda2/clangdev/clang20-nocfg-lit.log`）：
+
+```
+rc=0；46316 Total / 42487 Passed / 3792 Unsupported / 31 XFAIL / 6 Skipped / 0 Failed
+Testing Time: 1437.11s（有 cfg 那次 674.72s，差 2 倍是同期 clang-21 构建抢 CPU，数字逐字相同）
+```
+
+**结论（口径严格）**：有 cfg 与无 cfg 两次数值逐字相同（0 Failed），加上源码 grep 该诊断 0 命中——**只证明 clang.cfg 对 clang-20 是多余的、20 的基线本来干净**。它**不证明** cfg 的有效性（有效性证据只有 clang-22+cfg 的 54→0，另案）。实验后 cfg 已放回原位（51B）。
 
 ## 四、构建与测试环境
 
