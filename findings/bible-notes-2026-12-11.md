@@ -27,7 +27,7 @@
 > `requires { E1; requires C<decltype((E1))>; E2; requires D<decltype((E2)), A1,⋯,An>; };`
 > (including in the case where n is zero)."
 
-这是 PR102728 判定的条文基石：`{E}->C` 与 `E; requires C<decltype((E))>;` **等价**（标准明写 "is equivalent to"）。
+这是 PR102728 判定的条文基石：`{E1}->C` 与 `E1; requires C<decltype((E1))>;` **等价**（标准明写 "is equivalent to"）；这里的 `E1` 是标准原文的元变量，与 (1.3.2) 里指单个被测表达式的 `E` 不是同一个符号，写上游报告时须沿用原文的 `E1/E2`。
 
 ### `[expr.prim.req]/2` 逐字原文
 
@@ -69,8 +69,8 @@
 
 2026-12-05 判定书（`findings/p102728-verdict.md`，commit 6d37f70）结论是 rejects-valid，核心判据当时写为 `[expr.prim.req.compound]/1 Example 1` 的等价式 + "GCC 自身违反等价式"。本份把该判定升级为**逐字条文铁证链**（4 环）：
 
-1. **环 1（等价式）**：`[expr.prim.req.compound]/1` Example 1 逐字规定 `{E}->C` **is equivalent to** `E; requires C<decltype((E))>;`。
-2. **环 2（不求值）**：`[expr.prim.req]/2` 逐字规定 requirement-body 里的表达式是 **unevaluated operands**；`[expr.context]/1` 逐字规定 "**An unevaluated operand is not evaluated**"。故 `decltype((E))` 里的 E **不应被求值**。
+1. **环 1（等价式）**：`[expr.prim.req.compound]/1` Example 1 逐字规定 `{E1}->C` **is equivalent to** `E1; requires C<decltype((E1))>;`。
+2. **环 2（不求值）**：`[expr.prim.req]/2` 逐字规定 requirement-body 里的表达式是 **unevaluated operands**；`[expr.context]/1` 逐字规定 "**An unevaluated operand is not evaluated**"。故 `decltype((E))` 里的 E **不应被求值**（此 E 是 (1.3.2) 中指单个被测表达式的元变量，与环 1 等价式里的 E1 区分）。
 3. **环 3（GCC 自相矛盾）**：实测 GCC 16.2 对等价式右式 `requires C<decltype((E))>` 求值为真（rc=0），对左式 `{E}->C` 求值为假（rc=1）。标准明写二者等价，GCC 却给出相反结果——违反环 1 的等价式，是**实现层硬矛盾**，不依赖 clang。
 4. **环 4（GCC 错误诊断自证）**：GCC 的诊断是 "return-statement with no value, in function returning 'void (*&)()'"——它在**约束求值期间把 `decltype((E))` 当作 lambda 的返回类型去检查其函数体**。但由环 2，E 是 unevaluated operand、根本不该被求值、更不该实例化 lambda 函数体。GCC 把对 unevaluated 表达式的函数体检查所产生的伪诊断，当成了约束不满足。
 
