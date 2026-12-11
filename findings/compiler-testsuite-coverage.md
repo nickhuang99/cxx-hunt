@@ -508,8 +508,25 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
 | 13.0.1（系统包） | Total 14174 / **Passed 12973 / Failed 0** / Unsupported 1176 / XFAIL 25（MinSizeRel、assertions OFF、仅 X86、无 zlib；**不含 Clang-Unit gtest**）。前两轮 124 条 FAIL 全数为伪构建树基础设施缺失（11 个辅助工具 + have_zlib 开关不一致），已逐条证伪 | 全量已真跑；assertions/非X86/Clang-Unit 为明确边界 | `findings/clang-13-check-clang.md` |
 | 13.0.1（自构建 assertions ON） | Total 28349 / **Passed 27189 / Failed 0** / Unsupported 1131 / XFAIL 26 / Skipped 3（Release + `LLVM_ENABLE_ASSERTIONS=ON` + `LLVM_BUILD_TESTS=ON`，仅 X86；含 **Clang-Unit 14175 条**，0 FAIL）。三重核对枚举/运行头/xunit 三口径均 28349、差额 0 | 补上系统包版两条边界（assertions + Clang-Unit）；非X86/zlib 仍缺口 | `findings/clang-13-asserts-check.md` |
 | 17.0.6 | 31018 Passed / 0 Failed（加 LD_LIBRARY_PATH 后）；此前 28 FAIL 全是 GLIBCXX_3.4.32 运行库问题 | 加 GCC16 lib64 后全绿 | 见 `findings/compiler-inventory.md`，无独立文档 |
-| 22.1.8 | Total 49760 / Passed 44504 / Failed 54 | 54 个全为本机环境（gcc-12 装了 g++-12 没装 → -Wgcc-install-dir-libstdcxx 污染 -Werror 用例），非 clang 缺陷 | `findings/clang22-check-clang-verdict.md` |
-| 23.1.7 / 21.1.8 / 20.1.8 | 23.1.7 **全量已真跑**：24946/18558/548，548 条逐条取证**无一是上游缺陷**（1 条为本地研究补丁回归）；20/21 **lit 阻断已解除**（修复 site cfg 查找路径，证伪"源码包残缺"），实测子集：20 Preprocessor 340/336/0、21 354/348/0，五目录 20 1892/1798/60、21 1935/1891/8；全量推算 9.6h 未跑完 | `findings/clang-20-21-23-check-clang.md`；工具 `tools/gen-llvm-lit.py`、`gen-lit-site-cfg.py` |
+| 22.1.8 | Total 49760 / Passed 44504 / **Failed 54**（无 cfg 与加 cfg 两次逐字相同） | 54 个 100% 由 22.1.8 新诊断 `-Wgcc-install-dir-libstdcxx` 引起（gcc-12 装了 g++-12 没装），非 clang 功能缺陷；**lit 强制 `CLANG_NO_DEFAULT_CONFIG=1` 禁用 clang.cfg，故 cfg 无法规避**（arm A 实测）；真解法是装 g++-12 或改源码默认 GCC 路径，均未执行 | `findings/clang22-check-clang-verdict.md` |
+| 20.1.8 | Total 46316 / **Passed 42487 (91.73%) / Failed 0** / Unsupported 3792 / XFAIL 31 / Skipped 6，674.72s | 有 cfg / 无 cfg 两次数字逐字相同 → cfg 对 20 多余（源码 0 命中该诊断，20 基线干净）；三判据证明 Failed=0 | `findings/clang20-check-clang-verdict.md` |
+| 21.1.8 | Total 47752 / **Passed 43261 (90.60%) / Failed 0** / Unsupported 4456 / XFAIL 29 / Skipped 6，673.95s | 源码 0 命中该诊断、日志 0 次，cfg 多余；三判据证明 Failed=0；Total 落在序列 20→22 之间 | `findings/clang21-check-clang-verdict.md` |
+| 23.1.7 | Total 24946 / Passed 18558 / Failed 548 | 548 条逐条取证**无一是上游缺陷**（412 BUILD_SHARED_LIBS=OFF 链接失败、58 工具缺失、1 条本地研究补丁回归等），本机环境问题 | `findings/clang-23-check-clang.md` |
+
+## 六版本 check-clang 横向总表（2026-12-12 收口）
+
+| 版本 | Total | Passed | Failed | 该诊断 | 备注 |
+|---|---|---|---|---|---|
+| 14.0.6 | 29883 | 28245 | 0 | 无（22 前未引入） | 12 月实测 |
+| 15.0.7 | 31079 | 29395 | 0 | 无 | 12 月实测 |
+| 16.0.6 | 33262 | 30316 | 0 | 无 | 12 月实测 |
+| 20.1.8 | 46316 | 42487 | 0 | 源码 0 命中 | 今晚，cfg 多余 |
+| 21.1.8 | 47752 | 43261 | 0 | 源码 0 命中 | 今晚，cfg 多余 |
+| 22.1.8 | 49760 | 44504 | **54** | 源码 3 文件命中 | 12 月+今晚 arm A，lit 禁用 cfg 无法规避 |
+
+**这条线证明了什么 / 没证明什么（边界必读）**：
+- **证明了**：clang 22.1.8 引入的新诊断 `-Wgcc-install-dir-libstdcxx` 与现有 FileCheck 断言不兼容（多一行 warning 打乱逐行匹配），造成本机 54 个测试失败；lit 强制 `CLANG_NO_DEFAULT_CONFIG=1` 使 `clang.cfg` 无法规避；该诊断在 20/21 及更早版本不存在。
+- **没证明**：其他任何关于 clang 质量/正确性的结论。6 个版本里 5 个 0 Failed 只说明"在默认配置下测试套件通过"，**不等于编译器在所有代码上都正确**。22 的 54 Failed 也全是本机 gcc/g++-12 不配对的环境问题，非 clang 功能缺陷。
 
 ## 覆盖缺口（诚实）
 
