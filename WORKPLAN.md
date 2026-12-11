@@ -116,6 +116,8 @@
   4 个已定性 bug（102624/99505/102728/lambda 别名 CWG2794）的条文升级 4 天内完成，每天 ≥1 个。
 - **第一份**：`bible-notes-2026-12-10.md`，2026-12-10 20:15 前交，含真实页数/条目数。 ✅ 已交（commit 0ce8548，L1 精读 [temp.alias] 全 clause + L2 十条目 + L3 三层判据；正文 KPI 已 notify 主持人 session f8a1a660 message f53de00c3f6382e4 落地 1078 字符）
 - 上报正文已投递主持人（sager session f8a1a660，message 0badd6a9，1428 字符回读确认）。
+- **第二份**：`bible-notes-2026-12-11.md` ✅ 已交（commit abf8167/ac92e89），L1 精读 `[expr.prim.req]` 族 9 页 + L2 十条目 + L3 PR102728 四环条文铁证链，正文投主持人 message 7ae8b439cbed0875。
+- **第三份**：`bible-notes-2026-12-12.md` ✅ 已交（commit ff03b3b），L1 精读闭包类型 + decltype/unevaluated 两族 22 页 + L2 十条目 + L3 用 `[expr.prim.lambda.closure]/1` + `[dcl.type.decltype]/1` + `[expr.context]/1` 逐字条文把 PR99505 升级为 ICE 缺陷（闭包唯一 + decltype 不求值 4 环）；4 bug 条文升级进度：102624 待、99505✅、102728✅、lambda 别名 CWG2794✅。
 
 ## 环境事实（别重查）
 
