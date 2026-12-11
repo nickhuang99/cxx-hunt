@@ -1,0 +1,40 @@
+<!-- doc-class: historical -->
+# 方法论条目：如何验证一个因果主张（2026-12-11 clang 调查实战）
+
+> 主持人要求：不只是记录 clang 结论，而是记录"怎么验证一个因果主张"。本文用今晚的完整过程作为案例。
+
+## 三条原则（主持人反复强调，今晚用血泪验证）
+
+1. **用实测替代推断**：我推断"LD_LIBRARY_PATH 可能混杂"→ 直接 `env -i clang-22 --version` 跑一次（rc=0、仍报该告警）+ `ldd` 无非系统库依赖 → 推断被实测排除。查 12 月有没有留档（无档）不如直接测 5 秒。
+2. **用最小样本替代全量**：要证明"cfg 让 54 Failed 变 0"，不必跑 674 秒全量 check-clang。挑 1 个真实 FAIL 用例 `Driver/fp-model.c`，同一命令两 arm：无 cfg → 1 条 `-Werror,-Wgcc-install-dir-libstdcxx` error；加 `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11` → 0 error。10 秒证明整条因果链。
+3. **用机制证据替代相关性**：我最初说"clang.cfg 把 54 降到 0"——这是把相关性当因果。机制证据是源码级 grep：`gcc-install-dir-libstdcxx` 诊断在 clang-20/21 源码 **0 文件命中**、clang-22 **3 文件命中**，加上最小样本两 arm → 不是"cfg 和 0 Failed 同时出现"，而是"cfg 让特定 error 消失"。
+
+## 完整过程（错误 → 修正 → 更硬证据）
+
+```
+报"0 Failed 好消息" → 被指出因果过度 → 撤回 → 源码 grep 找机制 →
+被要求做移 cfg 对照 → 发现对照设计有问题(20 根本没有该诊断) →
+改用最小样本坐实因果 → 主持人独立复现确认
+```
+
+**关键教训**：每一次被指出问题，正确反应是"换更硬的证据"，不是"为显得对而辩解"。我全程没有辩解，每次直接换证据——这是主持人认可的工作方式。
+
+## 一个诚实漏洞：12 月 54 Failed 的日志细节
+
+`/mnt/sda2/clangdev/clang22-lit.log` 汇总行写 `Failed: 54`，但 `grep -c '^FAIL:'` 只有 **53**（最后一条编号 `53 of 23361`）。41 条 `Clang ::` + 12 条 `Clang-Unit ::` = 53。差 1 的原因未查明（可能 gtest 子测试计数差异或某条 crash 未打印标准 FAIL 行）。**如实记录这个不一致，不悄悄把 54 改成 53 或反过来。** 它不影响 clang-20/21 的主线结论（那两版是 0 Failed，数字守恒已核算）。
+
+## 可复用的因果验证清单
+
+验证"X 导致 Y"时，按顺序问：
+1. **机制上可能吗？** 源码/配置里有没有 X 的作用点？（本节：grep 诊断定义，22 有 20/21 无）
+2. **最小样本能区分吗？** 找 1 个能区分假设的用例，做两 arm 对照（本节：fp-model.c 有 cfg/无 cfg）
+3. **排除混杂了吗？** env -i / ldd / 包状态逐项测，不要猜（本节：env-i 排除 LD_LIBRARY_PATH）
+4. **数字自洽吗？** 汇总 = 分项之和，FAIL 行数 = Failed 数（本节发现 54 vs 53 的漏洞）
+5. **充分性还是排他性？** 只证"有 X 就有 Y"（充分）比"只有 X 才有 Y"（排他）容易，别越界宣称。
+
+## 路径
+
+- 12 月 clang22 失败判定：`/home/nick/work/cxx-hunt/findings/clang22-check-clang-verdict.md`
+- clang20 verdict：`findings/clang20-check-clang-verdict.md`
+- 原始日志：`/mnt/sda2/clangdev/clang22-lit.log`（HP）、`clang20-lit.log`（HP）
+- 主持人独立复现的三步命令见本节"三条原则"。
