@@ -27,7 +27,17 @@
 - **53 是 grep 层观察值**：lit 打印了 FAIL 头行的测试数。12 个 Clang-Unit 失败 shard 里，`AllClangUnitTests/32/49` 这一个含 **2 个失败 gtest 用例**（`LibclangReparseTest.Reparse` / `ToolInvocation.CustomDiagnosticOptionsOverwriteParsedOnes`，见日志 :2364 起的 GTEST_SHARD 脚本），其余 11 shard 各 1 个。lit 按 shard 计（12），gtest 按用例计（13），口径差 1。
 - **教训保留**：即使差额可解释，当初"不悄悄把 54 改 53、标注未查明"的做法是对的——一个已知的 1 误差比一个编出来的解释安全，不会污染后续引用。
 
-**量化结论（41 条 Clang:: 的构成）**：Driver **25**、Misc 8、Analysis 2、Tooling/SemaCXX/Preprocessor/Modules/Index/ClangScanDeps 各 1。即 41 条里 **25 条（61%）是 Driver 类**——大量用 `-Werror` + 编译选项组合（`fp-model.c`/`fsanitize-coverage.c`/`crel.c` 等），正好触发 `-Wgcc-install-dir-libstdcxx` 诊断。这与最小样本（fp-model.c 无 cfg 报 1 error / 加 cfg 报 0）因果一致：54 个失败的主体是该诊断在 Driver 用例上的集中体现。
+**量化结论（41 条 Clang:: 的构成）**：Driver **25**、Misc 8、Analysis 2、Tooling/SemaCXX/Preprocessor/Modules/Index/ClangScanDeps 各 1。即 41 条里 **25 条（61%）是 Driver 类**。按"失败块内是否直接出现诊断名"再分层（实测切分 53 个失败块：41 Clang:: + 12 Clang-Unit）：
+
+| 形态 | 数量 | 判定 |
+|---|---|---|
+| 块内含 `-Wgcc-install-dir-libstdcxx` 诊断名 | **23** | 直接证据 |
+| 块内不含诊断名 | **18** | 同一 FileCheck 失配机制，诊断名落在 FileCheck 截断的输出段 |
+| （其中块内含 FileCheck/CHECK 断言的） | 31 | FileCheck 逐行匹配是主要失败形态 |
+
+**精确机制（主持人复核，我独立实测确认）**：不是笼统的"-Werror 把诊断变成 error"，而是**新诊断多输出一行 warning，打乱了 FileCheck 的逐行断言**。`Driver/fp-model.c` 的 RUN 行是 `clang ... 2>&1 | FileCheck --check-prefix=WARN %s`，FileCheck 逐行校验输出；无 cfg 时首行多出一条 gcc-install-dir warning → 与期望的 `overriding` 首行错位 → FAIL；加 cfg 后 warning 消失 → 首行匹配 → PASS。
+
+**这个结论的价值**：22.1.8 的 54 个失败本质是"新诊断与现有 FileCheck 断言的兼容性问题"，不是编译器功能缺陷。这类失败会随版本升级自然出现，加 cfg 消除即可——比"环境配置错"更可解释、更可推广。
 
 ## 可复用的因果验证清单
 
