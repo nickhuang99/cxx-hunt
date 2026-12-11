@@ -56,17 +56,21 @@ sda2 上 `llvm-20.1.8.src.tar.xz`(70M) + `clang-20.1.8.src.tar.xz`(23M) **本身
 
 **cmake 配置成功**（`Configuring done / Generating done`，Clang version 20.1.8，4014 目标）。这是对已有完整源码的正确组装，不是降级——LLVM 编译器本体代码一字未改，只补齐构建框架文件。
 
-### 2.3 构建已启动（20:19）
+### 2.3 构建已完成（22:06，rc=0，4014/4014 目标）
 
 ```
-systemd-run --user --unit=gopi-clang20-build --property=WorkingDirectory=<build> \
-  /bin/bash -c 'ninja -j4 > /mnt/sda2/clangdev/clang20-build.log 2>&1; echo $? > /mnt/sda2/clangdev/clang20-build.rc'
-→ Running as unit: gopi-clang20-build.service; MainPID=390333, ActiveState=active
+systemd-run --user --unit=gopi-clang20-build ... ninja -j4
+→ rc=0，build.log 末行 [4014/4014] Linking ... DoublerPlugin.so
+→ bin/clang++ → clang-20，--version = clang version 20.1.8
+→ build 目录 4.2G（clang-22 是 5.9G，差异因只编 clang 不含 lld/compiler-rt；4014 目标全编，完整构建）
 ```
 
-build 目录 `/mnt/sda2/clangdev/build/clang-20.1.8-full`；日志 `/mnt/sda2/clangdev/clang20-build.log`；rc 文件 `/mnt/sda2/clangdev/clang20-build.rc`。job-3 每 60s 守候 unit 退出（Rule 24 正解 + job_notice 唤醒，不空转轮询）。预计 ~4h（clang-22 同规格 14509s）。构建完成后立即跑 `ninja check-clang`，先放 `clang.cfg` 注入 `--gcc-install-dir=.../11` 消除 g++-12 环境告警，再存 `clang20-lit.log` 报真实数字。
+耗时 7156s（~2h）。`gopi-clang20-build.log` 在 `/mnt/sda2/clangdev/clang20-build.log`。
 
-clang-21 用完全相同的配方（源码已在 sda2），20 完成后串行做。
+### 2.4 check-clang 已启动（22:xx）
+
+环境规避：在 `bin/clang.cfg` 注入 `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11`，实测新编 clang20 编译空 TU 告警消失（0 输出 rc=0），从配置层消除 g++-12 缺失根因。
+`systemd-run --user --unit=gopi-clang20-check` 跑 `ninja check-clang`，输出 `/mnt/sda2/clangdev/clang20-lit.log`，rc 写 `clang20-check.rc`。job-4 守候 unit 退出（先编 305 测试辅助目标，再跑 lit）。clang-22 的 Testing Time 900s，预计 20-30 分钟。**testsuite 真实数字待 job-4 回报，一个都未编造。**
 
 ## 3. 结论与当前状态（20:19 更新）
 
