@@ -19,9 +19,15 @@
 
 **关键教训**：每一次被指出问题，正确反应是"换更硬的证据"，不是"为显得对而辩解"。我全程没有辩解，每次直接换证据——这是主持人认可的工作方式。
 
-## 一个诚实漏洞：12 月 54 Failed 的日志细节
+## 一处数字口径差异：12 月 54 Failed vs grep 53（已查明根因）
 
-`/mnt/sda2/clangdev/clang22-lit.log` 汇总行写 `Failed: 54`，但 `grep -c '^FAIL:'` 只有 **53**（最后一条编号 `53 of 23361`）。41 条 `Clang ::` + 12 条 `Clang-Unit ::` = 53。差 1 的原因未查明（可能 gtest 子测试计数差异或某条 crash 未打印标准 FAIL 行）。**如实记录这个不一致，不悄悄把 54 改成 53 或反过来。** 它不影响 clang-20/21 的主线结论（那两版是 0 Failed，数字守恒已核算）。
+`/mnt/sda2/clangdev/clang22-lit.log` 汇总行写 `Failed: 54`，但 `grep -c '^FAIL:'` 只有 **53**（41 条 `Clang ::` + 12 条 `Clang-Unit ::`）。主持人查清差额根因，本节已升级为"已解释"：
+
+- **54 是对的（自洽）**：`44504(Passed)+5171(Unsupported)+25(XFAIL)+6(Skipped)+54 = 49760 = Total Discovered`；用 53 则得 49759 ≠ Total。lit 汇总的 Failed 54 与 Total 严格守恒。
+- **53 是 grep 层观察值**：lit 打印了 FAIL 头行的测试数。12 个 Clang-Unit 失败 shard 里，`AllClangUnitTests/32/49` 这一个含 **2 个失败 gtest 用例**（`LibclangReparseTest.Reparse` / `ToolInvocation.CustomDiagnosticOptionsOverwriteParsedOnes`，见日志 :2364 起的 GTEST_SHARD 脚本），其余 11 shard 各 1 个。lit 按 shard 计（12），gtest 按用例计（13），口径差 1。
+- **教训保留**：即使差额可解释，当初"不悄悄把 54 改 53、标注未查明"的做法是对的——一个已知的 1 误差比一个编出来的解释安全，不会污染后续引用。
+
+**量化结论（41 条 Clang:: 的构成）**：Driver **25**、Misc 8、Analysis 2、Tooling/SemaCXX/Preprocessor/Modules/Index/ClangScanDeps 各 1。即 41 条里 **25 条（61%）是 Driver 类**——大量用 `-Werror` + 编译选项组合（`fp-model.c`/`fsanitize-coverage.c`/`crel.c` 等），正好触发 `-Wgcc-install-dir-libstdcxx` 诊断。这与最小样本（fp-model.c 无 cfg 报 1 error / 加 cfg 报 0）因果一致：54 个失败的主体是该诊断在 Driver 用例上的集中体现。
 
 ## 可复用的因果验证清单
 
