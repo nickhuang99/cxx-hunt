@@ -7,9 +7,9 @@
 
 ## 深入讲两个例子
 
-**ex01——隐式实例化的精确边界。** 例子里 `template struct Z<double>;` 是显式实例化整个类；`Z<int> a;` 定义对象，触发 `Z<int>` 的隐式实例化；但 `Z<char>* p;` 只是声明一个指针，**什么都没实例化**——因为编译器不需要知道 `Z<char>` 的完整布局就能表示"指向它的指针"。真正的触发点是 `p->f();`：要调用成员函数，就必须先有完整的 `Z<char>` 类型，于是此刻才隐式实例化 `Z<char>` 和 `Z<char>::f()`。关键洞见在于 `Z<char>::g()` 只声明未定义，却从未报错——因为"never needed and never instantiated"。这不是编译器宽容，而是标准 [temp.inst] 的明确规则：成员函数的实例化是惰性的，用到才实例化。实际开发中，这解释了一个经典困惑：模板类里某个成员函数只声明不定义，只要没人调用它，程序照样链接通过；一旦调用，立刻 undefined reference。
+**ex01——隐式实例化的精确边界。** ISO `[temp.inst]/1` 逐字规定：类模板特化 "is implicitly instantiated when the specialization is referenced in a context that **requires a completely-defined object type** or when the completeness of the class type affects the semantics of the program"。这就是 ex01 全部行为的根源：例子里 `template struct Z<double>;` 是显式实例化整个类；`Z<int> a;` 定义对象，需要一个完整对象类型，触发 `Z<int>` 的隐式实例化；但 `Z<char>* p;` 只是声明一个指针——指针不需要指向类型的完整定义，**不满足 "requires a completely-defined object type"**，所以什么都没实例化。真正的触发点是 `p->f();`：成员访问需要 `Z<char>` 完整，于是此刻才隐式实例化。关键在于，`[temp.inst]/2` 又规定隐式实例化只实例化"声明"（declarations, but not of the definitions, of the non-deleted class member functions...），函数体的定义是更晚、更惰性的步骤——所以 `Z<char>::g()` 只声明未定义，却从未报错，因为 "never needed and never instantiated"。实际开发中，这解释了一个经典困惑：模板类里某个成员函数只声明不定义，只要没人调用它，程序照样链接通过；一旦调用，立刻 undefined reference。
 
-**ex00——显式实例化的可见性限制。** 例子在命名空间 N 里定义 `template<class T> class Y`，然后在全局作用域写 `template class Y<int>;` 被注释掉并标 error。原因是标准 [temp.explicit]/2：显式实例化必须出现在模板所在的命名空间里（或其 enclosing namespace）。`using N::Y;` 只是把名字引进来，不改变"定义域"这个事实，所以仍然不行；而 `template class N::Y<char*>;` 用限定名、且满足"在 enclosing namespace（全局是 N 的外层）"这一条，因此 OK。这里藏着一个反直觉点：`using` 声明影响名字查找，但不影响显式实例化的合法性判定——两者是不同的机制。
+**ex00——显式实例化的可见性限制。** ISO `[temp.explicit]/2` 逐字规定：显式实例化 "may appear in any enclosing namespace of the template"，但必须在模板所属的命名空间（或其外层）中，`using N::Y;` 引入名字并不改变这一点。例子在命名空间 N 里定义 `template<class T> class Y`，然后在全局作用域写 `template class Y<int>;` 被注释掉并标 error——因为全局作用域虽然用 using 引入了 Y，但没有用限定名，编译器按"当前命名空间里的模板"去找会找不到；而 `template class N::Y<char*>;` 用限定名正确指明模板身份、且全局是 N 的 enclosing namespace，因此 OK。反直觉点：`using` 声明影响**名字查找**，但不影响显式实例化所要求的**定义域归属**——两者是不同的机制。CWG DR 的相关讨论也反复确认：显式实例化的位置约束看的是"模板在哪个命名空间定义"，不是"名字在哪里可见"。
 
 ## 实测发现的现象
 
