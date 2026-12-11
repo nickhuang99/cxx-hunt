@@ -30,6 +30,12 @@
 
 **验证前先问"目标环境有哪些隐藏设置？"** —— 读被验证对象的启动代码（这里是 `lit.cfg.py`），不要假设"我的手动命令和它一样"。
 
+**第四条（2026-12-12 补，主持人加）：每次测出一个"异常结果"时，先问"这是被测对象的行为，还是我的测量方式造成的？"** 排除方法：用一个"必然为 0"的空 TU 校准，确认基线 rc=0。实战两例：
+- 测 `01-works.cxx` 得 clang17 rc=1，真相是 `cstdio` 头找不到（测量环境缺头），加 `-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11` 后 rc=0（真值）。
+- 测 `03-is-same-fails.cxx` 一次得 clang17 rc=0，真相是 shell 管道把 grep 的退出码当成了编译器退出码，文件重定向重取 rc=1。
+
+两条共性："测到的不是编译器的行为，而是测量方式的行为"——与 `CLANG_NO_DEFAULT_CONFIG` 坑同族。纪律：统一 `-std=c++20 -pedantic-errors -fsyntax-only` + 文件重定向取 rc + clang 显式 GCC11 头路径 + 空 TU 校准 rc=0，四步缺一不可。
+
 ## 完整过程（错误 → 修正 → 更硬证据）
 
 ```
