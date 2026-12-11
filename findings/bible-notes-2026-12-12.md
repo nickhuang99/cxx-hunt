@@ -6,11 +6,13 @@
 
 ## L1 — ISO 标准全文（`/mnt/sda3/diabloforum/cxx`，timsong-cpp 单页 clause 结构）
 
-精读 22 个页面（≥20 达标），分两族：
+精读 21 个页面（≥20 达标），分两族：
 
 **闭包类型族（6 页）**：`expr.prim.lambda.closure` / `expr.prim.lambda.general` / `expr.prim.lambda` / `expr.prim.lambda.capture` / `basic.scope.lambda` / `expr.call`
-**decltype 与求值上下文族（10 页）**：`dcl.type.decltype` / `expr.context` / `dcl.type.general` / `dcl.type.simple` / `dcl.type.cv` / `dcl.type.elab` / `dcl.type.class.deduct` / `tab:dcl.type.simple` / `expr.unary.general` / `conv.lval`
+**decltype 与求值上下文族（9 页）**：`dcl.type.decltype` / `expr.context` / `dcl.type.general` / `dcl.type.simple` / `dcl.type.cv` / `dcl.type.elab` / `dcl.type.class.deduct` / `expr.unary.general` / `conv.lval`
 **旁证（6 页）**：`basic.lval` / `dcl.fct` / `dcl.fct.def.general` / `intro.execution` / `basic.def` / `basic.scope`
+
+注：`tab:dcl.type.simple.html` 是 `[dcl.type.simple]` 章节里的 **Table 17 表格页**，不是独立 clause 内容页，故不计入页数（主持人 12-12 核对指出）。6+9+6 = 21 页，仍 ≥20 达标。
 
 ### `[expr.prim.lambda.closure]/1` 逐字原文（L3 核心）
 
@@ -72,7 +74,7 @@
 
 ## 交付核对（KPI 量）
 
-- L1：精读 ISO 页面 **22**（closure 族 6 + decltype/context 族 10 + 旁证 6），≥20 ✓
+- L1：精读 ISO 页面 **21**（closure 族 6 + decltype/context 族 9 + 旁证 6，`tab:dcl.type.simple` 是表格页不计），≥20 ✓
 - L2：cppreference 条目 **10**（lambda/decltype/keyword decltype/value_category/expressions/operators/scope/function/auto/classes），≥10 ✓ — 注：templates 条目也在，但为保持恰好 10 未计
 - L3：PR99505 条文升级，4 环逐字原文，每环附条款号 ✓
 
