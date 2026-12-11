@@ -25,6 +25,17 @@ grep -cE '^(FAIL|UNRESOLVED|TIMEOUT):' clang20-lit.log = 0
 check-clang unit rc = 0
 ```
 
+## 二·补、"Failed = 0" 是怎么得出的（判据可信性说明）
+
+lit 的行为：**汇总块中 `Failed : N` 行与 `Failed Tests (N):` 段在 N=0 时根本不打印**（对比：clang22 有 54 失败时两者都在，末行 `Failed : 54`；clang20 有/无 cfg 零失败时两者都无，末行是 `Expectedly Failed: 31`）。
+
+因此本 verdict 的 "Failed = 0" 严格说是**基于 lit 该行为的判定**，不是"读到一行 Failed: 0"。完整判据三条：
+1. 汇总块无 `Failed :` 行、无 `Failed Tests (N):` 段 → 依 lit 零失败行为判 Failed=0；
+2. `grep -cE '^(FAIL|UNRESOLVED|TIMEOUT|XPASS):' clang20-lit.log` = 0；
+3. 数字守恒 `42487+3792+31+6 = 46316 = Total Discovered`（无第 5 个分项需要归位）。
+
+三条同时成立，Failed=0 是可信判定，不是信息缺失。
+
 ## 三、Failed 逐条分类
 
 **没有 Failed，无需分类。** environment / known-fail / real-bug 三类均为 0 条。
