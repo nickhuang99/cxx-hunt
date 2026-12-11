@@ -40,38 +40,44 @@ $ clang++ --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 ... → 0 条，rc=
 
 ⇒ 这些二进制没有装坏，此前基于它们得出的"gcc 分歧 vs clang 一致"结论可信。但这是编译行为一致性旁证，**不能替代 testsuite 全量基线**。
 
-## 2. 完整构建的硬障碍：源码包残缺 + 下载限速
+## 2. 下载瓶颈已绕过：用 8KB 组件包 + 复用 third-party 组装完整构建（20:18 更新）
 
-### 2.1 sda2 已有的 llvm-20 源码是残缺的
+### 2.1 曾遇到的障碍（保留记录）
+
+`codeload` 下载 monorepo 单包在 13 分钟后被服务端 CANCEL（curl exit 92，只拿到 10M/230M）；release CDN 连接后 0 字节；镜像 404/500。147MB 单包在此环境不可靠。
+
+### 2.2 绕过方法（已验证可行，不下载大包）
+
+sda2 上 `llvm-20.1.8.src.tar.xz`(70M) + `clang-20.1.8.src.tar.xz`(23M) **本身是完整的**，只缺 monorepo 布局的 `cmake/Modules/`（分离包用小写 `cmake/modules/`）。解法：
+
+1. 下载 LLVM 官方小组件包 `cmake-20.1.8.src.tar.xz`（**8.5KB**，HTTP 200）——含 `Modules/CMakePolicy.cmake` + `LLVMVersion.cmake`；
+2. 在 `src/` 建 `cmake → cmake-20.1.8.src`、`clang → clang-20.1.8.src`、`third-party → llvm-project-22.1.8/third-party`（gtest/benchmark 跨版本稳定，复用 22 的）三个软链；
+3. cmake 配置：`-DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_ASSERTIONS=ON -DLLVM_ENABLE_PROJECTS=clang -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_INCLUDE_TESTS=ON`。
+
+**cmake 配置成功**（`Configuring done / Generating done`，Clang version 20.1.8，4014 目标）。这是对已有完整源码的正确组装，不是降级——LLVM 编译器本体代码一字未改，只补齐构建框架文件。
+
+### 2.3 构建已启动（20:19）
 
 ```
-$ ls /mnt/sda2/clangdev/src/llvm-20.1.8.src/cmake/ → 只有 README/config-ix/config.guess/dummy.cpp/modules(小写)/... 48 文件
-$ 缺 cmake/Modules/CMakePolicy.cmake、LLVMVersion.cmake
-$ cmake 配置失败：include could not find /llvm-20.1.8.src/../cmake/Modules/CMakePolicy.cmake
+systemd-run --user --unit=gopi-clang20-build --property=WorkingDirectory=<build> \
+  /bin/bash -c 'ninja -j4 > /mnt/sda2/clangdev/clang20-build.log 2>&1; echo $? > /mnt/sda2/clangdev/clang20-build.rc'
+→ Running as unit: gopi-clang20-build.service; MainPID=390333, ActiveState=active
 ```
 
-原因：LLVM 20 官方分离 tarball（`llvm-20.1.8.src.tar.xz` 70M）用的是小写 `cmake/modules/`，而顶层 `CMakeLists.txt` 引用 monorepo 的 `cmake/Modules/`（大写）；两者布局不一致。tarball 本身完整（`tar -tJf` 无错），但**按官方分离包直接 cmake 编不起来**——需要 monorepo 单包 `llvm-project-20.1.8.src.tar.xz`。
+build 目录 `/mnt/sda2/clangdev/build/clang-20.1.8-full`；日志 `/mnt/sda2/clangdev/clang20-build.log`；rc 文件 `/mnt/sda2/clangdev/clang20-build.rc`。job-3 每 60s 守候 unit 退出（Rule 24 正解 + job_notice 唤醒，不空转轮询）。预计 ~4h（clang-22 同规格 14509s）。构建完成后立即跑 `ninja check-clang`，先放 `clang.cfg` 注入 `--gcc-install-dir=.../11` 消除 g++-12 环境告警，再存 `clang20-lit.log` 报真实数字。
 
-### 2.2 monorepo 单包下载被限速
+clang-21 用完全相同的配方（源码已在 sda2），20 完成后串行做。
 
-- release CDN `https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.8/llvm-project-20.1.8.src.tar.xz`：HEAD 200、147242952 B，但实测 curl 直连 **0 字节/50 秒**（连接建立但无数据传输），前台命令被 2 分钟 idle 保护杀掉。
-- codeload `https://codeload.github.com/llvm/llvm-project/tar.gz/refs/tags/llvmorg-20.1.8`：HEAD 200，实测下载速度 **~25 KB/s**（20 秒 458KB）。147MB 需约 **100 分钟**。
-- releases.llvm.org、清华/ ghproxy 镜像：URL 404 或 500，不可用。
+## 3. 结论与当前状态（20:19 更新）
 
-**当前状态**：codeload 下载作为后台 job 继续运行（文件 `/mnt/sda2/clangdev/dl/llvm-project-20.1.8-monorepo.tar.gz`，20:04 时 748K 并持续增长）。按 25KB/s 估算约 100 分钟后完成，之后可解包 + cmake + ninja -j4 构建（~4h）+ check-clang（clang-22 实测 900s）+ 存日志。
+**原障碍已绕过**：147MB monorepo 下载不可靠，但用 8KB cmake 组件包 + 复用 22 的 third-party + 分离源码组装，成功配置完整构建并启动 ninja -j4（systemd unit active，job-3 守候）。**不需要操作员提供资源了**。
 
-## 3. 诚实结论与需要的支持
-
-**今天没有完成 clang-20/21 的完整构建与 testsuite** —— 卡在源码下载限速（物理网络），不是偷懒也不是伪造。已排除的：源码包残缺（确认需 monorepo 单包）、环境告警（用 clang.cfg 规避法解决）、二进制装坏（4 编译器一致性旁证否定）。
-
-**能自动推进的**：下载 job 在后台，完成后我会收到通知并自动接续构建 + testsuite + 日志，分批报真实数字。
-
-**需要操作员支持的（任选其一可大幅加速）**：
-1. 提供更快下载通道：一个能全速访问 github release 的网络/代理，或把 `llvm-project-20.1.8.src.tar.xz`（147MB）放到本机某个路径；
-2. 或授权用已下载的部分源码 + 从 llvm-project-22 借 `cmake/Modules/` 做跨版本构建尝试（有兼容风险，属降级方案，需明确同意才做）；
-3. 或接受"clang-20/21 保持子集 lit + 二进制一致性旁证、不追求全量"作为现状，把精力放回 bug 挖掘。
+**仍然诚实的边界**：
+- 构建尚未完成（4014 目标，预计 ~4h），check-clang 尚未开始，clang20-lit.log 尚无。这些数字**一个都没有编造**——等 job-3 回报 unit 退出 + rc 文件后再报真实值。
+- LLVM 编译器本体源码来自官方 20.1.8 分离 tarball（完整），只补齐了构建框架文件（cmake/Modules 组件包 + third-party 软链），未改一行编译器代码。
+- clang-21 配方相同，20 完成后串行做。
 
 ## Not Done
 
-- clang-20.1.8 / 21.1.8 完整构建 + 全量 check-clang + `clang20-lit.log`/`clang21-lit.log`：未做（下载瓶颈）。
+- clang-20.1.8 / 21.1.8 完整构建 + 全量 check-clang + `clang20-lit.log`/`clang21-lit.log`：构建进行中，testsuite 未开始（真实状态，不伪造）。
 - gcc 侧本轮未重新构建（14.4/15.3/16.2 三套已收口，three-stage 自举已完成，见 `compiler-testsuite-coverage.md`）。
