@@ -108,6 +108,30 @@ clang --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 ...
 第三种是最干净的：补装之后 12 号目录就有 libstdc++ 头，
 clang 不再需要回退，也就不会发这条告警。
 
+## 五、关键边界：上述 A/B 修法对 check-clang 测试套件无效（2026-12-12 arm A 实测）
+
+**A/B 两种命令行修法在手动调用 clang 时有效，但在 `ninja check-clang` 里无效。** arm A 实测（clang22 + `bin/clang.cfg` 注入 `--gcc-install-dir`）：
+
+```
+rc=1；Total 49760 / Passed 44504 / Unsupported 5171 / XFAIL 25 / Skipped 6 / Failed 54
+与 12 月无 cfg 那次逐字相同——54 个失败没有一个转为 PASS。
+```
+
+**根因（一锤定音）**：`clang/test/lit.cfg.py:436` 写死
+`config.environment["CLANG_NO_DEFAULT_CONFIG"] = "1"`，注释原话 "disable default configs for the test runs"——lit 强制禁用 `clang.cfg`，测试跑的 clang 根本不读配置文件。实测同一条命令：
+
+```
+CLANG_NO_DEFAULT_CONFIG=1 clang -### -nostdinc -Werror -ffast-math -ffp-model=aggressive -c fp-model.c
+  → rc=1，诊断 1 次（复现 lit）
+不加该 env（cfg 生效）→ rc=0，诊断 0 次
+```
+
+**结论**：要在 `check-clang` 里消除这 54 个失败，A/B（命令行/cfg）都不行；只有 C（补装 g++-12，需 root）或从源码层改默认 GCC 探测路径才行。手动命令行遇到该诊断时 A/B 仍适用。日志 `/mnt/sda2/clangdev/clang22-cfg-lit.log`。
+
+**真正解法未执行（如实标注）**：补装 g++-12 需 root，本机 agent 的 bash 对 `sudo` 硬拒（无提权），未执行；改源码默认 GCC 路径需改 clang 源码、超出本次"验证既有构建"的范围，未执行。两者都是可行的根治方向，但本次只做到定位根因，不做修复。
+
+**上游反馈价值**：这 54 个失败 100% 由 22.1.8 引入的新诊断 `-Wgcc-install-dir-libstdcxx` 引起，且该诊断在 lit 环境下无法通过 `clang.cfg` 规避（lit 强制 `CLANG_NO_DEFAULT_CONFIG=1`）——这是一个真实的、值得向上游反馈的兼容性问题（新诊断与现有 FileCheck 断言不兼容），而非 clang 功能缺陷。
+
 ---
 
 ## 五、判据（供以后复用）

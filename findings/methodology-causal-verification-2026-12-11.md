@@ -22,6 +22,14 @@
 
 三组对照（本人 + 主持人各自复现一致）：真复制二进制到无 cfg 目录 → 告警出现 1 次；原位置有 cfg → 0 次；软链到无 cfg 目录 → 0 次（复用真实路径的 cfg）。**这是"最小样本验证也会被工具细节坑"的活例子**：最小样本本身选对了（fp-model.c），但如果环境隔离做错（软链），最小样本照样给出假结果。原则：隔离一个配置时，隔离的是**它的查找路径**，不只是调用入口。
 
+## 实验环境隔离 II：最小样本的对照组必须在同一执行环境下
+
+**第二坑（CLANG_NO_DEFAULT_CONFIG，arm A 案例）**：最小样本证明"cfg 让 fp-model.c error 1→0"（手动命令行），但全量 lit 里 cfg 无效、54 Failed 不变。根因：`clang/test/lit.cfg.py:436` 写死 `config.environment["CLANG_NO_DEFAULT_CONFIG"] = "1"`（注释 "disable default configs for the test runs"），lit 强制禁用 clang.cfg。实测同命令加该 env → rc=1 诊断 1 次，不加 → rc=0 诊断 0 次。
+
+**教训**：最小样本验证的对照组必须与被验证对象在**同一执行环境**下——手动 shell 与 lit harness 的 env 不同（`CLANG_NO_DEFAULT_CONFIG` 是 lit 专属），手动最小样本的结论不能外推到 lit。这与"实验环境隔离 I"（软链按真实路径找 cfg）是同一族：工具细节坑最小样本。
+
+**验证前先问"目标环境有哪些隐藏设置？"** —— 读被验证对象的启动代码（这里是 `lit.cfg.py`），不要假设"我的手动命令和它一样"。
+
 ## 完整过程（错误 → 修正 → 更硬证据）
 
 ```
