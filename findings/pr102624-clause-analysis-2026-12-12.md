@@ -61,7 +61,7 @@ int main() { spam<int>(); }
 cd /mnt/sda3/diabloforum/cxx
 grep -c 'function template specialization is implicitly instantiated' temp.inst.html   # [temp.inst]/5
 grep -c 'unique, unnamed non-union class type' expr.prim.lambda.closure.html             # closure/1
-grep -c 'public inline function call operator' expr.prim.lambda.closure.html              # closure/4
+grep -c 'inline function call operator' expr.prim.lambda.closure.html              # closure/4（public与inline间有HTML标签，只查后半串）
 ```
 
 ## 五、4 个 bug 条文升级完成（4/4）
