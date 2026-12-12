@@ -1,0 +1,6 @@
+case_id	gcc11_rc	gcc16_rc	clang13_rc	clang17_rc	class	first_40_chars_error
+bug-128323	0	0	1	1	YES	static const volatile data member must b
+bug-128321	0	1	1	1	YES	variable or field 'f' declared void
+bug-128317	0	0	1	1	YES	cannot initialize non-class type 'int' w
+bug-123305	1	1	1	1	NO	zero-size array 't'
+bug-121267	0	0	1	1	YES	initializer-string for char array is too
