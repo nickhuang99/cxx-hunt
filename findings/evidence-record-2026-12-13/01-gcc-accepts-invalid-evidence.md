@@ -29,26 +29,28 @@
 
 ## 三、上游报告状态（本人 curl GCC Bugzilla REST 实取，抄录不改）
 
-| ID | reporter | 创建日期 | 官方 status | last_change_time | 评论要点 |
+| ID | reporter | 创建日期 | 官方 status（本轮现 curl REST 抄录） | last_change_time | 本机观察（不改官方 status） |
 |---|---|---|---|---|---|
-| 128323 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | **UNCONFIRMED** | 2026-10-31T15:49:33Z | 1 条 reporter 自述（含 godbolt + ISO 引用），无 maintainer 回复 |
-| 128317 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | **UNCONFIRMED** | 2026-10-31T00:50:16Z | 1 条 reporter 自述，无 maintainer 回复 |
-| 121267 | `janschultke@googlemail.com` | 2025-07-28 | **UNCONFIRMED** | 2025-07-29T11:54:48Z | 8 条评论；maintainer `pinskia`："EDG also accepts it ... So 3 out of 4 accept"、"clang changed in clang 3.8"；reporter："it could just be that Clang is wrong"、要去问 CWG → **争议未定** |
-| 128321 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | UNCONFIRMED | — | "trunk 17 回归"是 reporter 陈述；本机只测到 gcc11=0/gcc16=1，**未测 trunk**（上游说法与我方实测分栏） |
-| 123305 | 上游 reporter | 2025-12-26 | UNCONFIRMED | — | 本机四编译器全 rc=1（全拒） |
-| 122738 | `janschultke@googlemail.com` | 2025-11-18 | NEW | — | 本机四家全 rc=1，**未复现 reporter 所述**（配置/头版本差异；官方已 NEW，非我判定） |
-| 87841 | — | — | **NEW（官方已确认）** | 2026-12-11T11:24:11Z | 本记录引用的**官方已确认历史 bug**（DR458），非本批新报告 |
+| 128323 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | **UNCONFIRMED** | 2026-10-31T15:49:33Z | 本机 rc=0/0/1/1（gcc 接受、clang 拒）；无 maintainer 评论 |
+| 128317 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | **UNCONFIRMED** | 2026-10-31T00:50:16Z | 本机 rc=0/0/1/1；无 maintainer 评论 |
+| 121267 | `janschultke@googlemail.com` | 2025-07-28 | **UNCONFIRMED** | 2025-07-29T11:54:48Z | 本机 rc=0/0/1/1；8 条评论有 maintainer pinskia 异议（3/4 接受）→ 本机观察为争议，但不改官方 status |
+| 128321 | `652023330028@smail.nju.edu.cn` | 2026-10-30 | **UNCONFIRMED** | 2026-10-31T15:49:01Z | 本机 gcc11=0/gcc16=1（未测 trunk）；"trunk 17 回归"是 reporter 陈述 |
+| 123305 | 上游 reporter | 2025-12-26 | **UNCONFIRMED** | 2025-12-26T21:07:48Z | 本机四编译器全 rc=1（全拒） |
+| 122738 | `janschultke@googlemail.com` | 2025-11-18 | **NEW**（官方 2026-06-20 确认） | 2026-06-20T13:02:50Z | 本机四家全 rc=1、未复现 reporter 所述——**这是本机观察，不覆盖官方 NEW** |
+| 123030 | `richard-gccbugzilla@metafoo.co.uk` | 2025-12-06 | **ASSIGNED**（官方 2026-11-09 接手） | 2026-11-09T07:37:37Z | 本机 gcc11=0、gcc16=1、clang 全拒——**这是本机观察，不覆盖官方 ASSIGNED** |
+| 87841（本批之外，历史引用） | — | — | **NEW** | 2026-12-11T11:24:11Z | 官方已确认的历史 bug（DR458），仅作引用，不计入本批 7 条 |
 
-**状态说明**：截至本次 curl，128323/128317/121267 三条**仍是 UNCONFIRMED，官方无任何 confirm**；只有 87841 是官方 NEW。本记录不替管理员认定。
+**两列分离原则**：左列「官方 status」原样抄 REST 返回值（本轮 2026-12-13 现 curl，不沿用旧值）；右列「本机观察」是我方实测与判断，**谁也不覆盖谁**。此前我把"本机不复现/本机已修"误当成可把 122738/123030 从官方已确认里划走的理由，是错的——已纠正。
 
 ## 四、口径（以官方状态为准）
 
 ```
 实测记录 7 条（examples.tsv 7 个用例）
-其中官方已确认(NEW) = 0（本批 7 条里没有一条是 NEW）
-上游 UNCONFIRMED = 6（128323/128317/121267/128321/123305/122738 中的 UNCONFIRMED 者）
-官方已确认的历史 bug 引用 = 1（#87841，NEW，仅引用非本批）
+其中官方已确认(NEW 或 ASSIGNED) = 2（#122738 NEW、#123030 ASSIGNED）
+上游 UNCONFIRMED = 5（128323、128317、121267、128321、123305）
+另引用官方已确认历史 bug = 1（#87841 NEW，本批之外）
 ```
+状态全部来自本轮 2026-12-13 现 curl REST，不沿用上一版。
 "本机复现，上游 UNCONFIRMED，官方未认定"是对 128323/128317 的准确描述——本记录通篇只陈述实测数据与条文原文，不使用任何"成立/错误"结论性措辞。
 
 ## 五、我能做与不能做（操作员硬规则）

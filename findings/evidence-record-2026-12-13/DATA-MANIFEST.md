@@ -8,7 +8,7 @@
 
 | 文件 | 字节（本次提交实测） | MD5（两端一致，报前实测） | 内容 / 来源 |
 |---|---|---|---|
-| `01-gcc-accepts-invalid-evidence.md` | 6610 | `0077379f25d9423837e84ed9a48b073b` | 实测记录（evidence record）：7 条上游报告的本机编译结果 + 逐字 ISO 条文 + 官方状态抄录，不含 bug 成立判定 / 本人实测+抄录 |
+| `01-gcc-accepts-invalid-evidence.md` | 7063 | `dbc2e3371bd1f3431be715f54ceae950` | 实测记录（evidence record）：7 条上游报告的本机编译结果 + 逐字 ISO 条文 + 官方 status（本轮现 curl）与本机观察两列并列，不含 bug 成立判定 |
 | `DATA-MANIFEST.md` | 见交付回执（自描述文件，写自身会循环） | 见交付回执（同上） | 本清单 |
 | `examples.tsv` | 3507 | `4cbb10a78303943322430be577b62e5c` | 7 用例 × 4 编译器 = 28 格 + 表头（8 列，同 12-11 格式）/ 本人当日实测 |
 | `examples/`（7 个 case-*.cpp） | 121267:120 / 122738:46 / 123030:126 / 123305:27 / 128317:23 / 128321:25 / 128323:106 | 逐 cpp md5 见目录内 | 7 个最小复现（5 条 Bugzilla comment 原文 + 2 对照）/ 上游用例原文 |
@@ -20,19 +20,19 @@
 ## 一·补、归属与口径（重要）
 
 - 全部用例来自**现存上游报告**，发现权归原 reporter：128323/128317 是 `652023330028@smail.nju.edu.cn`（2026-10-30）；121267 是 `janschultke@googlemail.com`（2025-07-28）；我**没有发现或提交任何新 bug**。
-- 口径（以官方状态为准）：**实测记录 7 条 / 其中官方已确认(NEW) = 0 / 上游 UNCONFIRMED = 6（128323/128317/121267/128321/123305/122738）/ 官方已确认历史 bug 引用 = 1（#87841，NEW）**。128323/128317 的准确描述是"本机复现、上游 UNCONFIRMED、官方未认定"——认定权只属官方管理员，本记录不判定 bug 成立。121267 因 maintainer pinskia "3 out of 4 accept"、clang 3.8 才改、reporter 自认可能 clang 错，标"争议未定"。
+- 口径（以官方状态为准，本轮现 curl REST）：**实测记录 7 条 / 官方已确认(NEW 或 ASSIGNED) = 2（#122738 NEW、#123030 ASSIGNED）/ 上游 UNCONFIRMED = 5（128323、128317、121267、128321、123305）/ 另引用官方已确认历史 bug = 1（#87841 NEW，本批之外）**。128323/128317 的准确描述是"本机复现、上游 UNCONFIRMED、官方未认定"——认定权只属官方管理员，本记录不判定 bug 成立。121267 因 maintainer pinskia "3 out of 4 accept"、clang 3.8 才改、reporter 自认可能 clang 错，标"争议未定"。**注意**：#122738 官方 NEW 但本机未复现、#123030 官方 ASSIGNED 但本机测 gcc16 已拒——这是"官方 status"与"本机观察"两列并存，不因本机观察改写官方 status。
 
-**examples.tsv 里 7 个用例逐条定性（一行一条，不只写三个）**：
+**examples.tsv 里 7 个用例逐条：官方 status（本轮现 curl）与本机观察两列并列，谁也不覆盖谁**：
 
-| 用例 ID | reporter / 日期 | 定性 |
-|---|---|---|
-| 128323 | `652023330028@smail.nju.edu.cn` / 2026-10-30 | 本机 rc=0/0/1/1（gcc 接受、clang 拒）；`[class.static.data]/4` 原文见实测记录；**上游 UNCONFIRMED，官方未认定** |
-| 128317 | `652023330028@smail.nju.edu.cn` / 2026-10-30 | 本机 rc=0/0/1/1（gcc 接受、clang 拒）；`[dcl.init.general]/12` 原文见实测记录；**上游 UNCONFIRMED，官方未认定** |
-| 121267 | `janschultke@googlemail.com` / 2025-07-28 | 本机 rc=0/0/1/1；**争议未定**：3/4 编译器（含 EDG、旧 clang）接受，maintainer pinskia 异议，CWG 未定；上游 UNCONFIRMED |
-| 128321 | `652023330028@smail.nju.edu.cn` / 2026-10-30 | **对照（已部分修复）**：本机 gcc11=0、gcc16=1（已修）；"trunk 17 回归"是上游 reporter 陈述、本机未测 trunk |
-| 123305 | 上游 reporter / 2025-12-26 | **对照（非分歧）**：本机四编译器全 rc=1（全拒），不构成 gcc 分歧 |
-| 122738 | `janschultke@googlemail.com` / 2025-11-18 | **不复现**：本机四编译器全 rc=1，未复现 reporter 所述 gcc 接受（配置/头版本差异） |
-| 123030 | `richard-gccbugzilla@metafoo.co.uk` / 2025-12-06 | **对照（已修）**：gcc11=0 历史缺陷，gcc16=1 已修，clang 全拒；不算今天新增 |
+| 用例 ID | 官方 status（现 curl REST） | last_change_time | 本机观察 / 条文 |
+|---|---|---|---|
+| 128323 | UNCONFIRMED | 2026-10-31T15:49:33Z | 本机 rc=0/0/1/1（gcc 接受、clang 拒）；`[class.static.data]/4` 原文见实测记录 |
+| 128317 | UNCONFIRMED | 2026-10-31T00:50:16Z | 本机 rc=0/0/1/1；`[dcl.init.general]/12` 原文见实测记录 |
+| 121267 | UNCONFIRMED | 2025-07-29T11:54:48Z | 本机 rc=0/0/1/1；争议：3/4 编译器（含 EDG、旧 clang）接受，maintainer pinskia 异议，CWG 未定 |
+| 128321 | UNCONFIRMED | 2026-10-31T15:49:01Z | 本机 gcc11=0、gcc16=1；"trunk 17 回归"是 reporter 陈述、本机未测 trunk |
+| 123305 | UNCONFIRMED | 2025-12-26T21:07:48Z | 本机四编译器全 rc=1（全拒） |
+| 122738 | **NEW** | 2026-06-20T13:02:50Z | 本机四编译器全 rc=1、未复现 reporter 所述——本机观察不改官方 NEW |
+| 123030 | **ASSIGNED** | 2026-11-09T07:37:37Z | 本机 gcc11=0、gcc16=1、clang 全拒——本机观察不改官方 ASSIGNED |
 
 ## 二、examples.tsv 格数统计
 
