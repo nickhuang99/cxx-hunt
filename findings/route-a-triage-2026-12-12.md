@@ -9,13 +9,13 @@
 
 | ID | 日期 | 状态 | keywords | 本机复现 | 类别 | 价值判断 |
 |---|---|---|---|---|---|---|
-| 129404 | 12-08 | NEW | ice-on-valid,patch,rejects-valid | ✅ gcc16.2 逐字复现 | ②+① | 实验特性(-fcontracts)不完整；上游已知在修(patch 743639 + rguenth Confirmed)；**训练价值>发现价值**，已写草稿 5920bda |
-| 128927 | 11-21 | NEW | ice-on-valid | ⚠️ gcc16.2 rc=0 已修；gcc11 ICE；trunk 未本机验 | ① | 合法代码 ICE，但本机稳定版已修、只剩 trunk(checking) 可复现；本机证据不足 |
-| 128870 | 11-19 | UNCONF | rejects-valid | 未跑 | ②? | immediate function 地址，需跑才知 |
-| 128612 | 11-11 | UNCONF | c++-lambda,rejects-valid | 旧工作已验证 | ① | 2026-12-08 已验证(accepted by clang, rejected by gcc)，已提评论 902476，非新 |
-| 127741 | 10-06 | NEW | ice-on-valid | 未跑(128927 重复) | ① | 与 128927 同一 bug（new char[(long)&a]，commit d373724d），重复报告 |
-| 127235 | 09-07 | UNCONF | rejects-valid | 未跑 | ②? | C++20 uninitialized member，需跑 |
-| 126137 | 07-06 | NEW | c++26 | 未跑 | ①? | reflection ICE structured binding，C++26 实验特性 |
+| 129404 | 12-08 | NEW | ice-on-valid,patch,rejects-valid | ✅ gcc16.2 逐字复现 | ②+① | **已降级**：实验特性(-fcontracts)不完整；上游已知在修(patch 743639 + rguenth Confirmed)，发现价值被原 reporter 拿走；训练价值>发现价值。草稿 5920bda |
+| 128927 | 11-21 | NEW | ice-on-valid | ✅ gcc11.4 rc=1 ICE(tree_to_uhwi)；gcc16.2 rc=0 **已修** | ① | **价值 0**：已在 11.4 复现、16.2 已修，属已修 bug（主持人裁决纠正我"无 trunk 证据不足"的说法——有 gcc11 复现即可，结论是已修） |
+| 128870 | 11-19 | UNCONF | rejects-valid | ✗ 本机 x86_64 Linux `-Os` 5/5 rc=0（主持人 30 次亦 0） | ② | **平台相关 flaky**：报告者平台 Homebrew aarch64/mingw，本机架构不复现；原话 "rejected intermittently when optimising for size" |
+| 128612 | 11-11 | UNCONF | c++-lambda,rejects-valid | 旧工作已验证 | ① | 2026-12-08 已验证，已提评论 902476，非新 |
+| 127741 | 10-06 | NEW | ice-on-valid | 同 128927（其重复） | ① | 与 128927 同一 bug，gcc16.2 已修，重复报告 |
+| 127235 | 09-07 | UNCONF | rejects-valid（**报告关键词错**，实为 accepts-invalid） | ✅ gcc11/16 c++20 rc=0 静默接受、c++17 rc=1；clang13/17 两 std 全 rc=1 | **②** | **本批最高价值，第一优先**：C++20 constexpr 成熟特性、gcc 单方面错、accepts-invalid 静默垃圾值、jakub 本人 WIP patch 回归 20+ 测试。完整判定书 gcc-127235-verdict（4849cb0） |
+| 126137 | 07-06 | NEW | c++26 | ⚠️ 需 `-freflection`，本机默认报 "reflection only available with -freflection" | ① | reflection + constexpr structured binding，C++26 实验特性 ICE，同 129404 类低价值 |
 
 ## LLVM 近期 issues（真 issue，排除 PR）
 
@@ -28,11 +28,15 @@
 
 ## 筛选结论（主持人第五节要的诚实判断）
 
-1. **GCC 侧**：近期 C++ 报告以 ①ice-on-valid / rejects-valid 为主；唯一本机可复现的 129404 已被上游 confirm+patch（发现价值被原 reporter 拿走）。UNCONFIRMED 的 128870/127235 值得试复现（②类候选），但按"不为凑数硬做"原则，须主持人确认是否继续。
+1. **GCC 侧 7 条全部定性**：127235（②高价值，完整判定书）+ 129404（②实验特性，降级）+ 128927/127741（①已修，价值 0）+ 128870（②平台相关不可复现）+ 128612（旧工作）+ 126137（①实验特性低价值）。**本批最高价值 = 127235**，理由：成熟 C++20 特性 / gcc 单方面错 / accepts-invalid 静默危害 / 修复难（patch 回归 20+ 测试）。
 2. **LLVM 侧**：近期真 issue 几乎全是 backend（非 C++ 前端）且 confirmed；唯一前端诊断类（251659）需 Windows target 本机无法验。**LLVM 这条线在当前本机能力下产出率≈0**。
-3. **策略建议（供主持人裁决）**：若目标是"持续产出 ②③ 类高价值候选"，GCC 的 UNCONFIRMED + 无 patch 筛选（128870/127235）比 LLVM 更有希望；若这些也 confirm/不可复现，则判据需再扩展（如 ③诊断质量类的系统性扫描，而非依赖上游报告）。
+3. **策略沉淀（给"持续产出高价值候选"通道）**：
+   - Bugzilla 报告的 keyword/标题**不可信**（127235 写 rejects-valid 实为 accepts-invalid）——必须读 comment 原文 + 本机复现才定性，不能按 keyword 筛选就下结论。
+   - 优先挑：成熟特性（非 C++26 实验）/ UNCONFIRMED / 后果为 accepts-invalid 或 miscompile / patch 回归多测试（=问题真且难）。
+   - GCC REST 最新 bug 列表按 id 升序埋老 bug，summary 关键词搜索 + id 降序筛选才拿到近期；offset 分页有效但 component+status 组合过滤有内部不一致。
+   - 平台相关（mingw/aarch64）与实验特性（需 -freflection/-fcontracts）在本机 x86_64 Linux 上复现率低，应降优先级。
 
 ## 边界
 
 - 未提任何上游、未写 fix、未发评论（账号/措辞是操作员决策）。
-- 128870/127235/126137 未跑（未确认是否继续，避免凑数）。
+- 7 条 GCC 候选已全部定性（127235/129404/128927/128870/128612/127741/126137）；LLVM 侧未逐条拉复现（多为 backend 非前端，少数需 Windows target 本机无法验）。
