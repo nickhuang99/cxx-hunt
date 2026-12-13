@@ -1,0 +1,17 @@
+case	compiler	std	rc	first_error
+116967	gcc11	0	
+116967	gcc16	0	
+116967	clang13	1	'constinit' specifier missing on initializing declaration of 'x' 
+124600	gcc11	1	parameter packs not expanded with '...':
+124600	gcc16	1	parameter packs not expanded with '...':
+124600	clang13	0	
+119247	gcc11	0	
+119247	gcc16	0	
+119247	clang13	1	non-type template argument is not a constant expression
+129335	gcc11	1	deduction guide 'Outer<M>::Io(Span<T, N>) -> Outer<M>::Io<T, N>' 
+129335	gcc16	0	
+129335	clang13	0	
+116967	clang17	1	'constinit' specifier missing on initializing declaration of 'x' 
+124600	clang17	0	
+119247	clang17	1	non-type template argument is not a constant expression
+129335	clang17	0	
