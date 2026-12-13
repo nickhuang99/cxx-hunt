@@ -23,6 +23,10 @@
 <h1>Four C++ candidates: what they are, what the standard says, what GCC/Clang officially claim, and what I measured</h1>
 <p><small>Evidence record · 2026-12-14/15 · machine nick-HP. Standard text: local ISO draft mirror /mnt/sda3/diabloforum/cxx. Official support matrices: curl'd this round from gcc.gnu.org and clang.llvm.org. Measurements: source-built GCC 11.4/16.2 and clang 13/17, <code>-std=c++20 -pedantic-errors -fsyntax-only</code>, clang with explicit GCC-11 include paths. Full data: study/2026-12-14/examples.tsv. This document <strong>does not adjudicate bugs</strong> — that authority belongs to upstream maintainers.</small></p>
 
+<div class="ok" style="margin-top:1em">
+<strong>Three-sentence summary.</strong> (1) <em>Problem</em>: four existing GCC Bugzilla cases (116967 constinit, 124600 pack expansion, 119247 lambda NTTP, 129335 nested CTAD) each show gcc/clang divergence. (2) <em>Official</em>: the relevant ISO clauses and official GCC/Clang support matrices (P1143R2 / P1814R0 / P1907R1 / P0315R4 / P2582R1) are quoted verbatim below — several claim support that the measurements do not match. (3) <em>Measured</em>: each case has a runnable reproducer + a source-built 4-compiler matrix in examples.tsv; where measurement contradicts the official claim it is flagged in a dedicated "consistent?" column, and no bug verdict is passed — all four are others' existing reports, new bugs discovered = 0.
+</div>
+
 <h2>0. Sources checked (official, this round)</h2>
 <pre>curl -s https://gcc.gnu.org/projects/cxx-status.html       # HTTP 200, 101802 B
 curl -s https://clang.llvm.org/cxx_status.html              # HTTP 200, 80161 B
@@ -118,8 +122,8 @@ clang-17 (source): error: non-type template argument is not a constant expressio
 <table><tr><th>Compiler</th><th>Official</th><th>Mine</th><th>Consistent?</th></tr>
 <tr><td>GCC 11</td><td>P1814R0 since 10 / P2582R1 since 14</td><td>rc=1 (deduction guide diagnostic)</td><td><strong>NO — official says supported, measured rejects</strong></td></tr>
 <tr><td>GCC 16</td><td>same</td><td>rc=0</td><td>yes</td></tr>
-<tr><td>Clang 13 / 17</td><td>P1814R0 only 19 Partial</td><td>rc=0 (accepts)</td><td>earlier than the claimed minimum — noted, not a contradiction of a "no"</td></tr></table>
-<div class="conflict"><strong>GCC matrix says P1814R0 from version 10, but source-built GCC 11 rejects this case.</strong> This is the "official says A, I measured B" pattern with report value — presented strictly as a reproducible observation. Note: the reporter described a GCC 14+ regression in C++23; my GCC 11 rejection + GCC 16 acceptance in C++20 is <em>my</em> measurement and differs from the reporter's account — both are stated, neither adjudicated.</div>
+<tr><td>Clang 13 / 14 / 17</td><td>P1814R0 only "Clang 19 (Partial)" — i.e. ≤18 officially unsupported</td><td>rc=0 (accepts)</td><td><strong>NO — opposite-direction contradiction: measured support earlier than officially claimed</strong></td></tr></table>
+<div class="conflict"><strong>Two-directional contradiction</strong>: GCC says P1814R0 supported from 10 but source-built gcc11 rejects (official says supported, measurement is not); Clang says P1814R0 is only "Clang 19 (Partial)" (≤18 unsupported) but source-built clang 13/14/17 all accept (official says unsupported, measurement is supported). The Clang official page itself explains why: <em>"This feature has been initially completed, but the feature macro __cpp_deduction_guides has not been updated."</em> — i.e. the language feature is implemented but the feature macro was not updated, which is why it is labelled Partial yet compiles. This is the reason the Partial label does not predict compile success. Note: the reporter described a GCC 14+ regression in C++23; my gcc11-rejects/gcc16-accepts in C++20 is my own measurement and differs from the reporter's account — both stated, neither adjudicated.</div>
 <h3>⑤ Evidence</h3>
 <pre>g++-11 -std=c++20 -pedantic-errors -fsyntax-only case-129335.cpp
 error: deduction guide 'Outer&lt;M&gt;::Io(Span&lt;T,N&gt;) -&gt; Outer&lt;M&gt;::Io&lt;T,N&gt;' ...

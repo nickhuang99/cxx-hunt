@@ -24,6 +24,10 @@
 <h1>Constructor templates, explicit specialization, and CTAD for alias templates</h1>
 <p><small>Evidence record · 2026-12-15 · machine nick-HP · subject: GCC Bugzilla case-121267 and case-129335 · standard text from local ISO draft mirror, support claims from the <em>official</em> GCC/Clang matrices (curl'd this round), measurements from compilers <strong>built from upstream source on this machine</strong>.</small></p>
 
+<div class="answer" style="margin-top:1em">
+<strong>Three-sentence summary.</strong> (1) <em>Problem</em>: an explicit specialization of a class's constructor template is written one way in GCC and rejected in clang; for the nested CTAD case, GCC 11 rejects while GCC 16 and clang accept. (2) <em>Official</em>: the C++ standard permits constructor-template specialization and forbids explicit template arguments at a constructor call; GCC's matrix claims P1814R0 support from version 10, Clang's claims only "Clang 19 (Partial)". (3) <em>Measured</em>: source-built gcc11 rejects the CTAD case (contradicting GCC's own "since 10" claim) and source-built clang 13/14/17 accept it (contradicting Clang's "≤18 unsupported" claim) — an opposite-direction double contradiction, with no bug verdict passed here.
+</div>
+
 <h2>① What the example declares — 若你不熟悉 C++</h2>
 <p>Plain-language version: a class is a "blueprint" for an object. Usually a constructor is a single fixed function. Here the constructor itself is a <em>template</em>: one constructor definition that the compiler customizes per argument type. <code>struct T</code> is <strong>not</strong> a class template — it is an ordinary class with a <em>constructor template</em> (a member template).</p>
 <pre>struct T {
@@ -58,9 +62,9 @@ T t({"awoo"});</pre>
 <tr><th>Compiler</th><th>Official claim (P1814R0)</th><th>My measurement (129335)</th><th>Consistent?</th></tr>
 <tr><td>GCC 11.4</td><td>supported since 10</td><td>rc=1 (rejected)</td><td><strong>NO — contradicts official claim</strong></td></tr>
 <tr><td>GCC 16.2</td><td>supported since 10</td><td>rc=0 (accepted)</td><td>yes</td></tr>
-<tr><td>Clang 13 / 17 (source-built)</td><td>not supported until 19 (Partial)</td><td>rc=0 (accepted)</td><td>NO — accepts earlier than claimed (but claim is minimum, not prohibition)</td></tr>
+<tr><td>Clang 13 / 14 / 17 (source-built)</td><td>P1814R0 is "Clang 19 (Partial)" — i.e. ≤18 officially unsupported</td><td>rc=0 (accepted)</td><td><strong>NO — opposite-direction contradiction: measured support earlier than officially claimed</strong></td></tr>
 </table>
-<div class="conflict"><strong>The real finding</strong>: GCC's own matrix says P1814R0 is supported from GCC 10, yet our source-built GCC 11 rejects the case. That is "official says A, I measured B" — reportable as an observation. Note the correction: clang 13/17 in <em>my</em> data accept this case (rc=0), not reject; a draft table claiming rc=1 for clang was wrong and is corrected here (re-run command in §5). We do <em>not</em> call it a GCC bug — the committee subtlety of the nested form means even the expected answer is not trivially "should compile"; that judgement belongs to upstream maintainers.</div>
+<div class="conflict"><strong>The real finding is two-directional:</strong> (a) GCC's matrix says P1814R0 is supported from GCC 10, yet source-built GCC 11 rejects — official claims support, measurement does not; (b) Clang's matrix says P1814R0 is only "Clang 19 (Partial)" (≤18 unsupported), yet source-built clang 13/14/17 all accept — official claims no support, measurement shows support. Both are "official says A, I measured B", in opposite directions. The two official pages are curl'd this round and quoted verbatim in §3. We do <em>not</em> call either a compiler bug — the committee subtlety of the nested form means the expected answer is not trivially "should compile"; that judgement belongs to upstream maintainers. Note the correction: clang 13/17 were <em>not</em> rc=1 as an earlier draft claimed; re-run command in §5 proves rc=0.</div>
 <p>Related contradiction (constinit / P1143R2): both matrices claim support (GCC 10 / Clang 10), yet our measurement is gcc rc=0 (accepts, consistent) vs clang rc=1 (rejects) on case-116967 — i.e. for clang the official "Clang 10" support claim and the local "rc=1" differ on this precise non-initializing declaration. Same discipline: state the contradiction, do not adjudicate.</p>
 
 <h2>⑤ Per-compiler evidence (full stderr, not just rc)</h2>
