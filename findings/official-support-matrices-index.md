@@ -18,6 +18,10 @@ Published: s3://staroceans.org/study/official-support-matrices/ (4 objects, all 
 
 Downloading is not enough — each snapshot was compared by md5 against a fresh pull of the official page this round; all three matched byte-for-byte:
 
-
+```
+gcc-cxx-status.html                45d36d838c7b295f7453d96a90115898  local=live
+clang-cxx-status.html              47999fdeca7fdb976fe3bc7e047878e2  local=live
+cppreference-compiler-support.html 127244127459e3328e0ba47e18d7504c  local=live
+```
 
 Reproduce: curl each source URL to /tmp/live-*.html, then md5sum the local and live copies (both lines must match). The study/ README carries the same section with the full commands.
