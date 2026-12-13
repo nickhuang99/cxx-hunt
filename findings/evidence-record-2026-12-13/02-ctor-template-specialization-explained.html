@@ -88,7 +88,16 @@ T t({"awoo"});</pre>
 <li>cppreference (local mirror <code>/mnt/sda3/diabloforum/cpp/en/cpp/language/</code>): <code>member_template.html</code> (“Member function templates… Destructors and copy constructors cannot be templates”; explicit specializations may appear at class or enclosing namespace scope), <code>function_template.html</code> (“no way to explicitly specify template arguments to … constructors”), <code>template_specialization.html</code>.</li>
 </ul>
 
-<h2>7. Honest boundary</h2>
-<p>Clang-13's different syntax diagnostics on the constructor-specialization form were not investigated across newer clang versions; the answer here is about the <em>language rule</em> (constructor templates are specializable but their arguments cannot be written at the call site), which all observed compilers agree on. Whether 121267 itself is a compiler defect is <em>not</em> decided here — its upstream status is UNCONFIRMED with maintainer discussion (3 of 4 compilers accept), a matter for the standard committee and maintainers.</p>
+<h2>7. Clang 13 → 23.1.7: is this just an old-compiler artefact?</h2>
+<p>Verified on <strong>six clang versions including the newest available (23.1.7, released build)</strong>, <code>-std=c++20</code>, same include paths:</p>
+<table>
+<tr><th>case</th><th>clang 13.0.1</th><th>17.0.6</th><th>20.1.8</th><th>21.1.8</th><th>22.1.8</th><th>23.1.7</th></tr>
+<tr><td>b explicit spec of ctor template</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td></tr>
+<tr><td>e member function template spec</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td></tr>
+</table>
+<p>All six report the same diagnostic for case b: <code>qualified reference to 'T' is a constructor name rather than a type in this context</code>. So the gcc/clang syntax-form difference is <strong>not a fixable-by-upgrading old-compiler artefact</strong> — it persists on the newest clang. Raw data: <code>ctor-specialization/clang-new.tsv</code>.</p>
+
+<h2>8. Honest boundary</h2>
+<p>Whether 121267 itself is a compiler defect is <em>not</em> decided here — its upstream status is UNCONFIRMED with maintainer discussion (3 of 4 compilers accept), a matter for the standard committee and maintainers. This record only states local results, verbatim standard text, and official status.</p>
 </body>
 </html>
