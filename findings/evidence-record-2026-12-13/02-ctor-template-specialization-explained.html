@@ -20,7 +20,7 @@
 </head>
 <body>
 <h1>Is <code>struct T</code> a class template? Can its constructor be specialized before the template is defined?</h1>
-<p><small>Evidence record · 2026-12-13 · machine: nick-HP · subject: <code>examples/case-121267.cpp</code> (GCC Bugzilla 121267) · all compiler results below are real local runs, standard text is verbatim from local ISO draft and cppreference mirrors.</small></p>
+<p><small>Evidence record · 2026-12-13 · machine: nick-HP · subject: <code>examples/case-121267.cpp</code> (GCC Bugzilla 121267) · all compiler results below are real local runs, standard text is verbatim from local ISO draft and cppreference mirrors. <strong>Compiler provenance: every GCC/Clang number in this record is from a binary <em>built from upstream source on this machine</em> (operator hard rule 2026-12-13); the earlier official-prebuilt comparison is called out and superseded in §7.</strong></small></p>
 
 <div class="answer">
 <strong>Short answer.</strong> No — <code>struct T</code> is an <em>ordinary class</em>, not a class template. It has a <em>constructor template</em> (a member template). A constructor template <em>can</em> be explicitly specialized with <code>template&lt;&gt;</code> at namespace scope, but (a) you cannot write explicit template arguments at the constructor call site, and (b) an explicit specialization may not appear inside the class before/without the primary template being declared — the standard requires the primary first, in namespace scope.
