@@ -68,13 +68,27 @@ T t({"awoo"});</pre>
 </table>
 <p>cppreference <em>member_template.html</em>: “explicit specializations of member template may appear both at class scope and at enclosing namespace scope. Explicit specializations may appear in any scope in which the primary template may appear.” — i.e. the <em>primary must exist first</em>; you cannot specialize a template that has not been declared. A member function template specialization outside the class works (test <code>e-member-func-template-spec.cpp</code>: <code>template&lt;&gt; void T::f&lt;5&gt;(const char(&amp;)[5]) {}</code> — all three compilers rc=0).</p>
 
-<h2>5. Sources (verbatim, offline mirrors)</h2>
+<h2>5. Cross-standard check: C++17 / 20 / 23 / 26 — any difference?</h2>
+<p>80 real runs (5 cases × 4 compilers × 4 flags; <code>-std=c++17/20/23/26</code>, same include paths). Two apparent rc=1 groups turned out to be <em>unsupported compiler flags</em>, not semantics:</p>
+<div class="quote">g++-11: <code>error: unrecognized command-line option '-std=c++26'; did you mean '-std=c++20'?<br>clang-13: error: invalid value 'c++23' in '-std=c++23'</code><br><small>(gcc11 and clang13 both date from 2021; C++23/C++26 flags postdate them.)</small></div>
+<p>After excluding those flag-unsupported cells, the semantic behaviour is <strong>identical in every standard the compiler actually supports</strong>:</p>
+<table>
+<tr><th>case</th><th>gcc11 (17/20/23)</th><th>gcc16 (17/20/23/26)</th><th>clang13 (17/20)</th><th>clang17 (17/20/23/26)</th></tr>
+<tr><td>a plain member template</td><td>0/0/0</td><td>0/0/0/0</td><td>1/1</td><td>1/1/1/1</td></tr>
+<tr><td>b explicit specialization of ctor template</td><td>0/0/0</td><td>0/0/0/0</td><td>1/1</td><td>1/1/1/1</td></tr>
+<tr><td>c explicit template arg at call</td><td>1/1/1</td><td>1/1/1/1</td><td>1/1</td><td>1/1/1/1</td></tr>
+<tr><td>d specialization before primary</td><td>1/1/1</td><td>1/1/1/1</td><td>1/1</td><td>1/1/1/1</td></tr>
+<tr><td>e member function template specialization</td><td>0/0/0</td><td>0/0/0/0</td><td>0/0</td><td>0/0/0/0</td></tr>
+</table>
+<p><strong>Conclusion</strong>: the gcc/clang difference is a <em>compiler implementation difference</em> (gcc accepts the constructor-specialization syntax form; clang rejects it with a constructor-name-vs-type diagnostic; both reject explicit template args at the call site), <em>not</em> a change in the C++ standard from C++17 to C++26. The governing rules ([temp.mem]/1, [temp.expl.spec]/1.9, [temp.arg.explicit]/1–2) are unchanged across these drafts. Raw 80-cell data: <code>ctor-specialization/std-matrix.tsv</code> in the repository copy.</p>
+
+<h2>6. Sources (verbatim, offline mirrors)</h2>
 <ul>
 <li>ISO working draft (local mirror <code>/mnt/sda3/diabloforum/cxx/</code>): <code>temp.mem.html</code> §1, <code>temp.expl.spec.html</code> §1.9, <code>temp.arg.explicit.html</code> §1–2, <code>temp.deduct.call.html</code> §1. Online canonical: <a href="https://eel.is/c++draft/temp.mem">eel.is/c++draft/temp.mem</a>, <a href="https://eel.is/c++draft/temp.expl.spec">temp.expl.spec</a>, <a href="https://eel.is/c++draft/temp.arg.explicit">temp.arg.explicit</a>.</li>
 <li>cppreference (local mirror <code>/mnt/sda3/diabloforum/cpp/en/cpp/language/</code>): <code>member_template.html</code> (“Member function templates… Destructors and copy constructors cannot be templates”; explicit specializations may appear at class or enclosing namespace scope), <code>function_template.html</code> (“no way to explicitly specify template arguments to … constructors”), <code>template_specialization.html</code>.</li>
 </ul>
 
-<h2>6. Honest boundary</h2>
+<h2>7. Honest boundary</h2>
 <p>Clang-13's different syntax diagnostics on the constructor-specialization form were not investigated across newer clang versions; the answer here is about the <em>language rule</em> (constructor templates are specializable but their arguments cannot be written at the call site), which all observed compilers agree on. Whether 121267 itself is a compiler defect is <em>not</em> decided here — its upstream status is UNCONFIRMED with maintainer discussion (3 of 4 compilers accept), a matter for the standard committee and maintainers.</p>
 </body>
 </html>

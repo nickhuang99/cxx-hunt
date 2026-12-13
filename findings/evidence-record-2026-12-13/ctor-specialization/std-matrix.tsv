@@ -1,0 +1,81 @@
+case	compiler	std	rc	first_error
+a-plain-member-template.cpp	gcc11	c++17	0	
+a-plain-member-template.cpp	gcc11	c++20	0	
+a-plain-member-template.cpp	gcc11	c++23	0	
+a-plain-member-template.cpp	gcc11	c++26	1	unrecognized command-line option '-std=c++26'; did you 
+a-plain-member-template.cpp	gcc16	c++17	0	
+a-plain-member-template.cpp	gcc16	c++20	0	
+a-plain-member-template.cpp	gcc16	c++23	0	
+a-plain-member-template.cpp	gcc16	c++26	0	
+a-plain-member-template.cpp	clang13	c++17	1	initializer-string for char array is too long
+a-plain-member-template.cpp	clang13	c++20	1	initializer-string for char array is too long
+a-plain-member-template.cpp	clang13	c++23	1	invalid value 'c++23' in '-std=c++23'
+a-plain-member-template.cpp	clang13	c++26	1	invalid value 'c++26' in '-std=c++26'
+a-plain-member-template.cpp	clang17	c++17	1	initializer-string for char array is too long, array si
+a-plain-member-template.cpp	clang17	c++20	1	initializer-string for char array is too long, array si
+a-plain-member-template.cpp	clang17	c++23	1	initializer-string for char array is too long, array si
+a-plain-member-template.cpp	clang17	c++26	1	initializer-string for char array is too long, array si
+b-explicit-spec-ctor.cpp	gcc11	c++17	0	
+b-explicit-spec-ctor.cpp	gcc11	c++20	0	
+b-explicit-spec-ctor.cpp	gcc11	c++23	0	
+b-explicit-spec-ctor.cpp	gcc11	c++26	1	unrecognized command-line option '-std=c++26'; did you 
+b-explicit-spec-ctor.cpp	gcc16	c++17	0	
+b-explicit-spec-ctor.cpp	gcc16	c++20	0	
+b-explicit-spec-ctor.cpp	gcc16	c++23	0	
+b-explicit-spec-ctor.cpp	gcc16	c++26	0	
+b-explicit-spec-ctor.cpp	clang13	c++17	1	qualified reference to 'T' is a constructor name rather
+b-explicit-spec-ctor.cpp	clang13	c++20	1	qualified reference to 'T' is a constructor name rather
+b-explicit-spec-ctor.cpp	clang13	c++23	1	invalid value 'c++23' in '-std=c++23'
+b-explicit-spec-ctor.cpp	clang13	c++26	1	invalid value 'c++26' in '-std=c++26'
+b-explicit-spec-ctor.cpp	clang17	c++17	1	qualified reference to 'T' is a constructor name rather
+b-explicit-spec-ctor.cpp	clang17	c++20	1	qualified reference to 'T' is a constructor name rather
+b-explicit-spec-ctor.cpp	clang17	c++23	1	qualified reference to 'T' is a constructor name rather
+b-explicit-spec-ctor.cpp	clang17	c++26	1	qualified reference to 'T' is a constructor name rather
+c-explicit-template-arg-at-call.cpp	gcc11	c++17	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc11	c++20	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc11	c++23	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc11	c++26	1	unrecognized command-line option '-std=c++26'; did you 
+c-explicit-template-arg-at-call.cpp	gcc16	c++17	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc16	c++20	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc16	c++23	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	gcc16	c++26	1	expected primary-expression before '.' token
+c-explicit-template-arg-at-call.cpp	clang13	c++17	1	'T' does not refer to a value
+c-explicit-template-arg-at-call.cpp	clang13	c++20	1	'T' does not refer to a value
+c-explicit-template-arg-at-call.cpp	clang13	c++23	1	invalid value 'c++23' in '-std=c++23'
+c-explicit-template-arg-at-call.cpp	clang13	c++26	1	invalid value 'c++26' in '-std=c++26'
+c-explicit-template-arg-at-call.cpp	clang17	c++17	1	'T' does not refer to a value
+c-explicit-template-arg-at-call.cpp	clang17	c++20	1	'T' does not refer to a value
+c-explicit-template-arg-at-call.cpp	clang17	c++23	1	'T' does not refer to a value
+c-explicit-template-arg-at-call.cpp	clang17	c++26	1	'T' does not refer to a value
+d-spec-before-primary.cpp	gcc11	c++17	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc11	c++20	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc11	c++23	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc11	c++26	1	unrecognized command-line option '-std=c++26'; did you 
+d-spec-before-primary.cpp	gcc16	c++17	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc16	c++20	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc16	c++23	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	gcc16	c++26	1	explicit specialization in non-namespace scope 'struct 
+d-spec-before-primary.cpp	clang13	c++17	1	qualified reference to 'T' is a constructor name rather
+d-spec-before-primary.cpp	clang13	c++20	1	qualified reference to 'T' is a constructor name rather
+d-spec-before-primary.cpp	clang13	c++23	1	invalid value 'c++23' in '-std=c++23'
+d-spec-before-primary.cpp	clang13	c++26	1	invalid value 'c++26' in '-std=c++26'
+d-spec-before-primary.cpp	clang17	c++17	1	qualified reference to 'T' is a constructor name rather
+d-spec-before-primary.cpp	clang17	c++20	1	qualified reference to 'T' is a constructor name rather
+d-spec-before-primary.cpp	clang17	c++23	1	qualified reference to 'T' is a constructor name rather
+d-spec-before-primary.cpp	clang17	c++26	1	qualified reference to 'T' is a constructor name rather
+e-member-func-template-spec.cpp	gcc11	c++17	0	
+e-member-func-template-spec.cpp	gcc11	c++20	0	
+e-member-func-template-spec.cpp	gcc11	c++23	0	
+e-member-func-template-spec.cpp	gcc11	c++26	1	unrecognized command-line option '-std=c++26'; did you 
+e-member-func-template-spec.cpp	gcc16	c++17	0	
+e-member-func-template-spec.cpp	gcc16	c++20	0	
+e-member-func-template-spec.cpp	gcc16	c++23	0	
+e-member-func-template-spec.cpp	gcc16	c++26	0	
+e-member-func-template-spec.cpp	clang13	c++17	0	
+e-member-func-template-spec.cpp	clang13	c++20	0	
+e-member-func-template-spec.cpp	clang13	c++23	1	invalid value 'c++23' in '-std=c++23'
+e-member-func-template-spec.cpp	clang13	c++26	1	invalid value 'c++26' in '-std=c++26'
+e-member-func-template-spec.cpp	clang17	c++17	0	
+e-member-func-template-spec.cpp	clang17	c++20	0	
+e-member-func-template-spec.cpp	clang17	c++23	0	
+e-member-func-template-spec.cpp	clang17	c++26	0	
