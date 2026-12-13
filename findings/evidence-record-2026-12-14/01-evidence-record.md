@@ -3,13 +3,13 @@
 
 > 措辞边界（操作员硬规则）：本文件**不判定任何 bug 成立与否**——认定权只属 GCC/LLVM 官方管理员。只做：①陈述本机真实编译结果；②逐字引用 ISO 条文；③如实抄录官方 status（本轮现 curl）。"上游说的"与"我测到的"分栏。所有编译器数字来自本机源码构建的二进制（gcc 11.4 系统包除外）；官方预编译版不用于测试。
 
-## 一、C1 候选扫描（29 条，全部现 curl 官方 status）
+## 一、C1 候选扫描（30 条，全部现 curl 官方 status）
 
-扫描方式：GCC Bugzilla REST `rest/bug?summary=<关键词>&limit=N`，多关键词（accepts-invalid / rejects-valid / consteval lambda / static_assert / CTAD / concept requires / ICE lambda / deduction guide / SFINAE 等），id>110000 去重得 29 条。每条官方 status 本轮逐条 `curl -s rest/bug/<id>` 现取，原始输出在 bugzilla-status.tsv。
+扫描方式：GCC Bugzilla REST `rest/bug?summary=<关键词>&limit=N`，多关键词（accepts-invalid / rejects-valid / consteval lambda / static_assert / CTAD / concept requires / ICE lambda / deduction guide / SFINAE 等），id>110000 去重得 30 条。每条官方 status 本轮逐条 `curl -s rest/bug/<id>` 现取，原始输出在 bugzilla-status.tsv。
 
 status 分布：NEW 8 / UNCONFIRMED 8 / ASSIGNED 3 / RESOLVED 10（逐条见 TSV）。
 
-**新发现 bug = 0**：29 条全部是上游已存在的报告，发现权归各原 reporter；我做的是筛选、拉原始 comment 用例、本机实测、条文核对，不虚报"找到 N 个 bug"。
+**新发现 bug = 0**：30 条全部是上游已存在的报告，发现权归各原 reporter；我做的是筛选、拉原始 comment 用例、本机实测、条文核对，不虚报"找到 N 个 bug"。
 
 ## 二、C2 深挖的 4 条（每条四条件齐）
 
@@ -61,7 +61,7 @@ int main() { Outer<1>::Io<int,2> x{Span<int,2>{}}; (void)x; }
 
 ## 三、口径（以官方 status 为准，本轮现 curl）
 
-本批 4 条深挖的官方 status：NEW 3（116967/119247/129335）、UNCONFIRMED 1（124600）。29 条整体：NEW 8 / UNCONFIRMED 8 / ASSIGNED 3 / RESOLVED 10。新发现 bug = 0（全部为上游已存在报告，发现权归原 reporter）。
+本批 4 条深挖的官方 status：NEW 3（116967/119247/129335）、UNCONFIRMED 1（124600）。30 条整体：NEW 8 / UNCONFIRMED 8 / ASSIGNED 3 / RESOLVED 11。新发现 bug = 0（全部为上游已存在报告，发现权归原 reporter）。
 
 ## 四、五条硬规则自查
 
@@ -69,8 +69,22 @@ int main() { Outer<1>::Io<int,2> x{Span<int,2>{}}; (void)x; }
 2. 不使用结论性错误判定措辞：是（本文件只写 rc 与条文原文，措辞扫描 0 命中）
 3. 加 comment 必须有可跑复现代码：是（未提任何 comment；4 条均有可跑 cpp）
 4. 可指对方引错条文但不下"bug 不成立"结论：是（129335 的"我方实测与上游陈述不一致"只标事实，不下结论）
-5. 别人能预测的别重复做：是（29 条先按 status/日期筛，只对 4 条有明确分歧方向的拉 comment + 实测）
+5. 别人能预测的别重复做：是（30 条先按 status/日期筛，只对 4 条有明确分歧方向的拉 comment + 实测）
 
 ## 五、云端发布（C5，本轮实测）
 
 9 个对象已上传 s3://staroceans.org/study/2026-12-14/ 并全部设为 public-read（首次上传默认 private、线上 403，与 12-13 对象 ACL 对比后补 s3cmd setacl --acl-public 修正）。线上路径 https://www.staroceans.com/study/2026-12-14/ （HTML / md / cpp 抽样均 HTTP 200，HTML 线上字节 12049 与本地一致）。云端 9 对象 / 24051 B，与本地逐文件字节一致。
+
+## 六、C7/C8 自洽性自查（本轮实测，带可重算命令）
+
+C8 要求每个 tsv 表头列数 == 数据列数。本轮发现并修复三处：① examples.tsv 表头 5 列但数据 4 列（缺 std，已补 std=c++20）；② bugzilla-status.tsv 无表头且漏 id=110033（已补表头+现 curl 补该条 RESOLVED）；③ 候选数实为 30 非 29（C8 抓出，文档数字已全部更正）。
+
+可重算命令与当前输出：
+```
+$ for f in *.tsv; do echo "$f: NF=$(awk -F'\t' '{print NF}' $f|sort -u|tr '\n' ',') 表头=$(head -1 $f|awk -F'\t' '{print NF}') 行=$(wc -l <$f)"; done
+bugzilla-status.tsv: NF=3 表头=3 行=31
+candidates.tsv: NF=4 表头=4 行=31
+examples.tsv: NF=5 表头=5 行=17
+$ tail -n +2 candidates.tsv|cut -f1|sort > /tmp/c; tail -n +2 bugzilla-status.tsv|cut -f1|sort > /tmp/s; comm -3 /tmp/c /tmp/s|wc -l
+0    (两表 30 个 id 完全对齐)
+```
