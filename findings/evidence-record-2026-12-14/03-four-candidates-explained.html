@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Four C++ candidates — standard, official support matrices, and local measurements (2026-12-14)</title>
+<style>
+ body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1060px;margin:2em auto;padding:0 1.2em;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.7em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+ h2{font-size:1.3em;margin-top:2.2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+ h3{font-size:1.08em;margin-top:1.4em;color:#2b6cb0}
+ code,pre{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px}
+ pre{padding:.7em .9em;overflow-x:auto;font-size:.87em;white-space:pre-wrap}
+ table{border-collapse:collapse;width:100%;margin:.7em 0;font-size:.93em}
+ th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+ th{background:#edf2f7}
+ .quote{background:#fffbea;border-left:4px solid #d69e2e;padding:.5em 1em;margin:.7em 0}
+ .conflict{background:#fff5f5;border-left:4px solid #e53e3e;padding:.5em 1em;margin:.7em 0}
+ .ok{background:#f0fff4;border-left:4px solid #38a169;padding:.5em 1em;margin:.7em 0}
+ small{color:#4a5568}
+</style>
+</head>
+<body>
+<h1>Four C++ candidates: what they are, what the standard says, what GCC/Clang officially claim, and what I measured</h1>
+<p><small>Evidence record · 2026-12-14/15 · machine nick-HP. Standard text: local ISO draft mirror /mnt/sda3/diabloforum/cxx. Official support matrices: curl'd this round from gcc.gnu.org and clang.llvm.org. Measurements: source-built GCC 11.4/16.2 and clang 13/17, <code>-std=c++20 -pedantic-errors -fsyntax-only</code>, clang with explicit GCC-11 include paths. Full data: study/2026-12-14/examples.tsv. This document <strong>does not adjudicate bugs</strong> — that authority belongs to upstream maintainers.</small></p>
+
+<h2>0. Sources checked (official, this round)</h2>
+<pre>curl -s https://gcc.gnu.org/projects/cxx-status.html       # HTTP 200, 101802 B
+curl -s https://clang.llvm.org/cxx_status.html              # HTTP 200, 80161 B
+# cppreference (secondary navigation only): https://en.cppreference.com/w/cpp/compiler_support</pre>
+<p>Feature codes extracted verbatim: P1143R2 (constinit) GCC 10 / Clang 10; P1814R0 (CTAD for alias templates) GCC 10 / Clang 19 (Partial); P1907R1 (NTTP inconsistencies) GCC 10 partial / 11 complete, Clang 18 Partial; P0315R4 (lambdas in unevaluated contexts) GCC 9 / Clang 17. Pack expansion (case 124600) is a core C++11 language facility, not a standalone feature paper — both matrices list basic variadic-template support as "Yes".</p>
+
+<h2>1. #116967 — constinit on a non-initializing declaration</h2>
+<h3>① What / plain language</h3>
+<p>A variable can be declared <code>extern</code> (a promise that its definition is elsewhere). This case puts <code>constinit</code> — a specifier demanding static initialization — on the <em>extern declaration</em>, then defines the variable on a later line <em>without</em> the specifier. Think of it as labelling a promise but not the actual thing.</p>
+<pre>extern constinit int x;
+int x;</pre>
+<h3>② Standard</h3>
+<p>[dcl.constinit]/1 (ISO working draft): "If the specifier is applied to any declaration of a variable, <strong>it shall be applied to the initializing declaration</strong>." → the exact case is <strong>not permitted</strong> by the standard's wording (a "shall" is violated). <a href="https://eel.is/c++draft/dcl.constinit">eel.is/c++draft/dcl.constinit</a>.</p>
+<h3>③ Official matrix</h3>
+<table><tr><th>Feature</th><th>Code</th><th>GCC</th><th>Clang</th></tr><tr><td>constinit</td><td>P1143R2</td><td>10 (__cpp_constinit ≥ 201907)</td><td>Clang 10</td></tr></table>
+<h3>④ Official claim vs my measurement</h3>
+<table><tr><th>Compiler</th><th>Official</th><th>Mine</th><th>Consistent?</th></tr>
+<tr><td>GCC 11 / 16</td><td>supports constinit since 10</td><td>rc=0 (accepts)</td><td>consistent with "supports the feature", but see §2 — it accepts a construct the standard forbids</td></tr>
+<tr><td>Clang 13 / 17</td><td>supports since 10</td><td>rc=1 (rejects, "constinit specifier missing on initializing declaration of 'x'")</td><td><strong>NO — official claim "since 10" vs rejection of this case</strong></td></tr></table>
+<h3>⑤ Evidence</h3>
+<pre>/usr/bin/g++-11 -std=c++20 -pedantic-errors -fsyntax-only case-116967.cpp   → rc=0
+clang-13 (source) -std=c++20 ... -fsyntax-only case-116967.cpp               → rc=1
+  error: 'constinit' specifier missing on initializing declaration of 'x'</pre>
+<h3>⑥ Why it matters</h3>
+<p>Portable authors should put <code>constinit</code> on the defining declaration, not an <code>extern</code> one — both clang versions enforce this. Compiler users seeing gcc accept should not conclude the construct is standard-conforming (the "shall" says otherwise). Maintainers: gcc accepting a forbidden form is a reproducible observation worth an upstream note — facts only, no verdict here.</p>
+<h3>⑦ Boundary</h3>
+<p>No bug verdict; the "official says supported / this case rejected or accepted" gaps are stated, not adjudicated.</p>
+
+<h2>2. #124600 — pack expansion of function types with noexcept</h2>
+<h3>① What / plain language</h3>
+<p>A variadic class template takes any number of function types and specializes on them; each function type may itself carry <code>noexcept</code>. The question is whether three parallel packs (return type, argument types, noexcept flags) can be expanded together in a partial specialization.</p>
+<pre>template &lt;class... Fns&gt; struct var_fun_test;
+template &lt;class... Ret, class... Arg, bool... Noexcept&gt;
+struct var_fun_test&lt;Ret(Arg) noexcept(Noexcept)...&gt; {};
+int main() { auto c = var_fun_test&lt;void(int), void(int) noexcept&gt;(); }</pre>
+<h3>② Standard</h3>
+<p>[temp.variadic] defines pack expansion; [temp.deduct.type] governs deducibility in partial specializations. The standard text is intricate here; <strong>conclusion: not decided by a single unambiguous sentence — marked "standard is subtle".</strong></p>
+<h3>③ Official matrix</h3>
+<p>No standalone paper; both matrices mark variadic templates / core language support as "Yes". There is no official per-feature claim about this specific triple-pack partial specialization — so this is <strong>not</strong> a "official says unsupported, I complain" case.</p>
+<h3>④ Official claim vs my measurement</h3>
+<table><tr><th>Compiler</th><th>Mine</th><th>Direction</th></tr>
+<tr><td>GCC 11 / 16</td><td>rc=1 ("parameter packs not expanded with '...'")</td><td>reject</td></tr>
+<tr><td>Clang 13 / 17</td><td>rc=0</td><td>accept</td></tr></table>
+<div class="conflict">A clear <strong>reverse divergence</strong> (gcc rejects, clang accepts) on a construct neither matrix claims as unsupported — cannot be dismissed as "repeating an official 'no'". but also not adjudicated here.</div>
+<h3>⑤ Evidence</h3>
+<pre>g++-11 -std=c++20 -pedantic-errors -fsyntax-only case-124600.cpp
+error: parameter packs not expanded with '...'
+  4 | struct var_fun_test&lt;Ret(Arg) noexcept(Noexcept)...&gt; {};
+clang-13 (source): no output, rc=0</pre>
+<h3>⑥ Why it matters</h3>
+<p>Portable authors: avoid this exact triple-pack partial-specialization pattern — compilers disagree. Compiler users: rc=1 from gcc here is not proof your code is ill-formed (clang accepts). Maintainers: reproducible divergence, facts delivered without verdict.</p>
+<h3>⑦ Boundary</h3>
+<p>No verdict; no official per-feature claim to quote — the standard subtlety is explicitly acknowledged.</p>
+
+<h2>3. #119247 — lambda parameter used as a non-type template argument via alias</h2>
+<h3>① What / plain language</h3>
+<p>Inside a generic lambda, the lambda's parameter is only known when the lambda is called. This case tries to use that parameter as a non-type template argument (through a type alias) — i.e. to freeze a runtime-ish value as a compile-time template argument.</p>
+<pre>template&lt;typename&gt; struct array;
+template&lt;auto variable&gt; using get_type = decltype(variable);
+void foo() { auto lambda{[](auto variable){
+  using alias = array&lt;get_type&lt;variable&gt;&gt;;
+}}; lambda(int{}); }</pre>
+<h3>② Standard</h3>
+<p>[temp.arg.nontype] requires a non-type template argument to be a constant expression; [expr.const] defines constant expressions; [dcl.type.class.deduct]/P0315R4 allows lambdas in unevaluated operands. A function parameter of an instantiated lambda is generally <em>not</em> a constant expression. <strong>Conclusion: the standard leans toward rejecting, but the reporter initially misjudged this themselves — marked "standard-based expectation: reject; not adjudicated here".</strong></p>
+<h3>③ Official matrix</h3>
+<table><tr><th>Feature</th><th>Code</th><th>GCC</th><th>Clang</th></tr><tr><td>Lambdas in unevaluated contexts</td><td>P0315R4</td><td>9</td><td>Clang 17</td></tr><tr><td>NTTP inconsistencies</td><td>P1907R1</td><td>10 partial / 11 complete</td><td>Clang 18 (Partial)</td></tr></table>
+<h3>④ Official claim vs my measurement</h3>
+<table><tr><th>Compiler</th><th>Mine</th><th>Note</th></tr>
+<tr><td>GCC 11 / 16</td><td>rc=0 (accepts)</td><td>accepts a construct whose NTTP is a lambda parameter</td></tr>
+<tr><td>Clang 13 / 17</td><td>rc=1 ("non-type template argument is not a constant expression")</td><td>matches the standard-leaning expectation</td></tr></table>
+<h3>⑤ Evidence</h3>
+<pre>g++-16 -std=c++20 -pedantic-errors -fsyntax-only case-119247.cpp   → rc=0
+clang-17 (source): error: non-type template argument is not a constant expression → rc=1</pre>
+<h3>⑥ Why it matters</h3>
+<p>Portable authors: don't use a generic-lambda parameter as an NTTP — gcc accepting it is not portable. Compiler users: gcc's silence here should not be read as "standard says OK". Maintainers: reproducible gcc/clang divergence on a constant-expression requirement, facts only.</p>
+<h3>⑦ Boundary</h3>
+<p>No verdict; the reporter's own comment revised the initial claim — recorded as an upstream-stated fact, not our conclusion.</p>
+
+<h2>4. #129335 — nested member-template deduction guide (CTAD for alias templates)</h2>
+<h3>① What / plain language</h3>
+<p>An outer class contains a nested class that inherits a constructor from a base, plus a deduction guide meant to let the compiler infer its template arguments from a <code>Span</code> argument. This is the C++20 "class template argument deduction for alias templates / inherited constructors" area.</p>
+<pre>template&lt;int M&gt; struct Outer {
+  template&lt;class T, int N&gt; struct Io : Base&lt;T,N,Ref&lt;T,M&gt;&gt; {
+    using Base&lt;T,N,Ref&lt;T,M&gt;&gt;::Base;
+  };
+  template&lt;class T, int N&gt; Io(Span&lt;T,N&gt;) -&gt; Io&lt;T,N&gt;;
+};</pre>
+<h3>② Standard</h3>
+<p>[dcl.type.class.deduct] and P1814R0 / P2582R1 govern deduction guides and inherited constructors. The exact nested-form well-formedness is subtle; <strong>conclusion: standard permits the feature class, but this exact form is not settled by one obvious sentence — "standard is subtle".</strong></p>
+<h3>③ Official matrix</h3>
+<table><tr><th>Feature</th><th>Code</th><th>GCC</th><th>Clang</th></tr><tr><td>CTAD for alias templates</td><td>P1814R0</td><td>10</td><td>Clang 19 (Partial)</td></tr><tr><td>CTAD from inherited constructors</td><td>P2582R1</td><td>14</td><td>No</td></tr></table>
+<h3>④ Official claim vs my measurement</h3>
+<table><tr><th>Compiler</th><th>Official</th><th>Mine</th><th>Consistent?</th></tr>
+<tr><td>GCC 11</td><td>P1814R0 since 10 / P2582R1 since 14</td><td>rc=1 (deduction guide diagnostic)</td><td><strong>NO — official says supported, measured rejects</strong></td></tr>
+<tr><td>GCC 16</td><td>same</td><td>rc=0</td><td>yes</td></tr>
+<tr><td>Clang 13 / 17</td><td>P1814R0 only 19 Partial</td><td>rc=0 (accepts)</td><td>earlier than the claimed minimum — noted, not a contradiction of a "no"</td></tr></table>
+<div class="conflict"><strong>GCC matrix says P1814R0 from version 10, but source-built GCC 11 rejects this case.</strong> This is the "official says A, I measured B" pattern with report value — presented strictly as a reproducible observation. Note: the reporter described a GCC 14+ regression in C++23; my GCC 11 rejection + GCC 16 acceptance in C++20 is <em>my</em> measurement and differs from the reporter's account — both are stated, neither adjudicated.</div>
+<h3>⑤ Evidence</h3>
+<pre>g++-11 -std=c++20 -pedantic-errors -fsyntax-only case-129335.cpp
+error: deduction guide 'Outer&lt;M&gt;::Io(Span&lt;T,N&gt;) -&gt; Outer&lt;M&gt;::Io&lt;T,N&gt;' ...
+g++-16 / clang-13 / clang-17 (source-built): no output, rc=0</pre>
+<h3>⑥ Why it matters</h3>
+<p>Portable authors: this nested deduction-guide pattern behaves differently between GCC 11 and 16 and between GCC and clang — avoid depending on it. Compiler users: GCC 11 rejecting while its own matrix claims support is a reason to check versions, not to assume your code is wrong. Maintainers: the matrix-vs-measurement gap is a precise, reproducible observation — facts only, no verdict.</p>
+<h3>⑦ Boundary</h3>
+<p>No bug verdict; official claims quoted verbatim; "my measurement differs from reporter's account" is flagged as an upstream statement vs local fact. All four cases: new bugs discovered = 0 (all are existing upstream reports; credit belongs to their reporters).</p>
+</body>
+</html>
