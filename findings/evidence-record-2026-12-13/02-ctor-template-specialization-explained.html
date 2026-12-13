@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Constructor template specialization — is struct T a template class? (bug 121267 case)</title>
+<style>
+ body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:960px;margin:2em auto;padding:0 1.2em;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.7em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+ h2{font-size:1.3em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+ code,pre{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px}
+ pre{padding:.8em 1em;overflow-x:auto;font-size:.92em}
+ table{border-collapse:collapse;width:100%;margin:.8em 0}
+ th,td{border:1px solid #cbd5e0;padding:.45em .6em;text-align:left;vertical-align:top}
+ th{background:#edf2f7}
+ .quote{background:#fffbea;border-left:4px solid #d69e2e;padding:.6em 1em;margin:.8em 0}
+ .answer{background:#f0fff4;border-left:4px solid #38a169;padding:.6em 1em}
+ .tag{display:inline-block;background:#ebf8ff;color:#2b6cb0;border-radius:3px;padding:0 .35em;font-size:.85em}
+ small{color:#4a5568}
+</style>
+</head>
+<body>
+<h1>Is <code>struct T</code> a class template? Can its constructor be specialized before the template is defined?</h1>
+<p><small>Evidence record · 2026-12-13 · machine: nick-HP · subject: <code>examples/case-121267.cpp</code> (GCC Bugzilla 121267) · all compiler results below are real local runs, standard text is verbatim from local ISO draft and cppreference mirrors.</small></p>
+
+<div class="answer">
+<strong>Short answer.</strong> No — <code>struct T</code> is an <em>ordinary class</em>, not a class template. It has a <em>constructor template</em> (a member template). A constructor template <em>can</em> be explicitly specialized with <code>template&lt;&gt;</code> at namespace scope, but (a) you cannot write explicit template arguments at the constructor call site, and (b) an explicit specialization may not appear inside the class before/without the primary template being declared — the standard requires the primary first, in namespace scope.
+</div>
+
+<h2>1. What the example actually declares</h2>
+<pre>struct T {
+  template&lt;int N&gt; T(const char(&amp;)[N]) {}   // constructor TEMPLATE (member template)
+};
+T t({"awoo"});</pre>
+<p>The class <code>T</code> has no <code>template&lt;...&gt;</code> on it — it is not a class template. The only template here is the constructor. ISO <span class="tag">[temp.mem]/1</span>: <em>“A template can be declared within a class or class template; such a template is called a member template.”</em> Its example shows exactly this shape:</p>
+<div class="quote">template &lt;class T&gt; struct string { ... template &lt;class T2&gt; string(const string&lt;T2&gt;&amp; s) { ... } ... };</div>
+
+<h2>2. Can a constructor template be explicitly specialized?</h2>
+<p>Yes — as a <em>member function template of a class</em>. ISO <span class="tag">[temp.expl.spec]/1.9</span> lists what may be explicitly specialized by <code>template&lt;&gt;</code>:</p>
+<div class="quote">“An explicit specialization of any of the following: … (1.9) <strong>member function template of a class or class template</strong> can be declared by a declaration introduced by <code>template &lt;&gt;</code>.”</div>
+<p>Local test <code>b-explicit-spec-ctor.cpp</code> (specialization after the class, at namespace scope):</p>
+<pre>struct T { template&lt;int N&gt; T(const char(&amp;)[N]) {} };
+template&lt;&gt; T::T&lt;5&gt;(const char(&amp;)[5]) {}    // explicit specialization of the constructor template
+T t({"awoo"});</pre>
+<table>
+<tr><th>Compiler</th><th>rc</th><th>note</th></tr>
+<tr><td>g++-11.4.0</td><td>0</td><td>accepted</td></tr>
+<tr><td>g++-16.2.0</td><td>0</td><td>accepted</td></tr>
+<tr><td>clang-13.0.1</td><td>1</td><td>“qualified reference to 'T' is a constructor name rather than a type in this context” — syntax-form difference, not a rejection of the concept</td></tr>
+</table>
+
+<h2>3. Can you specify the template argument at construction (before the template is “defined”)?</h2>
+<p>No. ISO <span class="tag">[temp.arg.explicit]/1–2</span>:</p>
+<div class="quote">“Template arguments can be specified when referring to a function template specialization <strong>that is not a specialization of a constructor template</strong> … / <strong>Template arguments shall not be specified when referring to a specialization of a constructor template</strong> ([class.ctor], [class.qual]).”</div>
+<p>cppreference <em>function_template.html</em> says the same in plainer words:</p>
+<div class="quote">“There is no way to explicitly specify template arguments to overloaded operators, conversion functions, and <strong>constructors</strong>, because they are called without the use of the function name.”</div>
+<p>Local test <code>c-explicit-template-arg-at-call.cpp</code> — <code>T t = T.&lt;5&gt;({"awoo"});</code> — all three compilers reject: g++ rc=1 “expected primary-expression before '.' token”, clang rc=1 “'T' does not refer to a value”. The template argument <code>N</code> is therefore <em>deduced</em>, not written by the caller. This is exactly why 121267 turns on <span class="tag">[temp.deduct.call]/1</span> (N deduced from the initializer list) rather than on explicit specialization.</p>
+
+<h2>4. Can the specialization be written inside the class, before the primary template?</h2>
+<p>No. Local test <code>d-spec-before-primary.cpp</code>:</p>
+<pre>struct T {
+  template&lt;&gt; T::T&lt;5&gt;(const char(&amp;)[5]);   // specialization inside class, before primary
+  template&lt;int N&gt; T(const char(&amp;)[N]) {}
+};</pre>
+<table>
+<tr><th>Compiler</th><th>rc</th><th>diagnostic</th></tr>
+<tr><td>g++-11.4.0 / g++-16.2.0</td><td>1</td><td>“explicit specialization in non-namespace scope 'struct T'”</td></tr>
+<tr><td>clang-13.0.1</td><td>1</td><td>“qualified reference to 'T' is a constructor name rather than a type in this context”</td></tr>
+</table>
+<p>cppreference <em>member_template.html</em>: “explicit specializations of member template may appear both at class scope and at enclosing namespace scope. Explicit specializations may appear in any scope in which the primary template may appear.” — i.e. the <em>primary must exist first</em>; you cannot specialize a template that has not been declared. A member function template specialization outside the class works (test <code>e-member-func-template-spec.cpp</code>: <code>template&lt;&gt; void T::f&lt;5&gt;(const char(&amp;)[5]) {}</code> — all three compilers rc=0).</p>
+
+<h2>5. Sources (verbatim, offline mirrors)</h2>
+<ul>
+<li>ISO working draft (local mirror <code>/mnt/sda3/diabloforum/cxx/</code>): <code>temp.mem.html</code> §1, <code>temp.expl.spec.html</code> §1.9, <code>temp.arg.explicit.html</code> §1–2, <code>temp.deduct.call.html</code> §1. Online canonical: <a href="https://eel.is/c++draft/temp.mem">eel.is/c++draft/temp.mem</a>, <a href="https://eel.is/c++draft/temp.expl.spec">temp.expl.spec</a>, <a href="https://eel.is/c++draft/temp.arg.explicit">temp.arg.explicit</a>.</li>
+<li>cppreference (local mirror <code>/mnt/sda3/diabloforum/cpp/en/cpp/language/</code>): <code>member_template.html</code> (“Member function templates… Destructors and copy constructors cannot be templates”; explicit specializations may appear at class or enclosing namespace scope), <code>function_template.html</code> (“no way to explicitly specify template arguments to … constructors”), <code>template_specialization.html</code>.</li>
+</ul>
+
+<h2>6. Honest boundary</h2>
+<p>Clang-13's different syntax diagnostics on the constructor-specialization form were not investigated across newer clang versions; the answer here is about the <em>language rule</em> (constructor templates are specializable but their arguments cannot be written at the call site), which all observed compilers agree on. Whether 121267 itself is a compiler defect is <em>not</em> decided here — its upstream status is UNCONFIRMED with maintainer discussion (3 of 4 compilers accept), a matter for the standard committee and maintainers.</p>
+</body>
+</html>
