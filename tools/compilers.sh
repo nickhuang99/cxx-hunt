@@ -17,18 +17,20 @@ GCC_LIST=(
   "16.2.0|/mnt/sda1/gccdev/install/bin/g++"
 )
 
-# clang: 13-17 源码构建；20-23 是 LLVM 官方 Linux 二进制
+# clang: 全部版本均已从上游源码构建（操作员硬指令：一律用自己编译的版本测试）。
+#   sda1/gccdev/clangdev/build/clang-13~17 与 sda1 的 clang-23.1.7-assert；
+#   sda2/clangdev/build/clang-20.1.8-full / 21.1.8-full / 22.1.8。
+#   官方 LLVM-*-Linux-X64 二进制仅作对照，路径见 install/*-bin/，不进本表。
 CLANG_LIST=(
-  "13.0.1|/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++"
-  "14.0.6|/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++"
-  "15.0.7|/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++"
-  "16.0.6|/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++"
-  "17.0.6|/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++"
-  "20.1.8|/mnt/sda1/gccdev/clangdev/install/clang-20.1.8-bin/LLVM-20.1.8-Linux-X64/bin/clang++"
-  "21.1.8|/mnt/sda1/gccdev/clangdev/install/clang-21.1.8-bin/LLVM-21.1.8-Linux-X64/bin/clang++"
-  "22.1.8|/mnt/sda1/gccdev/clangdev/install/clang-22.1.8-bin/LLVM-22.1.8-Linux-X64/bin/clang++"
-  "23.1.7|/mnt/sda1/gccdev/clangdev/install/clang-23.1.7-bin/LLVM-23.1.7-Linux-X64/bin/clang++"
-  "22.1.8-assert|/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++"
+  "13.0.1|/mnt/sda1/gccdev/clangdev/build/clang-13.0.1/bin/clang++"
+  "14.0.6|/mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang++"
+  "15.0.7|/mnt/sda1/gccdev/clangdev/build/clang-15.0.7/bin/clang++"
+  "16.0.6|/mnt/sda1/gccdev/clangdev/build/clang-16.0.6/bin/clang++"
+  "17.0.6|/mnt/sda1/gccdev/clangdev/build/clang-17.0.6/bin/clang++"
+  "20.1.8|/mnt/sda2/clangdev/build/clang-20.1.8-full/bin/clang++"
+  "21.1.8|/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++"
+  "22.1.8|/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++"
+  "23.1.7|/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23"
   "23.1.7-assert|/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23"
 )
 

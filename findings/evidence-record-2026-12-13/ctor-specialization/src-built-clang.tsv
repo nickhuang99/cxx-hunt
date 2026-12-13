@@ -1,0 +1,19 @@
+case	compiler	std	rc	first_error
+b-explicit-spec-ctor.cpp	clang13-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang14-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang15-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang16-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang17-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang20-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang21-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang22-src	1	qualified reference to 'T' is a constructor name rather than a type in
+b-explicit-spec-ctor.cpp	clang23-src	1	qualified reference to 'T' is a constructor name rather than a type in
+e-member-func-template-spec.cpp	clang13-src	0	
+e-member-func-template-spec.cpp	clang14-src	0	
+e-member-func-template-spec.cpp	clang15-src	0	
+e-member-func-template-spec.cpp	clang16-src	0	
+e-member-func-template-spec.cpp	clang17-src	0	
+e-member-func-template-spec.cpp	clang20-src	0	
+e-member-func-template-spec.cpp	clang21-src	0	
+e-member-func-template-spec.cpp	clang22-src	0	
+e-member-func-template-spec.cpp	clang23-src	0	

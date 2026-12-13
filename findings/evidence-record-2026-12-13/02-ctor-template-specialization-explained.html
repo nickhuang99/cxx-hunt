@@ -88,14 +88,14 @@ T t({"awoo"});</pre>
 <li>cppreference (local mirror <code>/mnt/sda3/diabloforum/cpp/en/cpp/language/</code>): <code>member_template.html</code> (“Member function templates… Destructors and copy constructors cannot be templates”; explicit specializations may appear at class or enclosing namespace scope), <code>function_template.html</code> (“no way to explicitly specify template arguments to … constructors”), <code>template_specialization.html</code>.</li>
 </ul>
 
-<h2>7. Clang 13 → 23.1.7: is this just an old-compiler artefact?</h2>
-<p>Verified on <strong>six clang versions including the newest available (23.1.7, released build)</strong>, <code>-std=c++20</code>, same include paths:</p>
+<h2>7. Clang 13 → 23.1.7, <strong>all built from source</strong>: is this just an old-compiler artefact?</h2>
+<p>Operator's hard rule: test the compilers <em>we built from upstream source ourselves</em>, not official prebuilt binaries. All nine clang versions exist as source builds on this machine (<code>/mnt/sda1/gccdev/clangdev/build/clang-13.0.1 … clang-17.0.6</code>, <code>/mnt/sda2/clangdev/build/clang-20.1.8-full / 21.1.8-full / 22.1.8</code>, <code>/mnt/sda1/gccdev/clangdev/build/clang-23.1.7</code>; each has a CMakeCache.txt). Verified with <code>-std=c++20</code>, same include paths:</p>
 <table>
-<tr><th>case</th><th>clang 13.0.1</th><th>17.0.6</th><th>20.1.8</th><th>21.1.8</th><th>22.1.8</th><th>23.1.7</th></tr>
-<tr><td>b explicit spec of ctor template</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td></tr>
-<tr><td>e member function template spec</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td></tr>
+<tr><th>case</th><th>clang 13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>20</th><th>21</th><th>22</th><th>23</th></tr>
+<tr><td>b explicit spec of ctor template</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td><td>rc=1</td></tr>
+<tr><td>e member function template spec</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td><td>rc=0</td></tr>
 </table>
-<p>All six report the same diagnostic for case b: <code>qualified reference to 'T' is a constructor name rather than a type in this context</code>. So the gcc/clang syntax-form difference is <strong>not a fixable-by-upgrading old-compiler artefact</strong> — it persists on the newest clang. Raw data: <code>ctor-specialization/clang-new.tsv</code>.</p>
+<p>All nine report the same diagnostic for case b: <code>qualified reference to 'T' is a constructor name rather than a type in this context</code>. Earlier in the day I had run this comparison on the <em>official LLVM binaries</em> for 20–23 — <strong>that was a test-target error</strong> (the source builds existed all along, just mis-registered in <code>tools/compilers.sh</code>); the registry is now corrected and the numbers above are from the source-built binaries. The gcc/clang syntax-form difference is <strong>not a fixable-by-upgrading old-compiler artefact</strong> — it persists on the newest source-built clang 23.1.7. Raw data: <code>ctor-specialization/clang-new.tsv</code> (official), <code>ctor-specialization/src-built-clang.tsv</code> (all-source-built, authoritative).</p>
 
 <h2>8. Honest boundary</h2>
 <p>Whether 121267 itself is a compiler defect is <em>not</em> decided here — its upstream status is UNCONFIRMED with maintainer discussion (3 of 4 compilers accept), a matter for the standard committee and maintainers. This record only states local results, verbatim standard text, and official status.</p>
