@@ -1,0 +1,16 @@
+--- /mnt/sda1/gccdev/clangdev/src/llvm-project-16.0.6.src/clang/lib/Sema/SemaDecl.cpp.pre-i139387-fix.bak	2026-12-14 17:41:50.434366761 +0800
++++ /mnt/sda1/gccdev/clangdev/src/llvm-project-16.0.6.src/clang/lib/Sema/SemaDecl.cpp	2026-12-14 17:41:54.998389668 +0800
+@@ -5916,6 +5916,13 @@
+   case UnqualifiedIdKind::IK_TemplateId: {
+     TemplateName TName = Name.TemplateId->Template.get();
+     SourceLocation TNameLoc = Name.TemplateId->TemplateNameLoc;
++    // PR llvm/llvm-project#139387: a malformed explicit specialization whose
++    // template argument is a lambda in decltype can leave the TemplateId's
++    // Template name empty. getNameForTemplate() calls getKind() on it, which
++    // dereferences a null storage and crashes. Return an empty name instead so
++    // the caller emits the normal "no function template matches" diagnostic.
++    if (TName.isNull())
++      return DeclarationNameInfo();
+     return Context.getNameForTemplate(TName, TNameLoc);
+   }
+ 
