@@ -1,0 +1,36 @@
+===== GCC c++/129335 修复验证 — 真实命令与输出 (2026-12-14, nick-HP) =====
+
+[binary路径]
+  修好的 cc1plus : /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/cc1plus  (mtime Dec14 18:13)
+  未修 g++       : /mnt/sda1/gccdev/gccs-install/15.3.0/bin/g++
+  系统g++驱动    : /usr/bin/g++ (用 -B 指向 build 目录来调用修好的cc1plus)
+
+[一键脚本] 复制粘贴即可运行:  bash /home/nick/work/cxx-hunt/findings/gcc-129335-fix/verify-129335.sh
+
+===== 真实运行输出 (verify-129335.sh) =====
+=== [红] 未修 g++ 15.3.0 编译报者例子 ===
+rc=1  ICE行:
+/tmp/verify-129335-reporter.C:3:42: internal compiler error: in tsubst, at cp/pt.cc:16714
+=== [绿-编译] 修好的 cc1plus 用系统g++ -B 指向它 ===
+rc=0  ICE=0  error=0
+确认调用的cc1plus路径:
+/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/cc1plus
+=== [绿-链接+运行] ===
+link rc=0
+run rc=0
+
+===== 官方10个class-deduction测试 补丁前vs补丁后 (无回归) =====
+TEST                                    UNFIXED    FIXED SAME
+class-deduction-inherited1.C                  1        1 YES
+class-deduction-inherited10.C                 0        0 YES
+class-deduction-inherited2.C                  0        0 YES
+class-deduction-inherited3.C                  0        0 YES
+class-deduction-inherited4.C                  1        1 YES
+class-deduction-inherited5.C                  0        0 YES
+class-deduction-inherited6.C                  0        0 YES
+class-deduction-inherited7.C                  0        0 YES
+class-deduction-inherited8.C                  0        0 YES
+class-deduction-inherited9.C                  0        0 YES
+
+===== cc1plus确为修好版本(-v证据) =====
+/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/cc1plus
