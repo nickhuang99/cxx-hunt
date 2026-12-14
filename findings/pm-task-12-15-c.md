@@ -223,3 +223,19 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
 + 5 条 `--config` 副作用（clang-cl 模式 / `-###` 输出多一行 cfg 告警）。
 **彻底 0 FAIL 的正路**：宿主机装 `g++-12`（`/usr/include/c++/12`）后**不用 wrapper** 直接重跑。
 当前停在现状报告，等 PM/operator 决定（A 停此 / B 再修 wrapper / C 宿主机装 g++-12）。
+
+### 22 wrapper 路线的最终判定：此路不通（wave 3 停在中途，实测数字）
+
+- **wave 3**（pid 1489701）跑约 23 分钟、到 ~5000/23361 时被我停掉：`^FAIL:` 56 = **12 Clang-Unit**
+  + **44 lit**（其中 25 条带 `Configuration file` / `--config` 噪声、2 条 c-index-test/clang-diff 不吃 wrapper、
+  17 条其他 Driver 用例同样被 `--config` 改变了 `-###` 输出）。
+- **对比 wave 1**（只有 bin/clang.cfg，不动 lit）：54 FAIL = 41 lit + 13 unit。
+  → `CLANG=wrapper + --config` 为解 15 条 driver `-Werror unused`，却新引 ~25 条
+  `Configuration file: …` 输出噪声，**净效果更差**（44 > 41）。
+- **判定：wrapper + --config 注入这条路线走不通**。Driver FileCheck 用例对 clang 的 stdout/stderr 行
+  非常敏感（多一行 `Configuration file:` 即挂）。唯一干净解 = 宿主机装完整 `g++-12`（`/usr/include/c++/12`
+  + `/usr/lib/gcc/.../12` 齐全）→ 删 wrapper、不必用 `CLANG=`、`bin/clang.cfg` 的
+  `--gcc-install-dir` 也可删掉让 clang 自动选 12 → 一轮干净 0 FAIL。
+- **实验残留（不生效）**：`bin/clang-22.wrapper` 与 `bin/clang-22.gcc12.cfg` 保留在磁盘，只在
+  `CLANG=` 显式指向时生效；`bin/clang-22` 本体未改；`bin/clang.cfg` 仍是 `--gcc-install-dir=…/11`。
+- **原 54 FAIL 的结论不变**（2026-12-08 已做）：全为环境性（gcc-12 装了但没 g++-12），非 clang 缺陷。
