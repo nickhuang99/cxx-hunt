@@ -239,3 +239,35 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
 - **实验残留（不生效）**：`bin/clang-22.wrapper` 与 `bin/clang-22.gcc12.cfg` 保留在磁盘，只在
   `CLANG=` 显式指向时生效；`bin/clang-22` 本体未改；`bin/clang.cfg` 仍是 `--gcc-install-dir=…/11`。
 - **原 54 FAIL 的结论不变**（2026-12-08 已做）：全为环境性（gcc-12 装了但没 g++-12），非 clang 缺陷。
+
+### 22.1.8 全量 check-clang 干净 0 FAIL（宿主机装 g++-12 后，无 wrapper）
+
+命令（按 PM 指示，不带 CLANG/wrapper）：
+```
+cd /mnt/sda2/clangdev/build/clang-22.1.8 && env -u CLANG python3 \
+  /mnt/sda2/clangdev/src/llvm-project-llvmorg-22.1.8/llvm/utils/lit/lit.py -sv tools/clang/test
+```
+日志 `/mnt/sda2/clangdev/clang22-gpp12-lit.log`，pid 1613017，**2630.31s**。
+
+```
+-- Testing: 23361 tests, 8 workers --
+Testing Time: 2630.31s
+Total Discovered Tests: 49760
+  Skipped          :     6 (0.01%)
+  Unsupported      :  5171 (10.39%)
+  Passed           : 44558 (89.55%)
+  Expectedly Failed:    25 (0.05%)
+```
+- **Failed 行不存在**（`grep -c 'Failed:'` 只命中 `Expectedly Failed`），`grep -c '^FAIL:'` = 0。
+- 算术守恒：44558+25+5171+6 = 49760 = Total（缺口 0）。
+- 对照 12-08 那轮：44504 Passed / 54 Failed → 现在 44558 / **0 Failed**（+54 = 44558 完全对齐）。
+- `using clang: /mnt/sda2/clangdev/build/clang-22.1.8/bin/clang`（默认 clang，无 wrapper；wrapper 只在 CLANG= 时生效，本轮未设）。
+- **assertions ON**：`clang-22 -v` → `Build config: +assertions`。
+- **源码纯净**：22.1.8 源树 12 月内无改动（`find -newermt 2026-12-01` 空）；SemaTemplateInstantiate.cpp
+  mtime Jun 16 06:33（23.1.7 那份才是 Dec 7 15:59 的本地补丁）。
+- **宿主改动**（PM 操作）：`g++-12` / `libstdc++-12-dev` 12.3.0-1ubuntu1~22.04.3 由 `dpkg -i` 装；
+  `/usr/include/c++/12` 存在；`bin/clang.cfg` 改为 `--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/12`
+  （备份 `clang.cfg.bak-before-gcc12-20261215`）。
+- **实验残留（不再被任何调用引用）**：`bin/clang-22.wrapper`、`bin/clang-22.gcc12.cfg` 留作记录；
+  只有显式 `CLANG=` 才生效，本轮未设；`bin/clang-22` 本体未改。
+- **坑**：`apt-get update` 在 HP 挂住（archive.ubuntu.com 403），以后装包用本地 deb `dpkg -i`，不跑 apt update。
