@@ -1,0 +1,51 @@
+diff --git a/gcc/cp/pt.cc b/gcc/cp/pt.cc
+index 7569e0b6e..5f32d1001 100644
+--- a/gcc/cp/pt.cc
++++ b/gcc/cp/pt.cc
+@@ -222,7 +222,7 @@ static tree maybe_dependent_member_ref (tree, tree, tsubst_flags_t, tree);
+ static void mark_template_arguments_used (tree, tree);
+ static bool uses_outer_template_parms (tree);
+ static tree alias_ctad_tweaks (tree, tree);
+-static tree inherited_ctad_tweaks (tree, tree, tsubst_flags_t);
++static tree inherited_ctad_tweaks (tree, tree, tree, tsubst_flags_t);
+ static tree deduction_guides_for (tree, bool&, tsubst_flags_t);
+ static void mark_template_arguments_used_1 (tree);
+ 
+@@ -32629,10 +32629,12 @@ alias_ctad_tweaks (tree tmpl, tree uguides)
+ }
+ 
+ /* CTOR is a using-decl inheriting the constructors of some base of the class
+-   template TMPL; adjust the base's guides be deduction guides for TMPL.  */
++   template TMPL; adjust the base's guides to be deduction guides for TMPL.
++   OUTER_ARGS are the template arguments for the enclosing scope of TMPL.  */
+ 
+ static tree
+-inherited_ctad_tweaks (tree tmpl, tree ctor, tsubst_flags_t complain)
++inherited_ctad_tweaks (tree tmpl, tree ctor, tree outer_args,
++		       tsubst_flags_t complain)
+ {
+   /* [over.match.class.deduct]: In addition, if C is defined and inherits
+      constructors ([namespace.udecl]) from a direct base class denoted in the
+@@ -32652,6 +32654,12 @@ inherited_ctad_tweaks (tree tmpl, tree ctor, tsubst_flags_t complain)
+      the template.  */
+ 
+   tree scope = USING_DECL_SCOPE (ctor);
++  if (outer_args)
++    {
++      processing_template_decl_sentinel ptds (/*reset*/false);
++      ++processing_template_decl;
++      scope = tsubst (scope, outer_args, complain, ctor);
++    }
+   if (TREE_CODE (scope) == TYPENAME_TYPE
+       && (TYPE_IDENTIFIER (TYPE_CONTEXT (scope))
+ 	  == TYPENAME_TYPE_FULLNAME (scope)))
+@@ -32803,7 +32811,8 @@ ctor_deduction_guides_for (tree tmpl, tsubst_flags_t complain)
+       if (TREE_CODE (field) == USING_DECL
+ 	  && DECL_NAME (field) == ctor_identifier)
+ 	{
+-	  tree uguides = inherited_ctad_tweaks (tmpl, field, complain);
++	  tree uguides = inherited_ctad_tweaks (tmpl, field, outer_args,
++						complain);
+ 	  if (uguides)
+ 	    cands = lookup_add (uguides, cands);
+ 	}

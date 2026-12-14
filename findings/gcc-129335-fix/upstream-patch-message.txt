@@ -1,0 +1,35 @@
+In ctor_deduction_guides_for, TYPE is the pattern type of
+most_general_template (TMPL), so any inheriting constructor USING_DECL
+in TYPE_FIELDS (TYPE) still refers to outer template parameters when
+TMPL is a partially instantiated member class template.  Unlike
+build_deduction_guide, inherited_ctad_tweaks did not substitute
+outer_args into USING_DECL_SCOPE (CTOR) before pairing it with
+DECL_TEMPLATE_PARMS (TMPL) for alias_ctad_tweaks, causing template
+parameter level mismatches and an ICE in tsubst.
+
+Fix this by passing outer_args to inherited_ctad_tweaks and
+substituting it into scope under processing_template_decl.
+
+	PR c++/129335
+
+gcc/cp/ChangeLog:
+
+	* pt.cc (inherited_ctad_tweaks): Add outer_args parameter and
+	substitute it into USING_DECL_SCOPE (ctor).
+	(ctor_deduction_guides_for): Pass outer_args to
+	inherited_ctad_tweaks.
+
+gcc/testsuite/ChangeLog:
+
+	* g++.dg/cpp23/class-deduction-inherited11.C: New test.
+
+Signed-off-by: Richard Qin <richard.qin.x@gmail.com>
+---
+Bootstrapped and regtested on x86_64-pc-linux-gnu, OK for trunk and
+release branches?
+
+ gcc/cp/pt.cc                                  | 17 +++-
+ .../cpp23/class-deduction-inherited11.C       | 80 +++++++++++++++++++
+ 2 files changed, 93 insertions(+), 4 deletions(-)
+ create mode 100644 gcc/testsuite/g++.dg/cpp23/class-deduction-inherited11.C
+
