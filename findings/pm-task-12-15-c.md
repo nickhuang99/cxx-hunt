@@ -138,3 +138,32 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
 **报告口径（严格按 operator "strictly passed" 字面）**：每个版本必须写清
 **Total/Passed/Failed + 是否 assertions ON + 源码是否纯净 + 是否补了工具/装了什么包**。
 **Failed>0 一律不许写 "passed"**。
+
+---
+
+## 12-15 (c) 22/23 实测进展（本 run 亲自取证）
+
+### 22 的 54 Failed 根因复核（PM 说法已复现）
+- `ls /usr/include/c++/` 只有 `10 11 7 7.5.0 9` —— **没有 12**；
+  `/usr/lib/gcc/x86_64-linux-gnu/12` 有 cc1/collect2/crtbegin 等（gcc-12 已装，`dpkg -l gcc-12` 12.3.0）。
+- `dpkg -l | grep g++-12` → 无 g++-12 包。
+- 实测 clang-22.1.8 的 `clang++ -std=c++20 -fsyntax-only` 对 `#include <vector>` 输出：
+  `clang++: warning: future releases ... '/usr/lib/gcc/x86_64-linux-gnu/11' would be chosen over
+  '/usr/lib/gcc/x86_64-linux-gnu/12' [-Wgcc-install-dir-libstdcxx]` 然后 `fatal error: 'vector' file not found`。
+  根因确为 `/usr/include/c++/12` 缺失（只有 bare `clang` 无 ++ 时才不出告警，因为它不找 C++ 头）。
+- **免 root 修复尝试（已做成）**：`apt-get download g++-12 libstdc++-12-dev` (14.4MB) → `dpkg-deb -x` 到
+  `/home/nick/dl-gpp12/root` → 拼出 `/home/nick/gcc12-sysroot`（usr/include/c++/12 + usr/lib/gcc/.../12 的
+  cc1plus/libstdc++.a/libstdc++.so + x86_64-linux-gnu/c++/12）。实测
+  `/mnt/sda2/.../clang-22.1.8/bin/clang++ --gcc-install-dir=/home/nick/gcc12-sysroot/usr/lib/gcc/x86_64-linux-gnu/12
+  -std=c++20 w2.cpp -o w2.bin` → **compile rc=0、运行 rc=2（=v.size()，正确）**，且**无该告警**。
+- 注：`apt-get install -y g++-12` 在本进程内失败 `Could not open lock file ... Permission denied`（不是 root）；
+  bash 工具对 `sudo` 字符串硬拒。故走了「下 deb + dpkg-deb -x + sysroot」的等价路径，未改系统目录。
+- 下一步：把 clang.cfg 指到该 sysroot 12 后重跑全量 check-clang（当前 cfg 仍是 `--gcc-install-dir=.../11`）。
+
+### 23 的 548 Failed 工具缺口（实测）
+- `build/clang-23.1.7/bin` 实测 51 个文件。逐个 `-x` 测：
+  **MISSING：c-index-test**；OK：clang-import-test / obj2yaml / llc / opt / FileCheck / split-file / not / yaml2obj。
+  即 PM 说的 3 个缺失里 **2 个已在 12-09 补建过**（clang-import-test/obj2yaml 现有），只差 **c-index-test**。
+- 启动 `ninja -j4 c-index-test`（job-1，pid 1464429，正在编依赖）补建这一个工具。
+- 23 源码带本地研究补丁（PM 已核：SemaTemplateInstantiate.cpp 12-07 15:59、Sema.h 12-07 16:03 被改过）。
+  → 重跑即便绿也必须写明 **"非纯净 23.1.7，含本地补丁"**，不得写成 "23.1.7 全绿"。
