@@ -167,3 +167,19 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
 - 启动 `ninja -j4 c-index-test`（job-1，pid 1464429，正在编依赖）补建这一个工具。
 - 23 源码带本地研究补丁（PM 已核：SemaTemplateInstantiate.cpp 12-07 15:59、Sema.h 12-07 16:03 被改过）。
   → 重跑即便绿也必须写明 **"非纯净 23.1.7，含本地补丁"**，不得写成 "23.1.7 全绿"。
+
+## 12-15 (c) 22 全量重跑记录（本 run 实做）
+
+- **lit 屏蔽 cfg 已实证**：`clang/test/lit.cfg.py:436` `config.environment["CLANG_NO_DEFAULT_CONFIG"]="1"`；
+  Driver.cpp:1371 非空即 return false 跳过读 config 文件 → 改 `bin/clang.cfg` 对 lit 全量**无效**（PM 提醒，已复核）。
+- **采用 lit 自己的 env（`use_llvm_tool(search_env="CLANG")`，config.py:736/537）**：建
+  `/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang-22.wrapper`：
+  - `-cc1`/`-cc1as` 作 argv[1] 时**原样透传**（不加参数）；
+  - 否则 `exec clang-22 --gcc-install-dir=/home/nick/gcc12-sysroot/usr/lib/gcc/x86_64-linux-gnu/12 "$@"`
+  - **踩坑（wave 1 作废）**：wrapper 一开始无条件加 `--gcc-install-dir`，而 lit 的 `%clang_cc1`
+    调 `clang -cc1 …`（`-cc1` 必须是 argv[1]），被当成 driver 模式 → 报 `unknown argument: '-cc1'`，
+    100+ CodeGen 假失败。已 kill 重写，自证 driver/cc1 两模式 rc=0。
+- **全量已起**：`CLANG=.../clang-22.wrapper python3 lit.py -sv tools/clang/test` pid 1482630，
+  log `/mnt/sda2/clangdev/clang22-sysroot12-lit2.log`，**23361 tests**（lit-only）。
+- **口径**：本次 lit-only 23361 不含 Clang-Unit 的 26399 gtest 展开；上次 `49760 = 23361 + 26399`。
+  若 lit-only Failed=0 只能写 "lit-only 23361 全过（未含 Clang-Unit gtest）"，不写 "49760 全过"。
