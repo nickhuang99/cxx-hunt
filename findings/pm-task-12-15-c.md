@@ -183,3 +183,21 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
   log `/mnt/sda2/clangdev/clang22-sysroot12-lit2.log`，**23361 tests**（lit-only）。
 - **口径**：本次 lit-only 23361 不含 Clang-Unit 的 26399 gtest 展开；上次 `49760 = 23361 + 26399`。
   若 lit-only Failed=0 只能写 "lit-only 23361 全过（未含 Clang-Unit gtest）"，不写 "49760 全过"。
+
+### 22 重跑 wave 2/3：两个自引假的失败源 + --config 注入法（本 run 实测）
+
+- **wave 2**（lit2）：`-cc1` 透传修好后仍有 26 FAIL：其中 15 条 Driver 类实测报
+  `error: argument unused during compilation: '--gcc-install-dir=...' [-Werror,-Wunused-command-line-argument]`
+  —— 那些用例跑 `-###`/`-S`/`-c` 且带 `-Werror`，driver 在该路径不查 GCC install dir，命令行 flag 判 unused。
+- **实测判据**：同一 flag 命令行给 → 报错；放进 `--config` 文件 → **不报错**（rc=0）。
+  → 改用 config 文件注入：`/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang-22.gcc12.cfg`
+  （一行 `--gcc-install-dir=/home/nick/gcc12-sysroot/usr/lib/gcc/x86_64-linux-gnu/12`），
+  wrapper `exec clang-22 --config <cfg> "$@"`（`-cc1`/`-cc1as` 仍透传）。
+  自证：`-Werror -S -o /dev/null` rc=0；含 `<vector>` `-std=c++20` rc=0；`-cc1` rc=0；
+  4 条先前 FAIL（crel.c/x86-target-features.c/debug-default-version.c/fp-model.c）→ **4/4 PASS**。
+- **wave 3**：全量重起 pid 1489701，log `/mnt/sda2/clangdev/clang22-sysroot12-lit3.log`，23361 tests。
+- **未解**：12 条 `Clang-Unit` gtest 直接 exec AllClangUnitTests（不吃 `CLANG` env/wrapper），
+  仍报 `-Wgcc-install-dir-libstdcxx … '11' would be chosen over '12'` —— 同一根因（系统缺
+  `/usr/include/c++/12`）；彻底解需宿主机装 g++-12（PM 侧提过可帮装）。
+- **wrapper 的去留**：`clang-22.wrapper` + `clang-22.gcc12.cfg` 只在 `CLANG=` 显式指向时生效，
+  不改 `bin/clang-22` 本体；不带 `CLANG=` 直接跑 `clang-22` 仍会看到 11 vs 12 告警（宿主机事实）。
