@@ -201,3 +201,25 @@ MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同�
   `/usr/include/c++/12`）；彻底解需宿主机装 g++-12（PM 侧提过可帮装）。
 - **wrapper 的去留**：`clang-22.wrapper` + `clang-22.gcc12.cfg` 只在 `CLANG=` 显式指向时生效，
   不改 `bin/clang-22` 本体；不带 `CLANG=` 直接跑 `clang-22` 仍会看到 11 vs 12 告警（宿主机事实）。
+
+### 22 wave 3 结果（lit 侧 FAIL 41→10，逐条根因）
+
+目前 `^FAIL:` 22 条 = 12 Clang-Unit gtest（不吃 `CLANG` env/wrapper，报 11-vs-12）+ 10 条 lit。
+10 条 lit FAIL 逐条根因（全部非 clang-22 本体缺陷）：
+
+| 用例 | 根因 |
+|---|---|
+| Driver/x-args.c | `--config` 在 clang-cl 模式下报 `unknown argument ignored in clang-cl: '--config'`（wrapper 加的参数） |
+| Driver/fsanitize-coverage.c | `warning: clang-22.gcc12.cfg: 'linker' input unused`（`-###` 路径下 config 文件告警） |
+| Driver/fat-lto-objects.c / Driver/hip-options.hip | 同类 `-###` 输出被附加 cfg warning 干扰 FileCheck |
+| Driver/fuse-ld.c | wrapper 注入后 cc1 的 `-internal-isystem` 变成 sysroot 12 路径，输出与校验期望（11）不符 |
+| ClangScanDeps/error.cpp | **wave1(cfg)那轮原 log 就是同一错**（CHECK-MISSING-TU-NEXT is not on the line after），非 wrapper 引入 |
+| Index/pragma-diag-reparse.c | `c-index-test` / `clang-diff` 直接 exec 不经 wrapper，报 11-vs-12 警告 |
+| Analysis/ctu-on-demand-parsing.c/.cpp | 同上（c-index-test） |
+| Tooling/clang-diff-args.test | 同上（clang-diff） |
+
+结论：`--config` 注入把 driver 路径的 15 条 `-Werror unused` 失败解决（41→10）；
+剩余 10 条 = 1 条原本就在 + 4 条（c-index-test/clang-diff 不走 wrapper = 宿主机缺 g++-12）
++ 5 条 `--config` 副作用（clang-cl 模式 / `-###` 输出多一行 cfg 告警）。
+**彻底 0 FAIL 的正路**：宿主机装 `g++-12`（`/usr/include/c++/12`）后**不用 wrapper** 直接重跑。
+当前停在现状报告，等 PM/operator 决定（A 停此 / B 再修 wrapper / C 宿主机装 g++-12）。
