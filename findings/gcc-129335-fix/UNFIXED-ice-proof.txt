@@ -1,0 +1,50 @@
+/tmp/op-vq.cpp: In instantiation of 'auto make() [with T = int; int N = 4]':
+/tmp/op-vq.cpp:9:25:   required from here
+    9 | int main() { make<int,4>(); }
+      |              ~~~~~~~~~~~^~
+/tmp/op-vq.cpp:3:42: internal compiler error: in tsubst, at cp/pt.cc:16714
+    3 | template<class T, int N, class R> struct Base { Base(Span<T,N>) {} };
+      |                                          ^~~~
+0x223d606 internal_error(char const*, ...)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/diagnostic-global-context.cc:517
+0x788f5a fancy_abort(char const*, int, char const*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/diagnostic.cc:1749
+0x745158 tsubst(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:16714
+0x95b607 tsubst_template_args(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:14324
+0x954555 tsubst(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:16621
+0x95efb0 tsubst_function_type
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:16231
+0x954913 tsubst(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:17087
+0x95fc10 tsubst_function_decl
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:14896
+0x958add tsubst_decl
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:15467
+0x9698a6 alias_ctad_tweaks
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31164
+0x940608 inherited_ctad_tweaks
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31304
+0x940608 ctor_deduction_guides_for
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31439
+0x940608 deduction_guides_for
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31516
+0x940e7f do_class_deduction
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31683
+0x940e7f do_auto_deduction(tree_node*, tree_node*, tree_node*, int, auto_deduction_context, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:31897
+0x9c789d build_functional_cast_1
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/typeck2.cc:2525
+0x9c789d build_functional_cast(unsigned long, tree_node*, tree_node*, int)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/typeck2.cc:2616
+0x94fca8 tsubst_expr(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:20852
+0x948840 tsubst_expr(tree_node*, tree_node*, int, tree_node*)
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:20613
+0x948840 tsubst_stmt
+	/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/cp/pt.cc:20108
+Please submit a full bug report, with preprocessed source (by using -freport-bug).
+Please include the complete backtrace with any bug report.
+See <https://gcc.gnu.org/bugs/> for instructions.
