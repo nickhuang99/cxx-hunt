@@ -20,9 +20,10 @@ GCC_LIST=(
 # clang: 全部版本均已从上游源码构建（操作员硬指令：一律用自己编译的版本测试）。
 #   sda1/gccdev/clangdev/build/clang-13~17 与 sda1 的 clang-23.1.7-assert；
 #   sda2/clangdev/build/clang-20.1.8-full / 21.1.8-full / 22.1.8。
-#   官方 LLVM-*-Linux-X64 二进制仅作对照，路径见 install/*-bin/，不进本表。
+#   2026-12-15 操作员指令: 官方 LLVM-*-Linux-X64 二进制已全部删除(46G,4目录);
+#   全部 10 个 clang 均为本机源码构建(13 只有 asserts 构建)。
 CLANG_LIST=(
-  "13.0.1|/mnt/sda1/gccdev/clangdev/build/clang-13.0.1/bin/clang++"
+  "13.0.1|/mnt/sda1/gccdev/clangdev/build/clang-13.0.1-asserts/bin/clang++"
   "14.0.6|/mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang++"
   "15.0.7|/mnt/sda1/gccdev/clangdev/build/clang-15.0.7/bin/clang++"
   "16.0.6|/mnt/sda1/gccdev/clangdev/build/clang-16.0.6/bin/clang++"
@@ -31,7 +32,6 @@ CLANG_LIST=(
   "21.1.8|/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++"
   "22.1.8|/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++"
   "23.1.7|/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23"
-  "23.1.7-assert|/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23"
 )
 
 # cc_matrix <file> [flags...]  —— 编译+运行，报告运行退出码（判据必须是运行码，不是编译输出）

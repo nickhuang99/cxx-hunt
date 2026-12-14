@@ -50,17 +50,15 @@ var compilers = []Compiler{
 	{Ver: "14.4.0", Path: "/mnt/sda1/gccdev/gccs-install/14.4.0/bin/g++", Kind: "gcc", Label: "gcc 14.4.0 (source build)"},
 	{Ver: "15.3.0", Path: "/mnt/sda1/gccdev/gccs-install/15.3.0/bin/g++", Kind: "gcc", Label: "gcc 15.3.0 (source build)"},
 	{Ver: "16.2.0", Path: "/mnt/sda1/gccdev/install/bin/g++", Kind: "gcc", Label: "gcc 16.2.0 (source build)"},
-	{Ver: "13.0.1", Path: "/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++", Kind: "clang", Label: "clang 13.0.1 (source build)"},
+	{Ver: "13.0.1", Path: "/mnt/sda1/gccdev/clangdev/build/clang-13.0.1-asserts/bin/clang++", Kind: "clang", Label: "clang 13.0.1 (source build, assertions ON)"},
 	{Ver: "14.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++", Kind: "clang", Label: "clang 14.0.6 (source build)"},
 	{Ver: "15.0.7", Path: "/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++", Kind: "clang", Label: "clang 15.0.7 (source build)"},
 	{Ver: "16.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++", Kind: "clang", Label: "clang 16.0.6 (source build)"},
 	{Ver: "17.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++", Kind: "clang", Label: "clang 17.0.6 (source build)"},
-	{Ver: "20.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-20.1.8-bin/LLVM-20.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 20.1.8 (LLVM official binary)"},
-	{Ver: "21.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-21.1.8-bin/LLVM-21.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (LLVM official binary)"},
-	{Ver: "22.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-22.1.8-bin/LLVM-22.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (LLVM official binary)"},
-	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/install/clang-23.1.7-bin/LLVM-23.1.7-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 23.1.7 (LLVM official binary)"},
-	{Ver: "22.1.8-assert", Path: "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8-assert (source build, assertions ON)"},
-	{Ver: "23.1.7-assert", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7-assert (source build, assertions ON)"},
+	{Ver: "20.1.8", Path: "/mnt/sda2/clangdev/build/clang-20.1.8-full/bin/clang++", Kind: "clang", Label: "clang 20.1.8 (source build, assertions ON)"},
+	{Ver: "21.1.8", Path: "/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (source build, assertions ON)"},
+	{Ver: "22.1.8", Path: "/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (source build, assertions ON)"},
+	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7 (source build, assertions ON)"},
 }
 
 // ── run request/response ─────────────────────────────────────────────────

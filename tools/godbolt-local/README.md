@@ -18,7 +18,7 @@
 ## 二、功能
 
 单页 UI（`/`）：
-1. **编译 / 运行** tab：C++ 代码 textarea + 编译器下拉（15 个）+ std 下拉 + 「运行」勾选框 + 编译/运行按钮。
+1. **编译 / 运行** tab：C++ 代码 textarea + 编译器下拉（13 个，全源码构建）+ std 下拉 + 「运行」勾选框 + 编译/运行按钮。
    - POST `/run` {code, compiler, std, mode} → 返回 compile_rc / run_rc / output(诊断原文) / stdout / stderr / dur_ms。
    - 页面原样回显诊断，含 `internal compiler error: ...` 这类 ICE 原文（这就是操作员要的"试金石"）。
 2. **官方支持矩阵查询** tab（也可用 `http://127.0.0.1:8123/#matrix` 直接打开）：
@@ -28,24 +28,25 @@
      `cppreference-compiler-support.html`（515 条，GCC/Clang 列）+ `clang-cxx-status.html`
      （240 条，补充每条的官方 Clang 版本判定，如 `Clang 19 (Partial)`）。
 
-## 三、编译器清单（15 个，下拉可见，与 PROJECT.md 的 15 条清单逐一对齐）
+## 三、编译器清单（13 个，全部源码构建；2026-12-15 操作员指令去掉全部官方二进制）
 
-来源：`PROJECT.md` 的 "All 15 compiler binaries" 表（2026-12-11 验证；本目录 2026-12-15 再逐条核磁盘存在 + 实测编跑 OK）：
+**2026-12-15 操作员指令**：不再使用任何官方下载的 LLVM 二进制，全部改用本机源码构建。
+四个官方 LLVM 二进制目录（`install/clang-{20,21,22,23}-bin/`，共 46G）已**删除**。
+
 - gcc 11.4.0（system）/ 14.4.0 / 15.3.0 / 16.2.0（source build）
-- clang 13.0.1 / 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6（source build）
-- clang 20.1.8 / 21.1.8 / 22.1.8 / 23.1.7（LLVM official binary，`install/*-bin/LLVM-*-Linux-X64/`）
-- clang 22.1.8-assert（`/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++`，source build, assertions ON）
-- clang 23.1.7-assert（`/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23`，source build, assertions ON）
+- clang 13.0.1（source build, assertions ON）— 唯一 13 版构建（`build/clang-13.0.1-asserts`）
+- clang 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6（source build）
+- clang 20.1.8 / 21.1.8 / 22.1.8（source build, assertions ON，`/mnt/sda2/clangdev/build/...`）
+- clang 23.1.7（source build, assertions ON，`/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23`）
 
-15/15 实测编译+运行 `#include <iostream>` 的 hello 全 OK（compile_rc=0, run_rc=0）。
+13/13 实测编译+运行 hello 全 OK（compile_rc=0, run_rc=0）。
 
-**与 tools/compilers.sh 的关系**：`compilers.sh` 的 CLANG_LIST 有 10 条，但其中 23.1.7 与 23.1.7-assert
-指向同一路径（脚本自身的 bug），且用的是 build/ 路径而非 install/ 路径；本站在 2026-12-15 按 PROJECT.md
-清单对齐为 PROJECT.md 的 15 条（并补上 22.1.8-assert）。
+**与 compilers.sh 的关系**：`tools/compilers.sh` 同步改（13 改源码 asserts 路径、删重复的 23.1.7-assert 行）。
+`PROJECT.md` 的 "All 15 compiler binaries" 清单里 4 条官方二进制路径也已改为源码构建路径。
 
 ## 四、实测证据（全部真跑，2026-12-15）
 
-- **15/15 编译器** 对 `#include <iostream>` hello 编译+运行全 OK（compile_rc=0, run_rc=0）。（2026-12-15 晚按 PROJECT.md 15 条清单对齐后重测）
+- **13/13 编译器（全源码构建）** 对 `#include <iostream>` hello 编译+运行全 OK（compile_rc=0, run_rc=0）。（2026-12-15 晚按 PROJECT.md 15 条清单对齐后重测）
 - **ICE 复现**：贴 129335 报者例子，选 `gcc 15.3.0 (source build)`、std=c++23 → `compile_rc=1`，输出含
   `internal compiler error: in tsubst, at cp/pt.cc:16714`。选 `clang 13.0.1` → 同样复现 PR139387 崩溃
   （`compile_rc=139` + `PLEASE submit a bug report`）。
@@ -79,7 +80,7 @@
   影响变成「编译器内部错误：在 tsubst 中，于 cp/pt.cc:16714」）。
 - `compiler` 也接受 `ver`（`15.3.0`）、`path`（绝对路径）作为别名；页面用的是 `label`。
 
-其他端点：`GET /api/compilers`（15 条）、`GET /api/matrix`、`GET /healthz`。
+其他端点：`GET /api/compilers`（13 条）、`GET /api/matrix`、`GET /healthz`。
 
 ## 四点二、矩阵 `clang_official` 的口径
 

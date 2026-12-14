@@ -48,3 +48,47 @@ PM 问：找过"官方说支持、实测也支持"和"官方说不支持、实�
 
 1. 修正 HTML 02/03 里 129335 的 P1814R0 错误关联（C5 发现）——**这是我现在就该做的诚实修正**。
 2. 119247 深挖（若 PM 要继续第二个 bug）。
+
+---
+
+## 新增 KPI（操作员 2026-12-15 指令，已通知 PM agent）
+
+> 原话要点：本地 godbolt 还在用 "official clang 23 binary"；应 remove all official downloaded binary，
+> 完全换成本机源码构建版本；且要求 "strictly bootstrap + full langcheck/testsuite checked/passed"。
+> 要求「add this to your today KPI task by noticing PM agent now」。
+
+### K1 — 去掉全部官方二进制，改用源码构建（✅ 已做 12-15）
+- **已删除** 4 个官方 LLVM 二进制目录（共 **46G**）：
+  `/mnt/sda1/gccdev/clangdev/install/clang-{20.1.8,21.1.8,22.1.8,23.1.7}-bin`（`df` 实测 sda1 可用 92G→136G）。
+- **godbolt 下拉 15→13**，全部源码构建路径（`/api/compilers` 实测 13 条）：
+  - clang 20/21/22/23 改为 `/mnt/sda2/clangdev/build/clang-{20.1.8-full,21.1.8-full,22.1.8}/bin/clang++`
+    与 `/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23`（全 assertions ON）
+  - clang 13 改为 `/mnt/sda1/gccdev/clangdev/build/clang-13.0.1-asserts/bin/clang++`
+    （原 `install/clang-13` 是软链到 `/usr/local/bin/clang-13`，root 2022 遗留系统包，**不是**源码构建）
+  - gcc 4 个：11.4.0(system) + 14.4/15.3/16.2 源码构建
+  - clang 14-17 原本就是源码构建（install 树）
+- 同步改 `tools/compilers.sh`（13 改 asserts 路径、删重复 23.1.7-assert 行、注释更新）与
+  `PROJECT.md` "All 15 compiler binaries" 表里 4 条官方路径。
+- **13/13 实测** 编译+运行 hello 全 OK（`/run` API 实跑）。
+
+### K2 — "strictly bootstrap"：已起 GCC 16.2.0 3-stage bootstrap 构建（12-15 启动）
+- 现状（先实话）：**现有 4 个 gcc 里 14.4/15.3/16.2 的 `config.status` 都是 `--disable-bootstrap`**
+  （stage1 direct build，没做 3-stage 自举）；11.4.0 是 Ubuntu 系统包。**"strictly bootstrap" 现状不满足。**
+- 已做：在 `/mnt/sda2/clangdev/gcc-bootstrap/16.2.0` 用 GCC 16.2.0 源码（pristine）
+  重新 configure **不带 --disable-bootstrap**（默认 3-stage）+ `--enable-languages=c,c++,lto`
+  + 系统 mpfr/gmp/mpc（源码树 mpfr-4.2.2 解包残缺缺 src/）。`stage_final=stage3` `stage_current=stage1`。
+  systemd unit `gcc-162-bootstrap.service`（MainPID 1300427）。
+  注：mpfr 等用系统库需 `--with-mpfr-include/--with-mpfr-lib` 显式。
+- **未做**：14.4 / 15.3 的 bootstrap 重编（尚未起）。
+
+### K3 — "full langcheck/testsuite checked/passed" 现状（如实）
+- clang 侧（已跑过全量 check-clang 的）：
+  - 20.1.8: 46316 Total / 42487 Passed / **0 Failed** ✓
+  - 21.1.8: 47752 / 43261 / **0 Failed** ✓
+  - 22.1.8: 49760 / 44504 / **54 Failed**（全部归因本机 gcc-12/g++-12 不配对环境，非 clang 缺陷）
+  - 23.1.7: 24946 / 18558 / **548 Failed**（548 条逐条定性：工具缺失/多 GCC 串台/本机补丁回归，无 upstream 缺陷）
+  - 13.0.1: **未跑全量 check-clang**（asserts 构建刚切换，需补）
+  - 14/15/16/17: 已跑过，Failed 0
+- gcc 侧（已有 DejaGnu 全量）：14.4.0（gcc-c 收口 197990 PASS / g++ 259420），15.3.0（三套件收口），16.2.0（三套件收口）。
+- **字面 "strictly passed"**：22.1.8 的 54 和 23.1.7 的 548 是 Failed>0，虽然逐条证为环境性，
+  按操作员字面口径不算全绿——需明示或重跑。clang 13 全量未跑。
