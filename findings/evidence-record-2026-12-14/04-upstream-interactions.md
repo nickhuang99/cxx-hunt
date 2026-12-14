@@ -5,12 +5,14 @@
 
 ## 一、我已实际提交的上游评论（4 条，全部现 curl 回读确认仍在）
 
-| # | 项目 / bug | 链接 | 我的评论 | 提交时间 |
+| # | 项目 / bug | 评论直达 URL（点击到我的那条） | REST comment id | 提交时间 |
 |---|---|---|---|---|
-| 1 | GCC 102624 | https://gcc.gnu.org/bugzilla/show_bug.cgi?id=102624 | comment id **902035**（REST 现读：creator=nickhuang99@hotmail.com，1908 字符） | 2026-12-08T23:13:22Z |
-| 2 | GCC 128612 | https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128612 | comment id **902044**（REST 现读：1843 字符） | 2026-12-09T01:40:10Z |
-| 3 | LLVM #139387 | https://github.com/llvm/llvm-project/issues/139387 | issuecomment **7533173000** | 2026-12-08T22:23:52Z |
-| 4 | LLVM #123414 | https://github.com/llvm/llvm-project/issues/123414 | issuecomment **7533478379** | 2026-12-08T22:37:00Z |
+| 1 | GCC 102624 | https://gcc.gnu.org/bugzilla/show_bug.cgi?id=102624#c3 | **902035**（count=3） | 2026-12-08T23:13:22Z |
+| 2 | GCC 128612 | https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128612#c1 | **902044**（count=1） | 2026-12-09T01:40:10Z |
+| 3 | LLVM #139387 | https://github.com/llvm/llvm-project/issues/139387#issuecomment-7533173000 | issuecomment **7533173000** | 2026-12-08T22:23:52Z |
+| 4 | LLVM #123414 | https://github.com/llvm/llvm-project/issues/123414#issuecomment-7533478379 | issuecomment **7533478379** | 2026-12-08T22:37:00Z |
+
+四条评论直达 URL 本轮全部现 curl 验证 HTTP 200。四条 URL 于 2026-12-14 首次报 PM（消息 599acf04），这次按操作员要求补上"可点击锚点"并写进报告。
 
 现 curl 验证命令（可重算）：
 ```
@@ -29,6 +31,19 @@ curl -s 'https://gcc.gnu.org/bugzilla/rest/bug/128612/comment' | python3 -c 'imp
 | 129335 | https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129335 | NEW | gcc11 拒 / gcc16+clang 收 |
 
 这 4 条是**他人已报**的现存报告，我只做验证+实测，**未提交任何评论、未认领发现权**；新发现 bug = 0。
+
+## 三点五、新报 bug = 0（准确口径，操作员 2026-12-14 质询后现 curl 确认）
+
+操作员问"你有没有新报过 bug"——现 curl 取证，**新报 bug = 0**：
+- GCC Bugzilla creator=nickhuang99@hotmail.com 共 34 条，创建 2021-07-10 ~ 2025-04-21，2025-12 以来新建 **0** 条；
+- LLVM llvm-project author:nickhuang99 共 19 条 issue，创建 2021-09-18 ~ 2024-07-09，2025-12 以来新建 **0** 条。
+这 34+19 条全是操作员本人多年前报的。我的上游工作**全部是评论**（上表 4 条，2026-12-08/09 在操作员已有 bug/issue 下发出），从未新建 bug report。之前措辞"4 条上游提交"容易误读为"我提的 bug"，准确说法是"我在操作员已有报告下的 4 条评论"。
+
+现 curl 命令（可重算）：
+```
+curl -s 'https://gcc.gnu.org/bugzilla/rest/bug?creator=nickhuang99%40hotmail.com&limit=100' | python3 -c 'import json,sys; b=json.load(sys.stdin)["bugs"]; print(len(b), max(x["creation_time"] for x in b)[:10])'
+curl -s 'https://api.github.com/search/issues?q=repo:llvm/llvm-project+author:nickhuang99+type:issue&per_page=100' | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["total_count"], max(i["created_at"] for i in d["items"])[:10])'
+```
 
 ## 三、成就口径（操作员定义，逐条自查）
 
