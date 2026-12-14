@@ -47,9 +47,14 @@ curl -s 'https://api.github.com/search/issues?q=repo:llvm/llvm-project+author:ni
 
 ## 三、成就口径（操作员定义，逐条自查）
 
-- 我发出的评论被 maintainer 回复 / 状态被修改 / 有新评论 → 算成就（当前 4 条评论暂无 maintainer 新回复，持续监控）。
+- 我发出的评论被 maintainer 回复 / 状态被修改 / 有新评论 → 算成就。
+  **更正（2026-12-14 晚现 curl 核实）**：早先写"4 条评论暂无 maintainer 新回复"——**已过时**。
+  - **LLVM #123414 有 maintainer zygoloid 2026-12-09 02:05:35Z 的回复**（comment id 7537772454，1453 字符）。
+    **该回复逐条反驳了我评论的第三条论点**（"clang 三症状自相矛盾 / takes both positions at once"）：他说两处文本相同的定义之所以被接受，是因为它们声明的是两个不同函数、参数类型各自不同（每次 `LN<1>` 出现都新造唯一类型，与 [temp.alias]/5 一致），因此三点并不自相矛盾。他明确写 "I don't see any bugs in Clang's behavior from this most recent comment, just a disagreement between Clang and GCC about whether alias template substitution is cached or not." ——即**我方第三点论点被 maintainer 驳回**，需诚实记下，不可再当作成立。
+  - GCC 102624 / 128612 无新回复（comments 数 4 / 2，最后一条仍是我方）；LLVM #139387 亦无新回复（comments 3，最后一条是我方），issue 仍 open。
 - 我针对感兴趣的 bug 亲自发的、有证据的简明评论 → 算成就（已发 4 条）。
-- 发言纪律：简明扼要、清晰有条理、指出错误必须有证据；人类读者读得懂（不是给 AI 看的）。
+- 发言纪律：简明扼要、清晰有条理；指出错误必须有证据；人类读者读得懂；**收到 maintainer 反驳后须如实更正自己的论点，不坚持**。
+- **教训**：zygoloid 的回复证明"评论发出≠论点成立"；被驳回的论点要立刻记录并撤回，后续再评论不得重复已驳回的主张。
 
 ## 四、谨慎纪律（操作员反复强调，必须遵守）
 

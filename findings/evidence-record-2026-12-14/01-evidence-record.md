@@ -7,7 +7,7 @@
 
 扫描方式：GCC Bugzilla REST `rest/bug?summary=<关键词>&limit=N`，多关键词（accepts-invalid / rejects-valid / consteval lambda / static_assert / CTAD / concept requires / ICE lambda / deduction guide / SFINAE 等），id>110000 去重得 30 条。每条官方 status 本轮逐条 `curl -s rest/bug/<id>` 现取，原始输出在 bugzilla-status.tsv。
 
-status 分布：NEW 8 / UNCONFIRMED 8 / ASSIGNED 3 / RESOLVED 10（逐条见 TSV）。
+status 分布：NEW 8 / UNCONFIRMED 8 / ASSIGNED 3 / RESOLVED 11（逐条见 TSV；早先误写 10，已按 TSV 实测改 11）。
 
 **新发现 bug = 0**：30 条全部是上游已存在的报告，发现权归各原 reporter；我做的是筛选、拉原始 comment 用例、本机实测、条文核对，不虚报"找到 N 个 bug"。
 
@@ -45,7 +45,10 @@ void foo() { auto lambda{[](auto variable){ using alias = array<get_type<variabl
 ISO 相关：[temp.arg.nontype]、[expr.const]（常量表达式要求）。reporter 自己更正过初判；本文件只抄实测与条文位置。
 官方 status（现 curl）：NEW（2025-03-12）。
 
-### case 129335 — 嵌套成员模板推导指南（版本分歧）
+### case 129335 — 嵌套成员模板推导指南（ICE regression）
+
+> **更正（2026-12-14 晚，读官方 bug 原文后）**：本条早先记为"版本分歧 / P1814R0"。错。官方 summary 明写 `[14/15/16/17 Regression] ICE in tsubst_template_args with nested class template argument deduction and inherited constructors`，是一条 **ICE regression**。下面的简化用例（C++20 显式实参）**不触发 ICE**；真正触发的是**模板上下文里的函数式 CTAD** 形态（`template<class T,int N> auto make(){ return Outer<0>::Io(Span<T,N>{}); }`）→ GCC 14.4/15.3/16.2 都 `internal compiler error: in tsubst, at cp/pt.cc:16714`（实测），GCC 11.4 只报 rc=1 不 ICE（与 `14+` regression 一致）。上游 patch（Richard Qin，2026-12-05）已在本地 GCC 15.3 应用并验证 red→green（rc=4 ICE→rc=0）。见 `gcc-129335-fix/PROOF.md`。
+
 ```cpp
 template<class T, int N> struct Span {};
 template<class T, int M> struct Ref {};
@@ -56,8 +59,8 @@ template<int M> struct Outer {
 };
 int main() { Outer<1>::Io<int,2> x{Span<int,2>{}}; (void)x; }
 ```
-本机实测：gcc-11.4.0 rc=1（拒绝：deduction guide 诊断）、gcc-16.2.0 rc=0、clang-13.0.1 rc=0、clang-17.0.6 rc=0。reporter 称 GCC 13.4 通过、14.1+ 在 C++23/26 失败；本机 gcc11 拒而 gcc16 接受，与其描述不完全一致（我用 C++20 且用例简化）——此点标为"我方实测与上游陈述的分歧"，不下结论。
-官方 status（现 curl）：NEW（2026-12-05）。
+本机实测（这个简化用例）：gcc-11.4.0 rc=1（拒绝：deduction guide 诊断）、gcc-16.2.0 rc=0、clang-13.0.1 rc=0、clang-17.0.6 rc=0。
+官方 status（现 curl 2026-12-14 晚）：NEW（2026-12-05）。
 
 ## 三、口径（以官方 status 为准，本轮现 curl）
 
@@ -71,9 +74,10 @@ int main() { Outer<1>::Io<int,2> x{Span<int,2>{}}; (void)x; }
 4. 可指对方引错条文但不下"bug 不成立"结论：是（129335 的"我方实测与上游陈述不一致"只标事实，不下结论）
 5. 别人能预测的别重复做：是（30 条先按 status/日期筛，只对 4 条有明确分歧方向的拉 comment + 实测）
 
-## 五、云端发布（C5，本轮实测）
+## 五、云端发布（C5，2026-12-14 晚实测）
 
-9 个对象已上传 s3://staroceans.org/study/2026-12-14/ 并全部设为 public-read（首次上传默认 private、线上 403，与 12-13 对象 ACL 对比后补 s3cmd setacl --acl-public 修正）。线上路径 https://www.staroceans.com/study/2026-12-14/ （HTML / md / cpp 抽样均 HTTP 200，HTML 线上字节 12049 与本地一致）。云端 9 对象 / 24051 B，与本地逐文件字节一致。
+目录现共 **31 个文件 / 201832 B**，全部已上传 s3://staroceans.org/study/2026-12-14/ 并设为 public-read（首次上传默认 private、线上 403，与 12-13 对象 ACL 对比后补 `s3cmd setacl --acl-public` 修正）。线上路径 https://www.staroceans.com/study/2026-12-14/ ；抽查 01 md、03 HTML、04 md、gcc-129335-fix/PROOF.md、verification-proof.png、i139387-fix/i139387-fix.patch 等均 HTTP 200。S3 对象数 31 / 总字节 201832，与本地 `find . -type f` 逐字一致。
+（早先本稿写"9 个对象 / 24051 B、HTML 12049"是上传当时的快照，后经 129335/i139387 大量新增已过时，现按实测更新。）
 
 ## 六、C7/C8 自洽性自查（本轮实测，带可重算命令）
 
