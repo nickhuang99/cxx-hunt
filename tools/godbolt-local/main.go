@@ -43,21 +43,24 @@ const (
 	ccLibGCC11 = "-L/usr/lib/gcc/x86_64-linux-gnu/11"
 )
 
+// 15 entries, exactly PROJECT.md's "All 15 compiler binaries" inventory
+// (verified 2026-12-11, re-verified on disk 2026-12-15).
 var compilers = []Compiler{
-	{Ver: "11.4.0", Path: "/usr/bin/g++-11", Kind: "gcc", Label: "GCC 11.4.0 (system)"},
-	{Ver: "14.4.0", Path: "/mnt/sda1/gccdev/gccs-install/14.4.0/bin/g++", Kind: "gcc", Label: "GCC 14.4.0 (source)"},
-	{Ver: "15.3.0", Path: "/mnt/sda1/gccdev/gccs-install/15.3.0/bin/g++", Kind: "gcc", Label: "GCC 15.3.0 (source)"},
-	{Ver: "16.2.0", Path: "/mnt/sda1/gccdev/install/bin/g++", Kind: "gcc", Label: "GCC 16.2.0 (source)"},
-	{Ver: "13.0.1", Path: "/mnt/sda1/gccdev/clangdev/build/clang-13.0.1/bin/clang++", Kind: "clang", Label: "clang 13.0.1 (source)"},
-	{Ver: "14.0.6", Path: "/mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang++", Kind: "clang", Label: "clang 14.0.6 (source)"},
-	{Ver: "15.0.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-15.0.7/bin/clang++", Kind: "clang", Label: "clang 15.0.7 (source)"},
-	{Ver: "16.0.6", Path: "/mnt/sda1/gccdev/clangdev/build/clang-16.0.6/bin/clang++", Kind: "clang", Label: "clang 16.0.6 (source)"},
-	{Ver: "17.0.6", Path: "/mnt/sda1/gccdev/clangdev/build/clang-17.0.6/bin/clang++", Kind: "clang", Label: "clang 17.0.6 (source)"},
-	{Ver: "20.1.8", Path: "/mnt/sda2/clangdev/build/clang-20.1.8-full/bin/clang++", Kind: "clang", Label: "clang 20.1.8 (source)"},
-	{Ver: "21.1.8", Path: "/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (source)"},
-	{Ver: "22.1.8", Path: "/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (source)"},
-	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7 (source, asserts ON)"},
-	{Ver: "13.0.1-assert", Path: "/mnt/sda1/gccdev/clangdev/build/clang-13.0.1-asserts/bin/clang++", Kind: "clang", Label: "clang 13.0.1 (source, asserts ON)"},
+	{Ver: "11.4.0", Path: "/usr/bin/g++-11", Kind: "gcc", Label: "gcc 11.4.0 (system)"},
+	{Ver: "14.4.0", Path: "/mnt/sda1/gccdev/gccs-install/14.4.0/bin/g++", Kind: "gcc", Label: "gcc 14.4.0 (source build)"},
+	{Ver: "15.3.0", Path: "/mnt/sda1/gccdev/gccs-install/15.3.0/bin/g++", Kind: "gcc", Label: "gcc 15.3.0 (source build)"},
+	{Ver: "16.2.0", Path: "/mnt/sda1/gccdev/install/bin/g++", Kind: "gcc", Label: "gcc 16.2.0 (source build)"},
+	{Ver: "13.0.1", Path: "/mnt/sda1/gccdev/clangdev/install/clang-13/bin/clang++", Kind: "clang", Label: "clang 13.0.1 (source build)"},
+	{Ver: "14.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-14.0.6/bin/clang++", Kind: "clang", Label: "clang 14.0.6 (source build)"},
+	{Ver: "15.0.7", Path: "/mnt/sda1/gccdev/clangdev/install/clang-15.0.7/bin/clang++", Kind: "clang", Label: "clang 15.0.7 (source build)"},
+	{Ver: "16.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-16.0.6/bin/clang++", Kind: "clang", Label: "clang 16.0.6 (source build)"},
+	{Ver: "17.0.6", Path: "/mnt/sda1/gccdev/clangdev/install/clang-17.0.6/bin/clang++", Kind: "clang", Label: "clang 17.0.6 (source build)"},
+	{Ver: "20.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-20.1.8-bin/LLVM-20.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 20.1.8 (LLVM official binary)"},
+	{Ver: "21.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-21.1.8-bin/LLVM-21.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (LLVM official binary)"},
+	{Ver: "22.1.8", Path: "/mnt/sda1/gccdev/clangdev/install/clang-22.1.8-bin/LLVM-22.1.8-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (LLVM official binary)"},
+	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/install/clang-23.1.7-bin/LLVM-23.1.7-Linux-X64/bin/clang++", Kind: "clang", Label: "clang 23.1.7 (LLVM official binary)"},
+	{Ver: "22.1.8-assert", Path: "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8-assert (source build, assertions ON)"},
+	{Ver: "23.1.7-assert", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7-assert (source build, assertions ON)"},
 }
 
 // ── run request/response ─────────────────────────────────────────────────
@@ -97,6 +100,11 @@ func findCompiler(key string) *Compiler {
 func ccEnv(c *Compiler) []string {
 	env := append([]string{}, os.Environ()...)
 	env = setenvList(env, "CC_INC", "") // unused, just keep shape
+	// Force English diagnostics (the host's LANG=zh_CN.UTF-8 translates
+	// "internal compiler error" to "编译器内部错误", which hides the string a
+	// reader/issue would search for).
+	env = setenvList(env, "LC_ALL", "C")
+	env = setenvList(env, "LANG", "C")
 	if c.Kind == "gcc" && c.Ver == "16.2.0" {
 		env = setenvList(env, "LD_LIBRARY_PATH", "/mnt/sda1/gccdev/install/lib64")
 	}

@@ -18,7 +18,7 @@
 ## 二、功能
 
 单页 UI（`/`）：
-1. **编译 / 运行** tab：C++ 代码 textarea + 编译器下拉（14 个）+ std 下拉 + 「运行」勾选框 + 编译/运行按钮。
+1. **编译 / 运行** tab：C++ 代码 textarea + 编译器下拉（15 个）+ std 下拉 + 「运行」勾选框 + 编译/运行按钮。
    - POST `/run` {code, compiler, std, mode} → 返回 compile_rc / run_rc / output(诊断原文) / stdout / stderr / dur_ms。
    - 页面原样回显诊断，含 `internal compiler error: ...` 这类 ICE 原文（这就是操作员要的"试金石"）。
 2. **官方支持矩阵查询** tab（也可用 `http://127.0.0.1:8123/#matrix` 直接打开）：
@@ -28,27 +28,68 @@
      `cppreference-compiler-support.html`（515 条，GCC/Clang 列）+ `clang-cxx-status.html`
      （240 条，补充每条的官方 Clang 版本判定，如 `Clang 19 (Partial)`）。
 
-## 三、编译器清单（14 个，下拉可见）
+## 三、编译器清单（15 个，下拉可见，与 PROJECT.md 的 15 条清单逐一对齐）
 
-来自 `tools/compilers.sh` 的 GCC_LIST / CLANG_LIST，全部在磁盘上验证存在：
-- GCC 11.4.0（系统）/ 14.4.0 / 15.3.0 / 16.2.0（源码构建）
-- clang 13.0.1 / 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6 / 20.1.8 / 21.1.8 / 22.1.8 / 23.1.7（源码构建，asserts ON）
-- clang 13.0.1-assert（源码，asserts ON）
+来源：`PROJECT.md` 的 "All 15 compiler binaries" 表（2026-12-11 验证；本目录 2026-12-15 再逐条核磁盘存在 + 实测编跑 OK）：
+- gcc 11.4.0（system）/ 14.4.0 / 15.3.0 / 16.2.0（source build）
+- clang 13.0.1 / 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6（source build）
+- clang 20.1.8 / 21.1.8 / 22.1.8 / 23.1.7（LLVM official binary，`install/*-bin/LLVM-*-Linux-X64/`）
+- clang 22.1.8-assert（`/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++`，source build, assertions ON）
+- clang 23.1.7-assert（`/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23`，source build, assertions ON）
 
-**注**：`compilers.sh` 的 CLANG_LIST 里 23.1.7 与 23.1.7-assert 指向同一路径（脚本自身的小 bug）；
-这里改登记了真正不同的 `clang-13.0.1-asserts`（assertions ON 的独立构建），所以是 14 个不同实体
-（GCC4 + clang10）。
+15/15 实测编译+运行 `#include <iostream>` 的 hello 全 OK（compile_rc=0, run_rc=0）。
+
+**与 tools/compilers.sh 的关系**：`compilers.sh` 的 CLANG_LIST 有 10 条，但其中 23.1.7 与 23.1.7-assert
+指向同一路径（脚本自身的 bug），且用的是 build/ 路径而非 install/ 路径；本站在 2026-12-15 按 PROJECT.md
+清单对齐为 PROJECT.md 的 15 条（并补上 22.1.8-assert）。
 
 ## 四、实测证据（全部真跑，2026-12-15）
 
-- **14/14 编译器** 对 `int main(){return 0;}` 编译+运行全 OK（compile_rc=0, run_rc=0）。
-- **ICE 复现**：贴 129335 报者例子，选 `GCC 15.3.0`、std=c++23 → `compile_rc=1`，输出含
-  `internal compiler error: in tsubst, at cp/pt.cc:16714`。选 clang 13.0.1 → 同样复现 PR139387 崩溃
+- **15/15 编译器** 对 `#include <iostream>` hello 编译+运行全 OK（compile_rc=0, run_rc=0）。（2026-12-15 晚按 PROJECT.md 15 条清单对齐后重测）
+- **ICE 复现**：贴 129335 报者例子，选 `gcc 15.3.0 (source build)`、std=c++23 → `compile_rc=1`，输出含
+  `internal compiler error: in tsubst, at cp/pt.cc:16714`。选 `clang 13.0.1` → 同样复现 PR139387 崩溃
   （`compile_rc=139` + `PLEASE submit a bug report`）。
 - **多编译器对比**：129335 简化用例 gcc11=rc1 / gcc16=rc0 / clang13=rc0 / clang17=rc0（与已有矩阵一致）。
 - **矩阵搜索**：P1814R0 → GCC 10 / Clang 19、Clang 官方 "Clang 19 (Partial)"；P1143R2 → constinit
   GCC 10 / Clang 10。
 - **页面渲染**：`gopi tool shot` 截图 + vision 确认两 tab 都正常（代码框/下拉/按钮/表格 515 条）。
+
+
+## 四点一、HTTP API（JSON 结构）
+
+`POST /run` 的请求体字段（**注意是 `mode`，不是 `run`**；第一次传 `run:true` 会得到 `mode:"compile"`）：
+
+```json
+{"code": "<C++ 源码>", "compiler": "<下拉里的 label，如 'gcc 15.3.0 (source build)'>",
+ "std": "c++20 | c++23 | c++17 | c++26 | c++14", "mode": "compile | run",
+ "extra": "", "timeout": 15}
+```
+
+响应字段：
+
+```json
+{"ok": true, "compiler": "gcc 15.3.0 (source build)", "std": "c++23", "mode": "compile",
+ "compile_rc": 0, "run_rc": null, "stdout": "", "stderr": "", "output": "<诊断原文>",
+ "dur_ms": 26, "err": ""}
+```
+
+- `mode:"compile"` → 加 `-fsyntax-only`，不链接、不运行，`run_rc` 为 null。
+- `mode:"run"` → 编译链接并运行，报告 `run_rc` 与 `stdout`。
+- `output` 是编译诊断（英文，因为 ccEnv 强制 `LC_ALL=C LANG=C`；不设则受宿主 `LANG=zh_CN.UTF-8`
+  影响变成「编译器内部错误：在 tsubst 中，于 cp/pt.cc:16714」）。
+- `compiler` 也接受 `ver`（`15.3.0`）、`path`（绝对路径）作为别名；页面用的是 `label`。
+
+其他端点：`GET /api/compilers`（15 条）、`GET /api/matrix`、`GET /healthz`。
+
+## 四点二、矩阵 `clang_official` 的口径
+
+`GET /api/matrix` 的每条 feature：`paper / feature / gcc / clang` 四列来自
+`cppreference-compiler-support.html`（515 条），`clang_official` 来自 `clang-cxx-status.html`
+（240 条，按 **P-number 精确匹配**才填：即该页列出的 paper 才有值）。
+
+⇒ 515 条里 **144 条**有 `clang_official`，其余 **371 条为空**，是因为 clang 的 cxx_status 页
+没有收录那个 P-number（或收录的是另一版号），**不是解析失败**。页面上的「Clang 官方」列因此
+对 371 条留空，对 144 条给出如 `Clang 19 (Partial)` / `Clang 17` / `No` 的判定。
 
 ## 五、踩过的坑（供接手者）
 
