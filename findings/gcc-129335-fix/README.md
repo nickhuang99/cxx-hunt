@@ -48,5 +48,10 @@ Richard Qin 2026-12-05 patch（https://inbox.sourceware.org/gcc-patches/20261205
 
 ## 五、下一步
 
-- 修正 HTML 02/03 里 129335 的 P1814R0 错误关联（改为"nested CTAD + inherited ctor ICE regression，见 c++/129335"）。
+- ~~修正 HTML 02/03 里 129335 的 P1814R0 错误关联~~ — **已做（2026-12-15）**：两篇 HTML 顶部加 CORRECTION 框，
+  写明 P1814R0 归属错误、官方 summary 是 ICE regression、简化例不 ICE/真触发是模板上下文函数式 CTAD、
+  上游 patch 已本地 red→green。
+- ~~DejaGnu 回归缺口~~ — **已做（2026-12-15）**：正确语法 `RUNTESTFLAGS="dg.exp=cpp23/*"` 跑通
+  `g++.dg/cpp23/` 全目录 245 官方测试 → 4766 PASS / 113 XFAIL / 16 unsupported / **0 FAIL / 0 XPASS**；
+  `dg.exp=class-deduction*` → 882 PASS / 0 FAIL。见 `REGRESSION-SCOPE.md §零` 与 `dejagnu-cpp23-patched-summary.txt`。
 - PR/评论草稿（如需）交操作员审，发才发。

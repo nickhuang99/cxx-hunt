@@ -106,6 +106,10 @@ clang-17 (source): error: non-type template argument is not a constant expressio
 <p>No verdict; the reporter's own comment revised the initial claim — recorded as an upstream-stated fact, not our conclusion.</p>
 
 <h2>4. #129335 — nested member-template deduction guide (CTAD for alias templates)</h2>
+<div class="conflict">
+<strong>CORRECTION (2026-12-14 late):</strong> the heading and the P1814R0 attribution below are <strong>wrong</strong>. Official summary: <code>[14/15/16/17 Regression] ICE in tsubst_template_args with nested class template argument deduction and inherited constructors</code> (NEW) — a compiler ICE regression, not alias-template deduction. The simplified case measured below does not ICE; the trigger is the template-context functional-CTAD form, see <code>findings/gcc-129335-fix/</code> (PROOF.md, reporter-vqKhr13Mx-ICEs.cpp; upstream patch verified red→green on local GCC 15.3).
+</div>
+
 <h3>① What / plain language</h3>
 <p>An outer class contains a nested class that inherits a constructor from a base, plus a deduction guide meant to let the compiler infer its template arguments from a <code>Span</code> argument. This is the C++20 "class template argument deduction for alias templates / inherited constructors" area.</p>
 <pre>template&lt;int M&gt; struct Outer {

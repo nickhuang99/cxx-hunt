@@ -1,0 +1,57 @@
+=== DejaGnu cpp23 decompressed run (RUNTESTFLAGS='dg.exp=cpp23/*') on patched cc1plus ===
+=== cc1plus: /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/cc1plus  mtime Dec 14 18:13 (patched, Richard Qin 2026-12-05) ===
+=== driver used by DejaGnu: .../gcc/testsuite/g++/../../xg++ -B.../gcc/testsuite/g++/../../  (=> build-tree cc1plus) ===
+
+--- g++.sum summary tail ---
+PASS: g++.dg/cpp23/wchar-multi2.C  -std=gnu++23 (test for excess errors)
+PASS: g++.dg/cpp23/whitespace-splice1.C  -std=c++11 (test for excess errors)
+PASS: g++.dg/cpp23/whitespace-splice1.C  -std=c++17 (test for excess errors)
+PASS: g++.dg/cpp23/whitespace-splice1.C  -std=c++26 (test for excess errors)
+
+		=== g++ Summary ===
+
+# of expected passes		4766
+# of expected failures		113
+# of unsupported tests		16
+/mnt/sda1/gccdev/gccs-build/15.3.0/gcc/xg++  version 15.3.0 (GCC) 
+
+
+--- FAIL/XPASS line counts ---
+FAIL:   0
+XPASS:  0
+
+--- distinct test source files exercised ---
+245   (246 raw names minus "g++.dg/dg.exp", which is the exp driver itself, not a test)
+
+--- 10 class-deduction-inherited* results ---
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++23  (test for errors, line 17)
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++23  (test for errors, line 27)
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++26  (test for errors, line 17)
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++26  (test for errors, line 27)
+PASS: g++.dg/cpp23/class-deduction-inherited1.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited10.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited10.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited2.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited2.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited3.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited3.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited5.C  -std=c++20 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited5.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited5.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited6.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited6.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited7.C  -std=c++20 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited7.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited7.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited8.C  -std=c++17 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited8.C  -std=c++20 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited8.C  -std=c++26 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited9.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited9.C  -std=c++26 (test for excess errors)
+XFAIL: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++23  (test for bogus messages, line 11)
+XFAIL: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++23  (test for bogus messages, line 32)
+XFAIL: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++26  (test for bogus messages, line 11)
+XFAIL: g++.dg/cpp23/class-deduction-inherited4.C  -std=c++26  (test for bogus messages, line 32)

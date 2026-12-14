@@ -28,6 +28,13 @@
 <strong>Three-sentence summary.</strong> (1) <em>Problem</em>: an explicit specialization of a class's constructor template is written one way in GCC and rejected in clang; for the nested CTAD case, GCC 11 rejects while GCC 16 and clang accept. (2) <em>Official</em>: the C++ standard permits constructor-template specialization and forbids explicit template arguments at a constructor call; GCC's matrix claims P1814R0 support from version 10, Clang's claims only "Clang 19 (Partial)". (3) <em>Measured</em>: source-built gcc11 rejects the CTAD case (contradicting GCC's own "since 10" claim) and source-built clang 13/14/17 accept it (contradicting Clang's "≤18 unsupported" claim) — an opposite-direction double contradiction, with no bug verdict passed here.
 </div>
 
+<div class="conflict" style="margin-top:1em">
+<strong>CORRECTION (2026-12-14 late, after reading the official bug):</strong> earlier drafts attributed case 129335 to <em>P1814R0</em> ("CTAD for alias templates") and called the whole thing a matrix-vs-measurement contradiction. <strong>That attribution was wrong.</strong> The official Bugzilla summary is
+<code>[14/15/16/17 Regression] ICE in tsubst_template_args with nested class template argument deduction and inherited constructors</code> (status NEW, reported 2026-12-05 by richard.qin.x) — a <strong>compiler ICE regression</strong>, not an alias-template deduction issue.
+Also: the simplified C++20 example measured in §4 below (<code>examples/case-129335.cpp</code>, explicit template arguments) <strong>does not trigger the ICE</strong>. The real trigger is the template-context functional-CTAD form (<code>findings/gcc-129335-fix/reporter-vqKhr13Mx-ICEs.cpp</code>): GCC 14.4 / 15.3 / 16.2 all report <code>internal compiler error: in tsubst, at cp/pt.cc:16714</code>, while GCC 11.4 only rejects (consistent with a 14+ regression). An upstream patch (Richard Qin, 2026-12-05) was applied locally to GCC 15.3 and verified red→green (cc1plus rc=4 ICE → rc=0) — see <code>findings/gcc-129335-fix/PROOF.md</code>.
+The tables below remain a faithful record of what was measured on the simplified form; they are <em>not</em> a contradiction against the P1814R0 matrix once the mis-attribution is removed.
+</div>
+
 <h2>① What the example declares — 若你不熟悉 C++</h2>
 <p>Plain-language version: a class is a "blueprint" for an object. Usually a constructor is a single fixed function. Here the constructor itself is a <em>template</em>: one constructor definition that the compiler customizes per argument type. <code>struct T</code> is <strong>not</strong> a class template — it is an ordinary class with a <em>constructor template</em> (a member template).</p>
 <pre>struct T {

@@ -3,6 +3,34 @@
 
 PM 独立核验六问全过后指出：完整 DejaGnu 没跑出汇总数字，10 个 inherited 测试只覆盖补丁影响面一部分，更大范围回归未覆盖。本文补强。
 
+## 零、DejaGnu 缺口已闭合（2026-12-15 补跑；正确语法找到）
+
+之前卡在 `RUNTESTFLAGS` 语法试错（`cpp23.exp` / `g++.exp=...` 都不执行测试）。**正确的语法是 `dg.exp=<pattern>`**：
+
+```
+cd /mnt/sda1/gccdev/gccs-build/15.3.0/gcc
+make check-c++ RUNTESTFLAGS="dg.exp=cpp23/*"      # 整个 g++.dg/cpp23/ 目录
+make check-c++ RUNTESTFLAGS="dg.exp=class-deduction*"   # 只跑 class-deduction* 家族
+```
+
+实测（2026-12-15，build 树 cc1plus mtime Dec 14 18:13 = Richard Qin 补丁版）：
+
+| 命令 | PASS | XFAIL | UNSUPPORTED | FAIL | XPASS |
+|---|---|---|---|---|---|
+| `dg.exp=cpp23/*` | 4766 | 113 | 16 | **0** | **0** |
+| `dg.exp=class-deduction*` | 882 | 4 | 2 | **0** | **0** |
+
+- 覆盖 `g++.dg/cpp23/` 全部 **245 个官方测试源**（4613+ 个断言级 PASS/FAIL 行）。
+- **DejaGnu 实际调的 cc1plus 确认为补丁版**：日志里命令形如
+  `.../gcc/testsuite/g++/../../xg++ -B.../gcc/testsuite/g++/../../ <test>.C`
+  (`-B` 指向 build 树的 `cc1plus`，mtime Dec 14 18:13)；用同一形式对报者例子
+  `reporter-vqKhr13Mx-ICEs.cpp` 得 rc=0（未修 install 树 g++ 是 rc=1 ICE），证明确为修好的二进制。
+- 摘要证据：`dejagnu-cpp23-patched-summary.txt`（含 FAIL=0/XPASS=0 计数 + class-deduction-inherited* 逐条 PASS）。
+
+**边界仍诚实**：这只覆盖了 `g++.dg/cpp23/` 一个目录，不是全量 g++ DejaGnu（那是上万测试）。但比之前的 10 个测试大得多，且 0 FAIL。
+
+---
+
 ## 一、DejaGnu 为何不出数字（诊断，非补丁问题）
 
 `make check-c++ RUNTESTFLAGS=cpp23.exp` 的 g++.sum 无 PASS/FAIL 行，g++.log 显示 0 个 .C 被执行。**根因未最终定位**：我试过多种 `RUNTESTFLAGS` 语法（`cpp23.exp`、`g++.exp=g++.dg/cpp23/...`、完整文件路径）都没让测试真正执行，log 停在 tool init 阶段。
@@ -26,7 +54,7 @@ PM 独立核验六问全过后指出：完整 DejaGnu 没跑出汇总数字，10
 ## 三、结论与边界
 
 - 补丁在 cpp23 全目录 245 个官方测试上无行为变化——这是比原 10 个测试大得多的覆盖，回应了 PM 的关切。
-- **边界仍诚实存在**：这不是完整 DejaGnu 全套（那是上万测试 + 运行语义检查），只是 cpp23 编译行为对比；完整 DejaGnu 我未能在此 build 跑出数字（RUNTESTFLAGS 调用姿势未解决，非源码缺失——见上文更正）。若需更硬证据，应在正确配置的环境或上游 CI 补跑。
+- **边界仍诚实存在**：§零 已用正确语法跑通 DejaGnu 的 `g++.dg/cpp23/` 全目录（4766 PASS / 0 FAIL）与 `class-deduction*`（882 PASS / 0 FAIL）；仍非完整 g++ DejaGnu 全套（那是上万测试 + 运行语义检查）。若需更硬证据，可在正确配置的环境或上游 CI 补跑全量。
 
 ## 四、可复制命令
 
