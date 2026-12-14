@@ -87,8 +87,54 @@ PM 问：找过"官方说支持、实测也支持"和"官方说不支持、实�
   - 21.1.8: 47752 / 43261 / **0 Failed** ✓
   - 22.1.8: 49760 / 44504 / **54 Failed**（全部归因本机 gcc-12/g++-12 不配对环境，非 clang 缺陷）
   - 23.1.7: 24946 / 18558 / **548 Failed**（548 条逐条定性：工具缺失/多 GCC 串台/本机补丁回归，无 upstream 缺陷）
-  - 13.0.1: **未跑全量 check-clang**（asserts 构建刚切换，需补）
+  - 13.0.1: **已跑全量 check-clang**（PM 12-15 纠正）：28349 Total / 27189 Passed / **0 Failed**
+    （含 Clang-Unit 14175 testcase / 0 failure / 3 skipped；Clang 14174 / 0 failure / 1131 skipped；
+    Skipped 3、Unsupported 1131、XFAIL 26；Testing Time 768.67s；FAIL_GREP=0）。
+    证据 `/home/nick/.gopi/sessions/01a25b37-99de-7dc2-b394-eccc8b66cf09/chain2-summary.txt`（2026-12-10 22:37）。
   - 14/15/16/17: 已跑过，Failed 0
 - gcc 侧（已有 DejaGnu 全量）：14.4.0（gcc-c 收口 197990 PASS / g++ 259420），15.3.0（三套件收口），16.2.0（三套件收口）。
 - **字面 "strictly passed"**：22.1.8 的 54 和 23.1.7 的 548 是 Failed>0，虽然逐条证为环境性，
-  按操作员字面口径不算全绿——需明示或重跑。clang 13 全量未跑。
+  按操作员字面口径不算全绿——需明示或重跑。（clang 13 全量已在 12-10 跑过，0 Failed，见上。）
+
+
+---
+
+## PM 12-15 裁决（已核实、逐条答复；本 run 据此修正）
+
+**先纠正我一条事实错**：clang 13.0.1 全量 check-clang **已经跑过**——28349 Total / 27189 Passed / 0 Failed
+（Clang-Unit 14175 tests / 0 failures；Clang 14174 / 0 failures；Skipped 3 + Unsupported 1131 + XFAIL 26；
+证据 `01a25b37-99de-7dc2-b394-eccc8b66cf09/chain2-summary.txt`，2026-12-10 22:37）。上面 K3 的"未跑全量"已改掉，不用重跑。
+
+**PM 独立实测确认**：官方二进制目录 + tar.xz 已全清（find 0 条）；godbolt 13 条实测 OK；CMakeCache 断言 ON；
+gcc 14.4/15.3/16.2 config.status 全部 `--disable-bootstrap`（11.4.0 系统包）。
+
+**裁决 (a) bootstrap**：**只跑 16.2，14.4/15.3 串行排后**。16.2 那个 systemd unit（`gcc-162-bootstrap.service`
+MainPID **1378206**→后重启为 **1447778**）已实测 active。**不要同时起第二个 bootstrap**（nproc=8，-j4 已占一半）。
+16.2 跑完 stage1→2→3 报三阶段结果，然后 14.4 → 15.3 串行。11.4.0 系统包不动。
+
+**裁决 (b) 删官方二进制**：已删，无需再问。顺手清 `install/clang-23.1.7` 空目录（12-7 建）。
+
+**裁决 (c) 22/23 重跑 + 13**（分五件，按序）：
+1. clang 13 全量已跑过（见上），不重跑 —— **已纠正**。
+2. 22 的 54 Failed 根因已实测：`/usr/lib/gcc/x86_64-linux-gnu/12` 存在但 `/usr/include/c++/12` 不存在
+   （`/usr/include/c++/` 只有 7,7.5.0,9,10,11）；clang 22 新诊断 `-Wgcc-install-dir-libstdcxx` 多打一行 warning
+   打乱 FileCheck。**装 g++-12 后重跑**换严格绿；装不上就如实写"环境缺 g++-12 未补齐"，不许含糊成"已全绿"。
+3. 23 的 548 Failed：先补 build 树缺失工具（实测 `build/clang-23.1.7/bin` 只 51 文件，c-index-test /
+   clang-import-test / obj2yaml 不存在；478 条 command-not-found 里 412 条 c-index-test、58 条 clang-import-test、
+   5 条 obj2yaml）。**ninja 补建这些工具后，清 PATH、绝对路径重跑**。另 crash 类日志 mtime 00:34:36 早于
+   bin/llc 建成 00:40:06 → "跑太早串到系统 LLVM13"，补建 llc/opt 后重跑可转 PASS。
+4. 23 的**本地研究补丁必须明示**：src/llvm-project-23.1.7.src/clang/lib/Sema/SemaTemplateInstantiate.cpp
+   12-07 15:59、clang/include/clang/Sema/Sema.h 12-07 16:03 被改过（晚于 tarball）。**不许说"全绿=纯净 23.1.7"**；
+   要纯净 23.1.7 从 dl/llvm-project-23.1.7.src.tar.xz（还在）重编。
+5. 14/15/16/17/20/21 已 0 Failed，不重跑。
+
+**另三件立刻办**：
+- **A. PROJECT.md 同步到 zbook 主仓**：HP gopi 仓提交 47c0fd7d0 只是 HP 那棵；zbook 主仓 PROJECT.md 仍旧 15 条。
+  把 47c0fd7d0 推到 origin+github。**（本轮受阻：HP 仓 git push 被 command guard 拒，见下）**
+- **B. "13 只有 asserts 构建"**：PM 核过是对的 —— build/clang-13.0.1/bin/clang++ 软链 tools13，
+  install/clang-13 软链系统 /usr/local/bin/clang-13，换 asserts 路径判断正确。
+- **C. PM 已把 K1/K2/K3 写进主持人侧存档 + 写入 2026.htm 日记**；本 run 同步改掉 K3"13 全量未跑"。
+
+**报告口径（严格按 operator "strictly passed" 字面）**：每个版本必须写清
+**Total/Passed/Failed + 是否 assertions ON + 源码是否纯净 + 是否补了工具/装了什么包**。
+**Failed>0 一律不许写 "passed"**。
