@@ -5,7 +5,9 @@ PM 独立核验六问全过后指出：完整 DejaGnu 没跑出汇总数字，10
 
 ## 一、DejaGnu 为何不出数字（诊断，非补丁问题）
 
-`make check-c++ RUNTESTFLAGS=cpp23.exp` 的 g++.sum 无 PASS/FAIL 行，g++.log 显示 0 个 .C 被执行。根因：源码树 `/mnt/sda1/gccdev/gccs/gcc-15.3.0/gcc/testsuite/g++.dg/` 下**测试驱动 .exp 文件缺失**（`find g++ -name '*.exp'` 零命中，只有 lib/g++.exp 是 tool init 非测试驱动），DejaGnu 无法发现测试。这是源码树解包不完整，与补丁无关。
+`make check-c++ RUNTESTFLAGS=cpp23.exp` 的 g++.sum 无 PASS/FAIL 行，g++.log 显示 0 个 .C 被执行。**根因未最终定位**：我试过多种 `RUNTESTFLAGS` 语法（`cpp23.exp`、`g++.exp=g++.dg/cpp23/...`、完整文件路径）都没让测试真正执行，log 停在 tool init 阶段。
+
+**更正我先前的一个错误诊断**：我曾写"g++.dg 下 .exp 缺失、源码解包不完整"——**这是错的**。实测源码树 `/mnt/sda1/gccdev/gccs/gcc-15.3.0` 完整（145054 文件、`configure`/`libstdc++-v3` 齐全），`g++.dg/dg.exp`、`g++/g++.exp` 都在，`g++.dg` 下 33 个 `.exp` 齐全（analyzer/asan/dg/guality/lto/... ），18031 个 `.C` 测试也在。我最初的 `find .../testsuite/g++ -name '*.exp'` 零命中是路径写法（目录名带 `+`）的查询错误，被我误当成源码缺失。**编译器源码从头到尾完整，两个 cc1plus 都是从这份源码真编译出来的**——这不影响补丁的有效性，只说明我的 DejaGnu 调用姿势不对，待接手者用正确语法或新 build 补跑。
 
 中途为让 DejaGnu 用修好编译器，曾临时把 install 树 cc1plus 覆盖为修好版（备份 `.pre-129335.bak`），诊断完成后已还原：install cc1plus sha256 `027ed774...` 与备份逐字一致、报者例子重新 rc=4 ICE；build 修好版 rc=0 不受影响。共享环境已恢复原状。
 
@@ -24,7 +26,7 @@ PM 独立核验六问全过后指出：完整 DejaGnu 没跑出汇总数字，10
 ## 三、结论与边界
 
 - 补丁在 cpp23 全目录 245 个官方测试上无行为变化——这是比原 10 个测试大得多的覆盖，回应了 PM 的关切。
-- **边界仍诚实存在**：这不是完整 DejaGnu 全套（那是上万测试 + 运行语义检查），只是 cpp23 编译行为对比；完整 DejaGnu 因源码树 .exp 缺失在此 build 无法跑。若需更硬证据，应在源码完整的机器或上游 CI 补跑（与 PM 建议一致）。
+- **边界仍诚实存在**：这不是完整 DejaGnu 全套（那是上万测试 + 运行语义检查），只是 cpp23 编译行为对比；完整 DejaGnu 我未能在此 build 跑出数字（RUNTESTFLAGS 调用姿势未解决，非源码缺失——见上文更正）。若需更硬证据，应在正确配置的环境或上游 CI 补跑。
 
 ## 四、可复制命令
 
