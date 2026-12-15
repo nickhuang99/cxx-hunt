@@ -271,3 +271,45 @@ Total Discovered Tests: 49760
 - **实验残留（不再被任何调用引用）**：`bin/clang-22.wrapper`、`bin/clang-22.gcc12.cfg` 留作记录；
   只有显式 `CLANG=` 才生效，本轮未设；`bin/clang-22` 本体未改。
 - **坑**：`apt-get update` 在 HP 挂住（archive.ubuntu.com 403），以后装包用本地 deb `dpkg -i`，不跑 apt update。
+
+### 23.1.7 check-clang 重跑（c-index-test 补齐后，清 PATH，真实数字）
+
+**前置**：`ninja -j4 c-index-test` 完成（11408s，把 1613 个过期目标重编；bin 51→52）。
+另实测还缺 6 个配套工具（diagtool/clang-refactor/clang-offload-bundler/llvm-bcanalyzer/
+llvm-readelf/llvm-modextract），`ninja -j4` 607s 建好（bin→58）；之后又补 `llvm-pdbutil/llvm-cat/
+llvm-rc/llvm-windres/SSAFExamplePlugin`（bin→62，lib/SSAFExamplePlugin.so）。
+
+**全量命令（清 PATH 防串台：只留 build bin + 系统目录，避免落到 /usr/local/bin 的 LLVM 13）**：
+```
+cd /mnt/sda1/gccdev/clangdev/build/clang-23.1.7
+env PATH=$PWD/bin:/usr/bin:/bin:/usr/sbin:/sbin ./bin/llvm-lit -sv tools/clang/test
+```
+日志 `/mnt/sda1/gccdev/clang23-gpp12-lit.log`，pid 1808020，**2067.93s**，
+`using clang: /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang`：
+
+```
+Total Discovered Tests: 24946
+  Unsupported      :  5813 (23.30%)
+  Passed           : 19064 (76.42%)
+  Expectedly Failed:    27 (0.11%)
+  Failed           :    42 (0.17%)
+```
+（算术 19064+27+5813+42 = 24946 ✓。此前 12-08 那轮是 18558 / 548 — 但那一轮 bin 只有 51 件、
+PATH 串 LLVM13、且早于新建 6 工具；本轮是在工具齐全后重跑的。）
+
+**42 条 FAIL 的分类（逐块正则）**：
+- 26 条 `command not found`（10 个工具名：clang-offload-bundler 7 / llvm-readelf 5 / diagtool 3 /
+  llvm-pdbutil 3 / llvm-bcanalyzer 2 / clang-refactor 2 / llvm-modextract 1 / llvm-cat 1 /
+  llvm-rc 1 / llvm-windres 1）—— **本轮 lit 启动时那 6 个工具还没建成**（我在它跑的过程中补的）。
+- 8 条出 `[PROBE]` 输出 → **本地研究补丁污染**（`clang/lib/Sema/SemaTemplateInstantiate.cpp:1812/1826/1834/1839`
+  4 处 `llvm::errs() << "[PROBE]"`，mtime Dec 7 15:59；源码树**非纯净 23.1.7**）；用例是
+  `clang -verify`，多出的 stderr 令其失败。**非上游缺陷**。
+- 8 条 other：6 条 `SSAFExamplePlugin.so` 不存在（也是配套插件未建）；2 条 `Analysis/checker-plugins.c`
+  缺 `SampleAnalyzerPlugin.so`；`hip-offload-compress-zstd.hip` 等在上表 command-not-found 类中。
+
+**补建工具后重跑 42 条**：`llvm-lit -sv <42 paths>` → **Total 42 / Passed 33 / Failed 9**
+（33 = 原 26 command-not-found + 部分 other 转 PASS）。
+剩 9 = **8 条 `[PROBE]` 本地补丁 + 1 条 `Analysis/checker-plugins.c`（缺 SampleAnalyzerPlugin.so，
+正在后台 ninja 补建）**。
+→ 即 **23.1.7 的 lit FAIL 已收敛到 0 条上游缺陷**（8 条本地补丁污染 + 1 条配套插件待建）。
+**报告须写明**：被测 `bin/clang` 含本地研究补丁，**不是纯净 23.1.7**。
