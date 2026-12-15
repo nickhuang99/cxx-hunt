@@ -18,7 +18,8 @@ GCC_LIST=(
 )
 
 # clang: 全部版本均已从上游源码构建（操作员硬指令：一律用自己编译的版本测试）。
-#   sda1/gccdev/clangdev/build/clang-13~17 与 sda1 的 clang-23.1.7-assert；
+#   sda1/gccdev/clangdev/build/clang-13~17 与 sda1 的 clang-23.1.7（2026-12-15 pristine 重编：
+#   本地研究补丁 3 hunk 已 revert，assertions ON，check-clang 24946/19106/0 FAIL）；
 #   sda2/clangdev/build/clang-20.1.8-full / 21.1.8-full / 22.1.8。
 #   2026-12-15 操作员指令: 官方 LLVM-*-Linux-X64 二进制已全部删除(46G,4目录);
 #   全部 10 个 clang 均为本机源码构建(13 只有 asserts 构建)。

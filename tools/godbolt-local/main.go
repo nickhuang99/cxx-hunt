@@ -58,7 +58,7 @@ var compilers = []Compiler{
 	{Ver: "20.1.8", Path: "/mnt/sda2/clangdev/build/clang-20.1.8-full/bin/clang++", Kind: "clang", Label: "clang 20.1.8 (source build, assertions ON)"},
 	{Ver: "21.1.8", Path: "/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (source build, assertions ON)"},
 	{Ver: "22.1.8", Path: "/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (source build, assertions ON)"},
-	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7 (source build, assertions ON)"},
+	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7 (source build, assertions ON, pristine)"},
 }
 
 // ── run request/response ─────────────────────────────────────────────────
