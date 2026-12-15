@@ -1,0 +1,28 @@
+<!-- doc-class: normative -->
+# GCC bootstrap 进展（2026-12-15/16）
+
+## GCC 16.2.0 bootstrap —— 完成 + install 成功
+
+- build 树 `/mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap`
+  - configure: `--prefix=/mnt/sda1/gccdev/gccs-install/16.2.0-bootstrap --enable-languages=c,c++,lto --disable-multilib --disable-werror --with-system-zlib --disable-nls --disable-libsanitizer ...`
+  - `stage_final=stage3`；journal: `Comparing stages 2 and 3` / `Comparison successful.`
+  - systemd unit `gcc-162-bootstrap`: `Result=success`, `ExecMainStatus=0`, Consumed 17h42m CPU
+- **install（12-15 20:30 起，第一次 make install 失败一次）**：
+  - 失败：`build/genmodes.o: relocation R_X86_64_32S ... can not be used when making a PIE object`（ld 错误，install 阶段重链 genmodes）
+  - 修：在 `gcc/` 子目录 `make build/genmodes` 重链成功（179408 B，Dec 15 20:32）
+  - 第二次 `make install`（unit `gcc-162-install2`）完成：`/mnt/sda1/gccdev/gccs-install/16.2.0-bootstrap/bin/g++`
+- **实测**（install 产物）：
+  - `g++ --version` → `g++ (GCC) 16.2.0`
+  - `int main(){return 42;}` 编译运行 → rc=42 ✓
+  - `#include <vector>` C++20 → rc=3 ✓
+  - `libexec/gcc/x86_64-pc-linux-gnu/16.2.0/cc1plus` 存在
+
+## GCC 14.4.0 bootstrap —— 进行中
+
+- build 树 `/mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap`（configure rc=0，参数同 16.2）
+- systemd unit `gcc-144-bootstrap`，MainPID 2320116，`make -j4 > build.log`
+- 等 `stage_final=stage3` + `Comparison successful` + `make install`
+
+## GCC 15.3.0 bootstrap —— 待排（14.4 之后串行）
+
+- `/mnt/sda1/gccdev/gccs/gcc-15.3.0` 源码在位；旧 build 树 `/mnt/sda1/gccdev/gccs-build/15.3.0` 是 disable-bootstrap 版
