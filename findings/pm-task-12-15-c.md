@@ -328,3 +328,19 @@ PATH 串 LLVM13、且早于新建 6 工具；本轮是在工具齐全后重跑�
 - **上游缺陷 = 0**。
 - **口径必须写明**：本轮被测 `bin/clang` 是**含本地研究补丁的构建（非纯净 23.1.7）**；
   与 22.1.8（源码纯净、0 FAIL）口径**分开**写。
+
+### 附：checker-plugins.c 单条复跑的实测来源（可复算）
+
+命令（在补建 SampleAnalyzerPlugin / CheckerDependencyHandlingAnalyzerPlugin /
+CheckerOptionHandlingAnalyzerPlugin 三个插件之后）：
+```
+cd /mnt/sda1/gccdev/clangdev/build/clang-23.1.7
+env PATH=$PWD/bin:/usr/bin:/bin:/usr/sbin:/sbin ./bin/llvm-lit -sv tools/clang/test/Analysis/checker-plugins.c
+```
+输出（日志 `/mnt/sda1/gccdev/clang23-checker-plugins-rerun.log`，341B，2026-12-15 10:10）：
+```
+Testing Time: 0.53s
+
+Total Discovered Tests: 1
+  Passed: 1 (100.00%)
+```
