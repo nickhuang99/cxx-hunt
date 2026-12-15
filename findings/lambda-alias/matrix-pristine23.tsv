@@ -1,0 +1,13 @@
+case	11.4.0	14.4.0	15.3.0	16.2.0	13.0.1	14.0.6	15.0.7	16.0.6	17.0.6	20.1.8	21.1.8	22.1.8	23.1.7
+01-works.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+02-divergence-tmpl-alias-spec.cxx	0	0	0	0	1	1	1	1	1	1	1	1	1
+03-is-same-fails.cxx	0	0	0	0	1	1	1	1	1	1	1	1	1
+04-nontmpl-alias-ok.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+05-class-template-ok.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+06-silently-dropped.cxx	0	0	0	0	1	1	1	1	1	1	1	1	1
+07-dup-definitions-accepted.cxx	1	1	1	1	0	0	0	0	0	0	0	0	0
+08-ast-same-lambda-location.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+09-ast23-same-printed-type.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+10-pretty-function-same.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+11-definitions-emit-nothing.cxx	0	0	0	0	0	0	0	0	0	0	0	0	0
+12-is-same-23.1.7.cxx	0	0	0	0	1	1	1	1	1	1	1	1	1

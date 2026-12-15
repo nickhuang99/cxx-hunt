@@ -488,3 +488,32 @@ $C13 -std=c++20 -fsyntax-only t6.cxx ; echo "clang rc=$?" # 0
 $G16 -std=c++20 -fsyntax-only steps2.cxx ; echo "gcc rc=$?"   # 0
 $C13 -std=c++20 -fsyntax-only steps2.cxx ; echo "clang rc=$?" # 1
 ```
+
+---
+
+## 12-17 复测：12 用例 × 13 编译器 = 156 格（pristine 23.1.7）
+
+**口径**：被测 clang 23.1.7 是 **pristine 重编**（本地研究补丁 3 hunk 已 revert，`bin/clang-23` 167052808 B，
+Dec 15 20:28）；13 编译器 = `tools/compilers.sh` 唯一登记处（4 GCC 11.4.0/14.4.0/15.3.0/16.2.0 +
+9 clang 13.0.1/14.0.6/15.0.7/16.0.6/17.0.6/20.1.8/21.1.8/22.1.8/23.1.7，全本机源码构建）。
+脚本 `findings/lambda-alias/matrix-pristine23.sh`，结果 `findings/lambda-alias/matrix-pristine23.tsv`。
+
+| case | 11.4 | 14.4 | 15.3 | 16.2 | 13.0.1 | 14.0.6 | 15.0.7 | 16.0.6 | 17.0.6 | 20.1.8 | 21.1.8 | 22.1.8 | 23.1.7 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01-works | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 02-divergence-tmpl-alias-spec | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 03-is-same-fails | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 04-nontmpl-alias-ok | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 05-class-template-ok | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 06-silently-dropped | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 07-dup-definitions-accepted | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 08-ast-same-lambda-location | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 09-ast23-same-printed-type | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 10-pretty-function-same | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11-definitions-emit-nothing | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 12-is-same-23.1.7 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+**差异格：0 / 156**（156 个 rc 值全部有实测来源）。
+- 与旧矩阵（12-07，7 用例 × 9 clang + GCC16.2）逐格对比：**0 差异**（7/7 用例一致）→
+  pristine 23.1.7 与 12-07 那版结论一致，lambda 闭包类型分歧（02/03/06/12 clang rc=1 vs GCC rc=0；07 反向）仍在。
+- 5 个新用例（08~12）在 13 编译器上：**全 0 rc=0**（无分歧）。
