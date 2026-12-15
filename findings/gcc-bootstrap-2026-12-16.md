@@ -26,3 +26,20 @@
 ## GCC 15.3.0 bootstrap —— 待排（14.4 之后串行）
 
 - `/mnt/sda1/gccdev/gccs/gcc-15.3.0` 源码在位；旧 build 树 `/mnt/sda1/gccdev/gccs-build/15.3.0` 是 disable-bootstrap 版
+
+## GCC 16.2.0 bootstrap 的 g++ cpp23 套件（12-15 20:47）
+
+```
+cd /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/gcc
+make check-c++ RUNTESTFLAGS="dg.exp=cpp23/*"
+```
+
+结果（g++.sum = `/mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/gcc/testsuite/g++/g++.sum`，
+418928 B）：
+```
+# of expected passes		4943
+# of expected failures		113
+# of unsupported tests		19
+```
+**0 FAIL**（`grep -c '^FAIL:'` = 0）。`xg++ version 16.2.0 (GCC)`
+—— 即 16.2.0 bootstrap 的 cc1plus 在官方 cpp23 全目录上 0 回归。
