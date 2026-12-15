@@ -44,3 +44,23 @@ cd /mnt/sda1/gccdev/clangdev/build/clang-23.1.7
 env PATH=$PWD/bin:/usr/bin:/bin:/usr/sbin:/sbin ./bin/llvm-lit -sv tools/clang/test
 ```
 结果见下次追加。
+
+### 全量结果（`/mnt/sda1/gccdev/clang23-pristine-full.log`，803.98s）
+
+```
+Total Discovered Tests: 24946
+  Unsupported      :  5813 (23.30%)
+  Passed           : 19106 (76.59%)
+  Expectedly Failed:    27 (0.11%)
+```
+**Failed 行不存在**；`grep -c '^FAIL:'` = 0；算术 19106+27+5813 = 24946 ✓
+
+## 结论（口径已消干净）
+
+- **纯净 23.1.7（本地补丁已 revert）check-clang = 0 FAIL**
+- 与 12-15 早先那轮（含补丁）对照：24946 / 19064 → 19106（+42），Failed 42 → 0
+- 与 22.1.8 口径同形（都是源码纯净 0 FAIL），不必再分两套口径
+- 编译器自身：`clang-23 --version` = `clang version 23.1.7 (... clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)`
+- 备份（可回滚）：patched 源 `/mnt/sda2/clangdev/pristine23/SemaTemplateInstantiate.cpp.patched-backup`，
+  patched 二进制 `/mnt/sda2/clangdev/pristine23/clang-23-patched-with-PROBE.bin`
+- 待办：把 compilers.sh 里 clang-23.1.7 的路径/备注更新为 pristine（如改动需实测一次 rc=0）
