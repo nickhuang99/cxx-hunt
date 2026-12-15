@@ -313,3 +313,18 @@ PATH 串 LLVM13、且早于新建 6 工具；本轮是在工具齐全后重跑�
 正在后台 ninja 补建）**。
 → 即 **23.1.7 的 lit FAIL 已收敛到 0 条上游缺陷**（8 条本地补丁污染 + 1 条配套插件待建）。
 **报告须写明**：被测 `bin/clang` 含本地研究补丁，**不是纯净 23.1.7**。
+
+### 23.1.7 最终：剩 9 条的收口
+
+补建 `SampleAnalyzerPlugin`（22319992B，ninja 30min，因需重编 202 个静态库目标）+
+`CheckerDependencyHandlingAnalyzerPlugin.so` + `CheckerOptionHandlingAnalyzerPlugin.so`
+（后两个各 3 目标、22.2MB）之后，`Analysis/checker-plugins.c` **PASS**
+（`Total Discovered Tests: 1 / Passed: 1 (100.00%)`，llvm-lit -sv）。
+
+→ **23.1.7 lit FAIL 的最终状态**：
+- 42 条全量 FAIL → 补建配套工具/插件后重跑 → **33 转 PASS + 1 (checker-plugins) 转 PASS = 34**
+- **剩 8 条 = 全部 `[PROBE]` 本地研究补丁污染**（SemaTemplateInstantiate.cpp:1812/1826/1834/1839
+  的 `llvm::errs() << "[PROBE]"`，重跑日志 [PROBE] 命中 454 处；`clang -verify` 多出的 stderr 令用例失败）。
+- **上游缺陷 = 0**。
+- **口径必须写明**：本轮被测 `bin/clang` 是**含本地研究补丁的构建（非纯净 23.1.7）**；
+  与 22.1.8（源码纯净、0 FAIL）口径**分开**写。
