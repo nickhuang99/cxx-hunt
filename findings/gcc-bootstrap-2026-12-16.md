@@ -59,3 +59,24 @@ make check-c++ RUNTESTFLAGS="dg.exp=cpp23/*"
 
 - build 树 `/mnt/sda1/gccdev/gccs-build/15.3.0-bootstrap`，configure rc=0
 - unit `gcc-153-bootstrap` MainPID 2558784 active，make -j4 → build.log
+
+## GCC 15.3.0 bootstrap —— 完成（12-16 01:22）
+
+- build 树 `/mnt/sda1/gccdev/gccs-build/15.3.0-bootstrap`
+- unit `gcc-153-bootstrap`: Result=success, ExecMainStatus=0；01:22 退出（8883s ≈ 2h28m）
+- `Comparing stages 2 and 3` → **Comparison successful.**；stage_final=stage3
+- install（unit `gcc-153-install`，一次成功）：
+  `/mnt/sda1/gccdev/gccs-install/15.3.0-bootstrap/bin/g++` → `g++ (GCC) 15.3.0`
+  实测 `return 42` → rc=42；C++20 `<vector>` → rc=3
+- g++ cpp23 套件：**4766 PASS / 113 XFAIL / 16 UNSUPPORTED / 0 FAIL**
+  （g++.sum 405744 B，grep -c '^FAIL:'=0）
+
+## 三版本 bootstrap 汇总（全部 stage1→2→3 + Comparison successful + install + 实测）
+
+| 版本 | build 树 | stage_final | Comparison | install g++ | `return 42` | C++20 `<vector>` | g++ cpp23（PASS/XFAIL/UNSUP/FAIL） |
+|---|---|---|---|---|---|---|---|
+| 16.2.0 | gccs-build/16.2.0-bootstrap | stage3 | successful | gccs-install/16.2.0-bootstrap | rc=42 | rc=3 | 4943 / 113 / 19 / **0** |
+| 14.4.0 | gccs-build/14.4.0-bootstrap | stage3 | successful | gccs-install/14.4.0-bootstrap | rc=42 | rc=3 | 4101 / 107 / 146 / **0** |
+| 15.3.0 | gccs-build/15.3.0-bootstrap | stage3 | successful | gccs-install/15.3.0-bootstrap | rc=42 | rc=3 | 4766 / 113 / 16 / **0** |
+
+三套 `grep -c '^FAIL:'` 全 = 0。
