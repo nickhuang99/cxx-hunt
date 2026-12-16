@@ -1,0 +1,11 @@
+case	section	anchor	url	curl_rc	id_in_live	local_equals_live
+PR102624	temp.inst	5	https://eel.is/c++draft/temp.inst#5	200	True	True
+PR102624	expr.prim.lambda.closure	1	https://eel.is/c++draft/expr.prim.lambda.closure#1	200	True	True
+PR102624	dcl.fct	1	https://eel.is/c++draft/dcl.fct#1	200	True	True
+PR99505	dcl.type.decltype	1	https://eel.is/c++draft/dcl.type.decltype#1	200	True	True
+PR99505	expr.context	1	https://eel.is/c++draft/expr.context#1	200	True	True
+PR102728	expr.prim.req	general-1	https://eel.is/c++draft/expr.prim.req#general-1	200	True	True
+PR102728	expr.prim.req.compound	1	https://eel.is/c++draft/expr.prim.req.compound#1	200	True	True
+lambda-CWG2794	temp.alias	5	https://eel.is/c++draft/temp.alias#5	200	True	True
+GCC-P3424R2	basic.stc.dynamic.deallocation	3	https://eel.is/c++draft/basic.stc.dynamic.deallocation#3	200	True	True
+clang-P2686R5	dcl.struct.bind	1	https://eel.is/c++draft/dcl.struct.bind#1	200	True	True
