@@ -7,7 +7,7 @@
 
 ## G1 · 两部分来源
 
-### A. 操作员日记（/mnt/sda3/diabloforum/public_html/2021.htm）
+### A. 操作员日记（路径两机不同，同一份文件：HP = `/mnt/sda3/diabloforum/public_html/2021.htm`，sager = `/home/nick/diabloforum/2021.htm`；两份 md5 逐字一致 `8539362a106de6a9a1312cceb9c9a384` 实测。下文行号两机通用）
 
 - 第 13206 行附近（八月六日）：`https://gcc.gnu.org/contribute.html#patches`「GCC patch requirement」——
   第一次记下 patch 要求。
