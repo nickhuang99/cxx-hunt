@@ -39,8 +39,16 @@ P2752R3/P3068R6/P3822R2/P2582R1/P2590R2/P1467R9/P3865R3/P2243R0/P2953R5/P2843R3/
     terminates by throwing an exception, the behavior is undefined」→ 条文已被 P3424 改动，本地草稿不含新文。
   - 实测：`void operator delete(void*) noexcept(false);` GCC 11.4/14.4/15.3/16.2 全 rc=0，
     clang 13/17/23.1.7 全 rc=1（`exception specification in declaration does not match previous declaration`）。
-  - 判定：GCC 16.2 接受该 ill-formed 声明而 GCC 官方称 17 才支持 → **GCC accepts-invalid 候选 1 个**
-    （P3424R2，需以 GCC 17 已修复/16.2 是否应接受为准；性质=声称未支持但接受，与 clang 无关）。
+  - 判定：GCC 16.2 接受该 ill-formed 声明而 GCC 官方称 17 才支持 → 原记「GCC accepts-invalid 候选 1 个」。
+
+  > **更正（2026-12-16 晚，本机现查）：该候选已证伪，降级为非 bug。**
+  > - Bugzilla **125833** `[C++29] P3424R2, Deallocation functions with throwing exception specification are ill-formed`
+  >   = **RESOLVED FIXED**（Marek Polacek 提，Jakub Jelinek 2026-07-17 实现，commit `57ecb9897`，comment "Implemented for 17.1"）。
+  > - 本机 `/mnt/sda1/gccdev/gcc17-build/gcc/xg++ -B<build>/gcc -std=c++29 -fsyntax-only`（master 17.0.0）→ **rc=1** 正确报
+  >   `deallocation function 'void operator delete(void*)' declared possibly throwing`；`-std=c++2d` 亦 rc=1。
+  >   而 c++23/c++26 下 11.4/14.4/15.3/16.2/17 全部 rc=0 接受 → 是「新规则只在实现的那版开始报错」的正常行为，不是 accepts-invalid。
+  > - 附：gcc17 的 `xg++` 必须带 `-B/mnt/sda1/gccdev/gcc17-build/gcc/` 才能找到它自己的 cc1plus（否则 posix_spawnp 找不到）。
+  > - **结论：P3424R2 候选 弃；12-17 本批「官方称未支持却接受」候选 = 0。**
 
 ### 额外发现（clang 22/23 的 constexpr structured binding codegen 断言崩溃）
 
@@ -65,5 +73,5 @@ partial 实现）：
 
 **汇总**：扫 14 个特征（clang 官方 No），7 编译器 × 14 = 98 格；
 - clang 侧「官方 No 而接受」rc 候选 **0**（14 个全部按官方 No 拒绝或按 partial 接受并崩）；
-- GCC 侧「官方称未支持却接受」候选 **1**（P3424R2，GCC 16.2 rc=0 vs gcc status 17）；
+- GCC 侧「官方称未支持却接受」候选 **0**（原 P3424R2 候选 12-16 晚已证伪→非 bug，见上更正框；Bugzilla 125833 RESOLVED FIXED 17.1）；
 - 额外：clang 22/23 的 constexpr structured binding codegen 断言崩溃（1 个强候选，待上游查重）。
