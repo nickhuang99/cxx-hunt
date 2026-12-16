@@ -10,6 +10,8 @@
 | `02-accepts-invalid-scan-98cells.md` | 反向扫描 14 特征 × 7 编译器 = 98 格；**GCC 侧候选 0**（P3424R2 12-16 晚已证伪，Bugzilla 125833 FIXED 17.1）+ clang22/23 codegen 断言崩溃 |
 | `03-gcc16.2-dejagnu-subdirs.md` | GCC 16.2 bootstrap 非 cpp23 子目录：concepts + template 全 0 FAIL |
 | `04-upstream-drafts-review.md` | 两份上游草稿复核（129335 comment / i139387 PR），仍 DRAFT NOT SUBMITTED |
+| `05-iso-draft-and-cppreference-update.md` | **ISO 草案 2026-12-02（eel.is）+ cppreference v20250209 更新（12-16 KPI 第 1/2 条；3523 section / +422-56 / 6756 文件 / 10 锚点 local==live）** |
+| `06-github-draft-source-and-refresh-plan.md` | **缺口回答：cplusplus/draft 只出 LaTeX 不出 HTML（245MiB）、12-02 后 42 commit 要不要补、sda3 不建议 clone、刷新机制一行** |
 | `evidence/` | 7 件：矩阵 tsv 3 份 + 两个 .sum + 两份草稿 + 2 份实测记录（见下） |
 
 ## 摘要（数字）
