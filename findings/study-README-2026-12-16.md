@@ -13,6 +13,7 @@
 | `05-iso-draft-and-cppreference-update.md` | **ISO C++ 草案更新到 2026-12-02（3524 页, +422/-56 条款）+ cppreference 更新到 v20250209（6756 文件）+ 10 条 eel.is 锚点实核** |
 | `06-gcc-upstream-submission-guide.md` | **GCC 上游提交指南（操作员 2021 日记 + 官方 4 页）+ 129335 patch 格式演练（git gcc-verify OK）** |
 | `07-operator-gcc-submit-checklist.md` | **操作员回去后照着做的 GCC patch 发送 6 步清单（谁做/账号/命令原文/现状实测）** |
+| `09-129335-reply-options-for-operator.md` | **PR129335 回帖两个选项（Bugzilla comment / gcc-patches reply-all）+ 一句短帖正文，DRAFT 等操作员点头** |
 | `08-gcc153-129335-check-cxx-all-result.md` | **GCC 15.3.0+129335 patch bootstrap + check-c++-all 最终数字（482961 PASS / 1 FAIL guality / 2 UNRESOLVED pr36648 / 16210 UNSUPPORTED）** |
 | `evidence/` | 原始日志/sum/diff + ISO 文档更新证据（delta tsv、anchor check、local-vs-live sha、镜像脚本、GCC 官方 4 页原文、演练 patch/commit-message） |
 
