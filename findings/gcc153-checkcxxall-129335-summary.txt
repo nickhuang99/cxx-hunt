@@ -1,0 +1,40 @@
+=== GCC 15.3.0 + PR129335 patch（干净 tarball + 只此 patch）: make bootstrap + make check-c++-all ===
+unit: gopi-gcc153-checkcxxall  start: 2026-12-16 11:45:21  end: 2026-12-16 17:53:51
+bootstrap: stage_final=stage3  Comparison successful count=1
+DONE: STAGE=0
+
+--- g++.sum summary (verbatim tail) ---
+Running /mnt/sda1/gccdev/gccs/gcc-15.3.0-clean/gcc/testsuite/g++.target/s390/s390.exp ...
+Running /mnt/sda1/gccdev/gccs/gcc-15.3.0-clean/gcc/testsuite/g++.target/xtensa/xtensa.exp ...
+
+		=== g++ Summary ===
+
+# of expected passes		482961
+# of unexpected failures	1
+# of expected failures		4880
+# of unresolved testcases	2
+# of unsupported tests		16210
+/mnt/sda1/gccdev/gccs-build/15.3.0-checkcxxall/gcc/xg++  version 15.3.0 (GCC) 
+
+
+--- line counts (grep -c) ---
+PASS 482961
+XFAIL 4880
+UNSUPPORTED 16210
+FAIL 1
+XPASS 0
+UNRESOLVED 2
+
+--- the 1 FAIL ---
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+--- the 2 UNRESOLVED ---
+UNRESOLVED: g++.dg/vect/pr36648.cc  -std=c++26 -fimplicit-constexpr  scan-tree-dump-times vect "vectorized 1 loops" 1
+UNRESOLVED: g++.dg/vect/pr36648.cc  -std=c++26 -fimplicit-constexpr  scan-tree-dump-times vect "vectorizing stmts using SLP" 1
+
+--- new test PASS ---
+PASS: g++.dg/cpp23/class-deduction-inherited11.C  -std=c++23 (test for excess errors)
+PASS: g++.dg/cpp23/class-deduction-inherited11.C  -std=c++26 -fimplicit-constexpr (test for excess errors)
+--- cpp23 subset: PASS=6874 FAIL=0
+
+--- FAIL pr55665 归类依据（未修 14.4/15.3/16.2 同测） ---
+unpatched g++ 14.4/15.3/16.2 对 g++.dg/vect/pr36648.cc -std=c++26 -fimplicit-constexpr -O2 -fdump-tree-vect-details：rc=0 且均不产生 .vect dump 文件（3 版一致）；GCC 15.3.0 上次 check-c++ 全量也有同一 FAIL pr55665.C（guality -O2 -flto 环境性）
