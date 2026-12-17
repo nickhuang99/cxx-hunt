@@ -1,5 +1,11 @@
 <!-- doc-class: normative -->
-# LLVM issue 草稿（DRAFT, NOT SUBMITTED）—— clang 22/23 constexpr structured binding 在 -c 下断言崩
+# LLVM issue **已提交** #253589 https://github.com/llvm/llvm-project/issues/253589 （2026-12-17T07:48:17Z, open, user=nickhuang99）
+
+> 原为草稿；2026-12-17 15:48 CST 已按本文内容提交为 llvm-project issue #253589（open，等维护者确认）。
+> 提交前查重：同断言 21 条 issue 中 #52954（-Ofast c++2b 不同触发）、#170991/#161082 不同 Sema 断言，
+> P2686R5 tracking #214006 仍 open 但不是此 codegen 断言 → 判定新 issue。
+
+## 原标题：LLVM issue 草稿（DRAFT）—— clang 22/23 constexpr structured binding 在 -c 下断言崩
 
 > 状态：草稿，未提交上游，等操作员点头。发现/验证：agent C（HP，自建 clang 22.1.8/23.1.7 assertions 构建）。
 
