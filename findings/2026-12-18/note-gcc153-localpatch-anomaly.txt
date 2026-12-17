@@ -1,0 +1,8 @@
+2026-12-18 实测异常：z5.cpp = template <auto A = []{ return []{}; }> struct C {}; int main(){}
+  gcc 15.3.0 (/mnt/sda1/gccdev/gccs-install/15.3.0/bin/g++) -std=c++20 -fsyntax-only → rc=0（接受）
+  gcc 14.4.0 → rc=1 error: lambda-expression in template parameter type
+  gcc 16.2   → rc=1 sorry, unimplemented: local class in lambda in template parameter list
+  gcc 11.4   → rc=1 error: lambda-expression in template parameter type
+  clang 13/17/22/23 → rc=0
+gcc 15.3.0 与该版本上游 bug 109781 的已知行为（14/15/16/17 都该报错）不一致 —— 原因是 15.3.0 装的是打了
+自研 error.cc 补丁(aggr_printing_guard 4 处命中)的树，需单独核对是否是补丁副作用；不能当上游行为引用。

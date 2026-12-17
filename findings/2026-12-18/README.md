@@ -20,7 +20,8 @@
 - `04-diary-derived-6-examples-8compilers.md` —— 日记 6 例 + 48 格
 - `05-gcc11-ice-alias-lambda-default-arg-and-109781.md` —— ICE 查重（PR107457 已修）+ PR109781（NEW）
 - `06-false-positives-and-why-they-are-not-bugs.md` —— 今日查重排除的 6 类假阳性
-- `evidence/` —— 15 份 TSV（合计 2168 格）+ 6 个 cppref 例子源 + 最小复现（z5/t19/m1）
+- `07-hunt25-addendum-lambda-trailing-return.md` —— 补遗：再跑 25 例 × 8 = 200 格，2 个待复核候选（未提报）
+- `evidence/` —— 16 份 TSV（合计 2368 格）+ 6 个 cppref 例子源 + 最小复现（z5/t19/m1）
 - `evidence/note-gcc153-localpatch-anomaly.txt` —— 15.3.0 本地补丁树行为异常单列说明
 
 ## 可复算命令
@@ -39,7 +40,7 @@ for c in /usr/bin/g++-11 /mnt/sda1/gccdev/install/bin/g++ /usr/local/bin/clang-1
 
 ## 诚实边界（Not Done）
 
-- **新 bug 0 条**：今天 2168 格分歧逐条查重后全部落在既有 PR / clang 有意扩展 / CWG 刚澄清，没有新的可报。
+- **新 bug 0 条**：今天 2368 格分歧逐条查重后全部落在既有 PR / clang 有意扩展 / CWG 刚澄清，没有新的可报。
 - GCC 15.3.0 树打过自研 error.cc 补丁，其「接受 z5」一格与上游冲突，未用于上游结论（已单列）。
 - cppreference 账户未注册，6 例未提交上 wiki；等操作员送验证邮件。
 - 12-17 issue #253589 今日维护者定位到引入 commit `83331cc9833`（Constexpr Structured Bindings），但仍是 open、非 confirmed。
