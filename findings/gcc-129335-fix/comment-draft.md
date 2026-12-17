@@ -1,9 +1,10 @@
 <!-- doc-class: normative -->
-# Bugzilla c++/129335 评论草稿 —— DRAFT, NOT SUBMITTED
+# Bugzilla c++/129335 评论草稿 —— DRAFT, NOT SUBMITTED —— **VOID（2026-12-17 操作员裁决撤回）**
 
-> **状态：草稿。未提交上游。** 等操作员授权后才发。
-> 依据：本机独立验证（源码 build gcc-15.3.0 + Richard Qin 2026-12-05 patch）。
-> 字数：见文末；行数可数。
+> **状态：已撤回（VOID），不再投稿、不再使用。** 操作员 2026-12-17 裁决：验证别人的 patch
+> （Richard Qin 的 129335 patch）只是内部 KPI，不属于 GCC 投稿成就的任何一档（成就只有：
+> ①自己发现新 bug 提新 PR number 被确认；②fix 一个已 confirmed 的 PR number 发 gcc-patches 被合并）。
+> 本文件留档仅作历史记录。原草稿依据：本机独立验证（源码 build gcc-15.3.0 + Richard Qin 2026-12-05 patch）。
 
 ## 标题/定位
 
