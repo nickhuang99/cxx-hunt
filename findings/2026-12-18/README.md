@@ -21,6 +21,7 @@
 - `05-gcc11-ice-alias-lambda-default-arg-and-109781.md` —— ICE 查重（PR107457 已修）+ PR109781（NEW）
 - `06-false-positives-and-why-they-are-not-bugs.md` —— 今日查重排除的 6 类假阳性
 - `07-hunt25-addendum-lambda-trailing-return.md` —— 补遗：再跑 25 例 × 8 = 200 格，2 个待复核候选（未提报）
+- `09-todo-and-godbolt-run-mechanism.md` —— 「Run this code」= 前端 POST godbolt API；长期 to-do
 - `08-cppreference-first-edit-landed.md` —— cpp/container/stack 例子首次真正落地（revid 191927, 2026-12-17T20:04:03Z）
 - `evidence/` —— 16 份 TSV（合计 2368 格）+ 6 个 cppref 例子源 + 最小复现（z5/t19/m1）
 - `evidence/note-gcc153-localpatch-anomaly.txt` —— 15.3.0 本地补丁树行为异常单列说明

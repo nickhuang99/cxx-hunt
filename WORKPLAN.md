@@ -132,3 +132,11 @@
 - 每轮结束 `git status --porcelain` 为空（成果必须 commit + push）
 - 不越级：提交没被接受前不写 fix
 - 现实反馈优先于我的推断：每条结论带命令/输出/链接
+
+## 长期 to-do（操作员 2026-12-18 04:15 指令，碰到再研究，不勉强）
+
+- [ ] **cppreference 可点击运行例子**：站点 `{{example}}` 自带「Run this code」按钮，前端 gadget
+  `ext.gadget.ColiruCompiler` 把代码 POST 到 `https://godbolt.org/api/compiler/<id>/compile`
+  （filters.execute=true）拿回执行输出；「Share」走 `/api/shortener`。研究社区里写得好的可运行例子的
+  写法约定（`compiler=` 提示、`|p=true` Possible output、stdlib/标准档位选择）→ 用到我们后续提交里。
+  机制已记 study/2026-12-18/09-todo-and-godbolt-run-mechanism.md。
