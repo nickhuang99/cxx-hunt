@@ -1,0 +1,11 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+p10_lambda_alias_extern.cpp	1	1	1	1	1	1	1	1
+p1_sb_array.cpp	1	1	1	0	1	1	0	0
+p2_sb_tuple.cpp	1	1	1	0	1	1	0	0
+p3_sb_ref_memfn.cpp	1	1	1	0	1	1	0	0
+p4_sb_template.cpp	1	1	1	0	1	1	0	0
+p5_sb_nested.cpp	1	1	1	0	1	1	0	0
+p6_deducing_this_lambda_generic.cpp	1	0	0	0	1	0	0	0
+p7_deducing_this_static.cpp	1	1	1	1	1	1	1	1
+p8_deducing_this_constexpr.cpp	1	0	0	0	1	1	0	0
+p9_deducing_this_in_template.cpp	1	0	0	0	1	1	0	0

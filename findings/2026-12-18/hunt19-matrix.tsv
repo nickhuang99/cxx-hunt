@@ -1,0 +1,9 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+r01_lambda_in_partial_spec.cpp	1	1	1	1	1	1	1	1
+r02_lambda_in_nttp_uneval.cpp	1	1	1	1	1	1	1	1
+r03_lambda_default_arg_template.cpp	1	1	1	1	1	1	1	1
+r04_lambda_in_friend.cpp	0	0	0	0	0	0	0	0
+r05_lambda_in_explicit_spec.cpp	0	0	0	0	0	0	0	0
+r06_lambda_in_template_param_type.cpp	1	1	0	0	0	0	0	0
+r07_lambda_in_using_decl.cpp	0	0	0	0	0	0	0	0
+r08_lambda_in_alignas.cpp	0	0	0	0	1	1	1	1

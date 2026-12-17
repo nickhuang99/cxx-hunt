@@ -1,0 +1,13 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+s01_lambda_two_nttp_same.cpp	0	0	0	0	0	0	0	0
+s02_lambda_two_nttp_same_type.cpp	0	0	0	0	0	0	0	0
+s03_lambda_nttp_dflt_arg.cpp	0	0	0	0	0	0	0	0
+s04_lambda_constexpr_init.cpp	0	0	0	0	0	0	0	0
+s05_lambda_constexpr_lambda.cpp	0	0	0	0	0	0	0	0
+s06_lambda_in_requires_tpl.cpp	0	0	0	0	0	0	0	0
+s07_lambda_pack_index.cpp	0	0	0	0	0	0	0	0
+s08_lambda_noexcept_spec.cpp	0	0	0	0	0	0	0	0
+s09_lambda_alignof_closure.cpp	0	0	0	0	0	0	0	0
+s10_decltype_lambda_member.cpp	0	0	0	0	0	0	0	0
+s11_lambda_deduce_return_pack.cpp	0	0	0	0	0	0	0	0
+s12_lambda_in_using_inside_fn.cpp	0	0	0	0	0	0	0	0

@@ -1,0 +1,7 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+k1_operator_new_array.cpp	0	0	0	0	0	0	0	0
+k2_void_f_auto.cpp	0	0	0	0	0	0	0	0
+k3_word_spaceship.cpp	0	0	0	0	0	0	0	0
+k4_generic_lambda_map.cpp	0	0	0	0	0	0	0	0
+k5_template_lambda.cpp	0	0	0	0	0	0	0	0
+k6_overloaded_visit.cpp	0	0	0	0	1	0	0	0

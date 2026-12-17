@@ -1,0 +1,11 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2
+v10_alias_lambda_nttp_dep.cpp	ICE	0	0	0
+v1_default_arg_alias_lambda_dep.cpp	ICE	0	0	0
+v2_default_arg_alias_lambda_nondep.cpp	0	0	0	0
+v3_default_arg_alias_lambda_pack.cpp	1	1	1	1
+v4_default_arg_fn_tmpl_alias_lambda.cpp	ICE	0	0	0
+v5_var_tmpl_default_alias_lambda.cpp	ICE	0	0	0
+v6_alias_tpl_param_default_lambda.cpp	0	0	0	0
+v7_nested_alias_default_arg.cpp	ICE	0	0	0
+v8_ttparam_default_alias_lambda.cpp	0	0	0	0
+v9_concept_default_alias_lambda.cpp	1	0	0	0

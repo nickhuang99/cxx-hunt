@@ -1,0 +1,11 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+h01_this_auto_in_c++20.cpp	1	0	0	0	1	1	0	0
+h02_this_auto_lambda_capture.cpp	1	0	0	0	1	1	0	0
+h03_this_auto_no_std.cpp	1	0	0	0	1	1	0	0
+h04_lambda_mutable_deducing.cpp	1	1	1	1	1	1	1	1
+h05_sb_constexpr_mutable_member.cpp	1	1	1	1	1	1	1	1
+h06_requires_lambda_throw.cpp	1	0	0	0	1	1	0	0
+h07_lambda_uneval_in_requires.cpp	1	1	1	1	1	1	1	1
+h08_lambda_in_noexcept.cpp	1	1	1	1	1	1	1	1
+h09_lambda_return_type_auto_rec.cpp	0	0	0	0	1	0	0	0
+h10_template_lambda_pack.cpp	0	0	0	0	1	0	0	0

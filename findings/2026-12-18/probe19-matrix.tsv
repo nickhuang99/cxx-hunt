@@ -1,0 +1,13 @@
+case	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+q10_lambda_in_using_ns.cpp	0	0	0	0	0	0	0	0
+q11_lambda_uneval_param.cpp	0	0	0	0	0	0	0	0
+q12_lambda_template_param.cpp	0	0	0	0	0	0	0	0
+q1_lambda_nttp.cpp	0	0	0	0	0	0	0	0
+q2_lambda_nttp_call.cpp	0	0	0	0	0	0	0	0
+q3_lambda_tparam_default.cpp	0	0	0	0	0	0	0	0
+q4_decltype_lambda_parm.cpp	0	0	0	0	0	0	0	0
+q5_lambda_in_requires.cpp	0	0	0	0	0	0	0	0
+q6_lambda_in_concept_expr.cpp	0	0	0	0	0	0	0	0
+q7_lambda_in_alias_cast.cpp	0	0	0	0	0	0	0	0
+q8_two_lambdas_same_type.cpp	0	0	0	0	0	0	0	0
+q9_lambda_in_typedef.cpp	0	0	0	0	0	0	0	0
