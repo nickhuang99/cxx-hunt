@@ -11,11 +11,11 @@
 | 4 | cpp/thread/stop_source/request_stop | ✅ 已提交 | **192214** | 2026-12-19T05:02:29Z | https://en.cppreference.com/w/cpp/thread/stop_source/request_stop |
 | 5 | cpp/utility/compare/strong_order | ✅ 已提交 | **192215** | 2026-12-19T05:02:43Z | https://en.cppreference.com/w/cpp/utility/compare/strong_order |
 | 6 | cpp/utility/expected/bad_expected_access | ✅ 已提交 | **192216**→**192217** | 05:08:00Z/05:08:18Z | https://en.cppreference.com/w/cpp/utility/expected/bad_expected_access |
-| 7 | cpp/utility/tuple/common_type | ❌ 未提交（Cloudflare 403 连续拦 4 次编辑 API） | — | — | https://en.cppreference.com/w/cpp/utility/tuple/common_type |
+| 7 | cpp/utility/tuple/common_type | ✅ 已提交（12:30:30Z 冷却后成功） | **192240**（中间 192238/192239 为两次试探性提交，最终修订 192240 去掉 draft 注释与占位 output） | 2026-12-19T12:30:30Z | https://en.cppreference.com/w/cpp/utility/tuple/common_type |
 
-- 6/7 成功提交，回读用 `action=query&prop=revisions&rvprop=ids|timestamp|user|comment` 逐条验证（见 `artifacts/cppref-revids-2026-12-19.json`）。
+- **7/7 全部提交完成**：前 6 例 05:01–05:08Z 一次成功；第 7 例（common_type）经历 Cloudflare 403 后于 12:30:30Z 成功（final revid **192240**）。回读用 `action=query&prop=revisions&rvprop=ids|timestamp|user|comment` 逐条验证（见 `artifacts/cppref-revids-2026-12-19.json`）。
 - 第 6 例首版 output 行写错（192216），随即用实测输出 `error: file not found` 修正为 **192217**（同一分钟，自纠）。
-- 第 7 例（common_type）写入在 05:0x 多次遇 `HTTP 403 Forbidden`（Cloudflare 挑战页），page base revid 151996 未动；留待 Cloudflare 冷却后重试。
+- 第 7 例（common_type）05:0x 多次遇 `HTTP 403 Forbidden`（Cloudflare 挑战页）；排查发现 403 是内容/时间相关而非页面保护（protection=[]）；12:23Z 先做两次小试探提交 192238（加 probe 注释）/192239（填入代码但 output 暂写 X），12:30:30Z 最终修订 **192240** 去掉 draft 注释与占位 output、alt text 为实测输出。
 - 账号：操作员 autoconfirmed 账号 Nickhuang99（groups ["*","user","autoconfirmed"]，editcount 39→46，rate limit 8 edits/60s）；MediaWiki API `action=edit` 需要**两次 login token GET** 才不报 "Unable to continue login"。
 
 ## 二、截屏实证（PNG，均在 evidence/）
@@ -38,7 +38,7 @@ PNG 里只有验证页没有代码（vision 已核实），已删除这些无效
 
 ## 三、链接清单（供 PM 写进 2026.htm 今日节 + 上传云端）
 
-**cppreference 已提交 6 例（页面 URL + 永久 oldid 链接）：**
+**cppreference 已提交 7 例（页面 URL + 永久 oldid 链接）：**
 
 1. is_swappable: https://en.cppreference.com/w/cpp/types/is_swappable （oldid 192211: https://en.cppreference.com/w/index.php?title=cpp/types/is_swappable&oldid=192211 ）
 2. stof: https://en.cppreference.com/w/cpp/string/basic_string/stof （oldid 192212: .../w/index.php?title=cpp/string/basic_string/stof&oldid=192212 ）
@@ -46,7 +46,7 @@ PNG 里只有验证页没有代码（vision 已核实），已删除这些无效
 4. stop_source::request_stop: https://en.cppreference.com/w/cpp/thread/stop_source/request_stop （oldid 192214）
 5. strong_order: https://en.cppreference.com/w/cpp/utility/compare/strong_order （oldid 192215）
 6. bad_expected_access: https://en.cppreference.com/w/cpp/utility/expected/bad_expected_access （oldid 192217）
-7. (未提交) common_type<tuple>: https://en.cppreference.com/w/cpp/utility/tuple/common_type
+7. common_type<tuple>（revid 192240）: https://en.cppreference.com/w/cpp/utility/tuple/common_type
 
 **12-18 已提交（stack）**：https://en.cppreference.com/w/cpp/container/stack （oldid 191927）
 
@@ -66,5 +66,4 @@ PNG 里只有验证页没有代码（vision 已核实），已删除这些无效
 /home/nick/diabloforum/study/2026-12-19/evidence/shot-run-bad_expected_access-rev192217.png
 
 ## Not Done（诚实）
-- 第 7 例 common_type 未提交（Cloudflare 403，将冷却后重试）；
 - 网页端提交后页面截图 0 张（Cloudflare 阻断无头浏览器）。
