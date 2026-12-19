@@ -1,0 +1,7 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang14.0.6	clang15.0.7	clang16.0.6	clang17.0.6	clang22.1.8	clang23.1.7
+c1.cpp	c++20	1	1	1	1	1	1	1	1	0	0	0
+d1.cpp	c++20	1	1	1	1	0	0	0	0	1	0	0
+d5.cpp	c++20	1	1	1	1	0	0	0	0	1	0	0
+d6.cpp	c++20	1	1	1	1	0	0	0	0	1	1	1
+b1.cpp	c++20	0	0	0	0	0	0	0	0	0	0	0
+b3.cpp	c++20	0	0	0	0	0	0	0	0	0	0	0

@@ -1,0 +1,8 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+is_swappable_example.cpp	c++20	0	0	0	0	0	0	0	0
+stof_example.cpp	c++20	0	0	0	0	0	0	0	0
+arrive_and_wait_example.cpp	c++20	0	0	0	0	0	0	0	0
+strong_order_example.cpp	c++20	0	0	0	0	0	0	0	0
+common_type_tuple_example.cpp	c++23	1	0	0	0	1	1	1	1
+request_stop_example.cpp	c++20	0	0	0	0	0	0	0	0
+bad_expected_access_example.cpp	c++23	1	0	0	0	1	1	1	1
