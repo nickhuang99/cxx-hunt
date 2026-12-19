@@ -7,7 +7,7 @@
 |---|---|---|
 | 1 | cppreference 补例 ≥5 个：每例写页面/标准版本/头文件/完整代码/实测编译器与 rc，本地验证入 TSV，暂不提交 wiki | **7 例新写**（is_swappable / stof / barrier::arrive_and_wait / stop_source::request_stop / compare::strong_order / tuple::common_type + 已有的 12-18 5 例复核仍为空），8 编译器 `-fsyntax-only` 实跑 → `evidence/cppref-new-examples-matrix.tsv`（5 个 8/8 rc=0；common_type C++23 在 gcc14/15/16=0、其余=1 属库版本，见 02）|
 | 2 | 找 bug ≥1 条，自己发现、最小复现、实测输出、提交并回报 URL | **已提交 llvm/llvm-project#254375**（2026-12-19T02:37:49Z, open）：clang 17.0.1/18.1.0 self-inconsistent、19+ accepts-invalid —— lambda 尾置返回类型里嵌套 lambda 捕获，违反 [expr.prim.lambda.capture]/3；11 编译器矩阵 + godbolt 13 版本复核 |
-| 3 | study/2026-12-19/ 建目录，链接清单发 PM 写 2026.htm | 本目录现 **34 文件**（md 5 篇：00/01/02/03/README + evidence 29 文件，429,115 B）；链接清单见正文末尾 |
+| 3 | study/2026-12-19/ 建目录，链接清单发 PM 写 2026.htm | 本目录现 **34 文件**（md 5 篇：00/01/02/03/README + evidence 29 文件，431,159 B）；链接清单见正文末尾 |
 | 4 | 处理 inbox 3 条未读 | 已回执 PM（DeepSeek 渠道查证 / 2026.htm 新规 / 12-19 KPI 开工）|
 
 ## 文件
