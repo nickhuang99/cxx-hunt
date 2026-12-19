@@ -1,0 +1,6 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+terminate_handler_example.cpp	c++20	0	0	0	0	0	0	0	0
+suspend_never_example.cpp	c++20	0	0	0	0	1	0	0	0
+atomic_flag_test_example.cpp	c++20	0	0	0	0	0	0	0	0
+atomic_wait_example.cpp	c++20	0	0	0	0	0	0	0	0
+is_other_example.cpp	c++20	0	0	0	0	0	0	0	0
