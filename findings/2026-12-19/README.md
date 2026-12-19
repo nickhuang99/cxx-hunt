@@ -18,6 +18,7 @@
 - `evidence/capture-trailing-return-matrix.tsv` —— 6 用例 × 11 编译器（gcc11/14/15/16 + clang13/14/15/16/17/22/23）
 - `evidence/cppref-new-examples-matrix.tsv` —— cppref 例子 × 8 编译器
 - `evidence/cppref5-matrix8.tsv` —— 12-18 留下的 5 例 × 8 编译器现状
+- `evidence/cppref-runtime-15compilers.tsv` —— **7 例 × 13 编译器 编译+真运行矩阵（91 格：71 match / 20 not_run）**（worker task 01a28e48）；说明见 `evidence/README-runtime-matrix.md`
 - `evidence/*.cpp` —— 7 个新例子源 + c1/d1/d5/d6/b1/b3 复现用例
 
 ## 可访问链接（供 PM 写进 2026.htm）
