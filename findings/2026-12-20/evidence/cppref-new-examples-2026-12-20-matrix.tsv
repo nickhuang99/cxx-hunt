@@ -1,0 +1,6 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+make_exception_ptr_example.cpp	c++20	0	0	0	0	0	0	0	0
+assume_aligned_example.cpp	c++20	0	0	0	0	0	0	0	0
+suspend_always_example.cpp	c++20	0	0	0	0	1	0	0	0
+move_sentinel_example.cpp	c++20	0	0	0	0	0	0	0	0
+get_terminate_example.cpp	c++20	0	0	0	0	0	0	0	0

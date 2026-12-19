@@ -1,0 +1,7 @@
+{
+ "cpp/error/make_exception_ptr": 192250,
+ "cpp/memory/assume_aligned": 192251,
+ "cpp/coroutine/suspend_always": 192252,
+ "cpp/iterator/move_sentinel": 192253,
+ "cpp/error/get_terminate": 192254
+}
