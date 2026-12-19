@@ -12,6 +12,7 @@
 
 ## 文件
 
+- `00-plan-2026-12-19.md` —— 12-19 计划留底 + 完成情况 + 维护者反馈处理
 - `01-new-bug-clang-lambda-capture-trailing-return.md` —— 新 bug 判定书（条文 + 11 编译器 + godbolt + 查重）
 - `02-2026-12-19-worksummary.md` —— 今日总览
 - `evidence/capture-trailing-return-matrix.tsv` —— 6 用例 × 11 编译器（gcc11/14/15/16 + clang13/14/15/16/17/22/23）
@@ -30,5 +31,5 @@
 ## Not Done / 边界
 
 - 7 个新 cppref 例子未提交 wiki（等操作员/PM 指示账户即可提交；12-18 已实测只有 autoconfirmed 账号可编辑）。
-- llvm#254375 0 comment（刚提 10 分钟内），不缠斗。
+- llvm#254375 已被维护者打 4 个标签（accepts-invalid / clang:frontend / lambda / diverges-from:gcc）；EugeneZelenko 要求 godbolt 复现 → 已回评论（issuecomment-7859766780）附 A/B 两个短链。
 - 未跑新长任务（GCC/clang 套件今日无新增）。
