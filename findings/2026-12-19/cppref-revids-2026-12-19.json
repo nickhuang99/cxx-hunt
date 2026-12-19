@@ -1,0 +1,51 @@
+{
+ "cpp/types/is_swappable": {
+  "revid": 192211,
+  "parentid": 187971,
+  "user": "Nickhuang99",
+  "timestamp": "2026-12-19T05:01:34Z",
+  "comment": "add Example for std::is_swappable / is_swappable_with (verified with GCC 11.4/14.4/15.3/16.2 and Clang 13-23)"
+ },
+ "cpp/string/basic_string/stof": {
+  "revid": 192212,
+  "parentid": 156402,
+  "user": "Nickhuang99",
+  "timestamp": "2026-12-19T05:01:49Z",
+  "comment": "add Example for std::stof (throws invalid_argument, pos out-param; verified with GCC 11.4-16.2 and Clang 13-23)"
+ },
+ "cpp/thread/barrier/arrive_and_wait": {
+  "revid": 192213,
+  "parentid": 132842,
+  "user": "Nickhuang99",
+  "timestamp": "2026-12-19T05:02:06Z",
+  "comment": "add Example for std::barrier::arrive_and_wait (two threads synchronize phases; verified with GCC 11.4-16.2 and Clang 13-23)"
+ },
+ "cpp/thread/stop_source/request_stop": {
+  "revid": 192214,
+  "parentid": 189494,
+  "user": "Nickhuang99",
+  "timestamp": "2026-12-19T05:02:29Z",
+  "comment": "add Example for std::stop_source::request_stop (verified with GCC 11.4-16.2 and Clang 13-23)"
+ },
+ "cpp/utility/compare/strong_order": {
+  "revid": 192215,
+  "parentid": 150890,
+  "user": "Nickhuang99",
+  "timestamp": "2026-12-19T05:02:43Z",
+  "comment": "add Example for std::strong_order (NaN via compare_strong_order_fallback; verified with GCC 11.4-16.2 and Clang 13-23)"
+ },
+ "cpp/utility/tuple/common_type": {
+  "revid": 151996,
+  "parentid": 141472,
+  "user": "Xmcgcg",
+  "timestamp": "2023-05-22T09:21:20Z",
+  "comment": "Uses tuple-like."
+ },
+ "cpp/utility/expected/bad_expected_access": {
+  "revid": 179914,
+  "parentid": 150644,
+  "user": "Ljestrada",
+  "timestamp": "2025-01-28T20:24:55Z",
+  "comment": "langlinks"
+ }
+}
