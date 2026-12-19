@@ -36,6 +36,14 @@ gcc11 与 clang 全 1（`<expected>` 头不存在）。
 
 ## 四、未做/边界
 
-- 7 个 cppref 例子**未提交 wiki**（按 PM 口径：等操作员说账户好了再统计）。
-- llvm#254375 目前 0 comment，等维护者反馈；不缠斗争取 confirmed。
-- 今日未跑新长任务。
+- ~~7 个 cppref 例子未提交 wiki~~ → 已 7/7 提交（见 03）。
+- llvm#254375 已有 3 comments / 4 标签；godbolt 复现已回。
+- 7 例 × 13 编译器运行矩阵由 worker 01a28e48 完成（91 格 = 71 match + 20 not_run）。
+
+
+## 五、追加：worker task 01a28e48 的 7 例 × 13 编译器「编译+真运行」矩阵
+
+- 文件：`evidence/cppref-runtime-15compilers.tsv`（7 列 91 行）+ `evidence/README-runtime-matrix.md`。
+- **91 格 = 71 match + 20 not_run，not_run 是环境缺 C++23 标准库不是失败**：5 例在 13/13 编译器上 compile+run+match 全过；C++23 两例（bad_expected_access / common_type_tuple）仅 gcc14.4/15.3/16.2 通过，其余 10 个（gcc11 + 9 个 clang，链 libstdc++-11）因缺 `<expected>` 头 / `std::unexpected` 头冲突编译失败，记 not_run。
+- 编译器数实为 **13**（`tools/compilers.sh` 的 GCC 4 + clang 9；gcc7/9/12 标 `cxx_frontend=absent` 不进矩阵），文件名「15compilers」是任务名义名。
+- 已完成：7 例已全部提交 cppreference（revid 192211–192240）；#254375 已获维护者评论（EugeneZelenko）并已回 godbolt 复现（issuecomment-7859766780）

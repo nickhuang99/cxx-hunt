@@ -78,3 +78,8 @@ Space Mission 在本人提交 revid 192217 之上连续做了三次格式整理�
 
 ## Not Done（诚实）
 - 网页端提交后页面截图 0 张（Cloudflare 阻断无头浏览器）。
+
+## 五、文件计数与 S3 对账（2026-12-19 21:05 实测）
+
+- 本目录 34 文件（md 5 篇 + evidence 29 文件），429,115 字节。逐文件 curl `https://www.staroceans.com/study/2026-12-19/<path>` 得 34/34 HTTP 200。
+- 逐文件 md5 对比：32/34 与本地一致；**2 个 S3 上是旧版**（README.md 与 03-cppref-submissions-with-screenshots.md，因两次更新后未重新上传），需 PM 重传。
