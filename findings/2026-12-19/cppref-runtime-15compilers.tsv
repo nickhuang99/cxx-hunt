@@ -1,0 +1,92 @@
+example	expected_output	compiler	compile_rc	run_rc	output_match	note
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	gcc11.4.0	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	gcc11.4.0	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	gcc11.4.0	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	gcc11.4.0	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	gcc11.4.0	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	gcc11.4.0	1	not_run	not_run	compile fail: libstdc++-11 has no <expected> header (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	gcc11.4.0	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	gcc14.4.0	0	0	match(unordered)	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+bad_expected_access_example.cpp	error: file not found\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	gcc14.4.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	gcc15.3.0	0	0	match(unordered)	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+bad_expected_access_example.cpp	error: file not found\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	gcc15.3.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	gcc16.2.0	0	0	match(unordered)	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+bad_expected_access_example.cpp	error: file not found\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	gcc16.2.0	0	0	match	run needs LD_LIBRARY_PATH to that gcc lib64 (GLIBCXX_3.4.32)
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang13.0.1	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang13.0.1	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang13.0.1	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang13.0.1	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang13.0.1	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang13.0.1	1	not_run	not_run	compile fail: libstdc++-11 lacks <expected> (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang13.0.1	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang14.0.6	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang14.0.6	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang14.0.6	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang14.0.6	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang14.0.6	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang14.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks <expected> (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang14.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang15.0.7	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang15.0.7	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang15.0.7	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang15.0.7	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang15.0.7	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang15.0.7	1	not_run	not_run	compile fail: libstdc++-11 lacks <expected> (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang15.0.7	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang16.0.6	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang16.0.6	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang16.0.6	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang16.0.6	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang16.0.6	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang16.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks <expected> (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang16.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang17.0.6	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang17.0.6	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang17.0.6	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang17.0.6	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang17.0.6	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang17.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks <expected> (stdlib not implemented)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang17.0.6	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang20.1.8	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang20.1.8	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang20.1.8	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang20.1.8	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang20.1.8	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang20.1.8	1	not_run	not_run	compile fail: clang + libstdc++-11 header conflict on std::unexpected (no C++23 <expected> in libstdc++-11)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang20.1.8	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang21.1.8	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang21.1.8	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang21.1.8	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang21.1.8	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang21.1.8	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang21.1.8	1	not_run	not_run	compile fail: clang + libstdc++-11 header conflict on std::unexpected (no C++23 <expected> in libstdc++-11)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang21.1.8	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang22.1.8	0	0	match	ok
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang22.1.8	0	0	match	ok
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang22.1.8	0	0	match(unordered)	ok
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang22.1.8	0	0	match	ok
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang22.1.8	0	0	match	ok
+bad_expected_access_example.cpp	error: file not found\n	clang22.1.8	1	not_run	not_run	compile fail: clang + libstdc++-11 header conflict on std::unexpected (no C++23 <expected> in libstdc++-11)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang22.1.8	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
+is_swappable_example.cpp	a=2 b=1\nint swappable: true\nNotSwappable swappable: false\n	clang23.1.7	0	0	match	clang-23 path from compilers.sh needs -lstdc++ to link
+stof_example.cpp	3.14159 parsed 7 chars\n25\ninvalid_argument thrown\n	clang23.1.7	0	0	match	clang-23 path from compilers.sh needs -lstdc++ to link
+arrive_and_wait_example.cpp	A finished phase 1\nB finished phase 1\nA starts phase 2\nB starts phase 2\n(order may vary: thread interleaving)	clang23.1.7	0	0	match(unordered)	clang-23 path from compilers.sh needs -lstdc++ to link
+request_stop_example.cpp	stop_requested before: false\nrequest_stop returned: true\nstop_requested after: true\nsecond request_stop returned: false\n	clang23.1.7	0	0	match	clang-23 path from compilers.sh needs -lstdc++ to link
+strong_order_example.cpp	(nan < 1.0) = false\n(nan < 1.0 by fallback) = false  (compare_strong_order_fallback(double) uses operator<)\n(1.0 < 2.0 by fallback) = true\n	clang23.1.7	0	0	match	clang-23 path from compilers.sh needs -lstdc++ to link
+bad_expected_access_example.cpp	error: file not found\n	clang23.1.7	1	not_run	not_run	compile fail: clang + libstdc++-11 header conflict on std::unexpected (no C++23 <expected> in libstdc++-11)
+common_type_tuple_example.cpp	common_type_t<tuple<int,double>, tuple<long,float>> = tuple<long,double>\n	clang23.1.7	1	not_run	not_run	compile fail: libstdc++-11 lacks P2165 tuple common_type specialization
