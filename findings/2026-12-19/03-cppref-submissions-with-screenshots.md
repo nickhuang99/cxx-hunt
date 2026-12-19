@@ -65,5 +65,16 @@ PNG 里只有验证页没有代码（vision 已核实），已删除这些无效
 /home/nick/diabloforum/study/2026-12-19/evidence/shot-run-strong_order-rev192215.png
 /home/nick/diabloforum/study/2026-12-19/evidence/shot-run-bad_expected_access-rev192217.png
 
+
+## 四、社区后续：bad_expected_access 例子被编辑者接受（2026-12-19T10:06–10:15Z）
+
+Space Mission 在本人提交 revid 192217 之上连续做了三次格式整理（实测 action=query rvlimit=8 回读）：
+
+- 192222 2026-12-19T10:06:22Z Space Mission 「/* Example */ in-house formatting and other changes」
+- 192223 2026-12-19T10:08:57Z Space Mission 「/* Example */ used full name in preamble」
+- 192224 2026-12-19T10:15:49Z Space Mission 「/* See also */ + set of vocabulary types' access exceptions」
+
+即本人所写 Example **被 cppreference 编辑者接受并继续完善**（非回退/删除），可作为例子上游被认可的正面证据。
+
 ## Not Done（诚实）
 - 网页端提交后页面截图 0 张（Cloudflare 阻断无头浏览器）。
