@@ -24,3 +24,6 @@
 - https://en.cppreference.com/w/cpp/filesystem/copy_symlink (oldid 192294)
 - https://en.cppreference.com/w/cpp/filesystem/directory_options (oldid 192295)
 - https://en.cppreference.com/w/cpp/iterator/incrementable_traits (oldid 192296)
+
+- `04-cppref-cxx23-example-inout-ptr-t-submitted.md` —— 补 PM 对账未达标子项：C++23 std::inout_ptr_t（oldid 192310）
+- https://en.cppreference.com/w/cpp/memory/inout_ptr_t (oldid 192310)

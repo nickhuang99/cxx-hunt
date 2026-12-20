@@ -1,0 +1,9 @@
+compiler	rc	first_error
+gcc11	1	inout_ptr_example.cpp: In function 'int main()':
+gcc14	0	
+gcc15	0	
+gcc16	0	
+clang13	1	clang-13: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunuse
+clang17	1	clang++: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunused
+clang22	1	clang++: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunused
+clang23	1	clang-23: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunuse
