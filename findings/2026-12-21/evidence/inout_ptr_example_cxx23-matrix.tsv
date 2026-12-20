@@ -1,9 +1,14 @@
-compiler	rc	first_error
-gcc11	1	inout_ptr_example.cpp: In function 'int main()':
-gcc14	0	
-gcc15	0	
-gcc16	0	
-clang13	1	clang-13: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunuse
-clang17	1	clang++: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunused
-clang22	1	clang++: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunused
-clang23	1	clang-23: warning: argument unused during compilation: '-L/usr/lib/gcc/x86_64-linux-gnu/11' [-Wunuse
+family	version	rc	err_count	flags	stdlib_baseline	first_error
+gcc	11.4.0	1	1	-std=c++23 -fsyntax-only	libstdc++-11 (bundled, no inout_ptr)	inout_ptr_example.cpp:27:25: error: 'inout_ptr' is not a member of 'std'
+gcc	14.4.0	0	0	-std=c++23 -fsyntax-only	libstdc++ (bundled)	
+gcc	15.3.0	0	0	-std=c++23 -fsyntax-only	libstdc++ (bundled)	
+gcc	16.2.0	0	0	-std=c++23 -fsyntax-only	libstdc++ (bundled)	
+clang	13.0.1	134	6	-std=c++2b -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	/mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0/bits/iterator_concepts.h:10
+clang	14.0.6	134	6	-std=c++2b -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	/mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0/bits/iterator_concepts.h:10
+clang	15.0.7	1	6	-std=c++2b -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	/mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0/bits/iterator_concepts.h:10
+clang	16.0.6	0	0	-std=c++2b -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	
+clang	17.0.6	0	0	-std=c++23 -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	
+clang	20.1.8	0	0	-std=c++23 -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	
+clang	21.1.8	0	0	-std=c++23 -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	
+clang	22.1.8	0	0	-std=c++23 -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	
+clang	23.1.7	0	0	-std=c++23 -fsyntax-only --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	libstdc++14 via --gcc-toolchain=/mnt/sda1/gccdev/gccs-install/14.4.0	

@@ -25,5 +25,5 @@
 - https://en.cppreference.com/w/cpp/filesystem/directory_options (oldid 192295)
 - https://en.cppreference.com/w/cpp/iterator/incrementable_traits (oldid 192296)
 
-- `04-cppref-cxx23-example-inout-ptr-t-submitted.md` —— 补 PM 对账未达标子项：C++23 std::inout_ptr_t（oldid 192310）
+- `04-cppref-cxx23-example-inout-ptr-t-submitted.md` —— 修订版 v2：补 C++23 std::inout_ptr_t（oldid 192310）；矩阵按「同等标准库基线」重测（Clang 加 `--gcc-toolchain=…/14.4.0`，16/17/20/21/22/23 rc=0；13/14 断言崩溃）
 - https://en.cppreference.com/w/cpp/memory/inout_ptr_t (oldid 192310)
