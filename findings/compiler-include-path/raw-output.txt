@@ -1,0 +1,88 @@
+### gcc16 -v
+Using built-in specs.
+COLLECT_GCC=/mnt/sda1/gccdev/install/bin/g++
+COLLECT_LTO_WRAPPER=/mnt/sda1/gccdev/install/bin/../libexec/gcc/x86_64-pc-linux-gnu/16.2.0/lto-wrapper
+Target: x86_64-pc-linux-gnu
+Configured with: ../gcc-16.2.0/configure --prefix=/home/nick/workspace/gcc16demo/install --enable-languages=c,c++ --disable-multilib --disable-bootstrap --disable-werror
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.2.0 (GCC) 
+### gcc16 -print-search-dirs (install line)
+install: /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/
+### gcc16 -print-sysroot
+(empty)
+### gcc16 -dumpmachine
+x86_64-pc-linux-gnu
+### gcc16 -E -v include list
+#include <...> search starts here:
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/x86_64-pc-linux-gnu
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/backward
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/include
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/include-fixed/x86_64-linux-gnu
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/x86_64-pc-linux-gnu/16.2.0/include-fixed
+ /usr/local/include
+ /mnt/sda1/gccdev/install/bin/../lib/gcc/../../include
+ /usr/include/x86_64-linux-gnu
+ /usr/include
+End of search list.
+### gcc16 -print-prog-name=cc1plus
+/mnt/sda1/gccdev/install/bin/../libexec/gcc/x86_64-pc-linux-gnu/16.2.0/cc1plus
+### -std md5 comparison (c++20 vs c++23)
+72577836aa2874605f2d69f668d6c9c6  -
+72577836aa2874605f2d69f668d6c9c6  -
+### __cplusplus per -std
+c++17 -> 201703L
+c++20 -> 202002L
+c++23 -> 202302L
+### clang17 default -E -v
+#include <...> search starts here:
+ /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12
+ /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/x86_64-linux-gnu/c++/12
+ /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/backward
+ /mnt/sda1/gccdev/clangdev/install/clang-17.0.6/lib/clang/17/include
+ /usr/local/include
+ /usr/include/x86_64-linux-gnu
+ /usr/include
+End of search list.
+### clang17 --gcc-toolchain -E -v
+#include <...> search starts here:
+ /mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0
+ /mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0/x86_64-pc-linux-gnu
+ /mnt/sda1/gccdev/gccs-install/14.4.0/lib/gcc/x86_64-pc-linux-gnu/14.4.0/../../../../include/c++/14.4.0/backward
+ /mnt/sda1/gccdev/clangdev/install/clang-17.0.6/lib/clang/17/include
+### clang17 --gcc-install-dir rc on inout_ptr_example.cpp
+rc=0
+### gcc-12 g++-12 -E -v
+#include <...> search starts here:
+ /usr/include/c++/12
+ /usr/include/x86_64-linux-gnu/c++/12
+ /usr/include/c++/12/backward
+### build-tree xg++ 16.2 -E -v
+#include <...> search starts here:
+ /mnt/sda1/gccdev/build/gcc/include
+ /mnt/sda1/gccdev/build/gcc/include-fixed/x86_64-linux-gnu
+ /mnt/sda1/gccdev/build/gcc/include-fixed
+ /usr/local/include
+ /usr/include/x86_64-linux-gnu
+ /usr/include
+End of search list.
+### build-tree xg++ 16.2 on cstdio
+/home/nick/diabloforum/study/2026-12-21/evidence/inout_ptr_example.cpp:5:10: fatal error: cstdio: No such file or directory
+    5 | #include <cstdio>
+### build-tree xg++ 15.3 -E -v
+#include <...> search starts here:
+ /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/include
+ /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/include-fixed/x86_64-linux-gnu
+ /mnt/sda1/gccdev/gccs-build/15.3.0/gcc/include-fixed
+### install-tree g++ 15.3 -E -v
+#include <...> search starts here:
+ /mnt/sda1/gccdev/gccs-install/15.3.0/lib/gcc/x86_64-pc-linux-gnu/15.3.0/../../../../include/c++/15.3.0
+ /mnt/sda1/gccdev/gccs-install/15.3.0/lib/gcc/x86_64-pc-linux-gnu/15.3.0/../../../../include/c++/15.3.0/x86_64-pc-linux-gnu
+ /mnt/sda1/gccdev/gccs-install/15.3.0/lib/gcc/x86_64-pc-linux-gnu/15.3.0/../../../../include/c++/15.3.0/backward
+### out_ptr.h presence per stdlib dir
+/usr/include/c++/11                                            no
+/usr/include/c++/12                                            no
+/mnt/sda1/gccdev/gccs-install/14.4.0/include/c++/14.4.0        yes
+/mnt/sda1/gccdev/gccs-install/15.3.0/include/c++/15.3.0        yes
+/mnt/sda1/gccdev/install/include/c++/16.2.0                    yes
