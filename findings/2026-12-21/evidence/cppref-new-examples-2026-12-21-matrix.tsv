@@ -1,0 +1,6 @@
+case	std	gcc11	gcc14	gcc15	gcc16	clang13	clang17	clang22	clang23
+atomic_init_example.cpp	c++20	0	0	0	0	0	0	0	0
+atomic_signal_fence_example.cpp	c++20	0	0	0	0	0	0	0	0
+copy_symlink_example.cpp	c++20	0	0	0	0	0	0	0	0
+directory_options_example.cpp	c++20	0	0	0	0	0	0	0	0
+incrementable_traits_example.cpp	c++20	0	0	0	0	0	0	0	0

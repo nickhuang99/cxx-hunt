@@ -1,0 +1,14 @@
+compiler	A	B
+clang1201	1	1
+clang1301	1	0
+clang1406	1	0
+clang1507	1	0
+clang1600	1	0
+clang1701	0	1
+clang1810	0	1
+clang1910	0	0
+clang2010	0	0
+clang2110	0	0
+clang2210	0	0
+clang2310	0	0
+clang30	1	1
