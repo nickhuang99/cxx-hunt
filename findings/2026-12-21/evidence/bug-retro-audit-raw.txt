@@ -1,0 +1,66 @@
+# bug-retro-audit raw outputs (2026-12-21, HP, LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64)
+
+## compiler versions
+g++ (GCC) 16.2.0
+clang version 13.0.1 (/mnt/sda1/gccdev/clangdev/src/llvm-toolchain-13_13.0.1/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)
+clang version 17.0.6 (/mnt/sda1/gccdev/clangdev/src/llvm-project-17.0.6.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)
+clang version 22.1.8
+clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e)
+
+## issue 139387 reproducer A (clang13 crash): r139387A.cpp
+clang13 rc=139 | clang-13: error: clang frontend command failed with exit code 139 (use -v to see invocation)
+clang17 rc=1 | error: no function template matches function template specialization 'f'
+clang22 rc=1 | clang++: error: clang frontend command failed with exit code 134 (use -v to see invocation)
+clang23 rc=1 | r139387A.cpp:1:4: error: no function template matches function template specialization 'f'
+gcc16 rc=1 | r139387A.cpp:2:17: error: template-id 'f<<lambda()> >' for 'void f(<lambda()>)' does not match any template declaration
+gcc11 rc=1 | r139387A.cpp:2:17: error: template-id 'f<<lambda()> >' for 'void f(<lambda()>)' does not match any template declaration
+
+## issue 123414 reproducer: r123414.cpp (is_same_v for alias-template lambda)
+clang13 rc=1 | r123414.cpp:3:1: error: static_assert failed due to requirement 'std::is_same_v<(lambda at r123414.cpp:2:37), (lambda at r123414.cpp:2:37)>'
+clang17 rc=1 | r123414.cpp:3:15: error: static assertion failed due to requirement 'std::is_same_v<(lambda at r123414.cpp:2:37), (lambda at r123414.cpp:2:3
+clang22 rc=1 | r123414.cpp:3:15: error: static assertion failed due to requirement 'std::is_same_v<(lambda at r123414.cpp:2:37), (lambda at r123414.cpp:2:3
+clang23 rc=1 | r123414.cpp:3:15: error: static assertion failed due to requirement 'std::is_same_v<(lambda at r123414.cpp:2:37), (lambda at r123414.cpp:2:3
+gcc16 rc=0 | 
+gcc11 rc=0 | 
+
+## GCC Bugzilla 102624 reproducer: cases/orig/p102624.C
+cc1plus = /mnt/sda1/gccdev/install/bin/../libexec/gcc/x86_64-pc-linux-gnu/16.2.0/cc1plus
+gcc16 cc1plus -quiet  rc=0 (ICE suppressed)
+gcc16 cc1plus no-quiet rc=4 | /home/nick/work/cxx-hunt/cases/orig/p102624.C:1:25: internal compiler error: Segmentation fault
+gcc16 g++ driver       rc=0 (driver adds -quiet)
+gcc17-trunk cc1plus no-quiet rc=4 | /home/nick/work/cxx-hunt/cases/orig/p102624.C:1:25: internal compiler error: Segmentation fault
+
+## GCC Bugzilla 128612 reproducer: r128612.cpp
+gcc16 rc=1 | r128612.cpp:3:37: error: invalid use of 'auto'
+gcc11 rc=1 | r128612.cpp:7:33: error: 'fn' is not a member of 'type<int>'
+clang17 rc=0 | 
+clang23 rc=0 | 
+
+## GCC Bugzilla 87841 exact reproducer from comment 0: r87841_exact.cpp
+gcc16 rc=1 | r87841_exact.cpp:12:42: error: no declaration matches 'void A<T>::g()' [-Wtemplate-body]
+gcc11 rc=1 | r87841_exact.cpp:12:42: error: no declaration matches 'void A<T>::g()'
+clang17 rc=0 | 
+clang23 rc=0 | 
+
+## LLVM 253589 reproducer: repr253589.cpp (constexpr structured binding -c)
+bash: line 41: 783775 Aborted                 (core dumped) $p -std=c++26 -c repr253589.cpp -o /dev/null > /dev/null 2> /tmp/e.txt
+clang23 rc=134 | clang-23: /mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang/lib/CodeGen/CGExpr.cpp:3715: LValue clang::CodeGen::CodeGenFunction::EmitDeclRefLValue(con
+clang22 rc=1 | clang++: /mnt/sda2/clangdev/src/llvm-project-llvmorg-22.1.8/clang/lib/CodeGen/CGExpr.cpp:3509: clang::CodeGen::LValue clang::CodeGen::CodeGenFunction::EmitDeclR
+gcc16 rc=0 | 
+gcc11 rc=1 | g++-11: error: unrecognized command-line option '-std=c++26'; did you mean '-std=c++20'?
+
+## LLVM 254375 reproducers c1/d1
+-- c254375.cpp
+clang13 rc=1 | c254375.cpp:1:56: error: variable 'x' cannot be implicitly captured in a lambda with no capture-default specified
+clang17 rc=0 | 
+clang22 rc=0 | 
+clang23 rc=0 | 
+gcc16 rc=1 | c254375.cpp:1:57: error: use of parameter outside function body before ';' token
+gcc11 rc=1 | c254375.cpp:1:57: error: use of parameter outside function body before ';' token
+-- d254375.cpp
+clang13 rc=0 | 
+clang17 rc=1 | d254375.cpp:1:39: error: variable 'x' cannot be implicitly captured in a lambda with no capture-default specified
+clang22 rc=0 | 
+clang23 rc=0 | 
+gcc16 rc=1 | d254375.cpp:1:40: error: use of parameter outside function body before ';' token
+gcc11 rc=1 | d254375.cpp:1:40: error: use of parameter outside function body before ';' token
