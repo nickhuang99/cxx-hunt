@@ -6,7 +6,7 @@
 ## 一、提交（不变）
 - 页面：**cpp/memory/inout_ptr_t**（C++23，`<memory>`，P1132R8）
 - 提交前 `?action=raw` 实测 live 只有 `{{example}}` 空占位（oldid 184493，5,137 B）
-- 提交成功 **revid 192310**（2026-12-20T07:51:25Z，user=Nickhuang99，回读 `|code=`/`|output=` 非空）
+- 提交成功 **revid 192310**（2026-12-20T07:51:25Z，提交账号=操作员账号，回读 `|code=`/`|output=` 非空）
 - URL https://en.cppreference.com/w/cpp/memory/inout_ptr_t (oldid 192310)
 
 ## 二、纠正 v1 的结论口径（重要）
