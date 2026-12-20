@@ -140,3 +140,13 @@
   （filters.execute=true）拿回执行输出；「Share」走 `/api/shortener`。研究社区里写得好的可运行例子的
   写法约定（`compiler=` 提示、`|p=true` Possible output、stdlib/标准档位选择）→ 用到我们后续提交里。
   机制已记 study/2026-12-18/09-todo-and-godbolt-run-mechanism.md。
+
+## 长期行为准则（操作员 2026-12-21 指示，源于 inout_ptr 误判）
+
+报任何 bug / 上游评论 / 矩阵结论前，必走 5 条硬自检并在报告留痕：
+1. 先问「这么成熟的编译器/库真会有这么明显的 bug 吗？」——先反思自己哪里搞错
+2. 贴环境基线（-v / --version / -E -v 的 include 首条 / --gcc-toolchain / LD_LIBRARY_PATH）
+3. 反例检索（upstream / Bugzilla / 官方文档 / godbolt）
+4. 最小复现 + 别人可照跑的命令
+5. 明确区分「实测」与「推断」
+详见 findings/lessons-compiler-bug-judgement.md；记忆 id=26253。
