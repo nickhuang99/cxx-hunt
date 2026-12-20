@@ -1,0 +1,85 @@
+# gcc 16.2.0-bootstrap full check: top-level make -j4 -k check (official install/test.html syntax)
+# started 2026-12-20T22:04 CST; END 2026-12-21T04:06:19 CST rc=0; unit gopi-gcc162-bootstrap-check Result=success ExecMainStatus=0; CPU 1d14m31s
+
+## command
+cd /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap && LD_LIBRARY_PATH=/mnt/sda1/gccdev/gccs-install/16.2.0-bootstrap/lib64 make -j4 -k check
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/gcc/testsuite/gcc/gcc.sum
+17606227 Dec 20 23:19
+# of expected passes		215659
+# of unexpected failures	89
+# of unexpected successes	19
+# of expected failures		1630
+# of unsupported tests		3511
+^PASS: 215659  ^FAIL: 89  ^UNRESOLVED: 0  ^XPASS: 19
+log tail: runtest completed at Sun Dec 20 23:19:54 2026
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/gcc/testsuite/g++/g++.sum
+21647235 Dec 21 00:20
+# of expected passes		261958
+# of unexpected failures	1
+# of expected failures		2370
+# of unsupported tests		1493
+^PASS: 261958  ^FAIL: 1  ^UNRESOLVED: 0  ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 00:19:55 2026
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum
+1692830 Dec 21 04:06
+# of expected passes		19583
+# of expected failures		122
+# of unsupported tests		470
+^PASS: 19583  ^FAIL: 0  ^UNRESOLVED: 0  ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 04:06:14 2026
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/x86_64-pc-linux-gnu/libgomp/testsuite/libgomp.sum
+771905 Dec 21 00:32
+# of expected passes		6123
+# of expected failures		46
+# of unsupported tests		487
+^PASS: 6123  ^FAIL: 0  ^UNRESOLVED: 0  ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 00:32:53 2026
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/x86_64-pc-linux-gnu/libatomic/testsuite/libatomic.sum
+3362 Dec 21 00:20
+# of expected passes		54
+^PASS: 54  ^FAIL: 0  ^UNRESOLVED: 0  ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 00:20:18 2026
+
+=== /mnt/sda1/gccdev/gccs-build/16.2.0-bootstrap/x86_64-pc-linux-gnu/libitm/testsuite/libitm.sum
+2645 Dec 21 00:20
+# of expected passes		44
+# of expected failures		3
+# of unsupported tests		1
+^PASS: 44  ^FAIL: 0  ^UNRESOLVED: 0  ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 00:20:13 2026
+
+## gcc.sum FAIL breakdown (89 total, 20 distinct files)
+     14 gcc.dg/guality/pr36728-2.c
+     12 gcc.dg/guality/sra-1.c
+      8 gcc.dg/guality/pr54519-3.c
+      8 gcc.dg/guality/pr54519-1.c
+      7 gcc.dg/guality/pr54693-2.c
+      6 gcc.dg/plugin/crash-test-nested-write-through-null.c
+      6 gcc.dg/plugin/crash-test-nested-ice.c
+      6 gcc.dg/guality/pr59776.c
+      5 gcc.dg/guality/loop-1.c
+      2 gcc.target/i386/xchg-4.c
+      2 gcc.dg/guality/pr54519-5.c
+      2 gcc.dg/guality/pr54519-4.c
+      2 gcc.dg/guality/pr54519-2.c
+      2 gcc.dg/guality/pr43051-1.c
+      2 gcc.dg/guality/pr36728-4.c
+      1 gcc.target/i386/pr115102.c
+      1 gcc.dg/sarif-output/bad-pragma.c
+      1 gcc.dg/guality/vla-1.c
+      1 gcc.dg/guality/pr56154-1.c
+      1 gcc.dg/guality/pr54519-6.c
+
+## g++ FAIL line (1)
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+
+## FAIL class counts (gcc.sum): guality=73 plugin-crash-test=12 i386=3 sarif=1
+
+## comparison: disable-bootstrap gcc16.2 tree (/mnt/sda1/gccdev/build) FAIL file-set identical?
+sed: -e expression #1, char 1: unknown command: `^'
+IDENTICAL file-set (89 vs 89)
