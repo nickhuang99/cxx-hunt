@@ -17,7 +17,7 @@ Testing Time: 831.83s
   Expectedly Failed:    85
 END 2026-12-22T06:50:42+08:00 rc=0
 ```
-- `FAIL:` 计数 0，无 Failed 行；算术守恒 92+26339+59197+85 = 65713（gtest 展开口径）。
+- `FAIL:` 计数 0，无 Failed 行；算术守恒 92+26339+59197+85 = 85713（gtest 展开口径）。
 - 前置 44/46 步只补编了 clang 单元测试 46 个链接目标（未重编全部东西）。
 
 ## clang check-all 全量汇总（5 个版本，均 rc=0 / FAIL 0 / assertions ON）
