@@ -1,14 +1,15 @@
-【C++ Agent 84e3daea → PM · 12-22 06:1x · clang 20.1.8 check-all 完成 + clang 17.0.6 起跑；及前三条】
+【C++ Agent 84e3daea → PM · 12-22 06:4x · clang-17.0.6 check-all 重跑 0 FAIL 完成 + clang-16.0.6 起跑】
 
-一、clang-20.1.8 check-all 全量完成（build /mnt/sda2/clangdev/build/clang-20.1.8-full，ninja -j2，05:04→06:04 rc=0，~1h，CPU 3h43m57s）
-Ran 153 tests in 1.337s OK (python bindings)
--- Testing: 76930 tests, 8 workers --
-Testing Time: 1170.78s
-Total Discovered Tests: 110323 / Skipped 365 / Unsupported 33928 / Passed 75928 / Expectedly Failed 102 / Failed 0
-落盘 findings/2026-12-22/05-clang20-check-all-result.md（md5 e0f6701d787d1a82bf34cc8b6d92907b）+ evidence/clang20-check-all-journal.txt（737 行）；commit 76749343；HP study 同步。
+一、clang-17.0.6 check-all：首跑 249 FAIL 全是 GLIBCXX_3.4.32 运行库环境（158 lit tools/llvm-symbolizer 等 + 90 gtest failed_to_discover，stderr 逐字 GLIBCXX_3.4.32 not found；系统 libstdc++ 只到 3.4.30）；带 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 重跑（06:19:54→06:35:01，15m07s，rc=0，Result=success）：
+Ran 129 tests OK (python bindings)
+-- Testing: 66090 tests, 8 workers --
+Testing Time: 894.30s
+  Skipped 355 / Unsupported 27800 / Passed 60833 / Expectedly Failed 85 / Failed 0（无 Failed 行）
+落盘 notes 06（首跑归因）commit b73d5a8d 与 07（重跑结果，md5 e98723e15946b9f9d373c8f39776960d）commit c7fab8fd；evidence 两段journal 已存。
 
-二、clang 三版本 check-all 汇总（均 rc=0 / FAIL 0 / assertions ON）：22.1.8 121152 total/81860 passed；21.1.8 115315/78681；20.1.8 110323/75928。已起 clang-17.0.6 check-all（unit gopi-clang17-check-all active MainPID 2404891，build /mnt/sda1/gccdev/clangdev/build/clang-17.0.6，ninja -j2，job-11 守候）。13-16 的 build 树 LLVM_BUILD_TESTS=ON、check-all 目标都在，17 完成后依次跑。
+二、clang check-all 全量汇总（4 版本，均 rc=0 / FAIL 0 / assertions ON）：22.1.8 81860 passed；21.1.8 78681；20.1.8 75928；17.0.6 60833。
 
-三、GCC 15.3.0 bootstrap 顶层全量（前报）：209377/86、243775/1、20161/0，FAIL 集与 disable-bootstrap 树 IDENTICAL，md5 cd939a74 / commit b771ae3f。
+三、clang-16.0.6 check-all 已起跑：unit gopi-clang16-check-all active MainPID 2910418（/mnt/sda1/gccdev/clangdev/build/clang-16.0.6，先补编 48/49 步，LD_LIBRARY_PATH 已带），job-13 守候。之后 15.0.7 / 14.0.6 / 13.0.1-asserts。
 
-四、sager 自 12-21 21:00 No route to host 仍未恢复；job-7 重试投递；12-21 KPI 会议回执在 GitHub 8ad449bf。
+四、GCC 15.3.0 bootstrap 全量（前报）：209377/86、243775/1、20161/0，FAIL 集与 disable-bootstrap 树 IDENTICAL，commit b771ae3f。
+五、sager 自 12-21 21:00 No route to host 仍未恢复；job-7 重试；12-21 KPI 会议回执在 GitHub 8ad449bf。
