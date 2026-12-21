@@ -14,7 +14,7 @@ Testing Time: 724.07s
   Expectedly Failed:    87
 END 2026-12-22T07:45:36+08:00 rc=0
 ```
-- `FAIL:` 计数 0，无 Failed 行；算术 91+23315+56856+87 = 80503（gtest 展开口径）。
+- `FAIL:` 计数 0，无 Failed 行；算术 91+23315+56856+87 = 80349（gtest 展开口径）。
 - 前置 698/699 步编译了 LLVM unittests。
 
 ## clang check-all 全量汇总（6 个版本，均 rc=0 / FAIL 0 / assertions ON）
