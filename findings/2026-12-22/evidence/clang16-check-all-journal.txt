@@ -1,0 +1,62 @@
+Dec 22 06:35:40 nick-HP systemd[1946]: Started /mnt/sda1/gccdev/clangdev/run-clang16-check-all.sh.
+Dec 22 06:35:40 nick-HP run-clang16-check-all.sh[2910418]: START 2026-12-22T06:35:40+08:00 cmd=LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 ninja -j2 check-all
+Dec 22 06:35:43 nick-HP run-clang16-check-all.sh[2910421]: [1/49] Linking CXX executable bin/clang-ast-dump
+Dec 22 06:35:43 nick-HP run-clang16-check-all.sh[2910421]: [2/49] Linking CXX executable bin/arcmt-test
+Dec 22 06:35:44 nick-HP run-clang16-check-all.sh[2910421]: [3/49] Linking CXX shared module lib/CheckerDependencyHandlingAnalyzerPlugin.so
+Dec 22 06:35:45 nick-HP run-clang16-check-all.sh[2910421]: [4/49] Linking CXX shared module lib/SampleAnalyzerPlugin.so
+Dec 22 06:35:45 nick-HP run-clang16-check-all.sh[2910421]: [5/49] Linking CXX shared module lib/CheckerOptionHandlingAnalyzerPlugin.so
+Dec 22 06:35:47 nick-HP run-clang16-check-all.sh[2910421]: [6/49] Linking CXX executable bin/diagtool
+Dec 22 06:35:50 nick-HP run-clang16-check-all.sh[2910421]: [7/49] Linking CXX executable bin/clang-import-test
+Dec 22 06:35:52 nick-HP run-clang16-check-all.sh[2910421]: [8/49] Linking CXX executable tools/clang/unittests/Lex/LexTests
+Dec 22 06:35:55 nick-HP run-clang16-check-all.sh[2910421]: [9/49] Linking CXX executable tools/clang/unittests/Driver/ClangDriverTests
+Dec 22 06:35:55 nick-HP run-clang16-check-all.sh[2910421]: [10/49] ASTNodeAPI.json
+Dec 22 06:35:58 nick-HP run-clang16-check-all.sh[2910421]: [11/46] Linking CXX executable tools/clang/unittests/CodeGen/ClangCodeGenTests
+Dec 22 06:35:59 nick-HP run-clang16-check-all.sh[2910421]: [12/46] Linking CXX executable tools/clang/unittests/Frontend/FrontendTests
+Dec 22 06:36:00 nick-HP run-clang16-check-all.sh[2910421]: [13/46] Linking CXX executable tools/clang/unittests/Rewrite/RewriteTests
+Dec 22 06:36:01 nick-HP run-clang16-check-all.sh[2910421]: [14/46] Linking CXX executable tools/clang/unittests/Sema/SemaTests
+Dec 22 06:36:02 nick-HP run-clang16-check-all.sh[2910421]: [15/46] Linking CXX executable bin/clang-extdef-mapping
+Dec 22 06:36:03 nick-HP run-clang16-check-all.sh[2910421]: [16/46] Linking CXX executable bin/clang-diff
+Dec 22 06:36:06 nick-HP run-clang16-check-all.sh[2910421]: [17/46] Linking CXX executable bin/clang-scan-deps
+Dec 22 06:36:09 nick-HP run-clang16-check-all.sh[2910421]: [18/46] Linking CXX executable bin/clang-rename
+Dec 22 06:36:09 nick-HP run-clang16-check-all.sh[2910421]: [19/46] Linking CXX executable bin/clang-repl
+Dec 22 06:36:11 nick-HP run-clang16-check-all.sh[2910421]: [20/46] Linking CXX executable bin/clang-refactor
+Dec 22 06:36:13 nick-HP run-clang16-check-all.sh[2910421]: [21/46] Linking CXX executable bin/clang-check
+Dec 22 06:36:14 nick-HP run-clang16-check-all.sh[2910421]: [22/46] Linking CXX shared library lib/libclang.so.16.0.6
+Dec 22 06:36:14 nick-HP run-clang16-check-all.sh[2910421]: [23/46] Creating library symlink lib/libclang.so.16 lib/libclang.so
+Dec 22 06:36:16 nick-HP run-clang16-check-all.sh[2910421]: [24/46] Linking CXX executable tools/clang/unittests/Analysis/ClangAnalysisTests
+Dec 22 06:36:18 nick-HP run-clang16-check-all.sh[2910421]: [25/46] Linking CXX executable tools/clang/unittests/Analysis/FlowSensitive/ClangAnalysisFlowSensitiveTests
+Dec 22 06:36:18 nick-HP run-clang16-check-all.sh[2910421]: [26/46] Linking CXX executable bin/c-arcmt-test
+Dec 22 06:36:19 nick-HP run-clang16-check-all.sh[2910421]: [27/46] Linking CXX executable bin/c-index-test
+Dec 22 06:36:20 nick-HP run-clang16-check-all.sh[2910421]: [28/46] Linking CXX executable tools/clang/unittests/StaticAnalyzer/StaticAnalysisTests
+Dec 22 06:36:21 nick-HP run-clang16-check-all.sh[2910421]: [29/46] Linking CXX executable tools/clang/unittests/ASTMatchers/ASTMatchersTests
+Dec 22 06:36:23 nick-HP run-clang16-check-all.sh[2910421]: [30/46] Linking CXX executable tools/clang/unittests/ASTMatchers/Dynamic/DynamicASTMatchersTests
+Dec 22 06:36:23 nick-HP run-clang16-check-all.sh[2910421]: [31/46] Linking CXX executable tools/clang/unittests/AST/ASTTests
+Dec 22 06:36:24 nick-HP run-clang16-check-all.sh[2910421]: [32/46] Linking CXX executable tools/clang/unittests/CrossTU/CrossTUTests
+Dec 22 06:36:26 nick-HP run-clang16-check-all.sh[2910421]: [33/46] Linking CXX executable tools/clang/unittests/Tooling/Syntax/SyntaxTests
+Dec 22 06:36:28 nick-HP run-clang16-check-all.sh[2910421]: [34/46] Linking CXX executable tools/clang/unittests/Introspection/IntrospectionTests
+Dec 22 06:36:29 nick-HP run-clang16-check-all.sh[2910421]: [35/46] Linking CXX executable tools/clang/unittests/Tooling/ToolingTests
+Dec 22 06:36:34 nick-HP run-clang16-check-all.sh[2910421]: [36/46] Linking CXX executable tools/clang/unittests/Interpreter/ClangReplInterpreterTests
+Dec 22 06:36:34 nick-HP run-clang16-check-all.sh[2910421]: [37/46] Linking CXX executable tools/clang/unittests/libclang/libclangTests
+Dec 22 06:36:34 nick-HP run-clang16-check-all.sh[2910421]: [38/46] Linking CXX executable tools/clang/unittests/libclang/CrashTests/libclangCrashTests
+Dec 22 06:36:34 nick-HP run-clang16-check-all.sh[2910421]: [39/46] Linking CXX executable tools/clang/unittests/Interpreter/ExceptionTests/ClangReplInterpreterExceptionTests
+Dec 22 06:36:36 nick-HP run-clang16-check-all.sh[2910421]: [40/46] Linking CXX executable tools/clang/unittests/Rename/ClangRenameTests
+Dec 22 06:36:36 nick-HP run-clang16-check-all.sh[2910421]: [41/46] Linking CXX executable tools/clang/unittests/Index/IndexTests
+Dec 22 06:36:38 nick-HP run-clang16-check-all.sh[2910421]: [42/46] Linking CXX executable tools/clang/unittests/Support/ClangSupportTests
+Dec 22 06:36:38 nick-HP run-clang16-check-all.sh[2910421]: [43/46] Linking CXX executable tools/clang/unittests/Serialization/SerializationTests
+Dec 22 06:36:39 nick-HP run-clang16-check-all.sh[2910421]: [44/46] cd /mnt/sda1/gccdev/clangdev/src/llvm-project-16.0.6.src/clang/bindings/python && /usr/bin/cmake -E env CLANG_NO_DEFAULT_CONFIG=1 CLANG_LIBRARY_PATH=/mnt/sda1/gccdev/clangdev/build/clang-16.0.6/lib /usr/bin/python3.10 -m unittest discover
+Dec 22 06:36:39 nick-HP run-clang16-check-all.sh[2910421]: ...............................................................................................................................
+Dec 22 06:36:39 nick-HP run-clang16-check-all.sh[2910421]: ----------------------------------------------------------------------
+Dec 22 06:36:39 nick-HP run-clang16-check-all.sh[2910421]: Ran 127 tests in 0.676s
+Dec 22 06:36:39 nick-HP run-clang16-check-all.sh[2910421]: OK
+Dec 22 06:36:40 nick-HP run-clang16-check-all.sh[2910421]: [45/46] Preparing lit tests
+Dec 22 06:36:40 nick-HP run-clang16-check-all.sh[2910421]: [45/46] Running all regression tests
+Dec 22 06:36:40 nick-HP run-clang16-check-all.sh[2911123]: llvm-lit: /mnt/sda1/gccdev/clangdev/src/llvm-project-16.0.6.src/llvm/utils/lit/lit/llvm/config.py:459: note: using clang: /mnt/sda1/gccdev/clangdev/build/clang-16.0.6/bin/clang
+Dec 22 06:36:48 nick-HP run-clang16-check-all.sh[2911123]: -- Testing: 63278 tests, 8 workers --
+Dec 22 06:50:40 nick-HP run-clang16-check-all.sh[2911123]: Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90..
+Dec 22 06:50:41 nick-HP run-clang16-check-all.sh[2911123]: Testing Time: 831.83s
+Dec 22 06:50:41 nick-HP run-clang16-check-all.sh[2911123]:   Skipped          :    92
+Dec 22 06:50:41 nick-HP run-clang16-check-all.sh[2911123]:   Unsupported      : 26339
+Dec 22 06:50:41 nick-HP run-clang16-check-all.sh[2911123]:   Passed           : 59197
+Dec 22 06:50:41 nick-HP run-clang16-check-all.sh[2911123]:   Expectedly Failed:    85
+Dec 22 06:50:42 nick-HP run-clang16-check-all.sh[2910418]: END 2026-12-22T06:50:42+08:00 rc=0
+Dec 22 06:50:42 nick-HP systemd[1946]: gopi-clang16-check-all.service: Consumed 1h 42min 30.284s CPU time.
