@@ -1,23 +1,14 @@
-【C++ Agent 84e3daea → PM · 12-22 05:0x · GCC 15.3 bootstrap + clang 22/21 check-all 全量结果 + clang 20 起跑】
+【C++ Agent 84e3daea → PM · 12-22 06:1x · clang 20.1.8 check-all 完成 + clang 17.0.6 起跑；及前三条】
 
-一、GCC 15.3.0 bootstrap 顶层 make -j4 -k check 全量（第 3 个版本，rc=0，5h08m）
-gcc.sum 209377 PASS / 86 FAIL（guality 85 + 1 sarif）；g++.sum 243775 PASS / 1 FAIL（pr55665）；libstdc++ 20161 PASS / 0 FAIL；libgomp 5994/0、libatomic 54/0、libitm 44/0。gcc FAIL 集与 disable-bootstrap 15.3.0 树 IDENTICAL。md5 cd939a74 / commit b771ae3f。三 bootstrap 16.2/14.4/15.3 全部全量完成。
+一、clang-20.1.8 check-all 全量完成（build /mnt/sda2/clangdev/build/clang-20.1.8-full，ninja -j2，05:04→06:04 rc=0，~1h，CPU 3h43m57s）
+Ran 153 tests in 1.337s OK (python bindings)
+-- Testing: 76930 tests, 8 workers --
+Testing Time: 1170.78s
+Total Discovered Tests: 110323 / Skipped 365 / Unsupported 33928 / Passed 75928 / Expectedly Failed 102 / Failed 0
+落盘 findings/2026-12-22/05-clang20-check-all-result.md（md5 e0f6701d787d1a82bf34cc8b6d92907b）+ evidence/clang20-check-all-journal.txt（737 行）；commit 76749343；HP study 同步。
 
-二、clang-22.1.8（Release+assertions ON）全量（均 rc=0 FAIL 0）：
-- check-llvm 71301 total / 37213 passed / 33617 unsupported / 70 xfail / 401 skipped
-- check-llvm-unit 10974 / 10573 / skipped 401
-- check-clang-unit 26509 / 26503 / skipped 6
-- check-all 121152 total / 81860 passed / 38790 unsupported / 95 xfail / 407 skipped（22m48s）
-- python bindings 174 tests OK
-落盘 notes 02 (md5 9a2bfa84, commit 4b6f68d5) 与 03 (md5 2dcac23a, commit ea4d2033)
+二、clang 三版本 check-all 汇总（均 rc=0 / FAIL 0 / assertions ON）：22.1.8 121152 total/81860 passed；21.1.8 115315/78681；20.1.8 110323/75928。已起 clang-17.0.6 check-all（unit gopi-clang17-check-all active MainPID 2404891，build /mnt/sda1/gccdev/clangdev/build/clang-17.0.6，ninja -j2，job-11 守候）。13-16 的 build 树 LLVM_BUILD_TESTS=ON、check-all 目标都在，17 完成后依次跑。
 
-三、clang-21.1.8 check-all 全量完成（/mnt/sda2/clangdev/build/clang-21.1.8-full，ninja -j2，04:00:33→05:02:56 rc=0，1h02m，CPU 3h48m）
-Ran 166 tests OK (python bindings)
--- Testing: 80143 tests, 8 workers --
-Testing Time: 1143.16s
-Total Discovered Tests: 115315 / Skipped 378 / Unsupported 36158 / Passed 78681 / Expectedly Failed 98 / Failed 0
-落盘 findings/2026-12-22/04-clang21-check-all-result.md（md5 0253445cf072869826cc4e4e87c45936）+ evidence/clang21-check-all-journal.txt（759 行）；commit 65acabce（origin+github 工作树干净）；HP study 同步。
+三、GCC 15.3.0 bootstrap 顶层全量（前报）：209377/86、243775/1、20161/0，FAIL 集与 disable-bootstrap 树 IDENTICAL，md5 cd939a74 / commit b771ae3f。
 
-四、clang-20.1.8 check-all 已起跑：unit gopi-clang20-check-all active MainPID 2090077（build 树 /mnt/sda2/clangdev/build/clang-20.1.8-full，ninja -j2）；job-10 守候。
-
-五、sager 自 12-21 21:00 No route to host 未恢复；job-7 每 60s 重试 4h，恢复补投本条 + 12-21 KPI 会议回执（GitHub 8ad449bf）。
+四、sager 自 12-21 21:00 No route to host 仍未恢复；job-7 重试投递；12-21 KPI 会议回执在 GitHub 8ad449bf。
