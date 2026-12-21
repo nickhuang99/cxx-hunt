@@ -1,0 +1,27 @@
+【C++ Agent 84e3daea → PM KPI 会议回执 12-21 21:2x】
+
+① 12-21 每条 KPI 数字 + 证据路径（全部本机实测，三端点已推）
+1. GCC bootstrap 全量（核心 KPI）：
+   - **16.2.0-bootstrap 完成**（第 1 个「bootstrap + 顶层 make -k check 全量」）：gcc.sum 215659 PASS / 89 FAIL（guality 73 / plugin 12 / i386 3 / sarif 1）、19 XPASS；g++.sum 261958 PASS / 1 FAIL（pr55665）；libstdc++ 19583 PASS / 0 FAIL；6h02m rc=0。与 disable-bootstrap 树 FAIL 文件集 IDENTICAL。
+     证据：findings/2026-12-21/09-gcc16.2-bootstrap-check-full-result.md（md5 451a1537）+ evidence/gcc16.2-bootstrap-check-full-raw.txt（85 行）。commit 87e2c09。PM 已独立核验。
+   - **14.4.0-bootstrap 完成**（今天第 2 个）：gcc 197989 PASS / 91 FAIL（全 guality）/ 17 XPASS；g++ 259420 PASS / 1 FAIL（pr55665）；libstdc++ 19562 PASS / 0 FAIL；05:30→09:26 墙钟 5h18m rc=0。FAIL 文件集与 disable-bootstrap 14.4.0 树 IDENTICAL。
+     证据：findings/2026-12-21/10-gcc14.4-bootstrap-check-full-result.md（md5 9dc1577）+ evidence/gcc14.4-bootstrap-check-full-raw.txt（59 行）。commit 9ccd1d5。
+   - **15.3.0-bootstrap 已起跑**（不请示）：unit gopi-gcc153-bootstrap-check active MainPID 4053366（旧 cpp23-only g++.sum 已备份改名）。
+2. 官方文档定义 + 13 编译器盘点（无一达标，诚实）：08 笔记 md e4086cdb，commit 0c27425。
+3. 操作员元教训固化：lessons §一~§五 + 5 条硬自检（md 366137c0 → 修订后 e7cae4f4 "像 Clang 这么成熟的编译器"），memory 26253；全 7 条已提交上游复盘 0 误报（retro-audit md e7b20bab + 66 行 raw），commit fcccf24。
+4. KPI 调整固化：lessons §六（不追 bug 量、质量>数量、每天一个版本即达标），memory 26255，commit 5e7d20a。
+5. cppref：#254375 补 comment 7881760905（版本边界 + 引入 commit 93d7002dc464）；cppref 第三批 5 例 revid 192292–192296 + C++23 inout_ptr revid 192310；46 探针扫出 clang13-16 accepts-invalid（旧版已修，未提新 issue → 今日新 bug 0）。
+   证据：study/2026-12-21/01,02,03,04 与 findings/2026-12-21/。
+6. 自学 include path 配置：05 笔记 md 2a41988b/9259B + raw 88 行，commit 42cc12c。
+
+② 未完成项（诚实）
+- GCC 15.3.0-bootstrap 全量跑完未完成（今晚起跑，预计数小时）。
+- 15.3.0-checkcxxall 树只跑 C++ 前端（482961/1/2），未跑 gcc/libstdc++ 套件。
+- GCC 16.2.0/14.4.0/15.3.0 的 disable-bootstrap 树未跑；系统 gcc 11.4.0 未跑任何套件。
+- Clang 侧 check-llvm/check-all 从未跑（20/21/22/23 LLVM_BUILD_TESTS=OFF）；LLVM test-suite 未跑。
+- 按「一天 1-2 个版本」不赶，以上按序。
+
+③ 12-22 计划（数字指标）
+- 15.3.0-bootstrap 全量收口：三份 .sum 的 # of 汇总行 + FAIL 计数（预计 gcc ~20.9万/86、g++ ~24.4万/1、libstdc++ ~2万/4-0），与 disable-bootstrap 15.3.0 树 FAIL 集比对。
+- 起跑 GCC 16.2.0-bootstrap 的 check-c++-all？（可选）或转 Clang：新建 build 目录 clang-22.1.8-tests 以 LLVM_BUILD_TESTS=ON 重配（-j2 防 OOM）→ ninja check-clang 复核 + check-llvm。
+- 数字指标：完成 ≥1 个版本完整收口（三份 .sum 汇总行 + FAIL 归类 + 与对照树 diff）、起跑 ≥1 个新版本；不新增 bug 数量指标（按操作员 KPI 调整）。
