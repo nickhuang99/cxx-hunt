@@ -1,0 +1,59 @@
+# gcc 14.4.0-bootstrap full check: top-level make -j4 -k check
+# START 2026-12-21T04:07:45 CST -> END 2026-12-21T09:26:12 CST rc=0; unit gopi-gcc144-bootstrap-check Result=success ExecMainStatus=0
+## command
+cd /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap && LD_LIBRARY_PATH=/mnt/sda1/gccdev/gccs-install/14.4.0-bootstrap/lib64 make -j4 -k check
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/gcc/testsuite/gcc/gcc.sum
+16122675 Dec 21 05:55
+# of expected passes		197989
+# of unexpected failures	91
+# of unexpected successes	17
+# of expected failures		1524
+# of unsupported tests		2722
+^PASS: 197989 ^FAIL: 91 ^UNRESOLVED: 0 ^XPASS: 17
+log tail: runtest completed at Mon Dec 21 05:55:00 2026
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/gcc/testsuite/g++/g++.sum
+21891549 Dec 21 05:30
+# of expected passes		259420
+# of unexpected failures	1
+# of expected failures		2801
+# of unsupported tests		11244
+^PASS: 259420 ^FAIL: 1 ^UNRESOLVED: 0 ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 05:30:24 2026
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum
+1675699 Dec 21 09:21
+# of expected passes		19562
+# of expected failures		127
+# of unsupported tests		385
+^PASS: 19562 ^FAIL: 0 ^UNRESOLVED: 0 ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 09:20:41 2026
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/x86_64-pc-linux-gnu/libgomp/testsuite/libgomp.sum
+709891 Dec 21 09:26
+# of expected passes		5506
+# of expected failures		32
+# of unsupported tests		365
+^PASS: 5506 ^FAIL: 0 ^UNRESOLVED: 0 ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 09:26:11 2026
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/x86_64-pc-linux-gnu/libatomic/testsuite/libatomic.sum
+3369 Dec 21 09:21
+# of expected passes		54
+^PASS: 54 ^FAIL: 0 ^UNRESOLVED: 0 ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 09:21:03 2026
+
+=== /mnt/sda1/gccdev/gccs-build/14.4.0-bootstrap/x86_64-pc-linux-gnu/libitm/testsuite/libitm.sum
+4719 Dec 21 09:20
+# of expected passes		44
+# of expected failures		3
+# of unsupported tests		1
+^PASS: 44 ^FAIL: 0 ^UNRESOLVED: 0 ^XPASS: 0
+log tail: runtest completed at Mon Dec 21 09:20:58 2026
+
+## gcc.sum FAIL classes: guality=91 non-guality=0 distinct files=18
+## g++ FAIL line
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
+## disable-bootstrap 14.4.0 tree FAIL file-set diff:
+IDENTICAL
