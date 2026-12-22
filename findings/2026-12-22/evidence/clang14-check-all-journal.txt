@@ -1,0 +1,19 @@
+Dec 22 07:46:32 nick-HP systemd[1946]: Started /mnt/sda1/gccdev/clangdev/run-clang14-check-all.sh.
+Dec 22 07:46:32 nick-HP run-clang14-check-all.sh[3407165]: START 2026-12-22T07:46:32+08:00 cmd=LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 ninja -j2 check-all
+Dec 22 07:46:33 nick-HP run-clang14-check-all.sh[3407168]: [1/3] Preparing lit tests
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: [2/3] cd /mnt/sda1/gccdev/clangdev/src/llvm-project-14.0.6.src/clang/bindings/python && /usr/bin/cmake -E env CLANG_LIBRARY_PATH=/mnt/sda1/gccdev/clangdev/build/clang-14.0.6/lib /usr/bin/python3.10 -m unittest discover
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: ..............................................................................................................................
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: ----------------------------------------------------------------------
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: Ran 126 tests in 0.972s
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: OK
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407168]: [2/3] Running all regression tests
+Dec 22 07:46:34 nick-HP run-clang14-check-all.sh[3407311]: llvm-lit: /mnt/sda1/gccdev/clangdev/src/llvm-project-14.0.6.src/llvm/utils/lit/lit/llvm/config.py:436: note: using clang: /mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang
+Dec 22 07:46:43 nick-HP run-clang14-check-all.sh[3407311]: -- Testing: 76918 tests, 8 workers --
+Dec 22 08:03:24 nick-HP run-clang14-check-all.sh[3407311]: Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90..
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407311]: Testing Time: 1000.67s
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407311]:   Skipped          :    55
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407311]:   Unsupported      : 22217
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407311]:   Passed           : 54560
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407311]:   Expectedly Failed:    86
+Dec 22 08:03:25 nick-HP run-clang14-check-all.sh[3407165]: END 2026-12-22T08:03:25+08:00 rc=0
+Dec 22 08:03:25 nick-HP systemd[1946]: gopi-clang14-check-all.service: Consumed 2h 3min 20.865s CPU time.
