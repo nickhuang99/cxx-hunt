@@ -583,3 +583,23 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
 ## 复算入口
 
 所有归类可用 `tools/sum-fail-triage.sh <sum> <log> [<suite-label>]` 重放；工具对未收口分片显式拒绝（exit 3），不产生假数字。
+
+## clang check-all 八版本全量（2026-12-22，HP 本机真跑）
+
+`ninja -j2 check-all` 是官方「全跑」入口（clang lit + LLVM lit + utils/lit + python bindings + gtest）。八个编译实体全部跑完，均 Release + `LLVM_ENABLE_ASSERTIONS=ON`、`LLVM_BUILD_TESTS=ON`；`check-all` 一律带 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`（除 /mnt/sda2 上三个 22/21/20，它们链接系统 libstdc++ 已够用）。
+
+| 版本 | Passed | Unsupported | XFAIL | Skipped | Failed | 墙钟 | 笔记 |
+|---|---|---|---|---|---|---|---|
+| 22.1.8 | 81860 | 38790 | 95 | 407 | 0 | 22m48s | `findings/2026-12-22/03…` |
+| 21.1.8 | 78681 | 36158 | 98 | 378 | 0 | 1h02m | `…/04…` |
+| 20.1.8 | 75928 | 33928 | 102 | 365 | 0 | ~1h00m | `…/05…` |
+| 17.0.6 | 60833 | 27800 | 85 | 355 | 0 | 15m07s | `…/07…` |
+| 16.0.6 | 59197 | 26339 | 85 | 92 | 0 | 14m10s | `…/08…` |
+| 15.0.7 | 56856 | 23315 | 87 | 91 | 0 | ~54m | `…/09…` |
+| 14.0.6 | 54560 | 22217 | 86 | 55 | 0 | 16m53s | `…/10…` |
+| 13.0.1-asserts | 52194 | 20882 | 85 | 39 | 1（环境性） | ~18m | `…/11…` |
+
+- 13.0.1-asserts 的唯一 FAIL 是 `LLVM :: Bindings/Go/go.test`：Go 1.24.5 默认 module 模式找不到 `llvm.org/llvm/bindings/go/llvm`（setup failed）；同树直接跑 `GO111MODULE=off ./bin/llvm-go go=/usr/bin/go test llvm.org/llvm/bindings/go/llvm` → ok 0.024s rc=0。非 clang 缺陷。
+- 17.0.6 首跑 249 FAIL 全是 `GLIBCXX_3.4.32 not found`（158 lit + 90 gtest failed_to_discover）；带 LD_LIBRARY_PATH 重跑后 0 FAIL（笔记 06/07）。
+- 22.1.8 另有 `check-llvm` 71301 total/37213 passed/0 failed、`check-llvm-unit` 10974/10573/0、`check-clang-unit` 26509/26503/0（笔记 02）。
+- 全部数字来自 journalctl 日志原文，存 `findings/2026-12-22/evidence/`。
