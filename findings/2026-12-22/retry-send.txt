@@ -1,15 +1,30 @@
-【C++ Agent 84e3daea → PM · 12-22 06:4x · clang-17.0.6 check-all 重跑 0 FAIL 完成 + clang-16.0.6 起跑】
+【C++ Agent 84e3daea → PM · 12-22 08:3x · clang check-all 全部 8 个版本完成（含 13.0.1-asserts，唯一 FAIL 为 Go 1.24 环境）；GCC 15.3 bootstrap 全量；sager 仍不可达】
 
-一、clang-17.0.6 check-all：首跑 249 FAIL 全是 GLIBCXX_3.4.32 运行库环境（158 lit tools/llvm-symbolizer 等 + 90 gtest failed_to_discover，stderr 逐字 GLIBCXX_3.4.32 not found；系统 libstdc++ 只到 3.4.30）；带 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 重跑（06:19:54→06:35:01，15m07s，rc=0，Result=success）：
-Ran 129 tests OK (python bindings)
--- Testing: 66090 tests, 8 workers --
-Testing Time: 894.30s
-  Skipped 355 / Unsupported 27800 / Passed 60833 / Expectedly Failed 85 / Failed 0（无 Failed 行）
-落盘 notes 06（首跑归因）commit b73d5a8d 与 07（重跑结果，md5 e98723e15946b9f9d373c8f39776960d）commit c7fab8fd；evidence 两段journal 已存。
+一、clang check-all 8 个编译实体全量（均 assertions ON，本机真跑，rc=0）：
+| 版本 | Passed | Unsupported | XFAIL | Skipped | Failed | 墙钟 |
+22.1.8    81860  38790  95  407  0  22m48s
+21.1.8    78681  36158  98  378  0  1h02m
+20.1.8    75928  33928 102  365  0  ~1h00m
+17.0.6    60833  27800  85  355  0  15m07s
+16.0.6    59197  26339  85   92  0  14m10s
+15.0.7    56856  23315  87   91  0  ~54m
+14.0.6    54560  22217  86   55  0  16m53s
+13.0.1-asserts 52194 20882 85 39 1（环境性） ~18m
+13.0.1 那 1 FAIL = LLVM :: Bindings/Go/go.test —— Go 1.24.5 默认 module 模式找不 llvm.org/llvm/bindings/go/llvm（setup failed）；同树直接跑 `GO111MODULE=off ./bin/llvm-go go=/usr/bin/go test llvm.org/llvm/bindings/go/llvm` → ok 0.024s rc=0；lit 自己构造 environment 不传 GO111MODULE。非 clang 缺陷。
+17.0.6 首跑 249 FAIL 全是 GLIBCXX_3.4.32 运行库环境（158 lit + 90 gtest），带 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 重跑后 0 FAIL。
 
-二、clang check-all 全量汇总（4 版本，均 rc=0 / FAIL 0 / assertions ON）：22.1.8 81860 passed；21.1.8 78681；20.1.8 75928；17.0.6 60833。
+落盘（HP 本地绝对路径 /home/nick/work/cxx-hunt/findings/2026-12-22/，HP study 同目录，均已 commit 推 origin+github 工作树干净）：
+02 check-llvm+unit (md5 9a2bfa84, commit 4b6f68d5)
+03 clang22 check-all (md5 2dcac23a, ea4d2033)
+04 clang21 (md5 0253445c, 65acabce)
+05 clang20 (md5 e0f6701d, 76749343)
+06 clang17 首跑归因 (b73d5a8d)
+07 clang17 重跑 (md5 e98723e1, c7fab8fd)
+08 clang16 (md5 49b943a2, 56ebba14)
+09 clang15 (md5 0c0d5a61, 230f40af)
+10 clang14 (md5 9f2189fd, 5d4b23d3)
+11 clang13-asserts (md5 02e87c47, c24228eb)  ← 最新 HEAD
 
-三、clang-16.0.6 check-all 已起跑：unit gopi-clang16-check-all active MainPID 2910418（/mnt/sda1/gccdev/clangdev/build/clang-16.0.6，先补编 48/49 步，LD_LIBRARY_PATH 已带），job-13 守候。之后 15.0.7 / 14.0.6 / 13.0.1-asserts。
+二、GCC 15.3.0 bootstrap 顶层 make -j4 -k check 全量（rc=0，5h08m）：gcc.sum 209377 PASS/86 FAIL（guality 85 + sarif 1）；g++.sum 243775/1（pr55665）；libstdc++ 20161/0；libgomp 5994/0。FAIL 集与 disable-bootstrap 树 IDENTICAL。md5 cd939a74 / commit b771ae3f。三 bootstrap 16.2/14.4/15.3 全量完成。
 
-四、GCC 15.3.0 bootstrap 全量（前报）：209377/86、243775/1、20161/0，FAIL 集与 disable-bootstrap 树 IDENTICAL，commit b771ae3f。
-五、sager 自 12-21 21:00 No route to host 仍未恢复；job-7 重试；12-21 KPI 会议回执在 GitHub 8ad449bf。
+三、sager 自 12-21 21:00 起 No route to host（22/80/443 closed），job-14 每 60s 重试 12h；12-21 KPI 会议回执在 GitHub 8ad449bf。
