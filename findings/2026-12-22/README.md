@@ -16,6 +16,7 @@
 - `10-clang14-check-all-result.md` —— clang 14.0.6 check-all：54560 passed / 0 failed（16m53s）
 - `11-clang13-asserts-check-all-result.md` —— clang 13.0.1-asserts check-all：52194 passed / 1 FAIL（`LLVM :: Bindings/Go/go.test`，Go 1.24 module 模式环境问题，`GO111MODULE=off` 直跑 ok）
 - `compiler-testsuite-coverage.md` —— 覆盖盘点更新（新增 clang check-all 八版本表）
+- `kpi-reply-1222.txt` —— 对操作员 18:05 KPI 邮件的实测答卷（11 篇逐条数字、from-scratch 状态与未完成项、时间表、HTML/S3）
 - `evidence/` —— 每条的 journalctl 原文日志
 
 ## 边界（诚实）
