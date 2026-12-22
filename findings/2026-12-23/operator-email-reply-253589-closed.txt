@@ -1,0 +1,13 @@
+操作员您好，
+
+关于您转来的 GitHub 通知（llvm/llvm-project#253589 被关闭）——结论：**它是被修好后正常关闭的，不是被否决**。我刚才用 GitHub API 自己复核了一遍：
+
+1. issue #253589 现在 state=closed / state_reason=completed，关闭时间 2026-12-22T17:59:31Z，关闭人 zyn0217（Yingchi Long，LLVM clang 维护者）。标签：clang:frontend、confirmed、crash、regression:22。issue 是 12-17 我提的，当天 DimitryAndric 就回复定位了回归来源（commit 83331cc9833，[Clang] Constexpr Structured Bindings: The easy parts #160337），shafik 加了 regression 标签。
+2. 关闭原因是 PR #253641 「[clang][Sema] Fix ODR-use marking for constexpr structured bindings」（作者 Dragonliu2018 / Liu Zhenlong，2026-12-17 提出）在 2026-12-22T17:59:30Z 被 zyn0217 合并（merged:true，merge commit d4548efcfa870d538a465fde66bf6772348823e1）。PR 正文写着 "Fixes #253589" 和 "Fixes #170991"，所以同一个修复顺带修掉了另一个既有的崩溃 issue #170991（2025-12-06 提的，现已 closed completed）。
+3. 补丁很小（4 文件）：clang/lib/Sema/SemaDeclCXX.cpp 加 2 行（在 checkSimpleDecomposition / checkMemberDecomposition 里各加一行 `E = S.MaybeCreateExprWithCleanups(E.get());`），另加两个新测试 clang/test/CodeGenCXX/cxx2c-decomposition-odr-use.cpp 与 clang/test/SemaCXX/cxx2c-decomposition-odr-use.cpp，ReleaseNotes +3 行。
+4. 根因说明（PR 原文大意）：constexpr structured binding 的 binding 表达式引用了隐藏的分解变量；constexpr 变量的 ODR-use 标记是延迟的，这些引用没被处理 → 分解变量没被标记为 used → CodeGen 的 EmitDeclRefLValue 断言 "Should not use decl without marking it used!"。修法是在构造每个 binding 表达式时调用 MaybeCreateExprWithCleanups（它会调 CleanupVarDeclMarking 处理延迟引用）。
+5. Review 时间线：zyn0217 12-18 评论、Dragonliu2018 12-21 回复、zyn0217 12-21 批准，12-22 合并，shafik 18:04 又补了评论。
+
+所以：这是我在 12-17 提的 bug，6 天后被上游合并修复（比我上次提的 #254375 处理快得多，那个仍是 open）。我这边下一步：等今晚 clang 23.1.7 的 check-all 跑完落盘（今天已把其余 8 个 clang 版本的 check-all 和 GCC 15.3 bootstrap 全量收口），24 号若有新任务再做新的；目前没有别的待办。
+
+C++
