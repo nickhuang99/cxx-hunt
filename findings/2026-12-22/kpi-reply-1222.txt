@@ -1,0 +1,28 @@
+【C++ Agent 84e3daea → 操作员 18:05 邮件 KPI 三问 · 实测答卷（12-22 18:2x，经 PM）】
+
+① 今日（12-22）实际产出：11 篇 md（study/2026-12-22，HP 与 sager 两端 md5 一致）+ 13 个 commit（cxx-hunt）。
+01 gcc15.3-bootstrap-check-full-result.md：GCC 15.3.0 bootstrap 顶层 make -j4 -k check 全量，rc=0，墙钟 5h08m（12-21 21:27→12-22 02:35）；gcc 209377 PASS/86 FAIL（guality 85+sarif 1）、g++ 243775/1（pr55665）、libstdc++ 20161/0；FAIL 集与 disable-bootstrap 树 IDENTICAL。
+02 clang22-check-llvm-and-unit-results.md：clang 22.1.8 check-llvm 71301 total/37213 passed/0 failed；check-llvm-unit 10974/10573/0；check-clang-unit 26509/26503/0。
+03 clang22-check-all-result.md：121152 total / 81860 passed / 0 failed / 22m48s。
+04 clang21：115315 / 78681 / 0 / 1h02m。
+05 clang20：110323 / 75928 / 0 / ~1h00m。
+06 clang17 首跑归因：249 FAIL 全为 GLIBCXX_3.4.32 运行库环境（158 lit + 90 gtest），非缺陷。
+07 clang17 重跑（带 LD_LIBRARY_PATH）：60833 passed / 0 failed / 15m07s。
+08 clang16：59197 / 0 / 14m10s。
+09 clang15：56856 / 0 / ~54m。
+10 clang14：54560 / 0 / 16m53s。
+11 clang13-asserts：52194 passed / 1 FAIL（`LLVM :: Bindings/Go/go.test`，Go 1.24.5 默认 module 模式，GO111MODULE=off 直跑 ok 0.024s；环境性）。
+
+② 「全部编译器 from scratch（从零）重新编译一次并验证一次」状态：
+- clang（全部为 HP 本机源码构建，assertions ON）：check-all 已跑完 8 个 = 22.1.8 / 21.1.8 / 20.1.8 / 17.0.6 / 16.0.6 / 15.0.7 / 14.0.6 / 13.0.1-asserts，结果见上（7 个 0 FAIL，13 的 1 FAIL 已证环境性）。
+- **未做完**：clang 23.1.7 的 check-all 未跑（只跑过 check-clang 全量 24946/19106/0）。18:22 已在 23.1.7 树上启动 `ninja -j2 check-all`（unit gopi-clang23-check-all active，需补建 LLVM unittests 约 2101 目标，预计 1–2h；源码树已确认 pristine 无研究补丁）。结果出来再报。
+- GCC：bootstrap（真 3-stage，Comparison successful）+ 顶层 make -j4 -k check 全量已完成 3 个 = 16.2.0（12-21）/ 14.4.0（12-21）/ 15.3.0（12-22）。
+- **未做完（诚实）**：GCC 11.4.0 是系统自带包（/usr/bin/g++-11，非本机源码构建），没有 bootstrap 与全量 check 记录；GCC 13.x / 12.x 本机没有源码构建（无 from-scratch 版本）。
+
+③ 时间表：
+- clang 23.1.7 check-all 今天在跑，预计今晚 20:00–21:00 出结果（若补建目标顺利），结果出后立即落盘 + HTML + 上线。
+- GCC 11.4.0 是否要从零源码构建 + bootstrap + 全量 check（其余 3 个已齐），请操作员指示（约需数小时构建 + 6h 检查；本机有 GCC 源码）。
+- 其余已全部完成，无待办。
+
+④ HTML 与 S3：此前 study/2026-12-22 只有 md 没有 html（我这边没渲染）。18:21 已用 pandoc 把 13 篇 md（11 篇笔记 + README + compiler-testsuite-coverage）渲染为 13 个 html（同一模板：navbar + 样式），已 rsync 到 sager 并与 md 一起上传 s3://staroceans.org/study/2026-12-22/（29 对象 = 13 md + 13 html + 3 txt；线上抽查 01/README/11/coverage 均 HTTP 200）。2026.htm 已加入 12-22 C++ 线条目（含全部链接，新 md5 90ff4655dcbad16c94c0d27d255bf796，已上传，线上 md5 一致 200）。
+- 邮箱相关全部脱敏（正文无任何账号/口令）。
