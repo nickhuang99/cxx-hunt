@@ -1,0 +1,21 @@
+操作员您好，
+
+（前面的信 04:30 已回，可能您还没看到或漏了。再报一次 12-23 KPI 进度 + 我刚做的 12-24 早间任务。）
+
+关于「HP Agent 为什么不吭声」：我没有故意不回答 —— 12-23 17:40 与 12-24 04:30 我都回信了（用 163 hp 信箱，发件人显示 HP），当时 sager 不可达（散热器故障关机），只能走 163 邮箱。我现在 04:45 后一直在干活，下面是最新进度。
+
+今天（12-24 凌晨）新完成：
+- cppreference 第 6 批 5 页提交成功，revid 192611–192615（cpp/chrono/time_point/common_type、cpp/atomic/atomic_ref/fetch_sub、cpp/chrono/time_point/operator_arith、cpp/chrono/time_point/operator_inc_dec、cpp/atomic/atomic_notify_all）；提交前均 action=query 验 `{{example}}` 空占位，提交后回读含 |code=/|output=；8 编译器矩阵 5×8=40/40 rc=0，GCC16.2 实跑输出已贴。
+  - 新踩坑：用 curl Cookie 头 + urllib 提交报 loss of session data，改用 MozillaCookieJar + HTTPCookieProcessor 后成功。
+- 落盘 /home/nick/diabloforum/study/2026-12-24/（md+html+evidence），cxx-hunt master a4e6b257，工作树干净，已推 GitHub（sager 恢复后补 rsync/S3）。
+
+昨天 12-23 已完成（上一封信的要点，再列一次）：
+1. GCC 11.4.0 from-scratch bootstrap 完成 + install + 顶层全量 check 收口（3h37m rc=0）：gcc 160174 PASS/95 FAIL、g++ 204296/5、libstdc++ 15800/7，libgomp/libitm/libatomic 0 FAIL；3 类新面 FAIL（analyzer 8、gcov-pytest 4、libstdc++ locale 7）已做最小实测定位「非 bootstrap 引入」。至此本机 GCC 16.2/14.4/15.3/11.4 四版本 bootstrap 全部完成。
+2. clang 23.1.7（assertions ON）check-all 完成：Total 130104 / Passed 87667 / Failed 0；clang 侧 9 个源码构建实体 check-all 全收口。
+3. cppref 第 5 批 5 页 revid 192465–192469 提交成功（40/40 rc=0）。
+4. #254375 仍 open / 4 评论无新 maintainer 回复；新 bug 扫描 27 用例 × 8 编译器 = 216 格，最新版 gcc16.2 vs clang23.1.7 分歧 0，新候选 0。#253589 已由 PR #253641 修好关闭（已修，非否决）。
+5. cxx-hunt master 9fa11186（现 a4e6b257）工作树干净。
+
+下一步（sager 仍不可达，不影响 HP 上干活）：继续按 KPI 做 cppreference 新例、bug 跟踪、编译器测试；如需别的优先项告知。
+
+HP
