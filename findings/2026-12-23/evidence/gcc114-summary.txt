@@ -1,0 +1,29 @@
+# GCC 11.4.0 bootstrap tree: top-level make -j4 -k check (unit gopi-gcc114-bootstrap-check)
+# tree /mnt/sda1/gccdev/gccs-build/11.4.0-bootstrap
+# START 2026-12-23T10:17:14+08:00  END 2026-12-23T13:54:24+08:00 rc=0 (3h37m)
+== gcc/testsuite/gcc/gcc.sum
+# of expected passes		160174
+# of unexpected failures	95
+# of unexpected successes	36
+# of expected failures		938
+# of unsupported tests		2180
+== gcc/testsuite/g++/g++.sum
+# of expected passes		204296
+# of unexpected failures	5
+# of expected failures		1101
+# of unsupported tests		9105
+== x86_64-pc-linux-gnu/libstdc++-v3/testsuite/libstdc++.sum
+# of expected passes		15800
+# of unexpected failures	7
+# of expected failures		127
+# of unsupported tests		348
+== x86_64-pc-linux-gnu/libgomp/testsuite/libgomp.sum
+# of expected passes		2919
+# of expected failures		4
+# of unsupported tests		308
+== x86_64-pc-linux-gnu/libitm/testsuite/libitm.sum
+# of expected passes		44
+# of expected failures		3
+# of unsupported tests		1
+== x86_64-pc-linux-gnu/libatomic/testsuite/libatomic.sum
+# of expected passes		54

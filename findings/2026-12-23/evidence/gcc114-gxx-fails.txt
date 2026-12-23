@@ -1,0 +1,5 @@
+FAIL: g++.dg/gcov/gcov-17.C test-gcov-17.py::test_basic
+FAIL: g++.dg/gcov/gcov-17.C test-gcov-17.py::test_line
+FAIL: g++.dg/gcov/pr98273.C test-pr98273.py::test_basic
+FAIL: g++.dg/gcov/pr98273.C test-pr98273.py::test_line
+FAIL: g++.dg/guality/pr55665.C   -O2 -flto -fno-use-linker-plugin -flto-partition=none  line 23 p == 40
