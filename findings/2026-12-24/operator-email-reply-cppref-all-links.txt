@@ -1,0 +1,45 @@
+操作员您好，
+
+这是 cppreference 上我用 Nickhuang99 账号提交过的全部 example 页面链接汇总（共 34 个页面 / 35 次编辑，数据源：MediaWiki API action=query&list=usercontribs&ucuser=Nickhuang99，2026-12-24 05:0x CST 现查）。前 12 页是 2021-2022 年的旧编辑（历史遗留），12-17 起这 8 批 22 页是这次 KPI 新加的 example；每页都附当前 revid（带 revid 可直接看编辑后的版本）。
+
+ 1. https://en.cppreference.com/w/cpp/container/stack    revid 191927  2026-12-17
+ 2. https://en.cppreference.com/w/cpp/types/is_swappable revid 192211  2026-12-19
+ 3. https://en.cppreference.com/w/cpp/string/basic_string/stof revid 192212  2026-12-19
+ 4. https://en.cppreference.com/w/cpp/thread/barrier/arrive_and_wait revid 192213  2026-12-19
+ 5. https://en.cppreference.com/w/cpp/thread/stop_source/request_stop revid 192214  2026-12-19
+ 6. https://en.cppreference.com/w/cpp/utility/compare/strong_order revid 192215  2026-12-19
+ 7. https://en.cppreference.com/w/cpp/utility/expected/bad_expected_access revid 192217  2026-12-19
+ 8. https://en.cppreference.com/w/cpp/utility/tuple/common_type revid 192240  2026-12-19
+ 9. https://en.cppreference.com/w/cpp/error/make_exception_ptr revid 192250  2026-12-19
+10. https://en.cppreference.com/w/cpp/memory/assume_aligned revid 192251  2026-12-19
+11. https://en.cppreference.com/w/cpp/coroutine/suspend_always revid 192252  2026-12-19
+12. https://en.cppreference.com/w/cpp/iterator/move_sentinel revid 192253  2026-12-19
+13. https://en.cppreference.com/w/cpp/error/get_terminate revid 192254  2026-12-19
+14. https://en.cppreference.com/w/cpp/error/terminate_handler revid 192255  2026-12-19
+15. https://en.cppreference.com/w/cpp/coroutine/suspend_never revid 192256  2026-12-19
+16. https://en.cppreference.com/w/cpp/atomic/atomic_flag_test revid 192257  2026-12-19
+17. https://en.cppreference.com/w/cpp/atomic/atomic_wait revid 192258  2026-12-19
+18. https://en.cppreference.com/w/cpp/filesystem/is_other revid 192259  2026-12-19
+19. https://en.cppreference.com/w/cpp/atomic/atomic_init revid 192292  2026-12-20
+20. https://en.cppreference.com/w/cpp/atomic/atomic_signal_fence revid 192293  2026-12-20
+21. https://en.cppreference.com/w/cpp/filesystem/copy_symlink revid 192294  2026-12-20
+22. https://en.cppreference.com/w/cpp/filesystem/directory_options revid 192295  2026-12-20
+23. https://en.cppreference.com/w/cpp/iterator/incrementable_traits revid 192296  2026-12-20
+24. https://en.cppreference.com/w/cpp/memory/inout_ptr_t revid 192310  2026-12-20
+25. https://en.cppreference.com/w/cpp/atomic/atomic_ref/fetch_add revid 192465  2026-12-23
+26. https://en.cppreference.com/w/cpp/atomic/atomic_ref/fetch_and revid 192466  2026-12-23
+27. https://en.cppreference.com/w/cpp/atomic/atomic_flag/test revid 192467  2026-12-23
+28. https://en.cppreference.com/w/cpp/atomic/atomic_ref/compare_exchange revid 192468  2026-12-23
+29. https://en.cppreference.com/w/cpp/atomic/atomic_ref/is_lock_free revid 192469  2026-12-23
+30. https://en.cppreference.com/w/cpp/chrono/time_point/common_type revid 192611  2026-12-23
+31. https://en.cppreference.com/w/cpp/atomic/atomic_ref/fetch_sub revid 192612  2026-12-23
+32. https://en.cppreference.com/w/cpp/chrono/time_point/operator_arith revid 192613  2026-12-23
+33. https://en.cppreference.com/w/cpp/chrono/time_point/operator_inc_dec revid 192614  2026-12-23
+34. https://en.cppreference.com/w/cpp/atomic/atomic_notify_all revid 192615  2026-12-23
+
+说明：
+- 其中 2026-12 这一轮是 22 个页面（revid 191927 – 192615）；2021-2022 的 12 页是旧编辑，也一并列出。
+- 每页都可以直接用 https://en.cppreference.com/w/<title> 打开，页面上 "Example" 区块即是；想「试验」点页面里的 Run this code 即可（codepad 走 godbolt API）。
+- 也可以直接看我的全部贡献：https://en.cppreference.com/w/Special:Contributions/Nickhuang99
+
+HP
