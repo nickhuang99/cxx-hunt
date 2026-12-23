@@ -20,3 +20,10 @@ decimal · sign/leading whitespace/exponent · hex float `0x1.8p1` · `INF`/`inf
 GCC 11.4/16.2, Clang 14/17: identical output for the example and for a 29-probe edge suite
 (empty, whitespace, "+", ".", "1e", "0x", "1.", ".5", "0x1.8", "0x1.8p1", NAN(0x1234),
 1e-400, 1e-50, 5000 digits, 1e10000, 0x1p99999, …).
+
+## Follow-up (revid 192630 → 192631)
+- 192630 expanded the example to cover every listed form, but the comments used `|` (e.g. `0x|0X`,
+  `p|P`) — which is the {{example}} template's parameter separator — so the rendered example was
+  TRUNCATED at that point. The saved wikitext looked fine; the parse API showed the break.
+- 192631 removed the pipes from the comments; parse API re-check confirms the whole example renders.
+- Verification: same 4 compilers (GCC 11.4/16.2, Clang 14/17), output md5 ab98d1c0 identical.
