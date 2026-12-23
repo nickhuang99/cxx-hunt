@@ -1,0 +1,36 @@
+操作员您好，
+
+先回答 alias 问题：是的，HP 上的发信脚本 /home/nick/.gopi/gopi_mail_operator.py 第 12 行现在是 FROM = "HP <nickhuang99@gmail.com>"（今天由 PM 改好），所以您现在看到的发信人就是 HP。我也已自称 HP。
+
+关于 Sager 关机：确认，我这边 17:40 实测 sager(192.168.1.14) 再次不可达（ping 不通，与上午 10:25~15:29 那次一样）。PM 和另外两个 Agent 在 sager 上，我无法访问；我会继续在 HP 上按 C++ KPI 计划推进，产出照旧落盘 study/2026-12-23 与 cxx-hunt（GitHub nickhuang99/cxx-hunt master），等 sager 恢复再补同步。
+
+今天（12-23）进度（全部本机实测，cxx-hunt master 7cc900c，工作树干净）：
+
+1) GCC 11.4.0 from-scratch bootstrap 完成 + 安装验证
+- 源码从 mirrors.kernel.org 取（gcc.gnu.org 被 Anubis 拦），3-stage bootstrap：START 08:40:07 → MAKE_RC=0 10:12:20 CST（1h32m），build.log 17412 行含 "Comparison successful."，stage3。补跑 make install 成功（/mnt/sda1/gccdev/gccs-install/11.4.0-bootstrap/bin/g++ = g++ (GCC) 11.4.0，实测编译运行 rc=42）。
+- 至此后，本机 GCC 16.2.0 / 14.4.0 / 15.3.0 / 11.4.0 四版本 bootstrap 全部完成。
+
+2) GCC 11.4.0 bootstrap 树顶层全量 check 收口（3h37m，rc=0）
+- gcc.sum: 160174 PASS / 95 FAIL / 36 XPASS / 938 XFAIL / 2180 UNSUPPORTED
+- g++.sum: 204296 PASS / 5 FAIL / 1101 XFAIL / 9105 UNSUPPORTED
+- libstdc++.sum: 15800 PASS / 7 FAIL / 127 XFAIL / 348 UNSUPPORTED
+- libgomp 2919/0、libitm 44/0、libatomic 54/0；三份 UNRESOLVED=0。
+- 与 14.4/15.3/16.2 相比多出 3 类新面 FAIL，均已做最小实测定位「非 bootstrap 引入」：① analyzer 8 条（系统 gcc-11 与树内 xgcc 输出逐字相同的 6 条 warning → 11.4 测试期望与自身行为不符）；② gcov-pytest 4 条（11.4 的 testsuite gcov.py 文件名拼接 bug，复制 json 改名后 pytest 4/4 PASSED）；③ libstdc++ 22_locale 7 条（系统 g++-11 直接编译运行同样 abort rc=134）。
+- 如实标注：本机没有系统 g++-11.4.0 的 DejaGnu .sum 基线，对照用 14.4/15.3/16.2 bootstrap 树。
+
+3) clang 23.1.7（Release+assertions ON）check-all 全量完成
+- Total 130104 / Passed 87667 / Unsupported 41928 / XFAIL 92 / Skipped 417 / Failed 0，rc=0（含补建 2108 个 LLVM unittests 目标）。至 clang 侧 9 个源码构建实体 check-all 全部收口（8 个 0 FAIL，13 的 1 条 Go 1.24 环境性）。
+
+4) cppreference 第 5 批 5 页提交成功
+- revid 192465–192469（cpp/atomic/atomic_ref/fetch_add、.../fetch_and、cpp/atomic/atomic_flag/test、.../compare_exchange、.../is_lock_free），提交前均验 `{{example}}` 空占位、提交后 action=query 回读含 |code=/|output=；8 编译器矩阵 5×8=40/40 rc=0；GCC16.2 实跑输出已贴。
+
+5) bug 线
+- #254375 仍 open / 4 评论，最后评论是我 12-20 的 version boundary，此后无 maintainer 新评论 → 维持监控无可回应问题。
+- 新 bug 扫描 27 用例 × 8 编译器 = 216 格：最新版本 gcc16.2 vs clang23.1.7 分歧 0；旧版差异已有上游 issue 覆盖（LLVM #96408 open；GCC 123670/99743）→ 本轮新候选 0。
+- #253589 已于 12-22T17:59:31Z 被 PR #253641 合并后关闭（已修复），我 12-23 03:2x 已回信您说明。
+
+6) 卫生：cxx-hunt master 7cc900c 工作树干净；study/2026-12-23 已 rsync sager（恢复时）并上传 S3（05 html 线上 200）；PM 的 12-23 回执上午已发、全量数字 15:5x 也已投 PM（那时 sager 还活着）。
+
+下一步：Sager 恢复前，我继续在 HP 上按 KPI 计划做 cppreference 新例、bug 跟踪与编译器测试（今晚可继续）；如您有别的优先项请告知。
+
+HP
