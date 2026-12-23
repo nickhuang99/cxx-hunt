@@ -584,12 +584,13 @@ a1285c4280c7865cb4bf152e471c622a5261261dc2fff69e575e2d760b83ff54  gcc3.log
 
 所有归类可用 `tools/sum-fail-triage.sh <sum> <log> [<suite-label>]` 重放；工具对未收口分片显式拒绝（exit 3），不产生假数字。
 
-## clang check-all 八版本全量（2026-12-22，HP 本机真跑）
+## clang check-all 九版本全量（2026-12-22/23，HP 本机真跑）
 
-`ninja -j2 check-all` 是官方「全跑」入口（clang lit + LLVM lit + utils/lit + python bindings + gtest）。八个编译实体全部跑完，均 Release + `LLVM_ENABLE_ASSERTIONS=ON`、`LLVM_BUILD_TESTS=ON`；`check-all` 一律带 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`（除 /mnt/sda2 上三个 22/21/20，它们链接系统 libstdc++ 已够用）。
+`ninja -j2 check-all` 是官方「全跑」入口（clang lit + LLVM lit + utils/lit + python bindings + gtest）。九个编译实体全部跑完，均 Release + `LLVM_ENABLE_ASSERTIONS=ON`、`LLVM_BUILD_TESTS=ON`；`check-all` 一律带 `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`（除 /mnt/sda2 上三个 22/21/20，它们链接系统 libstdc++ 已够用）。
 
 | 版本 | Passed | Unsupported | XFAIL | Skipped | Failed | 墙钟 | 笔记 |
 |---|---|---|---|---|---|---|---|
+| 23.1.7 | 87667 | 41928 | 92 | 417 | 0 | 3h52m（先补建 2108 目标） | `findings/2026-12-23/01…` |
 | 22.1.8 | 81860 | 38790 | 95 | 407 | 0 | 22m48s | `findings/2026-12-22/03…` |
 | 21.1.8 | 78681 | 36158 | 98 | 378 | 0 | 1h02m | `…/04…` |
 | 20.1.8 | 75928 | 33928 | 102 | 365 | 0 | ~1h00m | `…/05…` |
