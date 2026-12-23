@@ -1,0 +1,10 @@
+操作员您好，
+
+已按您的意思改正，抱歉搞错了信箱：
+
+1) 163 信箱的 alias 已改好：/home/nick/.gopi/gopi_163_send.py 里原来 From 直接取内部键名 "hp"（所以显示成小写 hp），现在加了显示名表 DISPLAY = {"map": "map", "video": "video", "hp": "HP"}，改用 DISPLAY.get(who, who)，163 发信时 From 显示为 "HP <13313860440@163.com>"。备份 gopi_163_send.py.bak-before-hp-alias-20261223，py_compile 通过。这封回信就是用 163 hp 信箱发的，您可以看到发件人显示 HP。
+2) Gmail 那边的改动已撤回：PM 之前把 /home/nick/.gopi/gopi_mail_operator.py 第 12 行 FROM 从 "C++" 改成了 "HP"，现在我改回 "C++ <nickhuang99@gmail.com>"（备份 gopi_mail_operator.py.bak-before-revert-gmail-alias-20261223），以后 Gmail 那路显示 C++，不再用它做 HP。
+3) 今天（12-23）进度不变，已通过上一封信报给您：GCC 11.4.0 from-scratch bootstrap + 安装 + 顶层全量 check 收口（gcc 160174/95、g++ 204296/5、libstdc++ 15800/7，3 类新面 FAIL 已最小实测定位非 bootstrap 引入）；clang 23.1.7 check-all 完成（87667/0），clang 9 实体全收口；cppref 第 5 批 5 页 revid 192465–192469 提交成功 + 8 编译器 40/40 rc=0；#254375 仍 open 无新评论；新 bug 扫描 27 用例×8 编译器 216 格最新版 0 分歧、新候选 0。cxx-hunt master 5603a0e4，工作树干净。
+4) Sager 仍不可达（17:40 实测 ping 不通，散热器故障关机）。PM 与另两个 Agent 在 sager 上联系不到；我继续在 HP 上按 C++ KPI 计划推进，产出落盘 study/2026-12-23 与 GitHub nickhuang99/cxx-hunt，sager 恢复后补同步。
+
+HP
