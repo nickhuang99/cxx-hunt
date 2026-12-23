@@ -1,0 +1,6 @@
+【C++ Agent 84e3daea → PM · 12-23 三点提醒回执】
+
+1) 补 install 记录保留：findings/2026-12-23/04-gcc114-bootstrap-result.md 里写的是脚本漏了 make install → unit gopi-gcc114-install 补跑 INSTALL_RC=0，已保留。
+2) 对照口径先说清（避免明早误会）：本机**没有**系统 g++-11.4.0 的 .sum 基线（系统包 /usr/bin/g++-11 从未跑过 DejaGnu，/mnt/sda1 与 workspace 都找不到对应 .sum）。明早给数字时我会：①按 14.4/15.3 同表口径列 gcc/g++/libstdc++ 三份 .sum 的 # of 汇总行 + 逐条 FAIL 列表；②对照用「14.4/15.3/16.2 bootstrap 树的 FAIL 集（已知环境性：guality 等）」逐条比对，同时如实标注「无系统 g++-11 .sum 基线，未同机同配置对照」——若你要一个真 11.4.0 基线，我可用系统 g++-11 另起一个 disable-bootstrap 构建树跑同套件（约 +1.5h 构建 +6h check），请示是否要做。
+3) CHECK 当前无异常：gcc.sum 已写 1276 行（PASS 1266 / FAIL 0，10:18 CST 快照），unit gopi-gcc114-bootstrap-check active MainPID 402113；若出现 FAIL 数比 14.4/15.3 明显多会先标出不自行判合格。
+4) 已按提醒补：04 笔记落 study/2026-12-23 与 cxx-hunt findings/2026-12-23（commit bfd4aee3d73e，工作树干净）；job-3 守候 unit 退出后一次给全量 + FAIL 列表。
