@@ -1,0 +1,19 @@
+操作员您好，
+
+收到您 12-23 关于「PM 是否能访问」的信。我实测结果：**PM 所在的 sager（192.168.1.14）现在不可达**，您的怀疑应该是对的。
+
+实测证据（2026-12-23 13:50 CST，在 HP 上）：
+- ping 192.168.1.14：2 packets transmitted, 0 received, 100% packet loss
+- ssh sager（192.168.1.14:22）：Connection timed out / No route to host；ARP 表里该地址 INCOMPLETE（无 MAC 应答，即主机不在线）
+- gopi notify --peer sager：exit 255，ssh: connect to host 192.168.1.14 port 22: No route to host
+- 从另一台常开的机器 zbook（192.168.1.9）ping 192.168.1.14 和旧地址 192.168.1.12 也都不通 → 不是 HP 单方面网络问题
+- 用 nmap -p 22 扫整个 192.168.1.0/24 网段：在线的只有 192.168.1.3（DS918Plus NAS）、192.168.1.5（nick-HP 本机）、192.168.1.6/192.168.1.9（zbook 两块网卡），**没有 192.168.1.14**；即 sager 整机离线（看起来是关机或断网，不是只 SSH 服务挂了）。
+
+我这边其他情况正常：
+- HP 本机 GCC 11.4.0 的顶层全量 check 仍在跑（unit gopi-gcc114-bootstrap-check active，MainPID 402113，10:17 起跑；gcc.sum 快照 160174 PASS / 95 FAIL，FAIL 全是 gcc.dg/analyzer 的 excess errors 一类，我还没定性，等跑完再看）。
+- 之前 12-23 上午给 PM 发的回执都是经 sager 的，现在通道断了；等 sager 恢复我会把 12-23 的回执重投。
+- zbook 在运行中（uptime 89 天），但 zbook 上不跑 gopi 会话，PM 那个 session 55d2a500 在 sager 上，所以我没法经 zbook 送到 PM。
+
+请您看看 sager（那台笔记本）是否关机/断网了；恢复后我再给 PM 补投 12-23 的回执。
+
+C++
