@@ -26,3 +26,21 @@
   options.filters.execute=true, executeParameters {args,stdin}, libraries [{id:boost,version:190}].
 - Cold-cache runs take 20-60s (mostly boost library download + buildEnvSetupTime); queue time
   itself was ms today. With the execute filter the response carries execResult (stdout/exit code).
+
+## 3. make_exception_ptr revid 192624 — 2nd example built on a pure user-defined hierarchy
+Operator: "自定义 exception，不是标准库的". Replaced the std::runtime_error-derived example with:
+```
+struct AppError : std::exception { const char* what() const noexcept override {...} };
+struct FileError : AppError { std::string file; ... };
+```
+two try blocks with three handlers (FileError → AppError → std::exception).
+Verified: GCC 11.4/16.2, Clang 14/17 rc=0, output
+`FileError: file error (data.txt)` / `AppError: application error`.
+
+## 4. boost in the godbolt gadget request (measured)
+gadget JS: `libraries:(compiler.libs!==undefined)?compiler.libs:[{id:'boost',version:'190'}]`
+→ every "Run this code" request carries boost 1.90, so godbolt downloads it:
+same g132 -std=c++20 source, cold cache:
+- libraries []            → wall 3.0s, buildEnvSetupTime 0
+- libraries [boost 1.90]  → wall 19.0s, buildEnvSetupTime 4470ms
+The example itself needs neither boost nor C++23 (C++11 suffices; default gadget C++20 g132 passes).
