@@ -1,0 +1,6 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7
+fetch_sub.cpp	c++20	0	0	0	0	0	0	0	0
+common_type.cpp	c++20	0	0	0	0	0	0	0	0
+operator_arith.cpp	c++20	0	0	0	0	0	0	0	0
+operator_inc_dec.cpp	c++20	0	0	0	0	0	0	0	0
+atomic_notify_all.cpp	c++20	0	0	0	0	0	0	0	0
