@@ -1,0 +1,10 @@
+int: size=4, alignof=4, required_alignment=4, is_always_lock_free=true
+double: size=8, alignof=8, required_alignment=8, is_always_lock_free=true
+void*: size=8, alignof=8, required_alignment=8, is_always_lock_free=true
+long double: size=16, alignof=16, required_alignment=16, is_always_lock_free=false
+One: size=1, alignof=1, required_alignment=1, is_always_lock_free=true
+Three: size=3, alignof=1, required_alignment=1, is_always_lock_free=false
+FourPadded: size=4, alignof=4, required_alignment=4, is_always_lock_free=true
+Four: size=4, alignof=4, required_alignment=4, is_always_lock_free=true
+Sixteen: size=16, alignof=8, required_alignment=16, is_always_lock_free=false
+atomic_ref<int>::is_lock_free(): true
