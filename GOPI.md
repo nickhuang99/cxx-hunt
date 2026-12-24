@@ -129,3 +129,14 @@ export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
 - 逐词前缀匹配，**最长前缀优先**；末尾 `*` 表示「任意剩余词」且不增加具体度。
 - **等长时先出现的行优先**——所以 narrower 的 `prompt git reset *` 与 `allow git status *` 各自独立命中，互不遮蔽。
 - **复合命令拆段，任一段落到 `prompt *` 则整条被拒**。`g++ a.cc && echo ok` 里 `echo` 不在放行表 → 整条请示。想免请示就分两条写。
+
+## cppreference 编辑规则（管理员 Cubbi 192702 定的规矩，2026-12-24 起必读）
+
+1. 一页一个 example（两件事写同一代码块）；不要第二个 {{example}}。
+2. 要典型用例，不要冷门/炫技（obscura）；工具型例子不进 reference example。
+3. example 代码内不写长注释、不引标准条文（[xxx]/N）；说明放 example 上方 description 或 Notes。
+4. atomic_ref 存活期间不得直接读写原对象（UB）——用 ref.load()，或离开块后再读原变量。
+5. terminate handler 用 abort() 不能返回；exit() 在 terminate 路径会跑 atexit/静态析构不安全。
+6. wikitext 直接写 `<` 和 `&`，不要 HTML 转义（脚本必须 html.unescape 取回的文本）。
+7. 先读该 feature 的 ISO 提案/原作者 example 明白目的；例子要真编译真运行（≥8 编译器 + 输出一致）。
+全文与逐页清单：/home/nick/diabloforum/study/2026-12-24/13-报告-cppreference管理员回应汇总.md
