@@ -1,0 +1,8 @@
+== GCC 16.2 -O2 -pthread (3-byte lock vs lock-free)
+1 thr x 300000 load+store: int 0.006s  long long 0.006s  Three(3B) 0.026s  (Three/long long = 4.4x)
+4 thr x 300000 load+store: int 0.047s  long long 0.046s  Three(3B) 0.216s  (Three/long long = 4.7x)
+is_lock_free: int=1 long long=1 Three=0
+== clang 17.0.6 -O2 -pthread (3-byte lock vs lock-free)
+1 thr x 300000 load+store: int 0.005s  long long 0.005s  Three(3B) 0.021s  (Three/long long = 4.3x)
+4 thr x 300000 load+store: int 0.042s  long long 0.040s  Three(3B) 0.198s  (Three/long long = 5.0x)
+is_lock_free: int=1 long long=1 Three=0

@@ -1,0 +1,8 @@
+== GCC16.2 default
+4 thr x 300000 load+store: long long(lock-free) 0.038s | S16(16B) 0.095s ratio 2.5x | is_lock_free(S16)=0 is_always=0
+== GCC16.2 -mcx16
+4 thr x 300000 load+store: long long(lock-free) 0.038s | S16(16B) 0.095s ratio 2.5x | is_lock_free(S16)=0 is_always=0
+== clang17 default
+4 thr x 300000 load+store: long long(lock-free) 0.031s | S16(16B) 0.097s ratio 3.1x | is_lock_free(S16)=0 is_always=0
+== clang17 -mcx16
+4 thr x 300000 load+store: long long(lock-free) 0.029s | S16(16B) 0.069s ratio 2.4x | is_lock_free(S16)=0 is_always=1
