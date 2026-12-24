@@ -50,6 +50,10 @@ GCC 16.2 运行输出逐例记录在 01 号文档。
 - **192681** cpp/filesystem/read_symlink：新增第二 Example（29 行，按操作员「例子要 10-20 行」意见）：
   for 循环两行建 100 链环 L0→L1→…→L99→L0；`exists(L0, ec)` 报 ELOOP；read_symlink 只读 link 文本
   不解析，手动逐跳量出 `cycle length: 100 links`；remove_all 删 link 不跟目标。
+  **（同日更正：revid 192684，03:15:50Z）** 上一版用 `while (p.filename() != "L0")` 假设回到起点，
+  操作员指出事先不知道是环时不成立；改为 `std::unordered_set<std::string> seen` 记 visited（lexically_normal 路径）
+  判环，另加 50 跳非环链 F0=file.txt←…←F49 对照，输出 `L0: cycle after 100 links` /
+  `F49: resolves to file.txt after 50 links` / `exists(L0): 0 (Too many levels of symbolic links)`；GCC16.2+clang17 实测一致。
 - **192679 / 192682 / 192683** User talk:Cubbi：管理员留言 —— HTML 双转义的根因（我的脚本）、道歉、
   并列出今日 5 处 example 改动说明（「留个记号，避免被质疑越权」）。
 
