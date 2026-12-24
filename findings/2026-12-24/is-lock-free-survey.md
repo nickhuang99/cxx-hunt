@@ -18,7 +18,7 @@ is_always_lock_free 的条件是什么；不同 OS 是否有不同要求；把�
 - **[atomics.lockfree]/4**：非 lock-free 的原子操作视为可能阻塞。
 - **[atomics.lockfree]/5**（Recommended practice）：lock-free 操作也应 address-free（可跨进程共享内存通信）。
 - **[atomics.ref.ops]/1**：`required_alignment` 是对象被 atomic_ref 引用所需的对齐，**至少 alignof(T)**；实现可以取比 alignof(T) 更大的值以保证所有 atomic_ref<T> 对象上的操作 lock-free（Note 1）。
-- **[atomics.ref.ops]/3**：`is_always_lock_free` true 表示该 atomic_ref 类型操作 selalu lock-free。
+- **[atomics.ref.ops]/3**：`is_always_lock_free` true 表示该 atomic_ref 类型操作始终 lock-free。
 - **[atomics.ref.ops]/4**：`is_lock_free()` 返回 true 表示该 atomic_ref<T> 类型上所有对象的操作 lock-free。
 - **[atomics.ref.ops]/5**：构造函数前置条件：被引用对象对齐到 `required_alignment`（不是运行时检查，违反即 UB）。
 - **[atomics.ref.generic.general]/2**：`is_trivially_copyable_v<T>` 为 false 则程序 ill-formed。
