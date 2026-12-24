@@ -1,0 +1,38 @@
+bool                     size= 1 align= 1 req_align= 1 always_lock_free=1 is_lock_free=1 atomic_always=1
+char                     size= 1 align= 1 req_align= 1 always_lock_free=1 is_lock_free=1 atomic_always=1
+signed char              size= 1 align= 1 req_align= 1 always_lock_free=1 is_lock_free=1 atomic_always=1
+unsigned char            size= 1 align= 1 req_align= 1 always_lock_free=1 is_lock_free=1 atomic_always=1
+wchar_t                  size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+char16_t                 size= 2 align= 2 req_align= 2 always_lock_free=1 is_lock_free=1 atomic_always=1
+char32_t                 size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+short                    size= 2 align= 2 req_align= 2 always_lock_free=1 is_lock_free=1 atomic_always=1
+unsigned short           size= 2 align= 2 req_align= 2 always_lock_free=1 is_lock_free=1 atomic_always=1
+int                      size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+unsigned int             size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+long                     size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+unsigned long            size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+long long                size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+unsigned long long       size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+float                    size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+double                   size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+long double              size=16 align=16 req_align=16 always_lock_free=0 is_lock_free=0 atomic_always=0
+void*                    size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+int*                     size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+S1                       size= 1 align= 1 req_align= 1 always_lock_free=1 is_lock_free=1 atomic_always=1
+S2                       size= 2 align= 2 req_align= 2 always_lock_free=1 is_lock_free=1 atomic_always=1
+S3                       size= 3 align= 1 req_align= 1 always_lock_free=0 is_lock_free=0 atomic_always=0
+S4                       size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+S5                       size= 5 align= 1 req_align= 1 always_lock_free=0 is_lock_free=0 atomic_always=0
+S6                       size= 6 align= 1 req_align= 1 always_lock_free=0 is_lock_free=0 atomic_always=0
+S8                       size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+S12                      size=12 align= 4 req_align= 4 always_lock_free=0 is_lock_free=0 atomic_always=0
+S16                      size=16 align= 8 req_align=16 always_lock_free=0 is_lock_free=0 atomic_always=0
+S16a                     size=16 align= 4 req_align=16 always_lock_free=0 is_lock_free=0 atomic_always=0
+S24                      size=24 align= 8 req_align= 8 always_lock_free=0 is_lock_free=0 atomic_always=0
+S32                      size=32 align= 8 req_align= 8 always_lock_free=0 is_lock_free=0 atomic_always=0
+A16                      size=16 align=16 req_align=16 always_lock_free=0 is_lock_free=0 atomic_always=0
+A32                      size=32 align=32 req_align=32 always_lock_free=0 is_lock_free=0 atomic_always=0
+Packed                   size= 5 align= 1 req_align= 1 always_lock_free=0 is_lock_free=0 atomic_always=0
+WithFloat                size= 4 align= 4 req_align= 4 always_lock_free=1 is_lock_free=1 atomic_always=1
+WithDouble               size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
+WithPtr                  size= 8 align= 8 req_align= 8 always_lock_free=1 is_lock_free=1 atomic_always=1
