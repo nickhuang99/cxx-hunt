@@ -22,3 +22,14 @@ Fix applied to /home/nick/.gopi/gopi-163-poll.py (backup .bak-before-date-scan-f
   monotonic with UID: measured 22:14:24 … 22:24:08, 22:35:51, … 00:00:11, no inversion)
 - the `break` on `dt <= since` turned into `continue` so the whole probe window is scanned
 - dry-run after patch: "no new mail (timeline 2026-12-24T00:00:06Z )", rc 0.
+
+## 3. Follow-up: host-specific cache + upstream rewrite
+- Operator screenshot showed the OLD example (revid 192266) on en.cppreference.com.
+  Measured: en.cppreference.com/w/cpp/string/basic_string/stof → cf-cache-status HIT,
+  age ~11805s, Last-Modified Sun 20 Dec; ?cb= → MISS new. Meanwhile cppreference.com (no en.)
+  → HIT with Last-Modified Thu 24 Dec 00:25:47, NEW content. The two hostnames have
+  separate Cloudflare caches; en. is stale. action=purge posted (MediaWiki-level only).
+- make_exception_ptr was REWRITTEN upstream by Cubbi, revid 192670 (2026-12-24T00:13:03Z):
+  "let's focus more on make_exception_ptr's raison d'etre" — new example uses
+  promise::set_exception(make_exception_ptr(runtime_error)) + future.get rethrow across threads.
+  Our report_error version is superseded by the maintainer's edit.
