@@ -1,0 +1,7 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7	clang(16.2-sysroot)	run_gcc16
+ex01_hh_mm_ss_accessors.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex02_hh_mm_ss_operator_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex03_weekday_operator_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex04_month_day_operator_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex05_atomic_ref_operator_arith2.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex06_atomic_ref_operator_arith3.cpp	c++20	0	0	0	0	0	0	0	0	0	0
