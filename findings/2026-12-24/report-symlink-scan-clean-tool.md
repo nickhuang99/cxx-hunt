@@ -49,3 +49,15 @@ y1..y45 环（45 跳环）、z1..z60 环（60 跳环）、w1..w100→good/f.txt�
   并注明遍历顺序不受 directory_options 控制、要排序得自己 std::sort。
 - 本工具是该例子的深入版（多出 cyclic 检测 + 绕过 40 hop 的用户态解析 + 两遍分类再删）；
   在页面上做成完整 ~100 行例子会偏长，建议保持页面例子为"清理"，工具的 cyclic 判定思路以文字 note 补充（待操作员定）。
+
+## 七、按操作员意见精简：例子缩到 29 行，已提交 cpp/filesystem/read_symlink（revid 192681）
+操作员指出：例子不该 100 行，创建过程用 for 循环两句就够（L0->L1->...->L99->L0），
+搜索/排序/删除其实几行就完。于是把"超过 40 hop 的环怎么发现"做成 29 行小例子：
+- 建 100 链的环：`for (int i = 0; i < 100; ++i) fs::create_symlink("L"+std::to_string((i+1)%100), dir/("L"+std::to_string(i)));`
+- `fs::exists(dir/"L0", ec)` → 0，ec.message() = "Too many levels of symbolic links"（内核 40 跳上限）
+- 手动逐跳：`p = p.parent_path() / fs::read_symlink(p);`（read_symlink 只读 link 文本不解析）
+  直到回到 L0 → "cycle length: 100 links"
+- `fs::remove_all(dir)` 删的是 link 自身，不跟目标。
+实测 GCC 16.2 -std=c++23 -O2 -Wall -Wextra -pedantic 通过，clang-17.0.6 同样通过，输出一致；
+cppreference cpp/filesystem/read_symlink revid 192681（2026-12-24T03:01:17Z）新增为第二 Example，
+parse 渲染完整（页面里 pre count=4 = 两例的 code 与 output）。
