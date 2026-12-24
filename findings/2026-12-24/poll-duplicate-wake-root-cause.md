@@ -35,3 +35,19 @@
 - 重复投递统计：`python3 - <<'PY'` 读 messages/inbox.jsonl 统计 kind=delivered 的 id 计数（432/432 唯一）
 - 双通道：`grep -c "请读它并按内容处理" session.jsonl` = 16；MID 集合交集 = 16/16
 - 日志同 uid 重复：`grep -o '^uid [0-9]*' gopi-163-poll-hp.log | sort | uniq -c | sort -rn | head`
+
+
+## 六、已修复（2026-12-24 19:10 CST，HP 脚本 /home/nick/.gopi/gopi-163-poll.py）
+操作员指示「自己能修就自己修」。改动（备份 gopi-163-poll.py.bak-before-dupfix-20261224，13720B → 16618B）：
+1. **单通道投递**：chat_alive 为真 → 只 `gopi notify`；chat 不在 → 只 `wake_chat`(-p)；任一失败才退回另一条兜底。删掉 main 里「先 notify 再 wake_chat」的双投结构。
+2. **Message-ID 去重缓存**：`<SINCE_FILE>.seen-mids`（env GOPI_163_POLL_SEEN_FILE 可覆盖），同一 MID 只投一次（跨轮次、跨通道）；投递成功后逐封写 since。
+3. **单实例锁**：`fcntl.flock` 非阻塞锁 `<SINCE_FILE>.lock`，拿不到就打印 skip 退出（cron 5 分钟一轮不重叠）。
+4. **`M.logout()` 包 try/except**（实测 163 两度抛 ssl.SSLEOFError；放在所有投递与落盘之后，不影响结果）。
+
+验证（/tmp/polltest 用假 GOPI 可执行 + 真 163 IMAP）：
+- 场景 A chat 不在（假 session）：6 封新邮件 → 1 次 `chat --resume … -p`（首封，fake 未产出故判失败退回 notify）+ 5 次 `notify`；**每封只投一次**。
+- 场景 B 同 since 重跑：6 封全部 `skip dup`，外部调用 0 次。
+- 场景 C chat 存活（真 on-duty session）：6 封 → 6 次 `notify`，0 次 -p。
+- 场景 D 锁被另一进程持有：立即 `another poll round is running (lock busy) -> skip`。
+- 现网 cron 19:10 一轮已跑新脚本：`no new mail`，`.lock` 文件已出现，日志正常。
+- 已通知 searchbot 把同款改到 sager 的 gmail 轮询器（notebook c 同）。
