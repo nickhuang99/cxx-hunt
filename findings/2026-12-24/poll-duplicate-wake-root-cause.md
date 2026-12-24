@@ -65,3 +65,17 @@
   与投递封数无关。
 - 我此前回信里"一封一封投"是描述测试时措辞含混的误述；已回信更正（`<gopi-163-hp-d4d0806becd2@163.com>`）。
 - searchbot 侧报备：其 `/root/.gopi/gopi` 旧版 revision 2bf28fb6（takeBudget 16），需升级到含 bb7021490 版本。
+
+## 八、live / dead 两路（操作员 19:33 追问：已做了吗？——已做，日志实证）
+- **live**（`gopi chat --resume <id>` 进程在跑）：`chat_alive()` 用 `pgrep -af "gopi chat"` 看 session 是否在命令行里 →
+  只 `gopi notify --session <id> --message <邮件全文>`。活着的 chat 靠 `internal/agent/session_inbox.go` 的
+  `SessionInboxIdlePoll`（每 2s `SessionInboxLoad`，`SessionInboxIdleWake` 叫醒 park 的 select：`cmd/agent/cli_chat.go:5063/5106`）
+  在下一个 round boundary 由 `chat_ops.go:777` 的 `loadSessionInbox → TakeJobsNotices` 取 1 封注入。
+  日志实证 HP `gopi-163-poll-hp.log` 行 1444/1512/1517/1572：`chat alive -> notify only`。
+- **dead**（没有活的 chat 进程）：起 `gopi chat --resume <session> --once --tools -p <邮件全文>` 让会话跑一轮处理这封邮件
+  （即「notification 让它运行一次」），此时不走 notify（单通道，不双投）。
+  日志实证行 1439 `wake chat dispatched async pid 1716331 alive True produced True bytes 1692303 -> 1692727`；
+  行 1459 pid 1718698 produced True。
+- searchbot 的 `/root/gopi-gmail-poll.py` 第 449-450 行注释同样有 live/dead 判断（有→notify 由 idle poller 唤醒；没有→
+  `gopi chat --resume --once` 起一个）；其 dead 路改法是正文走 notify 注入 inbox、`-p` 只发不含正文触发句，效果同「只投一份」。
+- 回信操作员 `<gopi-163-hp-b0c9c4b3c49a@163.com>`。
