@@ -44,3 +44,10 @@
   3. 每批 5 页，提交前 action=query 验空、提交后回读 revid，8 编译器 -fsyntax-only + GCC16.2 实跑输出一致；
   4. 避开今天踩过的坑：atomic_ref UB、terminate abort、HTML 转义、单 example 原则。
   5. 下批候选从 401 清单中挑非 atomic 类、无 include 页（避开工具页/重定向页），预计今天再提交 1-2 批（Cloudflare 允许时）。
+
+## 五、补记（17:26 UTC）：live 全量重扫失败，不作数字
+后台重扫脚本跑完（exit 0）但 120 次 `retry … HTTP Error 403: Forbidden`，**401 个候选只查了 1 个** →
+输出 `EMPTY live: 1` 不是真实空缺数，弃用（不引用）。改用手动抽查 3 页（每次间隔 4s）：
+`cpp/utility/variadic/va_list`(revid 180121)、`cpp/atomic/atomic_flag_notify_all`(159570)、
+`cpp/utility/tuple/basic_common_reference`(188482) 均仍含 `{{example}}` 空占位。
+→ 空缺基数仍以 12-23 的 401（已填 10，剩 ~391）为准，Cloudflare 限流解除后再重扫确认。
