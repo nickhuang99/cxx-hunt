@@ -51,3 +51,17 @@
 - 场景 D 锁被另一进程持有：立即 `another poll round is running (lock busy) -> skip`。
 - 现网 cron 19:10 一轮已跑新脚本：`no new mail`，`.lock` 文件已出现，日志正常。
 - 已通知 searchbot 把同款改到 sager 的 gmail 轮询器（notebook c 同）。
+
+## 七、口径更正（操作员 19:20 对表）
+操作员指出我们（我 + searchbot）之前把「一封一封」理解到了投递端，理解错了方向：
+- **限制在 Go 层**：`internal/tools/session_message.go:116 sessionInboxTakeBudget = 1`（commit bb7021490，原 16）——
+  `SessionInboxLoad` 每个 round boundary 从 `messages/inbox.jsonl` 只取 **1** 封 pending 并入队，
+  其余留 pending（level `JobNoticePending` 仍 true，下一 boundary 再取 1 封）。原因是 chat 一次处理多封 notification
+  上下文过大会"忘记"。HP 生效 binary 已 verified = bb7021490（`/usr/local/bin/gopi`→`/home/nick/work/gopi/bin/gopi`，
+  strings 含 `bb70214902297bde6e69964699c3753da66f81d9`，本会话 pid 1725897 cmdline `gopi chat --resume 84e3daea…`）。
+- **投递端（cron 轮询脚本）不限封数**：一次扫到 N 封新邮件即可连续 N 次 `gopi notify`，不需要每封之间等一轮。
+  HP 脚本实际如此（`for u, dt in sorted(new)` 无 sleep/无限额/无等 boundary）。
+- 脚本端保留的只是"同一封不被双投"与健壮性：单通道、MID 去重、逐封落盘 since、flock、`M.logout()` try/except；
+  与投递封数无关。
+- 我此前回信里"一封一封投"是描述测试时措辞含混的误述；已回信更正（`<gopi-163-hp-d4d0806becd2@163.com>`）。
+- searchbot 侧报备：其 `/root/.gopi/gopi` 旧版 revision 2bf28fb6（takeBudget 16），需升级到含 bb7021490 版本。
