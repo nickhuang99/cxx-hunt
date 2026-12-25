@@ -172,4 +172,11 @@ a{color:#2b6cb0}</style></head><body>
 <li>绕过：<code>https://en.cppreference.com/w/&lt;page&gt;?cb=&lt;random&gt;</code> 或永久链接 <code>https://en.cppreference.com/w/index.php?oldid=&lt;revid&gt;</code>。 用 <code>?cb=</code> 实测 16 页全 200 且 Example 段有 <code>int main</code> 代码（期间 2 次 403 为限流，重试即 200）。</li>
 <li>另记：Space Mission 随后改了我的 2 页版式（192835 accessors、192842/192843 month_day/operator_ltlt），例子仍在。</li>
 </ul>
+<h2 id="附二三页-example-渲染被提前截断-已修revid-192844192846">附二：三页 example 渲染被提前截断 → 已修（revid 192844–192846）</h2>
+<ul>
+<li>现象：操作员 09:2x 反馈「这个链接你还没做啊」；查 <code>action=parse</code> 发现 3 页 Example 段渲染成 「代码半截 + 字面 <code>|output=</code> + <code>}}</code>」，即 <code>{{example}}</code> 模板被 C++ 代码里的嵌套右花括号 <code>}}</code> （<code>month{1}}</code>、<code>weekday{1}, 2}}</code>、<code>month{1}};</code>）<strong>提前闭合</strong>，模板没吃到完整代码，页面看起来像没写。 （同样的代码在 action=query 原文里是完整的，所以「API 有码、页面没码」——与 CDN 缓存是两个不同原因。）</li>
+<li>处置：3 页按 cppreference 既有写法用 <code>&lt;!-- --&gt;</code> 打断右花括号（Space Mission 在 192843 对 month_day 也这么改的）： · cpp/chrono/year_month/operator_ltlt revid 192844（2026-12-25T01:27:13Z） · cpp/chrono/month_weekday/operator_ltlt revid 192845（01:27:32Z） · cpp/chrono/year_month/formatter revid 192846（01:27:52Z）</li>
+<li>复验：3 页 action=parse 的 Example 段 <code>|output=</code> 字面量 0、<code>{{</code> 0、代码含 <code>int main</code>、Output 正常； 全 16 页逐页 parse 扫过，无一页残留模板泄漏（之前把 C++ 嵌套花括号 <code>}}</code> 误报成泄漏的自查脚本已改判据）。</li>
+<li>教训（写进工作规则）：写完 example 后要 <code>action=parse</code> 看<strong>渲染结果</strong>，不能只看 action=query 原文—— C++ 里形如 <code>foo{bar{x}}</code> 的 <code>}}</code> 会让 <code>{{example}}</code> 提前闭合；遇到就在两个 <code>}</code> 之间插 <code>&lt;!-- --&gt;</code>。</li>
+</ul>
 </body></html>
