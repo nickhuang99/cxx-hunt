@@ -25,3 +25,14 @@
 - HP 现在到 `www.staroceans.com` 不通：DNS 解析到 209.38.5.80，ping 100% loss，curl 返回 000。
 - HP `/home/nick/.s3cfg` 的 key 报 `403 InvalidAccessKeyId`；有效凭据在 sager（`/home/nick/.s3cfg-do`），sager 当前 ssh 不通（No route to host）。
 - 需要操作员给出镜像的访问方式（URL / 目录 / 同步命令），以及是否仍要我把每页同时提交到官网。
+
+## 实测：staroceans 镜像现状（2026-12-26 05:1xZ，HTTPS）
+- `https://www.staroceans.com/` 根：curl 25s 超时 (000)（操作员说「确实很慢」）
+- `https://www.staroceans.com/cplusplus/index.html` → 403；响应头 `x-amz-request-id`，正文 XML：
+  `<Code>AccessDenied</Code><BucketName>staroceans.org</BucketName>` → S3 桶回退后该 key 不存在
+- `https://www.staroceans.com/cpp/index.html` → 200，65,786B，`<title>/cpp/ · listing</title>`（目录列表）
+- 镜像真实路径：`https://www.staroceans.com/cpp/en/cpp/<path>.html`（`/cpp/en/` = cppreference 首页；`/cpp/en/cpp/` = Index）
+- 内容 = **2025-02-09 快照**：`/cpp/en/cpp/chrono/hh_mm_ss/accessors.html` 43,060B，etag `63a6d281d9de4ea0995540ee58d3286f`，
+  与 HP 本地 `/mnt/sda3/diabloforum/cpp-20250209/...` md5 逐字节相同；页面仍 `Reason: no example`。
+  抽查 forward_list / chrono/month_day/operator_ltlt / atomic/atomic_notify_all 同样 no-example。
+- 结论：镜像非最新；要展示「官网已改」的内容需先重抓（脚本/host 待 PM/operator 指定）。
