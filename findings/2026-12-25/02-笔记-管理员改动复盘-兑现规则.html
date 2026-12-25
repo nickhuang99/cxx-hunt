@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02-笔记-管理员改动复盘-兑现规则.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}</style></head><body>
+<!-- doc-class: normative -->
+<h1 id="笔记-0212-24-管理员-cubbi-改动的复盘按他一改一改对表看今天是否兑现">笔记 02：12-24 管理员 Cubbi 改动的复盘（按他一改一改对表，看今天是否兑现）</h1>
+<p>12-24 我用 API diff 拿到 36 页里 23 页被 Cubbi 改过（见 study/2026-12-24/13-报告）。今天写 6 页前逐条套他的规则：</p>
+<h2 id="他改了什么-我今天怎么做">他改了什么 → 我今天怎么做</h2>
+<ol type="1">
+<li><strong>一页一 example</strong>（192698 directory_options “back to 1 example without clutter”；192699 read_symlink 删掉第二个 100 环例子） → 今天 6 页每页恰好 1 个 example，无第二块、无 100 环式边界构造。</li>
+<li><strong>典型用例，不要 obscura</strong>（User talk “best to illustrate simple, typical use case rather than obscura (100-link cycles?)”） → 6 页全是典型调用：<code>hh_mm_ss{-2h-3min-45s}</code> 读数、<code>std::cout &lt;&lt; weekday{3}</code>、<code>atomic_ref +=/-=</code>、位运算复合赋值。无工具程序、无边界花活。</li>
+<li><strong>代码内不写条文/长注释</strong>（192671 assume_aligned “rm comments citing standard paragraphs”；192698 “standard refs in example comments”） → 今天 6 个例子的代码内 0 行注释；解释全部交给页面正文（已有的 dcl/Notes 不动）。</li>
+<li><strong>atomic_ref 存活期间不许直访原对象</strong>（他修了 fetch_add/fetch_and/fetch_sub/compare_exchange/inout_ptr_t 5 页） → 今天的 arith2/arith3 两个例子把 ref 关在 <code>{ ... }</code> 块里，先在块内 <code>ref.load()</code>，出块后再 <code>std::cout &lt;&lt; counter/flags</code>。没有「ref 还在作用域里直接读原变量」。</li>
+<li><strong>terminate handler 用 abort()</strong>（192697 撤回我的 exit()）——今天没写 terminate 页面，规则保留在 GOPI.md §10。</li>
+<li><strong>wikitext 直接写 <code>&lt;</code> <code>&amp;</code>，不写 HTML 实体</strong>（192664-192668 “undo html escaping”） → 今天提交前用 html.unescape + grep 检查：6 个新 block 无 <code>&amp;amp;</code>/<code>&amp;lt;</code>；只有 <code>|=</code> 的管道字符需转成 <code>{{!}}=</code>（wikitext 表格分隔符），提交后回读确认 4 处都在且渲染正常。</li>
+<li><strong>先读提案/原作者意图</strong>（192670 make_exception_ptr “raison d’être”） → 动笔前先读了 6 页的 dcl 与 Return value，例子只演示该页自己写的行为：
+<ul>
+<li>hh_mm_ss/accessors：负时长 + 正时长各取一次 is_negative/hours/minutes/seconds/subseconds；</li>
+<li>hh_mm_ss/operator_ltlt：整秒/带毫秒/负值三行；</li>
+<li>weekday/operator_ltlt：有效两值 + 无效值（<code>wd.ok()==false</code> 的 <code>"10 is not a valid weekday"</code> 分支）；</li>
+<li>month_day/operator_ltlt：正常 + 闰日；</li>
+<li>atomic_ref arith2：<code>+=</code>/<code>-=</code>；</li>
+<li>atomic_ref arith3：<code>&amp;=</code>/<code>|=</code>/<code>^=</code>。</li>
+</ul></li>
+</ol>
+<h2 id="一条今天新踩的坑写进-03">一条今天新踩的坑（写进 03）</h2>
+<p>chrono 的 <code>operator&lt;&lt;</code>（hh_mm_ss/weekday/month_day）在 <strong>libstdc++ 11 头文件</strong>下编译不过（gcc 11.4 与 clang 默认链 gcc11 的 libstdc++ rc=1）， gcc 14.4+ 才通过。不是代码错——是 C++20 chrono 流输出在旧 libstdc++ 里缺实现。之前若用 8 编译器默认链跑，就会得到 5 个「失败」假阳性。 今天纠正了矩阵方法：clang 另加 <code>--gcc-install-dir</code> 指 libstdc++ 16.2 后再判，并把 8 编译器原样结果与 sysroot 结果都留在 matrix.tsv 两列里。</p>
+</body></html>

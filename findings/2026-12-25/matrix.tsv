@@ -5,3 +5,13 @@ ex03_weekday_operator_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
 ex04_month_day_operator_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
 ex05_atomic_ref_operator_arith2.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex06_atomic_ref_operator_arith3.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex07_year_month_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex08_weak_from_this.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex09_hard_link_count.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex10_iter_move.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex11_is_sufficiently_aligned.cpp	c++20	1	1	1	1	1	1	1	1	0	n/a
+ex12_month_weekday_ltlt.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex13_path_cmp.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex14_move_iterator_plus.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex15_forward_list.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex16_year_month_formatter.cpp	c++20	1	0	0	0	1	1	1	1	0	0

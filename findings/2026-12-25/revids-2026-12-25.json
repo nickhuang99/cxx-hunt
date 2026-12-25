@@ -28,5 +28,55 @@
   "revid": 192773,
   "timestamp": "2026-12-24T21:20:09Z",
   "user": "Nickhuang99"
+ },
+ "cpp/memory/enable_shared_from_this/weak_from_this": {
+  "revid": 192826,
+  "timestamp": "2026-12-25T00:33:26Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/filesystem/directory_entry/hard_link_count": {
+  "revid": 192827,
+  "timestamp": "2026-12-25T00:33:50Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/iterator/ranges/iter_move": {
+  "revid": 192828,
+  "timestamp": "2026-12-25T00:34:10Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/filesystem/path/operator_cmp": {
+  "revid": 192829,
+  "timestamp": "2026-12-25T00:34:29Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/iterator/move_iterator/operator+": {
+  "revid": 192830,
+  "timestamp": "2026-12-25T00:34:51Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/container/forward_list": {
+  "revid": 192831,
+  "timestamp": "2026-12-25T00:35:16Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/chrono/year_month/operator_ltlt": {
+  "revid": 192832,
+  "timestamp": "2026-12-25T00:37:02Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/chrono/month_weekday/operator_ltlt": {
+  "revid": 192833,
+  "timestamp": "2026-12-25T00:37:23Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/memory/is_sufficiently_aligned": {
+  "revid": 192834,
+  "timestamp": "2026-12-25T00:37:49Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/chrono/year_month/formatter": {
+  "revid": 192837,
+  "timestamp": "2026-12-25T00:46:48Z",
+  "user": "Nickhuang99"
  }
 }
