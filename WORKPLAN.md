@@ -163,3 +163,11 @@
 ### 镜像更新决策（操作员 2026-12-26 05:54）
 - **不更新 cppreference 本地镜像**：官网 Cloudflare 人机验证/限流极严，重抓有 IP 黑名单风险；本地镜像(2025-02-09)与 starocean 上的一致，够用。
 - 两步工作流：① 本地挑 candidate（/mnt/sda3/diabloforum/cpp-20250209，不做大规模官网搜索）② 只有最后一刻确认/提交才调官网 API（验空→提交→回读→parse），每请求间隔 ≥3-5s、一轮 ≤10。
+
+### 本地全库候选扫描（2026-12-26，本地镜像 6640 html 实测）
+- `grep -rl 'Reason: no example' cpp --include='*.html'`（cwd=/mnt/sda3/diabloforum/cpp-20250209/en）= **954 页**
+  （12-23 的「401」是子集扫描，非全库；以后以 954 为本地基数，仍须官网 API 逐页验空才算真空缺）。
+- 分布 top：container/mdspan 44、experimental/ranges 33、utility/functional 28、ranges/chunk_view 20、
+  io/basic_streambuf 18、ranges/enumerate_view 17、experimental/simd 15、utility/expected 14、atomic/atomic_ref 13。
+- 优先级：先挑小页、规则清楚的（atomic/*、chrono/*、utility/expected、container/* 简单成员函数），
+  mdspan/experimental/simd 这类需要 C++23/26 与专门编译器的后置。
