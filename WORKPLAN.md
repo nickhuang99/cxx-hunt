@@ -171,3 +171,15 @@
   io/basic_streambuf 18、ranges/enumerate_view 17、experimental/simd 15、utility/expected 14、atomic/atomic_ref 13。
 - 优先级：先挑小页、规则清楚的（atomic/*、chrono/*、utility/expected、container/* 简单成员函数），
   mdspan/experimental/simd 这类需要 C++23/26 与专门编译器的后置。
+
+### 12-26 候选表更正与选页（PM 2026-12-26：归一化下划线后 904 条）
+- 候选表 findings/2026-12-26/cppref-noexample-candidates.tsv = **904 条数据**（905 行含表头），md5 477f514b1ea2d71e0010affb516cb1ac，commit 966e6d5。
+  旧 920 版作废（扣漏 16 条带下划线的已提交 title）。
+- 首批 12 页（本地 cpp-20250209 实测版本年份）：
+  · cpp/atomic/atomic_fetch_xor（C++11）、cpp/atomic/atomic/notify_all（C++20）、cpp/atomic/atomic/notify_one（C++20）、
+    cpp/atomic/atomic_flag/notify_all（C++20）  —— 4 页
+  · cpp/chrono/day/formatter、cpp/chrono/weekday/formatter（C++20）、cpp/chrono/month_weekday/formatter（C++20） —— 3 页
+  · cpp/utility/functional/ranges/less、ranges/greater（C++20）、bit_and_void（C++14）、
+    reference_wrapper/reference_wrapper（C++11）、copyable_function（C++26，需 -std=c++26） —— 5 页
+  共 12 页；atomic_fetch_max（C++26）留到下一批（需 gcc16.2 -std=c++26，12-25 已验可跑）。
+- 口径：先本地写 12 个 .cpp + matrix，最后才逐页官网「确认」（每页 1-2 请求）。
