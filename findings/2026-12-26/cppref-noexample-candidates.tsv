@@ -18,8 +18,6 @@ cpp/atomic/atomic ref/fetch max	en/cpp/atomic/atomic_ref/fetch_max.html	cpp/atom
 cpp/atomic/atomic ref/fetch min	en/cpp/atomic/atomic_ref/fetch_min.html	cpp/atomic
 cpp/atomic/atomic ref/notify all	en/cpp/atomic/atomic_ref/notify_all.html	cpp/atomic
 cpp/atomic/atomic ref/notify one	en/cpp/atomic/atomic_ref/notify_one.html	cpp/atomic
-cpp/atomic/atomic ref/operator arith2	en/cpp/atomic/atomic_ref/operator_arith2.html	cpp/atomic
-cpp/atomic/atomic ref/operator arith3	en/cpp/atomic/atomic_ref/operator_arith3.html	cpp/atomic
 cpp/atomic/atomic ref/wait	en/cpp/atomic/atomic_ref/wait.html	cpp/atomic
 cpp/chrono/clock cast	en/cpp/chrono/clock_cast.html	cpp/chrono
 cpp/chrono/day/formatter	en/cpp/chrono/day/formatter.html	cpp/chrono
@@ -30,17 +28,13 @@ cpp/chrono/file clock/to from utc	en/cpp/chrono/file_clock/to_from_utc.html	cpp/
 cpp/chrono/gps clock/from stream	en/cpp/chrono/gps_clock/from_stream.html	cpp/chrono
 cpp/chrono/gps clock/from utc	en/cpp/chrono/gps_clock/from_utc.html	cpp/chrono
 cpp/chrono/gps clock/to utc	en/cpp/chrono/gps_clock/to_utc.html	cpp/chrono
-cpp/chrono/hh mm ss/accessors	en/cpp/chrono/hh_mm_ss/accessors.html	cpp/chrono
 cpp/chrono/hh mm ss/duration	en/cpp/chrono/hh_mm_ss/duration.html	cpp/chrono
-cpp/chrono/hh mm ss/operator ltlt	en/cpp/chrono/hh_mm_ss/operator_ltlt.html	cpp/chrono
 cpp/chrono/local info/formatter	en/cpp/chrono/local_info/formatter.html	cpp/chrono
 cpp/chrono/local t/formatter	en/cpp/chrono/local_t/formatter.html	cpp/chrono
 cpp/chrono/local t/from stream	en/cpp/chrono/local_t/from_stream.html	cpp/chrono
 cpp/chrono/month/formatter	en/cpp/chrono/month/formatter.html	cpp/chrono
-cpp/chrono/month day/operator ltlt	en/cpp/chrono/month_day/operator_ltlt.html	cpp/chrono
 cpp/chrono/month day last/formatter	en/cpp/chrono/month_day_last/formatter.html	cpp/chrono
 cpp/chrono/month weekday/formatter	en/cpp/chrono/month_weekday/formatter.html	cpp/chrono
-cpp/chrono/month weekday/operator ltlt	en/cpp/chrono/month_weekday/operator_ltlt.html	cpp/chrono
 cpp/chrono/month weekday last/formatter	en/cpp/chrono/month_weekday_last/formatter.html	cpp/chrono
 cpp/chrono/month weekday last/operator ltlt	en/cpp/chrono/month_weekday_last/operator_ltlt.html	cpp/chrono
 cpp/chrono/parse	en/cpp/chrono/parse.html	cpp/chrono
@@ -53,13 +47,10 @@ cpp/chrono/time zone/to sys	en/cpp/chrono/time_zone/to_sys.html	cpp/chrono
 cpp/chrono/tzdb/locate zone	en/cpp/chrono/tzdb/locate_zone.html	cpp/chrono
 cpp/chrono/utc clock/from stream	en/cpp/chrono/utc_clock/from_stream.html	cpp/chrono
 cpp/chrono/weekday/formatter	en/cpp/chrono/weekday/formatter.html	cpp/chrono
-cpp/chrono/weekday/operator ltlt	en/cpp/chrono/weekday/operator_ltlt.html	cpp/chrono
 cpp/chrono/weekday indexed/formatter	en/cpp/chrono/weekday_indexed/formatter.html	cpp/chrono
 cpp/chrono/weekday last/formatter	en/cpp/chrono/weekday_last/formatter.html	cpp/chrono
 cpp/chrono/weekday last/operator ltlt	en/cpp/chrono/weekday_last/operator_ltlt.html	cpp/chrono
 cpp/chrono/year/formatter	en/cpp/chrono/year/formatter.html	cpp/chrono
-cpp/chrono/year month/formatter	en/cpp/chrono/year_month/formatter.html	cpp/chrono
-cpp/chrono/year month/operator ltlt	en/cpp/chrono/year_month/operator_ltlt.html	cpp/chrono
 cpp/chrono/year month day/formatter	en/cpp/chrono/year_month_day/formatter.html	cpp/chrono
 cpp/chrono/year month day/operator ltlt	en/cpp/chrono/year_month_day/operator_ltlt.html	cpp/chrono
 cpp/chrono/year month day last/formatter	en/cpp/chrono/year_month_day_last/formatter.html	cpp/chrono
@@ -107,7 +98,6 @@ cpp/container/flat set/lower bound	en/cpp/container/flat_set/lower_bound.html	cp
 cpp/container/flat set/operator cmp	en/cpp/container/flat_set/operator_cmp.html	cpp/container
 cpp/container/flat set/swap	en/cpp/container/flat_set/swap.html	cpp/container
 cpp/container/flat set/upper bound	en/cpp/container/flat_set/upper_bound.html	cpp/container
-cpp/container/forward list	en/cpp/container/forward_list.html	cpp/container
 cpp/container/forward list/before begin	en/cpp/container/forward_list/before_begin.html	cpp/container
 cpp/container/map/count	en/cpp/container/map/count.html	cpp/container
 cpp/container/map/lower bound	en/cpp/container/map/lower_bound.html	cpp/container
@@ -336,7 +326,6 @@ cpp/experimental/unique resource/unique resource	en/cpp/experimental/unique_reso
 cpp/experimental/weak ptr	en/cpp/experimental/weak_ptr.html	cpp/experimental
 cpp/experimental/weak ptr/weak ptr	en/cpp/experimental/weak_ptr/weak_ptr.html	cpp/experimental
 cpp/filesystem/directory entry/directory entry	en/cpp/filesystem/directory_entry/directory_entry.html	cpp/filesystem
-cpp/filesystem/directory entry/hard link count	en/cpp/filesystem/directory_entry/hard_link_count.html	cpp/filesystem
 cpp/filesystem/directory entry/operator=	en/cpp/filesystem/directory_entry/operator=.html	cpp/filesystem
 cpp/filesystem/directory entry/refresh	en/cpp/filesystem/directory_entry/refresh.html	cpp/filesystem
 cpp/filesystem/directory iterator/directory iterator	en/cpp/filesystem/directory_iterator/directory_iterator.html	cpp/filesystem
@@ -348,7 +337,6 @@ cpp/filesystem/filesystem error/filesystem error	en/cpp/filesystem/filesystem_er
 cpp/filesystem/filesystem error/operator=	en/cpp/filesystem/filesystem_error/operator=.html	cpp/filesystem
 cpp/filesystem/path/formatter	en/cpp/filesystem/path/formatter.html	cpp/filesystem
 cpp/filesystem/path/has path	en/cpp/filesystem/path/has_path.html	cpp/filesystem
-cpp/filesystem/path/operator cmp	en/cpp/filesystem/path/operator_cmp.html	cpp/filesystem
 cpp/filesystem/recursive directory iterator/increment	en/cpp/filesystem/recursive_directory_iterator/increment.html	cpp/filesystem
 cpp/filesystem/recursive directory iterator/pop	en/cpp/filesystem/recursive_directory_iterator/pop.html	cpp/filesystem
 cpp/filesystem/recursive directory iterator/recursion pending	en/cpp/filesystem/recursive_directory_iterator/recursion_pending.html	cpp/filesystem
@@ -471,7 +459,6 @@ cpp/iterator/basic const iterator/operator cmp	en/cpp/iterator/basic_const_itera
 cpp/iterator/basic const iterator/operator*	en/cpp/iterator/basic_const_iterator/operator_star_.html	cpp/iterator
 cpp/iterator/indirectly readable traits	en/cpp/iterator/indirectly_readable_traits.html	cpp/iterator
 cpp/iterator/move iterator/move iterator	en/cpp/iterator/move_iterator/move_iterator.html	cpp/iterator
-cpp/iterator/move iterator/operator+	en/cpp/iterator/move_iterator/operator+.html	cpp/iterator
 cpp/iterator/move iterator/operator-	en/cpp/iterator/move_iterator/operator-.html	cpp/iterator
 cpp/iterator/move iterator/operator-2	en/cpp/iterator/move_iterator/operator-2.html	cpp/iterator
 cpp/iterator/move iterator/operator=	en/cpp/iterator/move_iterator/operator=.html	cpp/iterator
@@ -483,7 +470,6 @@ cpp/iterator/move sentinel/operator=	en/cpp/iterator/move_sentinel/operator=.htm
 cpp/iterator/ostreambuf iterator/failed	en/cpp/iterator/ostreambuf_iterator/failed.html	cpp/iterator
 cpp/iterator/ostreambuf iterator/operator=	en/cpp/iterator/ostreambuf_iterator/operator=.html	cpp/iterator
 cpp/iterator/projected value t	en/cpp/iterator/projected_value_t.html	cpp/iterator
-cpp/iterator/ranges/iter move	en/cpp/iterator/ranges/iter_move.html	cpp/iterator
 cpp/iterator/ranges/iter swap	en/cpp/iterator/ranges/iter_swap.html	cpp/iterator
 cpp/language/attributes/optimize for synchronized	en/cpp/language/attributes/optimize_for_synchronized.html	cpp/language
 cpp/language/constant expression	en/cpp/language/constant_expression.html	cpp/language
@@ -509,11 +495,9 @@ cpp/memory/allocator traits/allocate	en/cpp/memory/allocator_traits/allocate.htm
 cpp/memory/allocator traits/allocate at least	en/cpp/memory/allocator_traits/allocate_at_least.html	cpp/memory
 cpp/memory/allocator traits/deallocate	en/cpp/memory/allocator_traits/deallocate.html	cpp/memory
 cpp/memory/allocator traits/destroy	en/cpp/memory/allocator_traits/destroy.html	cpp/memory
-cpp/memory/enable shared from this/weak from this	en/cpp/memory/enable_shared_from_this/weak_from_this.html	cpp/memory
 cpp/memory/inout ptr t/inout ptr	en/cpp/memory/inout_ptr_t/inout_ptr.html	cpp/memory
 cpp/memory/inout ptr t/inout ptr t	en/cpp/memory/inout_ptr_t/inout_ptr_t.html	cpp/memory
 cpp/memory/inout ptr t/operator ptr	en/cpp/memory/inout_ptr_t/operator_ptr.html	cpp/memory
-cpp/memory/is sufficiently aligned	en/cpp/memory/is_sufficiently_aligned.html	cpp/memory
 cpp/memory/make obj using allocator	en/cpp/memory/make_obj_using_allocator.html	cpp/memory
 cpp/memory/out ptr t	en/cpp/memory/out_ptr_t.html	cpp/memory
 cpp/memory/out ptr t/operator ptr	en/cpp/memory/out_ptr_t/operator_ptr.html	cpp/memory
