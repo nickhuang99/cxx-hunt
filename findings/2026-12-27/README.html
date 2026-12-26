@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: README.md</span></div>
+<h1 id="2026-12-27--cppreference-新-example-批-217-例提交-评审修改">2026-12-27 — cppreference 新 example 批 2（17 例提交）+ 评审修改</h1>
+<p>今日（12-27 北京时间 / 2026-12-26 20:07–22:07Z）提交 <strong>17 个新 example</strong> 到 cppreference（均以 Nickhuang99 提交、action=submit 200、API 回读确认）， 加上 12-26 晚的 4 个（day/formatter 193056、atomic_notify_one 193059、ranges/greater 193060、bit_and_void 193061）， 今天累计 <strong>21 个 revid</strong>（对应 21 个页面）。</p>
+<h2 id="文件">文件</h2>
+<ul>
+<li><code>table-21-examples.md</code> — 操作员要求的三列表：21 条 × (cppreference 页面 / Star Oceans 例子源码 / 自托管 cppreference / 委员会提案)</li>
+<li><code>matrix.tsv</code> — 15 个用例 × 8 编译器（gcc11.4/14.4/15.3/16.2 + clang13/17/22/23）+ clang(16.2-sysroot) + run_gcc16 的退出码矩阵</li>
+<li><code>revids-2026-12-27.json</code> — 17 条提交的 revid/timestamp/user/before-revid/源文件</li>
+<li><code>examples/</code> — 15 个 .cpp 源码（ex13..ex27；ex13–ex26 C++20，ex27 C++26）</li>
+<li><code>../2026-12-26/</code> — 前 12 个例子的源码与报告（ex01..ex12）</li>
+</ul>
+<h2 id="今日提交清单17-条revid-升序">今日提交清单（17 条，revid 升序）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>页面</th>
+<th>revid</th>
+<th>源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>cpp/atomic/atomic_flag_notify_all</td>
+<td>193063</td>
+<td>ex04_atomic_flag_notify_all.cpp</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>cpp/utility/functional/copyable_function</td>
+<td>193070</td>
+<td>ex12_copyable_function.cpp</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>cpp/chrono/weekday_indexed/formatter</td>
+<td>193075</td>
+<td>ex13_weekday_indexed_formatter.cpp</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>cpp/chrono/year_month_day/formatter</td>
+<td>193076</td>
+<td>ex16_year_month_day_formatter.cpp</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>cpp/chrono/year_month_day/operator_ltlt</td>
+<td>193077</td>
+<td>ex19_year_month_day_operator_ltlt.cpp</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>cpp/chrono/weekday_last/operator_ltlt</td>
+<td>193078</td>
+<td>ex20_weekday_last_operator_ltlt.cpp</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>cpp/chrono/hh_mm_ss/duration</td>
+<td>193079</td>
+<td>ex23_hh_mm_ss_duration.cpp</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>cpp/chrono/month_day_last/formatter</td>
+<td>193080</td>
+<td>ex14_month_day_last_formatter.cpp</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>cpp/chrono/month_weekday_last/formatter</td>
+<td>193081</td>
+<td>ex15_month_weekday_last_formatter.cpp</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>cpp/chrono/year_month_day_last/formatter</td>
+<td>193082</td>
+<td>ex17_year_month_day_last_formatter.cpp</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>cpp/chrono/year_month_weekday/formatter</td>
+<td>193083</td>
+<td>ex18_year_month_weekday_formatter.cpp</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>cpp/chrono/month_weekday_last/operator_ltlt</td>
+<td>193084</td>
+<td>ex21_month_weekday_last_operator_ltlt.cpp</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>cpp/chrono/year_month_weekday/operator_ltlt</td>
+<td>193085</td>
+<td>ex22_year_month_weekday_operator_ltlt.cpp</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>cpp/chrono/clock_cast</td>
+<td>193086</td>
+<td>ex24_clock_cast.cpp</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>cpp/chrono/zoned_time/formatter</td>
+<td>193087</td>
+<td>ex26_zoned_time_formatter.cpp</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>cpp/atomic/atomic/fetch_max</td>
+<td>193089</td>
+<td>ex27_atomic_fetch_max.cpp</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>cpp/atomic/atomic/fetch_min</td>
+<td>193090</td>
+<td>ex27_atomic_fetch_max.cpp</td>
+</tr>
+</tbody>
+</table>
+<p>（12-26 晚 4 条：day/formatter 193056、atomic_notify_one 193059、ranges/greater 193060、bit_and_void 193061）</p>
+<h2 id="观察本轮新踩的坑">观察（本轮新踩的坑）</h2>
+<ul>
+<li>源文件里不能出现 <code>}}</code>（会提前闭合 {{example}} 模板）。6 个 chrono 例子因 <code>month_day_last mdl{month{2}};</code> 这类嵌套花括号触发 ABORT，已改为先 <code>const month feb{2};</code> 再套用。</li>
+<li>提交 URL 用 <code>https://en.cppreference.com/index.php?&lt;api&gt;</code> 时偶发 403；改用 <code>action=query</code> 读 wikitext 的单个 API 调用也会 403（限流），提交脚本已带 65s 间隔 + skip 已存在。</li>
+<li>cpp/atomic/atomic/fetch_max 是 C++26；gcc16.2 支持 fetch_max/fetch_min（但 store_max 尚未实现）；gcc14/15 和 clang 均不支持。</li>
+<li>Star Oceans 自家 cppreference 镜像：<a href="https://www.staroceans.com/cpp/en/cpp/">https://www.staroceans.com/cpp/en/cpp/</a><path>.html（17/17 实测 200）。</li>
+<li>复核: <code>https://www.staroceans.com/study/2026-12-27/matrix.tsv</code>、<code>revids-2026-12-27.json</code>、examples/*.cpp 待 S3 上传并 sager scp。</li>
+</ul>
+</body></html>
