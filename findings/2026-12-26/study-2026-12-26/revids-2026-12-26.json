@@ -7,9 +7,11 @@
   "note": "improved example: show bit patterns before/after XOR (bitset<8>)"
  },
  "cpp/chrono/day/formatter": {
-  "revid": 192993,
-  "timestamp": "2026-12-26T02:13:03Z",
-  "user": "Nickhuang99"
+  "revid": 193056,
+  "revid_first": 192993,
+  "timestamp": "2026-12-26T20:15:58Z",
+  "user": "Nickhuang99",
+  "note": "example rewritten: show format_error boundary (%b/%B/%a throw) + month contrast"
  },
  "cpp/chrono/weekday/formatter": {
   "revid": 192994,

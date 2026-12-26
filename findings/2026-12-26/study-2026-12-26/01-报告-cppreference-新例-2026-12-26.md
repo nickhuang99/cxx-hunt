@@ -202,3 +202,33 @@ month {:%b} -> Mar
 另一个实测：把 `"{:%b}"` 写成**字面量** `std::format("{:%b}", day{15})`（不走 vformat）→ **编译期**报错
 `error: call to consteval function 'std::basic_format_string<char, std::chrono::day>("{:%b}")' is not a constant expression`（rc=2）
 —— 编译期就拦住，更说明「day 不能格式化月份名」是标准强约束。
+
+### 9) 提交结果：v3 例子已提交官网成功 —— revid 193056（2026-12-26T20:15:58Z，Nickhuang99）
+操作员 12-27 指示「提交给官网看能不能通过、管理员会不会打回来」。按 2026-12-26 已解除的 Cloudflare 403 窗口提交（单次，未批量）：
+- 页面：cpp/chrono/day/formatter（原 revid 192993 → 新 **193056**，1566 字节 wikitext）
+- 提交前 API 现读原文确认旧 example 块（const day d{15}; 15/15 两行）
+- 提交内容（完整例）：
+```cpp
+#include <chrono>
+#include <format>
+#include <iostream>
+
+int main()
+{
+    const std::chrono::day d{15};
+    std::cout << std::format("{:%d}", d) << '\n'; // 15
+
+    // a day holds only the day-of-month number: %b (month name) throws
+    try {
+        std::cout << std::vformat("{:%b}", std::make_format_args(d)) << '\n';
+    } catch (const std::format_error&) {
+        std::cout << "{:%b} -> format_error\n";
+    }
+
+    std::cout << std::format("{:%b}", std::chrono::month{3}) << '\n'; // Mar
+}
+```
+output: `15` / `{:%b} -> format_error` / `Mar`
+- 提交后用 API 回读 revid 193056 + parse 接口实测渲染：代码块完整、无 `{{!}}` 残留（parse HTML 中 0 处）、50594 字符页面正常。提交响应 `status 200 ok True`（无 loss of session data）。
+- 截至提交时无管理员回退（页面 HEAD=193056）；后续观察管理员意见。
+- 注意一个坑：`std::make_format_args(d)` 要求 lvalue，`day{15}` 临时量会编译错 —— 所以例子用 `const std::chrono::day d{15};`。
