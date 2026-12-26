@@ -293,4 +293,15 @@ int main()
 <li>截至提交时无管理员回退（页面 HEAD=193056）；后续观察管理员意见。</li>
 <li>注意一个坑：<code>std::make_format_args(d)</code> 要求 lvalue，<code>day{15}</code> 临时量会编译错 —— 所以例子用 <code>const std::chrono::day d{15};</code>。</li>
 </ul>
+<h3 id="10-操作员评审三点修改12-27-晨ex03-改写ex10-打比特ex09-补-negative-example">10) 操作员评审三点修改（12-27 晨）：ex03 改写、ex10 打比特、ex09 补 negative example</h3>
+<p>（1）ex03_atomic_notify_one —— 原例子只有一个 waiter，确实与 notify_all 无区别。改写为「4 个 waiter、逐个唤醒」： <code>std::array&lt;std::atomic&lt;int&gt;, 4&gt; slot;</code> + <code>std::atomic&lt;int&gt; done</code>；4 个 worker 各自 <code>atomic_wait(&amp;slot[i], 0)</code>， 主线程循环 i=0..3：<code>slot[i].store(1); atomic_notify_one(&amp;slot[i]); sleep 50ms;</code> 打印 <code>notified i -&gt; done = i</code>。 → 每个 notify_one 精确唤醒一个线程；<strong>不需要 mutex</strong>（每个线程只加自己的 done.fetch_add）；sleep 给被唤醒线程运行时间，使「一个一个被唤醒、一个一个完成」可见。 运行（gcc16.2）：notified 1 -&gt; done = 1 / 2 -&gt; 2 / 3 -&gt; 3 / 4 -&gt; 4。</p>
+<p>（2）ex10_bit_and_void —— 原例只打印 8 和 5，与位运算脱钩。改写为 bitset&lt;8&gt; 打印： a=00001100, b=00001010, a&amp;b=00001000; c=00001111, d=00000101, c&amp;d=00000101。 → 一眼看出 and_ 就是按位与。</p>
+<p>（3）ex09_ranges_greater —— 操作员问「到底什么是 range？是不是必须同类型、可比较、满足 total order？继承兼容算不算？」补了 negative + 条文依据： · 标准 [range.cmp]/6：<code>ranges::greater::operator()</code> <strong>Constraints: T and U satisfy totally_ordered_with</strong>。 · [concept.totallyordered]/2：<code>totally_ordered_with&lt;T,U&gt; = totally_ordered&lt;T&gt; &amp;&amp; totally_ordered&lt;U&gt; &amp;&amp; equality_comparable_with&lt;T,U&gt; &amp;&amp; totally_ordered&lt;common_reference_t&lt;...&gt;&gt; &amp;&amp; partially-ordered-with&lt;T,U&gt;</code>； <code>totally_ordered&lt;T&gt; = equality_comparable&lt;T&gt; &amp;&amp; partially-ordered-with&lt;T,T&gt;</code>。 → 不是「range」概念，是 comparison concept-constrained function object（std::ranges::greater 属于 [range.cmp]，不是 range 本身）。 · 实测（gcc16.2）:</p>
+<ul>
+<li><code>greater(2, 1.5)</code> = true → <strong>int 和 double 可以比较</strong>（<code>totally_ordered_with&lt;int,double&gt; = true</code>，有 common_reference）。</li>
+<li><code>std::is_invocable_v&lt;ranges::greater, int, std::string&gt;</code> = false（无 common_reference）。</li>
+<li><code>OnlyGreater</code>（只有 operator&gt;）→ <code>is_invocable = false</code>、<code>totally_ordered_with&lt;OnlyGreater,OnlyGreater&gt; = false</code>（缺 ==/&lt;，不满足 totally_ordered）。</li>
+<li><code>Derived : Base</code>（有 == 和 &lt;）→ <code>common_reference_with&lt;Derived,Base&gt; = true</code> 但 <code>totally_ordered_with&lt;Derived,Base&gt; = false</code>、<code>is_invocable = false</code> → <strong>继承关系「类型兼容」并不代表它能用 ranges::greater</strong>（操作员猜想的反面被证实：继承不够）。</li>
+<li>六运算符齐全的 <code>SixWay</code> → true（正例）。 → 新 ex09 输出同时给 positive 和 negative 的实测布尔值，并把 5 行结论写进注释。</li>
+</ul>
 </body></html>
