@@ -98,7 +98,11 @@ P1361R2 wording 27.8.3.3（[time.cal.day.nonmembers]）对 day 的 operator<<：
   `parse("%d", day)` 接受 1-31、拒绝 0/32/99。
 - 闰年由 `year_month_day_last{year, month_day_last{February}}` 处理：2026→28、2024→29。
 
-### 4) 新例子（ex05_day_formatter.cpp，已本地跑通，等 challenge 解了再提交）
+### 4) 新例子（ex05_day_formatter.cpp，v2 已按操作员「显示能力边界 + 与 parse 结合」重写）
+操作员 12-27 晨指示：这个例子要说明「day format 除了能打日期什么都不能打，要把能力的边界显示出来；另外与 parse 结合能形成一些功能」。
+因此 v2 例子同时展示三件事：① 边界：`day` 的 `{:L%d}` 仍是 15（无 locale 名字），对比 `month` 的 `{:L%b}` 是 3月；
+② 类型安全：`day{30}.ok()=true / day{32}.ok()=false`；③ 与 parse 结合：`parse("%Y-%m-%d", ymd)` 拒 2026-02-30、接受 2026-02-28（= 日历校验功能）。
+（旧版本接：
 ```cpp
 #include <chrono>
 #include <format>

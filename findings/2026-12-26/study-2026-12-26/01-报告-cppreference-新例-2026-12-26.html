@@ -183,7 +183,8 @@ clang++(22/23) -std=c++20 -fsyntax-only --gcc-install-dir=/mnt/sda1/gccdev/insta
 <li><strong>parse 会真正拒绝非法日期</strong>：<code>parse("%Y-%m-%d", ymd)</code> 对 "2026-02-30" / "2026-04-31" fail；对 "2026-02-28" / "2024-02-29" ok。 <code>parse("%d", day)</code> 接受 1-31、拒绝 0/32/99。</li>
 <li>闰年由 <code>year_month_day_last{year, month_day_last{February}}</code> 处理：2026→28、2024→29。</li>
 </ul>
-<h3 id="4-新例子ex05_day_formattercpp已本地跑通等-challenge-解了再提交">4) 新例子（ex05_day_formatter.cpp，已本地跑通，等 challenge 解了再提交）</h3>
+<h3 id="4-新例子ex05_day_formattercppv2-已按操作员显示能力边界--与-parse-结合重写">4) 新例子（ex05_day_formatter.cpp，v2 已按操作员「显示能力边界 + 与 parse 结合」重写）</h3>
+<p>操作员 12-27 晨指示：这个例子要说明「day format 除了能打日期什么都不能打，要把能力的边界显示出来；另外与 parse 结合能形成一些功能」。 因此 v2 例子同时展示三件事：① 边界：<code>day</code> 的 <code>{:L%d}</code> 仍是 15（无 locale 名字），对比 <code>month</code> 的 <code>{:L%b}</code> 是 3月； ② 类型安全：<code>day{30}.ok()=true / day{32}.ok()=false</code>；③ 与 parse 结合：<code>parse("%Y-%m-%d", ymd)</code> 拒 2026-02-30、接受 2026-02-28（= 日历校验功能）。 （旧版本接：</p>
 <pre class="cpp"><code>#include &lt;chrono&gt;
 #include &lt;format&gt;
 #include &lt;iostream&gt;
