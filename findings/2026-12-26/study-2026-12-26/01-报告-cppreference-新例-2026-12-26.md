@@ -258,3 +258,19 @@ a=00001100, b=00001010, a&b=00001000; c=00001111, d=00000101, c&d=00000101。
     → **继承关系「类型兼容」并不代表它能用 ranges::greater**（操作员猜想的反面被证实：继承不够）。
   - 六运算符齐全的 `SixWay` → true（正例）。
 → 新 ex09 输出同时给 positive 和 negative 的实测布尔值，并把 5 行结论写进注释。
+
+### 11) ex09 第二次修正（操作员澄清）+ 三例已提交官网 revid 193059/193060/193061
+操作员 12-27 澄清：他的意思是「**实现了 six-way 的类**，它的继承类和基类也应该 invocable——继承的 SixWay 方法自然具备 total order；你拿一个没写 six-way 的简单 Base/Derived，没有意义」。
+我上轮 misread 了：拿 Base（只有 == 和 <）与 Derived : Base 做 negative，没有对准他的点。已重写 ex09：
+- `struct SixWay`（六运算符齐全）→ `greater(SixWay{3},SixWay{2}) = true`
+- `struct DerivedSix : SixWay {}` → `greater(DerivedSix{3},DerivedSix{2}) = true`；`greater(DerivedSix{3},SixWay{2}) = true`；`totally_ordered_with<DerivedSix,SixWay> = true`（common_reference_with 也 true）
+- 保留两个 negative 作边界：只有 operator> 的 OnlyGreater → false；int vs std::string → false
+- 保留 int vs double → true（不同类型，但 totally_ordered_with 成立，有 common_reference）
+实测输出（gcc16.2）：2>1 true / 2>1.5 true / SixWay 3>2 true / DerivedSix 3>2 true / DerivedSix>SixWay true / OnlyGreater false / int,string false
+说明：继承 SixWay 后运算符走基类实现，`std::totally_ordered<DerivedSix>` 成立（is_invocable true），印证操作员「实现了 six-way 之后自然就有 greater/less，不检查类型本身」。
+
+提交结果（12-27 06:13–06:14 CST / 2026-12-26T21:13–21:14Z，均 status 200 ok）：
+- cpp/atomic/atomic_notify_one → **revid 193059**
+- cpp/utility/functional/ranges/greater → **revid 193060**
+- cpp/utility/functional/bit_and_void → **revid 193061**
+（同日已上：day/formatter 193056；atomic_fetch_xor 193007；weekday/formatter 192994；month_weekday/formatter 192995）

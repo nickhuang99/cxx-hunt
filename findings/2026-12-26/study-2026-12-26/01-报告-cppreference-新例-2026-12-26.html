@@ -304,4 +304,18 @@ int main()
 <li><code>Derived : Base</code>（有 == 和 &lt;）→ <code>common_reference_with&lt;Derived,Base&gt; = true</code> 但 <code>totally_ordered_with&lt;Derived,Base&gt; = false</code>、<code>is_invocable = false</code> → <strong>继承关系「类型兼容」并不代表它能用 ranges::greater</strong>（操作员猜想的反面被证实：继承不够）。</li>
 <li>六运算符齐全的 <code>SixWay</code> → true（正例）。 → 新 ex09 输出同时给 positive 和 negative 的实测布尔值，并把 5 行结论写进注释。</li>
 </ul>
+<h3 id="11-ex09-第二次修正操作员澄清-三例已提交官网-revid-193059193060193061">11) ex09 第二次修正（操作员澄清）+ 三例已提交官网 revid 193059/193060/193061</h3>
+<p>操作员 12-27 澄清：他的意思是「<strong>实现了 six-way 的类</strong>，它的继承类和基类也应该 invocable——继承的 SixWay 方法自然具备 total order；你拿一个没写 six-way 的简单 Base/Derived，没有意义」。 我上轮 misread 了：拿 Base（只有 == 和 &lt;）与 Derived : Base 做 negative，没有对准他的点。已重写 ex09：</p>
+<ul>
+<li><code>struct SixWay</code>（六运算符齐全）→ <code>greater(SixWay{3},SixWay{2}) = true</code></li>
+<li><code>struct DerivedSix : SixWay {}</code> → <code>greater(DerivedSix{3},DerivedSix{2}) = true</code>；<code>greater(DerivedSix{3},SixWay{2}) = true</code>；<code>totally_ordered_with&lt;DerivedSix,SixWay&gt; = true</code>（common_reference_with 也 true）</li>
+<li>保留两个 negative 作边界：只有 operator&gt; 的 OnlyGreater → false；int vs std::string → false</li>
+<li>保留 int vs double → true（不同类型，但 totally_ordered_with 成立，有 common_reference） 实测输出（gcc16.2）：2&gt;1 true / 2&gt;1.5 true / SixWay 3&gt;2 true / DerivedSix 3&gt;2 true / DerivedSix&gt;SixWay true / OnlyGreater false / int,string false 说明：继承 SixWay 后运算符走基类实现，<code>std::totally_ordered&lt;DerivedSix&gt;</code> 成立（is_invocable true），印证操作员「实现了 six-way 之后自然就有 greater/less，不检查类型本身」。</li>
+</ul>
+<p>提交结果（12-27 06:13–06:14 CST / 2026-12-26T21:13–21:14Z，均 status 200 ok）：</p>
+<ul>
+<li>cpp/atomic/atomic_notify_one → <strong>revid 193059</strong></li>
+<li>cpp/utility/functional/ranges/greater → <strong>revid 193060</strong></li>
+<li>cpp/utility/functional/bit_and_void → <strong>revid 193061</strong> （同日已上：day/formatter 193056；atomic_fetch_xor 193007；weekday/formatter 192994；month_weekday/formatter 192995）</li>
+</ul>
 </body></html>

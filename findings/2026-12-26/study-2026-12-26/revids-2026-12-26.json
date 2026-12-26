@@ -22,5 +22,23 @@
   "revid": 192995,
   "timestamp": "2026-12-26T02:14:00Z",
   "user": "Nickhuang99"
+ },
+ "cpp/atomic/atomic_notify_one": {
+  "revid": 193059,
+  "timestamp": "2026-12-26T21:13:07Z",
+  "user": "Nickhuang99",
+  "note": "4-waiter per-slot atomic_notify_one example (no mutex)"
+ },
+ "cpp/utility/functional/ranges/greater": {
+  "revid": 193060,
+  "timestamp": "2026-12-26T21:13:48Z",
+  "user": "Nickhuang99",
+  "note": "positive + negative example (totally_ordered_with), including DerivedSix/SixWay"
+ },
+ "cpp/utility/functional/bit_and_void": {
+  "revid": 193061,
+  "timestamp": "2026-12-26T21:14:30Z",
+  "user": "Nickhuang99",
+  "note": "bitset<8> bit-pattern bitwise AND output"
  }
 }
