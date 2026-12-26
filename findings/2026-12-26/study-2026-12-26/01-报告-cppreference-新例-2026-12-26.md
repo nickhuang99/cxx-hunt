@@ -143,3 +143,19 @@ day{15}.ok() = true / day{30}.ok() = true / day{32}.ok() = false / day{0}.ok()  
   `{:L%a}` weekday{2} → 二；`{:L%A}` → 星期二；`{:L%x}` 整日期 → 2026年12月26日（strftime %x 同）。
 - 结论：day 没有 locale 文本形态是标准设计（只带 1-31 数字），任何 locale 都打不出「十五号」/「26号」；
   要中文日期用整日期（year_month_day + `L%x`）或 month/weekday 的 L 名。
+
+### 7) 「是不是我用错 format」的核查（web 搜索 + 第二台机器实测 + 标准原文）
+操作员 12-27 问：会不会是我 format 用法不对？有没有在其他电脑上试过？让我 Google / 问 AI。
+1. 标准原文 [time.format]/3（本地 ISO 草案 /mnt/sda3/diabloforum/cxx-2026-12-02/time.format.html）：
+   "**If the formatted object does not contain the information the conversion specifier refers to, an exception of type format_error is thrown.**"
+   → day 只含「日号」一个数，没有月份/星期信息，所以 `%b/%B/%a/%A` 对 day **按标准应当抛 format_error**（不是打不出，是抛异常）。
+2. cppreference `cpp/chrono/day/formatter` 页面正文（web 搜索命中，en/ru/ko 镜像一致）：
+   "The following format specifiers are recognized, but will cause std::format_error to be thrown: Month %b %h %B %m %Om ..."
+   → 文档与标准一致：day 的 formatter 只有 `%d/%Od`（+ `%e` 等同）；%b/%B 是被识别但抛错的。
+3. 第二台机器实测（sager, g++ 13.3.0）：`day %d=15`、`day L%d=15`、`day %b`→format_error、`day %B`→format_error、`month L%b=3月`、`month %b=Mar`
+   —— 与 HP 的 gcc 14.4/15.3/16.2 逐行完全相同（本机 3 个版本 + sager 1 个版本 = 4 个 GCC）。
+4. 实测（HP gcc16.2 + zh_CN.utf8）：`std::vformat("{:%b}", std::make_format_args(day{15}))` 抛
+   `std::format_error: chrono format error: format argument does not contain the information required by the chrono-specs`。
+5. 设计背景（P2372R1 原文）：C++20 起 chrono formatter 默认 locale-independent，`L` 选项是 opt-in 本地化
+   （`std::format("{:L%S}",...)` 才是 localized）。day 的 L 选项存在、但 day 无任何依赖 locale 的转换符（只有 %Od 的 alt representation，本机实现等同 %d）。
+6. 结论：用法没有错；这是标准规定（[time.format]/3 + day formatter 只定义 %d），两台机器四个 GCC 版本一致，文档一致。

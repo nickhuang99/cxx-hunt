@@ -214,4 +214,14 @@ int main()
 <li>实测（gcc16.2 + zh_CN.utf8）：<code>{:L%d}</code> day{15} → 15；<code>{:L%e}</code> → 15；<code>{:L%b}</code> month{3} → 3月；<code>{:L%B}</code> → 三月； <code>{:L%a}</code> weekday{2} → 二；<code>{:L%A}</code> → 星期二；<code>{:L%x}</code> 整日期 → 2026年12月26日（strftime %x 同）。</li>
 <li>结论：day 没有 locale 文本形态是标准设计（只带 1-31 数字），任何 locale 都打不出「十五号」/「26号」； 要中文日期用整日期（year_month_day + <code>L%x</code>）或 month/weekday 的 L 名。</li>
 </ul>
+<h3 id="7-是不是我用错-format的核查web-搜索--第二台机器实测--标准原文">7) 「是不是我用错 format」的核查（web 搜索 + 第二台机器实测 + 标准原文）</h3>
+<p>操作员 12-27 问：会不会是我 format 用法不对？有没有在其他电脑上试过？让我 Google / 问 AI。</p>
+<ol>
+<li>标准原文 [time.format]/3（本地 ISO 草案 /mnt/sda3/diabloforum/cxx-2026-12-02/time.format.html）： "<strong>If the formatted object does not contain the information the conversion specifier refers to, an exception of type format_error is thrown.</strong>" → day 只含「日号」一个数，没有月份/星期信息，所以 <code>%b/%B/%a/%A</code> 对 day <strong>按标准应当抛 format_error</strong>（不是打不出，是抛异常）。</li>
+<li>cppreference <code>cpp/chrono/day/formatter</code> 页面正文（web 搜索命中，en/ru/ko 镜像一致）： "The following format specifiers are recognized, but will cause std::format_error to be thrown: Month %b %h %B %m %Om ..." → 文档与标准一致：day 的 formatter 只有 <code>%d/%Od</code>（+ <code>%e</code> 等同）；%b/%B 是被识别但抛错的。</li>
+<li>第二台机器实测（sager, g++ 13.3.0）：<code>day %d=15</code>、<code>day L%d=15</code>、<code>day %b</code>→format_error、<code>day %B</code>→format_error、<code>month L%b=3月</code>、<code>month %b=Mar</code> —— 与 HP 的 gcc 14.4/15.3/16.2 逐行完全相同（本机 3 个版本 + sager 1 个版本 = 4 个 GCC）。</li>
+<li>实测（HP gcc16.2 + zh_CN.utf8）：<code>std::vformat("{:%b}", std::make_format_args(day{15}))</code> 抛 <code>std::format_error: chrono format error: format argument does not contain the information required by the chrono-specs</code>。</li>
+<li>设计背景（P2372R1 原文）：C++20 起 chrono formatter 默认 locale-independent，<code>L</code> 选项是 opt-in 本地化 （<code>std::format("{:L%S}",...)</code> 才是 localized）。day 的 L 选项存在、但 day 无任何依赖 locale 的转换符（只有 %Od 的 alt representation，本机实现等同 %d）。</li>
+<li>结论：用法没有错；这是标准规定（[time.format]/3 + day formatter 只定义 %d），两台机器四个 GCC 版本一致，文档一致。</li>
+</ol>
 </body></html>
