@@ -64,3 +64,62 @@ clang++(22/23) -std=c++20 -fsyntax-only --gcc-install-dir=/mnt/sda1/gccdev/insta
 - after : 00000110（0x06 = 0x0C ^ 0x0A）
 - prev  : 00001100（atomic_fetch_xor 返回的旧值）
 gcc16.2 真编真跑、8 编译器 `-std=c++11 -fsyntax-only` 全 rc=0；提交 revid 193007，parse/回读确认 bitset 代码与输出段落完整。
+
+## 附二：day/formatter 例子重写（operator 反馈）—— day 无 locale 文本形态，真正存在理由是「类型安全 1-31 + ok()/parse 校验」
+
+### 1) 原始提案 P1361R2 的 Motivation（原文，pdftotext 自 /tmp/p1361r2.pdf，1386 行）
+P1361R2 "Integration of chrono with text formatting" (Zverovich/Engert/Hinnant) Motivation 六条：
+1. 多对象 + 位置参数更简洁：`std::format("{0}'s birthday is {1:%Y-%m-%d}.\n", name, birthday)`（旧：`std::chrono::format`）
+2. output iterator 支持 / 避免动态分配：`std::format_to_n(buf.data(), buf.size(), "{:%Y-%m-%d}", date)`
+3. 防止重载歧义：`format("...", date)` 统一解析到 `std::format`
+4. 支持 fill/width/precision/alignment：`std::format("{0:>15%Y-%m-%d}\n", birthday)`
+5. 对整体对象而非部件控制 setw/setprecision：`std::format("{:>8}", weekday)`
+6. 把 locale 传进 format：`std::format(std::locale{"fi_FI"}, "{:%c}", zt)`
+
+P1361R2 wording 27.8.3.3（[time.cal.day.nonmembers]）对 day 的 operator<<：
+"Effects: Inserts format(fmt, d) where fmt is "%d" widened to charT. If !d.ok(), appends with " is not a valid day"."
+→ 提案里 day 只有 `%d` 一种形态，没有月份/星期名可本地化；「有效性」是 `ok()` 的概念。
+（P1361R2 §5 Locale 说明 locale 传入来自 P0355 的 from_stream 结构、不是 day 特有；§7 Open Questions 说 chrono 的 parse 没有对等物。）
+
+### 2) 实测结论：day 没有 locale 文本形态（与 locale 数据无关）
+- `locale -a` 本机 503 条，`zh_CN.utf8` 存在；`std::locale::global(std::locale("zh_CN.utf8"))` 后：
+  `{:L%c}` → "2026年12月26日 星期六 00时00分00秒"；`{:L%x}` → "2026年12月26日"；`{:L%p}` → "上午"
+  → 中文 locale 数据是装的、能打汉字。
+- 但 day 的 formatter 只有 `%d` / `%e`（与 `%Od`）两个**数字**转换符；`{:L%d}` `{:L%e}` `{:Oe}` 在 zh_CN/ru_RU/en_US/C 全部输出数字 15。
+  `std::format("{:%B}", day{15})` 直接编译错误（libstdc++: "format argument does not contain the information"）。
+  → 能打出「三月」「星期二」的是 month/weekday 的 `L%b` `L%B` `L%a` `L%A`（locale 字段），不是 day。
+- 结论：day 这个类型只携带「1-31 的日号」一个数字，没有「名字」字段，所以它**本来就没有 locale 文本形态**（与 locale 数据无关，是类型设计如此）。
+
+### 3) day 的真正存在理由：类型安全 + 校验（实测）
+- `day{30}.ok()=true`、`day{31}.ok()=true`、`day{0}.ok()=false`、`day{32}.ok()=false`；
+  构造不抛异常（day{100} 可构造但 ok()=false）；`std::format("{:%d}", day{100})` 仍打印 "100" —— **format 不校验**。
+- `month_day{February, day{30}}.ok()=false`、`year_month_day{2026, February, 30}.ok()=false`；format 仍打印（如 "2026-04-31"）。
+- **parse 会真正拒绝非法日期**：`parse("%Y-%m-%d", ymd)` 对 "2026-02-30" / "2026-04-31" fail；对 "2026-02-28" / "2024-02-29" ok。
+  `parse("%d", day)` 接受 1-31、拒绝 0/32/99。
+- 闰年由 `year_month_day_last{year, month_day_last{February}}` 处理：2026→28、2024→29。
+
+### 4) 新例子（ex05_day_formatter.cpp，已本地跑通，等 challenge 解了再提交）
+```cpp
+#include <chrono>
+#include <format>
+#include <iostream>
+#include <sstream>
+int main()
+{
+    using namespace std::chrono;
+    std::cout << std::boolalpha
+              << "day{15}.ok() = " << day{15}.ok() << '\n'
+              << "day{30}.ok() = " << day{30}.ok() << '\n'
+              << "day{32}.ok() = " << day{32}.ok() << '\n'
+              << "day{0}.ok()  = " << day{0}.ok()  << '\n';
+    std::cout << std::format("{:%d}", day{15}) << '\n';
+    std::istringstream bad{"2026-02-30"}, good{"2026-02-28"};
+    year_month_day ymd;
+    if (bad >> parse("%Y-%m-%d", ymd)) std::cout << "parsed " << ymd << '\n';
+    else std::cout << "rejected 2026-02-30\n";
+    if (good >> parse("%Y-%m-%d", ymd)) std::cout << "parsed " << ymd << '\n';
+}
+```
+输出（gcc16.2 真编真跑，rc=0）：
+day{15}.ok() = true / day{30}.ok() = true / day{32}.ok() = false / day{0}.ok()  = false / 15 / rejected 2026-02-30 / parsed 2026-02-28
+—— 直接展示「day 是类型安全的日 + ok() 判定 + parse 拒非法日期 + format 只打数字」。
