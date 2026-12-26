@@ -1,6 +1,24 @@
 {
- "cpp/atomic/atomic_fetch_xor": {"revid": 192992, "timestamp": "2026-12-26T02:12:15Z", "user": "Nickhuang99"},
- "cpp/chrono/day/formatter": {"revid": 192993, "timestamp": "2026-12-26T02:13:03Z", "user": "Nickhuang99"},
- "cpp/chrono/weekday/formatter": {"revid": 192994, "timestamp": "2026-12-26T02:13:26Z", "user": "Nickhuang99"},
- "cpp/chrono/month_weekday/formatter": {"revid": 192995, "timestamp": "2026-12-26T02:14:00Z", "user": "Nickhuang99"}
+ "cpp/atomic/atomic_fetch_xor": {
+  "revid": 193007,
+  "timestamp": "2026-12-26T04:24:22Z",
+  "user": "Nickhuang99",
+  "revid_first": 192992,
+  "note": "improved example: show bit patterns before/after XOR (bitset<8>)"
+ },
+ "cpp/chrono/day/formatter": {
+  "revid": 192993,
+  "timestamp": "2026-12-26T02:13:03Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/chrono/weekday/formatter": {
+  "revid": 192994,
+  "timestamp": "2026-12-26T02:13:26Z",
+  "user": "Nickhuang99"
+ },
+ "cpp/chrono/month_weekday/formatter": {
+  "revid": 192995,
+  "timestamp": "2026-12-26T02:14:00Z",
+  "user": "Nickhuang99"
+ }
 }

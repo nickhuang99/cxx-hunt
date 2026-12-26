@@ -150,4 +150,12 @@ clang++(22/23) -std=c++20 -fsyntax-only --gcc-install-dir=/mnt/sda1/gccdev/insta
 <li>每页 1-2 请求（验空 query + submit + 回读 revid），间隔 ≥3-5s，遇 403 立即停手。</li>
 <li>今天提交 4 页后出现 403 限流，已停手等待冷却，未继续重试。</li>
 </ul>
+<h2 id="附operator-反馈--atomic_fetch_xor-例子已改revid-1930072026-12-26t042422z">附：operator 反馈 → atomic_fetch_xor 例子已改（revid 193007，2026-12-26T04:24:22Z）</h2>
+<p>操作员 12:2x 邮件：<code>oldid=192992</code> 的例子「应该打印得更友好，把二进制 bit 打出来，展示 XOR 之前与之后的状态」。 已改为用 <code>std::bitset&lt;8&gt;</code> 打印 8 位比特：</p>
+<ul>
+<li>before: 00001100（0x0C）</li>
+<li>xor : 00001010（mask 0x0A）</li>
+<li>after : 00000110（0x06 = 0x0C ^ 0x0A）</li>
+<li>prev : 00001100（atomic_fetch_xor 返回的旧值） gcc16.2 真编真跑、8 编译器 <code>-std=c++11 -fsyntax-only</code> 全 rc=0；提交 revid 193007，parse/回读确认 bitset 代码与输出段落完整。</li>
+</ul>
 </body></html>
