@@ -1,36 +1,32 @@
 #include <chrono>
 #include <format>
 #include <iostream>
-#include <locale>
-#include <sstream>
 
 int main()
 {
     using namespace std::chrono;
 
-    // 1) The boundary: day formats only its number (%d / %e), even with L.
-    //    There is no localized day name -- contrast month/weekday below.
-    try {
-        std::locale::global(std::locale("zh_CN.utf8"));
-    } catch (const std::exception&) {
-        // locale not installed: fall through with the classic "C" locale
+    day d{15};
+
+    // day carries only the day-of-month number, so %d is the only specifier
+    // it can format.
+    std::cout << std::format("{:%d}", d) << '\n';          // 15
+
+    // Any specifier that asks for information a day does not have (%b month
+    // name, %B, %a weekday) throws std::format_error.  A literal format string
+    // like std::format("{:%b}", d) is rejected at compile time by the consteval
+    // format_string check; supplying the specifier at run time reaches the
+    // run-time check.
+    for (const char* spec : { "{:%b}", "{:%B}", "{:%a}" })
+    {
+        try {
+            std::string out = std::vformat(spec, std::make_format_args(d));
+            std::cout << spec << " -> " << out << '\n';
+        } catch (const std::format_error& e) {
+            std::cout << spec << " -> format_error: " << e.what() << '\n';
+        }
     }
-    std::cout << "day {:%d}  = " << std::format("{:%d}", day{15}) << '\n'
-              << "day {:L%d} = " << std::format("{:L%d}", day{15}) << '\n'
-              << "month {:L%b} = " << std::format("{:L%b}", month{3}) << '\n';
 
-    // 2) day is a type-safe 1-31: ok() is the validity check, parse() rejects
-    //    a day that does not exist in the calendar.
-    std::cout << std::boolalpha
-              << "day{30}.ok() = " << day{30}.ok() << '\n'
-              << "day{32}.ok() = " << day{32}.ok() << '\n';
-
-    std::istringstream bad{"2026-02-30"}, good{"2026-02-28"};
-    year_month_day ymd;
-    if (bad >> parse("%Y-%m-%d", ymd))
-        std::cout << "parsed " << ymd << '\n';
-    else
-        std::cout << "rejected 2026-02-30\n";
-    if (good >> parse("%Y-%m-%d", ymd))
-        std::cout << "parsed " << ymd << '\n';
+    // Contrast: month has a locale name, so the same specifier works there.
+    std::cout << "month {:%b} -> " << std::format("{:%b}", month{3}) << '\n';   // Mar
 }

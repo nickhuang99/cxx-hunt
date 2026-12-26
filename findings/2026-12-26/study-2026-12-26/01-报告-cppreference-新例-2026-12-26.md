@@ -159,3 +159,46 @@ day{15}.ok() = true / day{30}.ok() = true / day{32}.ok() = false / day{0}.ok()  
 5. 设计背景（P2372R1 原文）：C++20 起 chrono formatter 默认 locale-independent，`L` 选项是 opt-in 本地化
    （`std::format("{:L%S}",...)` 才是 localized）。day 的 L 选项存在、但 day 无任何依赖 locale 的转换符（只有 %Od 的 alt representation，本机实现等同 %d）。
 6. 结论：用法没有错；这是标准规定（[time.format]/3 + day formatter 只定义 %d），两台机器四个 GCC 版本一致，文档一致。
+
+### 8) ex05 例子 v3（操作员 12-27 指示：完整、可运行的 format_error 场景）
+操作员：既然说能报 format error，例子就该着重表现「能检查这种 format error」，否则不理解它存在的意义。
+ex05_day_formatter.cpp 改为 v3（1100+ B，已本地跑通；也是 8 编译器矩阵行对应的版本）：
+```cpp
+#include <chrono>
+#include <format>
+#include <iostream>
+
+int main()
+{
+    using namespace std::chrono;
+    day d{15};
+    std::cout << std::format("{:%d}", d) << '\n';          // 15
+
+    // day carries only the day-of-month number. %b/%B/%a ask for
+    // information a day does not have: std::format_error at run time
+    // (a literal "{:%b}" is rejected at compile time by consteval format_string)
+    for (const char* spec : { "{:%b}", "{:%B}", "{:%a}" })
+    {
+        try {
+            std::string out = std::vformat(spec, std::make_format_args(d));
+            std::cout << spec << " -> " << out << '\n';
+        } catch (const std::format_error& e) {
+            std::cout << spec << " -> format_error: " << e.what() << '\n';
+        }
+    }
+
+    // Contrast: month has that information, so the same specifier works
+    std::cout << "month {:%b} -> " << std::format("{:%b}", month{3}) << '\n';   // Mar
+}
+```
+实测输出（HP gcc16.2 + sager g++-13.3，两机逐行相同）：
+```
+15
+{:%b} -> format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+{:%B} -> format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+{:%a} -> format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+month {:%b} -> Mar
+```
+另一个实测：把 `"{:%b}"` 写成**字面量** `std::format("{:%b}", day{15})`（不走 vformat）→ **编译期**报错
+`error: call to consteval function 'std::basic_format_string<char, std::chrono::day>("{:%b}")' is not a constant expression`（rc=2）
+—— 编译期就拦住，更说明「day 不能格式化月份名」是标准强约束。
