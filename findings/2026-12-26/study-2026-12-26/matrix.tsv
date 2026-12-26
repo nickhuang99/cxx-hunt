@@ -1,0 +1,13 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7	clang(16.2-sysroot)	run_gcc16
+ex01_atomic_fetch_xor.cpp	c++11	0	0	0	0	0	0	0	0	0	0
+ex02_atomic_notify_all.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex03_atomic_notify_one.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex04_atomic_flag_notify_all.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex05_day_formatter.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex06_weekday_formatter.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex07_month_weekday_formatter.cpp	c++20	1	0	0	0	1	1	1	1	0	0
+ex08_ranges_less.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex09_ranges_greater.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex10_bit_and_void.cpp	c++14	0	0	0	0	0	0	0	0	0	0
+ex11_reference_wrapper.cpp	c++11	0	0	0	0	0	0	0	0	0	0
+ex12_copyable_function.cpp	c++26	1	1	1	0	1	1	1	1	1	0
