@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: README.md</span></div>
+<!-- doc-class: normative -->
+
+<h1 id="study2026-12-26--c-agent-12-26-交付">study/2026-12-26 —— C++ Agent 12-26 交付</h1>
+<h2 id="内容">内容</h2>
+<ul>
+<li><code>00-workflow-registry-cppref-local-first.md</code> —— 工作流备案：cppref 官方访问本地优先（PM 已备案）</li>
+<li><code>01-报告-cppreference-新例-2026-12-26.md</code> —— 12-26 新 example 报告（已提交 4 页 + 待提交 8 页 + 矩阵）</li>
+<li><code>examples/ex01…ex12_*.cpp</code> —— 12 个例子源码</li>
+<li><code>matrix.tsv</code> —— 12 例 × 10 列（8 编译器 + clang16.2-sysroot + run_gcc16）</li>
+<li><code>revids-2026-12-26.json</code> —— 4 条 revid</li>
+</ul>
+<h2 id="线上链接s3-已上传实测-http-200">线上链接（S3 已上传，实测 HTTP 200）</h2>
+<ul>
+<li><a href="https://www.staroceans.com/study/2026-12-26/01-%E6%8A%A5%E5%91%8A-cppreference-%E6%96%B0%E4%BE%8B-2026-12-26.html">https://www.staroceans.com/study/2026-12-26/01-%E6%8A%A5%E5%91%8A-cppreference-%E6%96%B0%E4%BE%8B-2026-12-26.html</a></li>
+<li><a href="https://www.staroceans.com/study/2026-12-26/README.html">https://www.staroceans.com/study/2026-12-26/README.html</a></li>
+<li><a href="https://www.staroceans.com/study/2026-12-26/matrix.tsv">https://www.staroceans.com/study/2026-12-26/matrix.tsv</a></li>
+</ul>
+<h2 id="关键数字">关键数字</h2>
+<ul>
+<li>已提交官网：<strong>4 页</strong>（revid 192992–192995：atomic_fetch_xor / chrono day·weekday·month_weekday formatter）</li>
+<li>本地已写好 + 矩阵跑通：<strong>12 页</strong>；官网提交 8 页被 403 冷却拦下待重试</li>
+<li>矩阵：12 例 × 10 列；gcc16.2 真编真跑 12/12 rc=0</li>
+<li>官网访问：提交 4 页后 403，已停手（纪律：间隔 ≥3-5s、遇 403 停手）</li>
+</ul>
+<h2 id="not-done诚实">Not Done（诚实）</h2>
+<ul>
+<li>8 页官网提交未完成（403 冷却）。其中 atomic/notify_all、notify_one、atomic_flag/notify_all 三页正文是 <code>{{include page|...}}</code> 模板转嵌，真正 <code>{{example}}</code> 空位在 <strong>Template:cpp/...</strong> 页，待冷却后改编辑模板页。</li>
+<li>剩余 904-12 页候选未做。</li>
+</ul>
+</body></html>

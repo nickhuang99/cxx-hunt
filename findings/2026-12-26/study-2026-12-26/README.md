@@ -8,6 +8,11 @@
 - `matrix.tsv` —— 12 例 × 10 列（8 编译器 + clang16.2-sysroot + run_gcc16）
 - `revids-2026-12-26.json` —— 4 条 revid
 
+## 线上链接（S3 已上传，实测 HTTP 200）
+- https://www.staroceans.com/study/2026-12-26/01-%E6%8A%A5%E5%91%8A-cppreference-%E6%96%B0%E4%BE%8B-2026-12-26.html
+- https://www.staroceans.com/study/2026-12-26/README.html
+- https://www.staroceans.com/study/2026-12-26/matrix.tsv
+
 ## 关键数字
 - 已提交官网：**4 页**（revid 192992–192995：atomic_fetch_xor / chrono day·weekday·month_weekday formatter）
 - 本地已写好 + 矩阵跑通：**12 页**；官网提交 8 页被 403 冷却拦下待重试

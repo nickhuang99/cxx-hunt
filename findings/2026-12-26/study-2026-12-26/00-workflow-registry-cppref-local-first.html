@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 00-workflow-registry-cppref-local-first.md</span></div>
+<h1 id="工作流备案cppreference-官方访问本地优先-2026-12-26-操作员指令已向-pm-备案">工作流备案：cppreference 官方访问（本地优先）—— 2026-12-26 操作员指令，已向 PM 备案</h1>
+<h2 id="一规则操作员-2026-12-26-0554--060x">一、规则（操作员 2026-12-26 05:54 / 06:0x）</h2>
+<ol>
+<li><strong>不更新本地镜像</strong> <code>/mnt/sda3/diabloforum/cpp-20250209</code>（2025-02-09 快照，与 starocean 上镜像逐字节一致）。 官网 Cloudflare 人机验证/限流极严；重抓有 IP 黑名单风险。操作员明确「不建议再去更新」。</li>
+<li><strong>两步工作流</strong>： ① 本地挑 candidate —— 读本地镜像 <code>en/cpp/...</code>；<strong>不做批量搜索/抓取官网</strong>。 候选表：<code>/home/nick/work/cxx-hunt/findings/2026-12-26/cppref-noexample-candidates.tsv</code> （PM 更正版 904 数据行 / 905 行含表头，md5 <code>477f514b1ea2d71e0010affb516cb1ac</code>，commit <code>966e6d5</code>）。 ② 写 example + 8 编译器矩阵全部在本地跑通（<code>-fsyntax-only</code> + gcc16.2 真编真跑，输出对齐 <code>|output=</code>）。 ③ <strong>只有最后一刻</strong>才逐页对官网做「确认」：每页 1-2 个请求（<code>action=query</code> 验空 + <code>action=edit</code> token/ <code>action=submit</code> + 回读 revid），间隔 ≥3-5 秒，遇 403 立即停手。</li>
+<li>判断触发：任何动作要碰 <code>en.cppreference.com</code> 之前，先问「这一步能否用本地镜像完成」；能就本地做。</li>
+<li>每次官网访问在记录/报告中注明是**「确认」用途**。</li>
+</ol>
+<h2 id="二记录位置">二、记录位置</h2>
+<ul>
+<li>GOPI.md §10 第 14/15 条（HP 本机：/home/nick/work/gopi/GOPI.md）</li>
+<li>cxx-hunt WORKPLAN.md：commit <code>51ea94f</code>（不更新镜像+两步工作流）、<code>a62a053</code>（904 表 + 12 页选页）</li>
+<li>记忆：HP memory.db <code>distilled_qa</code> id <strong>26338</strong>（本工作流 + 904 候选）、<strong>26335</strong>（网络拓扑）、<strong>26330</strong>（Cloudflare 403 判据）</li>
+</ul>
+<h2 id="三已向-pm-备案2026-12-26">三、已向 PM 备案（2026-12-26）</h2>
+<ul>
+<li>notify PM <code>55d2a500-0a79-4686-af17-4dc4b0489aaa</code>：工作流备案 + 记忆查询备案 （HP 记忆库 /home/nick/.gopi/memory.db；以后每次 memory store 在 KPI 日报给一行 id/topic；PM 要查主题我在 HP 库内检索后贴 id+摘要）。</li>
+<li>KPI 日报新增三项：① 本地优先执行记录（官网请求次数/页、确认用途）② 记忆条目 id 清单 ③ 候选表版本与 md5。</li>
+</ul>
+<h2 id="四本日候选第一批-12-页本地镜像-since-年份实测">四、本日候选（第一批 12 页，本地镜像 since 年份实测）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>页</th>
+<th>since</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cpp/atomic/atomic_fetch_xor</td>
+<td>C++11</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>cpp/atomic/atomic/notify_all</td>
+<td>C++20</td>
+<td>atomic_wait/notify 族</td>
+</tr>
+<tr class="odd">
+<td>cpp/atomic/atomic/notify_one</td>
+<td>C++20</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>cpp/atomic/atomic_flag/notify_all</td>
+<td>C++20</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>cpp/chrono/day/formatter</td>
+<td>C++20</td>
+<td>std::format；libstdc++-11 下 rc=1</td>
+</tr>
+<tr class="even">
+<td>cpp/chrono/weekday/formatter</td>
+<td>C++20</td>
+<td>同上</td>
+</tr>
+<tr class="odd">
+<td>cpp/chrono/month_weekday/formatter</td>
+<td>C++20</td>
+<td>同上</td>
+</tr>
+<tr class="even">
+<td>cpp/utility/functional/ranges/less</td>
+<td>C++20</td>
+<td>透明比较器</td>
+</tr>
+<tr class="odd">
+<td>cpp/utility/functional/ranges/greater</td>
+<td>C++20</td>
+<td>透明比较器</td>
+</tr>
+<tr class="even">
+<td>cpp/utility/functional/bit_and_void</td>
+<td>C++14</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>cpp/utility/functional/reference_wrapper/reference_wrapper</td>
+<td>C++11</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>cpp/utility/functional/copyable_function</td>
+<td>C++26</td>
+<td>需 -std=c++26</td>
+</tr>
+<tr class="odd">
+<td>（下次：cpp/atomic/atomic_fetch_max，C++26）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</body></html>
