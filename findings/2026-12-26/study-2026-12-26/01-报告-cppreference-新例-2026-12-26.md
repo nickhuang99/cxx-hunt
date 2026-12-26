@@ -123,3 +123,19 @@ int main()
 输出（gcc16.2 真编真跑，rc=0）：
 day{15}.ok() = true / day{30}.ok() = true / day{32}.ok() = false / day{0}.ok()  = false / 15 / rejected 2026-02-30 / parsed 2026-02-28
 —— 直接展示「day 是类型安全的日 + ok() 判定 + parse 拒非法日期 + format 只打数字」。
+
+### 5) 追问答案：为什么 month 有 locale 名字而 day 没有、locale 数据里有没有「日号的名字」
+（操作员 12-26 追问：月可以、为什么日不行？「十五号」「26号」能不能打出来？）
+
+- 标准原文对照（本地 ISO 草案 /mnt/sda3/diabloforum/cxx-2026-12-02）：
+  · [time.cal.month.nonmembers]/7：`operator<<` Effects = `m.ok() ? format(os.getloc(), "{:L%b}", m) : ...` → month 用 **L%b（locale 月份名）**；
+  · [time.cal.day.nonmembers]/7：`d.ok() ? format("{:%d}", d) : format("{:%d} is not a valid day", d)` → day **只有 %d（十进制数字）**，无 L、无名字；
+  · weekday 有 %a/%A（locale 星期名）。
+- POSIX LC_TIME 数据表**没有「日号的名字」字段**：只有 abday/day、abmon/mon、am_pm。
+  实测 `LC_ALL=zh_CN.utf8 locale -k LC_TIME`：`day="星期日;..."`、`mon="一月;...;十二月"`、`abmon="1月;...;12月"`、
+  `d_fmt="%Y年%m月%d日"`、`d_t_fmt="%Y年%m月%d日 %A %H时%M分%S秒"`。
+  → 中文的「日」是整日期模板 `d_fmt` 的**字面量**，不是 day 类型的本地化名字。
+- 实测（gcc16.2 + zh_CN.utf8）：`{:L%d}` day{15} → 15；`{:L%e}` → 15；`{:L%b}` month{3} → 3月；`{:L%B}` → 三月；
+  `{:L%a}` weekday{2} → 二；`{:L%A}` → 星期二；`{:L%x}` 整日期 → 2026年12月26日（strftime %x 同）。
+- 结论：day 没有 locale 文本形态是标准设计（只带 1-31 数字），任何 locale 都打不出「十五号」/「26号」；
+  要中文日期用整日期（year_month_day + `L%x`）或 month/weekday 的 L 名。
