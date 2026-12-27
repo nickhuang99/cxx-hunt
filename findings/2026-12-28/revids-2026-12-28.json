@@ -61,5 +61,26 @@
   "user": "Nickhuang99",
   "revid_before": 187250,
   "file": "ex36_shuffle_order_engine.cpp"
+ },
+ "cpp/utility/compare/weak_ordering": {
+  "revid": 193243,
+  "timestamp": "2026-12-27T22:08:09Z",
+  "user": "Nickhuang99",
+  "revid_before": 173502,
+  "file": "ex37_weak_ordering.cpp"
+ },
+ "cpp/atomic/atomic_ref/fetch_max": {
+  "revid": 193244,
+  "timestamp": "2026-12-27T22:09:29Z",
+  "user": "Nickhuang99",
+  "revid_before": 192604,
+  "file": "ex39_atomic_ref_fetch_max.cpp"
+ },
+ "cpp/atomic/atomic_ref/fetch_min": {
+  "revid": 193245,
+  "timestamp": "2026-12-27T22:10:47Z",
+  "user": "Nickhuang99",
+  "revid_before": 192728,
+  "file": "ex40_atomic_ref_fetch_min.cpp"
  }
 }

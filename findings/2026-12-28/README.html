@@ -28,7 +28,7 @@ a{color:#2b6cb0}
 <p><code>matrix-27.tsv</code> — 12-26（12 例）+ 12-27（15 例）合并，<strong>27 行</strong> × (8 编译器 + clang(16.2-sysroot) + run_gcc16)， gcc16.2 列 <strong>27/27 = 0</strong>、run_gcc16 <strong>27/27 = 0</strong>。 <code>matrix.tsv</code> — 12-28 新 9 例（ex28–ex36），<strong>9 行</strong>，gcc16.2 <strong>9/9 = 0</strong>、run <strong>9/9 = 0</strong>。</p>
 <h2 id="③-challenge403-探测记录已做">③ challenge/403 探测记录（已做）</h2>
 <p><code>02-challenge探测记录.md</code> — 2026-12-27T11:28:51Z HP IPv6 单读：api_query HTTP 200（1.42s）、page_read HTTP 200（10.68s）， 无 403 无 CF 挑战 → <strong>限流已解</strong>，可继续提交。</p>
-<h2 id="④-继续提交新-example--9-个revid-193174193182">④ 继续提交新 example —— 9 个（revid 193174–193182）</h2>
+<h2 id="④-继续提交新-example--12-个revid-193174193182--193243193245">④ 继续提交新 example —— 12 个（revid 193174–193182 + 193243–193245）</h2>
 <table>
 <thead>
 <tr class="header">
@@ -95,14 +95,51 @@ a{color:#2b6cb0}
 </tr>
 </tbody>
 </table>
+<h2 id="④b-第二批-3-个revid-19324319324512-28-06080610-cst--2026-12-27t22082210z">④b 第二批 3 个（revid 193243–193245，12-28 06:08–06:10 CST / 2026-12-27T22:08–22:10Z）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>页面</th>
+<th>revid</th>
+<th>源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cpp/utility/compare/weak_ordering</td>
+<td>193243</td>
+<td>ex37_weak_ordering.cpp</td>
+</tr>
+<tr class="even">
+<td>cpp/atomic/atomic_ref/fetch_max</td>
+<td>193244</td>
+<td>ex39_atomic_ref_fetch_max.cpp</td>
+</tr>
+<tr class="odd">
+<td>cpp/atomic/atomic_ref/fetch_min</td>
+<td>193245</td>
+<td>ex40_atomic_ref_fetch_min.cpp</td>
+</tr>
+<tr class="even">
+<td>（ex39/ex40 是 C++26：atomic_ref::fetch_max/fetch_min 只有 gcc16.2 支持，gcc14/15 与 clang 全 rc=1 属正常的标准版本门槛。）</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>另：<code>table-12-examples.md</code> 更新为 12 例全表；<code>matrix.tsv</code> 更新为 12 行（gcc16.2 12/12=0，run 12/12=0）。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="⑤-落盘清单">⑤ 落盘清单</h2>
 <ul>
 <li>README.md / README.html</li>
 <li>01-分析-chrono类型安全与format不校验parse校验.md / .html</li>
 <li>02-challenge探测记录.md / .html</li>
-<li>table-9-examples.md / .html</li>
+<li>table-12-examples.md / .html（12 例全表）</li>
 <li>matrix-27.tsv（27 行）、matrix.tsv（9 行）</li>
-<li>revids-2026-12-28.json（9 条）</li>
+<li>revids-2026-12-28.json（12 条）</li>
 <li>examples/（ex28..ex36，9 个 .cpp）</li>
 </ul>
 <h2 id="备注">备注</h2>

@@ -8,3 +8,6 @@ ex33_partial_order.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex34_common_comparison_category.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex35_mersenne_twister.cpp	c++11	0	0	0	0	0	0	0	0	0	0
 ex36_shuffle_order_engine.cpp	c++11	0	0	0	0	0	0	0	0	0	0
+ex37_weak_ordering.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex39_atomic_ref_fetch_max.cpp	c++26	1	1	1	0	1	1	1	1	1	0
+ex40_atomic_ref_fetch_min.cpp	c++26	1	1	1	0	1	1	1	1	1	0

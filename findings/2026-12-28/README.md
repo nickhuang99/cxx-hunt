@@ -18,7 +18,7 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 `02-challenge探测记录.md` — 2026-12-27T11:28:51Z HP IPv6 单读：api_query HTTP 200（1.42s）、page_read HTTP 200（10.68s），
 无 403 无 CF 挑战 → **限流已解**，可继续提交。
 
-## ④ 继续提交新 example —— 9 个（revid 193174–193182）
+## ④ 继续提交新 example —— 12 个（revid 193174–193182 + 193243–193245）
 | 页面 | revid | 源文件 |
 |---|---|---|
 | cpp/utility/compare/named_comparison_functions | 193174 | ex28_named_comparison_functions.cpp |
@@ -33,13 +33,23 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 全部 action=submit 200 + API 回读确认（revids-2026-12-28.json 9 条）；自托管 cppreference 9/9 实测 200。
 `table-9-examples.md` — 三列表（StarOceans 源码 / 自托管 cppreference / 委员会提案）。
 
+
+## ④b 第二批 3 个（revid 193243–193245，12-28 06:08–06:10 CST / 2026-12-27T22:08–22:10Z）
+| 页面 | revid | 源文件 |
+|---|---|---|
+| cpp/utility/compare/weak_ordering | 193243 | ex37_weak_ordering.cpp |
+| cpp/atomic/atomic_ref/fetch_max | 193244 | ex39_atomic_ref_fetch_max.cpp |
+| cpp/atomic/atomic_ref/fetch_min | 193245 | ex40_atomic_ref_fetch_min.cpp |
+（ex39/ex40 是 C++26：atomic_ref::fetch_max/fetch_min 只有 gcc16.2 支持，gcc14/15 与 clang 全 rc=1 属正常的标准版本门槛。）
+另：`table-12-examples.md` 更新为 12 例全表；`matrix.tsv` 更新为 12 行（gcc16.2 12/12=0，run 12/12=0）。
+
 ## ⑤ 落盘清单
 - README.md / README.html
 - 01-分析-chrono类型安全与format不校验parse校验.md / .html
 - 02-challenge探测记录.md / .html
-- table-9-examples.md / .html
+- table-12-examples.md / .html（12 例全表）
 - matrix-27.tsv（27 行）、matrix.tsv（9 行）
-- revids-2026-12-28.json（9 条）
+- revids-2026-12-28.json（12 条）
 - examples/（ex28..ex36，9 个 .cpp）
 
 ## 备注

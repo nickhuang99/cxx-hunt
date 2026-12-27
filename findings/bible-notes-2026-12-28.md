@@ -73,3 +73,24 @@
 - L1：28 个 HTML 页（≥20 达标），核心 clause 2 个（[cmp.categories] + [cmp.alg]）+ 辅助 26 页。
 - L2：10 个 cppreference 条目（=10 达标）。
 - L3：1 条条文加固（≥1 达标）。
+
+## 明日（12-29）与 12-27 承诺清单对账
+
+12-27 我在计划里列的读章节清单：`[cmp.categories]` 族（comparison categories 三个类型）、`[cmp.alg]`（CPO）、
+`[cmp.common]`（common_comparison_category）、`[time.format]` 表 133、`[time.cal.day.*]`、`[rand.eng.*]` / `[rand.adapt.shuf]`。
+
+今日 12-28 实际读并落成文字：
+- `[cmp.categories.pre]` / `[cmp.strongord]` / `[cmp.weakord]` / `[cmp.partialord]` ✅
+- `[cmp.alg]`（strong_order / weak_order / partial_order 的 expression-equivalent 三步）✅
+- `[cmp.common]`（common_comparison_category 的 "strongest" 定义）✅
+- `[cmp.concept]`（partially-ordered-with）、`[cmp.result]`（compare_three_way_result）✅
+- `[time.format]` 表 133（%a/%b 抛 format_error 与 %d 不抛的措辞差异）✅
+- `[time.cal.day.members]` / `/15` / `[time.cal.day.nonmembers]/8` ✅
+- `[rand.eng.lcong]` / `[rand.eng.mers]` / `[rand.adapt.shuf]` ✅
+
+对账一行（口径：读了什么 → 条款号）：
+> 12-28 读：comparisons 族 17.12.1–17.12.6（[cmp]…[cmp.result] 共 10 页）+ [expr.spaceship]/[expr.rel]/[expr.eq] 3 页 +
+> [time.format] 1 页 + [time.cal.day.*]/[time.cal.wd.*] 4 页 + [rand.eng.*]/[rand.adapt.shuf] 3 页 = 28 页含 12 个条款号，
+> 12-27 承诺的 5 项清单全部覆盖，无缺项。
+
+明日 12-29 计划读：`[temp.fct]`/`[temp.arg.explicit]` 族 + `[atomics.ref.ops]`（今天两个 atomic_ref 例子所依条文）+ `[iterator.concept.*]` 5 页。
