@@ -1,0 +1,15 @@
+Legacy   (==,<)        : weak_order=false weak_fb=true strong_fb=true partial_fb=true three_way_comparable=false
+SixWay   (6 ops)       : weak_order=false weak_fb=true strong_fb=true partial_fb=true three_way_comparable=false
+OnlyEq   (==)          : weak_order=false weak_fb=false strong_fb=false partial_fb=false three_way_comparable=false
+PartialOnly(==,< partial): weak_order=false weak_fb=true strong_fb=true partial_fb=true three_way_comparable=false
+
+P2{1,2} vs P2{2,2}:  a<b=true  b<a=false  a==b=false
+  partial_order_fallback(a,b) = less
+  weak_order_fallback(a,b)    = less
+
+P2{1,5} vs P2{5,1}: a<b=false b<a=false a==b=false
+  partial_order_fallback = unordered
+  weak_order_fallback    = greater
+  strong_order_fallback  = greater
+
+Legacy weak_order_fallback(1,2) = less
