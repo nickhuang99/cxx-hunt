@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: ex28_named_comparison_functions.cpp</span></div>
+<pre><code class="language-cpp">#include &lt;compare&gt;
+#include &lt;iostream&gt;
+
+int main()
+{
+    // std::is_eq / is_neq / is_lt / is_gt / is_lteq / is_gteq turn a
+    // three-way comparison result into a bool.
+    std::cout &lt;&lt; std::boolalpha;
+    std::cout &lt;&lt; &quot;is_lt(1 &lt;=&gt; 2) = &quot; &lt;&lt; std::is_lt(1 &lt;=&gt; 2) &lt;&lt; &#x27;\n&#x27;
+              &lt;&lt; &quot;is_eq(2 &lt;=&gt; 2) = &quot; &lt;&lt; std::is_eq(2 &lt;=&gt; 2) &lt;&lt; &#x27;\n&#x27;
+              &lt;&lt; &quot;is_gt(3 &lt;=&gt; 2) = &quot; &lt;&lt; std::is_gt(3 &lt;=&gt; 2) &lt;&lt; &#x27;\n&#x27;
+              &lt;&lt; &quot;is_neq(1 &lt;=&gt; 2) = &quot; &lt;&lt; std::is_neq(1 &lt;=&gt; 2) &lt;&lt; &#x27;\n&#x27;;
+    // partial ordering cannot answer is_gt for unordered values
+    std::cout &lt;&lt; &quot;is_gt(NaN &lt;=&gt; 1.0) = &quot; &lt;&lt; std::is_gt(0.0 / 0.0 &lt;=&gt; 1.0) &lt;&lt; &#x27;\n&#x27;
+              &lt;&lt; &quot;is_eq(NaN &lt;=&gt; NaN) = &quot; &lt;&lt; std::is_eq(0.0 / 0.0 &lt;=&gt; 0.0 / 0.0) &lt;&lt; &#x27;\n&#x27;;
+}
+</code></pre>
+</body></html>
