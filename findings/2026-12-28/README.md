@@ -63,4 +63,4 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 - `revids-2026-12-28-counterexample.json`：反例版的 revid 记录
 - `bible-notes-2026-12-28.md` 新增「反例法」两节（compare 族 / memory order 逐实验一行结论 + 它防止了什么 + 心得）
 - ex39/ex40（atomic_ref fetch_max/fetch_min，原 revid 193244/193245）标记「照本宣科，待重写」
-- `06-named-comparison-meaning.md` / `.html` + `06-named-comparison-outputs.txt` + `06-named-comparison-meaning.cpp`：named comparison 存在的意义（P0515R3 §2.1/§2.2.2/§2.5 + [cmp.alg] CPO + ISO646 实测 + 6 实验）
+- `06-named-comparison-meaning.md` / `.html` + `06-named-comparison-outputs.txt` + `06-named-comparison-meaning.cpp`：named comparison 存在的意义（P0515R3 §2.1/§2.2.2/§2.5 + [cmp.alg] CPO + ISO646 实测 + 6 实验）- `09-fallback-four-types.cpp` / `09-fallback-four-types-outputs.txt`：fallback 四型实测（Legacy/SixWay/OnlyEq/PartialOnly）

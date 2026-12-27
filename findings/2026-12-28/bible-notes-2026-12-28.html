@@ -435,4 +435,90 @@ a{color:#2b6cb0}
 <li><strong>实验（本目录 named-comparison-meaning/，outputs.txt 原样）</strong>： E1 指针 strong_order 按地址全序（sorted c b a）；E2 weak_order(-0.0,+0.0)=equivalent 但 strong_order=less； E3 NaN: bool 三问全 false，partial_order(1.0,NaN)=unordered、weak_order(pnan,1.0)=greater； E4 strcmp int 有符号但 bool 丢一态（"ac"&lt;"ab"=false 与 "ab"&lt;"ab"=false 不可区分）； E5 <code>-1 &lt; 1u</code> = false（P0515R3 §2.2.3 p.14 的同一例子）；E6 <code>partial_ordering::unordered == 0</code> 是 false（第四态独立）。</li>
 <li><strong>它防止了什么</strong>：把「不可比」当 false 继续算（NaN 的 sort 假有序）、以为未实现比较会静默 false、把类别当数字、把弱/强/偏序混为一谈。</li>
 </ol>
+<h2 id="fallback-存在的意义--给-pre-c20-的--类型一座显式桥不是隐式兜底也不是-c-兼容">fallback 存在的意义 = 给 pre-C++20 的 ==/&lt; 类型一座「显式」桥（不是隐式兜底，也不是 C 兼容）</h2>
+<h3 id="一它在设计史里怎么从内建变成单独名字">一、它在设计史里怎么从「内建」变成「单独名字」</h3>
+<ol>
+<li><strong>P0515R3（2017）</strong>：原始设计里 fallback 是<strong>内建</strong>在 strong_order/weak_order/partial_order 里的 —— §2.5 p.18-19 伪码： <code>if constexpr (can_3compare_as&lt;T, strong_ordering&gt;()) return a &lt;=&gt; b; else if constexpr (/* can invoke a&lt;b and a==b */) return a==b ? ... : a&lt;b ? ... : ...;</code>；partial_order 一行注释（p.18）明说 <code>// --- no fallback here to only a &lt; b, existing operator&lt; usually tries to express a weak order</code>。</li>
+<li><strong>P0863R1《Fixing the partial_order comparison algorithm》(2018-10-08)</strong> 指出两条病：
+<ul>
+<li>§1 例：<code>price</code> 包 double 带 NaN 时，<code>partial_order(price{nan}, price{1}) == greater</code> 与 <code>partial_order(price{1}, price{nan}) == greater</code> <strong>同时成立</strong> —— 因为它只查 a==b、a&lt;b，不查 b&lt;a，<strong>从不返回 unordered</strong>。</li>
+<li>§2.2 Cost of the fallback clauses（原文）: "<strong>SFINAE tests on these expressions cannot tell us anything useful about the comparison semantics of the type. strong_order will happily yield values of type strong_ordering when applied to a type that isn't even partially ordered.</strong>" → 建议把 ==/&lt; fallback 从 strong/weak/partial_order 里<strong>整个拿掉</strong>， 另设一套算法给不支持 &lt;=&gt; 的类型。</li>
+</ul></li>
+<li><strong>P0891R2《Make strong_order a Customization Point!》(2019-01-20)</strong> 的 §5.2 Fallback principle + §7.2/§7.5：
+<ul>
+<li>§7.2：把 strong_order/weak_order/partial_order 做成 CPO、<strong>Remove the fallbacks to == and &lt;</strong>、无 strong order 时不参与重载。</li>
+<li>§5.2 原话："As C++ applications and libraries are updated to implement operator&lt;=&gt; for their types, the need for these fallback functions should diminish. On the other hand, the customisation points are a feature with permanent utility. Due to customisation points having a longer term utility, they should get the X_order names, and we should find new names for fallback functions." → 这就是 X_order（CPO）与 X_order_fallback（桥）<strong>必须拆成两组名字</strong>的来历。</li>
+<li>§7.5 Add fallback functions：先调 CPO，再退到 ==/&lt;；都没有则定义为 deleted。</li>
+</ul></li>
+<li><strong>现行标准 [cmp.alg]</strong>（本地 cxx-2026-12-02/cmp.alg.html，逐条已抄在 06 那篇）：
+<ul>
+<li><code>strong_order/weak_order/partial_order</code>：只认 ADL 同名 → float（totalOrder / 等价类）→ <code>compare_three_way()</code> → ill-formed（<strong>不再有 ==/&lt; 内建兜底</strong>）。</li>
+<li><code>compare_{strong,weak,partial}_order_fallback</code>：先 CPO；否则要 <code>E==F</code>、<code>E&lt;F</code>（<strong>partial 版还要 <code>F&lt;E</code></strong>）都 well-formed 且 boolean-testable； <strong>只有 partial 的 fallback 能返回 unordered</strong>（<code>E==F?equivalent : E&lt;F?less : F&lt;E?greater : unordered</code>）。</li>
+</ul></li>
+<li><strong>P1614R2（2019-07-17，The Mothership has Landed）</strong>：组合落进标准 —— 它 §1 写 "[P0891R2] - making the XXX_order algorithms customization points and introducing compare_XXX_order_fallback algorithms"。</li>
+</ol>
+<h3 id="二本机-g-1620-实测e_fallback_four_typescpp--outputstxt-stdc20">二、本机 g++ 16.2.0 实测（e_fallback_four_types.cpp / outputs.txt，-std=c++20）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>weak_order</th>
+<th>weak_fb</th>
+<th>strong_fb</th>
+<th>partial_fb</th>
+<th>three_way_comparable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Legacy（只有 <code>==</code>、<code>&lt;</code>）</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="even">
+<td>SixWay（六个操作符写齐、无 <code>&lt;=&gt;</code>）</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr class="odd">
+<td>OnlyEq（只有 <code>==</code>）</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+<tr class="even">
+<td>PartialOnly（<code>==</code>/<code>&lt;</code> 只实现偏序：P2 积序）</td>
+<td>false</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>SixWay</strong> 六个操作符写齐 <code>weak_order</code> 仍是 false，但 <strong>fallback 为 true</strong> → fallback 认的是「老式 ==/&lt; 的存在」，不认「six-way」。</li>
+<li><strong>OnlyEq</strong>（没有 <code>&lt;</code>）四个全 false → fallback 要求 <strong><code>&lt;</code> 也在</strong>（weak/strong 版 <code>E==F &amp;&amp; E&lt;F</code>；partial 版还要 <code>F&lt;E</code>）。</li>
+<li><strong>PartialOnly 的假结果</strong>（P0863R1 说的「unsound」现形）： <code>P2{1,5}</code> 与 <code>P2{5,1}</code> 互不可比：<code>a&lt;b=false b&lt;a=false a==b=false</code>； <code>compare_partial_order_fallback</code> = <strong>unordered</strong> ✓（三个谓词都查了）； 但 <code>compare_weak_order_fallback</code> = <strong>greater</strong> ✗、<code>compare_strong_order_fallback</code> = <strong>greater</strong> ✗ —— 它们只查 <code>a&lt;b</code> 为 false 就判 greater，<strong>名字写错就得到假结果</strong>：fallback 不替你把关语义。 可比的 <code>P2{1,2}</code> vs <code>P2{2,2}</code>：partial_fb=less、weak_fb=less（OK）。</li>
+<li><code>Legacy weak_order_fallback(1,2) = less</code> ✓ 真的可用。</li>
+</ul>
+<h3 id="三所以回答-nick-的问题">三、所以回答 nick 的问题</h3>
+<ul>
+<li><strong>不是「C 兼容」</strong>：C 代码没有 operator==/&lt; 的概念；这里的桥是给 <strong>pre-C++20 C++ 类型</strong>（有 ==/,&lt; 但没有 &lt;=&gt; 的类型）的。</li>
+<li><strong>不是「没有 fallback 的意义」</strong>：有 fallback 的意义是<strong>显式桥</strong>——CPO 只认 &lt;=&gt;/ADL（这样 SFINAE/概念能当语义探针）， 老类型要转 <code>x_ordering</code> 就显式调 <code>compare_x_order_fallback</code>，名字里写着「我声明它是哪种序」； partial 版是唯一能说出 unordered 的那个。</li>
+<li><strong>为什么必须单独名字</strong>：P0863R1 §2.2 的「SFINAE 测不出语义」+ P0891R2 §5.2 的「CPO 永久有用、fallback 会随迁移消退」两条。</li>
+</ul>
+<h3 id="四写给谁看--它防止了什么">四、写给谁看 / 它防止了什么</h3>
+<ul>
+<li>写给：手里有 C++17 类型（只有 ==、&lt;）、想用 C++20 的 <code>x_ordering</code> 做算法接口的人。</li>
+<li>防止：①以为 strong_order 会替你兜底（现在不，会 ill-formed）；②以为 six-way 就算 C++20 的序； ③以为 fallback 会替你校验「这个 &lt; 真是弱序」—— 它不校验，PartialOnly 实测就是 weak_fb=greater 的假结果。</li>
+</ul>
 </body></html>

@@ -7,6 +7,9 @@
 // the smaller value with a larger one (lost update).  fetch_min is one
 // atomic RMW: either it installs a smaller value or leaves the object alone.
 
+// NOTE: this example requires -std=c++26: atomic_ref::fetch_min/fetch_max are
+// C++26 (g++ 16.2 under -std=c++20: no member named 'fetch_min').
+
 int main()
 {
     int value = 9;

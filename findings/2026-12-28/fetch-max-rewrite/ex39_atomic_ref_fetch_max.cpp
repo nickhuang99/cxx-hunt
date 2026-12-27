@@ -10,9 +10,14 @@
 // (read-modify-write) on the object: it either replaces the value with a
 // larger one or leaves it, atomically.
 //
+// NOTE: this example requires -std=c++26: fetch_max/fetch_min are C++26
+// (g++ 16.2 under -std=c++20: error: 'struct std::atomic<int>' has no member
+// named 'fetch_max').
 // NOTE: the plain version's lost update is a *race*: it does not happen every
-// run (on this machine 1 in ~3 runs shows a short value, e.g. 400000 instead
-// of 800000).  The atomic version never loses an update.
+// run (with the yield() below, ~2 in 3 runs show a short value, e.g. 400000
+// or 600000 instead of 800000); without the yield the -O2 compiler keeps the
+// load in a register and it mostly does not appear.  The atomic version
+// never loses an update.
 
 int main()
 {
@@ -32,6 +37,7 @@ int main()
             });
         for (auto& x : th) x.join();
     }
+    // the first line varies: when no update is lost plain == T*N (800000)
     std::cout << "plain max       : " << plain
               << " (expected " << T * N << ")" << '\n';
 
