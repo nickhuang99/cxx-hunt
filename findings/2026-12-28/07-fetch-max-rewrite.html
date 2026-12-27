@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex39/ex40（atomic_ref fetch_max/fetch_min）重写草案 —— 先给 PM 复核，未提交 cppreference</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 07-fetch-max-rewrite.md</span></div>
+<h1 id="ex39ex40atomic_ref-fetch_maxfetch_min重写草案--先给-pm-复核未提交-cppreference">ex39/ex40（atomic_ref fetch_max/fetch_min）重写草案 —— 先给 PM 复核，未提交 cppreference</h1>
+<h2 id="为什么旧版revid-193244--193245要重写">为什么旧版（revid 193244 / 193245）要重写</h2>
+<p>旧版只写了「调用 fetch_max 得到 prev=5 → value=9」，没有回答「它防止了什么」。 按 nick 的话：先理解 memory order / 原子性边界，再写 atomic 的例子。</p>
+<h2 id="这一版回答的两个问题">这一版回答的两个问题</h2>
+<ol>
+<li><strong>fetch_max 防止什么</strong>：非原子的 max 更新 <code>int cur = maxv; if (v &gt; cur) maxv = v;</code> 是 load-compare-store， 四线程并发时会丢更新。本机 g++ 16.2.0 -std=c++26 -O2 实测（new-examples-outputs.txt）： 连跑三次 plain max = 200000 / 600000 / 600000（应 800000）； 同规模 <code>std::atomic&lt;int&gt;::fetch_max(v, relaxed)</code> = 800000 三次全对，<code>is_lock_free()=1</code>。 （口径：plain 版是<strong>竞态</strong>，不是必丢；不加 yield 时 -O2 多半跑不出（编译器把 load 寄存器化）， 加 <code>if (i % 64 == 0) std::this_thread::yield();</code> 让窗口变大后三次都丢。）</li>
+<li><strong>为什么必须 RMW 原子</strong>：<code>fetch_max</code> 是单对象的 read-modify-write —— 要么把更大的值装进去，要么不动； 拆成「读—比—写」三步就有两个线程读到同一个 cur 的窗口（上面的 200000 就是它）。 <code>atomic_ref&lt;Big&gt;</code> 那种 16B 对象 <code>is_lock_free()=0</code>（锁实现）的对照已在 findings/2026-12-28/memory-order-bigint/answers.md。</li>
+</ol>
+<h2 id="提交方案请-pm-选">提交方案（请 PM 选）</h2>
+<ul>
+<li>方案 A（建议）：<strong>替换</strong>旧 example 块 —— 用 <code>action=submit</code> 改 cpp/atomic/atomic_ref/fetch_max 与 fetch_min 两页现有的 example 块 （替换后旧 revid 193244/193245 自动成为历史版本，无需单独撤回）。新 revid 出来后再报。</li>
+<li>方案 B：不替换，另在页面的 Notes 加一段说明（不推荐，等于页面上同时有两种讲法）。</li>
+<li>方案 C：撤回（revert）旧 example 回到空 example，以后再说（不推荐，页面会退回到没有例子）。</li>
+</ul>
+<h2 id="文件">文件</h2>
+<ul>
+<li>ex39_atomic_ref_fetch_max.cpp（新：plain max 竞态 + atomic fetch_max 对照 + is_lock_free）</li>
+<li>ex40_atomic_ref_fetch_min.cpp（新：fetch_min/fetch_max on atomic_ref<int> + is_lock_free=1）</li>
+<li>new-examples-outputs.txt：g++ 16.2.0 -std=c++26 -O2 三次实跑原样输出</li>
+<li>两例都 <code>grep -c '}}' = 0</code>（未被 {{example}} 模板截断），<code>-std=c++26</code> 才能编（-std=c++20 fetch_max 不存在）。</li>
+</ul>
+</body></html>

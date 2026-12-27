@@ -9,9 +9,12 @@
 
 先回答那个直白的问题。实测（本机 g++ 16.2.0 -std=c++20）：
 
-- **ISO646 只有这些替代记号**（`<iso646.h>`，本机 `/usr/share/castxml/clang/include/iso646.h` 同）：
-  `and` `and_eq` `bitand` `bitor` `compl` `not` `not_eq` `or` `or_eq` `xor` `xor_eq` ——
-  对应 `&& &= & | ~ ! != || |= ^ ^=`。
+- **ISO646 只有 11 个替代记号**（`<iso646.h>`，本机 `/usr/share/castxml/clang/include/iso646.h` 同）：
+  **10 个逻辑/位运算** `and` `and_eq` `bitand` `bitor` `not` `not_eq` `or` `or_eq` `xor` `xor_eq`
+  （对应 `&& &= & | ! != || |= ^ ^=`）+ **`compl`（一元 `~`，第 11 个）** ——
+  注意 `compl` 是**一元**：实测 `a compl b` → `error: expected ')' before 'compl' token`（iso646_compl_binary_bad.cpp），
+  只有 `compl a` 合法（iso646_list.cpp 跑通）。
+  再说一遍：**这里没有任何 > < >= <= == != 的别名**。
 - **没有任何关系运算的替代记号**。实测写 `a lt b`：
   `error: expected ')' before 'lt'`（iso646_lt.cpp）；`le`/`ge`/`eq`/`ne` 同样不存在。
   13 个运算符表达式（`== != < > <= >= && || & | ^ ~ !`）全部编译通过 —— 就是没有 `<`/`>`/`<=`/`>=`/`==`/`!=` 的文字别名。

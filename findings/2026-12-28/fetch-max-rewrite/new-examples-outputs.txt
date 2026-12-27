@@ -1,0 +1,15 @@
+## ex39 new (g++ 16.2.0 -std=c++26 -O2 -pthread)
+plain max       : 200000 (expected 800000)
+fetch_max max   : 800000 (expected 800000)
+is_lock_free()  : 1
+plain max       : 600000 (expected 800000)
+fetch_max max   : 800000 (expected 800000)
+is_lock_free()  : 1
+plain max       : 600000 (expected 800000)
+fetch_max max   : 800000 (expected 800000)
+is_lock_free()  : 1
+
+## ex40 new
+prev = 9, value = 4
+prev = 4, value = 7
+is_lock_free() = 1

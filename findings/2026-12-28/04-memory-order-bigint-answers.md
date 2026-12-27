@@ -157,4 +157,8 @@ misaligned int address % 4 = 1 → aligned ok? false
 - 对照 `++counter`（volatile long）：4×500000 只得到 583235 / 636324 / 595764（应为 2000000）——带 volatile 也照样丢。
 **它防止了什么**：多线程对同一变量做 max 更新时，用 load-compare-store 会丢更新（实测 800000 变 400000）；
 `fetch_max` 是单对象 RMW 原子操作，要么把旧值换成更大值，要么不动 —— 所以它必须是原子的，不能拆成「读—比—写」。
-（注意 `-O2` 下 volatile 版 plain-max 有时也恰好 800000：这不是竞争不存在，是窗口小；-O0 那一轮 400000/200000 是实锤。）
+（**口径必须写清**：-O2 下 plain-max 三次 trial 实测全 lost=0，-O0 才出现 lost=1（400000/200000）——
+原因是 -O2 编译器把 `cur = maxv; if (v>cur) maxv = v;` 的 load 在循环里写成寄存器直通（不复读内存），
+窗口变小到几乎测不出；**不能**拿 -O0 一次的 lost=1 说「必丢」。对照的 `++counter` 用 volatile 实测 583235/636324/595764
+（应 2000000，每次远小于目标）——这一条才是稳定可测的丢更新实锤。e17 也是 C++26 才能编：-std=c++20 下
+`atomic<int>` has no member `fetch_max`（报错实测，PM 复核时遇到）。）
