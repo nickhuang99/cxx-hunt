@@ -111,3 +111,50 @@ bits/atomic_base.h:1679: static assertion failed
 `memory_order` 决定的是**这条边界和其他内存操作之间的可见性/顺序**，不是「快一点或慢一点」的开关：
 relaxed 在 x86 上跑得和 seq_cst 一样对，只是 TSO 的巧合，换架构就原形毕露。
 所以 atomic 的例子如果只写「这是 fetch_max 的用法」，就没有回答「它防止了什么」——这一点我接受批评并已改。
+
+## 补充（PM 复核后要求：StoreLoad 那条必须造出非 0）
+
+### e14_dekker_storeload.cpp（第一版：per-thread 计数，配对不可靠）
+它只统计「某线程读到对方 0」的次数（1997724 / 1997364），这不是 (0,0) 计数，**配对不成立**（两线程不同步）。
+
+### e15_dekker_litmus.cpp（**正确版：epoch 屏障 + 联合统计**）
+每轮 x=y=0 → A: x=1; r1=y → B: y=1; r2=x，两线程用 epoch/arrived 原子屏障同步后才进下一轮并统计 **r1==0 && r2==0**：
+```
+relaxed: both loads saw 0 : 27329 / 200000      （另一次 3082 / 200000，每次会变）
+seq_cst: both loads saw 0 : 0 / 200000
+```
+**这是 x86-TSO 上唯一可观测的重排 StoreLoad**：relaxed 的 store 还在 store buffer 时 load 就发出了，于是两读都读 0；
+seq_cst 把它禁掉（全局单序），实测恒 0。
+为什么之前的 e10 是 0/200000：e10 用「两个线程各自 store→load 但两次 join 后统一统计」，**没有用屏障把两个线程锁在同一轮**，
+且每轮新建线程开销让窗口对不上 —— 不是 x86 没这个现象，是我的实验没对齐。这一条现在**观测到了非 0**（27329/200000 ≈ 13.7%）。
+**它防止了什么**：防止「x86 上 relaxed 和 seq_cst 一样」这个错误结论；也防止「我写了一个测试没测出来就写成有/无」。
+
+### e16_atomic_ref_align_const.cpp（[atomics.ref.generic]/1 的两条约束，实测）
+```
+atomic_ref<int>::required_alignment     = 4      alignof(int)     = 4
+atomic_ref<uint64_t>::required_alignment= 8      alignof(uint64_t)= 8
+atomic_ref<__int128>::required_alignment= 16     alignof(__int128)= 16
+atomic_ref<const int>.load() = 5   （atomic_ref<const T> 合法：value_type=remove_cv_t<T>）
+   原子写入对它不可用（只能读，const 对象上 store 是 ill-formed）
+misaligned int address % 4 = 1 → aligned ok? false
+```
+标准原文（本地草案 atomics.ref.ops，[atomics.ref.ops]/5）：
+"constexpr atomic_ref(T& obj); **Preconditions: The referenced object is aligned to required_alignment.**"
+—— 是 **Preconditions（未对齐是 UB，无诊断）**，不是约束；库不会替你检查，必须自己 `assert(addr % required_alignment == 0)`。
+另外 [atomics.ref.generic] 要求 T **trivially copyable**（e11 的 static_assert 已实测）。
+
+### 常见误解澄清（PM 要求写进笔记）
+- **误解**：「atomic_ref 只能用于 ≤ 8 字节（指针宽度）的类型」→ **错**。实测 atomic_ref<Big>（16B）编译通过、能 store/load，
+  只是 `is_lock_free()=0`（走 libatomic `__atomic_load_16/__atomic_store_16`）；`atomic_ref<uint64_t>` 是 `is_lock_free()=1`。
+  真正被拒的是**非 trivially copyable** 的类型（编译期 static_assert）。
+
+## 为 ex39/ex40 重写准备的实测（fetch_max 的「它防止了什么」）
+
+`e17_atomic_max_lost_update.cpp`（g++ 16.2.0 -std=c++26，-O0/-O2，volatile 阻止编译器把循环消掉）：
+- 非原子的 `int cur = maxv; if (v > cur) maxv = v;` 四线程各 200000 次：**有轮次 lost=1**（实测 final max = 400000 / 200000 / 600000，
+  应为 800000）—— load-compare-store 不是原子的，两个线程读到同一个 cur 后都写，谁的值大谁留下，另一个更新丢了；
+- 同规模 `atomic<int>::fetch_max(v, relaxed)`：**每次都 800000，lost=0**；`is_lock_free()=1`（int 是指针宽度内的 built-in 类型）；
+- 对照 `++counter`（volatile long）：4×500000 只得到 583235 / 636324 / 595764（应为 2000000）——带 volatile 也照样丢。
+**它防止了什么**：多线程对同一变量做 max 更新时，用 load-compare-store 会丢更新（实测 800000 变 400000）；
+`fetch_max` 是单对象 RMW 原子操作，要么把旧值换成更大值，要么不动 —— 所以它必须是原子的，不能拆成「读—比—写」。
+（注意 `-O2` 下 volatile 版 plain-max 有时也恰好 800000：这不是竞争不存在，是窗口小；-O0 那一轮 400000/200000 是实锤。）

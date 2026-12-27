@@ -31,7 +31,7 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 | cpp/numeric/random/mersenne_twister_engine | 193181 | ex35_mersenne_twister.cpp |
 | cpp/numeric/random/shuffle_order_engine | 193182 | ex36_shuffle_order_engine.cpp |
 全部 action=submit 200 + API 回读确认（revids-2026-12-28.json 9 条）；自托管 cppreference 9/9 实测 200。
-`table-9-examples.md` — 三列表（StarOceans 源码 / 自托管 cppreference / 委员会提案）。
+`table-12-examples.md` — 三列表（StarOceans 源码 / 自托管 cppreference / 委员会提案）。
 
 
 ## ④b 第二批 3 个（revid 193243–193245，12-28 06:08–06:10 CST / 2026-12-27T22:08–22:10Z）
@@ -63,3 +63,4 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 - `revids-2026-12-28-counterexample.json`：反例版的 revid 记录
 - `bible-notes-2026-12-28.md` 新增「反例法」两节（compare 族 / memory order 逐实验一行结论 + 它防止了什么 + 心得）
 - ex39/ex40（atomic_ref fetch_max/fetch_min，原 revid 193244/193245）标记「照本宣科，待重写」
+- `06-named-comparison-meaning.md` / `.html` + `06-named-comparison-outputs.txt` + `06-named-comparison-meaning.cpp`：named comparison 存在的意义（P0515R3 §2.1/§2.2.2/§2.5 + [cmp.alg] CPO + ISO646 实测 + 6 实验）

@@ -130,3 +130,24 @@
 nick 批评的两层我都接受：**compare 族** 的核心是「未实现时是编译期拒绝而不是 false」「三态 vs 两态」「六写齐也不够」；
 **atomic** 的核心是「原子性的边界只属于单个对象；扩边界的代价是失去 lock-free；memory_order 管的是可见性不是快慢」。
 今天这两个实验目录是我自己写的代码、自己这台 HP 机器上跑出来的数字（outputs.txt / runtime-outputs.txt 原样），可复算可重跑。
+
+## named comparison 存在的意义（我的理解，写给从 C 过来的、只用过 strcmp/bool operator< 的人）
+
+1. **不是文字版符号**：ISO646 `<iso646.h>` 实测只有 `and and_eq bitand bitor compl not not_eq or or_eq xor xor_eq` 11 个，
+   实测 `a lt b` → `error: expected ')' before 'lt'`（无任何关系别名的替代记号）。
+2. **它是把「比较的种类」变成类型**：P0515R3 §2.1 (p.9) "Making them types enables using the type system to guide generation of
+   the correct appropriate related comparisons"；§1.2 (p.2) "express the kind of comparison they support by the returned
+   comparison category type"。三类型 strong/weak/partial 对应强序/弱序/偏序，partial 多一个 unordered。
+3. **<=> 是运算符，命名函数是库/定制化**：P0515R3 §2.2.2 (p.11) "Operator vs named function: I prefer a new operator for <=>,
+   instead of a named function such as compare … (1) symmetric with ==, !=, <, <=, >, >= (2) avoids collision on a common name"；
+   §2.5 (p.17-19) 说这些算法 "expected to see only rare use by library writers"；浮点 totalOrder 在 §2.5 p.19 作为 strong_order 的显式特化。
+4. **[cmp.alg] CPO 链**（本地 cmp.alg.html 逐字）：strong_order: ADL→float totalOrder→compare_three_way→ill-formed；
+   weak_order: ADL→float 等价类(负NaN族→−∞…→+∞→正NaN族)→compare_three_way→**strong_order**→ill-formed；
+   partial_order: ADL→compare_three_way→**weak_order**→ill-formed（无 float 层、不接 strong_order）。
+   fallback 三兄弟：`compare_*_order_fallback` 用 `E==F`/`E<F`（partial 还要 `F<E`）显式给三/四态。
+5. **实验（本目录 named-comparison-meaning/，outputs.txt 原样）**：
+   E1 指针 strong_order 按地址全序（sorted c b a）；E2 weak_order(-0.0,+0.0)=equivalent 但 strong_order=less；
+   E3 NaN: bool 三问全 false，partial_order(1.0,NaN)=unordered、weak_order(pnan,1.0)=greater；
+   E4 strcmp int 有符号但 bool 丢一态（"ac"<"ab"=false 与 "ab"<"ab"=false 不可区分）；
+   E5 `-1 < 1u` = false（P0515R3 §2.2.3 p.14 的同一例子）；E6 `partial_ordering::unordered == 0` 是 false（第四态独立）。
+6. **它防止了什么**：把「不可比」当 false 继续算（NaN 的 sort 假有序）、以为未实现比较会静默 false、把类别当数字、把弱/强/偏序混为一谈。

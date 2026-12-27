@@ -1,0 +1,15 @@
+E1 pointers sorted by address, ascending: c b a 
+   strong_order(&a,&b) == greater   (raw addresses: a=0x7fffd58773ec b=0x7fffd58773e8)
+E2 weak_order(-0.0,+0.0)==eq   : true
+   strong_order(-0.0,+0.0)==less: true
+   (old) -0.0 < +0.0 = false  -0.0 == +0.0 = true
+E3 nan==nan false  nan<1 false  1<nan false
+   partial_order(1.0, nan)==unordered : true
+   weak_order(pnan,1.0)==greater     : true
+   strong_order(nnan, 1.0)==less     : true
+E4 strcmp("ab","ac") = -1   strcmp("ac","ab") = 1   strcmp("ab","ab") = 0
+   as bool ("ab"<"ac") = true  ("ac"<"ab") = false  ("ab"<"ab") = false
+E5 -1 < i (C promotion) : false
+   three-way  -1 <=> i  : true (same-type strong_order(-1,0))
+E6 partial_ordering has unordered: false (unordered==0 is false)
+   is unordered == less/greater? falsefalse

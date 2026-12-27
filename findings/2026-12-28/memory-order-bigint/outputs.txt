@@ -49,3 +49,46 @@ seq_cst both loads saw 0: 0/200000
 
 ## e12_relaxed_visibility_spin
 x86 relaxed poll: data==0 after flag==1 : 0/200000
+
+## e14_dekker_storeload (naive pairing: per-thread counts only)
+relaxed thread1 saw other=0: 1999800  thread2 saw other=0: 1999861
+seq_cst thread1 saw other=0: 1723559  thread2 saw other=0: 1205398
+paired relaxed observed other=0: 1
+paired seq_cst observed other=0: 1
+
+## e15_dekker_litmus (proper epoch barriers, the key StoreLoad result)
+relaxed: both loads saw 0 : 3082 / 200000
+seq_cst: both loads saw 0 : 0 / 200000
+
+## e16_atomic_ref_align_const
+atomic_ref<int>::required_alignment     = 4
+alignof(int)                            = 4
+atomic_ref<uint64_t>::required_alignment= 8
+alignof(uint64_t)                       = 8
+atomic_ref<__int128>::required_alignment= 16
+alignof(__int128)                       = 16
+is_const_v<decltype(*std::declval<std::atomic_ref<const int>>().ptr)>? (see below)
+atomic_ref<const int>.load()             = 5
+atomic_ref<const int>::is_always_lock_free = true
+misaligned int address % 4 = 1   (required_alignment of atomic_ref<int> = 4)
+aligned ok? false
+plain-max trial 0: final max = 800000 (expected 800000) lost=0
+plain-max trial 1: final max = 800000 (expected 800000) lost=0
+plain-max trial 2: final max = 800000 (expected 800000) lost=0
+atomic<int>::fetch_max is_lock_free = 1
+fetch_max: final max = 800000 (expected 800000) lost=0
+plain ++ counter = 2000000 (expected 2000000)
+
+## e17_atomic_max_lost_update (-O0, volatile plain)
+plain-max trial 0: final max = 800000 (expected 800000) lost=0
+plain-max trial 1: final max = 600000 (expected 800000) lost=1
+plain-max trial 2: final max = 800000 (expected 800000) lost=0
+atomic<int>::fetch_max is_lock_free = 1
+fetch_max: final max = 800000 (expected 800000) lost=0
+plain ++ counter = 583235 (expected 2000000)
+plain-max trial 0: final max = 800000 (expected 800000) lost=0
+plain-max trial 1: final max = 800000 (expected 800000) lost=0
+plain-max trial 2: final max = 800000 (expected 800000) lost=0
+atomic<int>::fetch_max is_lock_free = 1
+fetch_max: final max = 800000 (expected 800000) lost=0
+plain ++ counter = 636324 (expected 2000000)
