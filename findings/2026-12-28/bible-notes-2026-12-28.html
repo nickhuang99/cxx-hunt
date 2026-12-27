@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<title>12-28 学习 KPI（bible-notes-2026-12-28）—— 恢复每日学习</title>
 <style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
 h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
 h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
@@ -314,4 +314,116 @@ a{color:#2b6cb0}
 <p>12-28 读：comparisons 族 17.12.1–17.12.6（[cmp]…[cmp.result] 共 10 页）+ [expr.spaceship]/[expr.rel]/[expr.eq] 3 页 + [time.format] 1 页 + [time.cal.day.<em>]/[time.cal.wd.</em>] 4 页 + [rand.eng.*]/[rand.adapt.shuf] 3 页 = 28 页含 12 个条款号， 12-27 承诺的 5 项清单全部覆盖，无缺项。</p>
 </blockquote>
 <p>明日 12-29 计划读：<code>[temp.fct]</code>/<code>[temp.arg.explicit]</code> 族 + <code>[atomics.ref.ops]</code>（今天两个 atomic_ref 例子所依条文）+ <code>[iterator.concept.*]</code> 5 页。</p>
+<h2 id="反例法nick-批评后补-任何例子的核心是它防止了什么">反例法（nick 批评后补）—— 任何例子的核心是「它防止了什么」</h2>
+<h3 id="a-compare-族反例详见-findings2026-12-28compare-family-rewritereadmemd">A. compare 族反例（详见 findings/2026-12-28/compare-family-rewrite/README.md）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>实验</th>
+<th>一行结论（本机 g++ 16.2.0 实测）</th>
+<th>它防止了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>three_way_comparable 7 类</td>
+<td>NoCmp false / LtOnly false / WeakCmp+weak true / +strong false / +partial true / BoolCmp false / <strong>SixWay false</strong></td>
+<td>以为写齐六个操作符就算可比较 —— 只认 operator&lt;=&gt;</td>
+</tr>
+<tr class="even">
+<td>partial_order(NoSixWay)</td>
+<td><strong>编译期</strong> <code>error: no match for call to '(const std::__compare::_Partial_order) (NoSixWay, NoSixWay)' * constraints not satisfied</code></td>
+<td>以为没实现比较就返回 false —— 是编译错</td>
+</tr>
+<tr class="odd">
+<td>ranges::sort(NoCmp)</td>
+<td>编译期 no match <code>'(const std::ranges::__sort_fn)'</code>，并点名 <code>ranges::less (NoCmp&amp;, NoCmp&amp;)</code></td>
+<td>约束不满足是编译期，不是运行期</td>
+</tr>
+<tr class="even">
+<td>compare_three_way(LtOnly)</td>
+<td>编译期，<code>required for the satisfaction of '__partially_ordered_with&lt;_Tp, _Tp&gt;'</code></td>
+<td>报错会点名缺哪个概念</td>
+</tr>
+<tr class="odd">
+<td>weak_order(SixWay)</td>
+<td>编译期 <code>_Weak_order</code> + <code>constraints not satisfied</code></td>
+<td>六写齐也白搭，只有 fallback 能救</td>
+</tr>
+<tr class="even">
+<td>NaN 三态 vs 两态</td>
+<td><code>partial_order(1.0,NaN)==unordered</code>，is_lt/is_eq/is_gt 全 false；老式 <code>nan&lt;1</code>/<code>1&lt;nan</code>/<code>nan==1</code> 全 false</td>
+<td>防止「不可比」被两态布尔压成 false</td>
+</tr>
+<tr class="odd">
+<td>std::sort 用 <code>&lt;</code> 排含 NaN</td>
+<td>输出 <code>0.5 1 3 -nan 2</code>，is_sorted=1</td>
+<td>防止「排序完了就是有序」的假象</td>
+</tr>
+<tr class="even">
+<td>weak vs strong vs partial</td>
+<td>weak_order(NaN)=greater、weak_order(-0.0,+0.0)=equivalent、strong_order(-0.0,+0.0)=less</td>
+<td>防止把三种类别当同义词</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-memory-order-反例详见-findings2026-12-28memory-order-bigintanswersmd--outputstxt">B. memory order 反例（详见 findings/2026-12-28/memory-order-bigint/answers.md + outputs.txt）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>实验</th>
+<th>一行结论（本机 g++ 16.2.0 实测）</th>
+<th>它防止了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>atomic&lt;uint64_t&gt; / atomic<Big></td>
+<td>is_always_lock_free = true / <strong>false</strong>；is_lock_free() true / false</td>
+<td>以为 std::atomic 对任意大小都无锁</td>
+</tr>
+<tr class="even">
+<td>非原子 Big 两 64 位读</td>
+<td>-O0 torn 52,692/20,000,000；<strong>-O2 torn=0</strong>（<code>movdqa</code>/<code>movups</code> 把两次读合成一次 16 字节）</td>
+<td>防止「-O2 没撕裂就没问题」—— 是优化藏了 UB</td>
+</tr>
+<tr class="odd">
+<td>两个 atomic&lt;uint64_t&gt; 拼 Big</td>
+<td>torn <strong>3,236,427/5,000,000 = 64.7%</strong></td>
+<td><strong>原子性是 per-object</strong>，拼不出大对象原子性</td>
+</tr>
+<tr class="even">
+<td>整个 std::atomic<Big></td>
+<td>torn 0/2,000,000，is_lock_free()=0，走 libatomic（<code>__atomic_load_16</code>/<code>__atomic_store_16</code>）</td>
+<td>防止以为它是 lock-free；锁实现不能进信号处理</td>
+</tr>
+<tr class="odd">
+<td>relaxed 可见性</td>
+<td>x86 上 e5/e6/e10/e12 全 0/200000</td>
+<td>防止把「x86 TSO 巧合」当「relaxed 正确」</td>
+</tr>
+<tr class="even">
+<td>seqlock 忘了 seq 查</td>
+<td>有检查 torn=0；<strong>忘了查 torn=2,026/2,000,000</strong></td>
+<td>seq 检查是唯一保证来源，不是装饰</td>
+</tr>
+<tr class="odd">
+<td>atomic_ref 非 trivially copyable</td>
+<td>编译期 <code>static_assert(is_trivially_copyable_v&lt;value_type&gt;)</code> 失败</td>
+<td>atomic_ref 不能作用在 string/vector</td>
+</tr>
+<tr class="even">
+<td>atomic_ref<Big>/&lt;__int128&gt;</td>
+<td>都 is_lock_free()=0 但能编能跑；atomic_ref&lt;uint64_t&gt;=1</td>
+<td>防止两个反向误判：「&gt;8 字节不能用」与「会编译失败」</td>
+</tr>
+<tr class="odd">
+<td>volatile Big</td>
+<td>编译错（discards qualifiers），volatile 不原子不同步</td>
+<td>防止拿 volatile 当轻量 atomic</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c-我的心得很短">C. 我的心得很短</h3>
+<p>我原先把 cppref 例子写成「函数手册的复述」（fetch_max 怎么调、is_lock_free 打印什么），没回答「为什么需要它、它拦住了什么错误」。 nick 批评的两层我都接受：<strong>compare 族</strong> 的核心是「未实现时是编译期拒绝而不是 false」「三态 vs 两态」「六写齐也不够」； <strong>atomic</strong> 的核心是「原子性的边界只属于单个对象；扩边界的代价是失去 lock-free；memory_order 管的是可见性不是快慢」。 今天这两个实验目录是我自己写的代码、自己这台 HP 机器上跑出来的数字（outputs.txt / runtime-outputs.txt 原样），可复算可重跑。</p>
 </body></html>

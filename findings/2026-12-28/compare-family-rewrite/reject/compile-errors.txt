@@ -1,0 +1,30 @@
+### r5 three_way_comparable values (g++ 16.2.0 -std=c++20)
+three_way_comparable<NoCmp>            = false
+three_way_comparable<LtOnly>           = false
+three_way_comparable<WeakCmp,weak>     = true
+three_way_comparable<WeakCmp,strong>   = false
+three_way_comparable<WeakCmp,partial>  = true
+three_way_comparable<BoolCmp>          = false
+three_way_comparable<SixWay>           = false
+
+
+### r1 partial_order(NoSixWay) -> compile error
+r1_partial_order_no_operator.cpp:3:37: error: no match for call to '(const std::__compare::_Partial_order) (NoSixWay, NoSixWay)'
+        * constraints not satisfied
+
+### r2 ranges::sort(NoCmp) -> compile error
+r2_ranges_sort_no_cmp.cpp:4:61: error: no match for call to '(const std::ranges::__sort_fn) (std::vector<NoCmp>&)'
+        * constraints not satisfied
+          * error: no match for call to '(std::ranges::less) (NoCmp&, NoCmp&)'
+                  * constraints not satisfied
+
+### r3 compare_three_way(LtOnly) -> compile error
+r3_compare_three_way_lt_only.cpp:7:43: error: no match for call to '(std::compare_three_way) (LtOnly, LtOnly)'
+          * required for the satisfaction of '__partially_ordered_with<_Tp, _Tp>' [with _Tp = LtOnly]
+              348 |       concept __partially_ordered_with
+
+### r4 weak_order(SixWay) -> compile error
+r4_weak_order_sixway.cpp:11:34: error: no match for call to '(const std::__compare::_Weak_order) (SixWay, SixWay)'
+      993 |     class _Weak_order
+    * candidate 1: 'template<class _Tp, class _Up>  requires (__decayed_same_as<_Up, _Tp>) && (__weakly_ordered<_Tp, _Up>) constexpr std::weak_ordering std::__compare::_Weak_order::operator()(_Tp&&, _Up&&) const'
+        * constraints not satisfied

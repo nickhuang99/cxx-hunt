@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<title>2026-12-28 — 补齐 12-27 缺口 + 新提交 12 例（revid 193174–193182 + 193243–193245）</title>
 <style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
 h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
 h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
@@ -20,7 +20,7 @@ a{color:#2b6cb0}
 </style></head>
 <body>
 <div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: README.md</span></div>
-<h1 id="2026-12-28--补齐-12-27-缺口--新提交-9-例revid-193174193182">2026-12-28 — 补齐 12-27 缺口 + 新提交 9 例（revid 193174–193182）</h1>
+<h1 id="2026-12-28--补齐-12-27-缺口--新提交-12-例revid-193174193182--193243193245">2026-12-28 — 补齐 12-27 缺口 + 新提交 12 例（revid 193174–193182 + 193243–193245）</h1>
 <p>按 PM 12-28 计划（基于 12-27 回执 3 处缺口）逐条完成。</p>
 <h2 id="①-12-27-欠的-800-字分析文已补">① 12-27 欠的 ≥800 字分析文（已补）</h2>
 <p><code>01-分析-chrono类型安全与format不校验parse校验.md</code> — <strong>931 汉字 / 7081 字节</strong>（+ .html）。 主题：chrono 值类型（day/month/weekday）三层分工 —— 构造不校验（[time.cal.day.members]/1、/15）、 format 不做语义校验只忠实输出（[time.format] 表 133 + P1361R2 第16段）、parse 校验并置 failbit（[time.cal.day.nonmembers]/8）。 附 GCC 16.2.0 实测：<code>day{42}.ok()=0</code>、<code>format("{:%d}", day{42})="42"</code> 不抛、<code>format("{:%a}", weekday{8})</code> 抛 <code>format_error</code>、 <code>parse "%d" 42</code> 置 failbit。</p>
@@ -147,5 +147,13 @@ a{color:#2b6cb0}
 <li>ex28–ex30/ex32–ex34 用 C++20；ex31/ex35/ex36 用 C++11（<random> 引擎）。</li>
 <li>9 个例子 8 编译器全 rc=0（gcc11.4/14.4/15.3/16.2 + clang13/17/22/23）+ clang(16.2-sysroot) 全 0。</li>
 <li>提案链接年份：P0515R3 → 2017、P0896R4 → 2018（wg21.link 的 Location 现查）；三个 <random> 引擎用 N3337 条文链接（timsong-cpp 200）。</li>
+</ul>
+<h2 id="⑥-12-28-反例重写nick-批评后的补交">⑥ 12-28 反例重写（nick 批评后的补交）</h2>
+<ul>
+<li><code>04-memory-order-bigint-answers.md</code> / <code>.html</code> + <code>04-memory-order-bigint-outputs.txt</code>：memory order 6 问自答（128 位大整数撕裂等 13 个实验，本机 g++ 16.2.0 原始输出）</li>
+<li><code>05-compare-family-rewrite.md</code> / <code>.html</code> + <code>05-compare-runtime-outputs.txt</code> + <code>05-compare-compile-errors.txt</code>：compare 族 6 问与 5 例反例版重写（revid 193257/193259/193260/193261/193262）</li>
+<li><code>revids-2026-12-28-counterexample.json</code>：反例版的 revid 记录</li>
+<li><code>bible-notes-2026-12-28.md</code> 新增「反例法」两节（compare 族 / memory order 逐实验一行结论 + 它防止了什么 + 心得）</li>
+<li>ex39/ex40（atomic_ref fetch_max/fetch_min，原 revid 193244/193245）标记「照本宣科，待重写」</li>
 </ul>
 </body></html>

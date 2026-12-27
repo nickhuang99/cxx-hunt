@@ -1,4 +1,4 @@
-# 2026-12-28 — 补齐 12-27 缺口 + 新提交 9 例（revid 193174–193182）
+# 2026-12-28 — 补齐 12-27 缺口 + 新提交 12 例（revid 193174–193182 + 193243–193245）
 
 按 PM 12-28 计划（基于 12-27 回执 3 处缺口）逐条完成。
 
@@ -56,3 +56,10 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 - ex28–ex30/ex32–ex34 用 C++20；ex31/ex35/ex36 用 C++11（<random> 引擎）。
 - 9 个例子 8 编译器全 rc=0（gcc11.4/14.4/15.3/16.2 + clang13/17/22/23）+ clang(16.2-sysroot) 全 0。
 - 提案链接年份：P0515R3 → 2017、P0896R4 → 2018（wg21.link 的 Location 现查）；三个 <random> 引擎用 N3337 条文链接（timsong-cpp 200）。
+
+## ⑥ 12-28 反例重写（nick 批评后的补交）
+- `04-memory-order-bigint-answers.md` / `.html` + `04-memory-order-bigint-outputs.txt`：memory order 6 问自答（128 位大整数撕裂等 13 个实验，本机 g++ 16.2.0 原始输出）
+- `05-compare-family-rewrite.md` / `.html` + `05-compare-runtime-outputs.txt` + `05-compare-compile-errors.txt`：compare 族 6 问与 5 例反例版重写（revid 193257/193259/193260/193261/193262）
+- `revids-2026-12-28-counterexample.json`：反例版的 revid 记录
+- `bible-notes-2026-12-28.md` 新增「反例法」两节（compare 族 / memory order 逐实验一行结论 + 它防止了什么 + 心得）
+- ex39/ex40（atomic_ref fetch_max/fetch_min，原 revid 193244/193245）标记「照本宣科，待重写」

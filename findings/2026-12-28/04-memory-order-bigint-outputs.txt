@@ -1,0 +1,51 @@
+## e1_lockfree (g++ 16.2.0 -std=c++20 -O2)
+sizeof(uint64_t)=8 alignof=8
+sizeof(Big)=16 alignof(Big)=8
+sizeof(__int128)=16 alignof=16
+atomic<uint64_t>::is_always_lock_free = true
+atomic<Big>     ::is_always_lock_free = false
+atomic<__int128>::is_always_lock_free = false
+atomic<Big>().is_lock_free()     = false
+atomic<__int128>().is_lock_free()= false
+atomic<uint64_t>().is_lock_free()= true
+
+## e2_nonatomic_torn -O2
+non-atomic Big: iter=20000000 torn=0
+
+## e2_nonatomic_torn -O0
+non-atomic Big: iter=20000000 torn=52692
+
+## e3_two_atomics_torn
+two separate atomic<uint64_t>: iter=5000000 torn=3236427
+
+## e4_atomic_big (-latomic, is_lock_free=0, torn=0)
+atomic<Big>().is_lock_free() = 0
+one atomic<Big>: iter=2000000 torn=0
+
+## e5_relaxed_no_hb (x86: not observed)
+relaxed: saw_flag=200000 data_still_0=0
+
+## e6_seqcst_vs_relaxed
+relaxed/relaxed: data seen 0 after flag=1 : 0/200000
+release/acquire: data seen 0 after flag=1 : 0/200000
+
+## e7_seqlock
+seqlock with seq check torn=0   without seq check torn=2026/2000000
+
+## e8_atomic_ref_big
+atomic_ref<Big>.is_lock_free() = 0
+atomic_ref<Big>.is_always_lock_free = 0
+stored/loaded lo=3 hi=4
+atomic_ref<uint64_t>.is_lock_free() = 1
+
+## e9_atomic_ref_128
+atomic_ref<__int128>.is_lock_free() = 0
+is_always_lock_free = 0
+v = 7
+
+## e10_store_buffering
+relaxed both loads saw 0: 0/200000
+seq_cst both loads saw 0: 0/200000
+
+## e12_relaxed_visibility_spin
+x86 relaxed poll: data==0 after flag==1 : 0/200000

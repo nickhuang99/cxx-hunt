@@ -1,13 +1,7 @@
-# 12-28 提交清单（9 例，revid 193174–193182）
+# table-9-examples.md 已更名
 
-| revid | cppreference 页面 | Star Oceans 例子源码 | 自托管 cppreference | 委员会提案 |
-|---|---|---|---|---|
-| 193174 | cpp/utility/compare/named_comparison_functions | https://www.staroceans.com/study/2026-12-28/examples/ex28_named_comparison_functions.cpp | https://www.staroceans.com/cpp/en/cpp/utility/compare/named_comparison_functions.html | P0515R3 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0515r3.pdf |
-| 193175 | cpp/utility/compare/partial_ordering | https://www.staroceans.com/study/2026-12-28/examples/ex29_partial_ordering.cpp | https://www.staroceans.com/cpp/en/cpp/utility/compare/partial_ordering.html | P0515R3 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0515r3.pdf |
-| 193176 | cpp/iterator/ranges/iter_swap | https://www.staroceans.com/study/2026-12-28/examples/ex30_iter_swap.cpp | https://www.staroceans.com/cpp/en/cpp/iterator/ranges/iter_swap.html | P0896R4 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2018/p0896r4.pdf |
-| 193177 | cpp/numeric/random/linear_congruential_engine | https://www.staroceans.com/study/2026-12-28/examples/ex31_lcg_engine.cpp | https://www.staroceans.com/cpp/en/cpp/numeric/random/linear_congruential_engine.html | [N3337 rand.eng.lcong](https://timsong-cpp.github.io/cppwp/n3337/rand.eng.lcong) |
-| 193178 | cpp/utility/compare/weak_order | https://www.staroceans.com/study/2026-12-28/examples/ex32_weak_order.cpp | https://www.staroceans.com/cpp/en/cpp/utility/compare/weak_order.html | P0515R3 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0515r3.pdf |
-| 193179 | cpp/utility/compare/partial_order | https://www.staroceans.com/study/2026-12-28/examples/ex33_partial_order.cpp | https://www.staroceans.com/cpp/en/cpp/utility/compare/partial_order.html | P0515R3 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0515r3.pdf |
-| 193180 | cpp/utility/compare/common_comparison_category | https://www.staroceans.com/study/2026-12-28/examples/ex34_common_comparison_category.cpp | https://www.staroceans.com/cpp/en/cpp/utility/compare/common_comparison_category.html | P0515R3 https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2017/p0515r3.pdf |
-| 193181 | cpp/numeric/random/mersenne_twister_engine | https://www.staroceans.com/study/2026-12-28/examples/ex35_mersenne_twister.cpp | https://www.staroceans.com/cpp/en/cpp/numeric/random/mersenne_twister_engine.html | [N3337 rand.eng.mers](https://timsong-cpp.github.io/cppwp/n3337/rand.eng.mers) |
-| 193182 | cpp/numeric/random/shuffle_order_engine | https://www.staroceans.com/study/2026-12-28/examples/ex36_shuffle_order_engine.cpp | https://www.staroceans.com/cpp/en/cpp/numeric/random/shuffle_order_engine.html | [N3337 rand.adapt.shuf](https://timsong-cpp.github.io/cppwp/n3337/rand.adapt.shuf) |
+本目录的三列总表（StarOceans 源码 / 自托管 cppreference / 委员会提案）已合并为 12 例全表：
+
+→ [table-12-examples.md](table-12-examples.md)（网页版：table-12-examples.html）
+
+（旧名 table-9-examples.md 在第 2 批 3 例加入后作废；此处保留一个指路文件，避免旧链接 403 / 404。）

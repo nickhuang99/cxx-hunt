@@ -94,3 +94,39 @@
 > 12-27 承诺的 5 项清单全部覆盖，无缺项。
 
 明日 12-29 计划读：`[temp.fct]`/`[temp.arg.explicit]` 族 + `[atomics.ref.ops]`（今天两个 atomic_ref 例子所依条文）+ `[iterator.concept.*]` 5 页。
+
+## 反例法（nick 批评后补）—— 任何例子的核心是「它防止了什么」
+
+### A. compare 族反例（详见 findings/2026-12-28/compare-family-rewrite/README.md）
+
+| 实验 | 一行结论（本机 g++ 16.2.0 实测） | 它防止了什么 |
+|---|---|---|
+| three_way_comparable 7 类 | NoCmp false / LtOnly false / WeakCmp+weak true / +strong false / +partial true / BoolCmp false / **SixWay false** | 以为写齐六个操作符就算可比较 —— 只认 operator<=> |
+| partial_order(NoSixWay) | **编译期** `error: no match for call to '(const std::__compare::_Partial_order) (NoSixWay, NoSixWay)' * constraints not satisfied` | 以为没实现比较就返回 false —— 是编译错 |
+| ranges::sort(NoCmp) | 编译期 no match `'(const std::ranges::__sort_fn)'`，并点名 `ranges::less (NoCmp&, NoCmp&)` | 约束不满足是编译期，不是运行期 |
+| compare_three_way(LtOnly) | 编译期，`required for the satisfaction of '__partially_ordered_with<_Tp, _Tp>'` | 报错会点名缺哪个概念 |
+| weak_order(SixWay) | 编译期 `_Weak_order` + `constraints not satisfied` | 六写齐也白搭，只有 fallback 能救 |
+| NaN 三态 vs 两态 | `partial_order(1.0,NaN)==unordered`，is_lt/is_eq/is_gt 全 false；老式 `nan<1`/`1<nan`/`nan==1` 全 false | 防止「不可比」被两态布尔压成 false |
+| std::sort 用 `<` 排含 NaN | 输出 `0.5 1 3 -nan 2`，is_sorted=1 | 防止「排序完了就是有序」的假象 |
+| weak vs strong vs partial | weak_order(NaN)=greater、weak_order(-0.0,+0.0)=equivalent、strong_order(-0.0,+0.0)=less | 防止把三种类别当同义词 |
+
+### B. memory order 反例（详见 findings/2026-12-28/memory-order-bigint/answers.md + outputs.txt）
+
+| 实验 | 一行结论（本机 g++ 16.2.0 实测） | 它防止了什么 |
+|---|---|---|
+| atomic<uint64_t> / atomic<Big> | is_always_lock_free = true / **false**；is_lock_free() true / false | 以为 std::atomic 对任意大小都无锁 |
+| 非原子 Big 两 64 位读 | -O0 torn 52,692/20,000,000；**-O2 torn=0**（`movdqa`/`movups` 把两次读合成一次 16 字节） | 防止「-O2 没撕裂就没问题」—— 是优化藏了 UB |
+| 两个 atomic<uint64_t> 拼 Big | torn **3,236,427/5,000,000 = 64.7%** | **原子性是 per-object**，拼不出大对象原子性 |
+| 整个 std::atomic<Big> | torn 0/2,000,000，is_lock_free()=0，走 libatomic（`__atomic_load_16`/`__atomic_store_16`） | 防止以为它是 lock-free；锁实现不能进信号处理 |
+| relaxed 可见性 | x86 上 e5/e6/e10/e12 全 0/200000 | 防止把「x86 TSO 巧合」当「relaxed 正确」 |
+| seqlock 忘了 seq 查 | 有检查 torn=0；**忘了查 torn=2,026/2,000,000** | seq 检查是唯一保证来源，不是装饰 |
+| atomic_ref 非 trivially copyable | 编译期 `static_assert(is_trivially_copyable_v<value_type>)` 失败 | atomic_ref 不能作用在 string/vector |
+| atomic_ref<Big>/<__int128> | 都 is_lock_free()=0 但能编能跑；atomic_ref<uint64_t>=1 | 防止两个反向误判：「>8 字节不能用」与「会编译失败」 |
+| volatile Big | 编译错（discards qualifiers），volatile 不原子不同步 | 防止拿 volatile 当轻量 atomic |
+
+### C. 我的心得很短
+
+我原先把 cppref 例子写成「函数手册的复述」（fetch_max 怎么调、is_lock_free 打印什么），没回答「为什么需要它、它拦住了什么错误」。
+nick 批评的两层我都接受：**compare 族** 的核心是「未实现时是编译期拒绝而不是 false」「三态 vs 两态」「六写齐也不够」；
+**atomic** 的核心是「原子性的边界只属于单个对象；扩边界的代价是失去 lock-free；memory_order 管的是可见性不是快慢」。
+今天这两个实验目录是我自己写的代码、自己这台 HP 机器上跑出来的数字（outputs.txt / runtime-outputs.txt 原样），可复算可重跑。

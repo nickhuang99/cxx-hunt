@@ -1,0 +1,37 @@
+{
+ "cpp/utility/compare/named_comparison_functions": {
+  "revid": 193257,
+  "timestamp": "2026-12-27T22:51:58Z",
+  "user": "Nickhuang99",
+  "before": 193237,
+  "file": "ex28_named_comparison_functions.cpp"
+ },
+ "cpp/utility/compare/partial_ordering": {
+  "revid": 193259,
+  "timestamp": "2026-12-27T22:53:10Z",
+  "user": "Nickhuang99",
+  "before": 193238,
+  "file": "ex29_partial_ordering.cpp"
+ },
+ "cpp/utility/compare/weak_order": {
+  "revid": 193260,
+  "timestamp": "2026-12-27T22:54:21Z",
+  "user": "Nickhuang99",
+  "before": 193249,
+  "file": "ex32_weak_order.cpp"
+ },
+ "cpp/utility/compare/partial_order": {
+  "revid": 193261,
+  "timestamp": "2026-12-27T22:55:32Z",
+  "user": "Nickhuang99",
+  "before": 193251,
+  "file": "ex33_partial_order.cpp"
+ },
+ "cpp/utility/compare/common_comparison_category": {
+  "revid": 193262,
+  "timestamp": "2026-12-27T22:56:43Z",
+  "user": "Nickhuang99",
+  "before": 193252,
+  "file": "ex34_common_comparison_category.cpp"
+ }
+}

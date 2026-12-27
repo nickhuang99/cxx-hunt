@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory order 反例实验 —— 6 问自答（HP 本机 g++ 16.2.0，全部数字来自本目录 outputs.txt）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 04-memory-order-bigint-answers.md</span></div>
+<h1 id="memory-order-反例实验--6-问自答hp-本机-g-1620全部数字来自本目录-outputstxt">Memory order 反例实验 —— 6 问自答（HP 本机 g++ 16.2.0，全部数字来自本目录 outputs.txt）</h1>
+<p>实测命令：<code>/mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O1|-O2 -pthread eN.cpp -o /tmp/eN [-latomic]</code>， 运行 <code>LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /tmp/eN</code>。原始输出在 <code>outputs.txt</code>（51 行）。</p>
+<h2 id="q1-is_always_lock_free-是几为什么语言允许写但库不保证-lock-free">Q1 is_always_lock_free 是几？为什么语言允许写但库不保证 lock-free？</h2>
+<p><code>e1_lockfree.cpp</code> 实测：</p>
+<pre><code>sizeof(uint64_t)=8 alignof=8
+sizeof(Big)=16 alignof(Big)=8
+sizeof(__int128)=16 alignof=16
+atomic&lt;uint64_t&gt;::is_always_lock_free = true
+atomic&lt;Big&gt;     ::is_always_lock_free = false
+atomic&lt;__int128&gt;::is_always_lock_free = false
+atomic&lt;Big&gt;().is_lock_free()     = false
+atomic&lt;__int128&gt;().is_lock_free()= false
+atomic&lt;uint64_t&gt;().is_lock_free()= true
+</code></pre>
+<p>语言（[atomics.types.generic]）只要求 <code>atomic&lt;T&gt;</code> 对 <strong>任意 trivially copyable T</strong> 都能实例化；它把「是否无锁」定成运行时查询 （<code>is_lock_free()</code>）和一个编译期提示（<code>is_always_lock_free</code>），<strong>不要求实现必须无锁</strong>。库的做法是：≤ 8 字节走 <code>lock xadd/cmpxchg</code> 一条指令， 16 字节 x86-64 默认没有单条通用的「读-改-写」路径，于是落到 libatomic 的 <code>__atomic_load_16</code>/<code>__atomic_store_16</code>（内部可能是 <code>lock cmpxchg16b</code> 循环或一张带锁的表）。 所以「能写」和「锁-free」是两件事：写 <code>std::atomic&lt;Big&gt;</code> 编译通过，但查询告诉我们它<strong>不是</strong> lock-free（见 Q4）。</p>
+<h2 id="q2-非原子-128-位分两次-64-位读的撕裂率">Q2 非原子 128 位分两次 64 位读的撕裂率？</h2>
+<p><code>e2_nonatomic_torn.cpp</code>（写线程交替写 {1,2}/{3,4}，读线程拆成两个 64 位读）：</p>
+<ul>
+<li><code>-O0</code>：<strong>torn=52,692 / 20,000,000 ≈ 0.26%</strong>（实测数字每次会变，同一台机器重复跑量级相同）</li>
+<li><code>-O2</code>：<strong>torn=0 / 20,000,000</strong> —— 这是一个必须解释的假象：<code>g++ -O2 -S</code> 的输出里，编译器把两次 64 位读/写 <strong>合成了一次 16 字节的 SSE 读/写</strong>（<code>movdqa .LC0(%rip),%xmm0</code> / <code>movups %xmm0,(%rax)</code>）。 也就是说 <code>-O2</code> 是在 UB 上碰巧给了「向量化单次访问」，这个「原子性」是编译器送的，不是语言保证的； 换优化级别、换编译器、换月份它就会消失（见 -O0 的 52,692）。 <strong>它防止了什么</strong>：防止「优化级别不同就以为数据竞争消失了」——数据竞争在 -O2 里被优化藏起来了，不是被修好了。</li>
+</ul>
+<h2 id="q3-两个-stdatomicuint64_t-拼起来的撕裂率为什么单个对象原子这里失效">Q3 两个 <code>std::atomic&lt;uint64_t&gt;</code> 拼起来的撕裂率？为什么「单个对象原子」这里失效？</h2>
+<p><code>e3_two_atomics_torn.cpp</code>：<strong>torn=3,236,427 / 5,000,000 (64.7%)</strong>。这是全部数字里最高的一条，原因正是题目的关键： <strong>原子性只属于「单个对象」</strong>。<code>lo.store(...)</code> 原子、<code>hi.store(...)</code> 原子，但两次 store 之间 writer 可以操作另一个对象， 两次 load 之间同样会被插进另一半的写：读者可能看到 lo=1（上一次的值）而 hi=4（这一次的值）。 标准没有「两个独立原子对象合起来仍然原子」的保证（[intro.races] 的 atomic 保证是 per-object 的）。 <strong>它防止了什么</strong>：防止把「成员各自 atomic」当作「整个大整数 atomic」——这是一个 64.7% 撕裂率的实锤。</p>
+<h2 id="q4-整个-stdatomicbig-的撕裂率与-is_lock_free不加--latomic-会缺什么符号">Q4 整个 <code>std::atomic&lt;Big&gt;</code> 的撕裂率与 is_lock_free？不加 -latomic 会缺什么符号？</h2>
+<p><code>e4_atomic_big.cpp</code>（带 <code>-latomic</code>）：<code>is_lock_free() = 0</code>，<strong>torn=0 / 2,000,000</strong>。 <code>ldd /tmp/e4</code> 显示 <code>libatomic.so.1 =&gt; /lib/x86_64-linux-gnu/libatomic.so.1</code>；<code>objdump -T</code> 可见未定义符号 <code>__atomic_load_16</code> / <code>__atomic_store_16</code> / <code>__atomic_is_lock_free</code>（LIBATOMIC_1.0）。 不加 <code>-latomic</code> 的链接行为两个编译器不一样（实测）：</p>
+<ul>
+<li><strong>g++ 16.2.0</strong>：不写 <code>-latomic</code> 也能链接成功（ldd 显示它仍然拉进了 libatomic.so.1，因为 libstdc++ 依赖它）；</li>
+<li><strong>clang++ 17.0.6</strong>（本机同样链接同一份 GCC 16 的 libstdc++）：<code>undefined reference to '__atomic_is_lock_free'</code>、 <code>'__atomic_load'</code>、<code>'__atomic_store'</code> —— 缺的正是 libatomic 的符号。 所以「不加 -latomic 会报什么」取决于编译器/驱动，但报的符号是同一族（<code>__atomic_*</code>）。 <strong>它防止了什么</strong>：防止以为 <code>std::atomic&lt;Big&gt;</code> 就是无锁——<code>is_lock_free()=0</code> 说明内部是在加锁（或走 libatomic 的锁表）。 所以它不能用在信号处理函数、实时路径；无锁实现要自己写 seqlock / RCU / hazard pointer（见 Q6）。</li>
+</ul>
+<h2 id="q5-memory_order-五个值各保什么不保什么可见性反例实测">Q5 memory_order 五个值各保什么、不保什么？可见性反例实测</h2>
+<p>标准五种（[atomics.order]）：relaxed / acquire / release / acq_rel / seq_cst。</p>
+<ul>
+<li>relaxed：只保<strong>该对象</strong>这一次访问不被撕裂（单次原子），<strong>不</strong>建立跨对象的 happens-before；不保证写顺序、不保证别的变量可见。</li>
+<li>release（store 侧）：把此前的写「发布」出去；acquire（load 侧）：与此前看到该值的 store 建立 happens-before。</li>
+<li>acq_rel：两者兼有（RMW 用）。</li>
+<li>seq_cst：再加一条<strong>全程序单序</strong>（所有 seq_cst 操作有一个一致的顺序）。</li>
+</ul>
+<p><strong>我在 HP 本机实测的反例（e5/e6/e10/e12）</strong>：relaxed 写 data=42 后写 flag=1、读方 poll flag 再读 data，</p>
+<ul>
+<li><code>e5_relaxed_no_hb</code>：data_still_0=0 / 200000</li>
+<li><code>e6_seqcst_vs_relaxed</code>：relaxed 0/200000；release/acquire 0/200000</li>
+<li><code>e12_relaxed_visibility_spin</code>：0 / 200000</li>
+<li><code>e10_store_buffering</code>（Dekker 两变量）：relaxed 0/200000；seq_cst 0/200000 <strong>全部是 0</strong> —— 必须诚实说明：x86-64 是 TSO，硬件上 store 自带 release、load 自带 acquire，且 store buffer 不会让两个 load 都读 0，所以在 x86 上 relaxed 和 seq_cst <strong>看起来</strong>没差别。这说明的是「x86 的架构巧合救了这份代码」， <strong>不能</strong>推出「relaxed 和 seq_cst 等价」。要观察到差别得换弱内存模型（ARM64）或做 litmus 形式的 stress；这一条我没有在 HP 上看到非 0，就不编非 0 的数字。<strong>它防止了什么</strong>：防止「我在 x86 上跑对了」当成「我的 relaxed 是对的」——这是最常见的误判之一。</li>
+</ul>
+<h2 id="q6-我自己加的反例2">Q6 我自己加的反例（≥2）</h2>
+<h3 id="a-seqlock正确写法-vs-忘了检查-seqe7_seqlockcpp">(a) seqlock：正确写法 vs 忘了检查 seq（e7_seqlock.cpp）</h3>
+<pre><code>seqlock with seq check torn=0   without seq check torn=2,026/2,000,000
+</code></pre>
+<p>写方：seq 变奇数 → 写 data → seq 变偶数（release）；读方：读 seq1（acquire）→ 读 data → 读 seq2，若 seq1==seq2 且为偶数才用。 <strong>忘了检查 seq</strong>（直接返回 data）就退化成 Q2 的非原子读，实测 2,026 次撕裂。<strong>它防止了什么</strong>： seqlock 的「检查」不是可选的装饰，是它唯一的保证来源。</p>
+<h3 id="b-atomic_ref-用在非-trivially-copyable-的类型上e11">(b) <code>atomic_ref</code> 用在非 trivially copyable 的类型上（e11）</h3>
+<pre><code>bits/atomic_base.h:1679: static assertion failed
+  static_assert(is_trivially_copyable_v&lt;value_type&gt;);
+  * &#39;NTC&#39; is not trivially copyable
+</code></pre>
+<p><code>std::atomic_ref&lt;std::string&gt;</code> 类的东西<strong>编译期就拒绝</strong>（[atomics.ref.generic] 要求 T trivially copyable）。</p>
+<h3 id="c-atomic_refbig--atomic_ref__int128e8--e9">(c) <code>atomic_ref&lt;Big&gt;</code> / <code>atomic_ref&lt;__int128&gt;</code>（e8 / e9）</h3>
+<ul>
+<li><code>atomic_ref&lt;Big&gt;</code>（16 字节）：<code>is_lock_free()=0</code>、<code>is_always_lock_free=0</code>，但能 store/load（走 <code>__atomic_load_16</code>/<code>__atomic_store_16</code>）。</li>
+<li><code>atomic_ref&lt;__int128&gt;</code>：同样 <code>is_lock_free()=0</code>，能编能跑，<code>v=7</code>；<code>-S</code> 反汇编里出现 <code>__atomic_load_16</code>/<code>__atomic_store_16</code> 的 call。 <strong>它防止了什么</strong>：防止两个方向的误判 —— ①「atomic_ref 只能用于 ≤8 字节」（不是，能作用于 16 字节但用锁）； ②「128 位 atomic_ref 会编译失败」（它编译通过，只是 <code>is_lock_free()==0</code>）。另外 <code>atomic_ref&lt;uint64_t&gt;</code> 实测 <code>is_lock_free()=1</code>， 和 <code>atomic&lt;Big&gt;</code> 形成直接对照。</li>
+</ul>
+<h3 id="d-volatile-不是解e13_nonatomic_volatilecpp">(d) volatile 不是解（e13_nonatomic_volatile.cpp）</h3>
+<p><code>volatile Big</code> 上写 <code>shared = Big{1,2}</code> 直接编译错（<code>passing 'volatile Big' as 'this' argument discards qualifiers</code>）， 并且 volatile 既不原子也不建立同步 —— <strong>它防止了什么</strong>：防止拿 volatile 当「轻量 atomic」用。</p>
+<h2 id="心得我自己的理解不是手册复述">心得（我自己的理解，不是手册复述）</h2>
+<p>我一开始写 atomic 的例子是「照本宣科」：把 <code>fetch_max</code>、<code>is_lock_free</code> 这些 API 当函数手册抄一遍。 做完这些实验才明白 nick 说的「先理解 memory order 才能做 atomic 的例子」是什么意思： <strong>atomic 的核心不是「有一个函数叫 store」，而是「一次访问的作用域有多大」</strong>。 <code>std::atomic&lt;uint64_t&gt;</code> 的原子性边界是那 8 个字节；你把它拆成两个成员，边界就变成两条互不相干的线， 中间就是撕裂（实测 64.7%）。<code>std::atomic&lt;Big&gt;</code> 看起来把边界扩张到 16 字节，代价是 <code>is_lock_free()=0</code>—— 它用一把锁把边界「手动」合起来，于是你得到了原子性但失去了无锁的进度保证。 <code>memory_order</code> 决定的是<strong>这条边界和其他内存操作之间的可见性/顺序</strong>，不是「快一点或慢一点」的开关： relaxed 在 x86 上跑得和 seq_cst 一样对，只是 TSO 的巧合，换架构就原形毕露。 所以 atomic 的例子如果只写「这是 fetch_max 的用法」，就没有回答「它防止了什么」——这一点我接受批评并已改。</p>
+</body></html>
