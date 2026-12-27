@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 01-分析-chrono类型安全与format不校验parse校验.md</span></div>
+<h1 id="12-27-分析文chrono-类型安全-vs-format-不校验-vs-parse-校验">12-27 分析文：chrono 类型安全 vs format 不校验 vs parse 校验</h1>
+<p>（补交 12-27 未交付的 ≥800 字分析文。实测用 GCC 16.2.0，标准原文取本地 eel.is 2026-12-02 快照，提案原文取 open-std.org 的 P1361R2 2019-07-17 版。）</p>
+<h2 id="一问题">一、问题</h2>
+<p>12-26/12-27 提交的 chrono 例子中有一组 <code>formatter</code> 与 <code>operator&lt;&lt;</code> 用例。写它们时我发现一个不对称： <code>std::chrono::day</code> 的构造函数不校验值（<code>day{42}</code> 合法构造，<code>ok()==false</code>），格式化输出仍会原样打印 "42"（不抛错）， 而 <code>from_stream</code> 解析 "42" 会置 <code>failbit</code>。同一类型，三个入口（构造 / 格式化 / 解析）的校验强度完全不同。 这不是缺陷，而是标准刻意分层的设计。本文用标准原文和实测把三层说明白。</p>
+<h2 id="二三层各自的规则逐条引原文">二、三层各自的规则（逐条引原文）</h2>
+<h3 id="第-1-层构造与成员类型安全但不校验timecaldaymembers">第 1 层：构造与成员——类型安全但不校验（[time.cal.day.members]）</h3>
+<p><code>[time.cal.day.members]/1</code> 原文（本地快照 time.cal.day.members.html）：</p>
+<blockquote>
+<p><code>constexpr explicit day(unsigned d) noexcept;</code> Effects: Initializes <code>d_</code> with <code>d</code>. The value held is unspecified if <code>d</code> is not in the range <code>[0, 255]</code>.</p>
+</blockquote>
+<p><code>/15</code>：</p>
+<blockquote>
+<p><code>constexpr bool ok() const noexcept;</code> Returns: <code>1 &lt;= d_ &amp;&amp; d_ &lt;= 31</code>.</p>
+</blockquote>
+<p>也就是说，<code>day</code> 只是「一个 unsigned 的包装」，构造不抛、不检查；「是不是合法的一天」问 <code>ok()</code>。 GCC 16.2.0 实测：<code>day{42}.ok() = 0</code>，<code>day{15}.ok() = 1</code>。<code>month{13}.ok()</code>、<code>weekday{8}.ok()</code> 同样为 0。</p>
+<h3 id="第-2-层格式化不做语义校验照单打印">第 2 层：格式化——不做语义校验，照单打印</h3>
+<p><code>[time.format]</code> 的表 133 对 <code>%d</code> 只说「The day of month as a decimal number」， 对 <code>%a</code> 才写「If the value does not contain a valid weekday, an exception of type <code>format_error</code> is thrown」。 实测（GCC 16.2.0）：</p>
+<ul>
+<li><code>std::format("{:%d}", day{42})</code> → 输出 <code>42</code>，不抛；</li>
+<li><code>std::format("{:%a}", weekday{8})</code> → 抛 <code>format_error</code>，<code>what()</code> 为 <code>format error: invalid weekday</code>；</li>
+<li><code>std::format("{:%b}", month{13})</code> → 抛 <code>format_error</code>，<code>format error: invalid month</code>。</li>
+</ul>
+<p>同一 <code>format</code>，<code>%d</code> 对非法 <code>day</code> 静默通过，<code>%a</code>/<code>%b</code> 却抛 format_error。原因在标准表 133 的措辞差别： 只有「locale 名」类转换符（<code>%a/%A/%b/%B</code>）写了「值不合法就抛 <code>format_error</code>」， 数值类转换符（<code>%d/%m/%Y</code>）没有这句。所以<strong>格式化不是校验入口</strong>：它只负责「按你自己的数据输出」。</p>
+<p>P1361R2（Integration of chrono with text formatting，2019-07-17）在 [time.format] 的编号段落里把这一点写得更明确 （P1361R2 第 16 段）：</p>
+<blockquote>
+<p>If the formatted object does not contain the information the conversion specifier refers to, <code>format_error</code> shall be thrown.</p>
+</blockquote>
+<p>——「缺少信息」才抛，不是「值越界」就抛。P1361R2 还把 R0 的「the value written to the output is unspecified」 改成了「<code>format_error</code> shall be thrown」（Changes since R1 第一条末尾），但这条改动针对的是 [time.format]/16 的<strong>缺信息</strong>情形，并不覆盖数值转换符的越界。这就是标准分层：校验留给 <code>ok()</code> 与 <code>parse</code>。</p>
+<h3 id="第-3-层解析校验并置-failbit">第 3 层：解析——校验并置 failbit</h3>
+<p><code>[time.cal.day.nonmembers]/8</code> 原文（本地快照 time.cal.day.nonmembers.html）：</p>
+<blockquote>
+<p>Effects: Attempts to parse the input stream <code>is</code> into the day <code>d</code> using the format flags given in the NTCTS <code>fmt</code> as specified in <code>[time.parse]</code>. If the parse fails to decode a valid day, <code>is.setstate(ios_base::failbit)</code> is called and <code>d</code> is not modified.</p>
+</blockquote>
+<p>实测（GCC 16.2.0）：</p>
+<ul>
+<li><code>is &gt;&gt; parse("%d", d)</code> 输入 "42" → <code>is.fail()==1</code>，<code>d.ok()==0</code>；</li>
+<li>输入 "15" → <code>is.fail()==0</code>，<code>d.ok()==1</code>；</li>
+<li><code>is &gt;&gt; parse("%u", w)</code> 输入 "8" → <code>failbit</code> 置位（<code>weekday</code> 只有 0–6）。</li>
+</ul>
+<p>只有 <code>from_stream</code> / <code>parse</code> 这条路径会校验合法性并把失败告诉调用者； 这与 <code>operator&lt;&lt;</code> 的「不合法就照打」形成互补（<code>[time.cal.day.nonmembers]/7</code>： <code>os &lt;&lt; (d.ok() ? format("{:%d}", d) : format("{:%d} is not a valid day", d))</code>——<code>day</code> 的 <code>operator&lt;&lt;</code> 会附一句话， 而 <code>format</code> 没有这层包装）。</p>
+<h2 id="三结论与写法建议">三、结论与写法建议</h2>
+<ol>
+<li><code>day</code>/<code>month</code>/<code>weekday</code> 是<strong>值域由调用者保证</strong>的轻量值类型（<code>day{42}</code> 合法存在，只是 <code>ok()==false</code>）。</li>
+<li><code>std::format</code> 是<strong>输出</strong>，按数据原样渲染；只有「缺类型信息」或「locale 名类转换符拿到非法值」才抛 <code>format_error</code>。 不要把 <code>format</code> 当校验入口。</li>
+<li><code>parse</code> / <code>from_stream</code> 是<strong>唯一</strong>的语义校验入口：非法值 → <code>failbit</code>，且 <code>d</code> 不被修改。</li>
+<li>写 chrono 示例时的正确写法：先 <code>ok()</code> 或先 <code>parse</code> 确认，再 <code>format</code>；要演示非法值就明确展示 <code>ok()==false</code> 与 <code>format_error</code> 的分工，而不是假设 <code>format</code> 会替你拦。</li>
+</ol>
+<h2 id="四与已提交例子的关系">四、与已提交例子的关系</h2>
+<ul>
+<li><code>cpp/chrono/day/formatter</code>（revid 193056）：用到 <code>day{15}</code> 合法值 + <code>parse</code> 拒 "2026-02-30"（<code>ok()</code> 检查）， 与上述第 3 层一致。</li>
+<li><code>cpp/chrono/weekday_indexed/formatter</code>（revid 193075）：<code>%a %u</code> 输出 <code>Tue 2</code>； <code>%u</code> 在 [time.format] 表 133 里的定义是「ISO 8601 周内日 1–7（Monday=1）」， 而 <code>weekday_indexed</code> 的 <code>%a</code> 打印的是 <code>weekday</code> 的名字，与 <code>index()</code> 无关（实测 <code>Fri[1]</code>/<code>Fri[2]</code>/<code>Fri[3]</code> 的 <code>%u</code> 都是 <code>5</code>，即 Friday 的 ISO 编号）——这说明 <code>weekday_indexed</code> 的 formatter 只格式化其 <code>weekday()</code> 部分， 索引只出现在无格式串的 <code>{}</code> 输出里（<code>Fri[3]</code>）。</li>
+</ul>
+<h2 id="五引用清单">五、引用清单</h2>
+<ul>
+<li>本地标准快照：<code>/mnt/sda3/diabloforum/cxx-2026-12-02/time.cal.day.members.html</code>、<code>time.cal.day.nonmembers.html</code>、 <code>time.cal.wd.members.html</code>、<code>time.format.html</code>。</li>
+<li>P1361R2 原文：<a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1361r2.pdf">https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2019/p1361r2.pdf</a> （2019-07-17，实测 HTTP 200 / 266,304 B）。</li>
+<li>实测编译器：GCC 16.2.0（<code>/mnt/sda1/gccdev/install/bin/g++</code>，LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64）。</li>
+</ul>
+<h2 id="六补充为什么类型安全不等于值域安全">六、补充：为什么「类型安全」不等于「值域安全」</h2>
+<p><code>day</code>/<code>month</code>/<code>weekday</code> 的优点是<strong>类型安全</strong>：<code>day + days</code> 只能和 <code>days</code> 运算， <code>year_month_day{2026y, December, 26d}</code> 在编译期就把「年/月/日」混用挡住， <code>std::chrono::February</code> 不会被误传成整数 <code>2</code>。但类型安全不等于<strong>值域安全</strong>： <code>day{42}</code> 是合法的 <code>day</code> 类型对象（<code>ok()</code> 返回 false），就像 <code>int x = 42</code> 是合法的 <code>int</code>， 「42 能不能当日期用」是另一个问题，由 <code>ok()</code> / <code>parse</code> 回答。 把「格式化时不会自我校验」理解成实现遗漏，是把值域检查和格式化混为一谈； 标准把校验入口集中到 <code>parse</code>（解析）和 <code>ok()</code>（自检），输出层只管忠实呈现。 <code>std::format("{:%d}", day{42})</code> 输出 <code>42</code> 正是「忠实呈现」的表现—— 如果它悄悄报错，反而无法把带非法值的 chrono 对象打印出来做诊断。 这一条和 P1361R2 的设计目标一致：让 chrono 与 <code>std::format</code> 的格式体系统一， 而不是在格式化层再复制一套值域校验。</p>
+</body></html>

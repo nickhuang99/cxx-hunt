@@ -1,0 +1,5 @@
+case	std	gcc11.4	gcc14.4	gcc15.3	gcc16.2	clang13.0.1	clang17.0.6	clang22.1.8	clang23.1.7	clang(16.2-sysroot)	run_gcc16
+ex28_named_comparison_functions.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex29_partial_ordering.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex30_iter_swap.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex31_lcg_engine.cpp	c++11	0	0	0	0	0	0	0	0	0	0

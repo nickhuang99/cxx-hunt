@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09-gcc16.2-bootstrap-check-full-result.md</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: README.md</span></div>
+<h1 id="2026-12-28--补齐-12-27-缺口--新提交-4-例">2026-12-28 — 补齐 12-27 缺口 + 新提交 4 例</h1>
+<p>按 PM 12-28 计划（基于 12-27 回执 3 处缺口）逐条完成。</p>
+<h2 id="①-12-27-欠的-800-字分析文已补">① 12-27 欠的 ≥800 字分析文（已补）</h2>
+<p><code>01-分析-chrono类型安全与format不校验parse校验.md</code> — 931 汉字 / 7081 字节。 主题：chrono 值类型（day/month/weekday）「构造不校验、ok() 自检、format 不做语义校验只忠实输出、parse 校验并置 failbit」三层分工， 引 [time.cal.day.members]/1、/15、[time.cal.day.nonmembers]/8、[time.format] 表 133、P1361R2（2019-07-17）原文， 附 GCC 16.2.0 实测（day{42}.ok()=0、format("{:%d}", day{42})="42" 不抛、format("{:%a}", weekday{8}) 抛 format_error、 parse "%d" 42 置 failbit）。</p>
+<h2 id="②-矩阵补到-20-行已做到-27-行">② 矩阵补到 20 行（已做到 27 行）</h2>
+<p><code>matrix-27.tsv</code> — 12-26（12 例）+ 12-27（15 例）合并，27 行 × (8 编译器 + clang(16.2-sysroot) + run_gcc16)， gcc16.2 列 27/27 = 0，run_gcc16 27/27 = 0。 另有 <code>matrix.tsv</code> — 12-28 新 4 例的矩阵（4 行，全 0）。</p>
+<h2 id="③-challenge403-探测记录已做">③ challenge/403 探测记录（已做）</h2>
+<p><code>02-challenge探测记录.md</code> — 2026-12-27T11:28:51Z IPv6 单读：api_query HTTP 200（1.42s）、page_read HTTP 200（10.68s），无 403 无 CF 挑战 → challenge 已解。</p>
+<h2 id="④-challenge-已解--继续提交-4-个新-examplerevid-193174193177">④ challenge 已解 → 继续提交 4 个新 example（revid 193174–193177）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>页面</th>
+<th>revid</th>
+<th>源文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cpp/utility/compare/named_comparison_functions</td>
+<td>193174</td>
+<td>ex28_named_comparison_functions.cpp</td>
+</tr>
+<tr class="even">
+<td>cpp/utility/compare/partial_ordering</td>
+<td>193175</td>
+<td>ex29_partial_ordering.cpp</td>
+</tr>
+<tr class="odd">
+<td>cpp/iterator/ranges/iter_swap</td>
+<td>193176</td>
+<td>ex30_iter_swap.cpp</td>
+</tr>
+<tr class="even">
+<td>cpp/numeric/random/linear_congruential_engine</td>
+<td>193177</td>
+<td>ex31_lcg_engine.cpp</td>
+</tr>
+<tr class="odd">
+<td>均 action=submit 200 + API 回读确认（revids-2026-12-28.json）。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="⑤-落盘清单">⑤ 落盘清单</h2>
+<ul>
+<li>README.md / README.html</li>
+<li>01-分析-chrono类型安全与format不校验parse校验.md / .html</li>
+<li>02-challenge探测记录.md / .html</li>
+<li>matrix-27.tsv（27 行）、matrix.tsv（4 行）</li>
+<li>revids-2026-12-28.json（4 条）</li>
+<li>examples/（ex28..ex31，4 个 .cpp）</li>
+</ul>
+<h2 id="备注">备注</h2>
+<ul>
+<li>ex31 用 C++11（linear_congruential_engine 是 C++11），其余 C++20。</li>
+<li>3 个 compare/iterator 例子用 gcc11.4 也可编（0），ex31 C++11 全 8 编译器 0。</li>
+</ul>
+</body></html>

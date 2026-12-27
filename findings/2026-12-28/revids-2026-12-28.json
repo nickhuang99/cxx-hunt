@@ -1,0 +1,30 @@
+{
+ "cpp/utility/compare/named_comparison_functions": {
+  "revid": 193174,
+  "timestamp": "2026-12-27T11:30:54Z",
+  "user": "Nickhuang99",
+  "revid_before": 157701,
+  "file": "ex28_named_comparison_functions.cpp"
+ },
+ "cpp/utility/compare/partial_ordering": {
+  "revid": 193175,
+  "timestamp": "2026-12-27T11:33:09Z",
+  "user": "Nickhuang99",
+  "revid_before": 173504,
+  "file": "ex29_partial_ordering.cpp"
+ },
+ "cpp/iterator/ranges/iter_swap": {
+  "revid": 193176,
+  "timestamp": "2026-12-27T11:35:24Z",
+  "user": "Nickhuang99",
+  "revid_before": 156030,
+  "file": "ex30_iter_swap.cpp"
+ },
+ "cpp/numeric/random/linear_congruential_engine": {
+  "revid": 193177,
+  "timestamp": "2026-12-27T11:37:43Z",
+  "user": "Nickhuang99",
+  "revid_before": 187235,
+  "file": "ex31_lcg_engine.cpp"
+ }
+}
