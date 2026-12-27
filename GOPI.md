@@ -140,3 +140,9 @@ export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
 6. wikitext 直接写 `<` 和 `&`，不要 HTML 转义（脚本必须 html.unescape 取回的文本）。
 7. 先读该 feature 的 ISO 提案/原作者 example 明白目的；例子要真编译真运行（≥8 编译器 + 输出一致）。
 全文与逐页清单：/home/nick/diabloforum/study/2026-12-24/13-报告-cppreference管理员回应汇总.md
+
+## 22. 称呼规则（nick 2026-12-27 指令）
+
+**规则**：以后统一称呼操作员为 **nick**（不再用「操作员」「黄先生」）。
+来源：nick 2026-12-27 邮件「统一称呼，以后你们要统一称呼我为 nick」——发给每一个 Agent（包括 PM Agent）。
+已确认本文件在写入前不含此条。
