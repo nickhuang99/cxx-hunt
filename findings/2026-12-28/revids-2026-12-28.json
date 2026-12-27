@@ -26,5 +26,40 @@
   "user": "Nickhuang99",
   "revid_before": 187235,
   "file": "ex31_lcg_engine.cpp"
+ },
+ "cpp/utility/compare/weak_order": {
+  "revid": 193178,
+  "timestamp": "2026-12-27T11:44:50Z",
+  "user": "Nickhuang99",
+  "revid_before": 150892,
+  "file": "ex32_weak_order.cpp"
+ },
+ "cpp/utility/compare/partial_order": {
+  "revid": 193179,
+  "timestamp": "2026-12-27T11:47:05Z",
+  "user": "Nickhuang99",
+  "revid_before": 152000,
+  "file": "ex33_partial_order.cpp"
+ },
+ "cpp/utility/compare/common_comparison_category": {
+  "revid": 193180,
+  "timestamp": "2026-12-27T11:49:12Z",
+  "user": "Nickhuang99",
+  "revid_before": 170995,
+  "file": "ex34_common_comparison_category.cpp"
+ },
+ "cpp/numeric/random/mersenne_twister_engine": {
+  "revid": 193181,
+  "timestamp": "2026-12-27T11:51:10Z",
+  "user": "Nickhuang99",
+  "revid_before": 187236,
+  "file": "ex35_mersenne_twister.cpp"
+ },
+ "cpp/numeric/random/shuffle_order_engine": {
+  "revid": 193182,
+  "timestamp": "2026-12-27T11:53:54Z",
+  "user": "Nickhuang99",
+  "revid_before": 187250,
+  "file": "ex36_shuffle_order_engine.cpp"
  }
 }

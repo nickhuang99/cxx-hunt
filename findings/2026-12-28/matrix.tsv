@@ -3,3 +3,8 @@ ex28_named_comparison_functions.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex29_partial_ordering.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex30_iter_swap.cpp	c++20	0	0	0	0	0	0	0	0	0	0
 ex31_lcg_engine.cpp	c++11	0	0	0	0	0	0	0	0	0	0
+ex32_weak_order.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex33_partial_order.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex34_common_comparison_category.cpp	c++20	0	0	0	0	0	0	0	0	0	0
+ex35_mersenne_twister.cpp	c++11	0	0	0	0	0	0	0	0	0	0
+ex36_shuffle_order_engine.cpp	c++11	0	0	0	0	0	0	0	0	0	0
