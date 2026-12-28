@@ -107,3 +107,23 @@
 - 没有做"一行一行对比多个编译器"的并排视图（当前是选一个编译器跑一次；要对比需手动切换）。
 - 没有做交互式点击测试（自动化浏览器驱动本机 chirome 需 systemd-run 起；已用 HTTP API 直测 + screenshot 确认）。
 - 矩阵只有 cppreference 主表 + clang official，未解析 gcc-cxx-status.html 的 GCC 官方页（cppreference 已含 GCC 版本列）。
+
+## 七、公网（2026-12-28，nick 点头后由 PM 上线）
+
+- 地址：**https://gcc.staroceans.com/**（digital 209.38.5.80 上 nginx 站点 + certbot 证书 + `limit_req` 6r/min）
+  → nginx 反代到 digital 本机 127.0.0.1:18125 → SSH 反向隧道 → HP 127.0.0.1:8123（godbolt-local）。
+- HP 侧两个持久 systemd user unit（enabled, Restart=always）：
+  - `godbolt-local.service`：二进制 `/home/nick/bin/godbolt-local`（不再放 /tmp），
+    `-sandbox=true -workroot=/home/nick/godbolt-work`，监听 0.0.0.0:8123。
+  - `godbolt-tunnel-digital.service`：`ssh -R 127.0.0.1:18125:127.0.0.1:8123 root@209.38.5.80 -p 422`（key `/home/nick/.ssh/do_id_ed25519`）。
+- 沙箱（main.go 2026-12-28 改，旧版备份 main.go.bak-before-sandbox-1228）：
+  - 每个请求的编译与运行都在 `bwrap --unshare-all --die-with-parent --ro-bind /usr /lib /lib64 /bin /sbin /etc
+    --ro-bind /mnt/sda1 /mnt/sda2 --proc /proc --dev /dev --tmpfs /tmp --bind <每请求临时目录> /work --chdir /work`
+    内进行（运行阶段 /work 为 ro-bind）；每请求目录建在 `/home/nick/godbolt-work` 下。
+  - `extra` 字段只允许固定白名单 `allowedExtraFlags`（-O0/1/2/3、-Os、-Wall/-Wextra/-Werror/-pedantic、-g、-pthread、
+    -fno-exceptions、-fno-rtti、-fconcepts-diagnostics-depth=2）；其它值返回 400。
+  - 说明：`-sandbox` 与 `-workroot` 两个 flag 可关/改（默认开、默认 /home/nick/godbolt-work）；PATH 寻址（bwrap）需在 unit 的 PATH 里。
+- 实测（2026-12-28 20:07）：`GET https://gcc.staroceans.com/healthz` → 200 `ok`；
+  `POST /run` {gcc 16.2.0, c++20, mode=run, `std::cout<<42`} → ok:true, compile_rc 0, run_rc 0, stdout "42", 935ms。
+- 回归提示：页面 JS 的 `/run` 与 `/api/matrix`、Go 路由全是绝对路径，子域名部署（当前）无需改页面；
+  若改到子路径须 nginx 去前缀或改 JS+路由。

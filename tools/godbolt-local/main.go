@@ -5,11 +5,12 @@
 // operator can open it from another machine on the LAN.
 //
 // Endpoints:
-//   GET  /            -> single-page UI (editor + compiler dropdown + matrix tab)
-//   POST /run         -> {code, compiler, std, mode} => compile (and optionally run)
-//   GET  /api/matrix  -> parsed official support matrices (feature search)
-//   GET  /api/compilers -> list of registered compilers
-//   GET  /healthz     -> ok
+//
+//	GET  /            -> single-page UI (editor + compiler dropdown + matrix tab)
+//	POST /run         -> {code, compiler, std, mode} => compile (and optionally run)
+//	GET  /api/matrix  -> parsed official support matrices (feature search)
+//	GET  /api/compilers -> list of registered compilers
+//	GET  /healthz     -> ok
 package main
 
 import (
@@ -45,6 +46,11 @@ const (
 
 // 15 entries, exactly PROJECT.md's "All 15 compiler binaries" inventory
 // (verified 2026-12-11, re-verified on disk 2026-12-15).
+var (
+	sandboxOn       = true
+	sandboxWorkRoot = "/home/nick/godbolt-work"
+)
+
 var compilers = []Compiler{
 	{Ver: "11.4.0", Path: "/usr/bin/g++-11", Kind: "gcc", Label: "gcc 11.4.0 (system)"},
 	{Ver: "14.4.0", Path: "/mnt/sda1/gccdev/gccs-install/14.4.0/bin/g++", Kind: "gcc", Label: "gcc 14.4.0 (source build)"},
@@ -139,6 +145,32 @@ func baseArgs() []string {
 	}
 }
 
+// sandboxWrap returns the bwrap argv prefix that runs cmd inside a namespace
+// with no network, no host /home, read-only system trees and a writable
+// /work bind-mounted from workDir (the per-request scratch dir).
+func sandboxWrap(workDir string, roWork bool) []string {
+	if !sandboxOn {
+		return nil
+	}
+	bindFlag := "--bind"
+	if roWork {
+		bindFlag = "--ro-bind"
+	}
+	args := []string{"bwrap", "--unshare-all", "--die-with-parent",
+		"--ro-bind", "/usr", "/usr",
+		"--ro-bind", "/lib", "/lib",
+		"--ro-bind", "/lib64", "/lib64",
+		"--ro-bind", "/bin", "/bin",
+		"--ro-bind", "/sbin", "/sbin",
+		"--ro-bind", "/etc", "/etc",
+		"--ro-bind", "/mnt/sda1", "/mnt/sda1",
+		"--ro-bind", "/mnt/sda2", "/mnt/sda2",
+		"--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+		bindFlag, workDir, "/work", "--chdir", "/work", "--",
+	}
+	return args
+}
+
 func handleRun(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "POST only", http.StatusMethodNotAllowed)
@@ -171,7 +203,10 @@ func handleRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	dir, err := os.MkdirTemp("", "gdb-local-")
+	if sandboxOn {
+		_ = os.MkdirAll(sandboxWorkRoot, 0755)
+	}
+	dir, err := os.MkdirTemp(sandboxWorkRoot, "gdb-local-")
 	if err != nil {
 		writeJSON(w, 500, map[string]string{"err": err.Error()})
 		return
@@ -183,20 +218,34 @@ func handleRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	bin := filepath.Join(dir, "a.out")
+	// paths as seen INSIDE the sandbox (work dir is bind-mounted at /work)
+	srcIn, binIn := src, bin
+	if sandboxOn {
+		srcIn = "/work/main.cpp"
+		binIn = "/work/a.out"
+	}
 
 	start := time.Now()
 	args := append([]string{"-std=" + req.Std}, baseArgs()...)
-	args = append(args, src, "-o", bin)
+	args = append(args, srcIn, "-o", binIn)
 	if req.Mode == "compile" {
 		args = append(args, "-fsyntax-only")
 	}
 	if strings.TrimSpace(req.Extra) != "" {
-		args = append(args, strings.Fields(req.Extra)...)
+		// Public-facing safety: only a fixed allow-list of harmless flags.
+		for _, tok := range strings.Fields(req.Extra) {
+			if !allowedExtraFlag(tok) {
+				writeJSON(w, 400, map[string]string{"err": "extra flag not allowed: " + tok})
+				return
+			}
+			args = append(args, tok)
+		}
 	}
 
 	ctx, cancel := contextWithTimeout(req.Timeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, c.Path, args...)
+	argv := append(sandboxWrap(dir, false), append([]string{c.Path}, args...)...)
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
 	cmd.Env = ccEnv(c)
 	var sb, se strings.Builder
 	cmd.Stdout = &sb
@@ -225,7 +274,8 @@ func handleRun(w http.ResponseWriter, r *http.Request) {
 	if req.Mode == "run" && resp.OK {
 		ctx2, cancel2 := contextWithTimeout(req.Timeout)
 		defer cancel2()
-		rc := exec.CommandContext(ctx2, bin)
+		rcArgv := append(sandboxWrap(dir, true), binIn)
+		rc := exec.CommandContext(ctx2, rcArgv[0], rcArgv[1:]...)
 		rc.Env = ccEnv(c)
 		if c.Kind == "gcc" && c.Ver == "16.2.0" {
 			rc.Env = setenvList(rc.Env, "LD_LIBRARY_PATH", "/mnt/sda1/gccdev/install/lib64")
@@ -251,7 +301,6 @@ func handleRun(w http.ResponseWriter, r *http.Request) {
 	resp.DurMs = time.Since(start).Milliseconds()
 	writeJSON(w, 200, resp)
 }
-
 
 // resolveStd maps a canonical -std spelling to one this compiler accepts.
 // clang < 17 refuses c++23 and wants c++2b (this is the same trap recorded in
@@ -289,6 +338,15 @@ func resolveStd(c *Compiler, std string) string {
 	return std
 }
 
+var allowedExtraFlags = map[string]bool{
+	"-O0": true, "-O1": true, "-O2": true, "-O3": true, "-Os": true,
+	"-Wall": true, "-Wextra": true, "-Werror": true, "-pedantic": true,
+	"-g": true, "-g0": true, "-g1": true, "-pthread": true,
+	"-fno-exceptions": true, "-fno-rtti": true, "-fconcepts-diagnostics-depth=2": true,
+}
+
+func allowedExtraFlag(tok string) bool { return allowedExtraFlags[tok] }
+
 func writeJSON(w http.ResponseWriter, code int, v interface{}) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(code)
@@ -299,7 +357,7 @@ func writeJSON(w http.ResponseWriter, code int, v interface{}) {
 type MatrixFeature struct {
 	Paper   string `json:"paper"`
 	Feature string `json:"feature"`
-	GCC     string `json:"gcc"`  // cppreference GCC column
+	GCC     string `json:"gcc"`   // cppreference GCC column
 	Clang   string `json:"clang"` // cppreference Clang column
 	// ClangOfficial is the clang-cxx-status.html verdict for this paper
 	// (e.g. "Clang 17", "Clang 19 (Partial)", "No"), when the paper is
@@ -530,7 +588,11 @@ function renderMatrix(q){
 func main() {
 	addr := flag.String("addr", "0.0.0.0:8123", "listen address")
 	assets := flag.String("assets", "", "dir with the official matrix html snapshots")
+	sandbox := flag.Bool("sandbox", true, "run compilers/binary inside bubblewrap sandbox")
+	workRoot := flag.String("workroot", "/home/nick/godbolt-work", "writable work dir bound into the sandbox at /work")
 	flag.Parse()
+	sandboxOn = *sandbox
+	sandboxWorkRoot = *workRoot
 	if *assets != "" {
 		assetDir = *assets
 	}
