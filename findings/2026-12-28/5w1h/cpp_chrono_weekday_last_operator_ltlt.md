@@ -95,3 +95,8 @@ Fri[last]                       // weekday_last{Friday}
 - 对照 1：`weekday` vs `weekday_last`（有/无 `[last]`）；
 - 对照 2：无效值（[time.cal.wd.overview]/1 允许 0..6 之外的值，formatter 打 "is not a valid weekday"）。
 - 未提交；等 PM 点头。
+
+## 8. 18:30 事实核对：现页 example 仍是我的（revid 193144）
+
+API 回读：193078（我的提交）→ 193144（Cubbi 2026-12-26T23:28:51Z，**唯一差异=删了一行 `|p=true`**，example 逐字未变）。
+→ 我提议的 wl_new.cpp 替换文本仍可直接用在现页；差异 old=>new 见同目录 replacements-for-pm.md §1（等 PM 点头，未提交）。

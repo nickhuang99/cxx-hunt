@@ -94,3 +94,14 @@ fetch_max         : 100 (kept the 100)
 - 对照：(a) 朴素 load-compare-store 丢更新 vs fetch_max 保留 100；
   可选 (b) `fetch_add` 有符号按无符号回绕（[atomics.types.int]/8 Remarks），**未进**这版草案。
 - 未提交；等 PM 点头。
+
+## 8. 18:30 事实更正：现页 example 已非我的 344B 版（Cubbi 193123）
+
+API 回读（cpp/atomic/atomic/fetch_max 修订列表）：
+```
+193123 2026-12-26T22:45:46Z Cubbi 4902 /* Example */ something that actually needs atomicity
+193089 2026-12-26T22:05:19Z Nickhuang99 4679 Add example (fetch_max/fetch_min)
+```
+→ 现页 example 是 Cubbi 的 peak_queue_depth + std::jthread 8 worker 版，我的 ex27 已不在页面。
+本报告前 7 节对 ex27 的 F5 批评（无对照/可空转）仍然成立但**已不指向现页**；
+对现页的补充建议与替换文本见同目录 replacements-for-pm.md §2（推荐选项 A：不动；选项 B：Notes 补反例一句）。
