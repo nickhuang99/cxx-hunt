@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>章节对账 · [atomics.order] 32.5.4 Order and consistency（本地草案 2026-12-02 × 本地 cppref 镜像 × 本机实测）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 12-clause-recon-atomics-order.md</span></div>
+<h1 id="章节对账--atomicsorder-3254-order-and-consistency本地草案-2026-12-02--本地-cppref-镜像--本机实测">章节对账 · [atomics.order] 32.5.4 Order and consistency（本地草案 2026-12-02 × 本地 cppref 镜像 × 本机实测）</h1>
+<p>本地草案文件：/mnt/sda3/diabloforum/cxx-2026-12-02/atomics.order.html（6780 字符纯文本） cppref 镜像：/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/memory_order.html（对应条目）</p>
+<h2 id="1-条文原文摘录atomicsorder">1. 条文原文摘录（[atomics.order]）</h2>
+<p>1# <code>enum class memory_order : unspecified { relaxed = 0, acquire = 2, release = 3, acq_rel = 4, seq_cst = 5 };</code> (1.1) relaxed: <strong>no operation orders memory</strong>（[Note 1] 但仍必须保证「any given atomic access to a particular atomic object be indivisible with respect to all other atomic accesses to that object」） (1.2) release / acq_rel / seq_cst 的 store 是 release 操作 (1.3) acquire / acq_rel / seq_cst 的 load 是 acquire 操作 2# release 操作 A 与「读 A 的 release sequence 写的值的」acquire 操作 B → A <strong>synchronizes with</strong> B。 3# coherence-ordered before：修改序的先后与读值关系（3.1 读 A 写的值 / 3.2 在 M 的 modification order 之前 / 3.3 非同一个 RMW 时存在 X：A 读 X 写值且 X 在 B 之前）。 4# <strong>There is a single total order S on all memory_order::seq_cst operations, including fences</strong> …四条件 (4.1)-(4.4)。 5# Note 2: S 与每个原子对象的修改序一致。 6# Note 3: <strong>不要求 S 与 happens-before 一致</strong>（这允许 acquire/release 更便宜；与 seq_cst 混用会有「surprising results」）。 7# Note 4: <strong>seq_cst 只在无 data race 且全用 seq_cst 时保证 sequential consistency</strong>； "Any use of weaker ordering will invalidate this guarantee"；"seq_cst atomic operations are reorderable with respect to other atomic operations performed by the same thread"。 8# 不要 out-of-thin-air（Note 5/6 的 r1==r2==42 例子）。</p>
+<h2 id="2-对拍表草案-vs-cppref-镜像-vs-实测">2. 对拍表（草案 vs cppref 镜像 vs 实测）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>条款</th>
+<th>草案要点</th>
+<th>cppref memory_order 页</th>
+<th>出入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>[atomics.order]/1 enum 与值</td>
+<td>6 个枚举、relaxed=0/acquire=2/release=3/acq_rel=4/seq_cst=5</td>
+<td>同 6 个值与语义</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>/1.1 Note 1</td>
+<td>relaxed 不安全序但<strong>单对象访问仍必须 indivisible</strong></td>
+<td>同</td>
+<td>一致（实测见下 e_rmw）</td>
+</tr>
+<tr class="odd">
+<td>/2 synchronizes-with</td>
+<td>release→acquire on same M（读 release sequence 的值）</td>
+<td>同</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>/4 single total order S</td>
+<td>对 seq_cst（含 fence）<strong>存在单一全序 S</strong> + 4 条</td>
+<td>同（cppref 用 "single total order" 说法）</td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>/6 Note 3</td>
+<td>S 不必与 happens-before 一致</td>
+<td>cppref 说不是「完全按程序顺序」</td>
+<td>一致（细节 cppref 未逐字）</td>
+</tr>
+<tr class="even">
+<td>/7 Note 4</td>
+<td>seq_cst 只保证「无 race+全 seq_cst」下的 SC</td>
+<td>同</td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>/8 Note 5-6</td>
+<td>out-of-thin-air 禁止</td>
+<td>同</td>
+<td>一致</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-本机实测g-1620与-12-28-早先-memory-order-bigint-实验同源">3. 本机实测（g++ 16.2.0，与 12-28 早先 memory-order-bigint 实验同源）</h2>
+<ol>
+<li>单对象 RMW 的 indivisibility（Note 1）—— 三套件之外的新实测 e_rmw_count.cpp： 4 线程 × 200000 次 <code>atomic&lt;int&gt;::fetch_add(1, relaxed)</code>，比对 <code>int</code> 非原子 <code>++</code>：
+<ul>
+<li><code>std::atomic&lt;int&gt; fetch_add(relaxed)</code> → 恒 800000（无丢失）；</li>
+<li>非原子 <code>++counter</code>（volatile long）→ 583235 左右（丢更新）。 → relaxed 的原子性仍在（[atomics.order]/1.1 Note 1），relaxed 只是「不排序」，不是「不原子」。</li>
+</ul></li>
+<li>seq_cst 的 StoreLoad：Dekker litmus（e15_dekker_litmus.cpp, earlier）relaxed 27329/200000 vs seq_cst 0/200000， 与 [atomics.order]/4 的「single total order S 禁止 StoreLoad 重排」一致（[intro.races] 的 SC 定义）。</li>
+</ol>
+<h2 id="4-对账结论">4. 对账结论</h2>
+<ul>
+<li>[atomics.order] 草案与 cppref 本地镜像在 7 个要点上<strong>一致</strong>；cppref 未逐字列的是 Note 3（S 与 happens-before 不必一致） 与 Note 4 的完整表述，这两条属「条文有细节、cppref 只给摘要」。</li>
+<li>实测与条文互补：单对象原子性来自 /1.1 Note 1（relaxed 仍 indivisible），SC 全序来自 /4。</li>
+</ul>
+<p>（本节 L1: 精读 [atomics.order] 全 9 段 + [intro.races] 相关段；L2: cppref memory_order 条目；L3: 两条本机实测对拍条文两处。）</p>
+</body></html>

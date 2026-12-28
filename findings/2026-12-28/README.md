@@ -67,3 +67,4 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 - `10-clause-recon-cmp.md` / `.html`：章节对账 [cmp] 17.12（本地草案 × cppref 镜像 × g++16.2/clang17 实测）
 - `examples/three_way_comparable.cpp`：新提交 revid 193324（cpp/utility/compare/three_way_comparable）
 - `11-partial-order-deep.md` / `.html` + `partial-order-core/`：partial order 核心（decay/narrow/继承/CPO 约束/排序 NaN 的 UB）+ 7 个实测 .cpp 与输出
+- `12-clause-recon-atomics-order.md` / `.html` + `clause-recon-atomics/`：[atomics.order] 32.5.4 章节对账 + relaxed RMW 实测

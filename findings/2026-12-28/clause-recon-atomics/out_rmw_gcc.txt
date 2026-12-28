@@ -1,0 +1,2 @@
+atomic fetch_add(relaxed): 800000 (expected 800000)
+plain ++counter: 206584 (expected 800000)
