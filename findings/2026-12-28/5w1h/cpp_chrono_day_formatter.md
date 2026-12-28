@@ -25,8 +25,10 @@
 ## 2. What —— 它到底是什么
 
 - `std::formatter<std::chrono::day, CharT>`（C++20）：按 [time.format] 的 chrono-format-spec 解析/格式化 `day`。
-- 允许的说明符只有 `%d`（[time.format] 表 `%d`：The day of month as a decimal number；单位数前补 0）、`%Od`、
-  以及 `%%` 等字面量；`%b/%B/%a/%A` 等需要 day 没有的信息 → format_error。
+- **允许的说明符（12-28 更正，原稿写「只有 %d/%Od」是错的）**：`%d`、`%Od`、`%e`、`%Oe`
+  （[time.format] 表：`%d` 单位数前补 0、`%e` 单位数前补空格；`O` 修饰符是 locale 的替代表示），以及
+  `%n`（换行）/`%t`（tab）/`%%` 等字面量；**其余说明符**（如 `%o`）是 `invalid specifier in chrono-specs`，
+  而需要 day 没有的信息的（`%b/%B/%a/%A`）→ `format_error`。实测见第 6 节的更正段。
 - 失败形态两种：
   1) 格式串是编译期常量（`std::format`）：**编译期错误**（consteval format_string 校验）；
   2) 运行期格式串（`std::vformat`）：**运行期抛 `std::format_error`**。
@@ -57,7 +59,7 @@
 ## 6. How —— example 怎么说明上面的观点
 
 - 第 11 行 `day d{15};` → 建立对象。
-- 第 15 行 `std::format("{:%d}", d)` → 合法的说明符，输出 `15`（对应 What 的 `%d`）。
+- 第 15 行 `std::format("{:%d}", d)` → 合法的说明符，输出 `15`（对应 What 的 `%d`；合法的还有 %e/%Od/%Oe，见 §6 更正）。
 - 第 20-27 行的循环用 `std::vformat` 试 `{:%b}`/`{:%B}`/`{:%a}` 并 catch `std::format_error` → 逐条打出异常，
   对应 Why 的 [time.format]/6（信息不足抛 format_error）；**这里必须用 vformat**，因为常量写法过不了编译期（见下）。
 - 第 30 行 `std::format("{:%b}", month{3})` → 对照：同样的说明符在 month 上合法（输出 `Mar`），
@@ -82,3 +84,23 @@ month {:%b} -> Mar
 - 未查到：委员会是否有单独提案说明 chrono formatter 对「错误说明符抛 format_error」的动机段落
   （[time.format] 本身是 P0355R7/P1361R2 一系的措辞，本次**未逐段核实**该两篇的 Motivation 原文）；这里引的是标准正文条文，不是提案动机。
 - 推断（标注）：把 `%b` 套给 day 是读者最常见的误用，这属于我的判断，不是标准原文。
+
+## 7. 更正（2026-12-28 18:00，PM F4 裁决后）
+
+- 错误：§2 原文写「允许的说明符只有 %d、%Od」；PM 实测推翻——`%e`、`%Oe` 也合法，
+  出处 cppreference 模板 `Template:cpp/chrono/format_spec_rows/day` 同时列了 %d/%Od 与 %e/%Oe 两行。
+- 本机复测（g++16.2 -std=c++20 -O1，`/tmp/5w1h/day_specs.cpp`，vformat 逐条，`LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`）：
+```
+{:%d} -> [05] len=2
+{:%e} -> [ 5] len=2
+{:%Od} -> [05] len=2
+{:%Oe} -> [ 5] len=2
+{:%n} -> [换行] len=1
+{:%t} -> [tab] len=1
+{:%o} -> ERR chrono format error: invalid specifier in chrono-specs
+{:%b} -> ERR chrono format error: format argument does not contain the information required by the chrono-specs
+```
+- 连带：ex05 第 11 行注释「%d is the only specifier it can format」同一处错。页面现为 **revid 193208**
+  （Space Mission 12-27 19:49Z 重写，comment "in-house formatting; exception::what() is also shown (p=true)"），我的 193056 已非现版；
+  按 PM 指示不回改页面，更正落在本报告。
+- §4 的相关句子同步改为：正例用 `%d`/`%e` 等 day 真能提供的说明符；反例（把 month 的 %b/%B/%a 套给 day）不变。

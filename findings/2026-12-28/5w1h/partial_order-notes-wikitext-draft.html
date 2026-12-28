@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cpp/utility/compare/partial_order —— Notes 段 2 句 wikitext 草稿（未提交，先给 PM 过目）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: partial_order-notes-wikitext-draft.md</span></div>
+<h1 id="cpputilitycomparepartial_order--notes-段-2-句-wikitext-草稿未提交先给-pm-过目">cpp/utility/compare/partial_order —— Notes 段 2 句 wikitext 草稿（未提交，先给 PM 过目）</h1>
+<p>现页面（Cubbi 193308）无 Notes 段。拟在 <code>{{example}}</code> 之后、<code>===See also===</code> 之前插入：</p>
+<pre><code>===Notes===
+{{tt|std::partial_order}} requires both arguments to have the same type after
+[[cpp/language/decay|decay]] ({{tt|std::partial_order(1, 1.0)}} and
+{{tt|std::partial_order(derived, base)}} are ill-formed), even when {{tt|operator&lt;=&gt;}}
+itself accepts the pair; to compare different types, use {{tt|operator&lt;=&gt;}} or
+{{tt|std::compare_three_way}} directly. For a type that only provides the six
+two-way comparison operators and no {{tt|operator&lt;=&gt;}}, the customization points
+are ill-formed at compile time, and {{tt|std::compare_partial_order_fallback}} is
+the explicit fallback.
+</code></pre>
+<p>两点都实测过（findings/2026-12-28/partial-order-core/e3_cpo_decay_rule.cpp： <code>partial_order(d,b) well-formed false</code>、<code>d &lt;=&gt; b true</code>、<code>partial_order(big,f) false</code>；SixWay 报错原文在 ex33）。 含 WikiText 链接，提交前要用 API parse 预览确认渲染（无 {{ }} 冲突）。</p>
+</body></html>

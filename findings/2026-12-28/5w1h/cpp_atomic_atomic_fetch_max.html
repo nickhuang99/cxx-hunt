@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5W1H 报告：cpp/atomic/atomic/fetch_max（revid 193089）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: cpp_atomic_atomic_fetch_max.md</span></div>
+<h1 id="5w1h-报告cppatomicatomicfetch_maxrevid-193089">5W1H 报告：cpp/atomic/atomic/fetch_max（revid 193089）</h1>
+<ul>
+<li>example 源码：<code>study/2026-12-27/examples/ex27_atomic_fetch_max.cpp</code>（344 B）</li>
+<li>页：<a href="https://en.cppreference.com/w/cpp/atomic/atomic/fetch_max">https://en.cppreference.com/w/cpp/atomic/atomic/fetch_max</a></li>
+</ul>
+<h2 id="1-why--委员会为什么引入它">1. Why —— 委员会为什么引入它</h2>
+<ul>
+<li>提案原文（<strong>P0493R4《Atomic minimum/maximum》2022-11-12，§4 Background and motivation</strong>，已 pdftotext 核对）： 「Atomic maximum/minimum operations (fetch-and-max, fetch-and-min) have a history almost as long as atomic addition … and have also been implemented in various hardware architectures but are not currently standard in C and C++. This proposal fills the gap in C++.」 用途列举同上段：
+<ul>
+<li>"optimal implementation of lock-free shared data structures - as in the motivating example later in this paper"</li>
+<li>"reductions in data-parallel applications: for example, OpenMP supports maximum as a reduction operation"</li>
+<li>"recording the maximum so far reached in an optimization process, to allow unproductive threads to terminate"</li>
+<li>"collecting statistics, such as the largest item of input encountered by any worker thread."</li>
+</ul></li>
+<li>为什么必须是<strong>原子 RMW</strong>（提案 §5 "The problem of conditional write"）： 用 <code>load</code> 再 <code>compare_exchange_weak</code> 的 CAS 循环可以实现，但提案选择 read-modify-write 语义 （§5 原文 "we have decided to use read-modify-write semantics for the proposed atomic minimum/maximum"）， 因为无条件 store 会让所有写者抢 cache line 独占权（"may result in excessive writer contention"）， 而硬件（POWER）的 read-and-conditional-store 可在其之上以很小代价实现 RMW。</li>
+<li><strong>没有它会怎样（实测反例，<code>/tmp/5w1h/max_det.cpp</code>，g++16.2 -std=c++26 -O2 -pthread，连跑 3 次同结果）</strong>：</li>
+</ul>
+<pre><code>load-compare-store with interleaving: best = 9 (expected 100)
+fetch_max with the same interleaving: best = 100 (expected 100)
+</code></pre>
+<p>线程 A 读 <code>best</code>=5 后，线程 B <code>store(100)</code>，A 再 <code>if (9 &gt; 5) best.store(9)</code> → 100 被 9 覆盖（丢更新）。 用 <code>best2.fetch_max(9)</code> 做同样交错 → 得 100。<strong>这就是 fetch_max 防止的东西</strong>：load-compare-store 的窗口。 另一个实测（<code>max_race.cpp</code>，四线程 × 200000 次 load/store max）：-O2 下多半跑出 800009（窗口小）， <strong>不</strong>是稳定丢更新；加了 yield 的版本（<code>ex39_atomic_ref_fetch_max.cpp</code> 同构）才会出现 600000/400000/200000 ← 这条口径必须写清（-O2 寄存器化）。</p>
+<ul>
+<li>标准正文（本地草案 [atomics.types.int]/6-9）： 「Effects: <strong>Atomically replaces</strong> the value pointed to by this with the result of the computation … These operations are <strong>atomic read-modify-write operations</strong> ([intro.multithread]).」 「Remarks: <strong>Except for fetch_max and fetch_min</strong>, for signed integer types the result is as if … converted to unsigned …」 「For fetch_max and fetch_min, the maximum and minimum computation is performed as if by max and min algorithms ([alg.min.max])」。 → 这是 fetch_max 与别的 fetch_* 的<strong>语义差别</strong>：有符号类型上 fetch_add 等按无符号回绕，fetch_max 按 <code>std::max</code> 的序。</li>
+</ul>
+<h2 id="2-what--它到底是什么">2. What —— 它到底是什么</h2>
+<ul>
+<li><code>integral-type atomic&lt;integral-type&gt;::fetch_max(integral-type operand, memory_order order = seq_cst)</code>（C++26，[atomics.types.int]）； 返回<strong>操作前</strong>的值（[atomics.types.int]/7）；计算等价 <code>std::max(*this, operand)</code>（/9）；对 volatile 重载要求 <code>is_always_lock_free</code>（/5）。</li>
+<li>语言版本门槛：<strong>C++26</strong>（g++ 16.2 下 <code>-std=c++20</code> 实测 <code>error: 'struct std::atomic&lt;int&gt;' has no member named 'fetch_max'</code>，要 <code>-std=c++26</code>）。</li>
+<li>还有非成员 <code>std::atomic_fetch_max</code> 与 C++26 的 <code>atomic_ref&lt;T&gt;::fetch_max</code>（[atomics.ref.int]）。</li>
+</ul>
+<h2 id="3-where--在这里用">3. Where —— 在这里用</h2>
+<ul>
+<li>头文件 <code>&lt;atomic&gt;</code>；类型 <code>std::atomic&lt;int&gt;</code> 等整数特化（[atomics.types.int]/1），以及 C++26 的 <code>atomic_ref&lt;T&gt;</code>。</li>
+<li>相邻：<code>fetch_min</code>（对称）、<code>fetch_add</code>/<code>fetch_and</code>（有符号按无符号回绕，见 /8 的 Remarks）、 <code>store_max</code>（C++26 的 atomic_ref 非返回旧值的版本）、P3008 的浮点版本 <code>fetch_min/max</code>（语义不同：NaN 处理另议）。</li>
+<li>边界：对指针类型在 P0493R4 §10 另有讨论（本报告不展开）。</li>
+</ul>
+<h2 id="4-when--什么时候用--不要用">4. When —— 什么时候用 / 不要用</h2>
+<ul>
+<li>正例：多线程各自报告一个候选最大值并想留下全局最大（统计最大输入 / 优化过程上界 / 无锁队列的 back 指针，提案 §7 的锁自由队列例子）。</li>
+<li>反例（不要这样）：用 <code>if (v &gt; x.load()) x.store(v);</code> 当最大值更新 —— 实测会丢更新（上面 <code>best=9</code> 的实测）。</li>
+<li>另一个反例：把 <code>fetch_max</code> 当成「<strong>有符号</strong>也要回绕」的 fetch_add 类操作 —— [atomics.types.int]/8 明确把 fetch_max/fetch_min 排除在无符号回绕规则外。</li>
+</ul>
+<h2 id="5-who--谁是读者">5. Who —— 谁是读者</h2>
+<ul>
+<li>写多线程原子统计/归约的人；以为「原子变量只有 fetch_add」的人。</li>
+<li>看完能带走：fetch_max 是 RMW 原子操作 + 语义等价 std::max；C++26 才有；它防的是「读—比—写」的竞态丢更新。</li>
+</ul>
+<h2 id="6-how--example-怎么说明观点">6. How —— example 怎么说明观点</h2>
+<ul>
+<li>ex27（344 B）内容只有：<code>atomic&lt;int&gt; x{5}</code> → <code>fetch_max(9)</code> 返回 prev=5、x=9 → <code>fetch_min(4)</code> 返回 prev=9、x=4。输出：</li>
+</ul>
+<pre><code>before: 5
+prev: 5 after: 9
+prev: 9 after: 4
+</code></pre>
+<ul>
+<li>它说明：返回值是<strong>旧值</strong>（对应 /7 Returns），操作后值取 max/min（对应 /9）。</li>
+<li><strong>缺点（诚实，按规范 §二.2/2.3）</strong>：<strong>没有对照</strong>（没有 load-compare-store 的丢更新反例）、<strong>不可空转</strong>这一条过不了 （这三行输出换两句 <code>int y = max(x,9); x = y;</code> 也能产生同样结果 —— example 看不出「原子/RMW」这个要点）。</li>
+<li>实测：<code>g++ -std=c++26 -O1 ex27_atomic_fetch_max.cpp</code> 得上面三行； <code>g++ -std=c++20</code> 编译不过（<code>no member named 'fetch_max'</code>）；<code>max_det.cpp</code> 得 9 vs 100 的对照。</li>
+<li>诚实边界：只测 g++16.2.0（-std=c++26）；clang 未测（clang 17 无 C++26 atomics）；不覆盖 P3008 浮点语义。</li>
+</ul>
+<h2 id="checkpoint">checkpoint</h2>
+<ul>
+<li>P0493R4 §4/§5 已逐字核（pdftotext）；§7 锁自由队列例未逐行读。</li>
+<li>我自己 12-28 的重写版（fetch-max-rewrite/ex39）<strong>未提交</strong>（Cubbi 193255 重写了两页），故页面 example 仍是 344 B 这版； 本报告如实指出它的不足（无对照、可空转）→ 是否申请改页面由 PM 判。</li>
+</ul>
+</body></html>

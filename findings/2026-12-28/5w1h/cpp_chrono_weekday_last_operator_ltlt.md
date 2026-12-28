@@ -39,8 +39,7 @@
 ## 4. When —— 什么时候用 / 什么时候不要用
 
 - 正例：`std::cout << weekday_last{Friday}` → `Fri[last]`（本 example）。
-- 反例 1（不该指望）：以为 `operator<<` 不受 locale 影响 —— 条文里写的是 `os.getloc()`（实测：zh_CN 下 `%a` 在 libstdc++ 仍打印英文 `Fri`，
-  因为 glibc 的 zh_CN 的 abday 也是 `Fri`？实测 `C locale: Fri[last] / zh_CN: Fri[last]` —— 没观察到差别；见 checkpoint）；
+- 反例 1（不该指望）：以为 `operator<<` 不受 locale 影响 —— 条文写的是 `os.getloc()`，**漏写 `imbue` 时 locale 不生效**（见 §7 更正实测）。
 - 反例 2（不该用）：要在 JSON/机器可读输出里用 `operator<<` —— 它插 `[last]` 字面量，不是 ISO 格式（ISO 用 `%a` 形），机器解析会挂。
 
 ## 5. Who —— 谁是读者
@@ -70,3 +69,29 @@ Fri[last]
 - locale 实测：C 与 zh_CN 输出相同（`Fri[last]`）——**我未能观测到 locale 差别**，原因是 glibc zh_CN 的 abday 头几项可能是英文，未证实；不写「locale 改变输出」。
 - 未逐字读 P0355R7 Motivation。
 - 「本 example 只有两行输出、无对照」已在 §6 诚实标注，是否算不满足规范 §二.2 由 PM 判。
+
+## 7. 更正（2026-12-28 18:00，PM F4 + F5 裁决后）
+
+### 7.1 F4：locale 结论错了，原因是我的测法有 bug
+
+- 原稿说「C 与 zh_CN 都打印 Fri[last]，未观察到差别，原因可能是 glibc abday 是英文」—— **错**。
+  我的 `wl_locale.cpp` 在 `std::cout` 已构造之后才调 `std::locale::global()`，而 `cout` 的 locale 在构造时就固定了。
+- 正确测法 `wl_locale2.cpp`：`std::cout.imbue(std::locale("zh_CN.UTF-8"))`。实测（g++16.2 -std=c++20 -O1）：
+```
+C  : Fri[last] | Fri
+zh : 五[last] | 五
+```
+  → locale **确实**改变输出（中文星期名）；删掉「glibc abday 是英文」那条推断。
+  这条本身是 P6 深度加分点：`operator<<` 用 `os.getloc()`，locale 在 cout 构造时注入、要改变须 `imbue`。
+
+### 7.2 F5：example 无对照 → 重写草案（先报 PM 审，未提交）
+
+`/tmp/5w1h/wl_new.cpp`（8 行，实测输出）：
+```
+Fri                             // weekday{Friday}：无 [last] 后缀
+Fri[last]                       // weekday_last{Friday}
+8 is not a valid weekday|8 is not a valid weekday[last]   // 无效值 weekday{8} / weekday_last{weekday{8}}
+```
+- 对照 1：`weekday` vs `weekday_last`（有/无 `[last]`）；
+- 对照 2：无效值（[time.cal.wd.overview]/1 允许 0..6 之外的值，formatter 打 "is not a valid weekday"）。
+- 未提交；等 PM 点头。

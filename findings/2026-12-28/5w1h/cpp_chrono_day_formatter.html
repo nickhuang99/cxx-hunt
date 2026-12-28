@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5W1H 报告：cpp/chrono/day/formatter（revid 193056）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: cpp_chrono_day_formatter.md</span></div>
+<h1 id="5w1h-报告cppchronodayformatterrevid-193056">5W1H 报告：cpp/chrono/day/formatter（revid 193056）</h1>
+<ul>
+<li>example 源码：<code>/home/nick/diabloforum/study/2026-12-26/examples/ex05_day_formatter.cpp</code>（1138 B）</li>
+<li>页：<a href="https://en.cppreference.com/w/cpp/chrono/day/formatter（13-26">https://en.cppreference.com/w/cpp/chrono/day/formatter（13-26</a> 已提；本报告 12-28 补）</li>
+</ul>
+<h2 id="1-why--委员会为什么引入它">1. Why —— 委员会为什么引入它</h2>
+<ul>
+<li>动机原文（[time.format]/6，本地草案 cxx-2026-12-02/time.format.html）： 「If the type being formatted does not contain the information that the format flag needs, an exception of type <strong>format_error</strong> is thrown. [Example 2: A duration does not contain enough information to format as a weekday. — end example]」 同段 [time.format]/3：「If the formatted object does not contain the information the conversion specifier refers to, an exception of type format_error is thrown.」</li>
+<li>要解决的问题：<code>std::chrono</code> 的 8 个日历类型（day/month/year/weekday/month_weekday/…）共用<strong>同一张</strong>格式说明符表 [tab:time.format.spec]（%a %A %b %B %d %m %y %Y …）。有的说明符对某个类型<strong>没有意义</strong> —— <code>day</code> 只携带「几号」这一个数（[time.cal.day.overview]/1 "day represents a day of a month"）， 它没有月份名也没有星期名。规范必须说清：请求它没有的信息时怎么办（不是安静输出空串，而是抛 format_error）。</li>
+<li>没有它会怎样的<strong>反例（实测）</strong>：
+<ul>
+<li>对照 C 的 <code>strftime</code>（<code>/tmp/5w1h/strftime_cmp.c</code>，gcc -O1，输出 <code>strftime %b = Jan</code>）： 把 <code>tm_mday=15</code> 喂给 <code>strftime("%b")</code>，它照样从 <code>tm_mon</code> 取字段打印 <code>Jan</code> —— 旧式接口里「字段不属于这个对象」是调用者的责任，什么都没拦。</li>
+<li>C++20 的 <code>day</code> 没有 <code>tm_mon</code> 可借：<code>std::format("{:%b}", day{15})</code> 必须做出决定 —— 它抛 format_error（见第 6 节实测）。</li>
+</ul></li>
+<li>另外，chrono 的 formatter 是<strong>编译期检查</strong>的 format_string（[format.formatter] 的 consteval）： 直接写 <code>std::format("{:%b}", day{15})</code> 在编译期就被拒（实测见第 6 节），运行期路径（vformat）才走到 throw。</li>
+</ul>
+<h2 id="2-what--它到底是什么">2. What —— 它到底是什么</h2>
+<ul>
+<li><code>std::formatter&lt;std::chrono::day, CharT&gt;</code>（C++20）：按 [time.format] 的 chrono-format-spec 解析/格式化 <code>day</code>。</li>
+<li>允许的说明符只有 <code>%d</code>（[time.format] 表 <code>%d</code>：The day of month as a decimal number；单位数前补 0）、<code>%Od</code>、 以及 <code>%%</code> 等字面量；<code>%b/%B/%a/%A</code> 等需要 day 没有的信息 → format_error。</li>
+<li>失败形态两种：
+<ol>
+<li>格式串是编译期常量（<code>std::format</code>）：<strong>编译期错误</strong>（consteval format_string 校验）；</li>
+<li>运行期格式串（<code>std::vformat</code>）：<strong>运行期抛 <code>std::format_error</code></strong>。</li>
+</ol></li>
+<li>条款：[time.format]/1（语法）、/3 与 /6（信息不足 → format_error）、[time.cal.day.overview]/1。</li>
+</ul>
+<h2 id="3-where--在哪里用">3. Where —— 在哪里用</h2>
+<ul>
+<li>头文件 <code>&lt;chrono&gt;</code> + <code>&lt;format&gt;</code>；语言版本 C++20（formatter 与 chrono 日历类型都是 C++20；<code>std::format</code> 是 C++20）。</li>
+<li>适用类型：<code>std::formatter&lt;std::chrono::day&gt;</code>；相邻类型 <code>month</code>、<code>weekday</code>、<code>year_month_day</code>、<code>hh_mm_ss</code> 等也有各自 formatter， 但<strong>同一个说明符在不同类型上的合法性不同</strong>（month 有 <code>%b</code>，day 没有）。</li>
+<li>边界：<code>day</code> 与 <code>days</code>（<code>duration</code>）不是一回事；<code>day::ok()</code> 判断值是否在 1–31（不涉及格式化）。</li>
+</ul>
+<h2 id="4-when--什么时候用什么时候不要用">4. When —— 什么时候用、什么时候不要用</h2>
+<ul>
+<li>正例：要打印 <code>day</code> 这个对象、格式串是固定的（如日志、报表）→ 用 <code>format("{:%d}", d)</code>； 格式串来自配置/运行期字符串 → 用 <code>vformat</code> 并捕获 <code>format_error</code>。</li>
+<li><strong>反例（不要这样）</strong>：把 <code>month</code>/<code>weekday</code> 的说明符（<code>%b/%B/%a</code>）直接套到 <code>day</code> 上，指望它「大概是空」或「输出 0」—— 它抛 <code>std::format_error</code>，未捕获会让程序 <code>std::terminate</code>。</li>
+<li>另一个反例：写 <code>std::format("{:%b}", d)</code> 期望运行期才炸 —— 它在<strong>编译期</strong>就不通过（constval 校验）， 写测试时要覆盖运行期路径就得用 <code>vformat</code>（本 example 就是这么写的）。</li>
+</ul>
+<h2 id="5-who--谁是读者">5. Who —— 谁是读者</h2>
+<ul>
+<li>从 C 的 <code>strftime</code> 过来的人（习惯 tm 结构体什么字段都有、说明符随便套）、或第一次用 <code>std::chrono</code> formatter 的人。</li>
+<li>看完能带走：chrono 的 formatter 不是「模板渲染器」，它会按对象真实携带的信息校验； 说明符与类型不匹配时行为已经在标准里写死了（format_error），且有编译期/运行期两条检查路径。</li>
+</ul>
+<h2 id="6-how--example-怎么说明上面的观点">6. How —— example 怎么说明上面的观点</h2>
+<ul>
+<li>第 11 行 <code>day d{15};</code> → 建立对象。</li>
+<li>第 15 行 <code>std::format("{:%d}", d)</code> → 合法的说明符，输出 <code>15</code>（对应 What 的 <code>%d</code>）。</li>
+<li>第 20-27 行的循环用 <code>std::vformat</code> 试 <code>{:%b}</code>/<code>{:%B}</code>/<code>{:%a}</code> 并 catch <code>std::format_error</code> → 逐条打出异常， 对应 Why 的 [time.format]/6（信息不足抛 format_error）；<strong>这里必须用 vformat</strong>，因为常量写法过不了编译期（见下）。</li>
+<li>第 30 行 <code>std::format("{:%b}", month{3})</code> → 对照：同样的说明符在 month 上合法（输出 <code>Mar</code>）， 证明错误来自 day 缺信息，不是说明符本身非法。</li>
+<li>实测（g++ 16.2.0，<code>-std=c++20 -O1</code>，命令 <code>/mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O1 ex05_day_formatter.cpp</code>， <code>LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64</code>）：</li>
+</ul>
+<pre><code>15
+{:%b} -&gt; format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+{:%B} -&gt; format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+{:%a} -&gt; format_error: chrono format error: format argument does not contain the information required by the chrono-specs
+month {:%b} -&gt; Mar
+</code></pre>
+<ul>
+<li>编译期路径实测（<code>day_ce.cpp</code>：<code>std::format("{:%b}", day{15})</code>）： <code>error: call to consteval function 'std::basic_format_string&lt;char, std::chrono::day&gt;("{:%b}")' is not a constant expression</code> → 编译期拒绝，rc≠0。</li>
+<li>诚实边界：只跑了 g++ 16.2.0；clang 17 带 libstdc++-11 未测（libstdc++ 11 没有 chrono formatter）；没测 MSVC； locale 相关（<code>{:L}</code>）未涉及。</li>
+</ul>
+<h2 id="checkpoint">checkpoint</h2>
+<ul>
+<li>未查到：委员会是否有单独提案说明 chrono formatter 对「错误说明符抛 format_error」的动机段落 （[time.format] 本身是 P0355R7/P1361R2 一系的措辞，本次<strong>未逐段核实</strong>该两篇的 Motivation 原文）；这里引的是标准正文条文，不是提案动机。</li>
+<li>推断（标注）：把 <code>%b</code> 套给 day 是读者最常见的误用，这属于我的判断，不是标准原文。</li>
+</ul>
+</body></html>

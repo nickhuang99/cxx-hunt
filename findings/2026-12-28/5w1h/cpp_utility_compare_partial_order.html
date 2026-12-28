@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5W1H 报告：cpp/utility/compare/partial_order（revid 193179 / 193261）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: cpp_utility_compare_partial_order.md</span></div>
+<h1 id="5w1h-报告cpputilitycomparepartial_orderrevid-193179--193261">5W1H 报告：cpp/utility/compare/partial_order（revid 193179 / 193261）</h1>
+<ul>
+<li>example 源码：<code>study/2026-12-28/examples/ex33_partial_order.cpp</code>（2172 B）</li>
+<li>页：<a href="https://en.cppreference.com/w/cpp/utility/compare/partial_order">https://en.cppreference.com/w/cpp/utility/compare/partial_order</a></li>
+<li>注：revid 193261 是 12-28 06:5x CST 的「反例版重写」（替换 193179）。<strong>12-28 04:55Z Cubbi 又重写成 193308</strong>（Measurement{sensor,value} 双字段 partial_order + NaN unordered）。 本报告的 example 指<strong>我提交的 193261 版</strong>；Cubbi 版未覆盖。</li>
+</ul>
+<h2 id="1-why--委员会为什么引入它">1. Why —— 委员会为什么引入它</h2>
+<ul>
+<li>标准正文 [cmp.alg]/3（本地 cxx-2026-12-02/cmp.alg.html）逐字： <code>partial_order(E,F)</code> 是 CPO；(3.1) decayed 类型不同 → ill-formed；(3.2) ADL 找到的 <code>partial_order</code>； (3.3) <code>partial_ordering(compare_three_way()(E,F))</code> 若 well-formed；(3.4) 否则若 <code>weak_order(E,F)</code> well-formed；(3.5) 否则 ill-formed。</li>
+<li>动机（P0515R3 §2.1 p.9）："Making them types enables using the type system to guide generation of the correct appropriate related comparisons"；§1.4 p.2：partial_ordering "additionally permits unordered results"。 <strong>引入 partial 的根因</strong>：IEEE 754 的 NaN 使 <code>a&lt;b</code>、<code>a==b</code>、<code>a&gt;b</code> 可以同时为 false（[cmp.partialord] 脚注 166 原文： "That is, a &lt; b, a == b, and a &gt; b might all be false."）—— 两态 bool 说不出「不可比」。</li>
+<li>反例（实测）：<code>std::sort(v, [](a,b){return a&lt;b;})</code> 对含 NaN 的 vector 是 UB（[alg.sorting]/3-4 Compare 须 strict weak ordering）； 实测输出 <code>-2 0.5 1 nan 2 3</code> 且 <code>is_sorted=1</code>（NaN 夹在中间而 is_sorted 仍报 1）；换 <code>std::strong_order(a,b)&lt;0</code> 才 <code>-2 0.5 1 2 3 nan</code>。</li>
+<li>另一个「没有它」的反例（这就是 example 里的）：老式六操作符类型 <code>SixWay</code>（无 <code>&lt;=&gt;</code>） 调 <code>std::partial_order(SixWay{1},SixWay{2})</code> → 编译期 <code>error: no match for call to '(const std::__compare::_Partial_order) (SixWay, SixWay)' / constraints not satisfied</code>。</li>
+</ul>
+<h2 id="2-what--它到底是什么">2. What —— 它到底是什么</h2>
+<ul>
+<li><code>std::partial_order</code>：customization point object，<strong>对象</strong>而非模板函数（[cmp.alg]/3 开头 "denotes a customization point object"）。 返回类型恒为 <code>std::partial_ordering</code>（四值 less/equivalent/greater/unordered）。</li>
+<li>门槛是「decayed 类型相同」（/3.1）。所以 <code>partial_order(int,float)</code>、<code>partial_order(Derived,Base)</code> 都是 <strong>ill-formed</strong>（实测 e3：<code>partial_order(d,b) well-formed false</code>），尽管 <code>d&lt;=&gt;b</code> 合法。</li>
+<li>与 weak_order/strong_order 的链：partial_order 走 compare_three_way 或 weak_order；weak_order 走 compare_three_way 或 strong_order； strong_order 走 ADL 或浮点 totalOrder（[cmp.alg]/1.3）。<strong>partial 是最弱</strong>（[cmp.categories] 的 IS-A 转换方向 strong→weak→partial）。</li>
+<li>fallback 三兄弟（[cmp.alg]/4-6）是<strong>显式</strong>名字：只有 <code>compare_partial_order_fallback</code> 能返回 unordered（要 E==F、E&lt;F、F&lt;E 三个都 well-formed）。</li>
+</ul>
+<h2 id="3-where--在哪里用">3. Where —— 在哪里用</h2>
+<ul>
+<li>头文件 <code>&lt;compare&gt;</code>，C++20。</li>
+<li>用在：想统一拿到 <code>partial_ordering</code> 结果的地方——比如写 <code>struct Measurement{string sensor; double value;}</code> 的复合比较（Cubbi 193308 的用法）， 或调用泛型代码只接受 partial_ordering。</li>
+<li>边界：只想比 float 用 <code>&lt;=&gt;</code>（[expr.spaceship]/4.3 直接给 partial_ordering）就够； 要「强全序按地址」对指针用 <code>strong_order</code>（[cmp.alg]/1.4 compare_three_way→strong）；两类型不同<strong>不能用 CPO</strong>。</li>
+</ul>
+<h2 id="4-when--什么时候用--不要用">4. When —— 什么时候用 / 不要用</h2>
+<ul>
+<li>正例：<code>std::partial_order(1.0, nan)</code> == unordered；复合类型把多个字段的 <code>&lt;=&gt;</code> 类别统一成 partial_ordering 再比较。</li>
+<li>反例 1（不要用）：两类型不同（int vs float，Derived vs Base）→ <code>partial_order</code> <strong>编译不过</strong>（要用 <code>&lt;=&gt;</code> 或 <code>compare_three_way</code>）。</li>
+<li>反例 2（不要用）：老式六操作符类型（没有 <code>&lt;=&gt;</code>）→ <code>partial_order</code> 编译不过，要用 <code>compare_weak_order_fallback</code>（ex33 实测：它给 less）。</li>
+<li>反例 3（不要用）：拿它当强序用 —— partial 可能给 unordered，用它决定严格序的算法会错。</li>
+</ul>
+<h2 id="5-who--谁是读者">5. Who —— 谁是读者</h2>
+<ul>
+<li>写过 C++17 六操作符类型、C++20 换成 <code>&lt;=&gt;</code> 的人；以及以为「没实现比较会返回 false」的人（本 example 的 SixWay 直接把这个破除）。</li>
+<li>看完带走：CPO 只认 <code>&lt;=&gt;</code>/ADL；错误是<strong>编译期</strong>约束不满足，不是 false；老式类型有<strong>显式</strong> fallback 桥。</li>
+</ul>
+<h2 id="6-how--example-怎么说明观点">6. How —— example 怎么说明观点</h2>
+<ul>
+<li>ex33 结构（四段，对应上面四问）：
+<ul>
+<li>注释 1（SixWay 定义后）→ What 的反例：有六个操作符但没 <code>&lt;=&gt;</code>；</li>
+<li>大段注释：GCC 16.2 的实际报错原文（<code>no match for call to ... constraints not satisfied</code>）→ 编译期而非 false；</li>
+<li>main 第 1-2 行：<code>partial_order(1.0,2.0)==less</code>、<code>partial_order(1.0,NaN)==unordered</code> → partial 的语义；</li>
+<li>main 第 3 行：<code>compare_weak_order_fallback(SixWay{1},SixWay{2})==less</code> → 显式的桥。</li>
+</ul></li>
+<li>实测（g++16.2 -std=c++20 -O1 ex33_partial_order.cpp）：</li>
+</ul>
+<pre><code>partial_order(1.0, 2.0) == less      : true
+partial_order(1.0, NaN) == unordered : true
+compare_weak_order_fallback(SixWay{1}, SixWay{2}) == less : true
+</code></pre>
+<ul>
+<li><strong>弱点（诚实）</strong>：ex33 里<strong>没法真的让编译失败</strong>（失败的代码是注释）；「decay 后类型不同 → ill-formed」这一层没进 example（在 11 号文档里）。</li>
+<li>诚实边界：只跑 g++16.2；clang 未跑这份；没覆盖 193308 Cubbi 版。</li>
+</ul>
+<h2 id="checkpoint">checkpoint</h2>
+<ul>
+<li>引用都来自本地草案 [cmp.alg]、[cmp.categories]、[cmp.partialord] 与 P0515R3 p.2/p.9；<strong>未</strong>核 P0768R1/P1614R2 的 Motivation（它们把 [cmp.alg] 写成 CPO，本次只引条文）。</li>
+<li>ex33 的「编译期反例是注释」这一弱点：由 PM 判是否要求改 example。</li>
+</ul>
+</body></html>

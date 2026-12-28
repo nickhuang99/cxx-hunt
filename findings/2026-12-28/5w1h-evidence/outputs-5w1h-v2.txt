@@ -1,0 +1,24 @@
+=== day_specs (g++16.2 -std=c++20 -O1) ===
+{:%d} -> [05] len=2
+{:%e} -> [ 5] len=2
+{:%Od} -> [05] len=2
+{:%Oe} -> [ 5] len=2
+{:%n} -> [
+] len=1
+{:%t} -> [	] len=1
+{:%o} -> ERR chrono format error: invalid specifier in chrono-specs
+{:%b} -> ERR chrono format error: format argument does not contain the information required by the chrono-specs
+=== wl_locale2 (imbue) ===
+C  : Fri[last] | Fri
+zh : 五[last] | 五
+=== wl_new (weekday_last rewrite draft) ===
+Fri
+Fri[last]
+8 is not a valid weekday|8 is not a valid weekday[last]
+=== fetch_max_new x3 (g++16.2 -std=c++26 -O2 -pthread) ===
+load-compare-store: 9 (lost the 100)
+fetch_max         : 100 (kept the 100)
+load-compare-store: 9 (lost the 100)
+fetch_max         : 100 (kept the 100)
+load-compare-store: 9 (lost the 100)
+fetch_max         : 100 (kept the 100)

@@ -80,3 +80,17 @@ prev: 9 after: 4
 - P0493R4 §4/§5 已逐字核（pdftotext）；§7 锁自由队列例未逐行读。
 - 我自己 12-28 的重写版（fetch-max-rewrite/ex39）**未提交**（Cubbi 193255 重写了两页），故页面 example 仍是 344 B 这版；
   本报告如实指出它的不足（无对照、可空转）→ 是否申请改页面由 PM 判。
+
+## 7. 更正与重写草案（2026-12-28 18:00，PM F5 裁决后）
+
+PM 判 F5：ex27（344 B）无对照、可空转 → 重写 example 加对照。草案 `/tmp/5w1h/fetch_max_new.cpp`
+（g++16.2 -std=c++26 -O2 -pthread，连跑 3 次同结果）：
+```
+load-compare-store: 9 (lost the 100)
+fetch_max         : 100 (kept the 100)
+```
+- 做法：单线程确定性交错（thread A 读 5 → 等 thread B store(100) → A 若 9>5 则 store(9)；第二段同交错用 fetch_max）——
+  不依赖竞态抖动（先用原子 step 变量同步顺序，A 的读在 B 写之前）。
+- 对照：(a) 朴素 load-compare-store 丢更新 vs fetch_max 保留 100；
+  可选 (b) `fetch_add` 有符号按无符号回绕（[atomics.types.int]/8 Remarks），**未进**这版草案。
+- 未提交；等 PM 点头。
