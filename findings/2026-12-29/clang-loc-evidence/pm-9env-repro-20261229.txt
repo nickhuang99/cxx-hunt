@@ -1,0 +1,36 @@
+G1 env -i PATH=/usr/bin:/bin HOME=/tmp
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:69: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:42: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:18:18: error: no function template matches function template specialization 'f'
+G2 normal env
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:15: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:18:2: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:53: error: no function template matches function template specialization 'f'
+G3 bwrap --unshare-all --die-with-parent
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:28: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:33: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:52: error: no function template matches function template specialization 'f'
+G4 LC_ALL=C LANG=C
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:18:7: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:54: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:65: error: no function template matches function template specialization 'f'
+G5 CC_INC= (empty) + LC_ALL=C LANG=C
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:47: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:18:4: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:28: error: no function template matches function template specialization 'f'
+G6 LD_LIBRARY_PATH=<gcc16.2 install lib64>
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:63: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:27: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:60: error: no function template matches function template specialization 'f'
+G7 LD_LIBRARY_PATH=<clang-17.0.6 build lib>
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:20: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:5: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:63: error: no function template matches function template specialization 'f'
+G8 --gcc-toolchain=/mnt/sda1/gccdev/install (gcc16.2)
+/mnt/sda1/gccdev/install/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/iostream:20:9: error: no function template matches function template specialization 'f'
+/mnt/sda1/gccdev/install/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/iostream:21:23: error: no function template matches function template specialization 'f'
+/mnt/sda1/gccdev/install/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/iostream:20:54: error: no function template matches function template specialization 'f'
+G9 --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11
+/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/iostream:18:54: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/iostream:18:3: error: no function template matches function template specialization 'f'
+/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/iostream:17:50: error: no function template matches function template specialization 'f'
