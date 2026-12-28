@@ -1,0 +1,8 @@
+partial_order Notes revid 193325 (2026-12-28)
+title: cpp/utility/compare/partial_order
+revid: 193325
+timestamp: 2026-12-28T11:59:15Z
+user: Nickhuang99
+size: 3356
+summary: Notes: partial_order requires same type after decay; compare_three_way for other types; compare_partial_order_fallback for non-<=> types
+readback: wikitext 3356B | ===Notes=== 1 | {{tt|1=operator<=>}} 3 | {{tt|operator 0 | parse 47011 chars, empty_code 0, class="new" 0 | TOC: Notes before See also

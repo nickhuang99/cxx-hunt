@@ -29,3 +29,12 @@ the explicit fallback.
 - 整段 parse 复核：2026-12-28 18:2x 一次 API 调用被 Cloudflare 403（我当天的读取频率偏高了，已停手不再重试）；
   按 PM 要求「我（PM）用 API parse 再复核一次渲染（redlink=0、empty code=0）才提交」——整段 parse 请 PM 复核，或等我冷却后补测。
 - 事实依据（PM 已独立复测）：partial_order(d,b) 编译错、d<=>b 合法、partial_order(1,1.0) 编译错、compare_three_way{}(1,1.0) 合法。
+
+## 提交结果（2026-12-28 19:59 CST）
+
+- 提交：`cj_submit.py cpp/utility/compare/partial_order` → status 200 ok True（GATE1/GATE2 通过，--dry-run 先看 +10/-0 行）
+  edit summary: "Notes: partial_order requires same type after decay; compare_three_way for other types; compare_partial_order_fallback for non-<=> types"
+- **revid 193325**（Nickhuang99 2026-12-28T11:59:15Z，size 3356）
+- 回读：wikitext 3356B，`===Notes===` 1 处，`{{tt|1=operator<=>}}` 3 处、`{{tt|operator` 0 处；
+  API action=parse 渲染 47011 字符 → **empty_code 0、class="new" 0**；TOC 里 Notes 在 See also 之前。
+- 这是按 12-28 PM 授权（复核通过）提交；未动 example 与其它页。
