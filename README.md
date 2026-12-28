@@ -1,5 +1,8 @@
 # cxx-hunt — C++ 编译器缺陷猎取
 
+> 本项目由 [gopi](https://github.com/nickhuang99/gopi) 开发 —— 单文件 Go 二进制 coding agent：任务记为账本一行，worker 在自己的 clone 里跑完并自合并，经验入记忆。
+
+
 本仓库是我的工作产物：发现的缺陷、判定方法、比对工具、最小复现用例。
 **不含**任何第三方代码或产物。
 
@@ -77,3 +80,12 @@ curl -s -X POST "https://godbolt.org/api/compiler/clang1600/compile" \
 
 `GET https://godbolt.org/api/compilers/c++` 列出全部编译器 id。
 返回 JSON 的 `code` 字段即退出码（139 = SIGSEGV 崩溃），`stderr[].text` 是诊断原文。
+
+## cppreference 例子索引
+
+与 C++ 标准/cppreference 相关的例子与核对记录见本仓 `findings/`：
+
+- [`findings/cppref-261-scan-2026-12-12.md`](findings/cppref-261-scan-2026-12-12.md) — cppreference 扫描与核对记录
+- [`findings/iso-draft-and-cppreference-update-2026-12-16.md`](findings/iso-draft-and-cppreference-update-2026-12-16.md) — ISO 草案与 cppreference 更新核对
+
+新增例子直接放进 `findings/`，本索引是固定入口，gopi 主页不必随之改动。
