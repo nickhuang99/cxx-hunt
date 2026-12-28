@@ -72,3 +72,15 @@ template<class T> void f(T t){}
 template<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}
 ```
 命令：`clang-23 -std=c++20 -fsyntax-only v4.cpp`（连跑 5 次看位置变化）。
+
+## 3. 上游查重（2026-12-29，GitHub API 实测）
+同一根因（`MaybeDestroyTemplateIds` 提前销毁 TemplateIdAnnotation）上游已有在案的 PR / issue：
+| 上游 | 状态 | 描述 |
+|---|---|---|
+| llvm/llvm-project **PR #230513**（关闭、合并 2026-10-10T02:40:19Z，提交者 saschwartz） | merged | 「[clang][Parse] Delay template-id destruction in NTTP default arguments」——非类型模板参数带约束占位类型（`C auto`）且默认实参含 lambda 时 UAF；修法=在默认实参期间加 `DelayTemplateIdDestructionRAII`。评论里 saschwartz 自述「this was a targeted fix, I did not do an exhaustive search」；zyn0217 说「should reconsider the value of that eagerly-destruction optimization」 |
+| llvm/llvm-project **PR #221102**（AZero13，2026-09-04，**open**） | open | 「[Clang][Parse] Fix heap-use-after-free when cleaning up TemplateIds」——深嵌套 statement expression 下 `MaybeDestroyTemplateIds()` 销毁仍被 token 持有的 annot_template_id，错误恢复读 TemplateNameLoc 时崩。cor3ntin 认为修法不对、应在 `mightHavePendingAnnotationTokens` 处修 |
+| llvm/llvm-project **PR #77698**（2024-01-10，**open**） | open | 「[clang][parse] Fix UAF in MaybeDestroyTemplates」，来源于两个 oss-fuzz（23204 / 52018） |
+| llvm/llvm-project **PR #89494**（2024-04-23 合并） | merged | 「Don't always destroy template annotations at the end of a declaration」——修掉「lambda in default template argument + type constraint」的一类；说明 2020 PR #45239（commit 6163aa96）引入的「激进销毁」优化已反复出 UAF |
+| 直接查「显式函数模板特化实参含 lambda」的 issue | 未查到 | 我们的最小复现（`template<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}` + `#include <iostream>`）在 GitHub 搜索中无对应条目；#230513 覆盖的是 NTTP 默认实参一类、#221102 是 statement expression 一类，我们的是**模板实参里的 lambda** 这一类（同根因不同触发面） |
+
+结论：这是**已知根因（TemplateIdAnnotation 提前销毁）的新触发面**。是否提新 issue/给 #221102 或 #230513 补评论，等 nick 定（且须带 5W1H 过审 + 不代署名）。
