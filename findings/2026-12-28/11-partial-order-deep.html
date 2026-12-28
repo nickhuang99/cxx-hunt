@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>partial order 最核心的问题：异构类型 / decay / narrowing / 继承</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 11-partial-order-deep.md</span></div>
+<h1 id="partial-order-最核心的问题异构类型--decay--narrowing--继承">partial order 最核心的问题：异构类型 / decay / narrowing / 继承</h1>
+<p>nick 的问题（照原文）：「如果两个类型一样，那是不成问题的。但如果类型是所谓的"兼容"，或者涉及类型 decay 或 narrow conversion， 这才是比较 tricky 的地方……① 如果是子类，什么叫做 decay 后的类型？② 从 integer 转化为 float 算 narrow conversion 吗？ ③ 子类转父类，或者父类转子类，这些才是最复杂的地方。」+「partial ordering 和 partial order 是什么关系？ 它跟 two-way comparison、three-way comparison 之间是什么关系、有什么区别？」 +「它要解决的问题是什么？当初 C++ 引入 partial order 是为了解决什么问题？」</p>
+<p>全部本机实测（g++ 16.2.0 -std=c++20；★ 项 clang 17.0.6 逐字相同）。源码在本目录 e1–e6。</p>
+<h2 id="0-一句话partial-order-是为了表达不可比">0. 一句话：partial order 是为了表达「不可比」</h2>
+<p>C++20 之前比较只有 bool：<code>nan &lt; 1</code>、<code>1 &lt; nan</code>、<code>nan == 1</code> 三个全 false， <strong>bool 两态把「相等」「小于」「不可比」压成同一个 false</strong>。IEEE 754 的 NaN 让 <code>a &lt; b</code> 不是严格弱序： [alg.sorting]/3-4 要求 Compare 「shall induce a <strong>strict weak ordering</strong>」（irreflexive + comp/equiv 传递）， 用 <code>a &lt; b</code> 排含 NaN 的数组是<strong>未定义行为（UB）</strong>。 C++20 的 <code>partial_ordering</code> 多了第 4 个值 <code>unordered</code>（[cmp.categories.pre]/1 <code>ncmp::unordered = -127</code>； [cmp.partialord] 脚注 166 原文："a &lt; b, a == b, and a &gt; b might all be false"）。</p>
+<p>实测 <code>e4_sort_nan.cpp</code>：<code>std::sort(v, [](a,b){return a&lt;b;})</code> 在 <code>{1.0, NaN, 3.0, 0.5, -2.0, 2.0}</code> 上得到</p>
+<pre><code>-2 0.5 1 nan 2 3      is_sorted: 1
+</code></pre>
+<p><strong><code>is_sorted</code> 还是 1（因为 is_sorted 自己也用同一个坏比较），但 NaN 夹在中间</strong> —— 这就是「排完不等于正确」。 <code>e4b_sort_nan_vs_partial.cpp</code>：换成 <code>std::strong_order(a,b) &lt; 0</code>（IEEE totalOrder）→ <code>-2 0.5 1 2 3 nan</code>， 这才是全序（[cmp.alg]/1.3 的 float totalOrder 在 §1.1 的 original P0515R3 p.19 显式特化）。</p>
+<h2 id="1-树状关系partial_ordering类型-vs-partial_ordercpo-vs-两路三路">1. 树状关系：partial_ordering（类型） vs partial_order（CPO） vs 两路/三路</h2>
+<table>
+<thead>
+<tr class="header">
+<th>名字</th>
+<th>是什么</th>
+<th>标准位置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>partial_ordering</code></td>
+<td><strong>类型</strong>（comparison category type），4 个值 less/equivalent/greater/unordered</td>
+<td>[cmp.partialord] 17.12.2.2</td>
+<td>结果类型</td>
+</tr>
+<tr class="even">
+<td><code>weak_ordering</code></td>
+<td>类型，3 个值，相等不必可替换（substitutability 定义在 [cmp.categories.pre]/4）</td>
+<td>[cmp.weakord]</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>strong_ordering</code></td>
+<td>类型，3 个值，相等必须可替换；「corresponds to total ordering in mathematics」[cmp.categories.pre]/2</td>
+<td>[cmp.strongord]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>partial_order(a,b)</code></td>
+<td><strong>CPO</strong>：给 <code>decltype(a &lt;=&gt; b)</code> 的类别或从 weak_order 降级而来（[cmp.alg]/3：ADL→compare_three_way→weak_order→ill-formed）</td>
+<td>[cmp.alg] 17.12.6</td>
+<td>名字是动词-名，返回<strong>最弱</strong>合法类型</td>
+</tr>
+<tr class="odd">
+<td><code>weak_order(a,b)</code> / <code>strong_order(a,b)</code></td>
+<td>CPO：更强（strong 还接 IEEE totalOrder；weak 接 float 等价类）</td>
+<td>[cmp.alg]/1,2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>two-way comparison</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code>，<strong>布尔</strong>，编译器按 &lt;=&gt; 重写（[over.match.oper]/3.4.2：relations 的 rewritten candidate 含 reversed <code>y &lt;=&gt; x</code>）</td>
+<td>[expr.rel]、[over.match.oper]</td>
+<td>两态，无法表达不可比</td>
+</tr>
+<tr class="odd">
+<td>three-way comparison</td>
+<td><code>&lt;=&gt;</code>：一次调用返回一个 category 类型；对算术类型做 usual arithmetic conversions（[expr.spaceship]/4）</td>
+<td>[expr.spaceship] 7.6.8</td>
+<td>三/四态，能表达 unordered</td>
+</tr>
+</tbody>
+</table>
+<p>关系：<strong><code>&lt;=&gt;</code> 是语言运算符，返回 comparison category type；<code>partial_order</code>/<code>weak_order</code>/<code>strong_order</code> 是拿两操作数、 算出该类型序种类的 CPO</strong>。<code>partial_ordering</code> 是类型名（名词）：<code>partial_order</code> 是函数名（动词）：不同层。 <code>partial_ordering</code> 的值可隐式转成 <code>weak_ordering</code> 再转 <code>strong_ordering</code> 吗？<strong>反向</strong>： strong → weak → partial 是 IS-A 转换方向（P0515R3 §2.1 p.9 图），所以 partial_order 的结果可以当 weak/strong 用的只有反过来的情况。</p>
+<h2 id="2-①-decay-后的类型是什么exprspaceship1-2-与-cmpalg11">2. ① decay 后的类型是什么（[expr.spaceship]/1-2 与 [cmp.alg]/1.1）</h2>
+<ul>
+<li><code>decay_t&lt;const int&amp;&gt;</code> = <code>int</code>；<code>decay_t&lt;int[3]&gt;</code> = <code>int*</code>（数组→指针 decay）。 实测 e5：<code>decay_t&lt;decltype(a)&gt; is int*: true</code>、<code>decay_t&lt;const int&amp;&gt; is int: true</code>。</li>
+<li><strong>数组名直接 <code>a &lt;=&gt; b</code></strong> 不是合法形式（两边是数组时<strong>不</strong>做 array-to-pointer 转换，[expr.spaceship]/6 Note 1）。 经 decay 成指针后 <code>p &lt;=&gt; q</code> 是 <code>strong_ordering</code>，但 <strong>[expr.spaceship]/6.3：对于两指针不等且互不小于时 "the result is unspecified"</strong> —— 实测 <code>(p &lt;=&gt; q) &lt; 0</code> 在 <code>int a[3], b[3]</code> 上打印 false 只是某个实现值，** 不可移植**。同数组内 <code>p &lt;=&gt; a+2 &lt; 0</code> = true 才有定义（[expr.spaceship]/6.1-6.2）。</li>
+<li>先 decay 再比较，也是 [cmp.alg] 全部 CPO 的门槛：<strong>[cmp.alg]/1.1、2.1、3.1、4.1、5.1、6.1 "If the decayed types of E and F differ … is ill-formed"</strong>（见 §4 的实测）。</li>
+<li>★ clang17 与 gcc16.2 e5 输出逐字相同。</li>
+</ul>
+<h2 id="3-②-integer--float-算-narrow-conversion-吗exprspaceship4">3. ② integer → float 算 narrow conversion 吗（[expr.spaceship]/4）</h2>
+<p>条文 [expr.spaceship]/4：「If both operands have arithmetic types … the usual arithmetic conversions are applied … (4.1) <strong>If a narrowing conversion is required, other than from an integral type to a floating-point type, the program is ill-formed.</strong>」 —— <strong>integral → floating 是唯一被允许的 narrowing</strong>；integral→integral 的 narrowing（如 300 → char）是 ill-formed。 所以 <code>1 &lt;=&gt; 1.0</code> 合法，结果类型 <strong>partial_ordering</strong>（4.3：both floating → partial_ordering）。 <strong>但「允许」不等于「精确」</strong>：实测 e1/e6（★ clang 同）：</p>
+<pre><code>decltype(big &lt;=&gt; f) partial_ordering: true
+big=16777217, f=16777216.0f:
+   big &lt;=&gt; f  == 0   : true   （float 尾数 24 位，16777217 舍入到 16777216）
+   big &lt;=&gt; d  == 0   : false  （double 尾数 53 位，能精确表示 16777217；d=16777216.0 → greater）
+   big &lt;=&gt; d  = greater ;  (double)big = 1.67772e+07 ; big == d = false
+</code></pre>
+<p>即 <strong>int→float 这次转换就把 16777217 变成了 16777216</strong>，所以 <code>big &lt;=&gt; f</code> 得 equivalent(0)； 而 int→double 无损失（double 53 位足够），<code>big &lt;=&gt; d</code> 得 greater。 <strong>给 nick 的回答</strong>：integral→floating 按 [expr.spaceship]/4.1 <strong>属于被豁免的 narrowing</strong>（合法，但可能丢精度，如 int→float）； 结果类型是 <code>partial_ordering</code> 而非 strong——这正是 partial 为「异构算术比较可能不精确/不可比」准备的。 （另：integral→integral 的 narrowing 如 <code>c &lt;=&gt; 300</code> 对 unsigned char 是 ill-formed，[expr.spaceship]/4.1；而两路 <code>c == 300</code> 只是悄悄转换。）</p>
+<h2 id="4-③-子类--父类最-tricky-的两面">4. ③ 子类 / 父类（最 tricky 的两面）</h2>
+<h3 id="4a-原生--via-派生类按静态类型找-operator允许-derivedbase-转换一份实现">4a. 原生 <code>&lt;=&gt;</code> via 派生类：按<strong>静态类型</strong>找 operator&lt;=&gt;，允许 derived→base 转换（一份实现）</h3>
+<p>实测 e2/e3（gcc16.2 == clang17）：</p>
+<pre><code>d &lt;=&gt; b well-formed (raw operator)     : true
+std::compare_three_way{}(d, b)         : true
+three_way_comparable_with&lt;Derived,Base&gt;: true
+three_way_comparable&lt;Derived&gt;          : true
+Derived{} &lt;=&gt; Derived{} type=strong_ordering: true   （继承 Base::operator&lt;=&gt;）
+</code></pre>
+<p>[over.match.oper]/3.1-3.2 的候选集含 Base::operator&lt;=&gt;（经转换）与 reversed 候选 → <code>d &lt;=&gt; b</code> 可行。 <code>three_way_comparable_with&lt;Derived,Base&gt;</code> 也为 true。</p>
+<h3 id="4b-cpo-却全-false因为-cmpalg-要-decay-后类型相同">4b. <strong>CPO 却全 false</strong>：因为 [cmp.alg] 要 decay 后<strong>类型相同</strong></h3>
+<pre><code>std::strong_order(d, b)                : false
+std::weak_order(d, b)                  : false
+std::partial_order(d, b)               : false
+compare_weak_order_fallback(d, b)      : false
+compare_strong_order_fallback(d, b)    : false
+compare_partial_order_fallback(d, b)   : false
+（同类型 Base,Base → std::weak_order(b,b): true）
+</code></pre>
+<p>—— 这是「两个类兼容了」但 <code>std::partial_order(d,b)</code> 编译不过的原因：<strong>CPO 不是运算符，CPO 的门槛是 decay 后同型</strong>。 要在异构上比，用 <code>&lt;=&gt;</code>/<code>compare_three_way</code>（它们走运算符重写+转换，e3 的 <code>threeway&lt;Derived,Base&gt;</code> = true）， 不用 <code>x_order</code> 这组 CPO。这条是 P0515R3 §2.5 里 CPO 设计为「定制点」的直接后果。</p>
+<h2 id="5-e-partial_order-cpo-对某类型返回什么--最弱规则">5. e. partial_order CPO 对某类型返回什么 —— 「最弱」规则</h2>
+<p>e1/e3 实测：<code>std::partial_order(a,b)</code> 的类型永远是 <code>std::partial_ordering</code>（CPO 自己的返回类型）， 但它<strong>能不能用</strong>取决于 <code>decltype(a &lt;=&gt; b)</code> 能否转成 partial_ordering（[cmp.alg]/3.3 compare_three_way） 或 weak_order 可用（3.4）。所以：</p>
+<ul>
+<li>strong 类型 → partial_order 可用（strong 可转 partial）；weak 类型 → 可用；partial 类型 → 只在 ≤&gt; 返回 partial_ordering 时可用；</li>
+<li>两类型不同（decay 后）→ <strong>全不可用</strong>（§4b）。 three_way_comparable&lt;T, Cat&gt; 是对称的约束测量（findings 2026-12-28 的 193324 revid：weak 配 strong = false）。</li>
+</ul>
+<h2 id="6-对照表two-way-vs-three-way-vs-命名-cpo-的差别">6. 对照表（two-way vs three-way vs 命名 CPO 的差别）</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>two-way（==,&lt;,&gt;…）</th>
+<th>three-way <code>&lt;=&gt;</code></th>
+<th>命名 CPO（strong/weak/partial_order）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>结果</td>
+<td><code>bool</code>（两态）</td>
+<td>comparison category 类型</td>
+<td>comparison category 类型</td>
+</tr>
+<tr class="even">
+<td>不可比</td>
+<td>说不出来（全 false）</td>
+<td>partial_ordering::unordered</td>
+<td>可返回 unordered（仅 partial_order）</td>
+</tr>
+<tr class="odd">
+<td>实现来源</td>
+<td>自写 6 个，或由 &lt;=&gt; 重写（[over.match.oper]/3.4.2）</td>
+<td>一个函数</td>
+<td>只认 ADL 同名 / compare_three_way / 浮点 totalOrder（[cmp.alg]）</td>
+</tr>
+<tr class="even">
+<td>默认生成的</td>
+<td>由 <code>&lt;=&gt;</code> 重写 6 个</td>
+<td>—</td>
+<td>无（不是运算符）</td>
+</tr>
+<tr class="odd">
+<td>异构类型</td>
+<td>运算符经转换可（[expr.rel]）</td>
+<td>算术做 usual arithmetic conversions（/4）；指针可（/6）；类靠转换</td>
+<td><strong>必须 decay 后同型</strong>，否则 ill-formed（/1.1 等）</td>
+</tr>
+<tr class="even">
+<td>浮点</td>
+<td><code>&lt;</code> 无 NaN 语义</td>
+<td><code>partial_ordering</code>（/4.3）</td>
+<td>strong_order 走 IEEE totalOrder（/1.3），weak 走等价类，partial 走 &lt;=&gt;</td>
+</tr>
+<tr class="odd">
+<td>旧类型（只有 ==/&lt;）</td>
+<td>直接能用</td>
+<td>不行（无 &lt;=&gt;）</td>
+<td>不行；要显式 <code>compare_*_order_fallback</code>（[cmp.alg]/4-6）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-原始输出rc0g-1620--stdc20">7. 原始输出（rc=0，g++ 16.2.0 -std=c++20）</h2>
+<ul>
+<li>e1_arithmetic_narrow.cpp：<code>int &lt;=&gt; double type=partial_ordering: true value=equivalent</code> / <code>16777217 &lt;=&gt; 16777216.0 = greater  (double)big=1.67772e+07 (big==d)=false</code> / <code>c &lt;=&gt; 1 type=true value=equal</code> / <code>long long &lt;=&gt; double partial_ordering: true</code> / <code>nan &lt;=&gt; 1.0f = unordered</code></li>
+<li>e2_hierarchy_decay.cpp（★clang同）：见 §4a 的 8 行</li>
+<li>e3_cpo_decay_rule.cpp（★clang逐字同）：见 §4b</li>
+<li>e4_sort_nan.cpp：<code>-2 0.5 1 nan 2 3   is_sorted: 1</code></li>
+<li>e4b：strong_order 排序 → <code>-2 0.5 1 2 3 nan</code></li>
+<li>e5_decay_array.cpp（★clang同）：<code>decay_t&lt;decltype(a)&gt; is int*: true</code>、<code>(p &lt;=&gt; q) &lt; 0 : false</code>、同数组 true</li>
+<li>e6_fp_vs_double.cpp：<code>decltype(big&lt;=&gt;f) partial_ordering: true</code>、<code>big&lt;=&gt;f==0: true</code>、<code>big&lt;=&gt;d==0: false</code>、<code>nan&lt;=&gt;1.0f unordered: true</code></li>
+</ul>
+<hr />
+<h2 id="8-补充1600-巡检后partial_order-页想重写的例子为何不提交">8. 补充（16:00 巡检后）：partial_order 页想重写的例子为何不提交</h2>
+<ul>
+<li>16:00 时 API 回读：<code>cpp/utility/compare/partial_order</code> 最新 = <strong>193308 Cubbi 2026-12-28T04:55:42Z</strong>（他当天重写了 example：Measurement sensor+value，用 <code>std::partial_order(a.sensor,b.sensor)</code> 再比 value）； <code>cpp/utility/compare/partial_ordering</code> 最新 = <strong>193306 Cubbi 2026-12-28T04:54:37Z</strong>（Reading double + defaulted &lt;=&gt; 静态断言 partial_ordering，打印 less/equivalent/unordered）。</li>
+<li>这两页都已由管理员在同一日重写成「真的调用该函数 + 体现 unordered」的版本。按 PM 之前对 fetch_max 的裁决先例（不覆盖管理员当日重写）， <strong>我不提交覆盖</strong>；我的新例子（ex_partial_order_new.cpp：NaN 两路全 false vs unordered、<code>big&lt;=&gt;f==0</code> to 1 精度损失、 <code>partial_order(int,float)</code> ill-formed、<code>d&lt;=&gt;b</code> 可行但 <code>partial_order(d,b)</code> ill-formed）保留在本目录与 study/2026-12-28， 可作 11 号文档的实测或后续在其实例上补 Notes（先过 PM）。</li>
+<li>我实际测了一个能补的地方：Cubbi 的 partial_order 例子只比 <code>sensor</code>(string) 与 <code>value</code>(double)，没有覆盖「异构类型/decay/继承」； 他的 <code>std::partial_order(a.value,b.value)</code> 是同型 double，所以 <code>partial_order</code> CPO 的门槛 （decay 后类型相同，[cmp.alg]/3.1）在页面例子里看不到。这属于 Notes 级的补充，非 example。</li>
+</ul>
+</body></html>

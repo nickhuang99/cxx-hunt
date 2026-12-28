@@ -1,0 +1,6 @@
+decltype(big <=> f) partial_ordering: true
+big <=> f == 0  : true
+big <=> d == 0  : false
+(float)big == f : true
+big == f (two-way) : true
+nan <=> 1.0f unordered: true

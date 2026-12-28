@@ -1,0 +1,7 @@
+nan < 1.0 : false   1.0 < nan : false
+partial_order(nan, 1.0) == unordered : true
+big <=> f == 0 : true
+partial_order(big, f) well-formed : false
+big <=> f is partial_ordering     : true
+d <=> b well-formed : true
+partial_order(d, b) well-formed : false

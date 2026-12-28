@@ -66,3 +66,4 @@ gcc16.2 列 **27/27 = 0**、run_gcc16 **27/27 = 0**。
 - `06-named-comparison-meaning.md` / `.html` + `06-named-comparison-outputs.txt` + `06-named-comparison-meaning.cpp`：named comparison 存在的意义（P0515R3 §2.1/§2.2.2/§2.5 + [cmp.alg] CPO + ISO646 实测 + 6 实验）- `09-fallback-four-types.cpp` / `09-fallback-four-types-outputs.txt`：fallback 四型实测（Legacy/SixWay/OnlyEq/PartialOnly）
 - `10-clause-recon-cmp.md` / `.html`：章节对账 [cmp] 17.12（本地草案 × cppref 镜像 × g++16.2/clang17 实测）
 - `examples/three_way_comparable.cpp`：新提交 revid 193324（cpp/utility/compare/three_way_comparable）
+- `11-partial-order-deep.md` / `.html` + `partial-order-core/`：partial order 核心（decay/narrow/继承/CPO 约束/排序 NaN 的 UB）+ 7 个实测 .cpp 与输出

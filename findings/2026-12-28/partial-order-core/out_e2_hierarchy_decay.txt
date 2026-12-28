@@ -1,0 +1,10 @@
+decay<Derived&>      == Derived       : true
+decay<const Base&>   == Base          : true
+three_way_comparable<Derived>        : true
+three_way_comparable<Base>           : true
+three_way_comparable_with<Derived,Base>: true
+can_weak<Derived,Base> (probe CPO)   : false
+can_weak<Base,Base>                  : true
+three_way_comparable_with<Base,Unrelated>: false
+Derived{} <=> Derived{} type=strong_ordering: true
+int* <=> int* strong_ordering: true

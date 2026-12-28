@@ -1,0 +1,12 @@
+d <=> b well-formed (raw operator)     : true
+std::compare_three_way{}(d, b)         : true
+three_way_comparable_with<Derived,Base>: true
+--- the CPOs demand EQUAL decayed types ([cmp.alg] 1.1/2.1/3.1):
+std::strong_order(d, b)                : false
+std::weak_order(d, b)                  : false
+std::partial_order(d, b)               : false
+compare_weak_order_fallback(d, b)      : false
+--- same-type (Base, Base) works:
+std::weak_order(b, b)                  : true
+compare_strong_order_fallback(d, b)    : false
+compare_partial_order_fallback(d, b)   : false

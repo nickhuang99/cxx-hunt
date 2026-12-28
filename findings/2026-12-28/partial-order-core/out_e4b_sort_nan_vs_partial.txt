@@ -1,0 +1,2 @@
+sort with a<b : -2 0.5 1 nan 2 3  is_sorted=1
+sort with strong_order: -2 0.5 1 2 3 nan  is_sorted=1

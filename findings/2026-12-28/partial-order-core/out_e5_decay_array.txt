@@ -1,0 +1,5 @@
+decay_t<decltype(a)> is int*: true
+decay_t<const int&> is int    : true
+decltype(p <=> q) == strong_ordering: true
+(p <=> q) < 0 : false   (unspecified value; only same-array order is defined)
+same-array p <=> (a+2) < 0 : true

@@ -1,0 +1,5 @@
+int <=> double    type=partial_ordering: true value=equivalent
+16777217 <=> 16777216.0 = greater   (double)big=1.67772e+07  (big == d)=false
+c <=> 1 type=true value=equal
+long long <=> double  type=partial_ordering: true
+nan <=> 1.0f = unordered
