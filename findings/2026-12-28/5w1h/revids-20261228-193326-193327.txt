@@ -1,0 +1,12 @@
+12-28 20:2x cppreference submissions (PM approved)
+1) cpp/chrono/weekday_last/operator_ltlt
+   revid 193326 | Nickhuang99 | 2026-12-28T12:27:28Z | size 1486
+   summary: Example: contrast weekday vs weekday_last and an invalid weekday (operator<< uses format {:L}[last])
+   old 1300B (my 193078 minus |p=true = 193144) -> new 1486B; dry-run +5/-3 lines
+   readback: wikitext 1486B, weekday{Friday} 1, weekday_last{Friday} 1, weekday{8} 2
+   parse: len 37331, empty_code 0, class="new" 0, "8 is not a valid weekday" present
+2) cpp/atomic/atomic/fetch_max  (option B: Notes sentence only; Cubbi 193123 example untouched)
+   revid 193327 | Nickhuang99 | 2026-12-28T12:30:03Z | size 5150
+   summary: Notes: load-compare-store can lose a larger value stored in between; fetch_max is one read-modify-write
+   old 4902B (+1?) -> new 5150B; dry-run +4/-0 lines
+   readback: parse len 79026, empty_code 0, class="new" 0, load-compare-store present, peak_queue_depth present (Cubbi example intact)
