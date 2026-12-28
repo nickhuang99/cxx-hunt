@@ -1,0 +1,6 @@
+SStrong  partial=true weak=true strong=true part_explicit=true
+SWeak    partial=true weak=true strong=false part_explicit=true
+SPart    partial=true weak=false strong=false part_explicit=true
+SBool    partial=false weak=false strong=false part_explicit=false
+SInt     partial=false weak=false strong=false part_explicit=false
+SStrongNoEq partial=false weak=false strong=false part_explicit=false

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>章节对账 · [cmp] 17.12 Comparisons（本地草案 cxx-2026-12-02 vs 本地 cppreference 镜像 vs 本机实测）</title>
+<style>body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1040px;margin:2em auto;padding:0 1.2em;line-height:1.7;color:#1a1a1a;background:#fff}
+h1{font-size:1.65em;border-bottom:3px solid #2b6cb0;padding-bottom:.3em}
+h2{font-size:1.25em;margin-top:2em;border-left:5px solid #2b6cb0;padding-left:.5em}
+h3{font-size:1.08em;margin-top:1.4em}
+code{font-family:"JetBrains Mono",Consolas,monospace;background:#f4f6f8;border-radius:4px;padding:0 .25em}
+pre{background:#f4f6f8;border-radius:4px;padding:.8em 1em;overflow-x:auto;font-size:.88em}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.93em}
+th,td{border:1px solid #cbd5e0;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#edf2f7}
+blockquote{border-left:4px solid #d69e2e;background:#fffbea;margin:.8em 0;padding:.5em 1em}
+img{max-width:100%}
+a{color:#2b6cb0}
+.navbar{font-size:.85em;color:#4a5568;margin-bottom:1.5em}
+.navbar a{margin-right:1em}
+</style></head>
+<body>
+<div class="navbar"><a href="/2026.htm">← 回开发日志</a><a href="../">本日目录</a><span>源文件: 10-clause-recon-cmp.md</span></div>
+<h1 id="章节对账--cmp-1712-comparisons本地草案-cxx-2026-12-02-vs-本地-cppreference-镜像-vs-本机实测">章节对账 · [cmp] 17.12 Comparisons（本地草案 cxx-2026-12-02 vs 本地 cppreference 镜像 vs 本机实测）</h1>
+<p>对账口径：<code>/mnt/sda3/diabloforum/cxx-2026-12-02/{cmp*.html,compare_*}</code> 逐条读原文； <code>/mnt/sda3/diabloforum/cpp-20250209/en/cpp/utility/compare/*.html</code> 对照 cppref 摘要； 本机 g++ 16.2.0 与 clang 17.0.6 实测（e_three_way_comparable.cpp）。</p>
+<h2 id="1-条文逐条">1. 条文逐条</h2>
+<table>
+<thead>
+<tr class="header">
+<th>条款</th>
+<th>原文要点（摘录）</th>
+<th>cppref 镜像</th>
+<th>是否有出入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>[cmp.categories.pre]/1</td>
+<td>三个 category 类型以 exposition-only 成员 <code>value</code> 定义；<code>enum class ord { equal = 0, equivalent = equal, less = -1, greater = 1 }</code>、<code>enum class ncmp { unordered = -127 }</code></td>
+<td>partial_ordering/weak_ordering/strong_ordering 页列出 less/equivalent/greater(/unordered)</td>
+<td>一致（cppref 用枚举值名不写 -127）</td>
+</tr>
+<tr class="even">
+<td>[cmp.categories.pre]/2</td>
+<td><code>strong_ordering</code> corresponds to the term <strong>total ordering</strong> in mathematics</td>
+<td>strong_ordering 页说明</td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>[cmp.categories.pre]/4</td>
+<td>substitutability: <code>f(a)==f(b)</code> whenever <code>a==b</code>，f 只读 public const 的 comparison-salient state</td>
+<td>strong vs weak 页说明</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>[cmp.partialord]/1</td>
+<td>partial_ordering permits two values to be <strong>incomparable</strong>；脚注 166: "a &lt; b, a == b, and a &gt; b might all be false"</td>
+<td>partial_ordering 页</td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>[cmp.weakord]/1</td>
+<td>weak_ordering: equality <strong>need not</strong> imply substitutability</td>
+<td>weak_ordering 页</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>[cmp.strongord]/1</td>
+<td>strong_ordering: six two-way operators + equality <strong>does</strong> imply substitutability</td>
+<td>strong_ordering 页</td>
+<td>一致</td>
+</tr>
+<tr class="odd">
+<td>[cmp.common]</td>
+<td>common_comparison_category = strongest category all args convertible to；"stronger" 定义为可转换</td>
+<td>common_comparison_category 页</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>[cmp.concept] <code>partially-ordered-with</code></td>
+<td>8 个谓词都要 well-formed：t&lt;u,t&lt;=u,t&gt;u,t&gt;=u,u&lt;t,u&lt;=t,u&gt;t,u&gt;=t 各 models <code>boolean-testable</code>，且 (1.2)-(1.5) 对偶相等</td>
+<td>three_way_comparable 页只写「满足 X」</td>
+<td>cppref 未逐条列，(1.2)-(1.5) 属条文细节</td>
+</tr>
+<tr class="odd">
+<td>[cmp.concept] <code>three_way_comparable&lt;T,Cat&gt;</code></td>
+<td><code>weakly-equality-comparable-with&lt;T,T&gt; &amp;&amp; partially-ordered-with&lt;T,T&gt; &amp;&amp; {a&lt;=&gt;b} -&gt; compares-as&lt;Cat&gt;</code>，<code>compares-as</code> = <code>same_as&lt;common_comparison_category_t&lt;T,Cat&gt;, Cat&gt;</code></td>
+<td>一致</td>
+<td>一致</td>
+</tr>
+<tr class="even">
+<td>[cmp.alg] 6 段</td>
+<td>strong/weak/partial 三个 CPO 顺序链 + 三个 <code>compare_*_order_fallback</code>（partial 版要 <code>E==F,E&lt;F,F&lt;E</code>）</td>
+<td>五页 compare_*_order_fallback 逐字对</td>
+<td>一致（cppref 写 "if it is a well-formed expression" 同）</td>
+</tr>
+<tr class="odd">
+<td>[cmp.result]</td>
+<td><code>compare_three_way_result</code> 的 type = <code>decltype(t &lt;=&gt; u)</code>（unevaluated operand）</td>
+<td>compare_three_way_result 页</td>
+<td>一致</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-本机实测g162-与-clang17-输出逐字相同">2. 本机实测（g++16.2 与 clang17 输出逐字相同）</h2>
+<pre><code>SStrong  partial=true weak=true strong=true part_explicit=true
+SWeak    partial=true weak=true strong=false part_explicit=true
+SPart    partial=true weak=false strong=false part_explicit=true
+SBool    partial=false weak=false strong=false part_explicit=false
+SInt     partial=false weak=false strong=false part_explicit=false
+SStrongNoEq partial=false weak=false strong=false part_explicit=false
+</code></pre>
+<p>对照条文的关键结论（每条都被实测证实）：</p>
+<ol>
+<li><code>three_way_comparable&lt;T, strong_ordering&gt;</code> 对 <code>weak_ordering</code> 类型是 <strong>false</strong>（compares-as 不同 → 这就是「weak 不能冒充 strong」）；</li>
+<li><code>three_way_comparable&lt;T, weak_ordering&gt;</code> 对 <code>partial_ordering</code> 类型是 <strong>false</strong>（partial 也不能当 weak）；只有 <code>partial</code> 列全 true（默认 Cat = partial_ordering，见 [cmp.concept] 声明默认参数）；</li>
+<li>只有 <code>&lt;=&gt;</code> 返回 <strong>bool</strong> 或 <strong>int</strong> 全都 false（<code>bool</code> 不是 category 类型；<code>int</code> 不 convertible to ordering）→ 即 [cmp.alg] 的 <code>compare_three_way</code> / op 约束把它们排除；</li>
+<li><strong>只写 <code>&lt;=&gt;</code> 不写 <code>==</code></strong> 也 false（<code>weakly-equality-comparable-with</code> 要求 <code>==</code>/<code>!=</code> 都在）—— 这是 SStrongNoEq 那行。</li>
+</ol>
+<h2 id="3-对账结论">3. 对账结论</h2>
+<ul>
+<li>条文（本地 2026-12-02 草案）与 cppreference 本地镜像（2025-02-09）在 [cmp] 17.12 家族上<strong>无实质出入</strong>； 唯一值得记的差异是 cppref 对 <code>partially-ordered-with</code> 只写概念名，不列 8 谓词与 (1.2)-(1.5) 的等式约束。</li>
+<li>实测证实「Cat 参数不是提示、是<strong>约束</strong>」（不满足 compares-as 就 concept 为 false）。</li>
+<li>本对账覆盖：条款 10 条（L1: 精读 cmp.categories/cmp.concept/cmp.alg/cmp.result 4 组条文 + 6 个 cppref 页 = 10 页）； L2: 5 个 cppref 页（compare_partial/strong/weak_order_fallback、common_comparison_category、strong_ordering）+ 1 个概念页； L3: 6 行 concept 矩阵对拍条文三处判据。</li>
+</ul>
+</body></html>
