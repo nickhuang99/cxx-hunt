@@ -1,0 +1,25 @@
+## A-1 env -i PATH=/usr/bin:/bin HOME=/tmp (pure command line, no LD_LIBRARY_PATH, no LC_ALL) x4
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:56
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:44
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:22
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:16
+## A-2 normal env x3
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:48
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:55
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:67
+## A-3 bwrap sandbox x3 (same as godbolt-local sandboxWrap)
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:57
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:17
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:32
+## A-4 LC_ALL=C LANG=C only x3
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:13
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:2
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:32
+## A-5 godbolt ccEnv combo: LC_ALL=C LANG=C CC_INC= LD_LIBRARY_PATH=... (for clang17 only; clang23 unchanged) x3
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:67
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:36
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:35
+## A-6 LD_LIBRARY_PATH set to gcc16.2 lib64 (worst case) x3
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:18:46
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:7
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:57
