@@ -1,0 +1,28 @@
+## exit codes v4.cpp x6
+rc=1
+rc=1
+rc=1
+rc=1
+rc=1
+rc=1
+## -c rc
+rc=1
+no .o produced
+## MALLOC_PERTURB_
+P=0 /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:61: error: no function template matche
+P=1 /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:21:43: error: no function template matche
+P=255 /usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:20:1: error: no function template matches
+## ASLR off (setarch -R) x3
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:20: error: no function template matche
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:20: error: no function template matche
+/usr/lib/gcc/x86_64-linux-gnu/12/../../../../include/c++/12/iostream:17:20: error: no function template matche
+## grep 'GCC Runtime Library Exception'
+/usr/include/c++/12/iostream:2
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23:0
+## lines 17-22 of iostream
+// permissions described in the GCC Runtime Library Exception, version
+// 3.1, as published by the Free Software Foundation.
+
+// You should have received a copy of the GNU General Public License and
+// a copy of the GCC Runtime Library Exception along with this program;
+// see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see

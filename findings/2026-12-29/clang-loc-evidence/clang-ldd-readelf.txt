@@ -1,0 +1,91 @@
+===== /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+-rwxrwxr-x 1 nick nick 167052808 Dec 15 20:28 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN/../lib/x86_64-unknown-linux-gnu:]
+-- ldd
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007feac386c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007feac3850000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007feac3781000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007feac3555000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007feac3535000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007feac330a000)
+===== /mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++
+lrwxrwxrwx 1 nick nick 8 Dec  7 21:10 /mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++ -> clang-22
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:]
+-- ldd
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f07c654d000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f07c647e000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f07c6252000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f07c616b000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f07c614b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f07c5f20000)
+===== /mnt/sda1/gccdev/clangdev/build/clang-17.0.6/bin/clang++
+lrwxrwxrwx 1 nick nick 8 Dec  7 01:54 /mnt/sda1/gccdev/clangdev/build/clang-17.0.6/bin/clang++ -> clang-17
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libzstd.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libtinfo.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:]
+-- ldd
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f39460b0000)
+	libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f3945fe1000)
+	libtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007f3945faf000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f3945f8f000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f3945d63000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f3945c7a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f3945a51000)
+===== /mnt/sda1/gccdev/clangdev/build/clang-13.0.1/bin/clang++
+lrwxrwxrwx 1 nick nick 45 Dec  9 20:33 /mnt/sda1/gccdev/clangdev/build/clang-13.0.1/bin/clang++ -> /mnt/sda1/gccdev/clangdev/tools13/bin/clang++
+ 0x0000000000000001 (NEEDED)             Shared library: [libclang-cpp.so.13]
+ 0x0000000000000001 (NEEDED)             Shared library: [libLLVM-13.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]
+-- ldd
+	libclang-cpp.so.13 => /usr/local/lib/libclang-cpp.so.13 (0x00007fd791656000)
+	libLLVM-13.so => /usr/local/lib/libLLVM-13.so (0x00007fd78f108000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fd78eedf000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fd78eeda000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fd78edf3000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fd78edd1000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fd78edcc000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fd78edc7000)
+===== /mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang++
+lrwxrwxrwx 1 nick nick 8 Dec  6 10:41 /mnt/sda1/gccdev/clangdev/build/clang-14.0.6/bin/clang++ -> clang-14
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libtinfo.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib]
+-- ldd
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fe7259e1000)
+	libtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007fe7259af000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fe725783000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fe72569c000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fe72567c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe725451000)
+===== /mnt/sda1/gccdev/clangdev/build/clang-20.1.8/bin/clang++
+ls: cannot access '/mnt/sda1/gccdev/clangdev/build/clang-20.1.8/bin/clang++': No such file or directory
+-- ldd
+===== /mnt/sda1/gccdev/clangdev/build/clang-21.1.8/bin/clang++
+ls: cannot access '/mnt/sda1/gccdev/clangdev/build/clang-21.1.8/bin/clang++': No such file or directory
+-- ldd

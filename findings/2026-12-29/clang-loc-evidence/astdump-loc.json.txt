@@ -1,0 +1,4 @@
+## ast-dump=json FunctionDecl f loc (v4.cpp, includes <iostream>)
+{"loc": {"offset": 765, "file": "...#include/c++/12/iostream", "line": 17, "col": 64, "tokLen": 7, "includedFrom": {"file": "v4.cpp"}}, "range": {"begin": {"offset": 52, "file": "v4.cpp", "line": 3, "col": 1}}}
+## probe: iostream byte offset 765 => line 17 col 64; v4.cpp line3 starts at byte 52
+## WITHOUT #include: loc offset=3 line 1 col 4 (stable, v4noinc.cpp / vt4.cpp identical)

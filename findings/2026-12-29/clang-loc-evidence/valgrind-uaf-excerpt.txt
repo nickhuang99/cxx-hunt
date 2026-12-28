@@ -1,0 +1,22 @@
+==1221352== 
+==1221352== Invalid read of size 8
+==1221352==    at 0x464238B: clang::Sema::GetNameFromUnqualifiedId(clang::UnqualifiedId const&) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x46428F3: clang::Sema::HandleDeclarator(clang::Scope*, clang::Declarator&, llvm::MutableArrayRef<clang::TemplateParameterList*>) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x4668E18: clang::Sema::ActOnStartOfFunctionDef(clang::Scope*, clang::Declarator&, llvm::MutableArrayRef<clang::TemplateParameterList*>, clang::SkipBodyInfo*, clang::Sema::FnBodyKind) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x434257F: clang::Parser::ParseFunctionDefinition(clang::ParsingDeclarator&, clang::Parser::ParsedTemplateInfo const&, clang::LateParsedAttrList*) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x4367B95: clang::Parser::ParseDeclGroup(clang::ParsingDeclSpec&, clang::DeclaratorContext, clang::ParsedAttributes&, clang::Parser::ParsedTemplateInfo&, clang::SourceLocation*, clang::Parser::ForRangeInit*) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x442409B: clang::Parser::ParseDeclarationAfterTemplate(clang::DeclaratorContext, clang::Parser::ParsedTemplateInfo&, clang::ParsingDeclRAIIObject&, clang::SourceLocation&, clang::ParsedAttributes&, clang::AccessSpecifier) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x4423045: clang::Parser::ParseTemplateDeclarationOrSpecialization(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::AccessSpecifier) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x442298A: clang::Parser::ParseDeclarationStartingWithTemplate(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x43659D6: clang::Parser::ParseDeclaration(clang::DeclaratorContext, clang::SourceLocation&, clang::ParsedAttributes&, clang::ParsedAttributes&, clang::SourceLocation*) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x433FA3F: clang::Parser::ParseExternalDeclaration(clang::ParsedAttributes&, clang::ParsedAttributes&, clang::ParsingDeclSpec*) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x433E402: clang::Parser::ParseTopLevelDecl(clang::OpaquePtr<clang::DeclGroupRef>&, clang::Sema::ModuleImportState&) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x43315AD: clang::ParseAST(clang::Sema&, bool, bool) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+--
+==1221352== 
+==1221352== Invalid read of size 8
+==1221352==    at 0x464238B: clang::Sema::GetNameFromUnqualifiedId(clang::UnqualifiedId const&) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x4644B05: clang::Sema::ActOnFunctionDeclarator(clang::Scope*, clang::Declarator&, clang::DeclContext*, clang::TypeSourceInfo*, clang::LookupResult&, llvm::MutableArrayRef<clang::TemplateParameterList*>, bool&) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+==1221352==    by 0x4643223: clang::Sema::HandleDeclarator(clang::Scope*, clang::Declarator&, llvm::MutableArrayRef<clang::TemplateParameterList*>) (in /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23)
+## valgrind: Invalid read in Sema::GetNameFromUnqualifiedId reading freed TemplateIdAnnotation
+## freed at: Parser::DestroyTemplateIds <- ParseStatementOrDeclaration <- ParseCompoundStatementBody <- ParseLambdaExpressionAfterIntroducer
