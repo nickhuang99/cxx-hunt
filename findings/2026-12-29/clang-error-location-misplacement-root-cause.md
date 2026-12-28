@@ -84,3 +84,18 @@ template<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}
 | 直接查「显式函数模板特化实参含 lambda」的 issue | 未查到 | 我们的最小复现（`template<> void f<decltype([]{return 0;})>(decltype([]{return 0;}) t){}` + `#include <iostream>`）在 GitHub 搜索中无对应条目；#230513 覆盖的是 NTTP 默认实参一类、#221102 是 statement expression 一类，我们的是**模板实参里的 lambda** 这一类（同根因不同触发面） |
 
 结论：这是**已知根因（TemplateIdAnnotation 提前销毁）的新触发面**。是否提新 issue/给 #221102 或 #230513 补评论，等 nick 定（且须带 5W1H 过审 + 不代署名）。
+
+## 4. 决定性检查：#230513 的修复是否已在我的 23.1.7 源码树里？（2026-12-29，实测）
+
+**结论：不在。** 我的 23.1.7 源码树不含 #230513（`Delay template-id destruction in NTTP default arguments`）的修复。
+- #230513 = merge_commit `53191d4a39ea`，日期 2026-10-10T02:40:18Z，改动 3 文件：`clang/docs/ReleaseNotes.md`(+4)、`clang/lib/Parse/ParseTemplate.cpp`(+5)、`clang/test/Parser/cxx2a-constrained-template-param.cpp`(+26)。核心是在 `Parser::ParseNonTypeTemplateParameter()` 的默认实参解析处加：
+  `std::optional<DelayTemplateIdDestructionRAII> DontDestructTemplateIds; … DontDestructTemplateIds.emplace(*this, /*DelayTemplateIdDestruction=*/true);`
+- 我的树 `llvm-project-23.1.7.src/clang/lib/Parse/ParseTemplate.cpp`：
+  · 行 659 的 `DontDestructTemplateIds` 在 **`Parser::ParseTypeParameter()`**（行 596 起，类型参数 `template<class T = ...>`）里 —— 那是 2024 年 PR #89494 就有的旧改，**不是** #230513；
+  · 行 824 起的 **`Parser::ParseNonTypeTemplateParameter()`** 内 grep `DelayTemplateId|DontDestruct` 零命中（只有 `TemplateParameterDepthRAII`）；#230513 的补丁不在。
+  · `DelayTemplateIdDestructionRAII` 机制本身在（`include/clang/Parse/Parser.h:7965`，`bool DelayTemplateIdDestruction` 在 Parser.h:7945），用在 `ParseTypeParameter`（ParseTemplate.cpp:659）与 `ParseDecl.cpp:7762`，未用在 NTTP。
+- GitHub API `compare/53191d4a39ea...release/23.x` → status=diverged, ahead=537, behind=13533 → **53191d4a39ea 不在 release/23.x 里**（23.1.7 从该分支出，故未含此 backport）。
+- 由此可判：
+  1) 我们的触发面（显式函数模板特化实参含 lambda，`template<> void f<decltype([]{return 0;})>...`）本来就不是 #230513 那一条（那是 NTTP `C auto V = []{...}` 默认实参）；
+  2) 且我的 23.1.7 是 **#230513 修复之前** 的代码状态 → 与「已修复还出错」无关；与 #221102 / #77698 同族（`MaybeDestroyTemplateIds()` 在语句末尾销毁仍被后续 Sema 使用的 template-id annotation 的 use-after-free），而且 #221102 也仍 open（2026-09-04 提，作者提案修法与 cor3ntin 意见不一）。
+  3) 所以「在 23.1.7 上复现 UAF」不是「已知 bug 已修还出错」，而是「已知同族根因在 release/23.x 仍存在（#221102/#77698 未合、#230513 未 backport）」。
