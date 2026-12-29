@@ -90,3 +90,12 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 
 ## 15. worker 开始认领（07:11-07:16）
 - batch-01 01a2c409-ee3c claimed；batch-02 01a2c409-f81f claimed；batch-03 01a2c40a-0095 claimed；batch-04 01a2c40a-08a4 claimed —— 4/4 并行已认领。
+
+## 16. batch-02 验收 + #1210（2026-12-30 07:26）
+- batch-02 10 features = 9 支持 + 1 DIFF（P0061R1 __has_include 畸形形式静默接受）。
+- HP 亲自复现 3/3（ftlc=0 gcc=1 clang=1）；提交 issue **#1210**。
+- issue 台账 7 条：#1180 #1181 #1191 #1202 #1203 #1204 #1210。
+
+## 17. #1204 根因（07:27，partial patch）
+- 两层根因：① two_phase_at 在 pos_>=first_pass_end_ 时 early return（lazy 模板 body 恒满足）；② late_overload 把全局 ns 当 ADL 关联。
+- 2 文件 15 行 partial patch：min/36/40 三例修正为 #1，train 51 diffs=0；function_template-44 仍 #3（显式特化归属独立子问题）。
