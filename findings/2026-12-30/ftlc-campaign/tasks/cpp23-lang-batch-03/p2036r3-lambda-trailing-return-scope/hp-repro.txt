@@ -1,0 +1,1 @@
+HP repro 2026-12-30: min_repro.cpp ftlc=1 gcc=0 clang=0 (ftlc rejects valid init-capture in trailing return type)
