@@ -1,0 +1,21 @@
+--- /tmp/clean_parse_decls.cpp	2026-12-30 03:14:47.561838915 +0800
++++ src/front/parse_decls.cpp	2026-12-30 03:14:47.605839610 +0800
+@@ -1104,6 +1104,7 @@
+                     continue;
+                 }
+                 if (n == "decltype" && cxx() && peek(1).kind == Tok::LParen && in_pattern_) {
++                    usize dp_save = pos_;
+                     next();
+                     bool dep = false;
+                     for (usize j = pos_, e = paren_close(0) + pos_; j < e; ++j)
+@@ -1134,8 +1135,9 @@
+                     if (dep || (is(Tok::ColonColon) && peek(1).kind == Tok::Ident)) {
+                         while (is(Tok::ColonColon) && peek(1).kind == Tok::Ident) pos_ += 2;
+                         base = dep_type();
++                        continue;
+                     }
+-                    continue;
++                    pos_ = dp_save;
+                 }
+                 if (n == "decltype" && cxx() && peek(1).kind == Tok::LParen) {
+                     next();
