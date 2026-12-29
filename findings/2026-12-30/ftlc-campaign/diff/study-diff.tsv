@@ -1,0 +1,338 @@
+file	gcc_cc	clang_cc	ftlc_cc	gcc_lk	clang_lk	ftlc_lk	gcc_run	clang_run	ftlc_run	same_out	verdict	err
+/home/nick/diabloforum/study/2026-12-12/examples/alignas-min.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/abstract_class-1.cpp	0	1	0	1	0	0			0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/access-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/as_if-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/aggregate_initialization-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/alignas-1.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/adl-0.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/alignof-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/access-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/attributes-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/array-10.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/array-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/as_operator-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/ascii-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/asm-0.cpp	0	0	0	0	0	0	2	2	2	0	DIFF-RUN	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-1.cpp	0	1	1	0	0	0	0				DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-1.cpp:24:19: error: conversion from 'From' to 'To' is ambiguous  24 │     const To& r = f;            // reference-initialization: ambi
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/auto-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-2.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constant_expression-3.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/bool_literal-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/break-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/const_cast-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/class-13.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/catch-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constant_initialization-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/character_literal-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constructor-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/consteval-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constexpr-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/converting_constructor-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/copy_constructor-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constraints-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/crtp-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/cv-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/copy_initialization-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/continue-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/declarations-0.cpp	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/diabloforum/study/2026-12-12/examples/declarations-0.cpp:57:19: error: static assertion failed  57 │     static_assert(std::is_same_v<decltype(var1), decltype(var2)>);     │            
+/home/nick/diabloforum/study/2026-12-12/examples/copy_elision-4.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-8.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/default_constructor-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/constructor-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-6.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/data_members-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/default_initialization-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-13.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/decltype-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/default_comparisons-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/default_comparisons-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-11.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-0.cpp:12:7: error: expected ';' but found 'identifier'  12 │     T t; // error: the local variable T is found     │      
+/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-2.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-4.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/derived_class-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/destructor-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/dynamic_cast-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/except_spec-1.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/direct_initialization-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/eval_order-0.cpp	0	0	0	0	0	0	6	6	6	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/direct_initialization-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/explicit-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/do-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/final-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/enum-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/enum-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/except_spec-4.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/except_spec-4.cpp:30:5: error: use of undeclared identifier 'set_unexpected'  30 │     std::set_unexpected(handler);     │     ^^^  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/escape-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/explicit_cast-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-3.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/extending_std-2.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/function-20.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/floating_literal-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-17.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/function_template-17.cpp:7:9: error: 'B<A>::operator*(A&)' is declared but never defined   7 │     int operator*(R&); // #1     │         ^^^^^^^^ 
+/home/nick/diabloforum/study/2026-12-12/examples/fold-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-10.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/for-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-8.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function-35.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function-37.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-36.cpp	0	0	0	0	0	0	0	0	0	0	DIFF-RUN	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-34.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/functions-1.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/functions-1.cpp:4:14: error: use of undeclared identifier 'cout'   4 │         std::cout << isodd(arg) << ' '; // isodd called 7 times, each     │ 
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-38.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-40.cpp	0	0	0	0	0	0	0	0	0	0	DIFF-RUN	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-44.cpp	0	0	0	0	0	0	0	0	0	0	DIFF-RUN	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-4.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-4.cpp:17:62: error: expected a type  17 │ using T3 = /* the qualification-combined type of T1 and T2 */;     │                       
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-4.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-4.cpp:17:62: error: expected a type  17 │ using T3 = /* the qualification-combined type of T1 and T2 */;     │                 
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-42.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-46.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/initialization-2.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/initialization-2.cpp:4:2: error: 'a.h' file not found   4 │ #include "a.h"     │  ^^^^^^^  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/initializer_list-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/goto-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/language_linkage-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/language_linkage-0.cpp:8:9: warning: unused variable 'fd' [-Wunused-variable]   8 │     int fd = open("test.txt", 0); // calls a C function from a C+
+/home/nick/diabloforum/study/2026-12-12/examples/list_initialization-2.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/if-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/if-11.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-2.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/member_functions-2.cpp:3:16: error: 'S::n' is declared but never defined   3 │     static int n;     │                ^   4 │     void f();     �
+/home/nick/diabloforum/study/2026-12-12/examples/integer_literal-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-18.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/initializer_list-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-5.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/member_template-5.cpp:4:10: error: 'A<char>::f(int)' is declared but never defined   4 │     void f(int); // non-template member     │          ^  
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-3.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/member_functions-3.cpp:26:7: error: expression is not assignable  26 │     ca[1] = 2; // Error: the type of ca[1] is int     │       ^  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/modules-1.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/modules-1.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ import helloworld; // import declaration     │ ^^^^^^  /
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/modules-13.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/modules-13.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ import A;     │ ^^^^^^     note: 1 follow-on error supp
+/home/nick/diabloforum/study/2026-12-12/examples/modules-5.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/modules-5.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ export module A;     │ ^^^^^^     note: 1 follow-on erro
+/home/nick/diabloforum/study/2026-12-12/examples/modules-6.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/modules-6.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ module;     │ ^^^^^^  /home/nick/diabloforum/study/2026-
+/home/nick/diabloforum/study/2026-12-12/examples/move_assignment-1.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/main_function-0.cpp	0	0	0	0	0	0	1	1	1	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-20.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/move_operator-1.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/list_initialization-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-10.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/nested_classes-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/modules-4.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/modules-4.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ export module A;     │ ^^^^^^     note: 5 follow-on erro
+/home/nick/diabloforum/study/2026-12-12/examples/nested_types-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept_spec-5.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace-13.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept_spec-7.cpp	0	0	0	0	0	0	134	134	134	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/move_assignment-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/move_constructor-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/move_operator-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace_alias-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/nullptr-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/object-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/object-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/objects-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/objects-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_alternative-0.cpp	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/diabloforum/study/2026-12-12/examples/operator_alternative-0.cpp:21:9: error: use of undeclared identifier 'cout'  21 │         std::cout << "Hello " << name     │         ^^^  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-15.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-12.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-8.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-8.cpp:3:11: error: invalid operands 'char*' and 'int' to binary 'operator>'   3 │     if (p > 0) { /*...*/ } // Error with N3624,
+/home/nick/diabloforum/study/2026-12-12/examples/operator_assignment-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-8.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-3.cpp	0	1	0	1	0	0			0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-7.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_incdec-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_logical-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operators-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/overloaded_address-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-7.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-7.cpp:24:10: error: use of undeclared identifier 'cout'  24 │     std::cout << x.s << '\n'; // prints 2     │          ^^^^ 
+/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-8.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-8.cpp:14:10: error: 'A<char,2>::f()' is declared but never defined  14 │     void f();     │          ^     help: did you me
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-9.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-11.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-12.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-12.cpp:7:10: error: use of undeclared identifier 'cout'   7 │     std::cout << c.*p << '\n';   // prints 7     │          ^^^^ 'std::cout' 
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-13.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-13.cpp:10:10: error: use of undeclared identifier 'cout'  10 │     std::cout << d.*dp << ' ' << d.*bp << '\n'; // prints 1 1     │         
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-14.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-14.cpp:11:10: error: use of undeclared identifier 'cout'  11 │     std::cout << d.*bp << '\n'; // okay: prints 7     │          ^^^^ 'std::
+/home/nick/diabloforum/study/2026-12-12/examples/operators-17.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-15.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-15.cpp:14:10: error: use of undeclared identifier 'cout'  14 │     std::cout << a.*(a.*p1) << '\n'; // prints 1     │          ^^^^ 'std::c
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-16.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-16.cpp:3:26: error: use of undeclared identifier 'cout'   3 │     void f(int n) { std::cout << n << '\n'; }     │                          
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-17.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-17.cpp:3:26: error: use of undeclared identifier 'cout'   3 │     void f(int n) { std::cout << n << '\n'; }     │                          
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-18.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-18.cpp:4:26: error: use of undeclared identifier 'cout'   4 │     void f(int n) { std::cout << n << '\n'; }     │                          
+/home/nick/diabloforum/study/2026-12-12/examples/operators-19.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-9.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/pointer-9.cpp:3:10: error: use of undeclared identifier 'cout'   3 │     std::cout << n << '\n';     │          ^^^^ 'std::cout' is declared in <io
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-1.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-1.cpp:10:7: error: expected ';' but found 'identifier'  10 │     A b;       // Error: unqualified lookup of A finds the variable A  
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-3.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-3.cpp:5:12: error: 'p' is declared but never defined   5 │ extern int *p, *q;     │            ^     note: used in 'main()'  11 �
+/home/nick/diabloforum/study/2026-12-12/examples/override-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-5.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-5.cpp:1:25: error: 'B::foo()' is declared but never defined   1 │ struct B { virtual void foo(); };     │                         
+/home/nick/diabloforum/study/2026-12-12/examples/parameter_pack-21.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/operators-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pimpl-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/pimpl-2.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-0.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-9.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/reference-9.cpp:4:12: error: use of undeclared identifier 'g'   4 │     return g(std::forward<T>(x)); // and so can be forwarded     │            ^
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-19.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/range-for-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/sfinae-3.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/sfinae-3.cpp:31:5: error: no matching function for call to 'f<A>(int)'  31 │     f<A>(0); // A does not contain a member Y     │     ^     note: th
+/home/nick/diabloforum/study/2026-12-12/examples/reference-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/statements-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/statements-0.cpp:5:10: error: use of undeclared identifier 'cout'   5 │     std::cout << "n = " << n << '\n'; // expression statement     │        
+/home/nick/diabloforum/study/2026-12-12/examples/statements-3.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/statements-3.cpp:4:23: error: variable has incomplete type 'std::ofstream'   4 │         std::ofstream f("test.txt"); // declaration statement     �
+/home/nick/diabloforum/study/2026-12-12/examples/reference_initialization-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/reinterpret_cast-3.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/return-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/rule_of_three-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/sfinae-9.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-8.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/sizeof-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/static_assert-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/static_assert-0.cpp:22:19: error: static assertion failed: Data structure requires default-constructible elements  22 │     static_assert(std::is_def
+/home/nick/diabloforum/study/2026-12-12/examples/sizeof...-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-36.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-38.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-38.cpp:8:1: error: 'f<A>(int, A&)' is declared but never defined   8 │ void f(int, T);                // #2     │ ^^^^ 
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-8.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-8.cpp:10:9: warning: unused variable 'n1' [-Wunused-variable]  10 │     int n1 = f(i); // argument is lvalue: calls f<int
+/home/nick/diabloforum/study/2026-12-12/examples/template_parameters-20.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/static_cast-3.cpp	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/diabloforum/study/2026-12-12/examples/static_cast-3.cpp:41:56: error: cannot convert 'int' to 'std::vector<int>'  41 │     std::vector<int> v = static_cast<std::vector<int>>(10);     │ 
+/home/nick/diabloforum/study/2026-12-12/examples/string_literal-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/template_specialization-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/throw-2.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/throw-2.cpp:10:14: error: use of undeclared identifier 'cout'  10 │         std::cout << f(1e10) << '\n';     │              ^^^^ 'std::cout' is de
+/home/nick/diabloforum/study/2026-12-12/examples/storage_duration-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/tu_local-1.cpp	1	1	1	0	0	0					ftlc-unsupported	/home/nick/diabloforum/study/2026-12-12/examples/tu_local-1.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ import Foo;     │ ^^^^^^  /home/nick/diabloforum/study/
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/switch-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-9.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/template_parameters-31.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/throw-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/type_alias-4.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/typeid-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/ub-7.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/union-5.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/try_catch-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/transactional_memory-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/transactional_memory-0.cpp:8:5: error: use of undeclared identifier 'synchronized'   8 │     synchronized { // begin synchronized block     │     ^
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-0.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/user_literal-0.cpp:10:5: error: no matching function for call to 'operator""_w(const char[4], unsigned long)'  10 │     "two"_w;  // error: no applic
+/home/nick/diabloforum/study/2026-12-12/examples/ub-13.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-1.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/user_literal-1.cpp:3:5: error: unable to find string literal operator 'operator""_x'   3 │     L"A" "B" "C"_x;  // OK: same as L"ABC"_x     │     ^
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-4.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/ub-17.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-12/examples/union-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-13.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-13.cpp:13:45: error: use of undeclared identifier 'cout'  13 │                          [] (float f) {std::cout << std::setprecisio
+/home/nick/diabloforum/study/2026-12-12/examples/union-6.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/union-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/union-8.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-12.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-7.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-3.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-1.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/virtual-1.cpp:3:18: error: 'B::do_f()' is declared but never defined   3 │     virtual void do_f(); // private member     │                  ----^^
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-4.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-12/examples/virtual-4.cpp:33:12: error: no overload of 'D::f' takes 0 arguments  33 │     d_as_d.f();  // Error: lookup in D finds only f(int)     │           
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-2.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/virtual-2.cpp:1:25: error: 'A::f()' is declared but never defined   1 │ struct A { virtual void f(); };     // A::f is virtual     │               
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-8.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-12/examples/virtual-8.cpp:39:6: warning: unused variable 'p' [-Wunused-variable]  39 │     B* p = br.vf4(); // calls Derived::vf4() and converts the result to B*
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-9.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-13/examples/case-121267.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-1.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-13/examples/case-123030.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-13/examples/case-128317.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-13/examples/case-123305.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-13/examples/case-128321.cpp	1	1	1	0	0	0					agree	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-13/examples/case-128323.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-13/examples/case-122738.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-14/examples/case-116967.cpp	0	1	1	1	0	0					DIFF-ALL	ftlc: error: no definition of 'main'  1 error 
+/home/nick/diabloforum/study/2026-12-14/examples/case-119247.cpp	0	1	1	1	0	0					DIFF-ALL	/home/nick/diabloforum/study/2026-12-14/examples/case-119247.cpp:5:34: error: expression is not an integer constant   5 │     using alias = array<get_type<variable>>;     │                        
+/home/nick/diabloforum/study/2026-12-14/examples/case-124600.cpp	1	0	1	0	0	0		0			DIFF-ALL	/home/nick/diabloforum/study/2026-12-14/examples/case-124600.cpp:5:19: error: variable has incomplete type 'var_fun_test<void(int), void(int) noexcept>'   5 │ int main() { auto c = var_fun_test<void
+/home/nick/diabloforum/study/2026-12-14/examples/case-129335.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/value_initialization-1.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/while-2.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-12/examples/zero_initialization-0.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex01_atomic_fetch_xor.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex02_atomic_notify_all.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex04_atomic_flag_notify_all.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex03_atomic_notify_one.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex05_day_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-26/examples/ex06_weekday_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-26/examples/ex08_ranges_less.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex07_month_weekday_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-26/examples/ex10_bit_and_void.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex09_ranges_greater.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex11_reference_wrapper.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-26/examples/ex12_copyable_function.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-27/examples/ex13_weekday_indexed_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex15_month_weekday_last_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex14_month_day_last_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex16_year_month_day_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex17_year_month_day_last_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex18_year_month_weekday_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex19_year_month_day_operator_ltlt.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex23_hh_mm_ss_duration.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-27/examples/ex20_weekday_last_operator_ltlt.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex24_clock_cast.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex21_month_weekday_last_operator_ltlt.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex22_year_month_weekday_operator_ltlt.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-27/examples/ex27_atomic_fetch_max.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-28/examples/ex28_named_comparison_functions.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-27/examples/ex25_month_day_last_operator_ltlt.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-28/examples/ex30_iter_swap.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-28/examples/ex29_partial_ordering.cpp	0	0	0	0	0	0	0	0	0	0	agree	
+/home/nick/diabloforum/study/2026-12-28/examples/ex31_lcg_engine.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-27/examples/ex26_zoned_time_formatter.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-28/examples/ex32_weak_order.cpp	0	1	0	0	0	0	0		0		DIFF-ALL	
+/home/nick/diabloforum/study/2026-12-28/examples/ex33_partial_order.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-28/examples/ex35_mersenne_twister.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f01_closure_array_param.C	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f01_closure_array_param.C:1:48: error: creating array of 'void'   1 │ template<class T> void f(decltype([]{}) (*s)[4]) {}     │          
+/home/nick/diabloforum/study/2026-12-28/examples/ex34_common_comparison_category.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f02_closure_array_param2.C	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f02_closure_array_param2.C:1:57: error: creating array of 'void'   1 │ template<class T> void f(decltype([]{}) (*s)[sizeof(T)] = nullptr) {
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f03_closure_array_plain.C	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f03_closure_array_plain.C:1:45: error: creating array of 'void'   1 │ template<class T> void f(decltype([]{}) s[4]) {}     │             
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f07_fe_ol_def.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f04_alias_ok.C	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f09_undeclared_default.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f08_const_param_overload.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/h01_undeclared_in_body.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/f10_template_id.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/h03_undeclared_in_static_assert.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/h04_const_decltype_auto2.C	1	1	0	0	0	0			1		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/k04_unused_tpl_parse.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/k05_syntax_err_template.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/lam3.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/lam4.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/lam5.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/p04_tpl_closure_array_inst_only.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/p02_tpl_closure_array_call.C	0	0	1	0	0	0	0	0			DIFF-COMPILE	/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/p02_tpl_closure_array_call.C:1:48: error: creating array of 'void'   1 │ template<class T> void f(decltype([]{}) (*s)[4]) {}     │       
+/home/nick/diabloforum/study/2026-12-28/examples/ex37_weak_ordering.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/p06_alias_closure_array.C	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/r03_unused_tpl_redeclare.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/r05_unused_tpl_this.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/r04_unused_tpl_bad_syntax.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/r06_unused_tpl_break.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/s01_garbage_tpl_body.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-gcc-bugs/s03_undeclared_call_tpl.C	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp	1	1	1	0	0	0					agree	/home/nick/diabloforum/study/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp:15:26: error: no member function named 'fetch_min' in 'std::atomic_ref<int>'  15 │     const int prev = ref.fetch_min(4
+/home/nick/diabloforum/study/2026-12-28/examples/ex39_atomic_ref_fetch_max.cpp	1	1	0	0	0	0			0		DIFF-COMPILE	
+/home/nick/diabloforum/study/2026-12-28/examples/ex36_shuffle_order_engine.cpp	0	0	0	0	0	0	0	0	0	1	agree	
+/home/nick/diabloforum/study/2026-12-28/examples/three_way_comparable.cpp	0	0	0	0	0	0	0	0	0	1	agree	

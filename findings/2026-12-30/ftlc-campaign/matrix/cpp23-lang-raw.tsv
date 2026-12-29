@@ -1,0 +1,45 @@
+feature	papers	gcc	clang	msvc
+Literal suffix for (signed) size_t (FTM)*	P0330R8	11	13	19.43*
+Make () more optional for lambdas	P1102R2	11	13	
+if consteval (FTM)*	P1938R3	12	14	
+Removing Garbage Collection Support	P2186R2	12	N/A	19.30*
+Narrowing contextual conversions in static_assert and constexpr if	P1401R5	9	13 (partial)*14	
+Trimming whitespaces before line splicing	P2223R2	Yes	Yes	
+Make declaration order layout mandated	P1847R4	Yes	Yes	Yes
+Removing mixed wide string literal concatenation	P2201R1	Yes	Yes	Yes
+Explicit object member functions (deducing this) (FTM)*	P0847R7	14	1819*	19.32*(partial)*
+auto(x) and auto{x} (FTM)*	P0849R8	12	15	
+#elifdef and #elifndef	P2334R1	12	13	19.40*
+Non-literal variables (and labels and gotos) in constexpr functions (FTM)*	P2242R3	12	15	
+Consistent character literal encoding	P2316R2	Yes	Yes	19.30*
+Character sets and encodings	P2314R4	10	Yes	
+Extend init-statement (of for loop) to allow alias-declaration	P2360R0	12	14	
+Multidimensional subscript operator (FTM)*	P2128R6	12	15	
+Attributes on lambdas	P2173R1	9	13	
+#warning	P2437R1	Yes*	Yes	
+Remove non-encodable wide character literals and multicharacter wide character literals	P2362R3	13	14	
+Labels at the end of compound statements	P2324R2	13	16	
+Delimited escape sequences	P2290R3	13	15	
+Named universal character escapes (FTM)*	P2071R2	13	15	
+Relaxing some constexpr restrictions (FTM)*	P2448R2	13	17 (partial)19	
+Simpler implicit move (FTM)*	P2266R3	13	13	
+static operator() (FTM)*	P1169R4	13	16	
+Requirements for optional extended floating-point types	P1467R9	13		N/A
+Class template argument deduction from inherited constructors	P2582R1	14		
+Attribute [[assume]]	P1774R8	13	19	
+Support for UTF-8 as a portable source file encoding	P2295R6	13*	15*	19.0 (Update 2)**
+static operator[] (FTM)*	P2589R1	13	16	
+Permitting static constexpr variables in constexpr functions (FTM)*	P2647R1	13	16	
+Extending the lifetime of temporaries in range-based for loop initializer (FTM)*	P2644R1P2718R0CWG2659	15	19	
+DR11: Change scope of lambda trailing-return-type	P2036R3P2579R0		17	
+DR20: Meaningful exports	P2615R1	15	17 (partial)	
+DR20: consteval needs to propagate up (FTM)*	P2564R3	14	17	
+DR98: C++ Identifier Syntax using Unicode Standard Annex 31	P1949R7	12	14	
+DR11: Allow duplicate attributes	P2156R1	11	13	
+DR20: Adjusting the value of feature-test macro __cpp_concepts	P2493R0	12		19.32*
+DR98: Relax requirements on wchar_t to match existing practices	P2460R2	Yes	Yes	
+DR11: Using unknown pointers and references in constant expressions	P2280R4	14	20*	
+DR20: The Equality Operator You Are Looking For	P2468R2	13	16	
+DR20: char8_t Compatibility and Portability Fix (FTM)*	P2513R4	13	16	19.34*
+DR98/11: Clarify reporting of diagnostic directives and allow static_assert of non-value-dependent expressions in a template context	CWG2518	13	17	16.0*(partial)*19.40*
+C++23 feature	Paper(s)	GCC	Clang	MSVC
