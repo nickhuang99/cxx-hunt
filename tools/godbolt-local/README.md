@@ -34,6 +34,8 @@
 四个官方 LLVM 二进制目录（`install/clang-{20,21,22,23}-bin/`，共 46G）已**删除**。
 
 - gcc 11.4.0（system）/ 14.4.0 / 15.3.0 / 16.2.0（source build）
+- **ftlc 0.5.5（2026-12-30 加）**：`/mnt/sda2/clangdev/ftlc/bin/ftlc`，label `ftlc 0.5.5 (x64-linux, 2026-12-30)`。ftlc 走自己的参数路径（不加 gcc-11 的 -isystem/-L/-lstdc++，因其自带 prelude/runtime 且静态链接）；`-std=c++20/23/26` 都可（ftlc 内部 C++ 一律 C++23，-std=c++26 才开 C++26 特性）；mode=compile 时加 `-fsyntax-only`，mode=run 时先编译到 /work/a.out 再在只读沙箱里跑。实测：/run ftlc cout<<42 mode=run → compile_rc 0/run_rc 0/stdout "42"/74ms；#1180 复现用例 → compile_rc 1 `creating array of 'void'`。
+- 下拉共 14 个编译器（13 个 gcc/clang + ftlc）。
 - clang 13.0.1（source build, assertions ON）— 唯一 13 版构建（`build/clang-13.0.1-asserts`）
 - clang 14.0.6 / 15.0.7 / 16.0.6 / 17.0.6（source build）
 - clang 20.1.8 / 21.1.8 / 22.1.8（source build, assertions ON，`/mnt/sda2/clangdev/build/...`）

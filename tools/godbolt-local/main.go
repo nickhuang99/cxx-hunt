@@ -65,6 +65,7 @@ var compilers = []Compiler{
 	{Ver: "21.1.8", Path: "/mnt/sda2/clangdev/build/clang-21.1.8-full/bin/clang++", Kind: "clang", Label: "clang 21.1.8 (source build, assertions ON)"},
 	{Ver: "22.1.8", Path: "/mnt/sda2/clangdev/build/clang-22.1.8/bin/clang++", Kind: "clang", Label: "clang 22.1.8 (source build, assertions ON)"},
 	{Ver: "23.1.7", Path: "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23", Kind: "clang", Label: "clang 23.1.7 (source build, assertions ON, pristine)"},
+	{Ver: "0.5.5", Path: "/mnt/sda2/clangdev/ftlc/bin/ftlc", Kind: "ftlc", Label: "ftlc 0.5.5 (x64-linux, 2026-12-30)"},
 }
 
 // ── run request/response ─────────────────────────────────────────────────
@@ -226,10 +227,20 @@ func handleRun(w http.ResponseWriter, r *http.Request) {
 	}
 
 	start := time.Now()
-	args := append([]string{"-std=" + req.Std}, baseArgs()...)
+	var args []string
+	if c.Kind == "ftlc" {
+		// ftlc: C++ is always C++23; -std= accepted; its own headers/runtime.
+		args = []string{"-std=" + req.Std}
+	} else {
+		args = append([]string{"-std=" + req.Std}, baseArgs()...)
+	}
 	args = append(args, srcIn, "-o", binIn)
 	if req.Mode == "compile" {
-		args = append(args, "-fsyntax-only")
+		if c.Kind == "ftlc" {
+			args = append(args, "-fsyntax-only")
+		} else {
+			args = append(args, "-fsyntax-only")
+		}
 	}
 	if strings.TrimSpace(req.Extra) != "" {
 		// Public-facing safety: only a fixed allow-list of harmless flags.
