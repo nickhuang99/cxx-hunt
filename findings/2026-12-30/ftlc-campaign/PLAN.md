@@ -72,3 +72,14 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 - 新增 issue 素材：`bugs/01-digraph-include`、`bugs/02-static-cast-vector`、`bugs/03-two-phase-lookup`（各含 min.cpp + issue.md）。
 - bootstrap 实测：`bugs/00-gcc14-ice`（gcc 14.4.0 ICE 记录）。
 - PF: `tools/ftlc-ci.sh`（CI draft）、`SANDBOX.md`（沙盒标准文档）、`tools/create_issue.py`（GitHub issue 提交脚本）。
+
+## 12. CI 第一次真实 build（2026-12-30 23:10Z / 07:10 CST）
+- `tools/ftlc-ci.sh build 04df8fc49ed89a7cdd3d308a9ba25953f9fbec10` → 582s，rc=0。
+- 产物 `/mnt/sda2/clangdev/ftlc/versions/04df8fc49ed8/ftlc`（27,958,944 B，0.5.5 x64-linux）；`current -> versions/04df8fc49ed8`；`builds.tsv` 已 기록。
+- sha256 与官方 0.5.5（2d10f303…）不同是正常：官方带 rtmemo 预编译缓存，我们 stage1 无 rtmemo。功能同版。
+- stage0=gcc 16.2.0（-O0 -static），stage1=ftlc 自举（-O3，~30s）。
+- 验证：`ftlc-ci.sh verify /tmp/dgfix.cpp` 可跑（两版本都报同样 digraph 错，证明对照有效）。
+
+## 13. #1202 根因+补丁（已发 comment 8202940920）
+- 根因：`src/driver/main.cpp` `scan_text()` 只认 `#include`，`%:include` 不进入 prelude_selection → sel.headers 缺 iostream → 库镜像没加载 → `std::cout` undeclared。
+- 补丁 0001-fix-digraph-include-prescan.patch（~12 行，放 `bugs/01-digraph-include/`）：自举 31s；用例 rc 1→0 运行输出 1；`%:include <map>` 也通；51 个 train 程序 old/new rc 全同（diffs=0）。

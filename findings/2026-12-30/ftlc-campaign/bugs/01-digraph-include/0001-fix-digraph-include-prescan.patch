@@ -1,0 +1,25 @@
+--- /tmp/rysana-os-ftlc-04df8fc/src/driver/main.cpp	2026-12-29 22:00:33.000000000 +0800
++++ ftlc-patch1202/src/driver/main.cpp	2026-12-30 07:09:23.303093312 +0800
+@@ -1415,15 +1415,18 @@
+     auto scan = [&](usize from, usize to, Part& r) {
+         if (plugins) r.spelled.resize(nc);
+         for (const char* q = b + from;
+-             (q = plugins ? Ftl::find_byte(q, b + to, '#', ':', '`') : Ftl::find_byte(q, b + to, '#')) < b + to; ++q) {
+-            if (*q == '#') {
+-                const char* d = q + 1;
++             (q = plugins ? min(Ftl::find_byte(q, b + to, '#', ':', '`'), Ftl::find_byte(q, b + to, '%'))
++                          : Ftl::find_byte(q, b + to, '#', '%', '`')) < b + to; ++q) {
++            bool dg = *q == '%' && q + 1 < b + to && q[1] == ':';
++            if (*q == '#' || (dg && usize(b + to - q) >= 9 && std::memcmp(q + 2, "include", 7) == 0)) {
++                const char* d = q + 1 + (dg ? 1 : 0);
+                 while (d < e && (*d == ' ' || *d == '\t')) ++d;
+                 if (usize(e - d) >= 7 && std::memcmp(d, "include", 7) == 0)
+                     r.includes.push_back(usize(d - 1 - b));
+-                else if (StringView(q, usize(e - q)).starts_with("#pragma GCC ")) r.pragmas.push_back(usize(q - b));
++                else if (*q == '#' && StringView(q, usize(e - q)).starts_with("#pragma GCC ")) r.pragmas.push_back(usize(q - b));
+                 continue;
+             }
++            if (dg) continue;
+             bool tick = *q == '`';
+             if (!tick && (q + 1 == e || q[1] != ':')) continue;
+             const char* end = q;
