@@ -99,3 +99,8 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 ## 17. #1204 根因（07:27，partial patch）
 - 两层根因：① two_phase_at 在 pos_>=first_pass_end_ 时 early return（lazy 模板 body 恒满足）；② late_overload 把全局 ns 当 ADL 关联。
 - 2 文件 15 行 partial patch：min/36/40 三例修正为 #1，train 51 diffs=0；function_template-44 仍 #3（显式特化归属独立子问题）。
+
+## 18. C++23 语言 4 batch 入队（07:28）
+- 01a2c421-b1c0 / 01a2c421-bb13 / 01a2c421-cc75 / 01a2c421-d6d3（43 features，independent，pending）。
+- 队列：pending 4（C++23）+ in_progress 3（C++17 01/03/04）+ completed 1（C++17 02）。
+- next：C++23 lib 104 条、C++17 lib 56 条、C++11。
