@@ -1,0 +1,19 @@
+case	compiler	compile_ms	run_ms_range	output
+rb1_loop.c	gcc16	287	450-460	19.6910435919
+rb1_loop.c	clang23	61	-	COMPILE_FAIL(c-as-c++ wrong std; needs -x c)
+rb1_loop.c	ftlc	30	450-480	19.6910435919
+rb2_sort.cpp	gcc16	3343	310-330	2210266735033179332
+rb2_sort.cpp	clang23	2528	270-280	2210266735033179332
+rb2_sort.cpp	ftlc	52	80-200	2210266735033179332
+rb3_string.cpp	gcc16	2187	10	1599895 50000
+rb3_string.cpp	clang23	1573	20	1599895 50000
+rb3_string.cpp	ftlc	110	10	1599895 50000
+rb4_math.cpp	gcc16	1131	2210-2330	109544507973.788696
+rb4_math.cpp	clang23	1207	2150-2240	109544507973.788696
+rb4_math.cpp	ftlc	39	1810-1890	109544507973.788696
+rb5_matmul.cpp	gcc16	1244	50	4788.0
+rb5_matmul.cpp	clang23	1225	40-50	4788.0
+rb5_matmul.cpp	ftlc	64	40	4788.0
+rb6_format.cpp	gcc16	15089	110	0
+rb6_format.cpp	clang23	503	-	COMPILE_FAIL(no <format> in libstdc++-11)
+rb6_format.cpp	ftlc	119	10-20	15
