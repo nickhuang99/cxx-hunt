@@ -1,0 +1,9 @@
+Structured Bindings (FTM)*	P0217R3	7	4	19.11*
+Ignore unknown attributes	P0283R2	Yes	3.9	19.11*
+constexpr if statements (FTM)*	P0292R2	7	3.9	19.11*
+Init-statements for if and switch	P0305R1	7	3.9	19.11*
+Inline variables (FTM)*	P0386R2	7	3.9	19.12*
+Removing dynamic exception specifications	P0003R5	7	4	19.10*
+Pack expansions in using-declarations (FTM)*	P0195R2	7	4	19.14*
+DR98: Matching of template template-arguments excludes compatible templates (FTM)*	P0522R0	7	4	19.12*
+Class template argument deduction (FTM)*	P0091R3	7	5	19.14*

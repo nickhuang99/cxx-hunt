@@ -50,16 +50,19 @@ cmd_build() {
     mv "$sdir.tmp" "$sdir"
   fi
 
-  # stage0 from gcc (docs/build.md: g++ -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0)
+  # gen must be populated BEFORE stage0: unity.cpp includes build/gen/ftlc_src_digest.h and
+  # build/gen/libimage_embed.cpp. Order (docs/build.md + measured 2026-12-30):
+  #   mkembed -> gen (digest + embedded library) -> mkimage -> libimage bins -> stage0 -> stage1
   ( set -e
     cd "$sdir"
     mkdir -p build/gen
-    env LD_LIBRARY_PATH=$RUNLIB "$BOOT_GCC" -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0
-    # mkembed + mkimage + libimage (use installed ftlc, fast)
+    # mkembed/mkimage are built by the already-installed ftlc (works without gen);
+    # the full compiler needs build/gen first.
     "$BOOT_FTLC" -std=c++23 -O3 src/tools/mkembed.cpp -o build/mkembed
     build/mkembed src build/gen
     "$BOOT_FTLC" -std=c++23 -O3 -Isrc -Ibuild/gen src/tools/mkimage.cpp -o build/mkimage
     build/mkimage build/gen/libimage.bin build/gen/libimage_embed.cpp
+    env LD_LIBRARY_PATH=$RUNLIB "$BOOT_GCC" -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0
     build/stage0 -std=c++23 -O3 -Wall -Wextra -Wno-unused-parameter -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage1
   ) || { echo "build failed for $s12"; return 1; }
 

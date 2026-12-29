@@ -1,0 +1,10 @@
+[[fallthrough]] attribute	P0188R1	7	3.9	19.10*
+[[nodiscard]] attribute	P0189R1	7	3.9	19.11*
+[[maybe_unused]] attribute	P0212R1	7	3.9	19.11*
+Hexadecimal floating-point literals (FTM)*	P0245R1	3.0	Yes	19.11*
+Using attribute namespaces without repetition	P0028R4	7	3.9	19.11*
+Dynamic memory allocation for over-aligned data (FTM)*	P0035R4	7	4	19.12*
+Non-type template parameters with auto type (FTM)*	P0127R2	7	4	19.14*
+Guaranteed copy elision (FTM)*	P0135R1	7	4	19.13*
+Replacement of class objects containing reference members	P0137R1	7	6	19.14*
+Stricter expression evaluation order	P0145R3	7	4	19.14*

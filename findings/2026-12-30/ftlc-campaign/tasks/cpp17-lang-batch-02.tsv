@@ -1,0 +1,10 @@
+Remove deprecated operator++(bool)	P0002R1	7	3.8	19.11*
+Make exception specifications part of the type system (FTM)*	P0012R1	7	4	19.12*
+__has_include in preprocessor conditionals	P0061R1	5	Yes	19.11*
+DR11: New specification for inheriting constructors (DR1941 et al) (FTM)*	P0136R1	7	3.9	19.14 (partial)*
+Aggregate classes with base classes (FTM)*	P0017R1	7	3.9	19.14*
+Fold Expressions (FTM)*	N4295	6	3.6	19.12*
+Lambda capture of *this (FTM)*	P0018R3	7	3.9	19.11*
+Direct-list-initialization of enumerations	P0138R2	7	3.9	19.11*
+constexpr lambda expressions (FTM)*	P0170R1	7	5	19.11*
+Differing begin and end types in range-based for (FTM)*	P0184R0	6	3.9	19.10*

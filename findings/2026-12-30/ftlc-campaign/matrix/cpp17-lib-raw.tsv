@@ -1,0 +1,57 @@
+feature	papers	libstdc++	libc++	msvc
+std::void_t (FTM)*	N3911	6.1	3.6	19.0 (2015)*
+std::uncaught_exceptions() (FTM)*	N4259	6.1	3.7	19.0 (2015)*
+std::size(), std::empty() and std::data() (FTM)*	N4280	6	3.6	19.0 (2015)*
+std::allocator_traits::is_always_equal, noexcept cleanups (FTM)*	N4258	6.1	3.7	19.0 (2015)*
+std::invoke (FTM)*	N4169	6.1	3.7	19.0 (2015)*
+std::map::try_emplace, std::map::insert_or_assign (FTM)*	N4279	6.1	3.7	19.0 (2015)*
+std::unordered_map::try_emplace, std::unordered_map::insert_or_assign (FTM)*	N4279	6.1	3.7	19.0 (2015)*
+Improving std::pair and std::tuple	N4387	6.1	4	19.0 (Update 2)*
+std::bool_constant (FTM)*	N4389	6.1	3.7	19.0 (2015)*
+std::shared_mutex (untimed) (FTM)*	N4508	6	3.7	19.0 (Update 2)*
+Minimal incomplete type support for std::forward_list, std::list, and std::vector (FTM)*	N4510	3.0	3.6	18.0*
+Type traits variable templates (FTM)*	P0006R0	7.1	3.8	19.0 (Update 2)*
+Logical operator type traits (FTM)*	P0013R1	6.1	3.8	19.0 (Update 2)*
+std::as_const (FTM)*	P0007R1	7.1	3.8	19.0 (Update 2)*
+Rounding functions for std::chrono::duration and std::chrono::time_point (FTM)*	P0092R1	7.1	3.8	19.0 (Update 2)*
+Transparent std::owner_less (std::owner_less<void>) (FTM)*	P0074R0	7.1	3.8	19.0 (Update 2)*
+std::not_fn (FTM)*	P0005R4P0358R1	7.1	3.9	19.12*
+Parallel algorithms and execution policies (FTM)* (FTM)*	P0024R2	9*	17(partial)*	19.14*
+std::clamp() (FTM)*	P0025R1	7	3.9	19.0 (Update 3)*
+(nothrow-)swappable traits (FTM)*	P0185R1	7.1*	3.9	19.0 (Update 3)*
+Polymorphic memory resources (FTM)*	P0220R1	9.1	16	19.13*
+std::apply (FTM)*	P0220R1	7.1	16	19.13*
+Searchers (FTM)*	P0220R1	7.1	16	19.13*
+std::sample (FTM)*	P0220R1	7.1	16	19.13*
+Mathematical special functions (FTM)*	P0226R1	7		19.14*
+constexpr std::addressof (FTM)*	LWG2296	7.1	Yes	
+constexpr for std::reverse_iterator, std::move_iterator, std::array and range access (FTM)*	P0031R0	7.1	4	19.11*
+constexpr std::atomic<T>::is_always_lock_free (FTM)*	P0152R1	7.1	3.9	19.11*
+std::enable_shared_from_this::weak_from_this (FTM)*	P0033R1	7.1	3.9	19.12*
+3-argument overload of std::hypot (FTM)*	P0030R1	7.1	3.9	19.14*
+std::byte (FTM)*	P0298R3	7	5	19.11*
+std::string_view (FTM)*	N3921P0220R1P0254R2P0403R1	7.1	4	19.10*
+std::any (FTM)*	P0220R1P0032R3	7.1	4	19.10*
+std::optional (FTM)*	P0220R1	7.1	4	19.10*
+Major portion of C11 standard library	P0063R3	9.1	7	19.0 (2015)*(partial)*
+Splicing Maps and Sets (FTM)*	P0083R3	7	8	19.12*
+return type of emplace* functions of some containers changed from void to reference	P0084R2	7.1	4.0	19.11*
+std::variant (FTM)*	P0088R3	7.1	4	19.10*
+std::make_from_tuple() (FTM)*	P0209R2	7.1	3.9	19.10*
+std::has_unique_object_representations (FTM)*	P0258R2	7.1	6	19.11*
+std::gcd() and std::lcm() (FTM)*	P0295R0	7	4	19.11*
+CWG issue 1776: Replacement of class objects containing reference members (std::launder) (FTM)*	P0137R1	7.1	6	19.14*
+Extending memory management tools (FTM)*	P0040R3	7.1	4	19.11*
+shared_ptr::weak_type (FTM)*	P0163R0	7.1	3.9	19.10*
+Elementary string conversions: std::to_chars / std::from_chars (FTM)*	P0067R5	8*11	7*14*20*	19.14**19.24*
+std::shared_ptr and std::weak_ptr with array support	P0414R2	7	11	19.12*
+Constexpr for all the member functions of std::chrono::duration and std::chrono::time_point (FTM)*	P0505R0	7.1	4	19.11*
+std::shared_ptr<T[]> (FTM)*	P0497R0	7.1	11	19.12*
+constexpr std::char_traits (FTM)*	P0426R1	8.1	4	19.14*
+File system library (std::filesystem) (FTM)*	P0218R1P0219R1	8	7	19.14*
+Hardware interference size (FTM)*	P0154R1	12.1	15 (partial)*19	19.11*
+std::scoped_lock (FTM)*	P0156R2	7	5	19.11*
+std::is_aggregate (FTM)*	LWG2911	7	5	19.15*
+std::is_invocable, std::invoke_result (FTM)*	P0604R0	7.1	Yes	19.11*
+DR17: std::hash<std::filesystem::path>	LWG3657	11.4	17	19.32*
+C++17 feature	Paper(s)	GCC libstdc++	Clang libc++	MSVC STL
