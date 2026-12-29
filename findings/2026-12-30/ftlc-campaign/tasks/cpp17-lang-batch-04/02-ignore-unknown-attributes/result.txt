@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 02-ignore-unknown-attributes — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=aa95442c73b1c89bb70262c3be68879d
+STDOUT (identical for all three, one line joined by \n): switch 4\nloop 0\nns 1 S 5 E 1 g 7 multi 2\nfunc 42\nfallthrough 3
+
+CASE: neg_standard_attr_wrong_target.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=0 gcc_run=0 clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+NOTE: boundary probe: standard [[noreturn]] on a variable. gcc: warning "attribute ignored [-Wattributes]" cc=0; clang: error "'noreturn' attribute cannot be applied to types" cc=1; ftlc: cc=0 silent. NOT gcc=clang so not a DIFF; recorded as a note. Also probed [[noreturn]] on local var / parameter: gcc & ftlc warn-or-accept, clang errors.
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_namespace_attributes=201411L (unrelated; the feature has no __cpp macro in cppreference 17.html)
+RATIONALE: P0283R2: unknown attributes (bare, scoped vendor::attr, with args, on declarations/namespaces/classes/enums/enumerators/params/lambdas/statements) are ignored by all three; standard [[fallthrough]]/[[maybe_unused]]/[[deprecated]] usage behaves normally (output identical md5 aa95442c73b1c89bb70262c3be68879d).

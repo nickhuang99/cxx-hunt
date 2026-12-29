@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 05-inline-variables — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp + tu2.cpp (2 TUs)
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=21f0a571aaf5f0561fac71554e92476a
+STDOUT (identical for all three, one line joined by \n): tu_shared 1 1 52\ntu_plain 142\nS_n 44 1 1\nK 11
+
+CASE: neg_inline_block_scope.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+NOTE: DIFF: block-scope `inline int bad = 0;` — gcc "inline specifier invalid for variable 'bad' declared at block scope", clang "inline declaration of 'bad' not allowed in block scope", ftlc cc=0 (accepts) + runs rc=0
+
+CASE: min_block_inline.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+NOTE: minimal repro of the DIFF: `int main() { inline int bad = 0; return bad; }`
+
+VERDICT: DIFF
+FTM (ftlc -std=c++17 -dM -E): __cpp_inline_variables=201606L (all 3)
+RATIONALE: Positive side works: inline variable + inline static data member + constexpr static data member across two TUs denote ONE object with identical addresses and output (md5 21f0a571aaf5f0561fac71554e92476a). Negative side DIFF: block-scope inline variable is ill-formed ([dcl.inline]/2, cppreference inline.html "The inline specifier cannot be used ... at block scope") rejected by gcc=clang, accepted by ftlc 0.5.5.

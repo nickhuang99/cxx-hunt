@@ -1,0 +1,23 @@
+GitHub issue duplicate search — 07-using-declaration-pack-expansion (using Ts::f... with missing member accepted)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+
+QUERY: "using-declaration pack expansion"       total_count=0
+QUERY: "pack expansion using-declaration"       total_count=0
+QUERY: "pack expansion in using-declaration"    total_count=0
+QUERY: "variadic using"                         total_count=0
+QUERY: "pack expansion using"                   total_count=4
+  #1197 [open]   Fixes from building a large C++20 program (branch ready to take from)
+  #22   [closed] Boost.Beast buffers_cat_view constructor loses its parameter pack
+  #359  [closed] C++26 pack indexing (P2662): sizeof(T...[I]) through an alias silently yields zero
+  #701  [open]   `<version>`: 43 feature-test macros are not defined and 15 have an older value
+  -> none about using-declaration pack expansion or missing members.
+QUERY: "using-declaration"                      total_count=56 (top 15 scanned)
+  #1092, #1184, #1158, #460, #492, #1111, #518, #1094, #195, #1090, #672, #1099, #79, #1085, #989
+  -> #460 (closed, derived using-declaration + private overloads), #195 (closed, block-scope using for enumerator),
+     #1184 (crash after using + template), #1092 (repeated using-declaration across TUs) — none is pack expansion.
+QUERY: "using Ts::"                             total_count=7
+  #720, #865, #716, #38, #1054, #464, #162  -> none related.
+QUERY: "variadic using-declaration"             -> hit the anonymous API rate limit (noted; no result obtained)
+
+Closest open issue: #421 "Lazy parsing of templates inherently accepts invalid code" — different construct, NOT a duplicate.
+Conclusion: no existing issue covers a missing member inside a using-declaration pack expansion.

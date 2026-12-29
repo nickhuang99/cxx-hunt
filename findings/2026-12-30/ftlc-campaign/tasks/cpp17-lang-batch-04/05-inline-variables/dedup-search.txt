@@ -1,0 +1,32 @@
+GitHub issue duplicate search — 05-inline-variables (block-scope inline variable accepted)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+Date of search: 2026-12-30; tools: curl https://api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>
+
+QUERY: "inline block scope"          total_count=5
+  #72  [open]   0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+  #541 [open]   Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue)
+  #192 [closed] C++20 aggregate initialization with parentheses fails for an out-of-class static member definition
+  #220 [closed] Wrong code: an `extern` variable declared inside a function counts as a definition, so its real definition in an archive
+  #223 [closed] a64-linux: GCC 14 source bootstrap fails on __builtin_ia32_pause() and explicit-object lambdas
+  -> none about block-scope `inline` variables.
+
+QUERY: "block-scope inline"          total_count=3
+  #220 [closed] Wrong code: an `extern` variable declared inside a function counts as a definition
+  #72  [open]   0.4.23 rejects C++23 template and lookup cases ...
+  #192 [closed] C++20 aggregate initialization with parentheses fails ...
+  -> none related.
+
+QUERY: "inline variable"             total_count=25 (top 15 scanned)
+  #278, #922, #405, #374, #682, #972, #647, #977, #84, #1105, #868, #72, #447, #1182, #800
+  -> none about block-scope inline specifiers (#922 extern-in-inline-fn, #405 global merge, #374 variable templates, #682/#647/#972 lookup/address issues).
+
+QUERY: "block scope"                 total_count=21 (top 15 scanned)
+  #195, #681, #401, #346, #1111, #672, #444, #117, #1091, #1126, #1124, #1123, #72, #220, #192
+  -> none about `inline` at block scope.
+
+QUERY: "inline specifier invalid"    total_count=0 (0 hits)
+QUERY: "inline block scope" (repeat, later) -> total_count=3 (same #220/#72/#192)
+
+Closest open issue: #421 "Lazy parsing of templates inherently accepts invalid code" (template bodies
+accept ill-formed code) — different construct, NOT a duplicate.
+Conclusion: no existing issue covers a block-scope inline variable being accepted.

@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 09-class-template-argument-deduction — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=b3fbb4f44e773d5c4c813fedb0eefea9
+STDOUT (identical for all three, one line joined by \n): box 42 2.5\nstd 1 2.5 1 2 3\nguide 12\ntemplate_ctor 8\nexplicit 5\ncopy 42
+
+CASE: neg_conflicting.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+NOTE: all reject: gcc "class template argument deduction failed", clang "no viable constructor or deduction guide", ftlc "cannot deduce template arguments for 'Pair2'"
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_deduction_guides=201703L (all 3)
+RATIONALE: P0091R3: implicit guides from constructors, std::pair/tuple/vector CTAD, user-defined deduction guide via iterator_traits, template constructor, explicit constructor in direct-init, copy deduction candidate — identical output md5 b3fbb4f44e773d5c4c813fedb0eefea9; conflicting deduction rejected by all three.

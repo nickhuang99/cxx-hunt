@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 04-init-statement — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=9f68ce5b1b99ceff4d11e9ac63d46b94
+STDOUT (identical for all three, one line joined by \n): if_decl 1\nif_expr calls=10\nswitch_default\nvector_first 1\nlock 3\nusing_lock 3\nunlock 3\nafter_if\nshadow_inner 5\nshadow_outer 100\nsb_init 4 9\nelse_sees 0
+
+CASE: neg_out_of_scope.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+NOTE: init-statement name out of scope after the if: all reject ('scoped' was not declared / use of undeclared identifier 'scoped')
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): no dedicated __cpp macro (feature is exercised via the tests)
+RATIONALE: P0305R1: declaration and expression init-statements, switch init-statement (condition is the init value 1 -> default branch since case 1 not taken... recorded as emitted), if-with-initializer find idiom, destructor ordering at if exit, shadowing, structured-binding init-statement, else-branch visibility — output identical md5 9f68ce5b1b99ceff4d11e9ac63d46b94.

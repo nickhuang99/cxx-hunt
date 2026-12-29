@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-constexpr-if — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=b6352427d7273ea517bc474bc6c87ea2
+STDOUT (identical for all three, one line joined by \n): get_value 5 5\nmember_or_zero 4 40\nclassify 1 2\nclassify2 4 3\nodr_undef 0\nlambda 10\nconst_branch 7
+
+CASE: neg_discarded_checked.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+NOTE: outside a template the discarded statement is still checked: all reject "invalid conversion from int to int*" / "cannot initialize a variable of type int * with an lvalue of type int"
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_if_constexpr=201606L (all 3)
+RATIONALE: P0292R2: discarded branch not instantiated (member_or_zero<T*> only, invalid-for-T code stays in the discarded branch), return type deduction from active branch (get_value), else-if chain, ODR-use of an undefined extern in the discarded branch, constexpr-if inside a template lambda with value-dependent condition, non-template constant branch — output identical md5 b6352427d7273ea517bc474bc6c87ea2.

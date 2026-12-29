@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 01-structured-bindings — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=ead7582a5f08ca41fdb612cc60ba7d71
+STDOUT (identical for all three, one line joined by \n): array 10 20 30\narray_ref 10 99 30\nstruct 3 4.5\ntuple 1 2.5 z\nrange_for 44 15\nref 11 22\nconst_array 5 6\nmulti 7 8 9 1.5\neval_once 3 3
+
+CASE: edge_base_binding.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=5a365511d011d8d18ee6ac8ef5b64398
+STDOUT (identical for all three, one line joined by \n): base 7
+
+CASE: neg_wrong_count.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+NOTE: all reject: gcc "3 names provided for structured binding"; clang "type std::pair<int,int> binds to 2 elements, but 3 names were provided"; ftlc "3 names provided for structured binding; std::pair<int, int> has 2 elements"
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_structured_bindings=201606L (gcc 201606L, clang 202411L)
+RATIONALE: P0217R3 structured bindings: array/struct/tuple-like(pair,tuple) binding, reference binding mutation, decltype of unparenthesised binding == referenced type (even for int&, const int), range-for, structured binding in init-statement, C++17 multi-declarator statements, base-class subobject binding ([dcl.struct.bind]/4) and negative count check — all three compilers agree byte-for-byte (md5 ead7582a5f08ca41fdb612cc60ba7d71, 5a365511d011d8d18ee6ac8ef5b64398) and all reject the wrong-count case.

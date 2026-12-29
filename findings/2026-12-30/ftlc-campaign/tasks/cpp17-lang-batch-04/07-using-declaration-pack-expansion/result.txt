@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 07-using-declaration-pack-expansion — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=7d5605a498ce453fa2c8e2935736fdaa
+STDOUT (identical for all three, one line joined by \n): overloader 5 5\ngather 1 2 3\nuse_two 10 20\nshadow 99 20\nboth 5
+
+CASE: neg_missing_member.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+NOTE: DIFF: `using Ts::f...;` with a pack element lacking f — gcc "'f' has not been declared in 'struct NoF'", clang "no member named 'f' in 'NoF'", ftlc cc=0 (accepted); binary runs rc=1
+
+CASE: min_missing_member.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+NOTE: minimal repro of the DIFF
+
+VERDICT: DIFF
+FTM (ftlc -std=c++17 -dM -E): __cpp_variadic_using=201611L (all 3)
+RATIONALE: Positive side works: cppreference Overloader (`using Ts::operator()...`), pack-expanded overloaded member set (`using Bases::value...`), comma-separated using-declarator-list (P0195R2 grammar), shadow/re-expose — identical output md5 7d5605a498ce453fa2c8e2935736fdaa. DIFF: pack expansion naming a member absent from one pack element is ill-formed ([temp.variadic]/[namespace.udecl]) — gcc=clang reject, ftlc accepts.

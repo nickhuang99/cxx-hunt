@@ -1,0 +1,21 @@
+GitHub issue duplicate search — 06-remove-dynamic-exception-specs (throw(T) accepted in C++17)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+
+QUERY: "dynamic exception specification"        total_count=0
+QUERY: "dynamic exception specification removed" total_count=0
+QUERY: "exception specification"                total_count=0
+QUERY: "dynamic exception"                      total_count=3
+  #411 [open] OpenMP feature request: compile parallel regions and worksharing loops in native mode
+  #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+  #541 [open] Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue)
+  -> none about dynamic exception specifications.
+QUERY: "throw("                                total_count=40 (top 15 scanned)
+  #831, #1042, #465, #819, #788, #1189, #790, #970, #860, #1144, #544, #1165, #1190, #1030, #1057
+  -> all exception *handling* / stdlib / backend items, none about the spec form.
+QUERY: "throw(int)"                             total_count=37 (top 15 scanned)
+  #1042, #465, #790, #860, #788, #1057, #617, #819, #1190, #831, #992, #1093, #1030, #1098, #995
+  -> none about ISO C++17 removing throw(type-id-list).
+QUERY: "exception specification" (repeat)      -> 0
+
+Closest open issue: #421 "Lazy parsing of templates inherently accepts invalid code" — different construct, NOT a duplicate.
+Conclusion: no existing issue covers dynamic exception specifications being accepted in C++17.

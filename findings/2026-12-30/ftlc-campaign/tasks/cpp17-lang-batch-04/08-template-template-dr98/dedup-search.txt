@@ -1,0 +1,19 @@
+GitHub issue duplicate search — 08-template-template-dr98 (template-template kind mismatch accepted)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+
+QUERY: "template template argument"             total_count=105 (top 15 scanned)
+  #54, #374, #677, #1181, #48, #421, #88, #92, #915, #658, #1141, #1036, #1001, #637, #519
+  -> #54 (protected member alias template), #374 (static member variable template specialization),
+     #1181 (explicit specialization with decltype(lambda)), #1141 (C++23 subtract_with_carry_engine) — none about
+     type/value mismatch of a template-template argument.
+QUERY: "template template parameter"            total_count=76 (top 15 scanned)
+  #677, #54, #1180, #1141, #374, #398, #1075, #92, #347, #565, #96, #1199, #905, #91, #934
+  -> none about template<int> supplied for template<class>.
+QUERY: "template template argument match"       total_count=18 (top 15 scanned)
+  #1181, #1046, #905, #72, #1201, #91, #1072, #1189, #271, #541, #126, #349, #683, #261, #20
+  -> none related.
+QUERY: "type/value mismatch"                    total_count=0
+QUERY: "type/value mismatch template template"  total_count=0
+
+Closest open issue: #421 "Lazy parsing of templates inherently accepts invalid code" — different construct, NOT a duplicate.
+Conclusion: no existing issue covers a template-template argument kind mismatch being accepted.
