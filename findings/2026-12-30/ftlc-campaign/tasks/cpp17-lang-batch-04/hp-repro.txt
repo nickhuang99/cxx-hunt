@@ -1,0 +1,1 @@
+HP repro 2026-12-30: all 4 DIFF confirmed ftlc=0 gcc=1 clang=1
