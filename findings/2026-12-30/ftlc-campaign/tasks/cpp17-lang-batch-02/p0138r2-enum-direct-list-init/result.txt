@@ -1,0 +1,7 @@
+# P0138R2 Direct-list-initialization of enumerations
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=08b02535c147a9431d1b8845ba8cb775 out='2 1 255 2 5 5\neq=1\n'
+clang_run_rc=0 md5=08b02535c147a9431d1b8845ba8cb775 out='2 1 255 2 5 5\neq=1\n'
+ftlc_run_rc=0 md5=08b02535c147a9431d1b8845ba8cb775 out='2 1 255 2 5 5\neq=1\n'
+run_same=True

@@ -1,0 +1,7 @@
+# P0061R1 __has_include in preprocessor conditionals
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=8bcba879f6e3b045b7c64c23e1daf239 out='cstdio=1 missing=0 macro_hdr=1 combo=1\n'
+clang_run_rc=0 md5=8bcba879f6e3b045b7c64c23e1daf239 out='cstdio=1 missing=0 macro_hdr=1 combo=1\n'
+ftlc_run_rc=0 md5=8bcba879f6e3b045b7c64c23e1daf239 out='cstdio=1 missing=0 macro_hdr=1 combo=1\n'
+run_same=True

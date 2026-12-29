@@ -1,0 +1,7 @@
+# P0018R3 Lambda capture of *this (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=95b7d57b28e891f653da20acc687394c out='value=42 this=99\nmut=43,44\noutlives=7\n'
+clang_run_rc=0 md5=95b7d57b28e891f653da20acc687394c out='value=42 this=99\nmut=43,44\noutlives=7\n'
+ftlc_run_rc=0 md5=95b7d57b28e891f653da20acc687394c out='value=42 this=99\nmut=43,44\noutlives=7\n'
+run_same=True

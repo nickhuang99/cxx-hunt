@@ -1,0 +1,7 @@
+# N4295 Fold Expressions (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=466b36041c8d892edf99071c3729cdcb out='sum_r=6 sum_b=9 empty_b=0\nsub_r=2 sub_l=-6\nall=1 all_empty=1 any=1 any_empty=0\n1 2 3 \nbytes=21\n'
+clang_run_rc=0 md5=466b36041c8d892edf99071c3729cdcb out='sum_r=6 sum_b=9 empty_b=0\nsub_r=2 sub_l=-6\nall=1 all_empty=1 any=1 any_empty=0\n1 2 3 \nbytes=21\n'
+ftlc_run_rc=0 md5=466b36041c8d892edf99071c3729cdcb out='sum_r=6 sum_b=9 empty_b=0\nsub_r=2 sub_l=-6\nall=1 all_empty=1 any=1 any_empty=0\n1 2 3 \nbytes=21\n'
+run_same=True

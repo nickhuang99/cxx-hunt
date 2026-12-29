@@ -1,0 +1,7 @@
+# P0002R1 Remove deprecated operator++(bool)
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=881a1677ca1ac5dd17e326e5986f5440 out='i=2 j=2 counter=11\n'
+clang_run_rc=0 md5=881a1677ca1ac5dd17e326e5986f5440 out='i=2 j=2 counter=11\n'
+ftlc_run_rc=0 md5=881a1677ca1ac5dd17e326e5986f5440 out='i=2 j=2 counter=11\n'
+run_same=True

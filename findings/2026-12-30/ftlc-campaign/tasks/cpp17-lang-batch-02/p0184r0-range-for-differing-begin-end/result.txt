@@ -1,0 +1,7 @@
+# P0184R0 Differing begin and end types in range-based for (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=96603316184d186ef6457472ed33c6ec out='sum=100\nprod=240000\n'
+clang_run_rc=0 md5=96603316184d186ef6457472ed33c6ec out='sum=100\nprod=240000\n'
+ftlc_run_rc=0 md5=96603316184d186ef6457472ed33c6ec out='sum=100\nprod=240000\n'
+run_same=True

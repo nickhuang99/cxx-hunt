@@ -1,0 +1,7 @@
+# P0017R1 Aggregate classes with base classes (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=7eb905f1e6a8b0f7a86635999e543f20 out='d1=1,2 d2=3,4 d3=1,2\nm=5,6,7\n'
+clang_run_rc=0 md5=7eb905f1e6a8b0f7a86635999e543f20 out='d1=1,2 d2=3,4 d3=1,2\nm=5,6,7\n'
+ftlc_run_rc=0 md5=7eb905f1e6a8b0f7a86635999e543f20 out='d1=1,2 d2=3,4 d3=1,2\nm=5,6,7\n'
+run_same=True

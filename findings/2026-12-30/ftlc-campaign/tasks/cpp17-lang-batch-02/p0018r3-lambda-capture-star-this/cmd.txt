@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-b02-PwuIqX (中间文件仅在此)
+
+# p0018r3-lambda-capture-star-this
+mkdir -p $SANDBOX && cd $SANDBOX
+F=/home/nick/workspace/01a2c409-f81f-7733-8911-245ed79de140/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lang-batch-02/p0018r3-lambda-capture-star-this/case.cpp
+cd /home/nick/workspace/01a2c409-f81f-7733-8911-245ed79de140/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lang-batch-02
+./run3x.sh $F "$SANDBOX"
+
+# 等价的三条单独命令:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -O0 $F -o $SANDBOX/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 $F -o $SANDBOX/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -O0 \
+  -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $F -o $SANDBOX/clang.out \
+  -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++

@@ -1,0 +1,10 @@
+P0002R1	Remove deprecated operator++(bool)	P0002R1	0	0	0	true	支持	valid case all same; ext_inc_bool.cpp rejected by all 3
+P0012R1	Make exception specifications part of the type system (FTM)*	P0012R1	0	0	0	true	支持	is_same/convertible/partial-spec all same; __cpp_noexcept_function_type=201510L same
+P0061R1	__has_include in preprocessor conditionals	P0061R1	0	0	0	true	DIFF	valid case same; malformed __has_include(2 args/0 args/bare) accepted by ftlc, rejected by gcc=clang -> issue-draft.md
+P0136R1	DR11: New specification for inheriting constructors (DR1941 et al) (FTM)*	P0136R1	0	0	0	true	支持	behavior same; __cpp_inheriting_constructors=200802 vs 201511 (known #701 class)
+P0017R1	Aggregate classes with base classes (FTM)*	P0017R1	0	0	0	true	支持	is_aggregate + brace-init same; __cpp_aggregate_bases=201603L same
+N4295	Fold Expressions (FTM)*	N4295	0	0	0	true	支持	unary/binary folds incl empty & bad-fold rejects same; __cpp_fold_expressions=201603L same
+P0018R3	Lambda capture of *this (FTM)*	P0018R3	0	0	0	true	支持	copy-vs-pointer/mutable/outlives same
+P0138R2	Direct-list-initialization of enumerations	P0138R2	0	0	0	true	支持	E{2} etc same; narrowing/copy-list rejects same
+P0170R1	constexpr lambda expressions (FTM)*	P0170R1	0	0	0	true	支持	static_assert constexpr lambdas same; __cpp_constexpr=201304 vs 201603 (known #701 class)
+P0184R0	Differing begin and end types in range-based for (FTM)*	P0184R0	0	0	0	true	支持	sentinel range-for same; __cpp_range_based_for=202211 vs 201603 (FTM value, all std modes)

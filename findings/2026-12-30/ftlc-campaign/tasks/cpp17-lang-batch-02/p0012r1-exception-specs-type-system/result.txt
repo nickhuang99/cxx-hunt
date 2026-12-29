@@ -1,0 +1,7 @@
+# P0012R1 Make exception specifications part of the type system (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=880d11a2f588ef62c8abb59f68380c45 out='p==&nothrow:1 q==&nothrow:1\nsig_nothrow=1 sig_throwing=0\n'
+clang_run_rc=0 md5=880d11a2f588ef62c8abb59f68380c45 out='p==&nothrow:1 q==&nothrow:1\nsig_nothrow=1 sig_throwing=0\n'
+ftlc_run_rc=0 md5=880d11a2f588ef62c8abb59f68380c45 out='p==&nothrow:1 q==&nothrow:1\nsig_nothrow=1 sig_throwing=0\n'
+run_same=True

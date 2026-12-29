@@ -1,0 +1,7 @@
+# P0136R1 DR11: New specification for inheriting constructors (DR1941 et al) (FTM)*
+cmd: see cmd.txt (three-way -std=c++17 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=4bad351038ef7a306f5334c0e36a18fb out='B1(123)\nD1 r=123 y=7\nD2 s=15 z=3\nD3 k=42\nD3 k=5\nW(0)\nZ ok\n'
+clang_run_rc=0 md5=4bad351038ef7a306f5334c0e36a18fb out='B1(123)\nD1 r=123 y=7\nD2 s=15 z=3\nD3 k=42\nD3 k=5\nW(0)\nZ ok\n'
+ftlc_run_rc=0 md5=4bad351038ef7a306f5334c0e36a18fb out='B1(123)\nD1 r=123 y=7\nD2 s=15 z=3\nD3 k=42\nD3 k=5\nW(0)\nZ ok\n'
+run_same=True
