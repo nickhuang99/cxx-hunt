@@ -1,0 +1,41 @@
+__cpp_constexpr_in_decltype	C++20	
+__cpp_modules	C++20	1907
+__cpp_named_character_escapes	C++23	
+__cpp_lib_adaptor_iterator_pair_constructor	C++23	
+__cpp_lib_addressof_constexpr	C++17	
+__cpp_lib_algorithm_iterator_requirements	C++23	
+__cpp_lib_array_constexpr	C++17	
+__cpp_lib_associative_heterogeneous_erasure	C++23	
+__cpp_lib_boyer_moore_searcher	C++17	
+__cpp_lib_common_reference	C++23	
+__cpp_lib_common_reference_wrapper	C++23	
+__cpp_lib_constexpr_bitset	C++23	
+__cpp_lib_constexpr_cmath	C++23	
+__cpp_lib_constexpr_dynamic_alloc	C++20	1907
+__cpp_lib_constexpr_functional	C++20	1907
+__cpp_lib_constexpr_iterator	C++20	
+__cpp_lib_constexpr_memory	C++20	
+__cpp_lib_constexpr_string	C++17	
+__cpp_lib_constexpr_string_view	C++20	
+__cpp_lib_containers_ranges	C++23	
+__cpp_lib_enable_shared_from_this	C++17	
+__cpp_lib_flat_map	C++23	
+__cpp_lib_flat_set	C++23	
+__cpp_lib_format_ranges	C++23	
+__cpp_lib_generator	C++23	
+__cpp_lib_incomplete_container_elements	C++17	
+__cpp_lib_is_implicit_lifetime	C++23	
+__cpp_lib_list_remove_return_type	C++20	
+__cpp_lib_math_special_functions	C++17	
+__cpp_lib_mdspan	C++23	
+__cpp_lib_modules	C++23	
+__cpp_lib_move_iterator_concept	C++23	
+__cpp_lib_ranges_starts_ends_with	C++23	
+__cpp_lib_raw_memory_algorithms	C++17	
+__cpp_lib_shared_mutex	C++17	
+__cpp_lib_shared_ptr_arrays	C++17	
+__cpp_lib_shared_ptr_weak_type	C++17	
+__cpp_lib_smart_ptr_for_overwrite	C++20	2002
+__cpp_lib_stacktrace	C++23	2011
+__cpp_lib_start_lifetime_as	C++23	
+__cpp_lib_unwrap_ref	C++20	
