@@ -1,0 +1,9 @@
+# feature: Dynamic memory allocation for over-aligned data (FTM)* (P0035R4)
+# standard: -std=c++17 -O0  (ftlc run with FTLC_NOCACHE=1)
+# compilers: gcc 16.2.0 (/mnt/sda1/gccdev/install/bin/g++); clang 23.1.7 (clang-23); ftlc 0.5.5 (/mnt/sda2/clangdev/ftlc/bin/ftlc, src HEAD 04df8fc49ed8)
+# host: Linux 5.15.0-185-generic
+gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+gcc_md5=03734c74d148a9fa2bb2b182c797f5ca clang_md5=03734c74d148a9fa2bb2b182c797f5ca ftlc_md5=03734c74d148a9fa2bb2b182c797f5ca
+--- gcc stdout:   7 64 32 1|
+--- clang stdout: 7 64 32 1|
+--- ftlc stdout:  7 64 32 1|

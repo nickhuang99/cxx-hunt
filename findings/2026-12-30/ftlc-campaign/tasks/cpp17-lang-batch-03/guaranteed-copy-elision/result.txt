@@ -1,0 +1,9 @@
+# feature: Guaranteed copy elision (FTM)* (P0135R1)
+# standard: -std=c++17 -O0  (ftlc run with FTLC_NOCACHE=1)
+# compilers: gcc 16.2.0 (/mnt/sda1/gccdev/install/bin/g++); clang 23.1.7 (clang-23); ftlc 0.5.5 (/mnt/sda2/clangdev/ftlc/bin/ftlc, src HEAD 04df8fc49ed8)
+# host: Linux 5.15.0-185-generic
+gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+gcc_md5=7806eb754b64ff2625dd064ab8d1e508 clang_md5=7806eb754b64ff2625dd064ab8d1e508 ftlc_md5=7806eb754b64ff2625dd064ab8d1e508
+--- gcc stdout:   ctors=2 copies=0 moves=0 v=1 1|
+--- clang stdout: ctors=2 copies=0 moves=0 v=1 1|
+--- ftlc stdout:  ctors=2 copies=0 moves=0 v=1 1|

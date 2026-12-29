@@ -1,0 +1,11 @@
+feature_id	feature	paper	gcc_cc	clang_cc	ftlc_cc	run_same	verdict	note
+fallthrough-attr	[[fallthrough]] attribute	P0188R1	0	0	0	yes	DIFF	case 正向一致 md5=80205dee7b5d1d1c3d5d5cfb93ad8b10; min: [[fallthrough]] 在 switch 外 gcc=clang=拒(cc=1) ftlc 收(cc=0) → issue-draft.md
+nodiscard-attr	[[nodiscard]] attribute	P0189R1	0	0	0	yes	支持	md5=592c6199fa2ebcc66bed3e63148a035d (12 7); ftlc 丢弃返回值时发 -Wunused-result 警告
+maybe-unused-attr	[[maybe_unused]] attribute	P0212R1	0	0	0	yes	支持	md5=8c4b6f1f20d9730c0679390f1e26eda3 (8 1 4)
+hex-float-literal	Hexadecimal floating-point literals (FTM)*	P0245R1	0	0	0	yes	DIFF	case 正向一致 md5=469dfb3be7f2907e7104787933e26f07 (8 3 1 1 6 16 1); min: 0x1.8 无 p 指数 gcc=clang=拒(cc=1) ftlc 收(cc=0) → issue-draft.md
+attr-namespace-using	Using attribute namespaces without repetition	P0028R4	0	0	0	yes	支持	md5=a27a852b2a5abfbc5937b1b7857ae432 (5 10)
+overaligned-new	Dynamic memory allocation for over-aligned data (FTM)*	P0035R4	0	0	0	yes	支持	md5=03734c74d148a9fa2bb2b182c797f5ca (7 64 32 1); alignas(64) new 地址 %64==0 三方一致
+auto-nttp	Non-type template parameters with auto type (FTM)*	P0127R2	0	0	0	yes	支持	md5=e048242c8d081c3fdd7b0771d814dbc0 (42 A 1 1 3); min C<1.5> 仅 c++20/23 合法, ftlc -std=c++17 按 C++23 编为 documented (differences.md:33-35)
+guaranteed-copy-elision	Guaranteed copy elision (FTM)*	P0135R1	0	0	0	yes	支持	md5=7806eb754b64ff2625dd064ab8d1e508 (ctors=2 copies=0 moves=0 v=1 1); 删除 copy/move 的类型可返回
+reference-member-replacement	Replacement of class objects containing reference members	P0137R1	0	0	0	yes	支持	md5=b50aa4f4a7bf72915e16edef32bbfce7 (10 10 20 20 1); placement new 替换含引用成员类对象后 &obj.r==&b
+stricter-eval-order	Stricter expression evaluation order	P0145R3	0	0	0	yes	支持	md5=19096ced00e7611f46bc7cfc603072c6 (1 20 300|7 0 1)

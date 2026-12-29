@@ -1,0 +1,11 @@
+# reproducible three-way command block (sandbox: mktemp -d /tmp/ftlc-worker-XXXXXX)
+SB=$(mktemp -d /tmp/ftlc-worker-XXXXXX)
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
+CINC="-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11"
+CLINK="-L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++"
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 $GCC -std=c++17 -O0 case.cpp -o $SB/gcc.out; echo "gcc_cc=$?"
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 $CLANG -std=c++17 -O0 $CINC case.cpp -o $SB/clang.out $CLINK; echo "clang_cc=$?"
+FTLC_NOCACHE=1 $FTLC -std=c++17 -O0 case.cpp -o $SB/ftlc.out; echo "ftlc_cc=$?"
+for c in gcc clang ftlc; do LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 $SB/$c.out > $SB/$c.stdout; echo "$c run_rc=$? md5=$(md5sum $SB/$c.stdout | cut -d' ' -f1)"; done
