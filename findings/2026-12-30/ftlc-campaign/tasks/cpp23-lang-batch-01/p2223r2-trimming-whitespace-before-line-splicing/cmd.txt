@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-Z9lWkV (中间文件仅在此)
+
+# p2223r2-trimming-whitespace-before-line-splicing
+cd /home/nick/workspace/01a2c421-b1c0-7a44-98f2-92fefe478193/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lang-batch-01
+./run3x.sh $PWD/p2223r2-trimming-whitespace-before-line-splicing/case.cpp $SANDBOX   # SANDBOX=/tmp/ftlc-worker-Z9lWkV
+
+# 等价的三条单独命令:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 p2223r2-trimming-whitespace-before-line-splicing/case.cpp -o $SANDBOX/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 p2223r2-trimming-whitespace-before-line-splicing/case.cpp -o $SANDBOX/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 p2223r2-trimming-whitespace-before-line-splicing/case.cpp -o $SANDBOX/clang.out \
+  -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++

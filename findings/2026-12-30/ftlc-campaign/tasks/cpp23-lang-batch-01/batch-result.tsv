@@ -1,0 +1,11 @@
+P0330R8	Literal suffix for (signed) size_t (FTM)*	P0330R8	0	0	0	true	支持	uz/zu -> size_t type asserts + hex/oct/bin/sep/ULL-max; __cpp_size_t_suffix=202011L same; bad suffix rejected by all 3
+P1102R2	Make () more optional for lambdas	P1102R2	0	0	0	true	支持	[] noexcept / [] mutable / [] constexpr / [] -> int; ext probe same; clang c++20 warns extension
+P1938R3	if consteval (FTM)*	P1938R3	0	0	0	true	支持	if consteval / if !consteval / stmt form; __cpp_if_consteval=202106L same
+P2186R2	Removing Garbage Collection Support	P2186R2	0	0	0	true	支持	positive <memory> case same; removed GC API rejected by ftlc=gcc(16); clang23 uses /usr/include/c++/11 old headers so accepts unless -isystem gcc16 headers
+P1401R5	Narrowing contextual conversions in static_assert and constexpr if	P1401R5	0	0	0	true	支持	static_assert(2)/if constexpr(3)/static_assert(1+1) accepted by all 3
+P2223R2	Trimming whitespaces before line splicing	P2223R2	0	0	0	true	DIFF	space/TAB splice same; backslash+U+000B or U+000C+NL: gcc=0 clang=0 ftlc=1 (lexer.cpp:757 splice_text only skips ' ' and TAB) -> issue-draft.md
+P1847R4	Make declaration order layout mandated	P1847R4	0	0	0	true	支持	mixed-access member offsets a=0 b=4 c=8 d=16 e=24 identical; sizeof(S)=32 same
+P2201R1	Removing mixed wide string literal concatenation	P2201R1	0	0	0	true	DIFF	valid same-kind concat same; U"a" u"b" and L"a" u8"b": gcc=1 clang=1 ftlc=0 (accepted ill-formed) -> issue-draft.md
+P0847R7	Explicit object member functions (deducing this) (FTM)*	P0847R7	0	0	0	true	支持	this Self overloads + recursive lambda fib(10)=55 + derived/template probe; __cpp_explicit_this_parameter=202110L same
+P0849R8	auto(x) and auto{x} (FTM)*	P0849R8	0	0	0	true	支持	decay-copy type asserts + brace form + string literal; auto{1,2} rejected by all 3; __cpp_auto_cast=202110L same
+P2334R1	#elifdef and #elifndef	P2334R1	0	0	0	true	支持	#elifdef/#elifndef hit paths same; #elifdef after #else rejected by all 3

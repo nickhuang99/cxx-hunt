@@ -1,0 +1,10 @@
+# p1847r4-declaration-order-layout
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=ed64519453479c009c0c81e184cc516a out='a=0 b=4 c=8 d=16 e=24\nordered=1 t_ordered=1 sizeof(S)=32\n'
+clang_run_rc=0 md5=ed64519453479c009c0c81e184cc516a out='a=0 b=4 c=8 d=16 e=24\nordered=1 t_ordered=1 sizeof(S)=32\n'
+ftlc_run_rc=0 md5=ed64519453479c009c0c81e184cc516a out='a=0 b=4 c=8 d=16 e=24\nordered=1 t_ordered=1 sizeof(S)=32\n'
+run_same=True
+extra:
+offsets of mixed-access members identical across all three (a=0 b=4 c=8 d=16 e=24)
+no feature-test macro

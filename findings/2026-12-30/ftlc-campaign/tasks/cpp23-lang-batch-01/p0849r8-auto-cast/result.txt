@@ -1,0 +1,10 @@
+# p0849r8-auto-cast
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=a8325fe8b844cacdafc9e93ab63a664d out='a=1,2,3 b=7 c=41 d=42 x=41 e=hello\n'
+clang_run_rc=0 md5=a8325fe8b844cacdafc9e93ab63a664d out='a=1,2,3 b=7 c=41 d=42 x=41 e=hello\n'
+ftlc_run_rc=0 md5=a8325fe8b844cacdafc9e93ab63a664d out='a=1,2,3 b=7 c=41 d=42 x=41 e=hello\n'
+run_same=True
+extra:
+ext_auto_brace_two.cpp (auto{1,2}): gcc_cc=1 clang_cc=1 ftlc_cc=1 (all reject)
+FTM: __cpp_auto_cast=202110L (ftlc=gcc=clang)

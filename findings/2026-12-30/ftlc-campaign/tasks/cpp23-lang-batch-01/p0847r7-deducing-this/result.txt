@@ -1,0 +1,10 @@
+# p0847r7-deducing-this
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=49a49a90d3354d404b13e5ed71d4d3b1 out='fib=55 k1=lref k2=const_lref moved=7\n'
+clang_run_rc=0 md5=49a49a90d3354d404b13e5ed71d4d3b1 out='fib=55 k1=lref k2=const_lref moved=7\n'
+ftlc_run_rc=0 md5=49a49a90d3354d404b13e5ed71d4d3b1 out='fib=55 k1=lref k2=const_lref moved=7\n'
+run_same=True
+extra:
+ext_derived_this.cpp (explicit object param on template/derived, md5=0c1ae0514b59a7aa311a400cb1ce8ffd out='2 2 3\n'): gcc_cc=0 clang_cc=0 ftlc_cc=0
+FTM: __cpp_explicit_this_parameter=202110L (ftlc=gcc=clang)

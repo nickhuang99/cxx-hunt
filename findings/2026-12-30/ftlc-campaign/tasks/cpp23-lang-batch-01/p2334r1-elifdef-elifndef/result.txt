@@ -1,0 +1,10 @@
+# p2334r1-elifdef-elifndef
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=14096d7589c687f4bcc85a4844c3c0bb out='r=1 q=10\n'
+clang_run_rc=0 md5=14096d7589c687f4bcc85a4844c3c0bb out='r=1 q=10\n'
+ftlc_run_rc=0 md5=14096d7589c687f4bcc85a4844c3c0bb out='r=1 q=10\n'
+run_same=True
+extra:
+ext_elifdef_after_else.cpp (#elifdef after #else): gcc_cc=1 clang_cc=1 ftlc_cc=1 (all reject)
+no feature-test macro

@@ -1,0 +1,12 @@
+# p2201r1-remove-mixed-wide-string-literal-concatenation
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=79f5f79fe06b175195c51bb4fba95e88 out='abc 2 xy\n'
+clang_run_rc=0 md5=79f5f79fe06b175195c51bb4fba95e88 out='abc 2 xy\n'
+ftlc_run_rc=0 md5=79f5f79fe06b175195c51bb4fba95e88 out='abc 2 xy\n'
+run_same=True
+extra:
+ext_mixed_concat_accepted.cpp (U"a" u"b"): gcc_cc=1 clang_cc=1 ftlc_cc=0 (ftlc accepts ill-formed)
+ext_mixed_L_u8.cpp (L"a" u8"b"): gcc_cc=1 clang_cc=1 ftlc_cc=0
+L"a" "b" (Table 13 valid form): gcc_cc=0 clang_cc=0 ftlc_cc=0
+no feature-test macro

@@ -1,0 +1,9 @@
+# p2186r2-remove-gc
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=3085a9d1c6c253481643b23186e1f7ac out='up=1 sp=2 wp_use=1 expired=0\ndtor 2\nexpired_after_reset=1\ndtor 1\n'
+clang_run_rc=0 md5=3085a9d1c6c253481643b23186e1f7ac out='up=1 sp=2 wp_use=1 expired=0\ndtor 2\nexpired_after_reset=1\ndtor 1\n'
+ftlc_run_rc=0 md5=3085a9d1c6c253481643b23186e1f7ac out='up=1 sp=2 wp_use=1 expired=0\ndtor 2\nexpired_after_reset=1\ndtor 1\n'
+run_same=True
+extra:
+ext_gc_removed.cpp (std::pointer_safety / get_pointer_safety / declare_reachable): gcc_cc=1 ftlc_cc=1 clang_cc=0 — clang 23.1.7 用 /usr/include/c++/11 旧 libstdc++ 头（其 <memory> 无 C++23 守卫，pointer_safety 仍在）；换 gcc16 头 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu, backward) 后 clang_cc=1（error: no member named 'pointer_safety'）。ftlc 与 gcc16 一致拒绝。

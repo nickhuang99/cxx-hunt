@@ -1,0 +1,10 @@
+# p1401r5-narrowing-contextual-conversions
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=7139ae34001f905bc249899d24827154 out='ok=1\n'
+clang_run_rc=0 md5=7139ae34001f905bc249899d24827154 out='ok=1\n'
+ftlc_run_rc=0 md5=7139ae34001f905bc249899d24827154 out='ok=1\n'
+run_same=True
+extra:
+static_assert(2) / if constexpr(3) / static_assert(1+1): all accepted in -std=c++23 by ftlc=gcc=clang (pre-C++23 baseline probes also accepted by all three since GCC9+/clang13+ implement P1401R5)
+no feature-test macro

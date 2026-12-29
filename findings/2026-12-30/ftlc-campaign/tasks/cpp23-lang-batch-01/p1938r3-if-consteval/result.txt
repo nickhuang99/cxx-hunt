@@ -1,0 +1,9 @@
+# p1938r3-if-consteval
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e087d137134996faa039a7f52a8cc00c out='a=31 b=5 c=203 d=103 e=40 k=4\n'
+clang_run_rc=0 md5=e087d137134996faa039a7f52a8cc00c out='a=31 b=5 c=203 d=103 e=40 k=4\n'
+ftlc_run_rc=0 md5=e087d137134996faa039a7f52a8cc00c out='a=31 b=5 c=203 d=103 e=40 k=4\n'
+run_same=True
+extra:
+FTM: __cpp_if_consteval=202106L (ftlc=gcc=clang)

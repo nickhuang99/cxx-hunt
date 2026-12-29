@@ -1,0 +1,11 @@
+# p2223r2-trimming-whitespace-before-line-splicing
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=28a4041bcf01959aea7c9cb86fa49ba2 out='a=1234 b=1000 c=11\n'
+clang_run_rc=0 md5=28a4041bcf01959aea7c9cb86fa49ba2 out='a=1234 b=1000 c=11\n'
+ftlc_run_rc=0 md5=28a4041bcf01959aea7c9cb86fa49ba2 out='a=1234 b=1000 c=11\n'
+run_same=True
+extra:
+repro_vtab.cpp (backslash + U+000B + NL): gcc_cc=0 clang_cc=0 ftlc_cc=1 (ftlc: "unexpected character '\\'")
+repro_formfeed.cpp (backslash + U+000C + NL): gcc_cc=0 clang_cc=0 ftlc_cc=1
+same probes under -std=c++17/-std=c++20: ftlc also rejects (1); gcc/clang accept (warning: backslash and newline separated by space)

@@ -1,0 +1,10 @@
+# p0330r8-size-t-literal-suffix
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=29af0f1a1c681e3f6c941677110f8d6e out='a=42 b=42 c=42 h=255 o=63 bn=10 sep=1000000 big=18446744073709551615\nsz=8\n'
+clang_run_rc=0 md5=29af0f1a1c681e3f6c941677110f8d6e out='a=42 b=42 c=42 h=255 o=63 bn=10 sep=1000000 big=18446744073709551615\nsz=8\n'
+ftlc_run_rc=0 md5=29af0f1a1c681e3f6c941677110f8d6e out='a=42 b=42 c=42 h=255 o=63 bn=10 sep=1000000 big=18446744073709551615\nsz=8\n'
+run_same=True
+extra:
+ext_bad_suffix.cpp (1.0uz / 1luz): gcc_cc=1 clang_cc=1 ftlc_cc=1 (all reject)
+FTM: __cpp_size_t_suffix=202011L (ftlc=gcc=clang)
