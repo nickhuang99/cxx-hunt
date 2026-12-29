@@ -1,0 +1,41 @@
+case	gcc	clang	ftlc	ftlc_err
+f01_size_t_lit.cpp	0	0	0	
+f02_lambda_parens.cpp	0	0	0	
+f03_if_consteval.cpp	0	0	0	
+f04_narrowing_static_assert.cpp	0	0	0	
+f05_ws_before_linesplice.cpp	0	0	0	
+f06_declaration_order_layout.cpp	0	0	0	
+f07_mixed_wide_concat.cpp	0	0	0	
+f08_deducing_this.cpp	0	0	0	
+f09_auto_x.cpp	0	0	0	
+f10_elifdef.cpp	0	0	0	
+f11_constexpr_dynamic.cpp	0	0	0	
+f12_init_stmt_alias.cpp	0	0	0	
+f13_multidim_subscript.cpp	0	0	0	
+f14_attrs_on_lambda.cpp	0	1	0	
+f15_warning_directive.cpp	0	0	0	f15_warning_directive.cpp:1:2: warning: #warning hello [-Wcpp]
+f16_labels_end_compound.cpp	0	0	0	
+f17_delimited_escapes.cpp	0	0	0	
+f18_named_uce.cpp	0	0	1	f18_named_uce.cpp:1:30: error: FTLC does not support named universal character e
+f19_simpler_implicit_move.cpp	0	0	0	
+f20_static_callop.cpp	0	0	0	
+f21_static_subscript.cpp	0	0	0	
+f22_static_constexpr_local.cpp	0	0	0	
+f23_lifetime_range_for.cpp	0	1	0	
+f24_lambda_trailing_return.cpp	0	0	0	
+f25_consteval_up.cpp	1	1	1	f25_consteval_up.cpp:2:23: error: call to consteval function 'f' is not a consta
+f26_char8_t_compat.cpp	0	0	0	
+f27_ucn_ident.cpp	0	0	0	
+f28_duplicate_attrs.cpp	0	0	0	
+f29_constexpr_placement_new.cpp	1	1	0	
+f30_pack_index.cpp	0	0	1	f30_pack_index.cpp:1:55: error: use of undeclared identifier 't'
+f31_static_assert_user_msg.cpp	0	0	0	
+f32_placeholder_var.cpp	0	0	0	
+f33_deleted_reason.cpp	0	0	1	f33_deleted_reason.cpp:1:21: error: a deletion reason requires C++26
+f34_variadic_friends.cpp	0	0	0	
+f35_structured_binding_pack.cpp	0	0	0	
+f36_constexpr_structured_binding.cpp	0	1	0	
+f37_structured_binding_condition.cpp	0	0	0	
+f38_fold_constraint_order.cpp	0	0	0	
+f39_oxford_comma.cpp	0	0	0	
+f40_deducing_this_dedup.cpp	0	0	0	

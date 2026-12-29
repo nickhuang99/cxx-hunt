@@ -1,0 +1,33 @@
+file	gcc16	clang23	ftlc	err
+/home/nick/diabloforum/study/2026-12-12/examples/abstract_class-1.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/access-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/access-6.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/adl-0.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/aggregate_initialization-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/alignas-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/alignas-min.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/alignof-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/array-10.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/array-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ascii-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/as_if-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/asm-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/as_operator-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/attributes-2.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/auto-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/bit_field-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/bool_literal-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/break-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-0.cpp	0	0	0	/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-0.cpp:21:9: warning: unused
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-1.cpp	0	1	1	/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-1.cpp:24:19: error: convers
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/cast_operator-3.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/catch-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/character_literal-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/class-13.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constant_expression-3.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constant_initialization-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/const_cast-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/consteval-2.cpp	0	1	0	
