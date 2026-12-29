@@ -1,0 +1,30 @@
+f01_closure_array_param.C	g++	0	
+f01_closure_array_param.C	clang-23	0	
+f01_closure_array_param.C	ftlc	1	f01_closure_array_param.C:1:48: error: creating array of 'void'
+f02_closure_array_param2.C	g++	0	
+f02_closure_array_param2.C	clang-23	0	
+f02_closure_array_param2.C	ftlc	1	f02_closure_array_param2.C:1:57: error: creating array of 'void'
+f03_closure_array_plain.C	g++	0	
+f03_closure_array_plain.C	clang-23	0	
+f03_closure_array_plain.C	ftlc	1	f03_closure_array_plain.C:1:45: error: creating array of 'void'
+f04_alias_ok.C	g++	0	
+f04_alias_ok.C	clang-23	0	
+f04_alias_ok.C	ftlc	0	
+f05_const_decltype_auto.C	g++	1	f05_const_decltype_auto.C:1:19: error: 'decltype(auto)' cannot be cv-qualified
+f05_const_decltype_auto.C	clang-23	1	f05_const_decltype_auto.C:1:25: error: 'decltype(auto)' cannot be combined with other type specifiers
+f05_const_decltype_auto.C	ftlc	0	
+f06_auto_alias.C	g++	0	
+f06_auto_alias.C	clang-23	0	
+f06_auto_alias.C	ftlc	0	
+f07_fe_ol_def.C	g++	1	f07_fe_ol_def.C:2:17: error: template-id 'foo<>' for 'void A<void (*)()>::foo(const void (*)())' does not match any temp
+f07_fe_ol_def.C	clang-23	1	f07_fe_ol_def.C:2:31: error: out-of-line definition of 'foo' does not match any declaration in 'A<void (*)()>'
+f07_fe_ol_def.C	ftlc	0	
+f08_const_param_overload.C	g++	1	f08_const_param_overload.C:3:14: error: 'static int Probe<T>::f(T)' cannot be overloaded with 'static int Probe<T>::f(T)
+f08_const_param_overload.C	clang-23	1	f08_const_param_overload.C:3:14: error: class member cannot be redeclared
+f08_const_param_overload.C	ftlc	0	
+f09_undeclared_default.C	g++	1	f09_undeclared_default.C:2:29: error: 'Same2' was not declared in this scope [-Wtemplate-body]
+f09_undeclared_default.C	clang-23	1	f09_undeclared_default.C:2:29: error: no template named 'Same2'
+f09_undeclared_default.C	ftlc	0	
+f10_template_id.C	g++	1	f10_template_id.C:2:17: error: template-id 'foo<>' for 'void foo(int*, char)' does not match any template declaration
+f10_template_id.C	clang-23	1	f10_template_id.C:2:17: error: no function template matches function template specialization 'foo'
+f10_template_id.C	ftlc	0	
