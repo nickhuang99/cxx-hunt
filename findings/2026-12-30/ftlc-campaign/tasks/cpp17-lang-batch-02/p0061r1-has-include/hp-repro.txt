@@ -1,0 +1,5 @@
+HP 亲自复现 (2026-12-30 07:2x, /mnt/sda2/clangdev/ftlc/bin/ftlc 0.5.5, gcc16.2.0, clang-23.1.7):
+repro_two_args.cpp ftlc=0 gcc=1 clang=1
+repro_no_args.cpp  ftlc=0 gcc=1 clang=1
+repro_bare.cpp     ftlc=0 gcc=1 clang=1
+=> 经 HP 复现确认 DIFF 成立（3/3）。
