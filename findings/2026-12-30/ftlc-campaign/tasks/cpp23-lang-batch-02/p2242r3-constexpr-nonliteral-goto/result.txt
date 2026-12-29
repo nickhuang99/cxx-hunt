@@ -1,0 +1,45 @@
+# p2242r3-constexpr-nonliteral-goto
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; run3x.sh)
+## case.cpp
+case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+
+## neg_constexpr_nonlit_var.cpp
+neg_constexpr_nonlit_var.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2242r3-constexpr-nonliteral-goto/neg_constexpr_nonlit_var.cpp:3:22: error: 'constexpr int bad()' call
+  clang err: p2242r3-constexpr-nonliteral-goto/neg_constexpr_nonlit_var.cpp:3:15: error: constexpr variable 'x' mus
+
+## neg_static_assert_bad.cpp
+neg_static_assert_bad.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_bad.cpp:2:19: error: non-constant condition for st
+  clang err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_bad.cpp:2:15: error: static assertion expression i
+  ftlc err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_bad.cpp:2:15: warning: static assertion not checke
+
+## neg_static_assert_goto.cpp
+neg_static_assert_goto.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_goto.cpp:2:19: error: non-constant condition for s
+  clang err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_goto.cpp:2:15: error: static assertion expression
+  ftlc err: p2242r3-constexpr-nonliteral-goto/neg_static_assert_goto.cpp:2:15: warning: static assertion not check
+
+## pos_runtime_nonlit.cpp
+pos_runtime_nonlit.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=

@@ -1,0 +1,11 @@
+P2242R3	Non-literal variables (and labels and gotos) in constexpr functions (FTM)*	P2242R3	0	0	0	true	DIFF	positive case all same; ftlc lax on constant-eval: constexpr int x = bad() with non-literal local accepted (gcc=clang reject), static_assert-on-goto only warns (-Wstatic-assert-unchecked, same family as #888/#925); __cpp_constexpr=201304L (#701) -> issue-draft.md
+P2316R2	Consistent character literal encoding	P2316R2	0	0	0	true	支持	'a'==97 / '\x61' / non-negative #if checks same all 3
+P2314R4	Character sets and encodings	P2314R4	0	0	0	true	支持	UCN identifiers cafe/pi, \u/\U escapes, u8 string same all 3
+P2360R0	Extend init-statement (of for loop) to allow alias-declaration	P2360R0	0	0	0	true	支持	for/if/switch init-statement alias-declaration same all 3; while-condition using rejected by all 3
+P2128R6	Multidimensional subscript operator (FTM)*	P2128R6	0	0	0	true	支持	Matrix operator[](int,int) const+non-const, s[i,j] same; built-in array a[1,2] rejected by all 3; __cpp_multidimensional_subscript=202110L (#701)
+P2173R1	Attributes on lambdas	P2173R1	0	0	0	true	支持	front-attr [] [[nodiscard]] () and [[deprecated]] same; back-attr []() [[nodiscard]] clang rejects (clang strictness, not ftlc bug)
+P2437R1	#warning	P2437R1	0	0	0	true	支持	#warning diagnostic emitted by all 3, run rc=0, __cplusplus>=202302L holds
+P2362R3	Remove non-encodable wide character literals and multicharacter wide character literals	P2362R3	0	0	0	true	支持	L'a'/L'\u00e9'/L'é' accepted by all 3; L'ab' rejected by all 3 (messages differ)
+P2324R2	Labels at the end of compound statements	P2324R2	0	0	0	true	支持	label at end of compound stmt (void fn + switch) same all 3; non-void fallthrough is UB (initial int version SIGILL 132 all 3)
+P2290R3	Delimited escape sequences	P2290R3	0	0	0	true	DIFF	\x{41}\o{101}\u{42}\u{1F600} same all 3; empty \x{}/\o{}/\u{} accepted by ftlc (cc=0), rejected by gcc=clang -> issue-draft.md
+P2071R2	Named universal character escapes (FTM)*	P2071R2	0	0	1	false	ftlc-unsupported	ftlc: 'FTLC does not support named universal character escapes (\N{...})' (lexer_raw.cpp:943 fatal_unsupported); gcc/clang accept+run; __cpp_named_character_escapes missing in ftlc (#701)

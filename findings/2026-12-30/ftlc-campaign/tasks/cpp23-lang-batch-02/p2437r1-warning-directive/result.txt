@@ -1,0 +1,12 @@
+# p2437r1-warning-directive
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; run3x.sh)
+## case.cpp
+case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc err: p2437r1-warning-directive/case.cpp:2:2: warning: #warning "P2437R1: this is a standard #warning diagno
+  clang err: p2437r1-warning-directive/case.cpp:2:2: warning: "P2437R1: this is a standard #warning diagnostic" [-W
+  ftlc err: p2437r1-warning-directive/case.cpp:2:2: warning: #warning "P2437R1: this is a standard #warning diagno

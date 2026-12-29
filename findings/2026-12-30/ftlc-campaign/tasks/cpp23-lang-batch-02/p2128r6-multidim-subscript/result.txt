@@ -1,0 +1,19 @@
+# p2128r6-multidim-subscript
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; run3x.sh)
+## case.cpp
+case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+
+## neg_builtin_array_comma.cpp
+neg_builtin_array_comma.cpp
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2128r6-multidim-subscript/neg_builtin_array_comma.cpp:3:12: warning: top-level comma expression in ar
+  clang err: p2128r6-multidim-subscript/neg_builtin_array_comma.cpp:3:11: error: built-in subscript operator for ty
+  ftlc err: p2128r6-multidim-subscript/neg_builtin_array_comma.cpp:3:11: error: invalid conversion from 'int*' to

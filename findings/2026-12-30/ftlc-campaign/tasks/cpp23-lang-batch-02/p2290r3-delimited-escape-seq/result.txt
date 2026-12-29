@@ -1,0 +1,61 @@
+# p2290r3-delimited-escape-seq
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; run3x.sh)
+## case.cpp
+case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+
+## neg_empty_hex.cpp
+neg_empty_hex.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2290r3-delimited-escape-seq/neg_empty_hex.cpp:1:27: error: empty delimited escape sequence
+  clang err: p2290r3-delimited-escape-seq/neg_empty_hex.cpp:1:28: error: delimited escape sequence cannot be empty
+
+## neg_empty_oct.cpp
+neg_empty_oct.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2290r3-delimited-escape-seq/neg_empty_oct.cpp:1:27: error: empty delimited escape sequence
+  clang err: p2290r3-delimited-escape-seq/neg_empty_oct.cpp:1:28: error: delimited escape sequence cannot be empty
+
+## neg_empty_ucn.cpp
+neg_empty_ucn.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=117 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2290r3-delimited-escape-seq/neg_empty_ucn.cpp:1:27: error: empty delimited escape sequence
+  clang err: p2290r3-delimited-escape-seq/neg_empty_ucn.cpp:1:28: error: delimited escape sequence cannot be empty
+
+## probe_hex_ucn_four.cpp
+probe_hex_ucn_four.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+
+## probe_o_digit8.cpp
+probe_o_digit8.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2290r3-delimited-escape-seq/probe_o_digit8.cpp:1:27: error: '\o{' not terminated with '}' after \o{
+  clang err: p2290r3-delimited-escape-seq/probe_o_digit8.cpp:1:28: error: invalid digit '8' in escape sequence
+
+## probe_u_out_of_range.cpp
+probe_u_out_of_range.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=244 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=244 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run=not_run(compile failed)
+  gcc err: p2290r3-delimited-escape-seq/probe_u_out_of_range.cpp:1:27: warning: \u{110000} is outside the UCS cod
+  clang err: p2290r3-delimited-escape-seq/probe_u_out_of_range.cpp:1:28: error: invalid universal character
