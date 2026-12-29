@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='Z 127 1\n' md5=6e107ec39c55
+clang cc=0 run=0 stdout='Z 127 1\n' md5=6e107ec39c55
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4267-u8-char-literals/case.cpp:6:15: error: static assertion failed: u8 char literal has type char in C++17
+
+## min.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4267-u8-char-literals/min.cpp:2:15: error: static assertion failed: u8'a' must be char in C++17

@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0 42 5 42\n' md5=ef43cece700d
+clang cc=0 run=0 stdout='0 42 5 42\n' md5=ef43cece700d
+ftlc  cc=0 run=0 stdout='0 42 5 42\n' md5=ef43cece700d
+
+## neg_string_literal.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4268-constexpr-nttp-args/neg_string_literal.cpp:2:26: error: '"hi"' is not a valid template argument for type 'const char*' because string literals can never be used in this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4268-constexpr-nttp-args/neg_string_literal.cpp:2:22: error: pointer to subobject of string literal is not allowed in a template argument
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4268-constexpr-nttp-args/neg_string_literal.cpp:2:22: error: expression is not an integer constant
+
+## neg_subobject.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4268-constexpr-nttp-args/neg_subobject.cpp:3:22: error: '& arr[2]' is not a valid template argument of type 'const int*' because 'arr[2]' is not a variable or function
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4268-constexpr-nttp-args/neg_subobject.cpp:3:22: error: non-type template argument refers to subobject '&arr[2]'
+ftlc  cc=0 run=0 stdout='' md5=-

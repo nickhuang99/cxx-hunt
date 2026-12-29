@@ -1,0 +1,14 @@
+## case.cpp
+gcc   cc=0 run=0 stdout="??=??/??'??(??)??!??<??>??- len=27\n" md5=33a2e3484a36
+      warnings[0]: n4086-remove-trigraphs/case.cpp:7:21: warning: trigraph '??=' ignored, use '-trigraphs' to enable [-Wtrigraphs]
+clang cc=0 run=0 stdout="??=??/??'??(??)??!??<??>??- len=27\n" md5=33a2e3484a36
+      warnings[0]: n4086-remove-trigraphs/case.cpp:7:21: warning: trigraph ignored [-Wtrigraphs]
+ftlc  cc=0 run=0 stdout="??=??/??'??(??)??!??<??>??- len=27\n" md5=33a2e3484a36
+
+## neg_not_tokens.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4086-remove-trigraphs/neg_not_tokens.cpp:1:27: error: expected primary-expression before '?' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4086-remove-trigraphs/neg_not_tokens.cpp:1:27: error: expected expression
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4086-remove-trigraphs/neg_not_tokens.cpp:1:27: error: expected an expression but found '?'

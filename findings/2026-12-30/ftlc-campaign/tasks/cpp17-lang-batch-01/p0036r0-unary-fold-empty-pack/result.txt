@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r=0\n' md5=d54daabdb6c3
+clang cc=0 run=0 stdout='r=0\n' md5=d54daabdb6c3
+ftlc  cc=0 run=0 stdout='r=0\n' md5=d54daabdb6c3
+
+## neg_empty_plus.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0036r0-unary-fold-empty-pack/neg_empty_plus.cpp:1:51: error: fold of empty expansion over operator+
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0036r0-unary-fold-empty-pack/neg_empty_plus.cpp:1:47: error: unary fold expression has empty expansion for operator '+' with no fallback value
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0036r0-unary-fold-empty-pack/neg_empty_plus.cpp:1:46: error: empty fold expression

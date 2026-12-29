@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='3 4 5 6\n' md5=1b63484f1371
+clang cc=0 run=0 stdout='3 4 5 6\n' md5=1b63484f1371
+ftlc  cc=0 run=0 stdout='3 4 5 6\n' md5=1b63484f1371
+
+## neg_non_template.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4051-template-template-typename/neg_non_template.cpp:3:19: error: type/value mismatch at argument 1 in template parameter list for 'template<template<class> class C> struct W'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4051-template-template-typename/neg_non_template.cpp:3:15: error: template argument for template template parameter must be a class template or type alias template
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4051-template-template-typename/neg_non_template.cpp:3:15: error: expected a template name (template template argument)

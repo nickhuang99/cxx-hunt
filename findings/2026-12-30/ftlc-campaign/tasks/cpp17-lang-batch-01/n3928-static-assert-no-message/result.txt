@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ok 2\n' md5=af3de4da8683
+clang cc=0 run=0 stdout='ok 2\n' md5=af3de4da8683
+ftlc  cc=0 run=0 stdout='ok 2\n' md5=af3de4da8683
+
+## neg_failing.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n3928-static-assert-no-message/neg_failing.cpp:1:17: error: static assertion failed
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n3928-static-assert-no-message/neg_failing.cpp:1:15: error: static assertion failed due to requirement '1 == 2'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n3928-static-assert-no-message/neg_failing.cpp:1:15: error: static assertion failed

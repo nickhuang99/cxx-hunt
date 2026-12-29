@@ -1,0 +1,11 @@
+feature_id	feature	paper	gcc_cc	clang_cc	ftlc_cc	run_same	verdict	note
+n3922-auto-direct-list-init	DR11: New auto rules for direct-list-initialization	N3922	0	0	0	1	DIFF	case.cpp 三方输出一致；负例 min.cpp（auto x{1,2}）：gcc=1 clang=1 ftlc=0（多元素 auto 花括号在 ftlc 仍被当 initializer_list 接收，且 -std=c++17 未生效）→ DIFF 候选，见 verdict.md/issue-draft.md
+n4051-template-template-typename	typename in a template template parameter	N4051	0	0	0	1	支持	case.cpp 三方输出一致；负例 neg_non_template.cpp 三方都拒
+n4086-remove-trigraphs	Removing trigraphs	N4086	0	0	0	1	支持	9 个 ?? 序列在字符串内保持原样 len=27 三方一致；负例 ??= 作 token 三方都拒
+n4230-nested-namespace	Nested namespace definition	N4230	0	0	0	1	支持	stdout 1 2 3 110 三方一致
+n3928-static-assert-no-message	static_assert with no message	N3928	0	0	0	1	支持	三方一致 ok 2；负例 neg_failing.cpp 三方都报 static assertion failed
+n4266-attributes-ns-enum	Attributes for namespaces and enumerators	N4266	0	0	0	1	支持	case.cpp 输出 5 6 2 三方一致；缺诊断：ftlc 不报 deprecated 警告（gcc/clang 报），且放错位置的 namespace N [[deprecated]] ftlc 静默接受、clang 拒（gcc -pedantic-errors 拒）→ 见 verdict.md
+n4267-u8-char-literals	u8 character literals	N4267	0	0	1	0	DIFF	ftlc 下 decltype(u8'a') 是 char8_t 而 C++17 应为 char（硬编码 C++23 语义）；见 min.cpp/issue-draft.md
+n4268-constexpr-nttp-args	Allow constant evaluation for all non-type template arguments	N4268	0	0	0	1	DIFF	case.cpp 三方一致 0 42 5 42；负例 neg_subobject.cpp：&arr[2] 在 C++17 gcc=1 clang=1 ftlc=0（C++20 起才合法），ftlc 静默接受 → DIFF 候选，见 verdict.md/issue-draft.md
+p0036r0-unary-fold-empty-pack	Unary fold expressions and empty parameter packs	P0036R0	0	0	0	1	支持	case.cpp r=0 三方一致（空 && 为 true，空 || 为 false，空 , 为 void）；负例 neg_empty_plus.cpp 三方都拒
+p0001r1-remove-register	Remove deprecated use of the register keyword	P0001R1	0	1	0	0	DIFF	clang 拒（error），gcc 仅警告（-pedantic-errors 才 error），ftlc 静默接受无诊断 → gcc!=clang，不属于 gcc=clang 的 ftlc 候选 bug；记 DIFF 备注

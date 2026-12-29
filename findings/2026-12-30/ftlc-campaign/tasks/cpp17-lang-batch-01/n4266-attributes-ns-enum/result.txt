@@ -1,0 +1,20 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='5 6 2\n' md5=b8d6065a3272
+      warnings[0]: n4266-attributes-ns-enum/case.cpp:9:42: warning: 'N' is deprecated: use M [-Wdeprecated-declarations]
+clang cc=0 run=0 stdout='5 6 2\n' md5=b8d6065a3272
+      warnings[0]: n4266-attributes-ns-enum/case.cpp:9:40: warning: 'N' is deprecated: use M [-Wdeprecated-declarations]
+ftlc  cc=0 run=0 stdout='5 6 2\n' md5=b8d6065a3272
+
+## diag_enum_deprecated_use.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+      warnings[0]: n4266-attributes-ns-enum/diag_enum_deprecated_use.cpp:2:23: warning: 'red' is deprecated: old red [-Wdeprecated-declarations]
+clang cc=0 run=0 stdout='' md5=-
+      warnings[0]: n4266-attributes-ns-enum/diag_enum_deprecated_use.cpp:2:23: warning: 'red' is deprecated: old red [-Wdeprecated-declarations]
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## wrong_position.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+      warnings[0]: n4266-attributes-ns-enum/wrong_position.cpp:2:23: warning: 'N' is deprecated [-Wdeprecated-declarations]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n4266-attributes-ns-enum/wrong_position.cpp:1:13: error: an attribute list cannot appear here
+ftlc  cc=0 run=0 stdout='' md5=-

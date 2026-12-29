@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+      warnings[0]: p0001r1-remove-register/case.cpp:5:26: warning: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0001r1-remove-register/case.cpp:5:13: error: ISO C++17 does not allow 'register' storage class specifier [-Wregister]
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## pos_no_register.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=0 run=0 stdout='' md5=-
