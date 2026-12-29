@@ -1,0 +1,1 @@
+HP 亲自复现 (2026-12-30): n3922 ftlc=0 gcc=1 clang=1; n4267 ftlc=1 gcc=0 clang=0; n4268 ftlc=0 gcc=1 clang=1 -- 三条 DIFF 全部属实
