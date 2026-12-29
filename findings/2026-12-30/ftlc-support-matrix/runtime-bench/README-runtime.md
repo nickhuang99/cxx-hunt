@@ -21,3 +21,12 @@
   静态链接只省一次 ld 调用（几十 ms）；而运行期速度与静态/动态链接无关（在 Linux 上动态库首次加载在几百 µs~ms 级，不是毫秒级主要项）。
   证据：rb6_format 的 gcc 9.8s 编译耗在头文件解析，不是在链接。
 - 边界：clang23 缺 <format> 头（libstdc++-11），rb1 需 -x c 才能当 C 编；数学例 clang 已 -lstdc++ 重试；单机单次易受 CPU 频率影响。
+
+## 附：静态链接在「编译快」里占多少？（回答 nick 的追问）
+
+- 实测二进制：ftlc 编出的 rb2_sort 是 `ELF 64-bit ... statically linked`（14720 B，ldd: not a dynamic executable）；gcc -O3 同一程序是动态链接（16480 B，ldd 有 libstdc++.so.6/libm/libgcc_s）。**与 ftlc docs 一致：默认静态、无动态加载器。**
+- 但「编译快」与静态链接关系很小：
+  - 链接器 ld 的工作量是符号解析+重定位，不是耗时大头；用 gcc 编同一程序的总编译时间 3343ms vs ftlc 52ms（差 64×），去掉 ld 也不会把 3343 变成 52。
+  - 真正的差值来自：ftlc 编译整个程序一次完成（不必每个 TU 重读 std 头、不生成 .o/.s），std 头/模板/宏都在内嵌库镜像里按需取（token 级），gcc 的 9.8s（rb6_format）几乎全在解析 <format>/<string> 等模板头。
+  - 运行期：静态 vs 动态的差别在「进程启动时 loader 解析符号」的微秒~毫秒级（第一次 dlopen 也许 ms 级），不是测出的差异（rb1 450 vs 460ms 的差别在噪声级）。
+- 代价（true tradeoff）：ftlc 静态链接 = 程序不共享 libstdc++，每次重编整个 std 子集进可执行文件；不支持 libstdc++/libc++ 替换（docs/differences.md）、没有 .so 动态库生态、对象文件只有 ftlc 能链接。这些正是「动态库地狱」的反面代价。
