@@ -31,3 +31,9 @@ nick 原话要点：「所有的编译必须使用 bootstrap 方式……完全�
 
 ## 4. 记录约定
 每一步：原样命令行、开始/结束时间、build 日志路径、.sum 路径、FAIL 数分类，全写进 findings/2026-12-29/ 与 study 目录。
+
+## 5. 实际执行中的偏差（2026-12-29 22:0x 实测）
+- Clang 23.1.7 stage1（系统 gcc-11 引导）configure 含 `-DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind"` → ninja 到 4769/5587 时 runtimes 子 configure **失败**：
+  `libunwind/src/CMakeLists.txt:95: Compiler doesn't support generation of unwind tables if exception support is disabled. Building libunwind DSO with runtime dependency on C++ ABI library is not supported.`
+  （同批 try_compile 多项 Failed：CXX_SUPPORTS_FNO_EXCEPTIONS_FLAG / FNO_RTTI / EHSC / FSTRICT_ALIASING / LINKER_SUPPORTS_COLOR_DIAGNOSTICS；推测是 runtimes 子配置里 gcc try_compile 的 cxx flags 被父配置污染）
+- 处置：stage1 先把 `LLVM_ENABLE_RUNTIMES=""`（重配 rc=0），ninja 继续（余 817 目标，unit `gopi-clang23-bs-stage1b` MainPID 3178219）；libcxx/libcxxabi/libunwind 改由 stage1 编出的 clang 在**独立 build 目录**（build/runtimes）单独编（`llvm/runtimes` 或 libcxx 顶层 cmake，`-DCMAKE_CXX_COMPILER=<stage1>/bin/clang++ -DLLVM_ENABLE_RUNTIMES=libcxx;libcxxabi;libunwind`），之后再 stage2（用 stage1 clang 编 clang 本体）→ stage3（用 stage2 clang 编）。
