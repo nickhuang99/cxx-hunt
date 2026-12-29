@@ -1,0 +1,11 @@
+Non-literal variables (and labels and gotos) in constexpr functions (FTM)*	P2242R3	12	15	
+Consistent character literal encoding	P2316R2	Yes	Yes	19.30*
+Character sets and encodings	P2314R4	10	Yes	
+Extend init-statement (of for loop) to allow alias-declaration	P2360R0	12	14	
+Multidimensional subscript operator (FTM)*	P2128R6	12	15	
+Attributes on lambdas	P2173R1	9	13	
+#warning	P2437R1	Yes*	Yes	
+Remove non-encodable wide character literals and multicharacter wide character literals	P2362R3	13	14	
+Labels at the end of compound statements	P2324R2	13	16	
+Delimited escape sequences	P2290R3	13	15	
+Named universal character escapes (FTM)*	P2071R2	13	15	

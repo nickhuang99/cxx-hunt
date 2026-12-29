@@ -20,3 +20,12 @@ C++11 / C++26 排后。
 ## 提交建议（给 PM）
 4 个 task 可独立并行（`parent_task_id=independent`），repo=/home/nick/work/cxx-hunt，tags=[ftlc, matrix]。
 每个 task brief 全文 = BRIEF-template.md + `## 待测 feature（本批次）` + batch TSV 内容（HP 已备好，见 tasks/cpp17-lang-batch-NN.tsv）。
+
+## 第二批（C++23 语言，43 features，4 batch 已于 07:28 入队）
+| 批次 | 文件 | feature 数 | 状态 |
+|---|---|---|---|
+| cpp23-lang-batch-01 | tasks/cpp23-lang-batch-01.tsv | 11 | 已入队 pending 01a2c421-b1c0 |
+| cpp23-lang-batch-02 | tasks/cpp23-lang-batch-02.tsv | 11 | 已入队 pending 01a2c421-bb13 |
+| cpp23-lang-batch-03 | tasks/cpp23-lang-batch-03.tsv | 11 | 已入队 pending 01a2c421-cc75 |
+| cpp23-lang-batch-04 | tasks/cpp23-lang-batch-04.tsv | 10 | 已入队 pending 01a2c421-d6d3 |
+C++23 lib（104 行）待下一批拆。

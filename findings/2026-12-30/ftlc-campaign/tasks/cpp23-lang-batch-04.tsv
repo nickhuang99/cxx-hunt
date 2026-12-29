@@ -1,0 +1,10 @@
+DR20: Meaningful exports	P2615R1	15	17 (partial)	
+DR20: consteval needs to propagate up (FTM)*	P2564R3	14	17	
+DR98: C++ Identifier Syntax using Unicode Standard Annex 31	P1949R7	12	14	
+DR11: Allow duplicate attributes	P2156R1	11	13	
+DR20: Adjusting the value of feature-test macro __cpp_concepts	P2493R0	12		19.32*
+DR98: Relax requirements on wchar_t to match existing practices	P2460R2	Yes	Yes	
+DR11: Using unknown pointers and references in constant expressions	P2280R4	14	20*	
+DR20: The Equality Operator You Are Looking For	P2468R2	13	16	
+DR20: char8_t Compatibility and Portability Fix (FTM)*	P2513R4	13	16	19.34*
+DR98/11: Clarify reporting of diagnostic directives and allow static_assert of non-value-dependent expressions in a template context	CWG2518	13	17	16.0*(partial)*19.40*

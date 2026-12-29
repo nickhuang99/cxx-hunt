@@ -1,0 +1,11 @@
+Relaxing some constexpr restrictions (FTM)*	P2448R2	13	17 (partial)19	
+Simpler implicit move (FTM)*	P2266R3	13	13	
+static operator() (FTM)*	P1169R4	13	16	
+Requirements for optional extended floating-point types	P1467R9	13		N/A
+Class template argument deduction from inherited constructors	P2582R1	14		
+Attribute [[assume]]	P1774R8	13	19	
+Support for UTF-8 as a portable source file encoding	P2295R6	13*	15*	19.0 (Update 2)**
+static operator[] (FTM)*	P2589R1	13	16	
+Permitting static constexpr variables in constexpr functions (FTM)*	P2647R1	13	16	
+Extending the lifetime of temporaries in range-based for loop initializer (FTM)*	P2644R1P2718R0CWG2659	15	19	
+DR11: Change scope of lambda trailing-return-type	P2036R3P2579R0		17	

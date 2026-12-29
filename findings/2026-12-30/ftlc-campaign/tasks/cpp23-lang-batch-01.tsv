@@ -1,0 +1,11 @@
+Literal suffix for (signed) size_t (FTM)*	P0330R8	11	13	19.43*
+Make () more optional for lambdas	P1102R2	11	13	
+if consteval (FTM)*	P1938R3	12	14	
+Removing Garbage Collection Support	P2186R2	12	N/A	19.30*
+Narrowing contextual conversions in static_assert and constexpr if	P1401R5	9	13 (partial)*14	
+Trimming whitespaces before line splicing	P2223R2	Yes	Yes	
+Make declaration order layout mandated	P1847R4	Yes	Yes	Yes
+Removing mixed wide string literal concatenation	P2201R1	Yes	Yes	Yes
+Explicit object member functions (deducing this) (FTM)*	P0847R7	14	1819*	19.32*(partial)*
+auto(x) and auto{x} (FTM)*	P0849R8	12	15	
+#elifdef and #elifndef	P2334R1	12	13	19.40*
