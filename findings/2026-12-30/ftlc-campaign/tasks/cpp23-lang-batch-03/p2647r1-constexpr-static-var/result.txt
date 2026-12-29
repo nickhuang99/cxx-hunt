@@ -1,0 +1,12 @@
+# p2647r1-constexpr-static-var — Permitting static constexpr variables in constexpr functions (FTM)* (P2647R1)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=8091028f1456002a15ee46a3ae6a8f6a out='105 2'
+clang_run_rc=0 md5=8091028f1456002a15ee46a3ae6a8f6a out='105 2'
+ftlc_run_rc=0 md5=8091028f1456002a15ee46a3ae6a8f6a out='105 2'
+run_same=true
+# verdict: 支持
+# note: constexpr int f(int x){ static constexpr int base=100; return base+x; } + static_assert；constexpr 函数内的 static constexpr 数组；三方 cc=0 输出 md5=8091028f1456002a15ee46a3ae6a8f6a（105 2）相同；无专门 FTM 探针（三方都不定义 __cpp_constexpr_static_var）
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-LdyJ5w (中间文件仅在此)

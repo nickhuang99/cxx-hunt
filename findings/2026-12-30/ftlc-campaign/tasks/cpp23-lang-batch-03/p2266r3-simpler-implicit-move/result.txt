@@ -1,0 +1,12 @@
+# p2266r3-simpler-implicit-move — Simpler implicit move (FTM)* (P2266R3)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=2b93c17b3bdb9b17c0985664921ac4bb out='2\n3\n1 -1\n4'
+clang_run_rc=0 md5=2b93c17b3bdb9b17c0985664921ac4bb out='2\n3\n1 -1\n4'
+ftlc_run_rc=0 md5=2b93c17b3bdb9b17c0985664921ac4bb out='2\n3\n1 -1\n4'
+run_same=true
+# verdict: 支持
+# note: 返回值/返回右值引用的隐式 move（含 deleted copy 的按值参数 return s；S&& f(S&& r){return r;}）；三方 cc=0 输出 md5=2b93c17b3bdb9b17c0985664921ac4bb 相同（2|3|1 -1|4）；FTM __cpp_implicit_move=202207L 三方相同
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-LdyJ5w (中间文件仅在此)

@@ -1,0 +1,12 @@
+# p1774r8-assume — Attribute [[assume]] (P1774R8)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=0a7fb8fd5ca5aab01794a9253d58023a out='42 3 0'
+clang_run_rc=0 md5=0a7fb8fd5ca5aab01794a9253d58023a out='42 3 0'
+ftlc_run_rc=0 md5=0a7fb8fd5ca5aab01794a9253d58023a out='42 3 0'
+run_same=true
+# verdict: 支持
+# note: [[assume(x > 0)]] 语句形式；另测 [[assume(side(y)==3)]] 求值副作用：side() 不得被调用；三方 cc=0 输出 md5=0a7fb8fd5ca5aab01794a9253d58023a（42 3 0）相同；无专门 FTM（__cpp_attributes 三方同为 200809L）
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-LdyJ5w (中间文件仅在此)

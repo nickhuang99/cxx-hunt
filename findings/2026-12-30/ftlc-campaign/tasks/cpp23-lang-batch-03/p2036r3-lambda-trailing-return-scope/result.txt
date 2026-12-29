@@ -1,0 +1,12 @@
+# p2036r3-lambda-trailing-return-scope — DR11: Change scope of lambda trailing-return-type (P2036R3P2579R0)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=3c44fecdd0dc7b6cca2f9977815d4e6b out='6\n6\n3.5\n5'
+clang_run_rc=0 md5=3c44fecdd0dc7b6cca2f9977815d4e6b out='6\n6\n3.5\n5'
+ftlc_run=not_run(compile failed) ftlc_err='case.cpp:5:39: error: use of undeclared identifier 'n''
+run_same=false
+# verdict: DIFF
+# note: gcc/clang（P2036R3 是 DR，回溯到 C++11）接受 [n=4](int y)->decltype(n){return n+y;}，输出 md5=3c44fecdd0dc7b6cca2f9977815d4e6b（6|6|3.5|5）；ftlc cc=1：error: use of undeclared identifier 'n'（decltype 里的 init-capture 名找不到）；最小复现 min_repro.cpp 一条语句；反例 neg_undeclared.cpp 三方都拒；已查重（GitHub search 0 命中）→ issue-draft.md
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-LdyJ5w (中间文件仅在此)
