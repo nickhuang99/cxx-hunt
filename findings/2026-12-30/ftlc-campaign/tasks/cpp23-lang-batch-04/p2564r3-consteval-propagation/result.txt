@@ -1,0 +1,26 @@
+# p2564r3-consteval-propagation — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=d20e6ec9e5fea459e4be1e9dcaa7c92f out='f3=6 g=49 h=49|'
+clang: run_rc=0 md5=d20e6ec9e5fea459e4be1e9dcaa7c92f out='f3=6 g=49 h=49|'
+ftlc: run_rc=0 md5=d20e6ec9e5fea459e4be1e9dcaa7c92f out='f3=6 g=49 h=49|'
+
+-- neg_addr_immediate.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2564r3-consteval-propagation/neg_addr_immediate.cpp:6:10: error: taking address of an immediate function 'constexpr int f(T) [with T = int]'
+clang_err: p2564r3-consteval-propagation/neg_addr_immediate.cpp:6:11: error: cannot take address of immediate function 'f<int>' outside of an immediate invocation
+
+-- neg_runtime_call.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=6 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2564r3-consteval-propagation/neg_runtime_call.cpp:8:14: error: call to consteval function 'f<int>(((int)x))' is not a constant expression
+clang_err: p2564r3-consteval-propagation/neg_runtime_call.cpp:8:13: error: call to immediate function 'f<int>' is not a constant expression
+

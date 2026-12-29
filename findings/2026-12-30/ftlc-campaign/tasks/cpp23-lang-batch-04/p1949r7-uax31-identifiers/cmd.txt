@@ -1,0 +1,28 @@
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc
+sandbox: mktemp -d /tmp/ftlc-b04-XXXXXX (ALL intermediate files only there; HOME/TMPDIR set inside sandbox)
+
+# per-file three-way commands (also in run3x.sh in the batch dir: ./run3x.sh <file.cpp> <sb> run)
+# --- case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/case.cpp -o $SB/case.ftlc.out ; $SB/case.ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/case.cpp -o $SB/case.gcc.out ; $SB/case.gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $SB/case.cpp -o $SB/case.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ ; $SB/case.clang.out
+# --- neg_emoji.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/neg_emoji.cpp -o $SB/neg_emoji.ftlc.out ; $SB/neg_emoji.ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/neg_emoji.cpp -o $SB/neg_emoji.gcc.out ; $SB/neg_emoji.gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $SB/neg_emoji.cpp -o $SB/neg_emoji.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ ; $SB/neg_emoji.clang.out
+# --- neg_unassigned.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/neg_unassigned.cpp -o $SB/neg_unassigned.ftlc.out ; $SB/neg_unassigned.ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/neg_unassigned.cpp -o $SB/neg_unassigned.gcc.out ; $SB/neg_unassigned.gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $SB/neg_unassigned.cpp -o $SB/neg_unassigned.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ ; $SB/neg_unassigned.clang.out
+# --- neg_zwj.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/neg_zwj.cpp -o $SB/neg_zwj.ftlc.out ; $SB/neg_zwj.ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/neg_zwj.cpp -o $SB/neg_zwj.gcc.out ; $SB/neg_zwj.gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $SB/neg_zwj.cpp -o $SB/neg_zwj.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ ; $SB/neg_zwj.clang.out
+# --- neg_zwnj.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/neg_zwnj.cpp -o $SB/neg_zwnj.ftlc.out ; $SB/neg_zwnj.ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/neg_zwnj.cpp -o $SB/neg_zwnj.gcc.out ; $SB/neg_zwnj.gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $SB/neg_zwnj.cpp -o $SB/neg_zwnj.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ ; $SB/neg_zwnj.clang.out
+
+# FTM probe (case-relevant):
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -dM -E -x c++ /dev/null | grep __cpp_

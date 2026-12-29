@@ -1,0 +1,6 @@
+# p2280r4-unknown-refs-constexpr — 判定: 支持
+
+**特性**：P2280R4「Using unknown pointers and references in constant expressions」（DR11，C++23）。**为什么引入**：C++11 起表达式里出现「引用对象生命周期开始于本求值之外」的 id-expression / `*this` 就不是常量表达式，导致把 `int (&)[N]` 参数或成员函数里不读取成员数据、只查类型/调用 static constexpr 函数的用法无法在常量求值里用。P2280R4 允许引用未知对象（identity 不可知也无妨）；指针仍不可（cppreference `language/constant_expression.html` DR 表：`P2280R4 C++11 evaluating an expression containing an identifier expression or * this that refers to an object or reference whose lifetime began outside this evaluation is not a constant expression → it can be a constant expression`；GCC 实现 r14-5979 / PR106650）。
+**正例 case.cpp**（`template<class T, size_t N> constexpr size_t array_size(T (&)[N])`；`void check(int const (&param)[3]) { constexpr auto s = array_size(param); static_assert(s==3); }`；`void check2(A const& a){ constexpr int m=a.max(); constexpr int sz=a.size(); }` — 不读取成员数据的 constexpr 成员函数；`double (&r)[5]`）：三方 cc=0，输出逐字节相同 `param_size=3 d=5 m=99 sz=3`（md5 1a10a7b9600c3cc715f1eaf7e134dbf3）。
+**负例 neg_pointer_unknown.cpp**（指针 `T (*)[N]` 参数用于 constexpr）：三方均 cc=1（gcc `'param' is not a constant expression`；clang/ftlc `constexpr variable 's' must be initialized by a constant expression`）。
+**判定：支持**。

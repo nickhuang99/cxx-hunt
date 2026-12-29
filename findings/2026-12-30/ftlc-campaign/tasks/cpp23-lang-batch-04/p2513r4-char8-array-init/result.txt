@@ -1,0 +1,28 @@
+# p2513r4-char8-array-init — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=6d5a0ef806f36d6bb2d5b72a7aec13d6 out='a=4 cmp=0 tail=0 b=4 b2=122 c=6 c5=0 d=2|'
+clang: run_rc=0 md5=6d5a0ef806f36d6bb2d5b72a7aec13d6 out='a=4 cmp=0 tail=0 b=4 b2=122 c=6 c5=0 d=2|'
+ftlc: run_rc=0 md5=6d5a0ef806f36d6bb2d5b72a7aec13d6 out='a=4 cmp=0 tail=0 b=4 b2=122 c=6 c5=0 d=2|'
+
+-- ext_signed_char.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2513r4-char8-array-init/ext_signed_char.cpp:2:19: error: cannot initialize array of 'signed char' from a string literal with type array of 'char8_t'
+clang_err: p2513r4-char8-array-init/ext_signed_char.cpp:2:13: error: initialization of char array with UTF-8 string literal is not permitted by C++20
+ftlc_err: p2513r4-char8-array-init/ext_signed_char.cpp:2:19: error: cannot initialize array of 'signed char' from a string literal with type array of 'char8_t'
+
+-- neg_too_long.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2513r4-char8-array-init/neg_too_long.cpp:2:13: error: initializer-string for 'char [2]' is too long [-fpermissive]
+clang_err: p2513r4-char8-array-init/neg_too_long.cpp:2:13: error: initializer-string for char array is too long, array size is 2 but initializer has size 4 (including the null terminating cha
+ftlc_err: p2513r4-char8-array-init/neg_too_long.cpp:2:13: error: initializer-string for 'char[2]' is too long
+

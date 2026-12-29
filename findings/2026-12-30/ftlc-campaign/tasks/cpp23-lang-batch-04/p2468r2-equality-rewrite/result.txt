@@ -1,0 +1,18 @@
+# p2468r2-equality-rewrite — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=4aef10b1f0206193d2aac3b590b2f331 out='0 1 0 0|'
+clang: run_rc=0 md5=4aef10b1f0206193d2aac3b590b2f331 out='0 1 0 0|'
+ftlc: run_rc=0 md5=4aef10b1f0206193d2aac3b590b2f331 out='0 1 0 0|'
+
+-- neg_conversion_op.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2468r2-equality-rewrite/neg_conversion_op.cpp:9:18: error: ambiguous overload for 'operator!=' (operand types are 'std::nullptr_t' and 'Iterator')
+clang_err: p2468r2-equality-rewrite/neg_conversion_op.cpp:9:18: error: use of overloaded operator '!=' is ambiguous (with operand types 'std::nullptr_t' and 'Iterator')
+

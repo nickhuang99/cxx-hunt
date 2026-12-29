@@ -1,0 +1,36 @@
+# p1949r7-uax31-identifiers — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=fe59a05ba880dc4ad0d50e7401b1648d out='1 2 3 4|'
+clang: run_rc=0 md5=fe59a05ba880dc4ad0d50e7401b1648d out='1 2 3 4|'
+ftlc: run_rc=0 md5=fe59a05ba880dc4ad0d50e7401b1648d out='1 2 3 4|'
+
+-- neg_emoji.cpp
+compile: gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang_err: p1949r7-uax31-identifiers/neg_emoji.cpp:2:5: error: expected unqualified-id
+
+-- neg_unassigned.cpp
+compile: gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang_err: p1949r7-uax31-identifiers/neg_unassigned.cpp:2:5: error: expected unqualified-id
+
+-- neg_zwj.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+
+-- neg_zwnj.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+

@@ -1,0 +1,11 @@
+# p2564r3-consteval-propagation — 判定: DIFF
+
+**特性**：P2564R3「consteval needs to propagate up」（DR20）。**为什么引入**：consteval 函数调用 consteval 函数时，只要参数不是常量就报错（即使在 constexpr 函数体里，或依赖模板参数）；P2564 引入 immediate-escalating function / immediate-escalating expression，让包含立即调用未知表达式的最内层 constexpr 函数（模板特化、lambda、默认成员初始化器等）被提升为 immediate function。FTM `__cpp_consteval` 202211L。参照：cppreference `language/consteval.html`、`feature_test.html`；ISO 本地 `expr.const`、`dcl.constexpr`；GCC 实现记录（gcc r14-6129，PR107687）。
+
+**正例 case.cpp**（`consteval int id(int); template<class T> constexpr int f(T t){ return t + id(t); }`，`f<int>` 被提升为 immediate；`f(3)` 常数求值、`&g<int>`（`g` 中 `id(42)` 已是常量 → 不提升））：三方 cc=0 且输出逐字节相同（`f3=6 g=49 h=49`，md5 d20e6ec9e5fea459e4be1e9dcaa7c92f）。**提升本身 ftlc 在正例上行为一致**（例如 `f(3)` 的 static_assert 通过、`g(45)` 不提升可运行）。
+**反例（DIFF）**：三个探针，gcc 16.2.0 与 clang 23.1.7 均拒绝（cc=1），ftlc 接受（cc=0）并运行出结果或 rc=6：
+1. `neg_addr_immediate.cpp`: `template<class T> constexpr int f(T t){ return t + id(t); } auto p = &f<int>;` — 取被提升 immediate 函数的地址非法（[expr.const]/5 + dcl.constexpr：`taking address of an immediate function`）。gcc: `taking address of an immediate function 'constexpr int f(T) [with T = int]'`；clang: `cannot take address of immediate function 'f<int>' outside of an immediate invocation`；ftlc cc=0。**repro**: `min_addr.cpp`（独立于目录外的最小复现，见 `repro_addr_immediate.cpp`）。
+2. `neg_runtime_call.cpp`: `int main(){ volatile int x=3; return f(x); }` — 调 immediate 函数且实参非常量。gcc: `call to consteval function 'f<int>(((int)x))' is not a constant expression`；clang: `call to immediate function 'f<int>' is not a constant expression`；ftlc cc=0，运行 rc=6。
+3. 相关根因证据：ftlc 宏 `__cpp_consteval=201811L`（gcc/clang 202211L），ftlc 根本没有实现 P2564 的 immediate escalation；它把 `f<int>` 仍当普通 constexpr 函数接受调用。已查重 GitHub：`P2564` 命中 #701（open，`<version>: 43 feature-test macros are not defined and 15 have an older value`，正文列 `__cpp_consteval 201811→202211 immediate-escalating functions (P2564)`）；`consteval` 命中 #360（closed，`a consteval call that is not a constant expression is accepted inside a constexpr function and runs at run time`）。行为侧（接受 &f<int> 与运行时调用）未见单独 issue → 候选 bug，见 `issue-draft.md` + `repro_addr_immediate.cpp` / `repro_runtime_call.cpp`。
+
+**判定：DIFF**（gcc=clang 均拒，ftlc 接受；候选 bug。#701 登记了宏缺失，行为差异是独立证据）。

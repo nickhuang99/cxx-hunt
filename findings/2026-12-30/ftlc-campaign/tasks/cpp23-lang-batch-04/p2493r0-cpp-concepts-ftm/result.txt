@@ -1,0 +1,17 @@
+# p2493r0-cpp-concepts-ftm — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=bc4b38ee1cca7f6425050d2d9d33b4ed out='__cpp_concepts=202002 Addable<int>=1 has_type<S>=1 add=5|'
+clang: run_rc=0 md5=bc4b38ee1cca7f6425050d2d9d33b4ed out='__cpp_concepts=202002 Addable<int>=1 has_type<S>=1 add=5|'
+ftlc: run_rc=0 md5=294e2c1175972f012c052bd6c0b4be76 out='__cpp_concepts=201907 Addable<int>=1 has_type<S>=1 add=5|'
+
+-- neg_ftm_value.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc: run_rc=0 md5=f560c20699adcaaa2290b208b91ea900 out='cpp_concepts=202002|'
+clang: run_rc=0 md5=f560c20699adcaaa2290b208b91ea900 out='cpp_concepts=202002|'
+ftlc: run=not_run
+ftlc_err: p2493r0-cpp-concepts-ftm/neg_ftm_value.cpp:4:2: error: #error "__cpp_concepts is below the P2493R0 value 202002L"
+

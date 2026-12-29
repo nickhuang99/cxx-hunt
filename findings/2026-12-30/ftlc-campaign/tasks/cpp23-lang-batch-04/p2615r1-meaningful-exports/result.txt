@@ -1,0 +1,27 @@
+# p2615r1-meaningful-exports — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+ftlc_err: p2615r1-meaningful-exports/case.cpp:3:1: error: FTLC does not support C++ modules other than `import std;`
+
+-- ext_internal_linkage.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+ftlc_err: p2615r1-meaningful-exports/ext_internal_linkage.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`
+
+-- neg_unnamed_ns.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2615r1-meaningful-exports/neg_unnamed_ns.cpp:5:8: error: exporting unnamed namespace
+clang_err: p2615r1-meaningful-exports/neg_unnamed_ns.cpp:5:18: error: anonymous namespaces cannot be exported
+ftlc_err: p2615r1-meaningful-exports/neg_unnamed_ns.cpp:4:1: error: FTLC does not support C++ modules other than `import std;`
+

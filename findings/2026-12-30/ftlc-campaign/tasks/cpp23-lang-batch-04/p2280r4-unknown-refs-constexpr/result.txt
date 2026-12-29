@@ -1,0 +1,19 @@
+# p2280r4-unknown-refs-constexpr — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=1a10a7b9600c3cc715f1eaf7e134dbf3 out='param_size=3|d=5|m=99 sz=3|'
+clang: run_rc=0 md5=1a10a7b9600c3cc715f1eaf7e134dbf3 out='param_size=3|d=5|m=99 sz=3|'
+ftlc: run_rc=0 md5=1a10a7b9600c3cc715f1eaf7e134dbf3 out='param_size=3|d=5|m=99 sz=3|'
+
+-- neg_pointer_unknown.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2280r4-unknown-refs-constexpr/neg_pointer_unknown.cpp:7:39: error: 'param' is not a constant expression
+clang_err: p2280r4-unknown-refs-constexpr/neg_pointer_unknown.cpp:7:20: error: constexpr variable 's' must be initialized by a constant expression
+ftlc_err: p2280r4-unknown-refs-constexpr/neg_pointer_unknown.cpp:7:20: error: constexpr variable 's' must be initialized by a constant expression
+

@@ -1,0 +1,16 @@
+# p2156r1-duplicate-attributes — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=6a4eed9ae56325d60660c69d183db8f2 out='7 8 5 9|'
+clang: run_rc=0 md5=6a4eed9ae56325d60660c69d183db8f2 out='7 8 5 9|'
+ftlc: run_rc=0 md5=6a4eed9ae56325d60660c69d183db8f2 out='7 8 5 9|'
+
+-- ext_unknown_dup.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=f303b7d2f2b87f9e16df05e2bca7c409 out='1 2|'
+clang: run_rc=0 md5=f303b7d2f2b87f9e16df05e2bca7c409 out='1 2|'
+ftlc: run_rc=0 md5=f303b7d2f2b87f9e16df05e2bca7c409 out='1 2|'
+

@@ -1,0 +1,10 @@
+# p2460r2-wchar-t — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; p2615r1 files compiled with -c (gcc adds -fmodules-ts); FTLC_NOCACHE=1 for ftlc
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=23e270a6ad00765a57a9c5767c3ed16f out='sizeof=4 signed=1 a=1 b=233 len=4|'
+clang: run_rc=0 md5=23e270a6ad00765a57a9c5767c3ed16f out='sizeof=4 signed=1 a=1 b=233 len=4|'
+ftlc: run_rc=0 md5=23e270a6ad00765a57a9c5767c3ed16f out='sizeof=4 signed=1 a=1 b=233 len=4|'
+
