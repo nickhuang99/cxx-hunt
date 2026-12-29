@@ -1,0 +1,4 @@
+HP 亲自复现 (2026-12-30 07:3x):
+hex-float-literal min/min.cpp: ftlc rc=0; gcc 16.2.0 compile rc=1; clang 23.1.7 compile rc=1
+NOTE: gcc -fsyntax-only returns 0 for [[fallthrough]] (attribute validation happens in full compile) -- must use full compile for rc.
+issue filed: see hp-issue.txt
