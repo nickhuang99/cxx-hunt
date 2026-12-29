@@ -1,0 +1,1 @@
+HP repro 2026-12-30: p2564r3 2 repros ftlc=0 gcc=1 clang=1; p2468r2 repro ftlc=0 gcc=1 clang=1; p2493r0 known #701 no new issue
