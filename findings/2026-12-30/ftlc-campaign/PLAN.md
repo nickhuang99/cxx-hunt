@@ -83,3 +83,10 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 ## 13. #1202 根因+补丁（已发 comment 8202940920）
 - 根因：`src/driver/main.cpp` `scan_text()` 只认 `#include`，`%:include` 不进入 prelude_selection → sel.headers 缺 iostream → 库镜像没加载 → `std::cout` undeclared。
 - 补丁 0001-fix-digraph-include-prescan.patch（~12 行，放 `bugs/01-digraph-include/`）：自举 31s；用例 rc 1→0 运行输出 1；`%:include <map>` 也通；51 个 train 程序 old/new rc 全同（diffs=0）。
+
+## 14. #1203 根因+补丁（已发 comment 8203086671）
+- 根因：parse_exprs.cpp:5325 `static_cast`→vector 分支带 `v->ty->is_class()` 守卫，而 `is_class()` 排除 std_vector（ast.h:374）；int 操作数落到 cast_full→cannot_convert(1216)。
+- 补丁 0001-fix-static-cast-vector.patch（1 行，去掉 v->ty->is_class() 守卫）；自举 rc=0；`static_cast<std::vector<int>>(10)` rc0 且 size()==10；51 train diffs=0。
+
+## 15. worker 开始认领（07:11-07:16）
+- batch-01 01a2c409-ee3c claimed；batch-02 01a2c409-f81f claimed；batch-03 01a2c40a-0095 claimed；batch-04 01a2c40a-08a4 claimed —— 4/4 并行已认领。

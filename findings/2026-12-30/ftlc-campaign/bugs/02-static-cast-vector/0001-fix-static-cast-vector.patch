@@ -1,0 +1,11 @@
+--- /tmp/rysana-os-ftlc-04df8fc/src/front/parse_exprs.cpp	2026-12-29 22:00:33.000000000 +0800
++++ src/front/parse_exprs.cpp	2026-12-30 07:15:42.886878379 +0800
+@@ -5322,7 +5322,7 @@
+             }
+         }
+     }
+-    if (name == "static_cast" && cxx() && ty->is_vector() && v->ty->is_class()) {
++    if (name == "static_cast" && cxx() && ty->is_vector()) {
+         Var* tmp = owned_temp(ty, loc);
+         Vec<Expr*> args{v};
+         Expr* init = vector_init(tmp, args, nullptr, loc);
