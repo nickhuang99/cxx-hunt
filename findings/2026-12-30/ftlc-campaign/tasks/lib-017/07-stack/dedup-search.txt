@@ -1,0 +1,31 @@
+# dedup search — lib-017/07-stack
+#
+# method: local 1274-issue snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json
+#         (fetched 2026-12-30) + live GitHub search API (anonymous, repo:rysana-os/ftlc is:issue), 2026-12-30
+#
+# local snapshot keyword scan:
+#   "stack("  -> 2 hits: #689 (pthread_attr_setstack, closed), #1103 (a64 SP inline asm) — unrelated
+#   "queue("  -> 2 hits: #135, #1207 (a64-macos dispatch header) — unrelated
+#   "adaptors"-> 4 hits: #32 (reverse_iterator/Boost), #701 (FTM macros), #832 (range adaptors eager begin), #992 (priority_queue::swap) — none about the adaptor constructors
+#   "container adaptor" -> 0 hits
+#   "const C2" / "begin(); x.end()" -> 0 hits
+#   "std::stack" -> 3 hits: #701, #1239 (stacktrace stub), #1251 (stacktrace formatter) — unrelated
+#   nearby constraint-family issues (different root cause, not duplicates):
+#     #1177 std::vector<int>(n, value, x) accepts 3rd arg that is not an allocator
+#     #1093 smart-pointer constraints accept invalid array conversions
+#     #1233 pair construction from tuple (C++23 leak)
+#   => no issue reports std::stack/std::queue accepting a foreign range in a constructor.
+#
+# live GitHub search (anonymous api.github.com/search/issues, 2026-12-30):
+#   q=repo:rysana-os/ftlc is:issue stack constructor container lvalue          -> 0 results
+#   q=repo:rysana-os/ftlc is:issue container adaptor constructor range accepts  -> 0 results
+#   q=repo:rysana-os/ftlc is:issue std::stack constructor vector accepted       -> 0 results
+#   q=repo:rysana-os/ftlc is:issue stack queue constraint C2 begin end accepts  -> 0 results
+#
+# related but NOT the same issue:
+#   #648 (open) priority_queue with a deleted comparator constructor appears default constructible
+#   cpp17-lib-batch-12/12-stack-deduction-guides: from_range deduction guides leak into -std=c++17 (version gate, not this)
+#
+# conclusion: NEW candidate — ftlc's container adaptors (stack/queue) have an unconstrained
+# `template <class C2> requires requires(const C2& x) { x.begin(); x.end(); }` constructor
+# (src/rt/prelude/adaptors.hpp:26-27 for stack, :95-96 for queue). No duplicate found.

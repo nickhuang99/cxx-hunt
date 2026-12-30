@@ -1,0 +1,20 @@
+01-unordered-set	unordered_set::unordered_set	C++23	0	0	0	true	支持	unordered_set 构造/insert/contains/count/erase；只比 size/count/返回值，不打印遍历序（实现定义）
+02-unordered-map	unordered_map::unordered_map	C++23	0	0	0	true	支持	unordered_map 构造/operator[]/at/contains/erase；不打印遍历序
+03-unordered-multiset	unordered_multiset::unordered_multiset	C++23	0	0	0	true	支持	unordered_multiset（头文件 <unordered_set>）重复计数/equal_range/count(key)/erase(key)
+04-unordered-multimap	unordered_multimap::unordered_multimap	C++23	0	0	0	true	支持	unordered_multimap（头文件 <unordered_map>）重复键 equal_range 与 erase(key) 返回数
+05-priority-queue	priority_queue::priority_queue	C++23	0	0	0	true	支持	priority_queue 大顶/小顶 push/top/pop 顺序（输出确定）
+06-queue	queue::queue	C++23	0	0	0	true	支持	queue push/front/back/pop/size 与 deque 构造
+07-stack	stack::stack	C++23	1	1	0	n/a	DIFF	stack 构造穿透：非法形式 stack<int>(vector<int>&)（默认 Container 是 deque，vector 不可转换）gcc/clang 拒、ftlc 经无约束 C2 模板构造接受 → DIFF（repro_min.cpp；probe_queue/probe_move 同根；probe_valid 合法形式三方一致）
+08-flat-set	flat_set::flat_set	C++23	0	0	0	true	支持	flat_set 有序去重 / insert 重复 / contains / erase / 有序遍历
+09-flat-map	flat_map::flat_map	C++23	0	0	0	true	支持	flat_map operator[]/at/contains/erase + 有序键遍历（auto&& 取 pair<const int&,int&>）
+10-flat-multiset	flat_multiset::flat_multiset	C++23	0	0	0	true	支持	flat_multiset（头文件 <flat_set>）重复保留 / equal_range / count / 有序遍历
+11-flat-multimap	flat_multimap::flat_multimap	C++23	0	0	0	true	支持	flat_multimap（头文件 <flat_map>）重复键 equal_range 计数 / erase(key) / 有序遍历
+12-ranges	ranges	C++23	0	0	0	true	支持	std::ranges：iota/reverse/sort + filter 视图 + ranges::count 穿透
+13-slide-iter-deref	slide_view::iterator::operator*	C++23	0	0	0	true	支持	views::slide 迭代器解引用得窗口（operator*），检查窗口 size/front/back 与 ++ 后的下一窗口
+14-slide-iter-index	slide_view::iterator::operator[]	C++23	0	0	0	true	支持	views::slide 迭代器 operator[](n) 取第 n 个窗口
+15-stride-iter-cmp	stride_view::iterator::operator cmp	C++23	0	0	0	true	支持	views::stride 迭代器 ==/!= 遍历计数与 b==begin
+16-stride-iter-arith2	stride_view::iterator::operator+= / -= (arith2)	C++23	0	0	0	true	支持	views::stride 迭代器 += / -= 后取值与 distance
+17-stride-iter-move	stride_view::iterator::iter_move	C++23	0	0	0	true	支持	ranges::iter_move(stride_iterator) 返回底层元素右值引用（is_same int&&）
+18-stride-iter-swap	stride_view::iterator::iter_swap	C++23	0	0	0	true	支持	ranges::iter_swap 交换 views::stride 两个迭代器指向的底层元素
+19-stride-iter-deref	stride_view::iterator::operator*	C++23	0	0	0	true	支持	views::stride 迭代器解引用取值并 ++
+20-stride-iter-index	stride_view::iterator::operator[]	C++23	0	0	0	true	支持	views::stride 迭代器 operator[](n) 跳过 n 步取值
