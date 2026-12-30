@@ -6,15 +6,16 @@
 
 | 组 | 数量 | 内容 | 处置 |
 |---|---|---|---|
-| G1 accepts-ill-formed（语义差异） | 20 | ftlc cc=0 gcc=clang cc=1（如 [[fallthrough]] 位置、0x1.8 无指数、constexpr 赋值、auto x{1,2}、inline 块作用域、throw(T) 等） | 多数已发 issue #1211–#1263；逐条核对是否已提，未提的按新 issue 提 |
-| G2 rejects-valid（缺符号/缺 header/缺约束） | 10 | ftlc cc=1 gcc=clang cc=0（如 <stacktrace> stub #1239、GC 库 #1238、is_aggregate #1234 等） | 同样的 issue 已发；本组逐条核 |
-| G3 FTM(#701) | 3 | __cpp_* 宏值/缺失（#701 已知） | 不重提，只在 issue 挂 comment 或忽略 |
-| G4 static_assert-unchecked(#410/#888) | 2 | static_assert 条件未求值只 warn | 归 #410/#888，不重提 |
-| G5 dup/既有 issue | 4 | #1046/#16/#1215/#1210 等 | 不重提 |
-| G6 gcc≠clang（非 ftlc-only） | 1 | p0001r1 remove register（clang error, gcc warn, ftlc 静默） | 不提交，只在 HP 记录 |
-| G7 未归档/无 draft | 8 | 见下表 | 逐条判定是否值得单独新 issue（可能与已提重合） |
+| G1 accepts-ill-formed（语义差异） | 36 | ftlc cc=0 gcc=clang cc=1（[[fallthrough]] 位置、0x1.8 无指数、auto x{1,2}、inline 块作用域、throw(T)、size 等） | 全部已发 issue #1211–#1263；无漏提 |
+| G2 rejects-valid（缺符号/缺 header/缺约束） | 4 | ftlc cc=1 gcc=clang cc=0 | 全部已发 issue（含 #1234/#1238/#1239 等） |
+| G3 FTM(#701) | 1 | __cpp_* 宏值（#701 已知） | 不重提 |
+| G4 static_assert-unchecked(#410/#888) | 1 | static_assert 条件未求值只 warn | 不重提 |
+| G5 dup/既有 issue | 5 | #1046/#16/#1215/#1210 等 | 不重提 |
+| G6 gcc≠clang（非 ftlc-only） | 1 | p0001r1 remove register | 不提交 |
+| G7 无 draft 的 8 条 | — | 逐条见下表：3 条属 G1 已提、1 条 #1210、1 条 #1298、1 条 G6、2 条已提 | 无漏提 |
 
-> 注：另有扩展 25 批（C++14/20/26）的 95 条 DIFF：已提 issue #1276–#1360 的源头，除 1 条 ftlc 领先（p3309r3）、若干归 #410/#998/#810/#1121/#1311 家族外，其余均已提。复盘无「已判值得但未提」的漏项。
+> 计数命令（复核用）：`awk -F'\t' '$8=="DIFF"' tasks/cpp{11,17,23}*/batch-result.tsv` 后按 note 关键词分组。
+> 另有扩展 25 批（C++14/20/26）95 条 DIFF：是 #1276–#1360 的来源；除 1 条 ftlc 领先（p3309r3）、9 条归 #410/#998/#810/#1121/#1311 家族外，其余 85 条均已提 issue。
 
 ### G7 待逐条判定（8 条）
 | batch | feature | 现象（note 摘） | 判定 |
