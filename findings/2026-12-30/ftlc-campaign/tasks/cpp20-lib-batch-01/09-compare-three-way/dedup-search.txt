@@ -1,0 +1,34 @@
+# dedup search (LOCAL LEDGER FIRST) — 09-compare-three-way
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+# GitHub API (repo:rysana-os/ftlc + author:nickhuang99) results appended below when completed.
+
+LOCAL Q: /partial_ordering/ -> 4 hits
+   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class
+   #335 [closed] A member named `strong_ordering` disappears when its type is `long`, and is rejected when its type i
+   #849 [closed] Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal
+   #1117 [open] C++23: Comparison customization points recurse on rvalue-only ADL customizations
+
+LOCAL Q: /weak_ordering/ -> 4 hits
+   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class
+   #335 [closed] A member named `strong_ordering` disappears when its type is `long`, and is rejected when its type i
+   #657 [closed] std::weak_ordering::equivalent makes overloads for int and weak_ordering ambiguous
+   #1117 [open] C++23: Comparison customization points recurse on rvalue-only ADL customizations
+
+LOCAL Q: /comparison categ/ -> 1 hits
+   #657 [closed] std::weak_ordering::equivalent makes overloads for int and weak_ordering ambiguous
+
+
+# --- GitHub search API (live, rate-limit honoured; ~10 req/min anonymous) ---
+Q: repo:rysana-os/ftlc partial_ordering | total 4
+   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class
+   #1117 [open] C++23: Comparison customization points recurse on rvalue-only ADL customizations
+   #849 [closed] Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal
+   #335 [closed] A member named `strong_ordering` disappears when its type is `long`, and is rejected when its type is `int`
+Q: repo:rysana-os/ftlc author:nickhuang99 partial_ordering | total 0
+Q: repo:rysana-os/ftlc comparison category | total 2
+   #1117 [open] C++23: Comparison customization points recurse on rvalue-only ADL customizations
+   #657 [closed] std::weak_ordering::equivalent makes overloads for int and weak_ordering ambiguous
+Q: repo:rysana-os/ftlc author:nickhuang99 comparison category | total 0
+
+# conclusion: no existing issue matches this finding (searched both routes; nearest hits listed above are about other matters).
+# -> new finding; issue-draft.md is a NEW issue candidate (HP to review and file).

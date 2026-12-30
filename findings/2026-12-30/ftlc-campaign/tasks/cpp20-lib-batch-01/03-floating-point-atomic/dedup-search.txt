@@ -1,0 +1,27 @@
+# dedup search (LOCAL LEDGER FIRST) — 03-floating-point-atomic
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+# GitHub API (repo:rysana-os/ftlc + author:nickhuang99) results appended below when completed.
+
+LOCAL Q: /atomic.{0,20}(double|float)/ -> 1 hits
+   #994 [open] C++23 library: atomic_ref compares padding and exposes invalid floating-point bitwise operations
+
+LOCAL Q: /\*=|/=/ -> 6 hits
+   #548 [open] Integer multiplicative reductions are refused as non-reductions (Phi) and are 4.7-6.2x slower
+   #564 [open] std::complex<double> division calls ilogb/ldexp for huge operands whose quotient is normal (3.4-3.8x
+   #720 [open] C feature request and patch for `_Defer`, `<stddefer.h>` and `-fdefer-ts`
+   #985 [open] C++: the right operand of a compound assignment is evaluated too late: `a[i++] += i` and `*p++ += *p
+   #1149 [open] a64: always_inline on a lambda is accepted and ignored
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+
+LOCAL Q: /atomic_float/ -> 0 hits
+
+
+# --- GitHub search API (live, rate-limit honoured; ~10 req/min anonymous) ---
+Q: repo:rysana-os/ftlc atomic double | total 1
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+Q: repo:rysana-os/ftlc author:nickhuang99 atomic double | total 0
+Q: repo:rysana-os/ftlc atomic_float | total 0
+Q: repo:rysana-os/ftlc author:nickhuang99 atomic_float | total 0
+
+# conclusion: no existing issue matches this finding (searched both routes; nearest hits listed above are about other matters).
+# -> new finding; issue-draft.md is a NEW issue candidate (HP to review and file).

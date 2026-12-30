@@ -1,0 +1,47 @@
+# dedup search (LOCAL LEDGER FIRST) — 15-std-span
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+# GitHub API (repo:rysana-os/ftlc + author:nickhuang99) results appended below when completed.
+
+LOCAL Q: /span.*extent|span</ -> 24 hits
+   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*`
+   #60 [open] 0.4.23 rejects scoped enum callbacks in mixed builds and lacks Darwin thread and backtrace APIs
+   #159 [closed] C++: compiler stack limit during list initialization with a dependent initializer_list element type
+   #160 [closed] C++: non-viable constructor template makes an unrelated overload ambiguous
+   #170 [closed] `std::span<int>()` is rejected when the program has a concept named `span` in any namespace
+   #211 [closed] Wrong code when a program has C and C++ files: implicit virtual destructor compiled before a member'
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std
+   #446 [closed] C++: non-deduced constructor parameter makes an unrelated overload ambiguous (follow-up to #160)
+   #453 [closed] No way to enable bounds checks for vector, span, string or optional
+   #650 [open] std::span<int>::const_iterator differs from the C++23 const_iterator alias
+
+LOCAL Q: /span.{0,30}construct/ -> 5 hits
+   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*`
+   #54 [open] A protected member alias template is rejected in the template parameter list of a derived class's me
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std
+   #791 [open] `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layout_left`
+   #1084 [open] C++23: five span and string_view range-constructor defects involving ADL, sentinels and borrowed ran
+
+LOCAL Q: /P0122/ -> 0 hits
+
+
+# --- GitHub search API (live, rate-limit honoured; ~10 req/min anonymous) ---
+Q: repo:rysana-os/ftlc span extent | total 5
+   #850 [open] `layout_stride::mapping::is_exhaustive()` ignores the required stride-permutation criterion for unit and zero 
+   #808 [open] Default-constructed `std::layout_stride::mapping` leaves strides zero instead of `layout_right` strides
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+   #732 [closed] `std::span::first<N>` / `last<N>` / `subspan<Off,N>` omit compile-time bounds checks
+   #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+Q: repo:rysana-os/ftlc author:nickhuang99 span extent | total 0
+Q: repo:rysana-os/ftlc span<int | total 28
+   #650 [open] std::span<int>::const_iterator differs from the C++23 const_iterator alias
+   #808 [open] Default-constructed `std::layout_stride::mapping` leaves strides zero instead of `layout_right` strides
+   #850 [open] `layout_stride::mapping::is_exhaustive()` ignores the required stride-permutation criterion for unit and zero 
+   #914 [open] C++: std::span conversion depends on member declaration order
+   #1084 [open] C++23: five span and string_view range-constructor defects involving ADL, sentinels and borrowed ranges
+   #60 [open] 0.4.23 rejects scoped enum callbacks in mixed builds and lacks Darwin thread and backtrace APIs
+   #233 [open] x64 strcspn slows sharply when the reject set grows from three bytes to four
+   #825 [open] `std::ispanstream::span()` returns the full backing buffer instead of `rdbuf()->span()`
+Q: repo:rysana-os/ftlc author:nickhuang99 span<int | total 0
+
+# conclusion: no existing issue matches this finding (searched both routes; nearest hits listed above are about other matters).
+# -> new finding; issue-draft.md is a NEW issue candidate (HP to review and file).

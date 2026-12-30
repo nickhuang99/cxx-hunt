@@ -1,0 +1,20 @@
+Environment: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+Sandbox (all intermediates live only here): export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX)
+  export HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp FTLC_NOCACHE=1 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+Flags: -std=c++20 -O0 for all three compilers.
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+CLANG_FLAGS="-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++"
+
+# 04-syncstream-osyncstream — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=b9c8d83c54b7b820311990f3e682f171
+STDOUT(gcc): os=[hello 42 then] | after_emit=[hello 42 thenA]
+STDOUT(clang): os=[hello 42 then] | after_emit=[hello 42 thenA]
+STDOUT(ftlc): os=[hello 42 then] | after_emit=[hello 42 thenA]
+
+VERDICT: 支持
+FTM: __cpp_lib_syncbuf=201803L (all 3 identical)
