@@ -50,3 +50,6 @@
 - 第 1 条（first_argument_type）已归档到已有 issue **#1569**（我们 12-30 从 cpp14-lib 批次提的，标题即「typed std::plus<int>/std::less<int>… lack required member typedefs」）——不是新 issue；已在 #1569 留 0.5.7 状态评论。0.5.5 rc=0 / 0.5.6+0.5.7 rc=1 这一变化写在该评论里。
 - 第 2 条（range_common_reference_t）查重 0 命中 → **新 issue #1663**（LWG 3860；godbolt P3qvvjEdM；gcc/clang rc=0、ftlc 0.5.5 rc=0、0.5.6/0.5.7 rc=1）。
 - 因此 suite 的 2 条 EXPECTATION-STALE（0.5.6 已在 manifest 标）实际都源自 **0.5.6 的库头变化**（0.5.7 未变），且两条都与 gcc/clang 不一致 → 不是「旧期望」，是 ftlc 0.5.6 起的行为偏离（一条已有 #1569、一条新 #1663）。此更正推翻了 manifest 原备注的「非缺陷」定性。
+
+## 平台范围声明（PM 2026-12-31 00:18 提醒）
+本次 0.5.7 复测**只在 x64-linux** 上做（自建二进制 tag b4d0130）；**没有实测 0.5.7 的 a64-linux 二进制**，因此本报告与任何结论**不外推到 ARM/a64**（a64-linux、a64-macos、x64-windows、wasm 均未测）。
