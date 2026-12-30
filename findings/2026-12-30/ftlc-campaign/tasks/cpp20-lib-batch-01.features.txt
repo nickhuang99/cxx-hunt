@@ -1,0 +1,20 @@
+std::endian (FTM)*	P0463R1	8	7	19.22*
+Extending std::make_shared() to support arrays (FTM)*	P0674R1	12	15	19.27*
+Floating-point atomic (FTM)*	P0020R6	10	18	19.22*
+Synchronized buffered (std::basic_osyncstream) (FTM)*	P0053R7	11	18	19.29 (16.10)*
+constexpr for <algorithm> and <utility> (FTM)*	P0202R3	10	8 (partial)12	19.26*
+More constexpr for <complex> (FTM)*	P0415R1	9	7 (partial)16	19.27*
+Make std::memory_order a scoped enumeration	P0439R0	9	9	19.25*
+String prefix and suffix checking: string(_view) ::starts_with / ends_with (FTM)*	P0457R2	9	6	19.21*
+Library support for operator<=> <compare> (FTM)*	P0768R1	10	7 (partial)12 (partial)*17	19.20* (partial)19.28 (16.9)*
+std::remove_cvref (FTM)*	P0550R2	9	6	19.20*
+[[nodiscard]] in the standard library	P0600R1	9	7 (partial)16	19.13* (partial)19.22*
+Using std::move in numeric algorithms	P0616R0	9	12	19.23*
+Utility to convert a pointer to a raw pointer (FTM)*	P0653R2	8	6	19.22*
+Atomic std::shared_ptr and std::weak_ptr (FTM)*	P0718R2	12		19.27*
+std::span (FTM)*	P0122R7	10	7	19.26*
+Calendar and Time zone (FTM)*	P0355R7	11 (partial)*13 (partial)*14	7 (partial)19 (partial)*	19.29 (16.10)*
+<version>	P0754R2	9	7	19.22*
+Comparing unordered containers	P0809R0	Yes	Yes	16.0*
+ConstexprIterator requirements (FTM)* (FTM)*	P0858R0	9	12	19.11*
+std::basic_string::reserve() should not shrink	P0966R1	11	8	19.25*

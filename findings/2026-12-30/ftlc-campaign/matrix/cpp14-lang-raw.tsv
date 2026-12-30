@@ -1,0 +1,13 @@
+feature	papers	gcc	clang	msvc
+Tweaked wording for contextual conversions	N3323	4.9	3.4	18.0*
+Binary literals (FTM)*	N3472	4.3*4.9	2.9	19.0 (2015)*
+decltype(auto), Return type deduction for normal functions (FTM)* (FTM)*	N3638	4.8 (partial)*4.9	3.3 (partial)*3.4	19.0 (2015)*
+Initialized/Generalized lambda captures (init-capture) (FTM)*	N3648	4.5 (partial)4.9	3.4	19.0 (2015)*
+Generic lambda expressions (FTM)*	N3649	4.9	3.4	19.0 (2015)*
+Variable templates (FTM)*	N3651	5	3.4	19.0 (Update 2)*
+Extended constexpr (FTM)*	N3652	5	3.4	19.10*
+Aggregates with default member initializers (FTM)*	N3653	5	3.3	19.10*
+Omitting/extending memory allocations	N3664	N/A	3.4	N/A
+[[deprecated]] attribute	N3760	4.9	3.4	19.0 (2015)*
+Sized deallocation (FTM)*	N3778	5	3.4	19.0 (2015)*
+Single quote as digit separator	N3781	4.9	3.4	19.0 (2015)*

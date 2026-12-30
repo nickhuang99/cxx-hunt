@@ -1,0 +1,20 @@
+std::philox_engine: counter-based random number engine (FTM)*	P2075R6			
+std::optional range support (FTM)*	P3168R2			
+std::is_virtual_base_of: type trait for detecting virtual base classes (FTM)*	P2985R0	15	20	
+std::dims for std::mdspan (FTM)*	P2389R2		19	
+DR11: Formal specification of the type of std::ignore	P2968R2	15	19	19.42*
+DR20: Removing the common reference requirement from the indirectly invocable concepts (FTM)*	P2997R1	15	19	19.42*
+Deprecating std::is_trivial and std::is_trivial_v	P3247R2	15		
+DR20: Algorithm function objects	P3136R1	Yes	Yes	19.39*
+std::ranges::cache_latest_view (FTM)*	P3138R5			
+Constraining std::expected equality operators (FTM)*	P3379R0	15		
+std::aligned_accessor: an std::mdspan accessor expressing pointer over-alignment (FTM)*	P2897R7			
+std::is_sufficiently_aligned: checks a pointer’s alignment precondition (FTM)*	P2897R7			
+std::atomic_ref::address() (FTM)*	P2835R7			
+DR11/20: cv-qualified types in std::atomic and std::atomic_ref	P3323R1			
+constexpr std::atomic and std::atomic_ref (FTM)*	P3309R3			
+constexpr for specialized memory algorithms (FTM)*	P3508R0P3369R0			
+Added new library headers from C23	P3370R1			
+<simd>: data-parallel types (FTM)*	P1928R15			
+A utility for creating execution environments	P3325R5			
+constexpr for exception types, e.g. std::bad_alloc, std::bad_cast etc. (FTM)*	P3068R6			

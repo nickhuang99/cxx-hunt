@@ -1,0 +1,12 @@
+std::shared_timed_mutex	N3659	5	3.4	19.0 (2015)*
+std::exchange (FTM)*	N3668	5	3.4	19.0 (2015)*
+Fixing constexpr member functions without const	N3669	5	3.4	19.0 (2015)*
+Addressing tuples by type: std::get<T>() (FTM)*	N3670	5	3.4	19.0 (2015)*
+Dual-Range std::equal, std::is_permutation, std::mismatch (FTM)*	N3671	5	3.4	19.0 (2015)*
+Alias templates for transformation traits (FTM)*	N3655	4.9	3.4	18.0*
+User-defined Literals for std::complex (FTM)*	N3779	4.9	3.4	19.0 (2015)*
+DR11: std::is_null_pointer (FTM)*	LWG2247	4.9	3.4	19.0 (2015)*
+std::is_final (FTM)*	LWG2112	5	3.4	19.0 (2015)*
+std::make_reverse_iterator (FTM)*	LWG2285	5	3.4	19.0 (2015)*
+std::shared_timed_mutex (FTM)*	N3891	4.9	3.5	19.0 (2015)*
+std::tuple_element_t (FTM)*	N3887	4.10*	3.5	19.0 (2015)*

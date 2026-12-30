@@ -1,0 +1,21 @@
+Testing for success or failure of <charconv> functions (FTM)*	P2497R0	14	18	
+std::text_encoding: text encodings identification (FTM)*	P1885R12P2862R1	14		
+Arithmetic overloads of std::to_string and std::to_wstring use std::format (FTM)*	P2587R3	14		
+Type checking format args (FTM)*	P2757R3	15		
+Formatting pointers (FTM)*	P2510R3	14*	17*	19.40**
+Hashing support for std::chrono value classes (FTM)*	P2592R3			
+<rcu>: Read-Copy Update (FTM)*	P2545R4			
+<hazard_pointer>: Hazard Pointers (FTM)*	P2530R3			
+ADL-proof std::projected	P2538R1	14*	18*	19.38**
+constexpr stable sorting (FTM)*	P2562R1			
+Member std::basic_format_arg::visit() (FTM)*	P2637R3	15	19	
+Member std::variant::visit() (FTM)*	P2637R3	15	18	
+std::is_within_lifetime (FTM)*	P2641R4			
+Extending associative containers with the remaining heterogeneous overloads (FTM)*	P2363R5			
+Enabling the use of std::weak_ptr as keys in unordered associative containers (FTM)*	P1901R2			
+Native handles in file streams (FTM)*	P1759R6	14	18	
+Interfacing string streams with std::string_view (FTM)*	P2495R3		19	
+Interfacing std::bitset with std::string_view (FTM)*	P2697R1		18	
+More constexpr for <cmath> and <complex> (FTM)* (FTM)*	P1383R2	4.6 (partial)*		
+Adding the new 2022 SI prefixes on ratios: std::quecto, std::ronto, std::ronna, and std::quetta (FTM)*	P2734R0	14	17	
+std::function_ref: type-erased callable reference (FTM)*	P0792R14			

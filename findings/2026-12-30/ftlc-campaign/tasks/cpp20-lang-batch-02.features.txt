@@ -1,0 +1,17 @@
+Make typename more optional	P0634R3	9	16	19.29 (16.10)*
+Pack-expansions in lambda init-captures (FTM)*	P0780R2	9	9	19.22*
+Attribute [[no_unique_address]]	P0840R2	9	9	19.28 (16.9)**
+Conditionally trivial special member functions (FTM)*	P0848R3	10	16	19.28 (16.8)*
+DR17: Relaxing the structured bindings customization point finding rules	P0961R1	8	8	19.21*
+DR11: Relaxing the range-for loop customization point finding rules	P0962R1	8	8	19.25*
+DR17: Allow structured bindings to accessible members	P0969R0	8	8	19.21*
+Destroying operator delete (FTM)*	P0722R3	9	6	19.27*
+Class types in Non-type template parameters	P0732R2	9	12 (partial)	19.26*(partial)*19.28 (16.9)*
+Deprecate implicit capture of this via [=]	P0806R2	9	7	19.22*
+explicit(bool) (FTM)*	P0892R2	9	9	19.24*
+Integrating feature-test macros	P0941R2	5	3.4	19.15* (partial)19.20*
+Prohibit aggregates with user-declared constructors	P1008R1	9	8	19.20*
+constexpr virtual function (FTM)*	P1064R0	9	9	19.28 (16.9)*
+Consistency improvements for comparisons	P1120R0	10	8 (partial)10	19.22*
+char8_t (FTM)*	P0482R6	9	7*	19.22*
+std::is_constant_evaluated() (FTM)*	P0595R2	9	9	19.25*

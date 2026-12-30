@@ -1,0 +1,20 @@
+Atomic Compare-And-Exchange with padding bits	P0528R3	13		19.28 (16.8)*
+std::atomic_ref (FTM)*	P0019R8	10	19	19.28 (16.8)*
+contains() member function of associative containers, e.g. std::map::contains()	P0458R2	9	13	19.21*
+DR11: Guaranteed copy elision for piecewise construction	P0475R1	9	Yes	19.29 (16.10)*
+std::bit_cast() (FTM)*	P0476R2	11	14	19.27*
+Integral power-of-2 operations: std::bit_ceil(), std::bit_floor(), std::bit_width(), std::has_single_bit() (FTM)*	P0556R3P1956R1	9*10*	9*12*	19.25**19.27**19.28 (16.8)*
+Improving the return value of erase-like algorithms (FTM)*	P0646R1	9	10	19.21*
+std::destroying_delete_t (FTM)*	P0722R3	9	9	19.27*
+std::is_convertible (FTM)*	P0758R1	9	9	19.23*
+Add std::shift_left/right to <algorithm> (FTM)*	P0769R2	10	12	19.21*
+Constexpr for std::swap() and swap related functions	P0879R0	10	13	19.26*
+std::type_identity (FTM)*	P0887R1	9	8	19.21*
+Concepts library (FTM)*	P0898R3	10	13	19.23*
+constexpr comparison operators for std::array	P1023R0	10	8	19.27*
+std::unwrap_ref_decay and std::unwrap_reference (FTM)*	P0318R1	9	8	19.21*
+std::bind_front() (FTM)*	P0356R5	9	13	19.25*
+std::reference_wrapper for incomplete types	P0357R3	9	8	19.26*
+Fixing operator>>(basic_istream&, CharT*)	P0487R1	11	8	19.23*
+Library support for char8_t (FTM)*	P0482R6	9	8 (partial)16	19.22*
+Utility functions to implement uses-allocator construction	P0591R4	9	16	19.29 (16.10)*

@@ -1,0 +1,14 @@
+= delete("reason"); (FTM)*	P2573R2	15	19	
+Variadic friends (FTM)*	P2893R3	15	20	
+DR98: Clarifying rules for brace elision in aggregate initialization	P3106R1	Yes	17	
+DR20: Disallow module declarations to be macros	P3034R1	15		
+DR11: Trivial infinite loops are not undefined behavior	P2809R3	14	19	
+constexpr placement new (FTM)* (FTM)*	P2747R2	15	20	
+Structured binding declaration as a condition (FTM)*	P0963R3	15	6 (partial)*	
+Ordering of constraints involving fold expressions (FTM)*	P2963R3		19	
+Deleting a pointer to an incomplete type should be ill-formed	P3144R2	15	19	
+Structured bindings can introduce a pack (FTM)*	P1061R10			
+constexpr structured bindings and references to constexpr variables	P2686R5			
+constexpr exceptions (FTM)*	P3068R6			
+Oxford variadic comma	P3176R1	15	20	
+Removing deprecated array comparisons	P2865R6	15		

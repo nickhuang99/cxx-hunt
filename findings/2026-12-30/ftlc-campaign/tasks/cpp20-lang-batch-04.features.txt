@@ -1,0 +1,17 @@
+Deprecating some uses of volatile	P1152R4	10	10	19.27*
+constinit (FTM)*	P1143R2	10	10	19.29 (16.10)*
+Deprecate comma operator in subscripts	P1161R3	10	9	19.25*
+[[nodiscard]] with message	P1301R4	10	9	19.25*
+Trivial default initialization in constexpr functions	P1331R2	10	10	19.27*
+Unevaluated asm-declaration in constexpr functions	P1668R1	10	10	19.28 (16.9)*
+using enum (FTM)*	P1099R5	11	13	19.24*
+Synthesizing Three-way comparison for specified comparison category	P1186R3	11	10	19.24*
+DR17: [[nodiscard]] for constructors	P1771R1	10	9	19.24*
+class template argument deduction for alias templates (FTM)*	P1814R0	10	19	19.27*
+class template argument deduction for aggregates (FTM)*	P1816R0P2082R1	10*11*	17	19.27*
+DR11: Implicit move for more local objects and rvalue references	P1825R0	11*	13	19.24*
+Allow defaulting comparisons by value	P1946R0	10	10	19.25*
+Remove std::weak_equality and std::strong_equality	P1959R0	10	10	19.25*
+Inconsistencies with non-type template parameters (FTM)*	P1907R1	10 (partial)11	18 (partial)*	19.26*
+DR98: Pseudo-destructors end object lifetimes	P0593R6	11	11	Yes
+DR11: Converting from T* to bool should be considered narrowing	P1957R2	10*11*	11	19.27*

@@ -1,0 +1,18 @@
+Allow Lambda capture [=, this]	P0409R2	8	6	19.22*
+__VA_OPT__	P0306R4P1042R1	8 (partial)*10 (partial)*12	9	19.25*
+Designated initializers (FTM)*	P0329R4	4.7 (partial)*8	3.0 (partial)*10	19.21*
+template-parameter-list for generic lambdas (FTM)*	P0428R2	8	9	19.22*
+Default member initializers for bit-fields	P0683R1	8	6	19.25*
+Initializer list constructors in class template argument deduction	P0702R1	8	6	19.14*
+const&-qualified pointers to members	P0704R1	8	6	19.0 (2015)*
+Concepts (FTM)*	P0734R0	5*10	10	19.23* (partial)*19.30*
+Lambdas in unevaluated contexts	P0315R4	9	13 (partial)*14 (partial)*17	19.28 (16.8)*
+Three-way comparison operator (FTM)*	P0515R3	10	8 (partial)10	19.20*
+DR11: Simplifying implicit lambda capture	P0588R1	8		19.24*
+init-statements for range-based for	P0614R1	9	8	19.25*
+Default constructible and assignable stateless lambdas	P0624R2	9	8	19.22*
+Type mismatch of defaulted special member functions	P0641R2	9 (partial)*	8	19.0 (2015)* (partial)*
+Access checking on specializations	P0692R1	Yes	8 (partial)14	19.26*
+ADL and function templates that are not visible	P0846R0	9	9	19.21*
+DR11: Specify when constexpr function definitions are needed for constant evaluation (FTM)*	P0859R0	5.2 (partial)*9	8	19.27* (partial)*19.31**
+Attributes [[likely]] and [[unlikely]]	P0479R5	9	12	19.26*

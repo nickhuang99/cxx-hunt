@@ -1,0 +1,17 @@
+constexpr try-catch blocks	P1002R1	9	8	19.25*
+Immediate functions (consteval) (FTM)*	P1073R3	10 (partial)*11	11 (partial)14 (partial)*17	19.28 (16.8)*(partial)*19.29 (16.10)*
+Nested inline namespaces	P1094R2	9	8	19.27*
+Yet another approach for constrained declarations	P1141R2	10	10	19.26* (partial)19.28 (16.9)*
+Signed integers are two's complement	P1236R1	9	9	Yes
+dynamic_cast and polymorphic typeid in constant expressions	P1327R1	10	9	19.29 (16.10)*
+Changing the active member of a union inside constexpr (FTM)*	P1330R0	9	9	19.10*
+Coroutines (FTM)* (FTM)*	P0912R5LWG3393	10	8 (partial)17 (partial)*	19.0 (2015)* (partial)19.10**19.28 (16.8)*
+Parenthesized initialization of aggregates (FTM)*	P0960R3	10	16	19.28 (16.8)*
+DR11: Array size deduction in new-expressions	P1009R2	11	9	19.27*
+Modules (FTM)*	P1103R3	11 (partial)	8 (partial)	19.0 (2015)* (partial)19.10**19.28 (16.8)*
+Stronger Unicode requirements	P1041R4P1139R2	10	Yes	19.0 (2015)**19.26**
+<=> != ==	P1185R2	10	10	19.22*
+DR11: Explicitly defaulted functions with different exception specifications	P1286R2	10	9	19.28 (16.8)*
+Lambda capture and storage class specifiers of structured bindings	P1091R3P1381R1	10	8 (partial)16	19.11**19.24**
+Permit conversions to arrays of unknown bound	P0388R4	10	14	19.27*
+constexpr container operations (FTM)*	P0784R7	10	10	19.28 (16.9)*

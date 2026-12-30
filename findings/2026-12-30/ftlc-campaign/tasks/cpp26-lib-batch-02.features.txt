@@ -1,0 +1,21 @@
+std::copyable_function (FTM)*	P2548R6			
+std::bind_front, std::bind_back, and std::not_fn to NTTP callables (FTM)* (FTM)* (FTM)*	P2714R1			
+std::submdspan() (FTM)*	P2630R4P3355R1			
+Freestanding Language: Optional ::operator new	P2013R5			N/A
+Freestanding std::char_traits, std::errc and facilities in: <charconv>, <cstdlib>, <cstring>, <cwchar> (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P2338R4			N/A
+More freestanding facilities (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P2198R7			N/A
+Saturation Arithmetic (FTM)*	P0543R3	14	18	
+<debugging>: Debugging support (FTM)*	P2546R5P2810R4			
+<linalg>: A free function linear algebra interface based on the BLAS (FTM)*	P1673R13P3050R2P3222R0			
+Making assert() macro user friendly	P2264R7			
+Runtime format strings (FTM)*	P2918R2	14	18	
+std::span over an initializer list (FTM)*	P2447R6		18	
+std::span::at() (FTM)*	P2821R5	14	18	
+Added tuple protocol to std::complex (FTM)*	P2819R2		19	
+A new specification for std::generate_canonical	P0952R2			19.42*
+Removing deprecated typedef std::allocator::is_always_equal	P2868R3	15	18	
+Removing function overload of std::basic_string::reserve() that takes no argument	P2870R3		18	
+Removing deprecated Unicode conversion facets (<codecvt>)	P2871R3		18	
+Freestanding: removing std::strtok (FTM)*	P2937R0	14		19.40*
+Freestanding Library: Partial Classes (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P2407R5	14		19.42*
+Freestanding Library: std::inout, std::expected, std::span (FTM)* (FTM)* (FTM)* (FTM)*	P2833R2	14		19.42*

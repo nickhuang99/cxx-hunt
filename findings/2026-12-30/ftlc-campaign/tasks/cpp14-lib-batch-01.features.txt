@@ -1,0 +1,13 @@
+constexpr for <complex>	N3302	5	3.4	19.0 (2015)*
+Transparent operator function objects (FTM)*	N3421	4.9	3.4	18.0*
+std::result_of and SFINAE (FTM)*	N3462	5	Yes	19.0 (Update 2)*
+constexpr for <chrono>	N3469	5	3.4	19.0 (2015)*
+constexpr for <array>	N3470	5	3.4	19.0 (2015)*
+constexpr for <initializer_list>, <utility> and <tuple>	N3471	5	3.4	19.0 (2015)*
+Improved std::integral_constant (FTM)*	N3545	5	3.4	19.0 (2015)*
+User-defined literals for <chrono> and <string> (FTM)* (FTM)*	N3642	5	3.4	19.0 (2015)*
+Null forward iterators (FTM)*	N3644	5 (partial) 10	3.4	19.0 (2015)*
+std::quoted (FTM)*	N3654	5	3.4	19.0 (2015)*
+std::make_unique (FTM)*	N3656	4.9	3.4	18.0*
+Heterogeneous associative lookup (FTM)*	N3657	5	3.4	19.0 (2015)*
+std::integer_sequence (FTM)*	N3658	5	3.4	19.0 (2015)*

@@ -1,0 +1,20 @@
+DR23: std::basic_const_iterator should follow its underlying type’s convertibility (FTM)*	P2836R1P2950R0	14		19.40*
+DR20: std::make_format_args now accepts only lvalue references instead of forwarding references	P2905R2	14	18	19.40*
+DR20: Fix formatting of code units as integers (FTM)*	P2909R4	13.3	18	19.40*
+views::concat (FTM)*	P2542R8	15		
+Concatenation of strings and string views (FTM)*	P2591R5	15	19	
+Enabling list-initialization for algorithms (FTM)*	P2248R8P3217R0	15		
+std::ranges::generate_random (FTM)*	P1068R11			
+Comparisons for std::reference_wrapper, and constraints for comparisons of std::pair, std::tuple, std::optional, and std::variant (FTM)* (FTM)*	P2944R3	14	19 (partial)*	
+Padded mdspan layouts (FTM)*	P2642R6			
+New CTAD for std::span and std::mdspan with integral constants	P3029R1		19	
+Atomic maximum and minimum (FTM)*	P0493R5			
+std::formatter<std::filesystem::path> (FTM)*	P2845R8			
+Printing Blank Lines with std::println() (FTM)*	P3142R0	14*	19*	19.41**
+Undeprecate std::polymorphic_allocator::destroy	P2875R4		15	19.41*
+Removing deprecated strstreams	P2867R2		19	
+Removing deprecated std::shared_ptr Atomic Access APIs	P2869R4			
+Removing std::wstring_convert	P2872R3		19	
+DR23: Permit an efficient implementation of std::print (FTM)*	P3107R5P3235R3			19.43*
+Execution library (FTM)*	P2300R10P3396R0			
+std::inplace_vector: dynamically-resizable vector with fixed capacity (FTM)*	P0843R14			

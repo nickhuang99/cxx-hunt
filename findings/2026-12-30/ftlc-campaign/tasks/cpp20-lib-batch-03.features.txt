@@ -1,0 +1,20 @@
+DR17: std::variant and std::optional should propagate copy/move triviality	P0602R4	8.3	8	19.11*
+DR17: A sane std::variant converting constructor	P0608R3	10	9	19.29 (16.10)**19.42**
+std::function's move constructor should be noexcept	P0771R1	7.2	6	19.22*
+The One Ranges Proposal (FTM)*	P0896R4	10	13 (partial)15*	19.29 (16.10)*
+Heterogeneous lookup for unordered associative containers (FTM)*	P0919R3P1690R1	11	12	19.23* (P0919R3)19.25* (P1690R1)
+<chrono> zero(), min(), and max() should be noexcept	P0972R0	9	8	19.14*
+constexpr in std::pointer_traits (FTM)*	P1006R1	9	8	19.26*
+std::assume_aligned() (FTM)*	P1007R3	9*11	15	19.28 (16.9)*
+Smart pointer creation with default initialization (e.g. make_unique_for_overwrite) (FTM)*	P1020R1P1973R1	11*12*	16	19.28 (16.9)*
+Misc constexpr bits (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P1032R1	10	13	19.28 (16.8)*
+Remove comparison operators of std::span	P1085R2	10	8	19.26*
+Make stateful allocator propagation more consistent for operator+(basic_string)	P1165R1	10	15	19.26*
+Consistent container erasure, e.g. std::erase(std::vector), or std::erase_if(std::map) (FTM)*	P1209R0P1115R3	9*10*	8*11*	19.25**19.27**
+Standard library header units	P1502R1	11		19.29 (16.10)*
+polymorphic_allocator<> as a vocabulary type (FTM)*	P0339R6	9	16	19.28 (16.9)*
+std::execution::unseq (FTM)*	P1001R2	9	17	19.28 (16.8)*
+std::lerp() and std::midpoint() (FTM)*	P0811R3	9	9	19.23* (partial)19.28 (16.8)*
+Usability enhancements for std::span	P1024R3	10	9*14	19.26*
+DR17: Make std::create_directory() intuitive	P1164R1	8.3	12	19.20*
+std::ssize() and unsigned extent for std::span (FTM)*	P1227R2	10	9	19.25*

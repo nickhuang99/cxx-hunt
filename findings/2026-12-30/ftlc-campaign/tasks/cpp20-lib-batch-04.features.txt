@@ -1,0 +1,19 @@
+Traits for (un)bounded arrays (FTM)*	P1357R1	9	9	19.25*
+std::to_array() (FTM)*	P0325R4	10	10	19.25*
+Efficient access to std::basic_stringbuf’s buffer	P0408R7	11	17	19.29 (16.10)*
+Layout-compatibility and pointer-interconvertibility traits (FTM)* (FTM)*	P0466R5	12		19.29 (16.10)**
+Bit operations: std:: rotl(), rotr(), countl_zero(), countl_one(), countr_zero(), countr_one(), popcount() (FTM)*	P0553R4	9	9	19.25**19.28 (16.8)*
+Mathematical constants (FTM)*	P0631R8	10	11	19.25*
+Text formatting (FTM)*	P0645R10	13	14**17	19.29 (16.10)*
+std::stop_token and std::jthread (FTM)*	P0660R10	10	17(partial)*20*	19.28 (16.9)*
+constexpr std::allocator and related utilities (FTM)*	P0784R7	10	12	19.29 (16.10)*
+constexpr std::string (FTM)*	P0426R1P1032R1P0980R1	12	15	19.29 (16.10)*19.30**
+constexpr std::vector (FTM)*	P1004R2	12	15	19.29 (16.10)*19.30**
+Input range adaptors	P1035R7	10	16	19.29 (16.10)*
+constexpr std::invoke() and related utilities	P1065R2	10	12	19.28 (16.8)*
+Atomic waiting and notifying, std::counting_semaphore, std::latch and std::barrier (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P1135R6	11	11	19.28 (16.8)*
+std::source_location (FTM)*	P1208R6	11	15*(partial)16	19.29 (16.10)*
+Adding <=> to the standard library	P1614R2	10	14*(partial)17*(partial)19	19.29 (16.10)*
+constexpr default constructor of std::atomic and std::atomic_flag (FTM)*	P0883R2	10	13	19.26*
+constexpr for numeric algorithms (FTM)*	P1645R1	10	12	19.26*
+Safe integral comparisons (FTM)*	P0586R2	10	13	19.27*

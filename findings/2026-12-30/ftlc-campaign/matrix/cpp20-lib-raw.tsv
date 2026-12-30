@@ -1,0 +1,80 @@
+feature	papers	libstdc++	libc++	msvc
+std::endian (FTM)*	P0463R1	8	7	19.22*
+Extending std::make_shared() to support arrays (FTM)*	P0674R1	12	15	19.27*
+Floating-point atomic (FTM)*	P0020R6	10	18	19.22*
+Synchronized buffered (std::basic_osyncstream) (FTM)*	P0053R7	11	18	19.29 (16.10)*
+constexpr for <algorithm> and <utility> (FTM)*	P0202R3	10	8 (partial)12	19.26*
+More constexpr for <complex> (FTM)*	P0415R1	9	7 (partial)16	19.27*
+Make std::memory_order a scoped enumeration	P0439R0	9	9	19.25*
+String prefix and suffix checking: string(_view) ::starts_with / ends_with (FTM)*	P0457R2	9	6	19.21*
+Library support for operator<=> <compare> (FTM)*	P0768R1	10	7 (partial)12 (partial)*17	19.20* (partial)19.28 (16.9)*
+std::remove_cvref (FTM)*	P0550R2	9	6	19.20*
+[[nodiscard]] in the standard library	P0600R1	9	7 (partial)16	19.13* (partial)19.22*
+Using std::move in numeric algorithms	P0616R0	9	12	19.23*
+Utility to convert a pointer to a raw pointer (FTM)*	P0653R2	8	6	19.22*
+Atomic std::shared_ptr and std::weak_ptr (FTM)*	P0718R2	12		19.27*
+std::span (FTM)*	P0122R7	10	7	19.26*
+Calendar and Time zone (FTM)*	P0355R7	11 (partial)*13 (partial)*14	7 (partial)19 (partial)*	19.29 (16.10)*
+<version>	P0754R2	9	7	19.22*
+Comparing unordered containers	P0809R0	Yes	Yes	16.0*
+ConstexprIterator requirements (FTM)* (FTM)*	P0858R0	9	12	19.11*
+std::basic_string::reserve() should not shrink	P0966R1	11	8	19.25*
+Atomic Compare-And-Exchange with padding bits	P0528R3	13		19.28 (16.8)*
+std::atomic_ref (FTM)*	P0019R8	10	19	19.28 (16.8)*
+contains() member function of associative containers, e.g. std::map::contains()	P0458R2	9	13	19.21*
+DR11: Guaranteed copy elision for piecewise construction	P0475R1	9	Yes	19.29 (16.10)*
+std::bit_cast() (FTM)*	P0476R2	11	14	19.27*
+Integral power-of-2 operations: std::bit_ceil(), std::bit_floor(), std::bit_width(), std::has_single_bit() (FTM)*	P0556R3P1956R1	9*10*	9*12*	19.25**19.27**19.28 (16.8)*
+Improving the return value of erase-like algorithms (FTM)*	P0646R1	9	10	19.21*
+std::destroying_delete_t (FTM)*	P0722R3	9	9	19.27*
+std::is_convertible (FTM)*	P0758R1	9	9	19.23*
+Add std::shift_left/right to <algorithm> (FTM)*	P0769R2	10	12	19.21*
+Constexpr for std::swap() and swap related functions	P0879R0	10	13	19.26*
+std::type_identity (FTM)*	P0887R1	9	8	19.21*
+Concepts library (FTM)*	P0898R3	10	13	19.23*
+constexpr comparison operators for std::array	P1023R0	10	8	19.27*
+std::unwrap_ref_decay and std::unwrap_reference (FTM)*	P0318R1	9	8	19.21*
+std::bind_front() (FTM)*	P0356R5	9	13	19.25*
+std::reference_wrapper for incomplete types	P0357R3	9	8	19.26*
+Fixing operator>>(basic_istream&, CharT*)	P0487R1	11	8	19.23*
+Library support for char8_t (FTM)*	P0482R6	9	8 (partial)16	19.22*
+Utility functions to implement uses-allocator construction	P0591R4	9	16	19.29 (16.10)*
+DR17: std::variant and std::optional should propagate copy/move triviality	P0602R4	8.3	8	19.11*
+DR17: A sane std::variant converting constructor	P0608R3	10	9	19.29 (16.10)**19.42**
+std::function's move constructor should be noexcept	P0771R1	7.2	6	19.22*
+The One Ranges Proposal (FTM)*	P0896R4	10	13 (partial)15*	19.29 (16.10)*
+Heterogeneous lookup for unordered associative containers (FTM)*	P0919R3P1690R1	11	12	19.23* (P0919R3)19.25* (P1690R1)
+<chrono> zero(), min(), and max() should be noexcept	P0972R0	9	8	19.14*
+constexpr in std::pointer_traits (FTM)*	P1006R1	9	8	19.26*
+std::assume_aligned() (FTM)*	P1007R3	9*11	15	19.28 (16.9)*
+Smart pointer creation with default initialization (e.g. make_unique_for_overwrite) (FTM)*	P1020R1P1973R1	11*12*	16	19.28 (16.9)*
+Misc constexpr bits (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P1032R1	10	13	19.28 (16.8)*
+Remove comparison operators of std::span	P1085R2	10	8	19.26*
+Make stateful allocator propagation more consistent for operator+(basic_string)	P1165R1	10	15	19.26*
+Consistent container erasure, e.g. std::erase(std::vector), or std::erase_if(std::map) (FTM)*	P1209R0P1115R3	9*10*	8*11*	19.25**19.27**
+Standard library header units	P1502R1	11		19.29 (16.10)*
+polymorphic_allocator<> as a vocabulary type (FTM)*	P0339R6	9	16	19.28 (16.9)*
+std::execution::unseq (FTM)*	P1001R2	9	17	19.28 (16.8)*
+std::lerp() and std::midpoint() (FTM)*	P0811R3	9	9	19.23* (partial)19.28 (16.8)*
+Usability enhancements for std::span	P1024R3	10	9*14	19.26*
+DR17: Make std::create_directory() intuitive	P1164R1	8.3	12	19.20*
+std::ssize() and unsigned extent for std::span (FTM)*	P1227R2	10	9	19.25*
+Traits for (un)bounded arrays (FTM)*	P1357R1	9	9	19.25*
+std::to_array() (FTM)*	P0325R4	10	10	19.25*
+Efficient access to std::basic_stringbuf’s buffer	P0408R7	11	17	19.29 (16.10)*
+Layout-compatibility and pointer-interconvertibility traits (FTM)* (FTM)*	P0466R5	12		19.29 (16.10)**
+Bit operations: std:: rotl(), rotr(), countl_zero(), countl_one(), countr_zero(), countr_one(), popcount() (FTM)*	P0553R4	9	9	19.25**19.28 (16.8)*
+Mathematical constants (FTM)*	P0631R8	10	11	19.25*
+Text formatting (FTM)*	P0645R10	13	14**17	19.29 (16.10)*
+std::stop_token and std::jthread (FTM)*	P0660R10	10	17(partial)*20*	19.28 (16.9)*
+constexpr std::allocator and related utilities (FTM)*	P0784R7	10	12	19.29 (16.10)*
+constexpr std::string (FTM)*	P0426R1P1032R1P0980R1	12	15	19.29 (16.10)*19.30**
+constexpr std::vector (FTM)*	P1004R2	12	15	19.29 (16.10)*19.30**
+Input range adaptors	P1035R7	10	16	19.29 (16.10)*
+constexpr std::invoke() and related utilities	P1065R2	10	12	19.28 (16.8)*
+Atomic waiting and notifying, std::counting_semaphore, std::latch and std::barrier (FTM)* (FTM)* (FTM)* (FTM)* (FTM)* (FTM)*	P1135R6	11	11	19.28 (16.8)*
+std::source_location (FTM)*	P1208R6	11	15*(partial)16	19.29 (16.10)*
+Adding <=> to the standard library	P1614R2	10	14*(partial)17*(partial)19	19.29 (16.10)*
+constexpr default constructor of std::atomic and std::atomic_flag (FTM)*	P0883R2	10	13	19.26*
+constexpr for numeric algorithms (FTM)*	P1645R1	10	12	19.26*
+Safe integral comparisons (FTM)*	P0586R2	10	13	19.27*
