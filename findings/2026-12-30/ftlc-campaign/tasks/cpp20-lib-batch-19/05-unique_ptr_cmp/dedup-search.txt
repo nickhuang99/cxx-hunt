@@ -1,0 +1,12 @@
+GitHub issue dedup search — cpp20-lib-batch-19 / 05-unique_ptr_cmp (unique_ptr<int> vs unique_ptr<long> comparisons accepted)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; queries via api.github.com/search/issues (live) + local dump of 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Queries and results:
+- "unique_ptr comparison" (live API) -> total_count=1: #701 only (feature-test macros #701) — unrelated.
+- "unique_ptr long" (live API) -> total_count=1: #701 only — unrelated.
+- "distinct pointer types" (live API) -> total_count=1: #93 (quadratic overload work for vector::iterator) — unrelated.
+- "lacks a cast" (live API) -> total_count=0.
+- "unique_ptr <=>" (live API) -> total_count=19, first page inspected: #1301 (constexpr unique_ptr in C++20), #1123 (stateful default_delete), #1093 (smart-pointer constraints: conversions/array), #140 (unique_ptr<T,D> from unique_ptr<T>), #273, #993 — none about cross-pointer-type operator==/< <=> acceptance.
+- "three_way_comparable_with" / "compare_three_way" (live API) -> #1556 (compare_three_way omits comparability constraints and loses value categories), #1405 (comparison category types convert to int/bool) — both about std::compare_three_way itself / ordering categories, NOT about unique_ptr/shared_ptr comparison templates accepting int* vs long*.
+- local dump filter: 'compare_three_way' -> 0 hits; 'three_way_comparable' -> 0 hits; 'composite pointer' -> 0 hits; 'distinct pointer' -> 0 hits.
+- Local dump filter: 'unique_ptr' -> 17 hits: #140 #141 #188 #273 #302 #701 #980 #993 #1074 #1093 … — none is the cross-pointer-type comparison acceptance.
+Conclusion: NEW issue candidate (no duplicate found). Note: the same root weakness also makes plain `int* == long*` accepted by ftlc (probe e1.cpp in the sandbox logs), but the smart-pointer templates are a distinct standard clause ([unique.ptr.special]).

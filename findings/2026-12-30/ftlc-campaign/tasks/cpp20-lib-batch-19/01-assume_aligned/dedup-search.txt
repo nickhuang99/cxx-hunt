@@ -1,0 +1,6 @@
+GitHub issue dedup search — cpp20-lib-batch-19 / 01-assume_aligned (N non-power-of-two accepted)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; queries via api.github.com/search/issues (live) + local dump of 1274 issues
+Queries and results:
+- "assume_aligned" (live API) -> total_count=1: **#1300** "C++20: std::assume_aligned accepts a non-power-of-two N (missing Mandates check, [ptr.align])" (open, nickhuang99, 2026-12-30T04:03:34Z) — SAME DEFECT, same repro `std::assume_aligned<3>(&x)`, same compiler table (gcc/clang static_assert has_single_bit, ftlc cc=0).
+- "power of two" (live API) -> unrelated (#702, #628, #930 …); local dump filter 'assume_aligned' -> 0 (dump predates #1300).
+Conclusion: KNOWN — duplicate of #1300. No new issue filed; this directory records the batch's three-way evidence and points to #1300.

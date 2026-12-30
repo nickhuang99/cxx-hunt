@@ -1,0 +1,8 @@
+# 18-pmr_delete_object — 18-pmr_delete_object — polymorphic_allocator::delete_object
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers -nostdinc++ -lstdc++) ; TZ=UTC
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=db9195254194928f9ef58c82687ca81b out=dcalls=1 del=0|ok|
+   clang run_rc=0 md5=db9195254194928f9ef58c82687ca81b out=dcalls=1 del=0|ok|
+   ftlc run_rc=0 md5=db9195254194928f9ef58c82687ca81b out=dcalls=1 del=0|ok|

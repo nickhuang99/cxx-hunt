@@ -1,0 +1,11 @@
+GitHub issue dedup search — cpp20-lib-batch-19 / 06-shared_ptr_cmp (shared_ptr<int> vs shared_ptr<long> comparisons accepted)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; queries via api.github.com/search/issues (live) + local dump of 1274 issues
+Queries and results:
+- "shared_ptr comparison" (live API) -> total_count=1: #701 only (feature-test macros) — unrelated.
+- "shared_ptr operator<=>" (live API) -> total_count=5: #1091 (shared_ptr allocator ctor move-only/nullptr_t deleters), #993 (five smart-pointer ownership/casts/deleter/array defects), #1093 (smart-pointer constraints reject valid conversions / accept invalid array conversions) — all about construction/conversion constraints, not about comparisons between distinct element pointer types.
+- "shared_ptr operator<" (live API) -> 0 hits.
+- "distinct pointer types" (live API) -> total_count=1: #93 — unrelated.
+- "compare_three_way" (live API) -> total_count=2: #1556 (compare_three_way omits comparability constraints / value categories), #1405 (comparison category types convert to int/bool) — both about std::compare_three_way / ordering categories themselves, not shared_ptr's operator<=>.
+- local dump filter: 'compare_three_way' -> 0; 'three_way_comparable' -> 0; 'shared_ptr operator<' -> 0; 'shared_ptr three_way' -> 0.
+- local dump filter: 'shared_ptr' -> 10 hits (#141 #238 #302 #571 #701 #993 #1091 #1093 #1163 #1185) — none is cross-pointer-type comparison acceptance.
+Conclusion: NEW issue candidate (no duplicate found).

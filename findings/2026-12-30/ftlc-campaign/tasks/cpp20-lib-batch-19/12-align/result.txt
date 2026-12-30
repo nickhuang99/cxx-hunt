@@ -1,0 +1,8 @@
+# 12-align — 12-align — std::align
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers -nostdinc++ -lstdc++) ; TZ=UTC
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=e46313f6887a8daff8a0c386823d8764 out=ok=1 aligned=1 consumed=16 left=48|fail=1 untouched=1 sp=4|exact=1 off=0|
+   clang run_rc=0 md5=e46313f6887a8daff8a0c386823d8764 out=ok=1 aligned=1 consumed=16 left=48|fail=1 untouched=1 sp=4|exact=1 off=0|
+   ftlc run_rc=0 md5=e46313f6887a8daff8a0c386823d8764 out=ok=1 aligned=1 consumed=16 left=48|fail=1 untouched=1 sp=4|exact=1 off=0|

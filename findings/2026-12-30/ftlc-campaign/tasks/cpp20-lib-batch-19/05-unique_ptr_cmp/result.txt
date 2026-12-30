@@ -1,0 +1,16 @@
+# 05-unique_ptr_cmp — 05-unique_ptr_cmp — unique_ptr operator== / != / < / <= / > / >= / <=>
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers -nostdinc++ -lstdc++) ; TZ=UTC
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=d3dfed735c58a881e4436e882ca8e64d out=eq=1 ne=1 lt_lo=1|rel=111|sp3=-1,1 null=0,1,1|hetero=1,0|type=1|
+   clang run_rc=0 md5=d3dfed735c58a881e4436e882ca8e64d out=eq=1 ne=1 lt_lo=1|rel=111|sp3=-1,1 null=0,1,1|hetero=1,0|type=1|
+   ftlc run_rc=0 md5=d3dfed735c58a881e4436e882ca8e64d out=eq=1 ne=1 lt_lo=1|rel=111|sp3=-1,1 null=0,1,1|hetero=1,0|type=1|
+-- repro_min : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/unique_ptr.h:868:24: error: comparison between distinct pointer types 'std::unique_ptr<int>::pointer' {aka 'int*'} and 'std::unique_ptr<long int>::pointer' {aka 'long int*'} lacks a cast
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/unique_ptr.h:868:24: error: comparison of distinct pointer types ('pointer' (aka 'int *') and 'pointer' (aka 'long *'))
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- unique_ptr_cmp_hetero : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c644-6681-77bc-8d1a-2d758c3fca88/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-19/05-unique_ptr_cmp/unique_ptr_cmp_hetero.cpp:13:18: error: no match for 'operator<=>' (operand types are 'std::unique_ptr<int>' and 'std::unique_ptr<long int>')
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c644-6681-77bc-8d1a-2d758c3fca88/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-19/05-unique_ptr_cmp/unique_ptr_cmp_hetero.cpp:13:18: error: invalid operands to binary expression ('std::unique_ptr<int>' and 'std::unique_ptr<long>')
+   ftlc run_rc=0 md5=8049242881f17be85b593b27bc2c5ead out=0 1 0|

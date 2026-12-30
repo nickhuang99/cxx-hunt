@@ -1,0 +1,11 @@
+# 10-unique_ptr_operator_ltlt — three-way compile/run, -std=c++20 -O0, TZ=UTC
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem)
+# batch runner: ./gen-results.sh <mktemp sandbox> regenerates result.txt for every dir
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp; export HOME=$S/home TMPDIR=$S/tmp TZ=UTC LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+W=/home/nick/workspace/01a2c644-6681-77bc-8d1a-2d758c3fca88/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-19/10-unique_ptr_operator_ltlt
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+FT=/mnt/sda2/clangdev/ftlc/bin/ftlc; G=/mnt/sda1/gccdev/install/bin/g++; CL=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+FTLC_NOCACHE=1 $FT -std=c++20 -O0 $W/case.cpp -o $S/case.ftlc; echo ftlc_cc=$?
+$G -std=c++20 -O0 $W/case.cpp -o $S/case.gcc -pthread; echo gcc_cc=$?
+$CL -std=c++20 -O0 -nostdinc++ -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu -isystem $C16/backward $W/case.cpp -o $S/case.clang -L/mnt/sda1/gccdev/install/lib64 -lstdc++; echo clang_cc=$?
+$S/case.ftlc; echo ftlc_run=$?; $S/case.gcc; echo gcc_run=$?; $S/case.clang; echo clang_run=$?
