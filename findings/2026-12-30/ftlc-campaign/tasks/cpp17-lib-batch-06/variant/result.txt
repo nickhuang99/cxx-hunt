@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='index=0 holds_int=1\nget=42\nindex=1 holds_str=1 size=2\nbad_variant_access\nget_if_int=1 get_if_str=1\nstr:hi\ndbl:3.50\nvisit_ret=8\nx<y=1 idx_x=1\nn<idx0? n.idx=0 n<strvar=1\nmono_idx=0\nip_idx=1 ip=inplace\ns' md5=5a6418e639f3
+clang cc=0 run=0 stdout='index=0 holds_int=1\nget=42\nindex=1 holds_str=1 size=2\nbad_variant_access\nget_if_int=1 get_if_str=1\nstr:hi\ndbl:3.50\nvisit_ret=8\nx<y=1 idx_x=1\nn<idx0? n.idx=0 n<strvar=1\nmono_idx=0\nip_idx=1 ip=inplace\ns' md5=5a6418e639f3
+ftlc  cc=0 run=0 stdout='index=0 holds_int=1\nget=42\nindex=1 holds_str=1 size=2\nbad_variant_access\nget_if_int=1 get_if_str=1\nstr:hi\ndbl:3.50\nvisit_ret=8\nx<y=1 idx_x=1\nn<idx0? n.idx=0 n<strvar=1\nmono_idx=0\nip_idx=1 ip=inplace\ns' md5=5a6418e639f3

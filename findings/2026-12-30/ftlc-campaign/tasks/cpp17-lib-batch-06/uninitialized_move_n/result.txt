@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='move 1\nmove 2\nmove 3\nin_rem=3 out_count=3\n1:a 2:b 3:c \ndtor 1\ndtor 2\ndtor 3\nzero_in=0 zero_out=0\ndtor 3\ndtor 2\ndtor 1\n' md5=b43b45edcdbb
+clang cc=0 run=0 stdout='move 1\nmove 2\nmove 3\nin_rem=3 out_count=3\n1:a 2:b 3:c \ndtor 1\ndtor 2\ndtor 3\nzero_in=0 zero_out=0\ndtor 3\ndtor 2\ndtor 1\n' md5=b43b45edcdbb
+ftlc  cc=0 run=0 stdout='move 1\nmove 2\nmove 3\nin_rem=3 out_count=3\n1:a 2:b 3:c \ndtor 1\ndtor 2\ndtor 3\nzero_in=0 zero_out=0\ndtor 3\ndtor 2\ndtor 1\n' md5=b43b45edcdbb

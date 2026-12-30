@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p1_was_old=1\np2_was_c1=1\nused_c2=1 used_c1=0\np3_was_c2=1 back_to_nd=1\n' md5=9cf25f48e91a
+clang cc=0 run=0 stdout='p1_was_old=1\np2_was_c1=1\nused_c2=1 used_c1=0\np3_was_c2=1 back_to_nd=1\n' md5=9cf25f48e91a
+ftlc  cc=0 run=0 stdout='p1_was_old=1\np2_was_c1=1\nused_c2=1 used_c1=0\np3_was_c2=1 back_to_nd=1\n' md5=9cf25f48e91a

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\ndefault\nd=-1\nar=1,2,3\nx=6 inc.r=6\nmo=moved\n' md5=644d16f9962f
+clang cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\ndefault\nd=-1\nar=1,2,3\nx=6 inc.r=6\nmo=moved\n' md5=644d16f9962f
+ftlc  cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\ndefault\nd=-1\nar=1,2,3\nx=6 inc.r=6\nmo=moved\n' md5=644d16f9962f

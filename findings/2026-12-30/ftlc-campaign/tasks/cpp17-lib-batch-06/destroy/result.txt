@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='~0\n~1\n~2\n~3\ndone\nempty-ok\n' md5=46aa620f8f97
+clang cc=0 run=0 stdout='~0\n~1\n~2\n~3\ndone\nempty-ok\n' md5=46aa620f8f97
+ftlc  cc=0 run=0 stdout='~0\n~1\n~2\n~3\ndone\nempty-ok\n' md5=46aa620f8f97

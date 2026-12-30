@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0 0 0\nUser ctor\nu.v=9\nafter-value-init=0\n' md5=570a125c6412
+clang cc=0 run=0 stdout='0 0 0\nUser ctor\nu.v=9\nafter-value-init=0\n' md5=570a125c6412
+ftlc  cc=0 run=0 stdout='0 0 0\nUser ctor\nu.v=9\nafter-value-init=0\n' md5=570a125c6412

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='empty=1\nv=42\ntype==typeid(int)=1\nbad_any_cast\nptr_ok=1 ptr_null=1\nb_size=3\nafter_swap a_is_string=1 b_is_int=1\nafter_reset=0\nvec_size=3\nvec2_size=5 v0=7\ncopy_type_same=1\nnull_any_ptr=1\nbig_len=200\n' md5=275354a30be5
+clang cc=0 run=0 stdout='empty=1\nv=42\ntype==typeid(int)=1\nbad_any_cast\nptr_ok=1 ptr_null=1\nb_size=3\nafter_swap a_is_string=1 b_is_int=1\nafter_reset=0\nvec_size=3\nvec2_size=5 v0=7\ncopy_type_same=1\nnull_any_ptr=1\nbig_len=200\n' md5=275354a30be5
+ftlc  cc=0 run=0 stdout='empty=1\nv=42\ntype==typeid(int)=1\nbad_any_cast\nptr_ok=1 ptr_null=1\nb_size=3\nafter_swap a_is_string=1 b_is_int=1\nafter_reset=0\nvec_size=3\nvec2_size=5 v0=7\ncopy_type_same=1\nnull_any_ptr=1\nbig_len=200\n' md5=275354a30be5

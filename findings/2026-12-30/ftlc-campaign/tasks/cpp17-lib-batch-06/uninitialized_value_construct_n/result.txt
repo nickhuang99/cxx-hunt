@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='count=4 sum=0\nzero=0\n' md5=8bc6d9132843
+clang cc=0 run=0 stdout='count=4 sum=0\nzero=0\n' md5=8bc6d9132843
+ftlc  cc=0 run=0 stdout='count=4 sum=0\nzero=0\n' md5=8bc6d9132843

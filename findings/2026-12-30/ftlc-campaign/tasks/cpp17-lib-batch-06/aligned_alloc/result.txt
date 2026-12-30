@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p_nonnull=1 align64=1\nbyte=ab\nal=8 ok=1\nal=16 ok=1\nal=32 ok=1\nal=256 ok=1\nzero_null=0\n' md5=ed5539ef79f4
+clang cc=0 run=0 stdout='p_nonnull=1 align64=1\nbyte=ab\nal=8 ok=1\nal=16 ok=1\nal=32 ok=1\nal=256 ok=1\nzero_null=0\n' md5=ed5539ef79f4
+ftlc  cc=0 run=0 stdout='p_nonnull=1 align64=1\nbyte=ab\nal=8 ok=1\nal=16 ok=1\nal=32 ok=1\nal=256 ok=1\nzero_null=0\n' md5=ed5539ef79f4

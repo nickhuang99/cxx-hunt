@@ -1,0 +1,20 @@
+# std::destroy_n (C++17) — 三方实测（C++17）
+
+## 判定
+**支持**
+
+## 为什么引入（[why]）
+同 P0040R3 族：带计数的析构，返回 `first+n`。
+本地文档：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/memory/destroy_n.html`
+
+## 用例
+- `case.cpp`（md5 `43cd33ce52d8` 三方一致）：3 个对象析构（`~1 ~2 ~3` 前向顺序），返回值 `ret_off=3`；`n=0` 返回 `zero_off=0`。
+
+## 环境与复现
+## 环境
+- ftlc 0.5.5 (x64-linux, source snapshot 04df8fc49ed8) — `FTLC_NOCACHE=1`，独立沙盒 `mktemp -d /tmp/ftlc-worker-XXXXXX`
+- gcc 16.2.0 — `LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64`
+- clang 23.1.7 — `-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm`
+- `-std=c++17 -O0` 三方统一；Linux 5.15.0-185-generic
+- stdout 全文见 `result.txt`，逐命令见 `cmd.txt`；复现：`python3 ../run_batch.py <feature-id>`
+

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='~1\n~2\n~3\nret_off=3\nzero_off=0\n' md5=43cd33ce52d8
+clang cc=0 run=0 stdout='~1\n~2\n~3\nret_off=3\nzero_off=0\n' md5=43cd33ce52d8
+ftlc  cc=0 run=0 stdout='~1\n~2\n~3\nret_off=3\nzero_off=0\n' md5=43cd33ce52d8

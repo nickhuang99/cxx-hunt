@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=10 allocs_gt0=1\neq_same_res=1\neq_diff_res=0\ndefault_res_ok=1\ndirect_p=1\ndeallocs_gt0=1\nstr_len=31\nstr_freed=1\n' md5=4e79e7f693fe
+clang cc=0 run=0 stdout='size=10 allocs_gt0=1\neq_same_res=1\neq_diff_res=0\ndefault_res_ok=1\ndirect_p=1\ndeallocs_gt0=1\nstr_len=31\nstr_freed=1\n' md5=4e79e7f693fe
+ftlc  cc=0 run=0 stdout='size=10 allocs_gt0=1\neq_same_res=1\neq_diff_res=0\ndefault_res_ok=1\ndirect_p=1\ndeallocs_gt0=1\nstr_len=31\nstr_freed=1\n' md5=4e79e7f693fe

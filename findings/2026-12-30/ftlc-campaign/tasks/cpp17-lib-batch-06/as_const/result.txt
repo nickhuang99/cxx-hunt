@@ -1,0 +1,34 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='same_addr=1 is_const_lvalue_ref=1\nov(non-const)\nov(const)\ns.get=1 s.asconst.get=10\naddr_same=1 size=1000\nbyval:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq' md5=eb5582a409e4
+clang cc=0 run=0 stdout='same_addr=1 is_const_lvalue_ref=1\nov(non-const)\nov(const)\ns.get=1 s.asconst.get=10\naddr_same=1 size=1000\nbyval:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq' md5=eb5582a409e4
+ftlc  cc=0 run=0 stdout='same_addr=1 is_const_lvalue_ref=1\nov(non-const)\nov(const)\ns.get=1 s.asconst.get=10\naddr_same=1 size=1000\nbyval:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq' md5=eb5582a409e4
+
+## neg_assign.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_assign.cpp:3:42: error: assignment of read-only location 'std::as_const<int>(x)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_assign.cpp:3:42: error: cannot assign to return value because function 'as_const<int>' returns a const value
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_assign.cpp:3:25: error: assignment of read-only location
+
+## neg_nonconst_ref.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_nonconst_ref.cpp:4:43: error: binding reference of type 'int&' to 'std::add_const_t<int>' {aka 'const int'} discards qualifiers
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_nonconst_ref.cpp:4:25: error: no matching function for call to 'take'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/neg_nonconst_ref.cpp:4:30: error: binding reference of type 'int&' to 'const int' discards qualifiers
+
+## repro_as_const_unevaluated.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/repro_as_const_unevaluated.cpp:4:44: error: use of deleted function 'void std::as_const(const _Tp&&) [with _Tp = int]'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/repro_as_const_unevaluated.cpp:4:31: error: call to deleted function 'as_const'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_deleted_unevaluated.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/repro_deleted_unevaluated.cpp:5:32: error: use of deleted function 'void f(int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: as_const/repro_deleted_unevaluated.cpp:5:31: error: call to deleted function 'f'
+ftlc  cc=0 run=0 stdout='' md5=-

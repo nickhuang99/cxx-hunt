@@ -1,0 +1,7 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='fits=1 align16=1\ndealloc 1\ndealloc 1\nnd_nonnull=1 nl_nonnull=1\nbad_alloc\nmono_size=2\nis_equal_self=1 is_equal_other=0\npool_ok=1\n' md5=7fd517679113
+      warnings[0]: pmr-memory-resource/case.cpp:42:21: warning: ignoring return value of 'void* std::pmr::memory_resource::allocate(std::size_t, std::size_t)', declared with attribute 'nodiscard' [-Wunused-result]
+clang cc=0 run=0 stdout='fits=1 align16=1\ndealloc 1\ndealloc 1\nnd_nonnull=1 nl_nonnull=1\nbad_alloc\nmono_size=2\nis_equal_self=1 is_equal_other=0\npool_ok=1\n' md5=7fd517679113
+      warnings[0]: pmr-memory-resource/case.cpp:42:9: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+ftlc  cc=0 run=0 stdout='fits=1 align16=1\ndealloc 1\ndealloc 1\nnd_nonnull=1 nl_nonnull=1\nbad_alloc\nmono_size=2\nis_equal_self=1 is_equal_other=0\npool_ok=1\n' md5=7fd517679113
+      warnings[0]: pmr-memory-resource/case.cpp:42:9: warning: ignoring return value of 'nl->allocate(8, 8)', declared with attribute 'nodiscard' [-Wunused-result]

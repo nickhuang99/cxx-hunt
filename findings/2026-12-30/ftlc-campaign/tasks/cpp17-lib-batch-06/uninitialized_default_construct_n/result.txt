@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='N ctor\nN ctor\nN ctor\ncount=3 v=3\nzero=0\n' md5=b7ca73b8f4cb
+clang cc=0 run=0 stdout='N ctor\nN ctor\nN ctor\ncount=3 v=3\nzero=0\n' md5=b7ca73b8f4cb
+ftlc  cc=0 run=0 stdout='N ctor\nN ctor\nN ctor\ncount=3 v=3\nzero=0\n' md5=b7ca73b8f4cb

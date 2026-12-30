@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='add=6\njoin=k:5\narray=15\nempty=99\nmember=13\na=11 s=x!\nt=14,16\ncaught=42\n' md5=1474767438e1
+clang cc=0 run=0 stdout='add=6\njoin=k:5\narray=15\nempty=99\nmember=13\na=11 s=x!\nt=14,16\ncaught=42\n' md5=1474767438e1
+ftlc  cc=0 run=0 stdout='add=6\njoin=k:5\narray=15\nempty=99\nmember=13\na=11 s=x!\nt=14,16\ncaught=42\n' md5=1474767438e1

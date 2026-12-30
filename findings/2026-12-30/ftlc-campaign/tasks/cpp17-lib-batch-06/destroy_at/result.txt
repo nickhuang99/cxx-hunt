@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='A(5)\n~A(5)\nA(6)\nb=6\n~A(6)\ntrivial-ok\n' md5=d8a6b68f1d46
+clang cc=0 run=0 stdout='A(5)\n~A(5)\nA(6)\nb=6\n~A(6)\ntrivial-ok\n' md5=d8a6b68f1d46
+ftlc  cc=0 run=0 stdout='A(5)\n~A(5)\nA(6)\nb=6\n~A(6)\ntrivial-ok\n' md5=d8a6b68f1d46

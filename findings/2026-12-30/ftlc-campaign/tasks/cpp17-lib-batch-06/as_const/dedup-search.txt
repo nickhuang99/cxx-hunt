@@ -1,0 +1,30 @@
+# GitHub issue 查重记录（api.github.com/search/issues，2026-12-30）
+# 查询: repo:rysana-os/ftlc <query>
+
+query: "deleted function"
+total_count 9
+ #1171 [open]   C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+ #1249 [open]   C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+ #1321 [open]   C++26: use of a deleted destructor accepted (S s; with ~S() = delete)
+ #1243 [open]   C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
+
+query: "as_const"
+total_count 2
+ #807  [open]   `std::views::as_const` returns a custom wrapper instead of the required `ref_view`/`views::all`
+ #1203 [open]   C++: static_cast<std::vector<int>>(10) is rejected — explicit converting constructor of a library class not considered in static_cast
+
+query: "static_assert not checked"
+total_count 11   → #410 (open) 「Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass」
+ #410  [open]   body Cause: Parser::static_assertion(), src/front/parse_decls.cpp — 条件在 softly 内解析（吞错），
+                仅 sure_fail_ 时二次解析，cond 为 null 时不发 "static assertion not checked" 警告。
+
+query: "static assertion not checked"
+total_count 4
+ #410  [open]  #926 [open]  #888 [open]  #1223 [open]
+
+query: "static_assert invalid"
+total_count 7  （#1315 #1175 #1128 #1129 #1141 #92 #397，均非同一根因）
+
+# 判定：#410 的 Cause 与本次 repro_deleted_unevaluated.cpp 同一根因（static_assert 条件内错误被吞），
+# 本次是其在 `= delete` 函数（std::as_const(const T&&) 等）上的新实例 → known #410, no new issue。
+# 注：一次合并查询 "static_assert" 撞匿名 API 403 rate limit，已用上述细分查询完成查重。

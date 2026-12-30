@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='initial_is_new_delete=1\nprev_was_init=1 now_is_r=1\npa_res_is_r=1\nnull_prev_is_r=1 null_resets_nd=1\n' md5=e163c91cf97b
+clang cc=0 run=0 stdout='initial_is_new_delete=1\nprev_was_init=1 now_is_r=1\npa_res_is_r=1\nnull_prev_is_r=1 null_resets_nd=1\n' md5=e163c91cf97b
+ftlc  cc=0 run=0 stdout='initial_is_new_delete=1\nprev_was_init=1 now_is_r=1\npa_res_is_r=1\nnull_prev_is_r=1 null_resets_nd=1\n' md5=e163c91cf97b

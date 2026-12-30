@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='N ctor\nn.v=7\nd constructed\np constructed\nempty-ok\n' md5=173b7d3f423d
+clang cc=0 run=0 stdout='N ctor\nn.v=7\nd constructed\np constructed\nempty-ok\n' md5=173b7d3f423d
+ftlc  cc=0 run=0 stdout='N ctor\nn.v=7\nd constructed\np constructed\nempty-ok\n' md5=173b7d3f423d

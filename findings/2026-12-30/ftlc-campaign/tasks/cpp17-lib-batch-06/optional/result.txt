@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='empty=0\nval=hello size=5\na.has=1 b.has=0 a<b=0 a==0=1\nbad_optional_access\nvalue_or=42\nctor 1\ndtor 1\nctor 2\nt.id=2\ndtor 2\nm=hello\nlong=3\nip=zzz\nmo=mk\ne==e=1 e<e=0\n' md5=c7d82b1a3636
+clang cc=0 run=0 stdout='empty=0\nval=hello size=5\na.has=1 b.has=0 a<b=0 a==0=1\nbad_optional_access\nvalue_or=42\nctor 1\ndtor 1\nctor 2\nt.id=2\ndtor 2\nm=hello\nlong=3\nip=zzz\nmo=mk\ne==e=1 e<e=0\n' md5=c7d82b1a3636
+ftlc  cc=0 run=0 stdout='empty=0\nval=hello size=5\na.has=1 b.has=0 a<b=0 a==0=1\nbad_optional_access\nvalue_or=42\nctor 1\ndtor 1\nctor 2\nt.id=2\ndtor 2\nm=hello\nlong=3\nip=zzz\nmo=mk\ne==e=1 e<e=0\n' md5=c7d82b1a3636

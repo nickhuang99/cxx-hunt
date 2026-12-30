@@ -1,0 +1,20 @@
+as_const	std::as_const (FTM)*	P0007R1	0	0	0	0	DIFF	case.cpp 正例三方 md5 eb5582a409e4 一致、neg_assign/neg_nonconst_ref 三方都拒；repro_deleted_unevaluated.cpp (void f(int)=delete; static_assert(sizeof(decltype(f(0)))==1)) gcc=clang=cc1 ftlc=cc0 → known #410 (static_assert 条件内错误被吞), issue-draft.md/dedup-search.txt
+optional	std::optional (FTM)*	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 c7d82b1a3636 一致；空/有值 0 比较、bad_optional_access、emplace 先析构、in_place/make_optional/value_or
+any	std::any (FTM)*	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 275354a30be5 一致；bad_any_cast、指针形式/空 any、swap/reset/emplace/in_place_type/深拷贝/200B 堆回退
+variant	std::variant (FTM)*	P0088R3	0	0	0	1	支持	case.cpp 三方 md5 5a6418e639f3 一致；bad_variant_access/get_if/visit 单多访问器/index 优先比较/monostate/in_place_index
+apply	std::apply (FTM)*	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 1474767438e1 一致；tuple/pair/array/空 tuple/成员函数指针/tie 引用回写/异常穿透
+make_from_tuple	std::make_from_tuple() (FTM)*	P0209R2	0	0	0	1	支持	case.cpp 三方 md5 644d16f9962f 一致；tuple/pair/array/空 tuple 默认构造/tie 引用/move-only
+uninitialized_move	std::uninitialized_move (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 726d7991e599 一致；move 构造入原始内存、源移空、destroy 顺序；FTM __cpp_lib_raw_memory_algorithms 缺属 known #701
+uninitialized_default_construct	std::uninitialized_default_construct (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 173b7d3f423d 一致；用户 ctor/trivial/空区间
+uninitialized_value_construct	std::uninitialized_value_construct (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 570a125c6412 一致；平凡类零初始化（0 0 0 / after-value-init=0）、用户 ctor
+destroy	std::destroy (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 46aa620f8f97 一致；前向顺序析构 ~0..~3、空区间
+destroy_at	std::destroy_at (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 d8a6b68f1d46 一致；析构后原地复用、平凡类型
+uninitialized_move_n	std::uninitialized_move_n (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 b43b45edcdbb 一致；move-only 类型、pair 返回值偏移 3/3、count=0 原地返回
+uninitialized_default_construct_n	std::uninitialized_default_construct_n (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 b7ca73b8f4cb 一致；3 次构造、count=0
+uninitialized_value_construct_n	std::uninitialized_value_construct_n (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 8bc6d9132843 一致；4 个零初始化 sum=0、count=0
+destroy_n	std::destroy_n (C++17)	P0040R3	0	0	0	1	支持	case.cpp 三方 md5 43cd33ce52d8 一致；返回 first+n (ret_off=3)、n=0
+aligned_alloc	std::aligned_alloc (C++17)	P0063R3	0	0	0	1	支持	case.cpp 三方 md5 ed5539ef79f4 一致；64/128、8/16/32/256 对齐、size=0 非空；FTM 无（gcc/clang 亦无）
+pmr-polymorphic-allocator	std::pmr::polymorphic_allocator (C++17)	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 4e79e7f693fe 一致；自定义 resource 计数、vector/string、同/异资源相等、默认资源
+pmr-memory-resource	std::pmr::memory_resource (C++17)	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 7fd517679113 一致；自写 resource、null 分配抛 bad_alloc、monotonic/pool、is_equal；nodiscard 警告三方一致
+pmr-get-default-resource	std::pmr::get_default_resource (C++17)	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 e163c91cf97b 一致；初始为 new_delete、set 返回旧值、默认 allocator 跟随、nullptr 恢复
+pmr-set-default-resource	std::pmr::set_default_resource (C++17)	P0220R1	0	0	0	1	支持	case.cpp 三方 md5 9cf25f48e91a 一致；旧值链、默认 pmr::vector 实际用 c2、nullptr 恢复
