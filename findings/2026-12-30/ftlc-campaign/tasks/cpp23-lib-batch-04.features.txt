@@ -1,0 +1,20 @@
+Support exclusive mode for std::fstream (FTM)*	P2467R1	12	18	19.36*
+views::repeat (FTM)*	P2474R2	13	17	19.36*
+Relaxing range adaptors to allow for move-only types (FTM)*	P2494R2	14	17	19.34*
+std::basic_string_view range constructor should be explicit	P2499R0	12.2	16	19.34*
+std::generator: synchronous coroutine generator for ranges (FTM)*	P2502R2P2787R0	14		19.43*
+Add a conditional noexcept specification to std::apply	P2517R1	10	18	19.34*
+Explicit lifetime management (std::start_lifetime_as) (FTM)*	P2590R2P2679R2			
+Clarify handling of encodings in localized formatting of chrono types (FTM)*	P2419R2	15*		19.34**
+std::move_iterator should not always be input_iterator (FTM)*	P2520R0	12.3*	17*	19.34**
+Deduction guides update for explicit object parameter call operators	LWG3617	14		19.34*
+Deduction guides update for static operator()	P1169R4	13	16	19.39*
+Standard names and library support for extended floating-point types	P1467R9	13		19.37**
+Monadic operations for std::expected (FTM)*	P2505R5	13	17	19.36*
+views::enumerate (FTM)*	P2164R9	13		19.37*
+std::is_implicit_lifetime (FTM)*	P2674R1		20	
+std::common_reference_t of std::reference_wrapper should be a reference type (FTM)* (FTM)*	P2655R3			19.37*
+Disallowing user specialization of std::allocator_traits	P2652R2		19	19.37*
+Deprecating std::numeric_limits::has_denorm	P2614R2		18	19.37*
+Making Multi-Param Constructors Of views explicit	P2711R1		17 (partial)*	19.36**
+DR20: Relaxing Ranges Just A Smidge (FTM)*	P2609R3	15	20	19.37*

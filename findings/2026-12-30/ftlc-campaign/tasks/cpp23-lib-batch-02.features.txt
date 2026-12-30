@@ -1,0 +1,21 @@
+Printing volatile T*	P1147R1	11.3	14	19.31*
+basic_string::resize_and_overwrite() (FTM)*	P1072R10	12	14	19.31*
+Monadic operations for std::optional (FTM)*	P0798R8	12	14	19.32*
+std::move_only_function (FTM)*	P0288R9	12		19.32*
+Add a conditional noexcept specification to std::exchange	P2401R0	12	14	19.25*
+Require std::span & std::basic_string_view to be TriviallyCopyable	P2251R1	Yes	Yes	Yes
+Clarifying the status of the “C headers”	P2340R1	Yes	Yes	Yes
+<expected> (FTM)*	P0323R12P2549R1	12	16	19.33*
+constexpr for <cmath> and <cstdlib> (FTM)*	P0533R9	4.6 (partial)*		
+std::unreachable() (FTM)*	P0627R6	12	15	19.32*
+Deprecating std::aligned_storage and std::aligned_union	P1413R3	13	16	19.33*
+std::reference_constructs_from_temporary & std::reference_converts_from_temporary (FTM)*	P2255R2	13 (partial)*14	19	
+constexpr std::unique_ptr (FTM)*	P2273R3	12	16	19.33*
+Constructing containers and strings from ranges with ranges::to(), tagged constructors, insert and assign member functions (FTM)* (FTM)*	P1206R7	14 (partial)*	17	19.34*
+Pipe support for user-defined range adaptors (ranges::range_adaptor_closure, std::bind_back) (FTM)* (FTM)*	P2387R3	13 (partial)*14	19	19.34*
+ranges::iota(), ranges::shift_left(), and ranges::shift_right() (FTM)* (FTM)*	P2440R1	13 (partial)*		19.34*
+views::join_with (FTM)*	P2441R2	13		19.34*
+views::chunk and views::slide (FTM)* (FTM)*	P2442R1	13		19.33*
+views::chunk_by (FTM)*	P2443R1	13	18	19.33*
+std::mdspan: a non-owning multidimensional array reference (FTM)*	P0009R18P2599R2P2604R0P2613R1P2763R1		17 (partial)*18	19.39*
+<flat_map> (FTM)*	P0429R9	15	20	

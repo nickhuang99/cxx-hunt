@@ -1,0 +1,21 @@
+<flat_set> (FTM)*	P1222R4	15		
+ranges::find_last(), ranges::find_last_if(), and ranges::find_last_if_not() (FTM)*	P1223R5	13	19	19.36*
+Freestanding Library: Easy <utility>, <ranges>, and <iterator>	P1642R11	13*		N/A
+views::stride (FTM)*	P1899R3	13		19.34*
+Compatibility between std::tuple and tuple-like objects (FTM)*	P2165R4	14	2.9 (partial)*	19.36* (partial)*19.37*
+Rectifying constant iterators, sentinels, and ranges. views::as_const (FTM)*	P2278R4	13		19.35* (partial)*19.36*
+Formatting Ranges (FTM)*	P2286R8		16	19.37*(partial)*19.39*(partial)*19.41*(partial)*19.42*
+Improve default container formatting (FTM)*	P2585R1		16 (partial)*17	19.42*
+Formatted output library <print> (FTM)*	P2093R14P2539R4	14	17 (partial)*18	19.37*
+Formatting std::thread::id and std::stacktrace (FTM)*	P2693R1	14	17 (partial)*	19.38*
+constexpr for integral overloads of std::to_chars() and std::from_chars() (FTM)*	P2291R3	13	16	19.34*
+ranges::contains() and ranges::contains_subrange() (FTM)*	P2302R4	13	19	19.34*
+Ranges fold algorithms (FTM)*	P2322R6	13		19.35*
+views::cartesian_product (FTM)*	P2374R4P2540R1	13		19.37*
+Adding move-only types support for comparison concepts (equality_comparable, totally_ordered, three_way_comparable) (FTM)*	P2404R3			19.36*
+Ranges iterators as inputs to non-ranges algorithms (FTM)*	P2408R5			19.34*
+constexpr std::bitset (FTM)*	P2417R2	13	16	19.34*
+basic_string::substr() &&	P2438R2		16	19.34*
+views::as_rvalue (FTM)*	P2446R2	13	16	19.34*
+Standard Library Modules (FTM)*	P2465R3	15*	17 (partial)*	19.35*(partial)*19.36*
+std::forward_like() (FTM)*	P2445R1	14	16	19.34*
