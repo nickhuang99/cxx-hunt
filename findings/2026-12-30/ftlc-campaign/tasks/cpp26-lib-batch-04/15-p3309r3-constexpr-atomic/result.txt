@@ -1,0 +1,33 @@
+# 15-p3309r3-constexpr-atomic — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/case.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 clangctl_cc=1
+STDOUT(gcc): run=not_run(compile failed)
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run_rc=0 md5=1dcca23355272056f04fe8bf20edfce0 out=5|
+STDOUT(clangctl): run=not_run(compile failed)
+ERR1(gcc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/case.cpp:11:22: error: 'constexpr int f()' called in a constant expression
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/case.cpp:11:17: error: constexpr variable 'r' must be initialized by a constant expression
+ERR1(clangctl): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/case.cpp:11:17: error: constexpr variable 'r' must be initialized by a constant expression
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/min.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 clangctl_cc=1
+STDOUT(gcc): run=not_run(compile failed)
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clangctl): run=not_run(compile failed)
+ERR1(gcc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/min.cpp:3:19: error: non-constant condition for static assertion
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/min.cpp:3:15: error: static assertion expression is not an integral constant expression
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/min.cpp:3:15: warning: static assertion not checked: FTLC cannot evaluate 'f() == 2' [-Wstatic-assert-unchecked
+ERR1(clangctl): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/min.cpp:3:15: error: static assertion expression is not an integral constant expression
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/probe_constexpr_var.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 clangctl_cc=1
+STDOUT(gcc): run=not_run(compile failed)
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run_rc=2 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clangctl): run=not_run(compile failed)
+ERR1(gcc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/probe_constexpr_var.cpp:3:20: error: 'constexpr int f()' called in a constant expression
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/probe_constexpr_var.cpp:3:15: error: constexpr variable 'r' must be initialized by a constant expression
+ERR1(clangctl): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/15-p3309r3-constexpr-atomic/min/probe_constexpr_var.cpp:3:15: error: constexpr variable 'r' must be initialized by a constant expression

@@ -1,0 +1,21 @@
+# 01-p2075r6-philox_engine — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/case.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=1a3308ed3707092ab11d8bce898d9688 out=2632642643 2632642643 1463989207 1 0 4294967295|
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=1a3308ed3707092ab11d8bce898d9688 out=2632642643 2632642643 1463989207 1 0 4294967295|
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/case.cpp:7:18: error: no template named 'philox_engine' in namespace 'std'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/case.cpp:7:18: error: 'std::philox_engine' does not name a type
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/min/philox4x32.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/min/philox4x32.cpp:2:19: error: no member named 'philox4x32' in namespace 'std'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/01-p2075r6-philox_engine/min/philox4x32.cpp:2:14: error: use of undeclared identifier 'philox4x32'

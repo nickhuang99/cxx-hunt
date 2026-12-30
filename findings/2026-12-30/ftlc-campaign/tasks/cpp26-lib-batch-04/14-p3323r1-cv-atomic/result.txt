@@ -1,0 +1,30 @@
+# 14-p3323r1-cv-atomic — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/case.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=03c0cdc850e4e7152c44d0defab867ce out=7 1|
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=03c0cdc850e4e7152c44d0defab867ce out=7 1|
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/case.cpp:10:17: error: static assertion failed due to requirement 'std::is_same_v<const int, int>'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/case.cpp:10:17: error: static assertion failed
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/min/atomic_const.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 clangctl_cc=1
+STDOUT(gcc): run=not_run(compile failed)
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clangctl): run=not_run(compile failed)
+ERR1(gcc): /mnt/sda1/gccdev/install/include/c++/16.2.0/atomic:223:66: error: static assertion failed: template argument for std::atomic must not be const or volatile
+ERR1(clang): /usr/include/c++/11/atomic:220:21: error: static assertion failed due to requirement 'is_copy_assignable_v<const int>'
+ERR1(clangctl): /mnt/sda1/gccdev/install/include/c++/16.2.0/atomic:223:21: error: static assertion failed due to requirement 'std::is_same<const int, int>::value': template argument for std::atomic must not be const or volatile
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/min/pre_p3323_probe.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/min/pre_p3323_probe.cpp:3:15: error: static assertion failed due to requirement 'std::is_same_v<const int, int>'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/14-p3323r1-cv-atomic/min/pre_p3323_probe.cpp:3:15: error: static assertion failed

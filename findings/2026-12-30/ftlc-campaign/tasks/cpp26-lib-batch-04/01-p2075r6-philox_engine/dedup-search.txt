@@ -1,0 +1,1 @@
+GitHub search repo:rysana-os/ftlc "philox" -> total=0. Related umbrella: #937 (simd header missing, open) is the same class of "C++26 lib feature missing" but not a duplicate. No new issue needed? file new (missing std::philox_engine).

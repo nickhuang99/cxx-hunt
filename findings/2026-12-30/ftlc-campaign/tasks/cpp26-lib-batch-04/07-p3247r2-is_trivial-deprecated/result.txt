@@ -1,0 +1,13 @@
+# 07-p3247r2-is_trivial-deprecated — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/07-p3247r2-is_trivial-deprecated/case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=411e1aaffaef83b64dbda720d284fff2 out=1 1 1 0|
+STDOUT(clang): run_rc=0 md5=411e1aaffaef83b64dbda720d284fff2 out=1 1 1 0|
+STDOUT(ftlc): run_rc=0 md5=411e1aaffaef83b64dbda720d284fff2 out=1 1 1 0|
+STDOUT(clangctl): run_rc=0 md5=411e1aaffaef83b64dbda720d284fff2 out=1 1 1 0|
+ERR1(gcc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/07-p3247r2-is_trivial-deprecated/case.cpp:7:42: warning: 'std::is_trivial_v<T>' is deprecated: use 'is_trivially_default_constructible_v && is_
+ERR1(clangctl): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/07-p3247r2-is_trivial-deprecated/case.cpp:7:42: warning: 'is_trivial_v<T>' is deprecated: use 'is_trivially_default_constructible_v && is_trivi

@@ -1,0 +1,14 @@
+# 05-p2968r2-ignore — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/05-p2968r2-ignore/case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=a25d2d8f29b47a019437ab2b86a9dbfb out=2 0 1 1|
+STDOUT(clang): run_rc=0 md5=a25d2d8f29b47a019437ab2b86a9dbfb out=2 0 1 1|
+STDOUT(ftlc): run_rc=0 md5=a25d2d8f29b47a019437ab2b86a9dbfb out=2 0 1 1|
+STDOUT(clangctl): run_rc=0 md5=a25d2d8f29b47a019437ab2b86a9dbfb out=2 0 1 1|
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/05-p2968r2-ignore/case.cpp:16:15: warning: data argument not used by format string [-Wformat-extra-args]
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/05-p2968r2-ignore/case.cpp:13:15: warning: too many arguments for format [-Wformat]
+ERR1(clangctl): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/05-p2968r2-ignore/case.cpp:16:15: warning: data argument not used by format string [-Wformat-extra-args]

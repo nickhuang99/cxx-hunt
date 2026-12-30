@@ -1,0 +1,21 @@
+# 13-p2835r7-atomic_ref-address — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang23 + libstdc++11 headers (-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++)
+clangctl = control only (clang23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -lstdc++), NOT part of the three-way matrix
+
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/case.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=2b5aa27d53cc3fc666c47e7ba5b63aac out=1 5 1|
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=2b5aa27d53cc3fc666c47e7ba5b63aac out=1 5 1|
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/case.cpp:7:15: error: no member named 'address' in 'std::atomic_ref<int>'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/case.cpp:7:15: error: no member function named 'address' in 'std::atomic_ref<int>'
+CASE: /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/min/min.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 clangctl_cc=0
+STDOUT(gcc): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+STDOUT(clang): run=not_run(compile failed)
+STDOUT(ftlc): run=not_run(compile failed)
+STDOUT(clangctl): run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+ERR1(clang): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/min/min.cpp:2:64: error: no member named 'address' in 'std::atomic_ref<int>'
+ERR1(ftlc): /home/nick/workspace/01a2c4f9-e9f9-7427-ac50-2d6e8ba21fed/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-04/13-p2835r7-atomic_ref-address/min/min.cpp:2:64: error: no member function named 'address' in 'std::atomic_ref<int>'

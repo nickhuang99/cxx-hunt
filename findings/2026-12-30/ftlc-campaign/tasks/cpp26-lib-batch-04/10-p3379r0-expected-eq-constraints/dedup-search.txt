@@ -1,0 +1,1 @@
+GitHub search repo:rysana-os/ftlc "expected equality" -> total=14, nearest #780/#1005/#538/#1226 (all unrelated: regex_iterator, memcmp, sub_match, operator!= rewrite). No duplicate.

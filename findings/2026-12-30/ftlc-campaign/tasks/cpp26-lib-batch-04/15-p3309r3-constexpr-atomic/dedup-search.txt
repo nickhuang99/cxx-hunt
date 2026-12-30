@@ -1,0 +1,1 @@
+Known family #888 (static_assert not checked) / #1223 (ftlc accepts non-constant constexpr); gcc/clang have not implemented P3309R3 either. No new issue.
