@@ -1,0 +1,20 @@
+1	std::common_iterator::operator*	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 77228860cbca identical
+2	std::common_iterator operator++	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 70a6eae2f257 identical
+3	std::incrementable_traits<std::common_iterator> (difference_type)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 79f3168fca3b identical
+4	std::iterator_traits<std::common_iterator> (pointer/reference)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 d48fe06f135d identical
+5	std::make_move_iterator	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 578708f3ed00 identical
+6	std::back_inserter	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 b6042070e47f identical
+7	std::reverse_iterator operator-	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 5f6e7d9fe710 identical
+8	std::move_iterator operator++/--/+=	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 ea178aea800c identical
+9	std::move_iterator operator-	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 28089f79b734 identical
+10	std::next	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 a0bbcc1b4ddd identical
+11	std::basic_syncbuf::get_allocator	P0053R7	0	0	0	true	支持	3-way cc=0 run=0 md5 9a0da357e5f7 identical
+12	std::basic_syncbuf::set_emit_on_sync	P0053R7	0	0	0	true	支持	3-way cc=0 run=0 md5 ad51af55bf11 identical
+13	std::basic_syncbuf::sync	P0053R7	0	0	0	true	支持	3-way cc=0 run=0 md5 ccbcc4e49f4b identical
+14	std::swap(std::basic_syncbuf) (via swap2 page)	P0053R7	0	0	0	true	支持	3-way cc=0 run=0 md5 e31bf6e1fc5c identical
+15	std::swap(std::basic_syncbuf) (member swap / emit flag)	P0053R7	0	0	0	true	支持	3-way cc=0 run=0 md5 a21e849d9354 identical
+16	std::basic_stringstream::view	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 c81c981580af identical
+17	std::basic_stringstream::view (const, growth)	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 bcd6d25dc797 identical
+18	std::basic_istringstream::view	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 99e12e94801b identical
+19	std::basic_istringstream::view (empty / data)	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 46165a88c22e identical
+20	std::basic_stringbuf::get_allocator	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 53058f518613 identical

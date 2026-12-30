@@ -1,0 +1,17 @@
+# dedup search — lib-027/11-iterator-counted-iterator-operator-minus-2 (DIFF)
+
+Query executed 2026-12-30 (web_search method=github, repo:rysana-os/ftlc is:issue):
+  Q1: repo:rysana-os/ftlc counted_iterator operator- default_sentinel constexpr  -> 0 results
+  Q2: repo:rysana-os/ftlc "default_sentinel"                                   -> 0 results
+  Q3: repo:rysana-os/ftlc constexpr sentinel operator-                          -> 0 results
+  Q4: repo:rysana-os/ftlc constexpr "not known at compile time"                 -> 0 results
+Local snapshot of 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json),
+keyword scan:
+  "counted_iterator"                     -> #1127 (ranges::shuffle rejects non-common sentinels) — unrelated
+  "default_sentinel"                     -> #1127 — unrelated
+  "constexpr" + "default_sentinel"       -> 0
+  "constexpr" + "sentinel"               -> #399/#1084/#1129/#1132 — unrelated
+  "constexpr" + "counted"                -> 0
+  "not known at compile time"            -> #146/#305/#340/#397/#491 — unrelated (language-side)
+  "evaluation stopped"                   -> #146/#305/#340/#397/#491 — unrelated
+=> NEW candidate (no duplicate of this root cause in the snapshot); HP must reproduce + re-search before filing.

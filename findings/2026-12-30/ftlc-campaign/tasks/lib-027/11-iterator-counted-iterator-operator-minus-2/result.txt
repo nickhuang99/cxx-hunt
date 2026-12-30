@@ -1,0 +1,11 @@
+# 11-iterator-counted-iterator-operator-minus-2 -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=ee2db16e864e out='d1=-4 d2=4\n'
+run clang rc=0 md5=ee2db16e864e out='d1=-4 d2=4\n'
+ftlc  cc=1 err="/home/nick/workspace/01a2c6a1-6469-7746-a0cb-a3e46abf8b2c/findings/2026-12-30/ftlc-campaign/tasks/lib-027/11-iterator-counted-iterator-operator-minus-2/case.cpp:6:18: error: constexpr variable 'd1' must be initialized by a constant expressi"
+
+verdict=DIFF

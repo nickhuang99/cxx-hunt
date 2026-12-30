@@ -1,0 +1,20 @@
+1	std::ranges::iter_swap(std::counted_iterator)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3949fbb141ae identical
+2	std::iterator_traits<std::counted_iterator>	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6ce7262dcb5f identical
+3	std::counted_iterator::counted_iterator (constructor)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7514af779def identical
+4	std::counted_iterator::operator=	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 29b6832f5f60 identical
+5	std::counted_iterator::base	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0d98281dad15 identical
+6	std::counted_iterator::count	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0933b2605e0c identical
+7	std::counted_iterator::operator*	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6ad95d63ff46 identical
+8	std::counted_iterator::operator[]	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 14b65a89abfa identical
+9	std::counted_iterator operator++/--/+=/-=	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 2d5d962fb5bf identical
+10	std::counted_iterator operator cmp2 (sentinel, iteration)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 56520fc8fef8 identical
+11	std::counted_iterator operator-2 (default_sentinel, large count)	P0896R4	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+12	std::iterator_traits<std::counted_iterator> (category / random_access_iterator)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e15e6107f91e identical
+13	std::common_iterator operator==	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7d76255f171c identical
+14	std::common_iterator operator-	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 dcb34d873375 identical
+15	std::ranges::iter_move(std::common_iterator)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 ec135f9a5296 identical
+16	std::ranges::iter_swap(std::common_iterator)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 26eafe8d0d01 identical
+17	std::incrementable_traits<std::common_iterator>	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 934a398213b8 identical
+18	std::iterator_traits<std::common_iterator>	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 8481f3ffddaf identical
+19	std::common_iterator::common_iterator (constructor)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 dfe70b925521 identical
+20	std::common_iterator::operator=	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 73ff549f2846 identical

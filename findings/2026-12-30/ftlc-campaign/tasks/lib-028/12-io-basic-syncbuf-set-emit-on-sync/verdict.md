@@ -1,0 +1,15 @@
+# 12-io-basic-syncbuf-set-emit-on-sync - std::basic_syncbuf::set_emit_on_sync
+
+**判定：支持**
+
+- **feature**：std::basic_syncbuf::set_emit_on_sync（P0053R7）
+- **page**：cppreference `en/cpp/io/basic syncbuf/set emit on sync.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/basic syncbuf/set emit on sync.html`
+- **标准**：-std=c++20
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | ad51af55bf11 | `emitted_start=0\nemit2=0\n` |
+| clang | 0 | 0 | ad51af55bf11 | `emitted_start=0\nemit2=0\n` |
+| ftlc | 0 | 0 | ad51af55bf11 | `emitted_start=0\nemit2=0\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic；ftlc 源码 HEAD 04df8fc49ed8；`FTLC_NOCACHE=1`；中间文件只在 mktemp 沙盒。

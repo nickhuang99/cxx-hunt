@@ -1,0 +1,20 @@
+1	std::basic_stringbuf::view	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 f4cbb7d5437c identical
+2	std::basic_stringbuf::get_allocator	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 bdb6ffcee91e identical
+3	std::basic_stringbuf::view (after str() replace)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 38d080031205 identical
+4	std::basic_stringbuf::str	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 f77ea2feefdf identical
+5	std::basic_istringstream::str	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 247913aaac8a identical
+6	std::basic_stringstream::str	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 1c328ddf688b identical
+7	std::unitbuf	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 3bb3818a0d0b identical
+8	std::endl	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 257562ad54a9 identical
+9	std::basic_ostringstream::str	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 4ca26423e6bc identical
+10	std::atomic_is_lock_free	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 6f6ac77e008e identical
+11	std::atomic_flag::clear	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 55f997ef85c1 identical
+12	std::atomic::compare_exchange_weak/strong	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 d0dd44a412f3 identical
+13	std::atomic_flag::test_and_set	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 719cd06c1b8a identical
+14	Concepts library (<concepts>)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 47ded3c4ab34 identical
+15	std::derived_from / std::convertible_to	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 7edcc0cc9b44 identical
+16	std::predicate / std::invocable	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 804ad9411087 identical
+17	std::equality_comparable / std::totally_ordered	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 67765cb67991 identical
+18	<chrono> calendar types (std::chrono::year_month_day)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 95a497a29ae8 identical
+19	std::chrono::weekday / weekday_indexed	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 78c16bc3498a identical
+20	std::chrono::day operator+ / operator- (with days)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 ce9cf3416b1b identical
