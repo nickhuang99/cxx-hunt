@@ -1,0 +1,26 @@
+# p2872r3-remove-wstring-convert — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2872r3-remove-wstring-convert/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 md5=a1a8557b63a4447b8e3db563e0f6a9f1 out=HI! 3|
+clang run_rc=0 md5=a1a8557b63a4447b8e3db563e0f6a9f1 out=HI! 3|
+ftlc run_rc=0 md5=a1a8557b63a4447b8e3db563e0f6a9f1 out=HI! 3|
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=a1a8557b63a4447b8e3db563e0f6a9f1 out=HI! 3|
+
+## p2872r3-remove-wstring-convert/neg_removed.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc run=not_run
+clang run=not_run
+ftlc run=not_run
+gcc err: p2872r3-remove-wstring-convert/neg_removed.cpp:6:29: error: 'codecvt_utf8' is not a member of 'std'; did you mean 'codecvt_base'?
+clang err: p2872r3-remove-wstring-convert/neg_removed.cpp:6:29: error: no member named 'codecvt_utf8' in namespace 'std'
+ftlc err: p2872r3-remove-wstring-convert/neg_removed.cpp:6:29: error: 'std::codecvt_utf8' does not name a type
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /home/nick/workspace/01a2c4f9-e9b3-7f35-be49-b87e55a7fce5/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p2872r3-remove-wstring-convert/neg_removed.cpp:6:29: error: no member named 'codecvt_utf8' in namespace 'std'

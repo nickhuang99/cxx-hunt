@@ -1,0 +1,30 @@
+# p3029r1-span-mdspan-ctad-integral-constant — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p3029r1-span-mdspan-ctad-integral-constant/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=0 md5=727c5b0d40697e89319467b0cf664c26 out=3 3|4 7|3|
+clang run=not_run
+ftlc run=not_run
+clang err: p3029r1-span-mdspan-ctad-integral-constant/case.cpp:2:10: fatal error: 'mdspan' file not found
+ftlc err: p3029r1-span-mdspan-ctad-integral-constant/case.cpp:11:17: error: static assertion failed
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=727c5b0d40697e89319467b0cf664c26 out=3 3|4 7|3|
+
+## p3029r1-span-mdspan-ctad-integral-constant/min.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+
+## p3029r1-span-mdspan-ctad-integral-constant/min_mdspan.cpp
+-- official three-way
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+clang run=not_run
+ftlc run=not_run
+clang err: p3029r1-span-mdspan-ctad-integral-constant/min_mdspan.cpp:1:10: fatal error: 'mdspan' file not found
+ftlc err: p3029r1-span-mdspan-ctad-integral-constant/min_mdspan.cpp:7:17: error: static assertion failed
+-- clang16h control
+clang16h_cc=0
+clang16 run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=

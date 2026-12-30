@@ -1,0 +1,27 @@
+# p2905r2-make-format-args-lvalue — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2905r2-make-format-args-lvalue/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc run_rc=0 md5=f843a379b6fa0b399d9936b244040d14 out=7:ftlc|7 ftlc|1|
+clang run=not_run
+ftlc run_rc=0 md5=f843a379b6fa0b399d9936b244040d14 out=7:ftlc|7 ftlc|1|
+clang err: p2905r2-make-format-args-lvalue/case.cpp:1:10: fatal error: 'format' file not found
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=f843a379b6fa0b399d9936b244040d14 out=7:ftlc|7 ftlc|1|
+
+## p2905r2-make-format-args-lvalue/neg_rvalue.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc run=not_run
+clang run=not_run
+ftlc run=not_run
+gcc err: p2905r2-make-format-args-lvalue/neg_rvalue.cpp:3:50: error: cannot bind non-const lvalue reference of type 'std::__cxx11::basic_string<char>&' to an rvalue of type 'std::string' {aka 
+clang err: p2905r2-make-format-args-lvalue/neg_rvalue.cpp:1:10: fatal error: 'format' file not found
+ftlc err: p2905r2-make-format-args-lvalue/neg_rvalue.cpp:3:23: error: no matching function for call to 'make_format_args(std::string)'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /home/nick/workspace/01a2c4f9-e9b3-7f35-be49-b87e55a7fce5/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p2905r2-make-format-args-lvalue/neg_rvalue.cpp:3:23: error: no matching function for call to 'make_format_args'

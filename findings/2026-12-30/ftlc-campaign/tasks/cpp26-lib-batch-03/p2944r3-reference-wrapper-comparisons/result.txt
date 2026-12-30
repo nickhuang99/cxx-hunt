@@ -1,0 +1,13 @@
+# p2944r3-reference-wrapper-comparisons — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2944r3-reference-wrapper-comparisons/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 md5=1640a80faae60be6a212f8f72d5caa91 out=0 1 1|1 0|1 0|0 1|0 1|0 1|
+clang run_rc=0 md5=1640a80faae60be6a212f8f72d5caa91 out=0 1 1|1 0|1 0|0 1|0 1|0 1|
+ftlc run_rc=0 md5=1640a80faae60be6a212f8f72d5caa91 out=0 1 1|1 0|1 0|0 1|0 1|0 1|
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=1640a80faae60be6a212f8f72d5caa91 out=0 1 1|1 0|1 0|0 1|0 1|0 1|

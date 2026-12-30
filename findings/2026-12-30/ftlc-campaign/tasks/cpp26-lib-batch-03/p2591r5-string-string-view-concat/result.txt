@@ -1,0 +1,40 @@
+# p2591r5-string-string-view-concat — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2591r5-string-string-view-concat/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=0 md5=820b01c1444391b34d9874abfc9495f6 out=abcd cdab abcdef xcd|2 2|
+clang run=not_run
+ftlc run=not_run
+clang err: p2591r5-string-string-view-concat/case.cpp:7:22: error: invalid operands to binary expression ('std::string' (aka 'basic_string<char>') and 'const std::string_view' (aka 'const basic_
+ftlc err: p2591r5-string-string-view-concat/case.cpp:14:24: error: invalid operands 'std::wstring' and '__ftl_ustring_view<wchar_t>' to binary 'operator+'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=820b01c1444391b34d9874abfc9495f6 out=abcd cdab abcdef xcd|2 2|
+
+## p2591r5-string-string-view-concat/min.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=2 md5=d41d8cd98f00b204e9800998ecf8427e out=
+clang run=not_run
+ftlc run=not_run
+clang err: p2591r5-string-string-view-concat/min.cpp:6:23: error: invalid operands to binary expression ('std::wstring' (aka 'basic_string<wchar_t>') and 'std::wstring_view' (aka 'basic_string_v
+ftlc err: p2591r5-string-string-view-concat/min.cpp:6:23: error: invalid operands 'std::wstring' and '__ftl_ustring_view<wchar_t>' to binary 'operator+'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=2 md5=d41d8cd98f00b204e9800998ecf8427e out=
+
+## p2591r5-string-string-view-concat/neg_sv_sv.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc run=not_run
+clang run=not_run
+ftlc run=not_run
+gcc err: p2591r5-string-string-view-concat/neg_sv_sv.cpp:2:55: error: no match for 'operator+' (operand types are 'std::string_view' {aka 'std::basic_string_view<char>'} and 'std::string_view'
+clang err: p2591r5-string-string-view-concat/neg_sv_sv.cpp:2:55: error: invalid operands to binary expression ('std::string_view' (aka 'basic_string_view<char>') and 'std::string_view')
+ftlc err: p2591r5-string-string-view-concat/neg_sv_sv.cpp:2:55: error: invalid operands 'std::string_view' and 'std::string_view' to binary 'operator+'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /home/nick/workspace/01a2c4f9-e9b3-7f35-be49-b87e55a7fce5/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p2591r5-string-string-view-concat/neg_sv_sv.cpp:2:55: error: invalid operands to binary expression ('std::string_view' (aka

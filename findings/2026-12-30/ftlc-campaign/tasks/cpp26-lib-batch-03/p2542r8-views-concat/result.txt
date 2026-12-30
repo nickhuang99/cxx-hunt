@@ -1,0 +1,14 @@
+# p2542r8-views-concat — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2542r8-views-concat/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc run_rc=0 md5=591504b5cc301bf526279b3bf7c8848a out=5: 1 2 4 5 6|5 2|2|
+clang run=not_run
+ftlc run_rc=0 md5=591504b5cc301bf526279b3bf7c8848a out=5: 1 2 4 5 6|5 2|2|
+clang err: p2542r8-views-concat/case.cpp:8:13: error: no member named 'concat' in namespace 'std::ranges::views'; did you mean 'wcsncat'?
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=591504b5cc301bf526279b3bf7c8848a out=5: 1 2 4 5 6|5 2|2|

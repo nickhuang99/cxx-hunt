@@ -1,0 +1,27 @@
+# p2248r8-p3217r0-algorithms-list-init — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2248r8-p3217r0-algorithms-list-init/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=0 md5=3a4a8d893a62f72c792a7930eb754bd5 out=1 2 1 2|3|
+clang run=not_run
+ftlc run=not_run
+clang err: p2248r8-p3217r0-algorithms-list-init/case.cpp:8:3: error: no matching function for call to object of type 'const __fill_fn'
+ftlc err: p2248r8-p3217r0-algorithms-list-init/case.cpp:8:3: error: no matching function for call to '__ranges_fill(std::vector<std::pair<int, int>>, <brace-enclosed initializer list>)'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=3a4a8d893a62f72c792a7930eb754bd5 out=1 2 1 2|3|
+
+## p2248r8-p3217r0-algorithms-list-init/min.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc run_rc=3 md5=d41d8cd98f00b204e9800998ecf8427e out=
+clang run=not_run
+ftlc run=not_run
+clang err: p2248r8-p3217r0-algorithms-list-init/min.cpp:6:3: error: no matching function for call to object of type 'const __fill_fn'
+ftlc err: p2248r8-p3217r0-algorithms-list-init/min.cpp:6:3: error: no matching function for call to '__ranges_fill(std::vector<std::pair<int, int>>, <brace-enclosed initializer list>)'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=3 md5=d41d8cd98f00b204e9800998ecf8427e out=

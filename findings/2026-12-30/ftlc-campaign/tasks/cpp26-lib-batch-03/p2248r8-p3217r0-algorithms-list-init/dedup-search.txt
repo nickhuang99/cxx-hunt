@@ -1,0 +1,7 @@
+# GitHub issue dedup — local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json
+# (1274 issues, snapshot 2026-12-30; the batch constraint forbids web access, so the snapshot was searched)
+q1: all fields regex P2248 | P3217        -> 0 hits
+q2: all fields regex list-init            -> 4 hits (#201 closed, #873 closed, #1100 open, #1214 open) — none about algorithms list-init
+q3: all fields regex "ranges::fill"       -> 0 hits
+q4: all fields regex "std::ranges::count" -> 0 hits
+=> NOT a duplicate: no existing issue about P2248R8/P3217R0 default template argument for algorithms (list-initialization).

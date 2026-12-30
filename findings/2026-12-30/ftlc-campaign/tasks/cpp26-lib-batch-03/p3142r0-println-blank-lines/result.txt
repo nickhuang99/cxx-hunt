@@ -1,0 +1,15 @@
+# p3142r0-println-blank-lines — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p3142r0-println-blank-lines/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+### run3x (clang23 + /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc run_rc=0 md5=bf75d3e6c1a40a25db77f55e4f777942 out=a||b|||c||
+clang run=not_run
+ftlc run_rc=0 md5=bf75d3e6c1a40a25db77f55e4f777942 out=a||b|||c||
+clang err: findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p3142r0-println-blank-lines/case.cpp:1:10: fatal error: 'print' file not found
+### clang23 with gcc16 libstdc++ headers (supplementary control)
+clang16h_cc=0
+clang16 run_rc=0 md5=bf75d3e6c1a40a25db77f55e4f777942 out=a||b|||c||

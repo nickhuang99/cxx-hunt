@@ -1,0 +1,6 @@
+# GitHub issue dedup — local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+q1: all fields regex P2591 | "string_view.*concat|concat.*string_view" -> 1 hit #1053 (filesystem::path concat, unrelated)
+q2: all fields regex wstring_view                                       -> 1 hit #1145 (nullptr_t ctor, unrelated)
+q3: all fields regex "wstring.*string_view|string_view.*wstring"       -> 0 hits
+q4: all fields regex "operator\+(.*string|string.*operator\+)"          -> 3 hits: #164 closed (operator+=), #493 open (compile time proportional to operator+ count), #1053 unrelated
+=> NOT a duplicate: no existing issue that ftlc's P2591R5 operator+ only works for char (wstring/u16string/u32string + their string_view fail).

@@ -1,0 +1,26 @@
+# p2867r2-remove-strstream — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2867r2-remove-strstream/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 md5=99e53c11a7184b49fce87cebadf468cb out=hi42 4|
+clang run_rc=0 md5=99e53c11a7184b49fce87cebadf468cb out=hi42 4|
+ftlc run_rc=0 md5=99e53c11a7184b49fce87cebadf468cb out=hi42 4|
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=99e53c11a7184b49fce87cebadf468cb out=hi42 4|
+
+## p2867r2-remove-strstream/neg_removed.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc run_rc=0 md5=764efa883dda1e11db47671c4a3bbd9e out=hi|
+clang run_rc=0 md5=764efa883dda1e11db47671c4a3bbd9e out=hi|
+ftlc run=not_run
+gcc err: 
+clang err: 
+ftlc err: p2867r2-remove-strstream/neg_removed.cpp:5:3: error: use of undeclared identifier 'istrstream'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /home/nick/workspace/01a2c4f9-e9b3-7f35-be49-b87e55a7fce5/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p2867r2-remove-strstream/neg_removed.cpp:1:10: fatal error: 'strstream' file not found

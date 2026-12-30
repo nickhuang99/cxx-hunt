@@ -1,0 +1,10 @@
+# p3142r0-println-blank-lines — Printing Blank Lines with std::println()
+
+**判定：支持**
+
+- **规范依据 / 引用**：cppreference /mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/println.html; ISO [print.fun]
+- **为什么引入**：println() with no arguments prints just a newline (and println(FILE*) overloads), matching the C++26 signature.
+- **实测**（-std=c++26 -O0，三方）：见 result.txt / cmd.txt
+  case.cpp: println("a"); println(); println("b"); println();println(); println(stdout,"c"); println(stdout). gcc=0 ftlc=0 identical md5 bf75d3e6c1a40a25db77f55e4f777942 (a||b|||c||); clang23-libstdc++11 cc=1 (no <print>), clang16h cc=0 identical.
+- **备注**：gcc==ftlc==clang16h identical. __cpp_lib_print 202207L ftlc vs 202406L gcc → known #701.
+- env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic ; -std=c++26 -O0 ; sandbox /tmp/ftlc-c26b03-*

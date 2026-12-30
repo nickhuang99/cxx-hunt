@@ -1,0 +1,15 @@
+# p2909r4-format-code-units — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2909r4-format-code-units/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc run=not_run
+clang run=not_run
+ftlc run_rc=0 md5=9220c0f7ec24788dbc4748ba369dc376 out=65 0xff 66 67 68 69 Z|
+gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/format:5208:10: error: static assertion failed: std::formatter must be specialized for each type being formatted
+clang err: p2909r4-format-code-units/case.cpp:1:10: fatal error: 'format' file not found
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /mnt/sda1/gccdev/install/include/c++/16.2.0/format:5208:3: error: static assertion failed due to requirement 'is_default_constructible_v<std::formatter<wchar_t, char>>': std::formatter must be specialized for each type being formatted

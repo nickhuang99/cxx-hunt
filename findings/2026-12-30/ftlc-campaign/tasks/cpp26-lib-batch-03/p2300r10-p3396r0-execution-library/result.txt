@@ -1,0 +1,16 @@
+# p2300r10-p3396r0-execution-library — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p2300r10-p3396r0-execution-library/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc run=not_run
+clang run=not_run
+ftlc run=not_run
+gcc err: p2300r10-p3396r0-execution-library/case.cpp:8:30: error: 'just' is not a member of 'std::execution'
+clang err: p2300r10-p3396r0-execution-library/case.cpp:8:30: error: no member named 'just' in namespace 'std::execution'
+ftlc err: p2300r10-p3396r0-execution-library/case.cpp:8:14: error: use of undeclared identifier 'just'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=1
+clang16 err: /home/nick/workspace/01a2c4f9-e9b3-7f35-be49-b87e55a7fce5/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-03/p2300r10-p3396r0-execution-library/case.cpp:8:30: error: no member named 'just' in namespace 'std::execution'

@@ -1,0 +1,5 @@
+# GitHub issue dedup — local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+q1: all fields regex layout_left_padded|layout_right_padded -> 0 hits
+q2: all fields regex P2642 | padded                          -> 3 hits (#73, #1020, #1096) all unrelated (warnings, wcscpy, AArch64)
+q3: all fields regex "mdspan.*layout|layout.*mdspan"        -> 6 hits: #701, #791 (submdspan), #808, #809, #850 (layout_stride mapping bugs) — none about the C++26 padded layouts
+=> NOT a duplicate: no existing issue about std::layout_left_padded / layout_right_padded missing from ftlc.

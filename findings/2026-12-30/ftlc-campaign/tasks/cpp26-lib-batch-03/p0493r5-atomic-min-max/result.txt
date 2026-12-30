@@ -1,0 +1,14 @@
+# p0493r5-atomic-min-max — three-way matrix (-std=c++26 -O0)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt
+
+## p0493r5-atomic-min-max/case.cpp
+-- official three-way (clang23 with /usr/include/c++/11 headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc run_rc=0 md5=4a7f1af1bb2d1e094948b802bfc006be out=5 5 2 9 -4|10 20 5|1.5 2.5 0.5|
+clang run=not_run
+ftlc run_rc=0 md5=4a7f1af1bb2d1e094948b802bfc006be out=5 5 2 9 -4|10 20 5|1.5 2.5 0.5|
+clang err: p0493r5-atomic-min-max/case.cpp:6:14: error: no member named 'fetch_max' in 'std::atomic<int>'
+-- supplementary control: clang23 with gcc16 libstdc++ headers
+clang16h_cc=0
+clang16 run_rc=0 md5=4a7f1af1bb2d1e094948b802bfc006be out=5 5 2 9 -4|10 20 5|1.5 2.5 0.5|

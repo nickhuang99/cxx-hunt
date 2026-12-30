@@ -1,0 +1,7 @@
+# GitHub issue dedup — local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+q1: all fields regex P3029                                      -> 0 hits
+q2: all fields regex integral_constant                          -> 3 hits: #399 closed (P1306 braced list), #810 OPEN, #1143 (system_error traits)
+q3: all fields regex "span.*integral|integral.*span"            -> 1 hit: #810 (body mentions only std::extents / std::mdspan CTAD, NOT std::span)
+q4: all fields regex "span.*deduction|deduction.*span"          -> 0 hits
+=> PARTIAL duplicate: the mdspan half is known OPEN #810 (std::mdspan CTAD deduces dynamic extents from integral_constant); 
+   the std::span half (span{begin, integral_constant<size_t,3>{}} deducing std::span<int,3>) is NOT in #810 and not reported anywhere -> new issue draft covering std::span, cross-referencing #810 for mdspan.
