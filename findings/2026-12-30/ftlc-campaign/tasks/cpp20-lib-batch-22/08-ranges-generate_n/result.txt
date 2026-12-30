@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='gen_n=3 v=1,2,3,9,9 n=3\nmid ret=5 v=1,2,3,7,7\nn0=1,2 ret=0 calls=0\narr=42,43 outer=41\n' md5=e8a9dd798f80
+clang cc=0 run=0 stdout='gen_n=3 v=1,2,3,9,9 n=3\nmid ret=5 v=1,2,3,7,7\nn0=1,2 ret=0 calls=0\narr=42,43 outer=41\n' md5=e8a9dd798f80
+ftlc  cc=0 run=0 stdout='gen_n=3 v=1,2,3,9,9 n=3\nmid ret=5 v=1,2,3,7,7\nn0=1,2 ret=0 calls=0\narr=42,43 outer=41\n' md5=e8a9dd798f80

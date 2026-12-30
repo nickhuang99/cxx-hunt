@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='part size=3 evens=3 first_two=6,2\nall=true size=0\nall=false size=3\nproj size=2 first=4 second=2\nempty size=0\n' md5=46eb93adb73c
+clang cc=0 run=0 stdout='part size=3 evens=3 first_two=6,2\nall=true size=0\nall=false size=3\nproj size=2 first=4 second=2\nempty size=0\n' md5=46eb93adb73c
+ftlc  cc=0 run=0 stdout='part size=3 evens=3 first_two=6,2\nall=true size=0\nall=false size=3\nproj size=2 first=4 second=2\nempty size=0\n' md5=46eb93adb73c
+
+## probe_list.cpp
+gcc   cc=0 run=0 stdout='evens=3 size=3 first=6\n' md5=3aaef7cea91d
+clang cc=0 run=0 stdout='evens=3 size=3 first=6\n' md5=3aaef7cea91d
+ftlc  cc=0 run=0 stdout='evens=3 size=3 first=6\n' md5=3aaef7cea91d

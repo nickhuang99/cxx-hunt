@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='unary=4 out=1,4,9,16\nbinary=1 c=11,22,33\nproj=11,12,13\ninplace=-1,-2,-3\nempty=1\nret=3,3\n' md5=986a9cf8912e
+clang cc=0 run=0 stdout='unary=4 out=1,4,9,16\nbinary=1 c=11,22,33\nproj=11,12,13\ninplace=-1,-2,-3\nempty=1\nret=3,3\n' md5=986a9cf8912e
+ftlc  cc=0 run=0 stdout='unary=4 out=1,4,9,16\nbinary=1 c=11,22,33\nproj=11,12,13\ninplace=-1,-2,-3\nempty=1\nret=3,3\n' md5=986a9cf8912e

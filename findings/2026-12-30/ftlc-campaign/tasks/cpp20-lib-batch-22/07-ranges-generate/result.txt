@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='gen=2,4,6,8 end=1 outer=4\narr=10,20,30 orig=0\nempty=1 called=0\nseq=0,1,2,3,4\n' md5=106badb4e630
+clang cc=0 run=0 stdout='gen=2,4,6,8 end=1 outer=4\narr=10,20,30 orig=0\nempty=1 called=0\nseq=0,1,2,3,4\n' md5=106badb4e630
+ftlc  cc=0 run=0 stdout='gen=2,4,6,8 end=1 outer=4\narr=10,20,30 orig=0\nempty=1 called=0\nseq=0,1,2,3,4\n' md5=106badb4e630
+
+## probe_backinserter.cpp
+gcc   cc=0 run=0 stdout='rc=2 u=4 rv=5 rep=5 rot=5\n23221 23212\n' md5=1a68c5916bbe
+clang cc=0 run=0 stdout='rc=2 u=4 rv=5 rep=5 rot=5\n23221 23212\n' md5=1a68c5916bbe
+ftlc  cc=0 run=0 stdout='rc=2 u=4 rv=5 rep=5 rot=5\n23221 23212\n' md5=1a68c5916bbe

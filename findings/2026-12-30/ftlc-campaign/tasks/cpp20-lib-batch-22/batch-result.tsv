@@ -1,0 +1,20 @@
+01-ranges-swap_ranges	ranges::swap_ranges	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 7b638e533066 一致
+02-ranges-transform	ranges::transform	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 986a9cf8912e 一致
+03-ranges-replace	ranges::replace / ranges::replace_if	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 05b9ef4a7061 一致
+04-ranges-replace_copy	ranges::replace_copy / ranges::replace_copy_if	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 3ef8d72fec10 一致
+05-ranges-fill	ranges::fill	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 b97c6f9bdc1e 一致
+06-ranges-fill_n	ranges::fill_n	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 e6a04348632b 一致
+07-ranges-generate	ranges::generate	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 106badb4e630 一致；探针 probe_backinserter.cpp=一致
+08-ranges-generate_n	ranges::generate_n	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 e8a9dd798f80 一致
+09-ranges-remove	ranges::remove / ranges::remove_if	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 c9555d6cbb87 一致；探针 probe_list.cpp=一致
+10-ranges-remove_copy	ranges::remove_copy / ranges::remove_copy_if	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 b5b015769b25 一致
+11-ranges-unique	ranges::unique	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 6bb5bb49f63f 一致；探针 probe_list.cpp=一致
+12-ranges-unique_copy	ranges::unique_copy	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 e7ef307afba3 一致
+13-ranges-reverse	ranges::reverse	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 8188c493a71e 一致；探针 probe_constexpr.cpp=一致, probe_list.cpp=一致；probe_constexpr.cpp constexpr 串用 4342 三方一致
+14-ranges-reverse_copy	ranges::reverse_copy	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 e340f1d9bf29 一致
+15-ranges-rotate	ranges::rotate	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 b6b04e8cc180 一致；探针 probe_list.cpp=一致
+16-ranges-rotate_copy	ranges::rotate_copy	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 667e099ee085 一致
+17-ranges-shuffle	ranges::shuffle	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 c0f047b230e3 一致；探针 probe_list.cpp=一致, probe_seeded.cpp=DIFF；probe_seeded.cpp 种子精确值 gcc=clang md5 4432460d0960 vs ftlc 5b39f3c75bce → ftlc 文档化差异 docs/differences.md:73（seeded shuffle/sample 与 GCC 不同），不判 DIFF、不报 issue
+18-ranges-sample	ranges::sample	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 299399460453 一致；探针 probe_input_range.cpp=一致, probe_seeded.cpp=DIFF；probe_seeded.cpp 种子精确值 gcc=clang md5 87c1bb06c84c vs ftlc 437d18074a49 → ftlc 文档化差异 docs/differences.md:73（seeded shuffle/sample 与 GCC 不同），不判 DIFF、不报 issue
+19-ranges-is_partitioned	ranges::is_partitioned	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 f0e057957d10 一致
+20-ranges-partition	ranges::partition	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 46eb93adb73c 一致；探针 probe_list.cpp=一致

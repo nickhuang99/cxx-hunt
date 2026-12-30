@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rc out=3 o=1,3,4,0,0\nrci out=2 o2=3,4,0,0,0\nsrc=1,2,3,2,4\nproj=2,0,0\nempty=1,1\n' md5=b5b015769b25
+clang cc=0 run=0 stdout='rc out=3 o=1,3,4,0,0\nrci out=2 o2=3,4,0,0,0\nsrc=1,2,3,2,4\nproj=2,0,0\nempty=1,1\n' md5=b5b015769b25
+ftlc  cc=0 run=0 stdout='rc out=3 o=1,3,4,0,0\nrci out=2 o2=3,4,0,0,0\nsrc=1,2,3,2,4\nproj=2,0,0\nempty=1,1\n' md5=b5b015769b25

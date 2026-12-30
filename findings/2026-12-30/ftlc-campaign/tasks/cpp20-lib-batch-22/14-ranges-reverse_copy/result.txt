@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rc out=4 o=4,3,2,1 src=1,4\nodd=7,6,5\niter=4,3,2\nempty=1,1\nret in=4\n' md5=e340f1d9bf29
+clang cc=0 run=0 stdout='rc out=4 o=4,3,2,1 src=1,4\nodd=7,6,5\niter=4,3,2\nempty=1,1\nret in=4\n' md5=e340f1d9bf29
+ftlc  cc=0 run=0 stdout='rc out=4 o=4,3,2,1 src=1,4\nodd=7,6,5\niter=4,3,2\nempty=1,1\nret in=4\n' md5=e340f1d9bf29

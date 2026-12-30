@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rc=3,4,5,1,2 out=5 src=1,2\nnoop=1,2,3,4,5\nright=5,1,2,3,4\niter=4,5,2,3,0,0\nempty=1,1\n' md5=667e099ee085
+clang cc=0 run=0 stdout='rc=3,4,5,1,2 out=5 src=1,2\nnoop=1,2,3,4,5\nright=5,1,2,3,4\niter=4,5,2,3,0,0\nempty=1,1\n' md5=667e099ee085
+ftlc  cc=0 run=0 stdout='rc=3,4,5,1,2 out=5 src=1,2\nnoop=1,2,3,4,5\nright=5,1,2,3,4\niter=4,5,2,3,0,0\nempty=1,1\n' md5=667e099ee085

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='fill_n=3 v=7,7,7,0,0\nmid=4 v=7,7,4,4,0\nn0=1,2,3 ret=0\narr=6,6,6,6\n' md5=e6a04348632b
+clang cc=0 run=0 stdout='fill_n=3 v=7,7,7,0,0\nmid=4 v=7,7,4,4,0\nn0=1,2,3 ret=0\narr=6,6,6,6\n' md5=e6a04348632b
+ftlc  cc=0 run=0 stdout='fill_n=3 v=7,7,7,0,0\nmid=4 v=7,7,4,4,0\nn0=1,2,3 ret=0\narr=6,6,6,6\n' md5=e6a04348632b

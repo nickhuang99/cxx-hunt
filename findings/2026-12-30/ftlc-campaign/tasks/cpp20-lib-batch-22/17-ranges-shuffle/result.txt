@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sorted=1..8:1 end=1 distinct=1\nsame_seed_same=1\nmoved=1\narr=1,2,3,4\nedge=1,9\n' md5=c0f047b230e3
+clang cc=0 run=0 stdout='sorted=1..8:1 end=1 distinct=1\nsame_seed_same=1\nmoved=1\narr=1,2,3,4\nedge=1,9\n' md5=c0f047b230e3
+ftlc  cc=0 run=0 stdout='sorted=1..8:1 end=1 distinct=1\nsame_seed_same=1\nmoved=1\narr=1,2,3,4\nedge=1,9\n' md5=c0f047b230e3
+
+## probe_list.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-ranges-shuffle/probe_list.cpp:10:23: error: no match for call to '(const std::ranges::__shuffle_fn) (std::__cxx11::list<int>&, std::mt19937&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-ranges-shuffle/probe_list.cpp:10:3: error: no matching function for call to object of type 'const __shuffle_fn'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-ranges-shuffle/probe_list.cpp:10:3: error: no matching function for call to '__ranges_shuffle(std::list<int>, std::mersenne_twister_engine<unsigned long, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 18
+
+## probe_seeded.cpp
+gcc   cc=0 run=0 stdout='2 7 8 1 6 5 4 3 \n' md5=4432460d0960
+clang cc=0 run=0 stdout='2 7 8 1 6 5 4 3 \n' md5=4432460d0960
+ftlc  cc=0 run=0 stdout='5 2 4 8 1 7 6 3 \n' md5=5b39f3c75bce

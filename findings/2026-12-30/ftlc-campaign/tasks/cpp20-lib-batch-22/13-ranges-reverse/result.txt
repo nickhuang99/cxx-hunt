@@ -1,0 +1,14 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='odd=5,4,3,2,1 end=1\neven=4,3,2,1\niter=3,2,1,4,5\nstr=ccc,bb,a\nempty=1 one=42\n' md5=8188c493a71e
+clang cc=0 run=0 stdout='odd=5,4,3,2,1 end=1\neven=4,3,2,1\niter=3,2,1,4,5\nstr=ccc,bb,a\nempty=1 one=42\n' md5=8188c493a71e
+ftlc  cc=0 run=0 stdout='odd=5,4,3,2,1 end=1\neven=4,3,2,1\niter=3,2,1,4,5\nstr=ccc,bb,a\nempty=1 one=42\n' md5=8188c493a71e
+
+## probe_constexpr.cpp
+gcc   cc=0 run=0 stdout='4342\n' md5=0fc5b72e35f3
+clang cc=0 run=0 stdout='4342\n' md5=0fc5b72e35f3
+ftlc  cc=0 run=0 stdout='4342\n' md5=0fc5b72e35f3
+
+## probe_list.cpp
+gcc   cc=0 run=0 stdout='4 3 2 1 \n' md5=7f42f43363f4
+clang cc=0 run=0 stdout='4 3 2 1 \n' md5=7f42f43363f4
+ftlc  cc=0 run=0 stdout='4 3 2 1 \n' md5=7f42f43363f4

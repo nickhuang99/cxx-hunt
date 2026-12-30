@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='replace end=1 v=1,30,5,30,7\nreplace_if=1,-1,5,-1,7\nabsent=4,5,6 end=1\nproj_cmp=99,-4,99\nproj_if=7,2,7\niter=4,2,4 end=1\nempty=1\n' md5=05b9ef4a7061
+clang cc=0 run=0 stdout='replace end=1 v=1,30,5,30,7\nreplace_if=1,-1,5,-1,7\nabsent=4,5,6 end=1\nproj_cmp=99,-4,99\nproj_if=7,2,7\niter=4,2,4 end=1\nempty=1\n' md5=05b9ef4a7061
+ftlc  cc=0 run=0 stdout='replace end=1 v=1,30,5,30,7\nreplace_if=1,-1,5,-1,7\nabsent=4,5,6 end=1\nproj_cmp=99,-4,99\nproj_if=7,2,7\niter=4,2,4 end=1\nempty=1\n' md5=05b9ef4a7061

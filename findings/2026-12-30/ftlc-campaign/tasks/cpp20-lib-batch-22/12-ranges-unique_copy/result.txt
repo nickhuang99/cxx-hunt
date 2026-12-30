@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='uc out=4 o=1,2,3,1\npred out=3 o2=1,2,3\nproj=1,2,0\nsrc=1,1,2,2,3,1\niter=9,8,0\nempty=1,1\n' md5=e7ef307afba3
+clang cc=0 run=0 stdout='uc out=4 o=1,2,3,1\npred out=3 o2=1,2,3\nproj=1,2,0\nsrc=1,1,2,2,3,1\niter=9,8,0\nempty=1,1\n' md5=e7ef307afba3
+ftlc  cc=0 run=0 stdout='uc out=4 o=1,2,3,1\npred out=3 o2=1,2,3\nproj=1,2,0\nsrc=1,1,2,2,3,1\niter=9,8,0\nempty=1,1\n' md5=e7ef307afba3

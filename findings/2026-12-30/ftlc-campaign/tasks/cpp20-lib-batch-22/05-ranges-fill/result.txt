@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='fill=7,7,7,7 end=1\narr=5,5,5 end=1\niter=9,9,3,4 at=2\nempty=1\ndbl=2.5,2.5\nstruct=8,8\n' md5=b97c6f9bdc1e
+clang cc=0 run=0 stdout='fill=7,7,7,7 end=1\narr=5,5,5 end=1\niter=9,9,3,4 at=2\nempty=1\ndbl=2.5,2.5\nstruct=8,8\n' md5=b97c6f9bdc1e
+ftlc  cc=0 run=0 stdout='fill=7,7,7,7 end=1\narr=5,5,5 end=1\niter=9,9,3,4 at=2\nempty=1\ndbl=2.5,2.5\nstruct=8,8\n' md5=b97c6f9bdc1e

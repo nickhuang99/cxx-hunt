@@ -1,0 +1,14 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n4 out=4 inrange=4 distinct=1\nn0=-1,-1,-1 ret=0\nall=1\nempty=-1,-1\niter=1\n' md5=299399460453
+clang cc=0 run=0 stdout='n4 out=4 inrange=4 distinct=1\nn0=-1,-1,-1 ret=0\nall=1\nempty=-1,-1\niter=1\n' md5=299399460453
+ftlc  cc=0 run=0 stdout='n4 out=4 inrange=4 distinct=1\nn0=-1,-1,-1 ret=0\nall=1\nempty=-1,-1\niter=1\n' md5=299399460453
+
+## probe_input_range.cpp
+gcc   cc=0 run=0 stdout='n=3\niter=1,1\n' md5=7613ba26ee77
+clang cc=0 run=0 stdout='n=3\niter=1,1\n' md5=7613ba26ee77
+ftlc  cc=0 run=0 stdout='n=3\niter=1,1\n' md5=7613ba26ee77
+
+## probe_seeded.cpp
+gcc   cc=0 run=0 stdout='0 3 6 9 \n' md5=87c1bb06c84c
+clang cc=0 run=0 stdout='0 3 6 9 \n' md5=87c1bb06c84c
+ftlc  cc=0 run=0 stdout='0 3 7 8 \n' md5=437d18074a49

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='part=1\nnopart=0\nempty=1\nall=1 none=1\nproj=1\n' md5=f0e057957d10
+clang cc=0 run=0 stdout='part=1\nnopart=0\nempty=1\nall=1 none=1\nproj=1\n' md5=f0e057957d10
+ftlc  cc=0 run=0 stdout='part=1\nnopart=0\nempty=1\nall=1 none=1\nproj=1\n' md5=f0e057957d10

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n=3 tail_a=4,5 b=1,2,3\n10 20 30 4 5 | 1 2 3 \nadl=7,8,1,2\nmixed=9,8,1,2\niter=4,5,3 q=1,2,6 at=2,2\nempty=1\n' md5=7b638e533066
+clang cc=0 run=0 stdout='n=3 tail_a=4,5 b=1,2,3\n10 20 30 4 5 | 1 2 3 \nadl=7,8,1,2\nmixed=9,8,1,2\niter=4,5,3 q=1,2,6 at=2,2\nempty=1\n' md5=7b638e533066
+ftlc  cc=0 run=0 stdout='n=3 tail_a=4,5 b=1,2,3\n10 20 30 4 5 | 1 2 3 \nadl=7,8,1,2\nmixed=9,8,1,2\niter=4,5,3 q=1,2,6 at=2,2\nempty=1\n' md5=7b638e533066
