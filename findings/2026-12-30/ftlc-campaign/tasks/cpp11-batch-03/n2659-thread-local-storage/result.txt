@@ -1,0 +1,29 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++11 -O0 | FTLC_NOCACHE=1, HOME/TMPDIR nested inside sandbox /tmp/ftlc-worker-vJ622m
+
+# n2659-thread-local-storage — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5 (NA = not applicable / compile failed)
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=238b8ca1c963560fc797c61e059a77fe
+ftlc stdout: child_saw=5,100 parent_tls=7 member=100 arr=20|counter=1 2|
+gcc stdout: child_saw=5,100 parent_tls=7 member=100 arr=20|counter=1 2|
+clang stdout: child_saw=5,100 parent_tls=7 member=100 arr=20|counter=1 2|
+
+CASE: e_tls_static_init.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=89f4b0a1ddf34ccdaf1d2e0ad739121a
+ftlc stdout: 3 7|
+gcc stdout: 3 7|
+clang stdout: 3 7|
+
+CASE: tls_addr.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=d1609e76bc33f598e798536f8f9db5b5
+ftlc stdout: diff=1 main_x=0|
+gcc stdout: diff=1 main_x=0|
+clang stdout: diff=1 main_x=0|
+
+CASE: tls_dtor.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=9c92a0a2f83bec3cc4be278a8039558b
+ftlc stdout: ctor 1 main|main sees 1 main|dtor 1 main|
+gcc stdout: ctor 1 main|main sees 1 main|dtor 1 main|
+clang stdout: ctor 1 main|main sees 1 main|dtor 1 main|
+

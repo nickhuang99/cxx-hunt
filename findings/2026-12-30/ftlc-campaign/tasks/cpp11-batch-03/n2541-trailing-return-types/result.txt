@@ -1,0 +1,43 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++11 -O0 | FTLC_NOCACHE=1, HOME/TMPDIR nested inside sandbox /tmp/ftlc-worker-vJ622m
+
+# n2541-trailing-return-types — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5 (NA = not applicable / compile failed)
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=2741cd3c871b749161be4ce393f82c83
+ftlc stdout: f1=42|add=3 d=3.5|g=31|name=ok|same_type=1|
+gcc stdout: f1=42|add=3 d=3.5|g=31|name=ok|same_type=1|
+clang stdout: f1=42|add=3 d=3.5|g=31|name=ok|same_type=1|
+
+CASE: e_tr_multi.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=0 gcc_run=0 clang_run=NA ftlc_run=0 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/e_tr_multi.cpp:1:6: error: declaration with trailing return
+
+CASE: neg_nonauto_trailing.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/neg_nonauto_trailing.cpp:2:1: error: 'b' function with trai
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/neg_nonauto_trailing.cpp:2:1: error: function with trailing
+
+CASE: repro_trailing_nonauto.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=5 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/repro_trailing_nonauto.cpp:1:1: error: 'b' function with tr
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/repro_trailing_nonauto.cpp:1:1: error: function with traili
+
+CASE: tr_decltype.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_decltype.cpp:1:1: error: 'd' function with trailing retu
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_decltype.cpp:1:1: error: function with trailing return t
+
+CASE: tr_nonauto.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_nonauto.cpp:2:1: error: 'b' function with trailing retur
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_nonauto.cpp:2:1: error: function with trailing return ty
+
+CASE: tr_nonauto_void.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_nonauto_void.cpp:1:1: error: 'v' function with trailing
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2541-trailing-return-types/tr_nonauto_void.cpp:1:1: error: function with trailing retu
+
+CASE: tr_ok.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=1 clang_run=1 ftlc_run=1 same_out=true md5=d41d8cd98f00b204e9800998ecf8427e
+

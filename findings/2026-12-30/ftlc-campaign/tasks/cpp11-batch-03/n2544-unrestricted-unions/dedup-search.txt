@@ -1,0 +1,14 @@
+GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API, 2026-12-30 (anonymous, 10 req/min)
+
+QUERY: union-deleted-dtor
+  total_count=0
+QUERY: union-deleted-destructor-2
+  total_count=0
+QUERY: union-nontrivial-dtor
+  total_count=0
+QUERY: union-string
+  total_count=2
+  #541 Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue)
+  #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+QUERY: destructor-deleted-generic
+  total_count=0

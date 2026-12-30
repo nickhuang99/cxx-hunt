@@ -1,0 +1,21 @@
+GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API, 2026-12-30 (anonymous, 10 req/min)
+
+QUERY: pointer_safety
+  total_count=1
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>
+QUERY: get_pointer_safety
+  total_count=1
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>
+QUERY: declare_reachable
+  total_count=1
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>
+QUERY: garbage-collection
+  total_count=1
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>
+QUERY: gc-api-memory
+  total_count=2
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>
+  #384 Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+QUERY: dynamic-safety
+  total_count=1
+  #1238 C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>

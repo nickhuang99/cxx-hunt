@@ -1,0 +1,20 @@
+GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API, 2026-12-30 (anonymous, 10 req/min)
+
+QUERY: trailing-return-nonauto
+  total_count=7
+  #1221 ftlc rejects lambda trailing-return-type naming its own init-capture (P2036R3 DR to C++11)
+  #1191 C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+  #1175 C++: `s.*p` with a pointer to member function is accepted outside a call in SFINAE contexts
+  #640 An elaborated trailing return type causes the function body to be parsed as a type
+  #50 Trailing return type of a function defined as `N::f` is not looked up in namespace `N`
+  #162 C++: Trailing return type `Obj<decltype(std::make_tuple(f(args)...))>` instantiates `Obj<void>` (breaks LLVM 1
+  #69 Post-incrementing a filesystem path iterator copies all components on every step
+QUERY: trailing-return-nonauto-2
+  total_count=0
+QUERY: trailing-return-type-specific
+  total_count=0
+QUERY: nonauto
+  total_count=1
+  #791 `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layout_left`
+QUERY: dcl.fct
+  total_count=0

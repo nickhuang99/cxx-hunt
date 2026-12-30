@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++11 -O0 | FTLC_NOCACHE=1, HOME/TMPDIR nested inside sandbox /tmp/ftlc-worker-vJ622m
+
+# n2660-magic-statics — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5 (NA = not applicable / compile failed)
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=c163d5a9b1be3fd7d6b571235c2b9972
+ftlc stdout: same=1 calls=1 v=42|c=4|rec=0|
+gcc stdout: same=1 calls=1 v=42|c=4|rec=0|
+clang stdout: same=1 calls=1 v=42|c=4|rec=0|
+
+CASE: e_magic_nested.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=NA md5=f1ef1fe539ee43087fc1b9b1c3f72c59
+ftlc stdout: 7 6|
+gcc stdout: 7 6|
+clang stdout: 6 7|
+
+CASE: magic_exc.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=01be3473d7c62cc43f08b0006b27f10c
+ftlc stdout: caught 1|a=-1 b=77 attempts=2|s=11 5 6|
+gcc stdout: caught 1|a=-1 b=77 attempts=2|s=11 5 6|
+clang stdout: caught 1|a=-1 b=77 attempts=2|s=11 5 6|
+

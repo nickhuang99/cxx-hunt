@@ -1,0 +1,26 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++11 -O0 | FTLC_NOCACHE=1, HOME/TMPDIR nested inside sandbox /tmp/ftlc-worker-vJ622m
+
+# n2634-expression-sfinae — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5 (NA = not applicable / compile failed)
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=33a17ee13d3b043013e4ad787ea15664
+ftlc stdout: h=1,0|size=1,0|deref=1,0|
+gcc stdout: h=1,0|size=1,0|deref=1,0|
+clang stdout: h=1,0|size=1,0|deref=1,0|
+
+CASE: e_esf_ps.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=fa1c53cfad89089136b377113339ff82
+ftlc stdout: 1 0|
+gcc stdout: 1 0|
+clang stdout: 1 0|
+
+CASE: esf_op.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=4c9d654b3eecb1ef5d9d3c52f763f4aa
+ftlc stdout: 3 -1|
+gcc stdout: 3 -1|
+clang stdout: 3 -1|
+
+CASE: n_esf_nondependent.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=d41d8cd98f00b204e9800998ecf8427e
+

@@ -1,0 +1,47 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++11 -O0 | FTLC_NOCACHE=1, HOME/TMPDIR nested inside sandbox /tmp/ftlc-worker-vJ622m
+
+# n2544-unrestricted-unions — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5 (NA = not applicable / compile failed)
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=c14f4a9560cf74fe6b003b90f2a839dd
+ftlc stdout: a=1|d=2.0|s=hello|n=3|
+gcc stdout: a=1|d=2.0|s=hello|n=3|
+clang stdout: a=1|d=2.0|s=hello|n=3|
+
+CASE: e_uul_meminit.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/e_uul_meminit.cpp:3:15: error: use of deleted function 'U::~U
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/e_uul_meminit.cpp:3:15: error: attempt to use a deleted funct
+
+CASE: neg_default_ctor_deleted.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA md5=NA
+ftlc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/neg_default_ctor_deleted.cpp:3:15: error: call to deleted def
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/neg_default_ctor_deleted.cpp:3:15: error: use of deleted func
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/neg_default_ctor_deleted.cpp:3:15: error: call to implicitly-
+
+CASE: probe_is_destructible.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA md5=NA
+ftlc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/probe_is_destructible.cpp:5:15: error: static assertion faile
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/probe_is_destructible.cpp:5:40: error: static assertion faile
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/probe_is_destructible.cpp:5:15: error: static assertion faile
+
+CASE: probe_trivial_union.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true md5=d41d8cd98f00b204e9800998ecf8427e
+
+CASE: repro2_union_deleted_dtor_init.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/repro2_union_deleted_dtor_init.cpp:3:24: error: use of delete
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/repro2_union_deleted_dtor_init.cpp:3:16: error: attempt to us
+
+CASE: repro_union_deleted_dtor.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA md5=d41d8cd98f00b204e9800998ecf8427e
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/repro_union_deleted_dtor.cpp:3:15: error: use of deleted func
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/repro_union_deleted_dtor.cpp:3:15: error: attempt to use a de
+
+CASE: u_min2.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA md5=NA
+ftlc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/u_min2.cpp:3:15: error: call to deleted default constructor o
+gcc err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/u_min2.cpp:3:15: error: use of deleted function 'U::U()'
+clang err1: /home/nick/workspace/01a2c440-6ddb-7989-a801-3db5c147ead5/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-03/n2544-unrestricted-unions/u_min2.cpp:3:15: error: call to implicitly-deleted default co
+
