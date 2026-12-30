@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='6 5 0\n6 7\nce=12\n' md5=93bf42fdf29f
+clang cc=0 run=0 stdout='6 5 0\n6 7\nce=12\n' md5=93bf42fdf29f
+ftlc  cc=0 run=0 stdout='6 5 0\n6 7\nce=12\n' md5=93bf42fdf29f
+
+## probe_bool.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/numeric:184:28: error: static assertion failed: std::gcd arguments must not be bool
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/numeric:168:21: error: static assertion failed due to requirement 'bool(2) == 2': std::gcd arguments must not be bool
+ftlc  cc=0 run=0 stdout='1\n' md5=b026324c6904

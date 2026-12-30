@@ -1,0 +1,10 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (search API, 2026-12-30, ~12s pacing; 中途撞过一次 rate limit 已重试)
+query: assoc_laguerrel                      -> total=0
+query: assoc_legendrel                      -> total=0
+query: "assoc_laguerrel OR assoc_legendrel" -> total=0
+query: assoc_laguerre                       -> total=1  #701 open (FTM <version>, unrelated)
+query: "long double" "special functions"    -> total=0
+query: math_special_functions long double   -> total=0
+query: missing long double overload         -> total=5  #79 #72 #447 #384 #377 (unrelated)
+query: special functions cmath missing      -> total=1  #701 (unrelated)
+# result: no duplicate found -> new candidate (issue-draft.md)

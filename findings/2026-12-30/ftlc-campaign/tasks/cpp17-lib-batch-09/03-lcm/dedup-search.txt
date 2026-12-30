@@ -1,0 +1,4 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (search API, 2026-12-30)
+query: lcm bool                       -> total=2  #1046 open "C++23: five numeric and charconv APIs accept unsupported argument types" ; #701 open (FTM, unrelated)
+query: gcd bool                       -> total=2  #1046 open ; #701 open
+# result: KNOWN #1046 (open) — the same issue names std::lcm(true,true); same source line -> no new issue

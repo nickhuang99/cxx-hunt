@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='seq=1 par=1 pun=1 unseq=1\n' md5=0aabaf79675c
+clang cc=0 run=0 stdout='seq=1 par=1 pun=1 unseq=1\n' md5=0aabaf79675c
+ftlc  cc=0 run=0 stdout='seq=1 par=1 pun=1 unseq=1\n' md5=0aabaf79675c

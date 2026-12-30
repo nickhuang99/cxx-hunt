@@ -1,0 +1,6 @@
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-ranges-sort/case.cpp:11:8: error: 'std::ranges' has not been declared
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-ranges-sort/case.cpp:11:8: error: no member named 'ranges' in namespace 'std'
+ftlc  cc=0 run=0 stdout='1,2,3\n' md5=c8263e842292

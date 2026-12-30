@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n3=3 v=50,40,30,2,1\nn0=0 first=50\ncsum=90\n' md5=4c25d4d27711
+clang cc=0 run=0 stdout='n3=3 v=50,40,30,2,1\nn0=0 first=50\ncsum=90\n' md5=4c25d4d27711
+ftlc  cc=0 run=0 stdout='n3=3 v=50,40,30,2,1\nn0=0 first=50\ncsum=90\n' md5=4c25d4d27711

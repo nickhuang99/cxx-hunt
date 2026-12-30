@@ -1,0 +1,7 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (search API, 2026-12-30, ~10s pacing)
+query: "ranges::sort"              -> total=5  #114 #539 #1127 #1097 #541 (all unrelated: qualified call, inplace_merge perf, ranges::shuffle C++23, for_each constraints, macos incremental)
+query: ranges header accepted c++17 -> total=0
+query: std::ranges c++17 accept     -> total=0
+query: "ranges" "c++17"             -> total=5  #66 (unused-header warning), #3, #175, #541, #218 (unrelated)
+query: std::ranges c++17            -> total=2  #175 #218 (unrelated)
+# result: no duplicate for "ranges::sort accepted under -std=c++17"; family #1365/#1330/#1329/#1233 (all open, different symbols)

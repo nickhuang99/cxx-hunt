@@ -1,0 +1,5 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (search API, 2026-12-30)
+query: gcd bool                       -> total=2  #1046 open "C++23: five numeric and charconv APIs accept unsupported argument types" ; #701 open (FTM, unrelated)
+query: gcd                            -> total=3  #1046 open ; #701 open ; #1207 unrelated (dispatch)
+# result: KNOWN #1046 (open) — same repro std::gcd(true,false) / std::lcm(true,true), same source line
+#         src/rt/prelude/algorithm.hpp:859-874 -> no new issue

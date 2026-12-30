@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r1=15 r2=25 r3=95\nd=7.5\nempty=42\n' md5=15eb892016e9
+clang cc=0 run=0 stdout='r1=15 r2=25 r3=95\nd=7.5\nempty=42\n' md5=15eb892016e9
+ftlc  cc=0 run=0 stdout='r1=15 r2=25 r3=95\nd=7.5\nempty=42\n' md5=15eb892016e9

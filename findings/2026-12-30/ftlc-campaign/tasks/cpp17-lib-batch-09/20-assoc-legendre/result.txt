@@ -1,0 +1,10 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1.299038 1.000000 0.866025\n0.8660\n' md5=a5777bd377e5
+clang cc=0 run=0 stdout='1.299038 1.000000 0.866025\n0.8660\n' md5=a5777bd377e5
+ftlc  cc=0 run=0 stdout='1.299038 1.000000 0.866025\n0.8660\n' md5=a5777bd377e5
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='0.8660\n' md5=f0b7a3347cf8
+clang cc=0 run=0 stdout='0.8660\n' md5=f0b7a3347cf8
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-assoc-legendre/probe_long_double.cpp:4:36: error: use of undeclared identifier 'assoc_legendrel'

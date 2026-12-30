@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='end=4 in_set=1 distinct=1\nzero=0 kept=-1\nall=3 filled=3\n' md5=0b60bc0c814b
+clang cc=0 run=0 stdout='end=4 in_set=1 distinct=1\nzero=0 kept=-1\nall=3 filled=3\n' md5=0b60bc0c814b
+ftlc  cc=0 run=0 stdout='end=4 in_set=1 distinct=1\nzero=0 kept=-1\nall=3 filled=3\n' md5=0b60bc0c814b
+
+## probe_seeded_seq.cpp
+gcc   cc=0 run=0 stdout='4,7,10\n' md5=c82893d2524d
+clang cc=0 run=0 stdout='4,7,10\n' md5=c82893d2524d
+ftlc  cc=0 run=0 stdout='4,8,9\n' md5=5e962e0434ff

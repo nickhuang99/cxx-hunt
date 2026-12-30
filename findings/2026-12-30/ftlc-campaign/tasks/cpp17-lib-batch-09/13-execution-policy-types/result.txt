@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='distinct=0,0,0\ntrait=1,1,1\n' md5=44645be97459
+clang cc=0 run=0 stdout='distinct=0,0,0\ntrait=1,1,1\n' md5=44645be97459
+ftlc  cc=0 run=0 stdout='distinct=0,0,0\ntrait=1,1,1\n' md5=44645be97459

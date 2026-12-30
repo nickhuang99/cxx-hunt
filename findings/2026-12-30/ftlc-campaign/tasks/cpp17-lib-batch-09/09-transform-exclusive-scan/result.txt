@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='t=0,2,6,12\ninit=1,11,31,61\n' md5=ee27bfd8e38e
+clang cc=0 run=0 stdout='t=0,2,6,12\ninit=1,11,31,61\n' md5=ee27bfd8e38e
+ftlc  cc=0 run=0 stdout='t=0,2,6,12\ninit=1,11,31,61\n' md5=ee27bfd8e38e
