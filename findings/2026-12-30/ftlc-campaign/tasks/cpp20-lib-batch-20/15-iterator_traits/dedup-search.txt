@@ -1,0 +1,23 @@
+# GitHub dedup search — feature 15 (std::iterator_traits / requires-expression non-dependent invalid requirement)
+
+Date: 2026-12-30. Repo: rysana-os/ftlc (issues). Queries (GitHub search API, anonymous, spaced ≥8s):
+
+| query | total | hits considered |
+|---|---|---|
+| `repo:rysana-os/ftlc requires non-dependent` | 3 | #1491, #980, #446 — unrelated |
+| `repo:rysana-os/ftlc iterator_traits` | 4 | #1478 (sub_match/match_results ignore specialized iterator_traits), #1193, #1385, #1262 — unrelated to requires-expression acceptance |
+| `repo:rysana-os/ftlc common_iterator` | 1 | #805 (views::common sized_range) — unrelated |
+| `repo:rysana-os/ftlc non-dependent` | 18 | #421 "Lazy parsing of templates inherently accepts invalid code" (general design note); others unrelated |
+| `repo:rysana-os/ftlc requires-expression` | 53 | #203, #1107, #1316, #1044, #1473, #1317, #1130, #1129, #1046, #414 — unrelated |
+| `repo:rysana-os/ftlc "requires" in:title` | 19 | #1280 "C++20: ftlc accepts a requires-clause on a non-templated free function ([dcl.decl]/5)" — DIFFERENT construct (requires-clause on a function), not this |
+| `repo:rysana-os/ftlc requires expression non-template` | 2 | #1527, #701 — unrelated |
+| `repo:rysana-os/ftlc ill-formed requires non-templated` | 2 | #1280, #1527 — unrelated |
+| `repo:rysana-os/ftlc invalid requires-expression` | 15 | library constraint bugs — unrelated |
+| `repo:rysana-os/ftlc requires ill-formed, no diagnostic` | 5 | #1212, #1121, #997, #884, #1527 — unrelated |
+| `repo:rysana-os/ftlc non-dependent requires` | 3 | #1491, #980, #446 — unrelated |
+
+Nearest known issues:
+- #1280 (requires-clause on a non-templated function) — same family "requires on non-template accepted", different rule ([dcl.decl]/5 vs [expr.prim.req]/4).
+- #421 (lazy parsing of templates accepts invalid code) — design-level note, no concrete non-dependent requires case.
+
+Conclusion: **no existing issue matches** "non-dependent requires-expression containing an invalid type is accepted (should be ill-formed)". New DIFF candidate; issue-draft.md written.

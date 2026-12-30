@@ -1,0 +1,17 @@
+# min_requires_nondep — three-way, -std=c++20 -O0
+== probe_requires_nondep
+  ftlc_cc=0 
+  gcc_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/probe_requires_nondep.cpp:6:84: error: 'value_type' in 'struct s
+  clang_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/probe_requires_nondep.cpp:6:84: error: no type named 'value_type
+  ftlc_run: rc=0
+== min_requires_nondep
+  ftlc_cc=0 
+  gcc_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep.cpp:3:43: error: 'nope' in 'struct X' does n
+  clang_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep.cpp:3:43: error: no type named 'nope' in 'X'
+  ftlc_run: rc=0
+== min_requires_nondep_sizeof
+  ftlc_cc=0 
+  gcc_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep_sizeof.cpp:5:45: error: 'nope' in 'struct X'
+  clang_cc=1 /home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep_sizeof.cpp:5:45: error: no type named 'nope'
+  ftlc_run: 0
+rc=0

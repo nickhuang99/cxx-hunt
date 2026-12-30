@@ -1,0 +1,8 @@
+# 10-ranges-advance — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 10-ranges-advance-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=dc7aec9c8fe090b8f66fbb6eeaa73efb out=pos=40|neg=20|bound=1,|clamp=0|sent=1|cxp=3|~
+   gcc   run_rc=0 md5=dc7aec9c8fe090b8f66fbb6eeaa73efb out=pos=40|neg=20|bound=1,|clamp=0|sent=1|cxp=3|~
+   clang run_rc=0 md5=dc7aec9c8fe090b8f66fbb6eeaa73efb out=pos=40|neg=20|bound=1,|clamp=0|sent=1|cxp=3|~

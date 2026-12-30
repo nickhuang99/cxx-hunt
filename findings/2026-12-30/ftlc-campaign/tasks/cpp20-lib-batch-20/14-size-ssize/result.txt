@@ -1,0 +1,12 @@
+# 14-size-ssize — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 14-size-ssize-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=e39c32c1bcd6e0552366f2cdf25fb0f1 out=sz=7,5,3,6|ssz=7,5,3,6|types=1|signed=true|cxp=4|~
+   gcc   run_rc=0 md5=e39c32c1bcd6e0552366f2cdf25fb0f1 out=sz=7,5,3,6|ssz=7,5,3,6|types=1|signed=true|cxp=4|~
+   clang run_rc=0 md5=e39c32c1bcd6e0552366f2cdf25fb0f1 out=sz=7,5,3,6|ssz=7,5,3,6|types=1|signed=true|cxp=4|~
+-- 14-size-ssize-neg_case : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   ftlc  log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/14-size-ssize/neg_case.cpp:5:12: error: no matching function for call to 'size(int*)'
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/14-size-ssize/neg_case.cpp:5:21: error: no matching function for call to 'size(int*&)'
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/14-size-ssize/neg_case.cpp:5:12: error: no matching function for call to 'size'

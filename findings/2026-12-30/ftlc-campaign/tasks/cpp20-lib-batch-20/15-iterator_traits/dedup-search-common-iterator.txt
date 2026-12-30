@@ -1,0 +1,8 @@
+# GitHub dedup search — feature 15 probe 2 (common_iterator<I,I> constraint not enforced)
+
+Date: 2026-12-30, repo rysana-os/ftlc, anonymous search API, queries spaced >=8s.
+- `repo:rysana-os/ftlc common_iterator` → 1 hit: #805 (views::common sized_range) — unrelated
+- `repo:rysana-os/ftlc common_iterator constraint` → 0 hits
+- `repo:rysana-os/ftlc common_iterator is_same` → 0 hits
+- `repo:rysana-os/ftlc sentinel_for common_iterator` → 0 hits
+Conclusion: no existing issue; new DIFF candidate (issue-draft-common-iterator.md).

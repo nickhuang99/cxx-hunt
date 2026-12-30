@@ -1,0 +1,8 @@
+# 07-atomic-shared_ptr — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 07-atomic-shared_ptr-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=44b05de994d01c09d3a0bd8be7fd83f0 out=st=2|ex=2,3|cas=1,4|cas_fail=0,4|lf=0|atom=10|aex=10,11|same=1|conc=0|~
+   gcc   run_rc=0 md5=44b05de994d01c09d3a0bd8be7fd83f0 out=st=2|ex=2,3|cas=1,4|cas_fail=0,4|lf=0|atom=10|aex=10,11|same=1|conc=0|~
+   clang run_rc=0 md5=44b05de994d01c09d3a0bd8be7fd83f0 out=st=2|ex=2,3|cas=1,4|cas_fail=0,4|lf=0|atom=10|aex=10,11|same=1|conc=0|~

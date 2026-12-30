@@ -1,0 +1,20 @@
+01-unique_ptr-non-member	unique_ptr non-member functions (operator<<, operator<=>)	P1614R2 / operator<< (C++20)	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=763008ae47845ea052dd2adf307c0c13；
+02-polymorphic_allocator-destroy	polymorphic_allocator::destroy	LWG 3036 (deprecated in C++20) / P2875R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=60204d563516fcf43d7121ffe5aea4e4；
+03-pointer_traits-pointer_to	pointer_traits::pointer_to	C++20 constexpr (P0784R7)	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=c04fe1de60e6c5a621ad0870dbd2983d；负向探针 03-pointer_traits-pointer_to-neg_case: cc=1/1/1； 附 neg_case.cpp；
+04-nothrow	std::nothrow_t / std::nothrow	LWG 2510	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=dcfaf7d874fb0d712770a1828f967f7d；负向探针 04-nothrow-case_neg: cc=1/1/1； 附 case_neg.cpp；
+05-swap-weak_ptr	swap(std::weak_ptr)	LWG 2315	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=e20a89847aaf13e3b0f78084a5e020c8；
+06-get_deleter	get_deleter	C++11 (unchanged C++20)	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=f3fa49be3cbd928f93386530e0feb536；
+07-atomic-shared_ptr	atomic_xxx(shared_ptr) + atomic<shared_ptr<T>>	deprecated C++20 / P0718R2	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=44b05de994d01c09d3a0bd8be7fd83f0； gcc/clang -Wall 对自由 atomic_xxx 有 deprecated 警告（C++20 起 deprecated），ftlc 无警告；仅警告非 DIFF；
+08-swap-shared_ptr	swap(std::shared_ptr)	C++11 (unchanged C++20)	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=b9438dbdacff2db1834c66282ecb0b32；
+09-ranges-iter_swap	ranges::iter_swap	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=b7a947d17f3077b046c8db89f8cc13ce；
+10-ranges-advance	ranges::advance	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=dc7aec9c8fe090b8f66fbb6eeaa73efb；
+11-ranges-distance	ranges::distance	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=ae82e291a0f03bab8ce18ac6119f901b；
+12-ranges-prev	ranges::prev	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=f5039fa47a0273abc82372e11c1f4f2f；
+13-ranges-next	ranges::next	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=c84de8cb431b30b816bb3233f443c53f；
+14-size-ssize	size / ssize	P1227R2	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=e39c32c1bcd6e0552366f2cdf25fb0f1；负向探针 14-size-ssize-neg_case: cc=1/1/1； 附 neg_case.cpp；
+15-iterator_traits	iterator_traits	P0896R4 / C++20 SFINAE-friendly	0	0	0	true	DIFF	case.cpp 三方 cc=0/0/0 run_same=true md5=4a0d482b93d57d50c97e2ad120b59666；DIFF探针 15-iterator_traits-min_common_iterator_same: gcc=1 clang=1 ftlc=0（gcc=clang 拒 vs ftlc 收）；DIFF探针 15-iterator_traits-min_requires_nondep: gcc=1 clang=1 ftlc=0（gcc=clang 拒 vs ftlc 收）；DIFF探针 15-iterator_traits-min_requires_nondep_sizeof: gcc=1 clang=1 ftlc=0（gcc=clang 拒 vs ftlc 收）；DIFF探针 15-iterator_traits-probe_requires_nondep: gcc=1 clang=1 ftlc=0（gcc=clang 拒 vs ftlc 收）； DIFF 1) min_requires_nondep / probe_requires_nondep: 非依赖 requires-expression 含非法类型应 ill-formed ([expr.prim.req]/4) 但 ftlc 接受；2) min_common_iterator_same: common_iterator<int*,int*> 违反 !same_as<I,S> 约束，gcc/clang 拒 ftlc 收；最小复现+查重 dedup-search.txt / dedup-search-common-iterator.txt / issue-draft*.md 已写；
+16-move_iterator-operator-cmp	move_iterator operator cmp	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=820398de3145921878b7c0b26b8e7870；负向探针 16-move_iterator-operator-cmp-neg_case: cc=1/1/1； 附 neg_case.cpp；
+17-move_iterator-operator==-sentinel	operator==(move_iterator, move_sentinel)	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=dea5ec7900286efb743e42e0846d914c；
+18-move_iterator-operator-	operator-(move_iterator, move_sentinel)	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=62884e99be3421bb6469e8e4288cafac；
+19-move_iterator-iter_move	iter_move(move_iterator)	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=2539517d090eb7e13f0463accb397eb8；
+20-move_iterator-iter_swap	iter_swap(move_iterator)	P0896R4	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run_same=true md5=76100976084558f3e5a3384f58d148ac；

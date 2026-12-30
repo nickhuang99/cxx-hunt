@@ -1,0 +1,8 @@
+# 18-move_iterator-operator- — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 18-move_iterator-operator--case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=62884e99be3421bb6469e8e4288cafac out=fwd=0,-4|rev=0,4|mid=-2|type=1|mm=4|sized=1|~
+   gcc   run_rc=0 md5=62884e99be3421bb6469e8e4288cafac out=fwd=0,-4|rev=0,4|mid=-2|type=1|mm=4|sized=1|~
+   clang run_rc=0 md5=62884e99be3421bb6469e8e4288cafac out=fwd=0,-4|rev=0,4|mid=-2|type=1|mm=4|sized=1|~

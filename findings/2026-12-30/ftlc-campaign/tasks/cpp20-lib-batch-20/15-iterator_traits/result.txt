@@ -1,0 +1,24 @@
+# 15-iterator_traits — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 15-iterator_traits-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=4a0d482b93d57d50c97e2ad120b59666 out=ptr=1|legacy=1|concept=1|cat=1|sfinae=false|~
+   gcc   run_rc=0 md5=4a0d482b93d57d50c97e2ad120b59666 out=ptr=1|legacy=1|concept=1|cat=1|sfinae=false|~
+   clang run_rc=0 md5=4a0d482b93d57d50c97e2ad120b59666 out=ptr=1|legacy=1|concept=1|cat=1|sfinae=false|~
+-- 15-iterator_traits-min_common_iterator_same : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   ftlc  run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_common_iterator_same.cpp:5:45: error: template constraint failure for 'template<class _It, class _Se
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_common_iterator_same.cpp:5:19: error: constraints not satisfied for class template 'common_iterator'
+-- 15-iterator_traits-min_requires_nondep : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   ftlc  run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep.cpp:3:43: error: 'nope' in 'struct X' does not name a type
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep.cpp:3:43: error: no type named 'nope' in 'X'
+-- 15-iterator_traits-min_requires_nondep_sizeof : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   ftlc  run_rc=0 md5=897316929176464ebc9ad085f31e7284 out=0~
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep_sizeof.cpp:5:45: error: 'nope' in 'struct X' does not name a type
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/min_requires_nondep_sizeof.cpp:5:45: error: no type named 'nope' in 'X'
+-- 15-iterator_traits-probe_requires_nondep : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   ftlc  run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/probe_requires_nondep.cpp:6:84: error: 'value_type' in 'struct std::iterator_traits<NotIter>' does not n
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/15-iterator_traits/probe_requires_nondep.cpp:6:84: error: no type named 'value_type' in 'std::iterator_traits<NotIter>'

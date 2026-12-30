@@ -1,0 +1,8 @@
+# 01-unique_ptr-non-member — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 01-unique_ptr-non-member-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=763008ae47845ea052dd2adf307c0c13 out=lt=1111|gt=11|shift=true|shift_null=true|null=truetruefalsefalse|arr=true|cust=true|~
+   gcc   run_rc=0 md5=763008ae47845ea052dd2adf307c0c13 out=lt=1111|gt=11|shift=true|shift_null=true|null=truetruefalsefalse|arr=true|cust=true|~
+   clang run_rc=0 md5=763008ae47845ea052dd2adf307c0c13 out=lt=1111|gt=11|shift=true|shift_null=true|null=truetruefalsefalse|arr=true|cust=true|~

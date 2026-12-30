@@ -1,0 +1,12 @@
+# 03-pointer_traits-pointer_to — three-way compile/run, -std=c++20 -O0
+# env: ftlc 0.5.5 (ftlc 0.5.5 (x64-linux)) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+# ftlc: FTLC_NOCACHE=1 ftlc -std=c++20 -O0 case.cpp -o f.out ; gcc: g++ -std=c++20 -O0 case.cpp -o g.out -pthread ; clang-23: -std=c++20 -O0 -nostdinc++ -isystem C16... -lstdc++ -pthread ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+-- 03-pointer_traits-pointer_to-case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   ftlc  run_rc=0 md5=c04fe1de60e6c5a621ad0870dbd2983d out=cxp=1|fancy=9|nopt=0|haspt=1|noex=1|~
+   gcc   run_rc=0 md5=c04fe1de60e6c5a621ad0870dbd2983d out=cxp=1|fancy=9|nopt=0|haspt=1|noex=1|~
+   clang run_rc=0 md5=c04fe1de60e6c5a621ad0870dbd2983d out=cxp=1|fancy=9|nopt=0|haspt=1|noex=1|~
+-- 03-pointer_traits-pointer_to-neg_case : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   ftlc  log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/03-pointer_traits-pointer_to/neg_case.cpp:7:46: error: no member named 'pointer_to' in 'std::pointer_traits<NoPointerTo>'
+   gcc   log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/03-pointer_traits-pointer_to/neg_case.cpp:7:46: error: 'pointer_to' is not a member of 'std::pointer_traits<NoPointerTo>'
+   clang log[0]=/home/nick/workspace/01a2c644-66ae-7548-a9d1-8f244f084cd1/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-20/03-pointer_traits-pointer_to/neg_case.cpp:7:46: error: no member named 'pointer_to' in 'std::pointer_traits<NoPointerTo>'
