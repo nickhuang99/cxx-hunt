@@ -180,3 +180,10 @@ LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 bash $S/work/scanp.sh gcc16 5 /mn
   - `std::auto_ptr<int>` → ftlc rc=1 `'std::auto_ptr' does not name a type`，gcc rc=0 ✔
 - 已据其提两条 ftlc issue（正文含 godbolt 短链 + Dedup 节）：**#1830**（inherited ctor 链，https://godbolt.org/z/bsWbfcW86）、**#1831**（std::auto_ptr 缺失，https://godbolt.org/z/dGahnTMGv）。
 - 报告写入 `findings/2026-12-31/ftlc-realproject-vcmi.md`；worker 的 commit 70691abe 已在 origin/master；HP 复核提交随本条。
+
+## 9. 追加（2026-12-31 08:2x）：E 类 52 TU 与 F 类 9 TU 的剩余 issue 已提
+- **E 类（52 TU）**：`#1830` 已提（min_inh4.cpp：两层 template `using` 继承构造 + enum → const BuildingID& 调用 no matching）——本轮复核 ftlc rc=1、gcc16.2 rc=0。
+- **F1 类（`std::map` operator[] 需 int→Identifier 用户转换）**：最小化实测链：单层 `struct Key : WithEnum<KeyBase> { using WithEnum<KeyBase>::WithEnum; }` 下 `std::map<Key,int> m; m[0]` **ftlc rc=1 `no operator[]`**（f9.cpp），gcc16.2/clang22 rc=0；直接 `Key(int)` 或 `using KeyBase::KeyBase` 单层均过（f8/f10 rc=0）。→ 新 issue **#1883** https://godbolt.org/z/49n1dhsdj（`f1c.cpp`，注释写明两层继承构造）
+- **F2 类（const RS 的 `operator[](Key) const` 被判非 const）**：12 行 `f4.cpp`（Key 经 `StaticWithEnum<Key,KeyBase>::StaticWithEnum` 继承构造，`const RS r; r[t]`）ftlc rc=1 `cannot call non-const member function 'operator[]' on a const 'RS'`，gcc16.2/clang22 rc=0 → 新 issue **#1884** https://godbolt.org/z/5dqqzcz3h
+- **C1 类（8 TU，VCMI 第一失败点 BonusSelector.h:50）**：16 行 `min1.cpp`（`class CSelector : std::function<bool(const Bonus*)>` 内 `TBase::operator()(b)`）ftlc rc=1 `FTLC does not support the address of 'std::function<...>::operator()'`，gcc/clang rc=0 输出 1 → 新 issue **#1885** https://godbolt.org/z/jaKandKr5（Dedup 写明与 closed #459 不同：限定基类调用）
+- 与已有 #459（0.5.5 已修 decltype 里取 std::function::operator() 址）区分；#643（closed 0.5.7）是基类继承转换运算符进重载，与此不同。
