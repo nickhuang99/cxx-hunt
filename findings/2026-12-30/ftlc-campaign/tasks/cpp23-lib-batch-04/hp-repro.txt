@@ -1,0 +1,1 @@
+HP repro 2026-12-30: p2494 neg ftlc=0 gcc=1 clang=1; p2614 repro ftlc=0 gcc=1 clang=1; p2609 ftlc=1 gcc=0 clang(-c,gcc16 hdr)=0 (clang with old libstdc++-11 headers also fails = old lib, not our control)
