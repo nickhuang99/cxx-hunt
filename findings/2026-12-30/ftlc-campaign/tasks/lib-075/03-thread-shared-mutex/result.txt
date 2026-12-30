@@ -1,0 +1,13 @@
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/776e91b729.cpp:4:10: error: 'shared_mutex' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/776e91b729.cpp:4:10: error: no type named 'shared_mutex' in namespace 'std'
+ftlc  cc=0 run=0 stdout='v=1\n' md5=4abec1b5bade
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/a95240b3af.cpp:5:10: error: 'shared_mutex' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/a95240b3af.cpp:5:10: error: no type named 'shared_mutex' in namespace 'std'
+ftlc  cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='is_ms=1 v=2500\n' md5=9f708555b670
+clang cc=0 run=0 stdout='is_ms=1 v=2500\n' md5=9f708555b670
+ftlc  cc=0 run=0 stdout='is_ms=1 v=2500\n' md5=9f708555b670

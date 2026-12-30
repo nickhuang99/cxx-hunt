@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='s=hello moved=0\n' md5=1b553a1d2277
+clang cc=0 run=0 stdout='s=hello moved=0\n' md5=1b553a1d2277
+ftlc  cc=0 run=0 stdout='s=hello moved=0\n' md5=1b553a1d2277

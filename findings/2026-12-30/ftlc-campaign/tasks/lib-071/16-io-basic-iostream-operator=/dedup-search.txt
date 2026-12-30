@@ -1,0 +1,4 @@
+# dedup search — 16-io-basic-iostream-operator= (io/basic iostream/operator=)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+same candidate as io/basic_istream/operator= (protected-through-base-object); protected -> 9 hits (#54 alias template, #1516 embedded-library face); 0 hits for the [class.protected] object restriction.
+conclusion: same candidate as the sibling page (see its issue-draft.md)

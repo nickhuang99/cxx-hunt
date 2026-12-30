@@ -1,0 +1,20 @@
+01-container	Containers library (index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 8cad10a0c1b1（cc=0 run=0 stdout 逐字节一致）
+02-container-unordered-set-operator-cmp	operator== / != of std::unordered_set	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 61d96f5b7238（cc=0 run=0 stdout 逐字节一致）
+03-container-unordered-set-swap2	std::swap(std::unordered_set)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 257cd9b400f9（cc=0 run=0 stdout 逐字节一致）
+04-container-vector-bool-hash	std::hash<std::vector<bool>>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5d5a2bac2daf（cc=0 run=0 stdout 逐字节一致）
+05-container-vector-bool-hash	std::hash<std::vector<bool>>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5d5a2bac2daf（cc=0 run=0 stdout 逐字节一致）
+06-container-unordered-map-operator-cmp	operator== / != of std::unordered_map	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 61d96f5b7238（cc=0 run=0 stdout 逐字节一致）
+07-container-unordered-map-swap2	std::swap(std::unordered_map)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b01c804e1fb9（cc=0 run=0 stdout 逐字节一致）
+08-container-stack	std::stack (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d32b44e163d0（cc=0 run=0 stdout 逐字节一致）
+09-container-stack	std::stack (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d32b44e163d0（cc=0 run=0 stdout 逐字节一致）
+10-container-stack-pop	std::stack::pop	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 32e686c1f0a3（cc=0 run=0 stdout 逐字节一致）
+11-container-vector-bool	std::vector<bool> (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0b609f954cf6（cc=0 run=0 stdout 逐字节一致）
+12-utility-tuple-get	std::get(std::tuple)	C++11 (N3337)	0	0	0	true	DIFF	case 正例三方一致 md5 88efd23f0e46；case 正例（get<0>/tie）三方一致；probe repro_min（std::get<T>(tuple)，C++14 N3421）在 -std=c++11 下 gcc/clang 拒(1/1)、ftlc 接受(0 并运行 2.5) → 新候选 issue-draft.md
+13-utility-pair-get	std::get(std::pair)	C++11 (N3337)	0	0	0	true	DIFF	case 正例三方一致 md5 1c7e786f639c；case 正例（get<0>/get<1>）三方一致；probe repro_min（std::get<T>(pair)，C++14 N3421）在 -std=c++11 下 gcc/clang 拒(1/1)、ftlc 接受(0 并运行 2.5) → 同 tuple/get 候选（同一 N3421 缺陷面），见其 issue-draft.md
+14-container-deque-push-back	std::deque::push_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 de9886f783b8（cc=0 run=0 stdout 逐字节一致）
+15-container-deque-push-front	std::deque::push_front	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 55fdd90776e2（cc=0 run=0 stdout 逐字节一致）
+16-container-deque	std::deque (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b249efa0eba7（cc=0 run=0 stdout 逐字节一致）
+17-container-priority-queue-pop	std::priority_queue::pop	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 854c9b56944f（cc=0 run=0 stdout 逐字节一致）
+18-container-queue	std::queue (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0292508ed12b（cc=0 run=0 stdout 逐字节一致）
+19-container-queue	std::queue (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0292508ed12b（cc=0 run=0 stdout 逐字节一致）
+20-container-queue-pop	std::queue::pop	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 2b5fd65dfb6f（cc=0 run=0 stdout 逐字节一致）

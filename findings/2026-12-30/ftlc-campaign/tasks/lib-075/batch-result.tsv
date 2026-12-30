@@ -1,0 +1,20 @@
+01-thread-thread-swap2	std::swap(std::thread)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 aa4a12db8c84（cc=0 run=0 stdout 逐字节一致）
+02-thread-thread-swap2	std::swap(std::thread)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 aa4a12db8c84（cc=0 run=0 stdout 逐字节一致）
+03-thread-shared-mutex	std::shared_mutex	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（std::shared_mutex 是 C++17，-std=c++11 无 <shared_mutex>）、ftlc 接受(0 并运行 v=1) → 新候选 issue-draft.md（版本门缺失）
+04-thread-scoped-lock	std::scoped_lock	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（std::scoped_lock 是 C++17，-std=c++11 无）、ftlc 接受(0 并运行 ok) → 新候选 issue-draft.md（版本门缺失）
+05-thread-unique-lock-swap2	std::swap(std::unique_lock)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 719cd06c1b8a（cc=0 run=0 stdout 逐字节一致）
+06-thread-promise-swap2	std::swap(std::promise)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ab36b683e774（cc=0 run=0 stdout 逐字节一致）
+07-thread-promise-uses-allocator	std::uses_allocator<std::promise>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ddeaaa6bf2e4（cc=0 run=0 stdout 逐字节一致）
+08-thread-packaged-task-swap2	std::swap(std::packaged_task)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 678e5e019a79（cc=0 run=0 stdout 逐字节一致）
+09-thread-packaged-task-uses-allocator	std::uses_allocator<std::packaged_task>	C++11 (N3337)	0	0	0	false	DIFF	case 直接 DIFF（编译都过，run 输出不同）：gcc/clang t=1 f=1、ftlc t=0 f=0 → std::uses_allocator<std::packaged_task<R>, Alloc> 的 true_type 特化在 -std=c++11 下缺失（C++11 存在、C++17 移除）→ 新候选 issue-draft.md
+10-thread-future-errc-make-error-condition	std::make_error_condition(std::future_errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 fb3fc94011d8（cc=0 run=0 stdout 逐字节一致）
+11-thread-future-errc-is-error-code-enum	std::is_error_code_enum<std::future_errc>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 e58554da958a（cc=0 run=0 stdout 逐字节一致）
+12-thread-thread-id-hash	std::hash<std::thread::id>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c65d8b537ab7（cc=0 run=0 stdout 逐字节一致）
+13-identifier-with-special-meaning-module	C++ identifier with special meaning: module (since C++20)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 8562b867ad6b（cc=0 run=0 stdout 逐字节一致）
+14-error-uncaught-exception	std::uncaught_exception, std::uncaught_exceptions	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ee09d6386a04（cc=0 run=0 stdout 逐字节一致）
+15-error	Diagnostics library (index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6d526b6f3230（cc=0 run=0 stdout 逐字节一致）
+16-header-cerrno	Standard library header <cerrno>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c479f45c1197（cc=0 run=0 stdout 逐字节一致）
+17-error-errc-make-error-condition	std::make_error_condition(std::errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 2e24787a19a6（cc=0 run=0 stdout 逐字节一致）
+18-error-errc-is-error-condition-enum	std::is_error_condition_enum<std::errc>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 22a88f524545（cc=0 run=0 stdout 逐字节一致）
+19-error-terminate-handler	std::terminate_handler	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 -（cc=0 run=0 stdout 逐字节一致）
+20-error-error-code-hash	std::hash<std::error_code>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 869678c6276d（cc=0 run=0 stdout 逐字节一致）

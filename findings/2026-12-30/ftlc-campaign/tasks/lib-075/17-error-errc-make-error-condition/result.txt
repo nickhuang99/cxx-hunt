@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='v=2 msg_nonempty=1\n' md5=2e24787a19a6
+clang cc=0 run=0 stdout='v=2 msg_nonempty=1\n' md5=2e24787a19a6
+ftlc  cc=0 run=0 stdout='v=2 msg_nonempty=1\n' md5=2e24787a19a6

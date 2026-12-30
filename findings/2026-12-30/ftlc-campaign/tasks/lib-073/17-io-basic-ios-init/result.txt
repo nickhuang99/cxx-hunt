@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='good=1 rdbuf=1\n' md5=7abfb3581c88
+clang cc=0 run=0 stdout='good=1 rdbuf=1\n' md5=7abfb3581c88
+ftlc  cc=0 run=0 stdout='good=1 rdbuf=1\n' md5=7abfb3581c88

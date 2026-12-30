@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='empty=%d d=%d end_same=%d\n' md5=60a8654cf53f
+clang cc=0 run=0 stdout='empty=%d d=%d end_same=%d\n' md5=60a8654cf53f
+ftlc  cc=0 run=0 stdout='empty=%d d=%d end_same=%d\n' md5=60a8654cf53f

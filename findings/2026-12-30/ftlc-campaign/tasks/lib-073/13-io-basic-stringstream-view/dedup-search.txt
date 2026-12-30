@@ -1,0 +1,4 @@
+# dedup search — 13-io-basic-stringstream-view (io/basic stringstream/view)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+same candidate as io/basic_istringstream/view (cxx17-string_view-under-cxx11); 0 hits for "-std=c++11 accepts string_view".
+conclusion: same candidate as the sibling page (see its issue-draft.md)

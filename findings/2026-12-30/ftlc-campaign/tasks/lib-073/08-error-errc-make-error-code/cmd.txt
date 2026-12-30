@@ -1,0 +1,9 @@
+# three-way compile+run commands (all with -std=c++11 -O0)
+# sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $FTLC_SANDBOX/home $FTLC_SANDBOX/tmp
+# ftlc 0.5.5:   FTLC_NOCACHE=1 HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 <src> -o <out>
+# gcc 16.2.0:   LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 <src> -o <out>
+# clang 23.1.7: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward <src> -o <out> -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out> (fresh cwd); echo $?
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 09980b9774.cpp -o /tmp/w6/sand/09980b9774.ftlc  # cc=0 run=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 09980b9774.cpp -o /tmp/w6/sand/09980b9774.gcc  # cc=0 run=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward 09980b9774.cpp -o /tmp/w6/sand/09980b9774.clang -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # cc=0 run=0

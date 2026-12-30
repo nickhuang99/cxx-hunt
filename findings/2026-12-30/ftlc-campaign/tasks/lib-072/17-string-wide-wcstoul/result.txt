@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=31 rest= rest b=18446744073709551615\n' md5=f09b08abc189
+clang cc=0 run=0 stdout='a=31 rest= rest b=18446744073709551615\n' md5=f09b08abc189
+ftlc  cc=0 run=0 stdout='a=31 rest= rest b=18446744073709551615\n' md5=f09b08abc189

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='t=1 primary=0\n' md5=d2d4aacbd6be
+clang cc=0 run=0 stdout='t=1 primary=0\n' md5=d2d4aacbd6be
+ftlc  cc=0 run=0 stdout='t=1 primary=0\n' md5=d2d4aacbd6be

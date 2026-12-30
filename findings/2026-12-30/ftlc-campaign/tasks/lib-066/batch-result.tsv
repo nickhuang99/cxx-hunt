@@ -1,0 +1,20 @@
+01-container-priority-queue-uses-allocator	std::uses_allocator<std::priority_queue>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1cf0f9d4a446（cc=0 run=0 stdout 逐字节一致）
+02-container-priority-queue-emplace	std::priority_queue::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5edbef3ace5e（cc=0 run=0 stdout 逐字节一致）
+03-container-priority-queue-swap	std::priority_queue::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c2bacc988026（cc=0 run=0 stdout 逐字节一致）
+04-container-priority-queue-swap2	std::swap(std::priority_queue)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 24e794aa3fb2（cc=0 run=0 stdout 逐字节一致）
+05-container-priority-queue-uses-allocator	std::uses_allocator<std::priority_queue>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1cf0f9d4a446（cc=0 run=0 stdout 逐字节一致）
+06-container-unordered-multiset-operator-cmp	operator== / != of std::unordered_multiset	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 61d96f5b7238（cc=0 run=0 stdout 逐字节一致）
+07-container-unordered-multiset-swap2	std::swap(std::unordered_multiset)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 abfbc653f0f8（cc=0 run=0 stdout 逐字节一致）
+08-container-unordered-multimap-operator-cmp	operator== / != of std::unordered_multimap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 61d96f5b7238（cc=0 run=0 stdout 逐字节一致）
+09-container-unordered-multimap-swap2	std::swap(std::unordered_multimap)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 2d951b8de9aa（cc=0 run=0 stdout 逐字节一致）
+10-container-stack-emplace	std::stack::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7fce80aa1de6（cc=0 run=0 stdout 逐字节一致）
+11-container-stack-swap	std::stack::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 75311e46124b（cc=0 run=0 stdout 逐字节一致）
+12-container-stack-swap2	std::swap(std::stack)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 34de11c5da7f（cc=0 run=0 stdout 逐字节一致）
+13-container-stack-emplace	std::stack::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7fce80aa1de6（cc=0 run=0 stdout 逐字节一致）
+14-container-stack-swap	std::stack::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 75311e46124b（cc=0 run=0 stdout 逐字节一致）
+15-container-stack-swap2	std::swap(std::stack)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 34de11c5da7f（cc=0 run=0 stdout 逐字节一致）
+16-container-map-begin	std::map::begin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 3e93132553c5（cc=0 run=0 stdout 逐字节一致）
+17-container-map-end	std::map::end	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 60a8654cf53f（cc=0 run=0 stdout 逐字节一致）
+18-container-map-rbegin	std::map::rbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9ecdfc23ba20（cc=0 run=0 stdout 逐字节一致）
+19-container-map-rend	std::map::rend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ca08f65bd5e1（cc=0 run=0 stdout 逐字节一致）
+20-container-map-emplace	std::map::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 01a0d33161f5（cc=0 run=0 stdout 逐字节一致）

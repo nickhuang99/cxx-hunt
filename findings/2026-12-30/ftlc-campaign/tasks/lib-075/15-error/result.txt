@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='v=42 has=1\n' md5=6d526b6f3230
+clang cc=0 run=0 stdout='v=42 has=1\n' md5=6d526b6f3230
+ftlc  cc=0 run=0 stdout='v=42 has=1\n' md5=6d526b6f3230

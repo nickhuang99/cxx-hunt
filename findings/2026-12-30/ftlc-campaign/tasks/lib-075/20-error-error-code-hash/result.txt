@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 same_hash=1\n' md5=869678c6276d
+clang cc=0 run=0 stdout='eq=1 same_hash=1\n' md5=869678c6276d
+ftlc  cc=0 run=0 stdout='eq=1 same_hash=1\n' md5=869678c6276d

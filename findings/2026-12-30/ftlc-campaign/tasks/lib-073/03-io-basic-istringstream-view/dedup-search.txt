@@ -1,0 +1,4 @@
+# dedup search — 03-io-basic-istringstream-view (io/basic istringstream/view)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+string_view C++11 -> 1 (#66 -Winclude unused headers, unrelated); string_view -> 36 hits: #1371 (C++17 accepts C++20 string_view ctor family), #1233/#1329/#1365/#1373/#1494 are the C++17->newer leak family; none is "-std=c++11 accepts std::string_view". New candidate.
+conclusion: NEW candidate

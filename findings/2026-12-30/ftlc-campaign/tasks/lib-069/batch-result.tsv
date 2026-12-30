@@ -1,0 +1,20 @@
+01-container-multiset	std::multiset (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b24c5652f6aa（cc=0 run=0 stdout 逐字节一致）
+02-container-set	std::set (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 -（cc=0 run=0 stdout 逐字节一致）
+03-container-list-push-back	std::list::push_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 3f52968de3cd（cc=0 run=0 stdout 逐字节一致）
+04-container-list-push-front	std::list::push_front	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 f77fc90bc3fd（cc=0 run=0 stdout 逐字节一致）
+05-container-list	std::list (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1bdc72838105（cc=0 run=0 stdout 逐字节一致）
+06-container-map	std::map (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 decd72fb069a（cc=0 run=0 stdout 逐字节一致）
+07-container-vector	std::vector (class page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ba684ac09d3f（cc=0 run=0 stdout 逐字节一致）
+08-iterator-distance	std::distance	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b2efaa49fba8（cc=0 run=0 stdout 逐字节一致）
+09-iterator-move-iterator-move-iterator	std::move_iterator::move_iterator	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 06853b794997（cc=0 run=0 stdout 逐字节一致）
+10-iterator-move-iterator-operator=	std::move_iterator::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c8050ed6449f（cc=0 run=0 stdout 逐字节一致）
+11-iterator-move-iterator-base	std::move_iterator::base	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 624efed5bebb（cc=0 run=0 stdout 逐字节一致）
+12-iterator-move-iterator-operator*	std::move_iterator::operator*	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1b553a1d2277（cc=0 run=0 stdout 逐字节一致）
+13-iterator-move-iterator-operator-at	std::move_iterator::operator[]	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b9a7a7fb1318（cc=0 run=0 stdout 逐字节一致）
+14-iterator-move-iterator-operator-arith	std::move_iterator::operator++, +=, --, -=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 4a8fee5672fd（cc=0 run=0 stdout 逐字节一致）
+15-iterator-move-iterator-operator+	operator+(std::move_iterator)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7ddeb8126f23（cc=0 run=0 stdout 逐字节一致）
+16-iterator-move-iterator-operator-	operator-(std::move_iterator)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 e7302a00859d（cc=0 run=0 stdout 逐字节一致）
+17-utility-initializer-list-begin2	std::begin(std::initializer_list)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6afaa5e2d234（cc=0 run=0 stdout 逐字节一致）
+18-utility-initializer-list-end2	std::end(std::initializer_list)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 aeed8830727c（cc=0 run=0 stdout 逐字节一致）
+19-io-basic-ofstream-operator=	std::basic ofstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 88270ac49f39（cc=0 run=0 stdout 逐字节一致）
+20-io-basic-ofstream-swap	std::basic ofstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）

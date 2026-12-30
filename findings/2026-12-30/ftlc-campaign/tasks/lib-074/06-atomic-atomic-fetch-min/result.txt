@@ -1,0 +1,7 @@
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/ababccece7.cpp:5:20: error: 'atomic_fetch_min' is not a member of 'std'; did you mean 'atomic_fetch_xor'?
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/ababccece7.cpp:5:15: error: no member named 'atomic_fetch_min' in namespace 'std'; did you mean '__atomic_fetch_min'?
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/ababccece7.cpp:5:15: error: use of undeclared identifier 'atomic_fetch_min'

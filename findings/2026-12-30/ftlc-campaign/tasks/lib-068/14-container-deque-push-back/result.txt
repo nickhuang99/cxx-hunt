@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=2 back=2\n' md5=de9886f783b8
+clang cc=0 run=0 stdout='sz=2 back=2\n' md5=de9886f783b8
+ftlc  cc=0 run=0 stdout='sz=2 back=2\n' md5=de9886f783b8

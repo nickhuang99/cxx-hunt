@@ -1,0 +1,4 @@
+# dedup search — 03-thread-shared-mutex (thread/shared mutex)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+shared_mutex -> 1 hit (#701 FTM macros, unrelated); shared_mutex C++11 -> 0; shared_mutex accepts -> 0; version gate c++11 -> 3 (#1494 C++11 accepts C++20/C++17 unordered_set members — related family, different feature). New candidate.
+conclusion: NEW candidate

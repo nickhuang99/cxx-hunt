@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='c=1250 d=750 e=750 f=250 g=100\n' md5=6acb2e24c5a3
+clang cc=0 run=0 stdout='c=1250 d=750 e=750 f=250 g=100\n' md5=6acb2e24c5a3
+ftlc  cc=0 run=0 stdout='c=1250 d=750 e=750 f=250 g=100\n' md5=6acb2e24c5a3

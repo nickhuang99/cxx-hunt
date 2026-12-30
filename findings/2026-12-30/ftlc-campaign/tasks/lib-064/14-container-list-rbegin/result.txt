@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='first=3 second=2 cr=3\n' md5=7e151c95bec0
+clang cc=0 run=0 stdout='first=3 second=2 cr=3\n' md5=7e151c95bec0
+ftlc  cc=0 run=0 stdout='first=3 second=2 cr=3\n' md5=7e151c95bec0

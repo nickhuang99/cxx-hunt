@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='code=%d\n' md5=ca08f65bd5e1
+clang cc=0 run=0 stdout='code=%d\n' md5=ca08f65bd5e1
+ftlc  cc=0 run=0 stdout='code=%d\n' md5=ca08f65bd5e1

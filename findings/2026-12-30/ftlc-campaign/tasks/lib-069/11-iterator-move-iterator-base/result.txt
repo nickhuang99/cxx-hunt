@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='b=2 same=1\n' md5=624efed5bebb
+clang cc=0 run=0 stdout='b=2 same=1\n' md5=624efed5bebb
+ftlc  cc=0 run=0 stdout='b=2 same=1\n' md5=624efed5bebb

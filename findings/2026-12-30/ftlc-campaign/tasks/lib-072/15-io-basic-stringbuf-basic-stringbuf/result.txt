@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ch=97 c=xbc\n' md5=28f621d97c3b
+clang cc=0 run=0 stdout='ch=97 c=xbc\n' md5=28f621d97c3b
+ftlc  cc=0 run=0 stdout='ch=97 c=xbc\n' md5=28f621d97c3b

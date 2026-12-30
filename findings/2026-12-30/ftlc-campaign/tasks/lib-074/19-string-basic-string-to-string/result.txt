@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=-42 b=3.500000 c=255\n' md5=df3b94525bf4
+clang cc=0 run=0 stdout='a=-42 b=3.500000 c=255\n' md5=df3b94525bf4
+ftlc  cc=0 run=0 stdout='a=-42 b=3.500000 c=255\n' md5=df3b94525bf4

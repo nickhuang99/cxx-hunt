@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='open=1 c=120\n' md5=6b1b4c2292ab
+clang cc=0 run=0 stdout='open=1 c=120\n' md5=6b1b4c2292ab
+ftlc  cc=0 run=0 stdout='open=1 c=120\n' md5=6b1b4c2292ab

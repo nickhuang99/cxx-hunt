@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='v=22 eq_einval=1 cat=generic\n' md5=1fcd456ed720
+clang cc=0 run=0 stdout='v=22 eq_einval=1 cat=generic\n' md5=1fcd456ed720
+ftlc  cc=0 run=0 stdout='v=22 eq_einval=1 cat=generic\n' md5=1fcd456ed720

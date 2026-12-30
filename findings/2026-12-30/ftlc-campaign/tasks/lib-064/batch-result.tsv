@@ -1,0 +1,20 @@
+01-container-vector-rend	std::vector::rend / crend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c5cda993927d（cc=0 run=0 stdout 逐字节一致）
+02-container-vector-emplace	std::vector::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5a1fbd1767a1（cc=0 run=0 stdout 逐字节一致）
+03-container-vector-emplace-back	std::vector::emplace_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 dc9ca218f8d5（cc=0 run=0 stdout 逐字节一致）
+04-container-queue-emplace	std::queue::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 672635062114（cc=0 run=0 stdout 逐字节一致）
+05-container-queue-swap	std::queue::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6df2f065c41（cc=0 run=0 stdout 逐字节一致）
+06-container-queue-swap2	std::swap(std::queue)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 69bfc80a143f（cc=0 run=0 stdout 逐字节一致）
+07-container-queue-uses-allocator	std::uses_allocator<std::queue>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a691d6ab561e（cc=0 run=0 stdout 逐字节一致）
+08-container-queue-emplace	std::queue::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 672635062114（cc=0 run=0 stdout 逐字节一致）
+09-container-queue-swap	std::queue::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6df2f065c41（cc=0 run=0 stdout 逐字节一致）
+10-container-queue-swap2	std::swap(std::queue)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 69bfc80a143f（cc=0 run=0 stdout 逐字节一致）
+11-container-queue-uses-allocator	std::uses_allocator<std::queue>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a691d6ab561e（cc=0 run=0 stdout 逐字节一致）
+12-container-list-begin	std::list::begin / cbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cbc2afbfc4da（cc=0 run=0 stdout 逐字节一致）
+13-container-list-end	std::list::end / cend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d89202de7c21（cc=0 run=0 stdout 逐字节一致）
+14-container-list-rbegin	std::list::rbegin / crbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7e151c95bec0（cc=0 run=0 stdout 逐字节一致）
+15-container-list-rend	std::list::rend / crend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 36ca5de3cf76（cc=0 run=0 stdout 逐字节一致）
+16-container-list-emplace	std::list::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 13fd8cbe534d（cc=0 run=0 stdout 逐字节一致）
+17-container-list-emplace-front	std::list::emplace_front	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ae0e7ef78d16（cc=0 run=0 stdout 逐字节一致）
+18-container-list-emplace-back	std::list::emplace_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ad03d4947ac7（cc=0 run=0 stdout 逐字节一致）
+19-container-list-begin	std::list::begin / cbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cbc2afbfc4da（cc=0 run=0 stdout 逐字节一致）
+20-container-list-end	std::list::end / cend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d89202de7c21（cc=0 run=0 stdout 逐字节一致）

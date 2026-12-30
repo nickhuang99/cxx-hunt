@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='t=1 f=1\n' md5=ddeaaa6bf2e4
+clang cc=0 run=0 stdout='t=1 f=1\n' md5=ddeaaa6bf2e4
+ftlc  cc=0 run=0 stdout='t=0 f=0\n' md5=f84e4d69dafe
+
+## repro_min.cpp
+gcc   cc=0 run=0 stdout='t=1\n' md5=f45f221cd4f5
+clang cc=0 run=0 stdout='t=1\n' md5=f45f221cd4f5
+ftlc  cc=0 run=0 stdout='t=0\n' md5=2c278c5b3bf8

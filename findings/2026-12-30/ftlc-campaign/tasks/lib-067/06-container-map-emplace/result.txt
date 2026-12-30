@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ins=1 dup=0 val=1 key=b sz=2 r3=1\n' md5=01a0d33161f5
+clang cc=0 run=0 stdout='ins=1 dup=0 val=1 key=b sz=2 r3=1\n' md5=01a0d33161f5
+ftlc  cc=0 run=0 stdout='ins=1 dup=0 val=1 key=b sz=2 r3=1\n' md5=01a0d33161f5

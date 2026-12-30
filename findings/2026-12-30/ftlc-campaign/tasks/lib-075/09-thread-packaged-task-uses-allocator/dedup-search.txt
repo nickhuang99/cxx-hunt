@@ -1,0 +1,4 @@
+# dedup search — 09-thread-packaged-task-uses-allocator (thread/packaged task/uses allocator)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+uses_allocator -> 2 (#1361 flat_* containers, #1390 scoped_allocator_adaptor string; unrelated); packaged_task uses_allocator -> 0; uses_allocator promise -> 1 (#1361). 0 hits.
+conclusion: NEW candidate

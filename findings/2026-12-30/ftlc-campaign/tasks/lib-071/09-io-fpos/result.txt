@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='o=10 q=15 eq=1\n' md5=2adaca5c306b
+clang cc=0 run=0 stdout='o=10 q=15 eq=1\n' md5=2adaca5c306b
+ftlc  cc=0 run=0 stdout='o=10 q=15 eq=1\n' md5=2adaca5c306b

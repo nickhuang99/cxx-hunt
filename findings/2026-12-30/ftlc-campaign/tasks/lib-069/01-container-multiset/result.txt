@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=3 count=2 lb=2\nafter=1 first=2\n' md5=b24c5652f6aa
+clang cc=0 run=0 stdout='sz=3 count=2 lb=2\nafter=1 first=2\n' md5=b24c5652f6aa
+ftlc  cc=0 run=0 stdout='sz=3 count=2 lb=2\nafter=1 first=2\n' md5=b24c5652f6aa

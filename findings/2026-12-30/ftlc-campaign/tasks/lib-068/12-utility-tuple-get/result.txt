@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='i=10 s=two a=4 b=5 dd=0.5\n' md5=88efd23f0e46
+clang cc=0 run=0 stdout='i=10 s=two a=4 b=5 dd=0.5\n' md5=88efd23f0e46
+ftlc  cc=0 run=0 stdout='i=10 s=two a=4 b=5 dd=0.5\n' md5=88efd23f0e46
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/59d3edbe13.cpp:6:32: error: no matching function for call to 'get<double>(std::tuple<int, double>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/59d3edbe13.cpp:6:16: error: no matching function for call to 'get'
+ftlc  cc=0 run=0 stdout='2.5\n' md5=f42ca986bf8c

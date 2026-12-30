@@ -1,0 +1,20 @@
+01-io-basic-fstream-basic-fstream	std::basic_fstream::basic_fstream	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1a8ece40265d（cc=0 run=0 stdout 逐字节一致）
+02-io-basic-fstream-close	std::basic_fstream::close	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 62791329892b（cc=0 run=0 stdout 逐字节一致）
+03-io-basic-istringstream-view	std::basic_istringstream::view	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（std::string_view 是 C++17，-std=c++11 下 <string_view> 不存在）、ftlc 接受(0 并运行 v=abc) → 新候选 issue-draft.md（版本门缺失，同族 #1233/#1329/#1365/#1371/#1494）
+04-io-basic-istringstream-operator=	std::basic_istringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c395fddcc392（cc=0 run=0 stdout 逐字节一致）
+05-io-basic-istream-~basic-istream	std::basic_istream::~basic_istream	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 f32497320057（cc=0 run=0 stdout 逐字节一致）
+06-io-basic-istream-sync	std::basic_istream::sync	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d54daabdb6c3（cc=0 run=0 stdout 逐字节一致）
+07-error-error-code-is-error-code-enum	std::is_error_code_enum	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d2d4aacbd6be（cc=0 run=0 stdout 逐字节一致）
+08-error-errc-make-error-code	std::make_error_code(std::errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 1fcd456ed720（cc=0 run=0 stdout 逐字节一致）
+09-thread-future-errc-make-error-code	std::make_error_code(std::future_errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 e07f2b946836（cc=0 run=0 stdout 逐字节一致）
+10-io-basic-streambuf-basic-streambuf	std::basic_streambuf::basic_streambuf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b8c26fbcd5bc（cc=0 run=0 stdout 逐字节一致）
+11-io-basic-ofstream-basic-ofstream	std::basic_ofstream::basic_ofstream	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9d7c476f3bb2（cc=0 run=0 stdout 逐字节一致）
+12-io-basic-ofstream-close	std::basic_ofstream::close	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6373059e5def（cc=0 run=0 stdout 逐字节一致）
+13-io-basic-stringstream-view	std::basic_stringstream::view	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（std::string_view 是 C++17，-std=c++11 无 <string_view>）、ftlc 接受(0 并运行 v=xy) → 同 istringstream/view 候选（同族），见其 issue-draft.md
+14-io-basic-stringstream-operator=	std::basic_stringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ae6e37ceb12b（cc=0 run=0 stdout 逐字节一致）
+15-io-basic-ostream-~basic-ostream	std::basic_ostream::~basic_ostream	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 938bb0765d96（cc=0 run=0 stdout 逐字节一致）
+16-io-basic-ostream-flush	std::basic_ostream::flush	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 f84cf6a803f4（cc=0 run=0 stdout 逐字节一致）
+17-io-basic-ios-init	std::basic_ios::init	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7abfb3581c88（cc=0 run=0 stdout 逐字节一致）
+18-io-basic-ifstream-basic-ifstream	std::basic_ifstream::basic_ifstream	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cefba159ad89（cc=0 run=0 stdout 逐字节一致）
+19-io-basic-ifstream-close	std::basic_ifstream::close	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 8ede0087a7e9（cc=0 run=0 stdout 逐字节一致）
+20-io-manip-setiosflags	std::setiosflags	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d3883dd8a6ce（cc=0 run=0 stdout 逐字节一致）

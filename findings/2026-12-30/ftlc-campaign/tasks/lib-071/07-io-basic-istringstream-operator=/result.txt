@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='x=10 y=20\n' md5=c395fddcc392
+clang cc=0 run=0 stdout='x=10 y=20\n' md5=c395fddcc392
+ftlc  cc=0 run=0 stdout='x=10 y=20\n' md5=c395fddcc392

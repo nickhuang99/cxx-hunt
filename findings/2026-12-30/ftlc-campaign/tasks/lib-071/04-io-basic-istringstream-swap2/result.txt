@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='x=%d sz=%zu\n' md5=0cdeb691d2a1
+clang cc=0 run=0 stdout='x=%d sz=%zu\n' md5=0cdeb691d2a1
+ftlc  cc=0 run=0 stdout='x=%d sz=%zu\n' md5=0cdeb691d2a1

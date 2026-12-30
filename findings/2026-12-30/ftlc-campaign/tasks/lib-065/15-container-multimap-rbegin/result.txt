@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='k1=%d k2=%d cr=%d\n' md5=9ecdfc23ba20
+clang cc=0 run=0 stdout='k1=%d k2=%d cr=%d\n' md5=9ecdfc23ba20
+ftlc  cc=0 run=0 stdout='k1=%d k2=%d cr=%d\n' md5=9ecdfc23ba20

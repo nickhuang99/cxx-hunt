@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='open=1 moved=0\n' md5=cefba159ad89
+clang cc=0 run=0 stdout='open=1 moved=0\n' md5=cefba159ad89
+ftlc  cc=0 run=0 stdout='open=1 moved=0\n' md5=cefba159ad89

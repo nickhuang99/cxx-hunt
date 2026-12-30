@@ -1,0 +1,20 @@
+01-io-manip-setprecision	std::setprecision	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 37d02027ecff（cc=0 run=0 stdout 逐字节一致）
+02-io-basic-filebuf-~basic-filebuf	std::basic_filebuf::~basic_filebuf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）
+03-io-basic-filebuf-imbue	std::basic_filebuf::imbue	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9570adc5a25b（cc=0 run=0 stdout 逐字节一致）
+04-io-basic-ostringstream-operator=	std::basic_ostringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 bd75656b84b5（cc=0 run=0 stdout 逐字节一致）
+05-atomic-atomic-operator-arith3	std::atomic<T>::operator&=, |=, ^=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 53a7aa3a292a（cc=0 run=0 stdout 逐字节一致）
+06-atomic-atomic-fetch-min	std::atomic_fetch_min, std::atomic_fetch_min_explicit	C++11 (N3337)	1	1	1	false	拒绝	case 三方一致拒绝 cc=1/1/1（atomic/atomic fetch min 在 -std=c++11 下不可用/受约束）
+07-keyword	C++ keywords (index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cf26d7f9b827（cc=0 run=0 stdout 逐字节一致）
+08-chrono	Date and time utilities (chrono index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 659b5dbfc1c5（cc=0 run=0 stdout 逐字节一致）
+09-chrono	Date and time utilities (chrono index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 659b5dbfc1c5（cc=0 run=0 stdout 逐字节一致）
+10-chrono-duration-operator-arith4	operator+,-,*,/,% (std::chrono::duration)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6acb2e24c5a3（cc=0 run=0 stdout 逐字节一致）
+11-chrono-duration-operator-cmp	operator==,!=,<,<=,>,>= (std::chrono::duration)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7eea5e7d0e76（cc=0 run=0 stdout 逐字节一致）
+12-chrono-duration-common-type	std::common_type<std::chrono::duration>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9f708555b670（cc=0 run=0 stdout 逐字节一致）
+13-chrono-treat-as-floating-point	std::chrono::treat_as_floating_point	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a5c8e6e82021（cc=0 run=0 stdout 逐字节一致）
+14-chrono-duration-values	std::chrono::duration_values	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 835e425339d6（cc=0 run=0 stdout 逐字节一致）
+15-chrono	Date and time utilities (chrono index page)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 659b5dbfc1c5（cc=0 run=0 stdout 逐字节一致）
+16-chrono-time-point-operator-arith2	operator+, operator- (std::chrono::time_point)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 47bcd003c042（cc=0 run=0 stdout 逐字节一致）
+17-chrono-time-point-operator-cmp	operator==,!=,<,<=,>,>= (std::chrono::time_point)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 2e3f501cf36d（cc=0 run=0 stdout 逐字节一致）
+18-chrono-time-point-common-type	std::common_type<std::chrono::time_point>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5d5a2bac2daf（cc=0 run=0 stdout 逐字节一致）
+19-string-basic-string-to-string	std::to_string	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 df3b94525bf4（cc=0 run=0 stdout 逐字节一致）
+20-string-basic-string-to-wstring	std::to_wstring	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 42b70231c2fb（cc=0 run=0 stdout 逐字节一致）

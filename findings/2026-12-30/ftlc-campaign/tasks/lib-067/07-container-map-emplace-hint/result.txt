@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=2 it=3:three dup=three\n' md5=d44154f41cb1
+clang cc=0 run=0 stdout='sz=2 it=3:three dup=three\n' md5=d44154f41cb1
+ftlc  cc=0 run=0 stdout='sz=2 it=3:three dup=three\n' md5=d44154f41cb1

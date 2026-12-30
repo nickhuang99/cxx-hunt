@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='state=1\n' md5=03b53a8d5803
+clang cc=0 run=0 stdout='state=1\n' md5=03b53a8d5803
+ftlc  cc=0 run=0 stdout='state=1\n' md5=03b53a8d5803

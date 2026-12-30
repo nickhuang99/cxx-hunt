@@ -1,0 +1,4 @@
+# dedup search — 13-utility-pair-get (utility/pair/get)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+same candidate as utility/tuple/get (get-T-cxx14-leak); 0 hits for the C++14 get<T> leak.
+conclusion: same candidate as the sibling page (see its issue-draft.md)

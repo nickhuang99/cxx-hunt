@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sum=321 first=1 d=3 back=3\n' md5=c5cda993927d
+clang cc=0 run=0 stdout='sum=321 first=1 d=3 back=3\n' md5=c5cda993927d
+ftlc  cc=0 run=0 stdout='sum=321 first=1 d=3 back=3\n' md5=c5cda993927d

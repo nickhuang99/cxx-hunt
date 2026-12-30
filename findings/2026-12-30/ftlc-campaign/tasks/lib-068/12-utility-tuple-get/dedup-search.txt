@@ -1,0 +1,4 @@
+# dedup search — 12-utility-tuple-get (utility/tuple/get)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+get<T> -> 200+ noisy hits (none about get by type); "get by type tuple" -> 4 (#1085/#1273/#1265/#701 none matches); tuple get type -> none. 0 hits for the C++14 get<T> leak.
+conclusion: NEW candidate

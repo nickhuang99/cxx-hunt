@@ -1,0 +1,20 @@
+01-io-basic-ofstream-swap2	std::swap(std::basic ofstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+02-io-basic-ofstream-operator=	std::basic ofstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 88270ac49f39（cc=0 run=0 stdout 逐字节一致）
+03-io-basic-ofstream-swap	std::basic ofstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）
+04-io-basic-ofstream-swap2	std::swap(std::basic ofstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+05-io-basic-ostringstream-swap	std::basic_ostringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 89f2ad003ec3（cc=0 run=0 stdout 逐字节一致）
+06-io-basic-ostringstream-swap2	std::swap(std::basic ostringstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6eeaf6235b9（cc=0 run=0 stdout 逐字节一致）
+07-io-basic-ostringstream-operator=	std::basic_ostringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 bd75656b84b5（cc=0 run=0 stdout 逐字节一致）
+08-io-basic-ostringstream-swap	std::basic_ostringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 89f2ad003ec3（cc=0 run=0 stdout 逐字节一致）
+09-io-basic-ostringstream-swap2	std::swap(std::basic ostringstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6eeaf6235b9（cc=0 run=0 stdout 逐字节一致）
+10-io-basic-istream-operator=	std::basic_istream::operator=	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（protected 成员只能经派生类对象访问，[class.protected]）、ftlc 接受(0 并运行 ok=1) → 与 #1516（嵌入式库类访问检查被跳过）关联但不同面：用户类同样复现 → 新候选 issue-draft.md
+11-io-basic-istream-swap	std::basic_istream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7139ae34001f（cc=0 run=0 stdout 逐字节一致）
+12-io-basic-istream-operator=	std::basic_istream::operator=	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（protected 成员只能经派生类对象访问，[class.protected]）、ftlc 接受(0 并运行 ok=1) → 与 #1516（嵌入式库类访问检查被跳过）关联但不同面：用户类同样复现 → 新候选 issue-draft.md
+13-io-basic-istream-swap	std::basic_istream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7139ae34001f（cc=0 run=0 stdout 逐字节一致）
+14-io-c-vfscanf	std::vscanf / std::vfscanf / std::vsscanf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9d33a33eef6b（cc=0 run=0 stdout 逐字节一致）
+15-io-c-vfwscanf	std::vwscanf / std::vfwscanf / std::vswscanf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 8086a1fafc38（cc=0 run=0 stdout 逐字节一致）
+16-io-c-vfprintf	std::vprintf / std::vfprintf / std::vsprintf / std::vsnprintf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a01bae2c144a（cc=0 run=0 stdout 逐字节一致）
+17-io-io-errc-make-error-code	std::make_error_code(std::io_errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 5dca11a2514a（cc=0 run=0 stdout 逐字节一致）
+18-io-io-errc-make-error-condition	std::make_error_condition(std::io_errc)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ca671ccc67b1（cc=0 run=0 stdout 逐字节一致）
+19-io-io-errc-is-error-code-enum	std::is_error_code_enum<std::io_errc>	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 de46d677f295（cc=0 run=0 stdout 逐字节一致）
+20-io-basic-stringstream-swap	std::basic stringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6eeaf6235b9（cc=0 run=0 stdout 逐字节一致）

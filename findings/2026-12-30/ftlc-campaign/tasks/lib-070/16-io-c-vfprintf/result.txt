@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r=7 buf=12-abcd\n' md5=a01bae2c144a
+clang cc=0 run=0 stdout='r=7 buf=12-abcd\n' md5=a01bae2c144a
+ftlc  cc=0 run=0 stdout='r=7 buf=12-abcd\n' md5=a01bae2c144a

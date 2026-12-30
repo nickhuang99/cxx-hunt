@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='first=%d cfirst=%d cval=%d same=%d\n' md5=3e93132553c5
+clang cc=0 run=0 stdout='first=%d cfirst=%d cval=%d same=%d\n' md5=3e93132553c5
+ftlc  cc=0 run=0 stdout='first=%d cfirst=%d cval=%d same=%d\n' md5=3e93132553c5

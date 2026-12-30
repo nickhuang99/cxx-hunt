@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='z=0 min_lt=1 max_gt=1\n' md5=835e425339d6
+clang cc=0 run=0 stdout='z=0 min_lt=1 max_gt=1\n' md5=835e425339d6
+ftlc  cc=0 run=0 stdout='z=0 min_lt=1 max_gt=1\n' md5=835e425339d6

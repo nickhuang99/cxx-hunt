@@ -1,0 +1,4 @@
+# dedup search — 10-io-basic-istream-operator= (io/basic istream/operator=)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+protected -> 9 hits, only #54 (alias template, unrelated) and #1516 (embedded-library access check skipped, related family, different face: here [class.protected] object-restriction on a base-typed glvalue, also reproduces with a user class). static_cast protected -> 0. protected member static_cast -> 0.
+conclusion: NEW candidate

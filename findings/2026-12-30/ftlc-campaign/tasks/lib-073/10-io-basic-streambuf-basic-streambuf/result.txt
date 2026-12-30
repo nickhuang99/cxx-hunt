@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='pptr=1 gptrnull=1\n' md5=b8c26fbcd5bc
+clang cc=0 run=0 stdout='pptr=1 gptrnull=1\n' md5=b8c26fbcd5bc
+ftlc  cc=0 run=0 stdout='pptr=1 gptrnull=1\n' md5=b8c26fbcd5bc

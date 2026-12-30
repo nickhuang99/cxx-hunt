@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='val=1 cat=iostream msg=iostream error\n' md5=5dca11a2514a
+clang cc=0 run=0 stdout='val=1 cat=iostream msg=iostream error\n' md5=5dca11a2514a
+ftlc  cc=0 run=0 stdout='val=1 cat=iostream msg=iostream error\n' md5=5dca11a2514a

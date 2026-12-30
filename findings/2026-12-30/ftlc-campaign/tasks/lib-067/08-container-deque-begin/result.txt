@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n=3 first=5 cfirst=5 same=1\n' md5=394b485438f7
+clang cc=0 run=0 stdout='n=3 first=5 cfirst=5 same=1\n' md5=394b485438f7
+ftlc  cc=0 run=0 stdout='n=3 first=5 cfirst=5 same=1\n' md5=394b485438f7

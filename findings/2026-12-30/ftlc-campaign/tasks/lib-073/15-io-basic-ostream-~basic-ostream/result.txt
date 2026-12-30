@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='before=x\n' md5=938bb0765d96
+clang cc=0 run=0 stdout='before=x\n' md5=938bb0765d96
+ftlc  cc=0 run=0 stdout='before=x\n' md5=938bb0765d96

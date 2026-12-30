@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=TIMEOUT stdout='' md5=-
+clang cc=0 run=TIMEOUT stdout='' md5=-
+ftlc  cc=0 run=-11 stdout='' md5=-

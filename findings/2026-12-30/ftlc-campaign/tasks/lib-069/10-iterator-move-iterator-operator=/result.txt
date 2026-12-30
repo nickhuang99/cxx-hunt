@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 idx=2\n' md5=c8050ed6449f
+clang cc=0 run=0 stdout='eq=1 idx=2\n' md5=c8050ed6449f
+ftlc  cc=0 run=0 stdout='eq=1 idx=2\n' md5=c8050ed6449f

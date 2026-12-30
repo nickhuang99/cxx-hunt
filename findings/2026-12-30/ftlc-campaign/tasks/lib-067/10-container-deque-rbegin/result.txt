@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=3 b=2 cr=3\n' md5=b125f8c810ba
+clang cc=0 run=0 stdout='a=3 b=2 cr=3\n' md5=b125f8c810ba
+ftlc  cc=0 run=0 stdout='a=3 b=2 cr=3\n' md5=b125f8c810ba

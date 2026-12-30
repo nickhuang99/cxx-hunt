@@ -1,0 +1,20 @@
+01-io-basic-stringstream-swap2	std::swap(std::basic stringstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6eeaf6235b9（cc=0 run=0 stdout 逐字节一致）
+02-io-basic-stringstream-operator=	std::basic_stringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ae6e37ceb12b（cc=0 run=0 stdout 逐字节一致）
+03-io-basic-stringstream-swap	std::basic stringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 a6eeaf6235b9（cc=0 run=0 stdout 逐字节一致）
+04-io-basic-istringstream-swap2	std::swap(std::basic istringstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0cdeb691d2a1（cc=0 run=0 stdout 逐字节一致）
+05-io-basic-istringstream-swap	std::basic istringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 928732a84512（cc=0 run=0 stdout 逐字节一致）
+06-io-basic-istringstream-swap2	std::swap(std::basic istringstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0cdeb691d2a1（cc=0 run=0 stdout 逐字节一致）
+07-io-basic-istringstream-operator=	std::basic_istringstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c395fddcc392（cc=0 run=0 stdout 逐字节一致）
+08-io-basic-istringstream-swap	std::basic istringstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 928732a84512（cc=0 run=0 stdout 逐字节一致）
+09-io-fpos	std::fpos	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 2adaca5c306b（cc=0 run=0 stdout 逐字节一致）
+10-io-basic-fstream-operator=	std::basic_fstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）
+11-io-basic-fstream-swap	std::basic fstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）
+12-io-basic-fstream-swap2	std::swap(std::basic fstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+13-io-basic-fstream-operator=	std::basic_fstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）
+14-io-basic-fstream-swap	std::basic fstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）
+15-io-basic-fstream-swap2	std::swap(std::basic fstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+16-io-basic-iostream-operator=	std::basic_iostream::operator=	C++11 (N3337)	1	1	0	false	DIFF	case 直接 DIFF：gcc/clang 拒（protected 成员经 base-typed 对象访问，[class.protected]）、ftlc 接受(0 并运行 ok=1) → 同 istream/operator= 候选（同一 [class.protected] 缺陷面），见其 issue-draft.md
+17-io-basic-iostream-swap	std::basic_iostream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7139ae34001f（cc=0 run=0 stdout 逐字节一致）
+18-io-basic-stringbuf-operator=	std::basic_stringbuf::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ab3e4fdef06d（cc=0 run=0 stdout 逐字节一致）
+19-io-basic-stringbuf-swap	std::basic_stringbuf::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 eff5bc1ef8ec（cc=0 run=0 stdout 逐字节一致）
+20-io-basic-stringbuf-swap2	std::swap(std::basic_stringbuf)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 eb74088c0ac5（cc=0 run=0 stdout 逐字节一致）

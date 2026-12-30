@@ -1,0 +1,4 @@
+# dedup search — 04-thread-scoped-lock (thread/scoped lock)
+# method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+scoped_lock -> 1 hit (#1545 C++23 overloaded address-of, unrelated); scoped_lock C++11 -> 0; 0 hits for the C++11 leak.
+conclusion: same candidate as the sibling page (see its issue-draft.md)

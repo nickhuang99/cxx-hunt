@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='e=0 edom=33 erange=34 perm_nonzero=1\n' md5=c479f45c1197
+clang cc=0 run=0 stdout='e=0 edom=33 erange=34 perm_nonzero=1\n' md5=c479f45c1197
+ftlc  cc=0 run=0 stdout='e=0 edom=33 erange=34 perm_nonzero=1\n' md5=c479f45c1197

@@ -1,0 +1,13 @@
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/96ed55a0e5.cpp:5:10: error: 'scoped_lock' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/src/96ed55a0e5.cpp:5:10: error: no member named 'scoped_lock' in namespace 'std'
+ftlc  cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/7811d8b660.cpp:6:10: error: 'scoped_lock' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /tmp/w6/rep/7811d8b660.cpp:6:10: error: no member named 'scoped_lock' in namespace 'std'
+ftlc  cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec

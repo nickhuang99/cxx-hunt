@@ -1,0 +1,20 @@
+01-io-basic-stringbuf-operator=	std::basic_stringbuf::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ab3e4fdef06d（cc=0 run=0 stdout 逐字节一致）
+02-io-basic-stringbuf-swap	std::basic_stringbuf::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 eff5bc1ef8ec（cc=0 run=0 stdout 逐字节一致）
+03-io-basic-stringbuf-swap2	std::swap(std::basic_stringbuf)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 eb74088c0ac5（cc=0 run=0 stdout 逐字节一致）
+04-io-basic-ios-move	std::basic_ios::move	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0337e00744db（cc=0 run=0 stdout 逐字节一致）
+05-io-basic-ios-swap	std::basic_ios::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 96bb1fd94401（cc=0 run=0 stdout 逐字节一致）
+06-io-basic-ios-set-rdbuf	std::basic_ios::set_rdbuf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 03b53a8d5803（cc=0 run=0 stdout 逐字节一致）
+07-io-basic-ios-move	std::basic_ios::move	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 0337e00744db（cc=0 run=0 stdout 逐字节一致）
+08-io-basic-ios-swap	std::basic_ios::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 96bb1fd94401（cc=0 run=0 stdout 逐字节一致）
+09-io-basic-ifstream-operator=	std::basic ifstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6b1b4c2292ab（cc=0 run=0 stdout 逐字节一致）
+10-io-basic-ifstream-swap	std::basic ifstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）
+11-io-basic-ifstream-swap2	std::swap(std::basic ifstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+12-io-basic-ifstream-operator=	std::basic ifstream::operator=	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 6b1b4c2292ab（cc=0 run=0 stdout 逐字节一致）
+13-io-basic-ifstream-swap	std::basic ifstream::swap	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）
+14-io-basic-ifstream-swap2	std::swap(std::basic ifstream)	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）
+15-io-basic-stringbuf-basic-stringbuf	std::basic_stringbuf::basic_stringbuf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 28f621d97c3b（cc=0 run=0 stdout 逐字节一致）
+16-io-basic-stringbuf-seekpos	std::basic_stringbuf::seekpos	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 580f476335a0（cc=0 run=0 stdout 逐字节一致）
+17-string-wide-wcstoul	std::wcstoul / std::wcstoull	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 f09b08abc189（cc=0 run=0 stdout 逐字节一致）
+18-string-byte-strtoul	std::strtoul / std::strtoull	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 7e51a6c83160（cc=0 run=0 stdout 逐字节一致）
+19-io-c-fwscanf	std::wscanf / std::fwscanf / std::swscanf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 56a59c9f68a5（cc=0 run=0 stdout 逐字节一致）
+20-io-c-fscanf	std::scanf / std::fscanf / std::sscanf	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 de5e79323f77（cc=0 run=0 stdout 逐字节一致）

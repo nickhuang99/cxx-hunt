@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=63 rest= tail range=1 b=18446744073709551615\n' md5=7e51a6c83160
+clang cc=0 run=0 stdout='a=63 rest= tail range=1 b=18446744073709551615\n' md5=7e51a6c83160
+ftlc  cc=0 run=0 stdout='a=63 rest= tail range=1 b=18446744073709551615\n' md5=7e51a6c83160

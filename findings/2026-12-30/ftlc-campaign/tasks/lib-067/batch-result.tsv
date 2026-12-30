@@ -1,0 +1,20 @@
+01-container-map-emplace-hint	std::map::emplace_hint	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d44154f41cb1（cc=0 run=0 stdout 逐字节一致）
+02-container-map-begin	std::map::begin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 3e93132553c5（cc=0 run=0 stdout 逐字节一致）
+03-container-map-end	std::map::end	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 60a8654cf53f（cc=0 run=0 stdout 逐字节一致）
+04-container-map-rbegin	std::map::rbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9ecdfc23ba20（cc=0 run=0 stdout 逐字节一致）
+05-container-map-rend	std::map::rend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ca08f65bd5e1（cc=0 run=0 stdout 逐字节一致）
+06-container-map-emplace	std::map::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 01a0d33161f5（cc=0 run=0 stdout 逐字节一致）
+07-container-map-emplace-hint	std::map::emplace_hint	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 d44154f41cb1（cc=0 run=0 stdout 逐字节一致）
+08-container-deque-begin	std::deque::begin / cbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 394b485438f7（cc=0 run=0 stdout 逐字节一致）
+09-container-deque-end	std::deque::end / cend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cb23771dac3b（cc=0 run=0 stdout 逐字节一致）
+10-container-deque-rbegin	std::deque::rbegin / crbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b125f8c810ba（cc=0 run=0 stdout 逐字节一致）
+11-container-deque-rend	std::deque::rend / crend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c52eb93cf4ea（cc=0 run=0 stdout 逐字节一致）
+12-container-deque-emplace-front	std::deque::emplace_front	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 33daf1f4698a（cc=0 run=0 stdout 逐字节一致）
+13-container-deque-emplace-back	std::deque::emplace_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ee2d7f49999c（cc=0 run=0 stdout 逐字节一致）
+14-container-deque-begin	std::deque::begin / cbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 394b485438f7（cc=0 run=0 stdout 逐字节一致）
+15-container-deque-end	std::deque::end / cend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 cb23771dac3b（cc=0 run=0 stdout 逐字节一致）
+16-container-deque-rbegin	std::deque::rbegin / crbegin	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 b125f8c810ba（cc=0 run=0 stdout 逐字节一致）
+17-container-deque-rend	std::deque::rend / crend	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 c52eb93cf4ea（cc=0 run=0 stdout 逐字节一致）
+18-container-deque-emplace	std::deque::emplace	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 9d4399f6996d（cc=0 run=0 stdout 逐字节一致）
+19-container-deque-emplace-back	std::deque::emplace_back	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 ee2d7f49999c（cc=0 run=0 stdout 逐字节一致）
+20-container-deque-emplace-front	std::deque::emplace_front	C++11 (N3337)	0	0	0	true	支持	case 三方一致 md5 33daf1f4698a（cc=0 run=0 stdout 逐字节一致）
