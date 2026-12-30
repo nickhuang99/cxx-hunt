@@ -40,3 +40,29 @@
 - **我们之前「只做到 stage1」不是做错，是做少了**：缺 rtmemo 预编译缓存 + stage2 重编（+30.3MB vs 28.9MB 的 ~1.4MB 差），补上后 stage2 **sha 与官方完全一致**（两条 seed 路径都一致）。
 - **官方第一推动**：docs/build.md 写「GCC 14 or later」（有现成 ftlc 就用上一版当 seed）；实测本机 **g++ 14.4.0 在 unity.cpp 上 ICE**，**g++ 16.2.0 成功**。官方实际用哪个 GCC 小版本做 stage0 未在仓库写明（checksums 只给产物），**从结果看 seed 不影响 stage2 sha**。
 - 官方无 reproducible 声明，但我们实测 stage2 逐字节可复现（stage2==stage3，两条 seed 同 sha）。
+
+## 四、版本表：官方 Release 当 seed 重走（2026-12-31 04:0x–04:3x，bootstrap-ftlc.sh 全自动）
+
+| 版本 | seed | stage2 sha256（复出） | 官方 checksums.txt | 结果 | cmp stage2/stage3 | 耗时 |
+|---|---|---|---|---|---|---|
+| 0.5.8 | 0.5.7 stage1（本地） | `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13` | 7a42053f…09efe13 | **OK** | identical | 49s |
+| 0.5.8 | g++ 16.2 stage0 | 同 7a42053f… | 同上 | **OK** | identical | ~8m |
+| 0.5.7 | 官方 0.5.6（download:0.5.6 → 校验 91c97fe1…） | `b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793` | b8077dbd…0de793 | **OK** | identical | 84s |
+| 0.5.6 | 官方 0.5.5（download:0.5.5 → 校验 2d10f303…） | `91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004` | 91c97fe1…b2004 | **OK** | identical | 59s |
+| 0.5.5 | g++ 16.2 stage0（无上一版） | 见下 | 2d10f303…e6ab7 | 见下 | 见下 | 见下 |
+
+官方 x64-linux sha 表（从各版本 checksums.txt 取，2026-12-31 实测）：
+0.5.5 `2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7`（29,341,088B）、
+0.5.6 `91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004`（29,448,416B）、
+0.5.7 `b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793`（30,171,648B）、
+0.5.8 `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13`（30,288,192B）。
+
+## 五、全自动脚本 `tools/bootstrap-ftlc.sh`（milestone）
+
+- 调用：`tools/bootstrap-ftlc.sh --version 0.5.8 --seed auto|download:0.5.7|/path/to/ftlc|gxx [--out DIR] [--work DIR] [--json FILE] [--check]`
+- 无手工步骤：source（git archive tag，本地镜像 `/home/nick/work/ftlc-upstream`；没有则 GitHub tarball）→ seed 解析（auto/download/路径/gxx；download 会下官方 x64-linux 并**校验 checksums**）→ mkembed/mkimage → stage1 → rtmemo（train/*.c|*.cpp -O0/-O3）→ `mkembed --rtmemo` → `memo=-DFTLC_RTMEMO_IMAGE=sha(rtmemo.inc)` → stage2 → stage3 → `cmp` → `--check` 比官方 sha（内置 4 版本表，缺则拉 checksums.txt）。
+- gxx 支线：自动探 g++ 版本，**< 15 就跳过**并写明原因（实测 g++14.4.0 在 0.5.8 unity.cpp ICE，sema_library.cpp:4285）；>=15 用它造 stage0 再走 stage1。
+- 输出：`<out>/result.json`（version, seed{kid,path}, steps[] 每步 sha256/size/note, stage2_sha256, official_x64_sha256, check OK|DIFF, diagnosis, cmp_stage2_stage3, elapsed_seconds）、`steps.tsv`、`ftlc-<ver>-stage2`、`ftlc-<ver>-stage1`。
+- **实测跑通**：`tools/bootstrap-ftlc.sh --version 0.5.8 --seed /mnt/sda2/clangdev/ftlc-0.5.7/ftlc-0.5.7-stage1 --out /tmp/t1204/boottest --check`
+  → `[bootstrap] version=0.5.8 seed=binary stage2_sha=7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13 check=OK cmp=identical elapsed=49s`，rc=0。
+- 另实测 `--seed download:0.5.6`（0.5.7 版本）与 `--seed download:0.5.5`（0.5.6）自动下载+校验+复出官方 sha（见版本表）。

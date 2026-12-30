@@ -1,0 +1,101 @@
+source	bug	title	std	rc_ftlc	rc_gcc	rc_clang	verdict	testcase
+gcc-frontend	129533	[16 Regression] Constant evaluator bypasses the destruction of a while loop condition variable when the loop is exited by return	c++11	0	1	1	ACCEPTS-INVALID	gcc-129533.cpp
+gcc-frontend	129519	[14/15/16/17 Regression] wrong code for temporary aggregates when a constexpr constructor in a default member initializer modifies a sibling					NODATA	
+gcc-frontend	128889	GCC rejects valid program with deleted conversion operator bool	c++17	1	1	1	SAME-FAIL	gcc-128889.cpp
+gcc-frontend	127282	[[assume]]: a nested assumption's side effects are not rolled back during constant evaluation	c++11	0	1	0	ACCEPTS-DIFF	gcc-127282.cpp
+gcc-frontend	127218	[14/15/16 Regression] constexpr memchr/strchr/strrchr/strstr count a nonzero offset in the first argument twice	c++17	1	1	1	SAME-FAIL	gcc-127218.cpp
+gcc-frontend	125725	[contracts] attribute with a postcondition result binding is rejected	c++17	1	1	1	SAME-FAIL	gcc-125725.cpp
+gcc-frontend	125587	"[contracts] ""contract condition is not constant"" when post being used"	c++17	1	1	1	SAME-FAIL	gcc-125587.cpp
+gcc-frontend	125574	[contracts] ICE when calling post twice in function returning struct	c++17	1	1	1	SAME-FAIL	gcc-125574.cpp
+gcc-frontend	125459	"[contracts] ""contract condition is not constant"" in constexpr function"	c++17	1	1	1	SAME-FAIL	gcc-125459.cpp
+gcc-frontend	125426	lambda with try block treated as constexpr in C++17					NOCODE	
+gcc-frontend	125188	Incorrect result of decltype(auto) on parenthesized class type template parameter	c++11	0	1	1	ACCEPTS-INVALID	gcc-125188.cpp
+gcc-frontend	125147	[14/15/16/17 Regression] Error when using  co_await with variable definition as the conditional expression of a for loop	c++11	0	1	1	ACCEPTS-INVALID	gcc-125147.cpp
+gcc-frontend	125011	ICE in tsubst at cp/pt.cc:17105 when using variable template in post contract of function template (-fcontracts)	c++11	0	1	1	ACCEPTS-INVALID	gcc-125011.cpp
+gcc-frontend	124490	"wrong ""use of before deduction"" with expansion statements"	c++17	1	1	1	SAME-FAIL	gcc-124490.cpp
+gcc-frontend	124487	mangling type pack index					NODATA	
+gcc-frontend	124486	[contracts] Missing restriction on defaulted and deleted functions					NOCODE	
+gcc-frontend	124338	Inconsistent const for capture in lambda in an sizeof	c++17	1	0	0	REJECTS-VALID	gcc-124338.cpp
+gcc-frontend	124245	[reflection] template_of with member alias templates					NODATA	
+gcc-frontend	123670	[14/15/16/17 Regression] ICE (Segmentation fault) in constraints_satisfied_p with lambda requires clause referencing captured local lambda s					NODATA	
+gcc-frontend	123644	capture of argument from a lambda in an unevaulated location in default argument for class function	c++11	0	1	1	ACCEPTS-INVALID	gcc-123644.cpp
+gcc-frontend	122389	Fold expression of a pack as a default template argument for a lambda rejected	c++11	0	1	0	ACCEPTS-DIFF	gcc-122389.cpp
+gcc-frontend	122163	[14 Regression] Lambda use of rvalue ref not considered an lvalue	c++17	1	1	1	SAME-FAIL	gcc-122163.cpp
+gcc-frontend	122144	[14/15/16/17 Regression] Pack expansion with a lambda as a pattern mistakenly leads to CE					NOCODE	
+gcc-frontend	121641	Rejects valid constexpr explicitly defaulted constructor which is never a constant expression (P2448R2)					NOCODE	
+gcc-frontend	121594	Expansion statement with constexpr for-range-declarator does not compile	c++17	1	1	1	SAME-FAIL	gcc-121594.cpp
+gcc-frontend	121430	[CWG 2745] Dependent odr-use in generic lambdas	c++11	0	1	1	ACCEPTS-INVALID	gcc-121430.cpp
+gcc-frontend	121292	recursive lambda without error inside a template without instantiated	c++11	0	0	1	ACCEPTS-DIFF	gcc-121292.cpp
+gcc-frontend	120760	Deducing array bound with a small unsigned integral type silently overflows	c++17	1	1	1	SAME-FAIL	gcc-120760.cpp
+gcc-frontend	120366	[14/15/16/17 Regression] __PRETTY_FUNCTION__ is sometimes an array of unknown bound inside double template	c++17	1	1	1	SAME-FAIL	gcc-120366.cpp
+gcc-frontend	119304	invalid placement new inside constexpr accetped for C++26	c++17	1	1	1	SAME-FAIL	gcc-119304.cpp
+gcc-frontend	118859	[OpenMP] dispatch accepts non-pointer template argument with adjust_args	c++17	1	1	1	SAME-FAIL	gcc-118859.cpp
+gcc-frontend	118668	lambda explicit reference to anonymous union is allowed	c++17	1	1	1	SAME-FAIL	gcc-118668.cpp
+gcc-frontend	118667	lambda references to bit-fields via const structure binding is invalid	c++17	1	0	0	REJECTS-VALID	gcc-118667.cpp
+gcc-frontend	118324	Type deduction for class with deleted or private copy constructor failed in lambda parameter with generic lambda	c++17	1	1	1	SAME-FAIL	gcc-118324.cpp
+gcc-frontend	118134	std::bit_cast handling of bool and padding bits is inconsistent at compile time vs runtime	c++17	1	1	1	SAME-FAIL	gcc-118134.cpp
+gcc-frontend	117913	destroying delete operator should have implicit expection specification	c++17	1	1	1	SAME-FAIL	gcc-117913.cpp
+gcc-frontend	117900	Spurious call to copy constructor when list-initializing a const reference	c++11	0	1	0	ACCEPTS-DIFF	gcc-117900.cpp
+gcc-frontend	117436	[contracts] Using data member inside a lambda from a contract fails	c++17	1	1	1	SAME-FAIL	gcc-117436.cpp
+gcc-frontend	117269	Lambda with capture is accepted as NTTP	c++11	0	1	1	ACCEPTS-INVALID	gcc-117269.cpp
+gcc-frontend	116310	default equality operator== const selects not-const conversion operator	c++11	0	1	1	ACCEPTS-INVALID	gcc-116310.cpp
+gcc-frontend	116020	Incorrect treatment of (this void) parameter					NOCODE	
+gcc-frontend	115052	rejected lambda while capturing a constexpr array					NOCODE	
+gcc-frontend	114395	[c++20+] std::is_constructible_v result of const reference incorrect	c++17	0	0	0	SAME	gcc-114395.cpp
+gcc-frontend	114167	Capturing a auto..., then unpacking it in a lambda taking Ts..., confuses GCC	c++17	1	1	1	SAME-FAIL	gcc-114167.cpp
+gcc-frontend	114163	Calling member function of an incomplete type compiles in gcc and does not compile in clang and msvc	c++11	0	1	1	ACCEPTS-INVALID	gcc-114163.cpp
+gcc-frontend	113791	Incorrect handling of lvalue to rvalue conversion in ternary operator	c++17	1	1	1	SAME-FAIL	gcc-113791.cpp
+gcc-frontend	113563	Rejects capture of `this` in C++23 `this auto` lambda	c++17	1	1	1	SAME-FAIL	gcc-113563.cpp
+gcc-frontend	113272	Wrong specialization of class template selected	c++11	0	1	1	ACCEPTS-INVALID	gcc-113272.cpp
+gcc-frontend	112926	issues with nested lambdas and decltype of uncaptured local variable	c++17	1	1	1	SAME-FAIL	gcc-112926.cpp
+gcc-frontend	112867	[14/15/16/17 Regression] extern function declaration inside a generic (templated) lambda inside a template function goes wrong	c++17	1	1	1	SAME-FAIL	gcc-112867.cpp
+gcc-frontend	112354	mismatched types 'B<T>' and 'B<int>&' for generic lambda noexcept-specifier referencing enclosing function parameter	c++17	1	1	1	SAME-FAIL	gcc-112354.cpp
+gcc-frontend	111008	'>' in a lambda as a template argument causes a syntax error	c++17	1	1	1	SAME-FAIL	gcc-111008.cpp
+gcc-frontend	110661	Weird handing for deleting a void* pointer	c++20	0	0	0	SAME	gcc-110661.cpp
+gcc-frontend	110562	GCC does not report the error about lambda contains unexpanded parameter pack					NOCODE	
+gcc-frontend	110486	gcc rejects constant expression with consteval lambda					NOCODE	
+gcc-frontend	110211	Local lambda treated as non-local	c++17	1	1	1	SAME-FAIL	gcc-110211.cpp
+gcc-frontend	109870	Miscomputation of return type of unevaluated lambda in type alias in template context					NOCODE	
+gcc-frontend	109824	aligned attribute lost when using it on a typedef of a struct if there was not an usage of the struct beforehand	c++11	0	1	0	ACCEPTS-DIFF	gcc-109824.cpp
+gcc-frontend	109781	"[14/15/16/17 Regression] erroneous error ""lambda-expression in template parameter type"" for tparam lambda returning a lambda"	c++17	1	1	1	SAME-FAIL	gcc-109781.cpp
+gcc-frontend	109692	[14/15/16/17 Regression] ICE on concept as default template parameter to iife lambda in fold expression in static member template function s	c++11	0	1	1	ACCEPTS-INVALID	gcc-109692.cpp
+gcc-frontend	108759	"""mandatory copy elision"" not implemented during constant evaluation redux"					NODATA	
+gcc-frontend	108324	Temporary not bound to reference in default member initializer destroyed early from parenthesized expression-list initialization of aggregat					NOCODE	
+gcc-frontend	107875	Deduction for class template specialization types seems to be broken with init-declarator-list with lambda as default template argument					NOCODE	
+gcc-frontend	107437	nested generic lambdas fail requiring unneded captures	c++17	1	1	1	SAME-FAIL	gcc-107437.cpp
+gcc-frontend	107430	[meta-bug] lambda in decltype					NOCODE	
+gcc-frontend	106552	GCC accepts invalid redefinition of captured variable inside lambda	c++17	1	1	1	SAME-FAIL	gcc-106552.cpp
+gcc-frontend	106211	Rejects valid with function template with non-deduced parameters from deduced parameters of another function template	c++17	1	1	1	SAME-FAIL	gcc-106211.cpp
+gcc-frontend	105788	ICE: trying to capture 'args#0' in instantiation of generic lambda	c++17	1	1	1	SAME-FAIL	gcc-105788.cpp
+gcc-frontend	105290	"""Purely syntactic"" disambiguation but GCC applies semantic rules for constant expressions"					NOCODE	
+gcc-frontend	104995	[14/15/16/17 Regression] access checking for function pointer template parameters takes place at call site inside a templated (generic) lamb	c++11	0	1	1	ACCEPTS-INVALID	gcc-104995.cpp
+gcc-frontend	104358	"signature of template function with template lambda(converted to function pointer) mistakenly regards it as type of ""int"""					NOCODE	
+gcc-frontend	104111	[DR2589] Concept evaluation depends on context where it was first checked	c++17	1	1	1	SAME-FAIL	gcc-104111.cpp
+gcc-frontend	103913	Several variables declared in one declarator have distinct types	c++17	1	1	1	SAME-FAIL	gcc-103913.cpp
+gcc-frontend	103901	A lambda with a new type in its body cannot be defined inside template parameter list	c++11	0	1	1	ACCEPTS-INVALID	gcc-103901.cpp
+gcc-frontend	103876	Parameter pack not expanded in lambda within static_assert in a fold-expression of a lambda	c++17	1	1	1	SAME-FAIL	gcc-103876.cpp
+gcc-frontend	102791	Friend declaration of lambda function is ignored	c++11	0	1	1	ACCEPTS-INVALID	gcc-102791.cpp
+gcc-frontend	102728	requires statement fails to recognize lambda in unevaluated context					NOCODE	
+gcc-frontend	102721	out-of-line member function definition fails to allow lambda in unevaluated-context of  new feature in c++20					NOCODE	
+gcc-frontend	102272	rejects-valid: VLA captured in generic lambda	c++11	0	1	1	ACCEPTS-INVALID	gcc-102272.cpp
+gcc-frontend	102251	Valid code is rejected in Conditional operator with unique conversion	c++11	0	1	1	ACCEPTS-INVALID	gcc-102251.cpp
+gcc-frontend	102170	False accept of class member access using qualified-id in case of ambiguity	c++11	0	1	1	ACCEPTS-INVALID	gcc-102170.cpp
+gcc-frontend	102158	[C++20] Specialized non-type template argument violates [temp.spec.partial#general-9] but accepted by GCC					NOCODE	
+gcc-frontend	102157	floating-integral conversions is not permitted in the user-defined conversion sequence in converted constant expression	c++17	1	1	1	SAME-FAIL	gcc-102157.cpp
+gcc-frontend	102063	Default arguments should not be a SFINAE context	c++17	1	1	1	SAME-FAIL	gcc-102063.cpp
+gcc-frontend	102053	Invalid syntax of destructor call .~auto is accepted	c++11	0	0	1	ACCEPTS-DIFF	gcc-102053.cpp
+gcc-frontend	102000	Defaulted consteval default constructor that performs no initialization is not rejected	c++11	0	1	1	ACCEPTS-INVALID	gcc-102000.cpp
+gcc-frontend	101911	Type cannot be defined inside of the lambda in unevaluated context					NOCODE	
+gcc-frontend	101872	static_cast succeeds in CRTP with incorrect type	c++17	1	1	1	SAME-FAIL	gcc-101872.cpp
+gcc-frontend	101828	The invocation of a virtual function for an object that is not usable in constant expression is accepted by GCC	c++17	1	1	1	SAME-FAIL	gcc-101828.cpp
+gcc-frontend	101759	#pragma omp declare simd/variant or oacc routine parsing bug	c++17	1	1	1	SAME-FAIL	gcc-101759.cpp
+gcc-frontend	101620	gcc incorrectly makes concept checking in incomplete-class context	c++11	0	1	1	ACCEPTS-INVALID	gcc-101620.cpp
+gcc-frontend	101567	Gcc incorrectly allows co_await operator inside catch-block					NOCODE	
+gcc-frontend	101288	Invalid instantiated redeclaration considered valid by gcc					NOCODE	
+gcc-frontend	101138	Ambiguous code (with operator==) compiled without error	c++11	0	1	1	ACCEPTS-INVALID	gcc-101138.cpp
+gcc-frontend	100895	gcc accepts invalid template argument in partial template specialization					NOCODE	
+gcc-frontend	100822	new expression for an array of function pointers gets parsed as lambda incorrectly	c++17	1	1	1	SAME-FAIL	gcc-100822.cpp
+gcc-frontend	100779	Partial specialization with non-deducible template parameters accepted	c++17	1	1	1	SAME-FAIL	gcc-100779.cpp
+gcc-frontend	100710	static_cast to derived* of base* pointing to non-static data member of base type not rejected in constant expression	c++17	1	1	1	SAME-FAIL	gcc-100710.cpp
+gcc-frontend	100708	dynamic_cast can convert xvalue to lvalue					NOCODE	
+gcc-frontend	100640	GCC permits explicit instantiation of a constructor template with an explicit template argument list					NOCODE	

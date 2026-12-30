@@ -1,0 +1,2 @@
+
+In the above program, since we've used `y = x`, this means the non-static data member will be named `y` and is considered to be in the declarative region of the lambda expression's compound statement which in turn means that the statement int y = 10; should produced redefinition error because we're defining a variable named `y` for the second time in the same region.

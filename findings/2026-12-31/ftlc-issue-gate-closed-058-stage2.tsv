@@ -1,0 +1,528 @@
+issue	state	category	title	std	compile_rc	run_rc	out	err	gcc_rc	out_same
+1	closed	single-file	FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda	std=/20	0	7		/tmp/t1204/suite/ftlc-issue-suite/cases/1/case0.cpp:2:9: warning: unused variable 'a' [-Wunused-variable]   2 │     int a, b, c;     │         ^  /tmp/t1204/suite/ftlc-issue-suite/cases/1/case0.cpp:2:12: warning: unused variable 'b' [-Wunused-variable]   2 │     int a, b, c;     │            ^  /tmp/t1204/suite/ftlc-issue-suite/cases/1/case0.cpp:2:15: warning: unused variable 'c' [-Wunused-variabl		
+2	closed	multi-block	FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers	std=/17	1			ftlc: error: no definition of 'main'  1 error 		
+4	closed	no-code	a64-macos: no prebuilt 0.4.22 binary and stage0 source build fails on macOS		NOCODE					
+5	closed	single-file	FTLC 0.4.22 fails to resolve function-local enum class in lambda default argument	std=/23	0	0				
+6	closed	single-file	FTLC 0.4.22 rejects ternary operator between std::filesystem::path and std::string_view	std=/23	0	0				
+7	closed	single-file	a64-macos: missing in6addr_loopback in <netinet/in.h>		0	0				
+8	closed	multi-block	Wrong code: an unrelated header in an earlier translation unit changes a function template’s type lookup	std=/17,std=/23	2			ftlc: error: '-std=c++17,c++23': unknown language standard (for example c17, c23, c++20, c++23) 		
+9	closed	single-file	Overload resolution: braced aggregate argument incorrectly ambiguous after a class member	std=/17,std=/23	2			ftlc: error: '-std=c++17,c++23': unknown language standard (for example c17, c23, c++20, c++23) 		
+10	closed	single-file	FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/10/case0.cpp:1:2: error: 'Eigen/Core' file not found   1 │ #include <Eigen/Core>     │  ^^^^^^^  1 error 		
+11	closed	single-file	FTLC 0.4.22 reads stale values through directly dereferenced union arrays at -O3		0	0	0x00400000|			
+12	closed	single-file	std::visit leaks std::vector and std::string temporaries and skips element destructors		0	0				
+13	closed	single-file	Compiler crashes on explicit specialization of constrained overloads		1			ftlc: error: no definition of 'main'  1 error 		
+14	closed	single-file	Parser rejects alignas(8) after a union member declarator		1			ftlc: error: no definition of 'main'  1 error 		
+15	closed	single-file	Range-based for rejects a reference to a pointer to a nested type		1			ftlc: error: no definition of 'main'  1 error 		
+16	closed	single-file	C++17 treats a UTF-8 literal as char8_t instead of char	std=/17	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/16/case0.cpp:2:24: error: cannot convert 'u8' from 'const char8_t[4]' to 'const char*' in the initialization of 'text'   2 │     const char* text = u8""式"";     │                        ^^ a 'const char8_t[4]'  1 error "		
+17	closed	single-file	Overload resolution is ambiguous after conversion to a mutable pointer	std=/20	0	0				
+18	closed	single-file	spdlog async_logger delegating constructor is diagnosed as a missing field	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/18/case0.cpp:1:2: error: 'spdlog/async_logger.h' file not found   1 │ #include <spdlog/async_logger.h>     │  ^^^^^^^  1 error 		
+19	closed	single-file	range-v3 iota view rejected as an incomplete base class	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/19/case0.cpp:1:2: error: 'range/v3/view/iota.hpp' file not found   1 │ #include <range/v3/view/iota.hpp>     │  ^^^^^^^  1 error 		
+20	closed	single-file	toml++ parser cannot resolve node::ref_cast<table>	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/20/case0.cpp:1:2: error: 'toml++/toml.hpp' file not found   1 │ #include <toml++/toml.hpp>     │  ^^^^^^^  1 error 		
+21	closed	multi-block	Internal compiler error compiling Boost.JSON in header-only mode	std=/20,std=/23	2			ftlc: error: '-std=c++20,c++23': unknown language standard (for example c17, c23, c++20, c++23) 		
+22	closed	single-file	Boost.Beast buffers_cat_view constructor loses its parameter pack	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/22/case0.cpp:1:2: error: 'boost/beast/http.hpp' file not found   1 │ #include <boost/beast/http.hpp>     │  ^^^^^^^  1 error 		
+23	closed	single-file	Boost.Multiprecision cpp_int cannot be initialized from an int	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/23/case0.cpp:1:2: error: 'boost/multiprecision/cpp_int.hpp' file not found   1 │ #include <boost/multiprecision/cpp_int.hpp>     │  ^^^^^^^  1 error 		
+24	closed	single-file	Boost.Hana fails to resolve ext::std::integer_sequence_tag	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/24/case0.cpp:1:2: error: 'boost/hana.hpp' file not found   1 │ #include <boost/hana.hpp>     │  ^^^^^^^  1 error 		
+25	closed	single-file	Boost.Xpressive fails to find umaskex_t during cpp_regex_traits instantiation	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/25/case0.cpp:1:2: error: 'boost/xpressive/xpressive.hpp' file not found   1 │ #include <boost/xpressive/xpressive.hpp>     │  ^^^^^^^  1 error 		
+26	closed	multi-block	Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T`	std=/23	0	0	1|			
+27	closed	single-file	`std::function` is not accepted as a template template argument	std=/23	0	0				
+28	closed	multi-block	Member template specialization named through an object is rejected unless it is called	std=/23	0	0				
+29	closed	multi-block	`std::span<const T* const>` cannot be constructed from a range of `T*`	std=/23	0	0				
+30	closed	single-file	`-fPIC` is accepted but `__PIC__` and `__pic__` are not defined		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/30/case0.cpp:3:2: error: #error ""-fPIC given, but __PIC__ is not defined""   3 │ #error ""-fPIC given, but __PIC__ is not defined""     │  ^^^^^  1 error "		
+32	closed	multi-block	0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind g		0	0				
+33	closed	single-file	"Wrong code: after a global `using my::format;`, `format(""..."")` calls `std::format`"		0	1				
+34	closed	single-file	Standard names are accepted without any #include, and -Winclude misses uint32_t		0	0				
+35	closed	single-file	C: enum tag conflicts with a typedef of the same spelling	std=/c17	2			ftlc: error: '-std=c++c17': unknown language standard (for example c17, c23, c++20, c++23) 		
+36	closed	single-file	C++: elaborated class-template specialization rejected in a template argument	std=/20	0	0				
+37	closed	multi-block	C++: duplicate using-directive becomes invisible in a later translation unit	std=/20	1			ftlc: error: no definition of 'main'  1 error 		
+39	closed	single-file	Preprocessor: `__has_builtin(__builtin_isnanf)` and `__has_builtin(__builtin_isnormalf)` return 1 but builtins are undeclared (breaks SIMDe / Box2D 3.0.0)	std=/c23	0	0				
+40	closed	single-file	C parser: union/struct member with leading `__attribute__((__aligned__(8)))` and trailing `__attribute__((__vector_size__(8)))` fails to parse (breaks SIMDe / B	std=/c23	0	0				
+41	closed	single-file	C++ multi-TU: Linking amalgamated `simdjson.cpp` + `simdjson.h` treats identical types as distinct (`invalid conversion from 'simdjson::error_code' to 'simdjson	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/41/case0.cpp:1:2: error: 'simdjson.h' file not found   1 │ #include ""simdjson.h""     │  ^^^^^^^  1 error "		
+42	closed	single-file	Linux headers & x86 intrinsics: Missing `PR_SET_PTRACER`, `SYS_getcpu`, `EX_IOERR`, `_SC_GETPW_R_SIZE_MAX`, and legacy MMX shift intrinsics (`_mm_sll_pi16` etc.	std=/23,std=/c23	2			ftlc: error: '-std=c++23,c++c23': unknown language standard (for example c17, c23, c++20, c++23) 		
+46	closed	multi-block	`Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class	std=/23	0	0				
+47	closed	single-file	`sizeof(array)` in a class template's `static_assert` is wrong when the member is named `array`, `vector` or `string`	std=/23	0	0				
+49	closed	single-file	A statement starting with `decltype(x)::template f<...>()` is a parse error	std=/23	0	0				
+50	closed	single-file	Trailing return type of a function defined as `N::f` is not looked up in namespace `N`	std=/23	0	0				
+51	closed	multi-block	x64-linux: `dup3`, `waitid`, `sendfile`, `renameat`, the `*64` file functions and other names are missing from the system headers		0	0				
+52	closed	multi-block	A friend function defined in a class is visible to ordinary lookup and hides functions in outer namespaces	std=/23	0	0				
+53	closed	single-file	A nested class of a class template is instantiated together with the enclosing class	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/53/case0.cpp:2:55: error: static assertion failed   2 │ template<class T> struct F { struct I { static_assert(sizeof(T) != 1); }; };     │                                                       ^^^^^^^^^^^^^^ false     note: in instantiation of 'F<char>'   3 │ F<char> f;     │         - required from here  1 error 		
+55	closed	single-file	`>>` is not split after `typename N::X<..., bool` in a template parameter list	std=/23	0	0				
+56	closed	single-file	Structs of several `__m256` are copied 8 bytes at a time, producing code about 7x slower than GCC		0	0				
+57	closed	multi-block	Wrong code: a template parameter with the same name as a member of the class is ignored in favour of the member	std=/23	0	0				
+59	closed	no-code	Install script fails on macOS: `chmod: --: No such file or directory`		NOCODE					
+61	closed	single-file	Wrong code: calling a static member function through its address does nothing if a non-static member has the same name		0	0				
+62	closed	single-file	Wrong code: a call through a function pointer stored as `void *` in a union does nothing		0	0				
+63	closed	single-file	x64-linux: regcomp returns REG_ESUBREG (rc=6) on {min,max} quantifier > INT_MAX and diverges from glibc > 32767	std=/c11	2			ftlc: error: '-std=c++c11': unknown language standard (for example c17, c23, c++20, c++23) 		
+64	closed	single-file	x64-linux: missing POSIX RE_DUP_MAX macro in <limits.h>	std=/c11	2			ftlc: error: '-std=c++c11': unknown language standard (for example c17, c23, c++20, c++23) 		
+65	closed	single-file	x64-linux: <regex.h> accepts chained range [a-c-e] instead of REG_ERANGE and treats GNU \` / \' anchors as literals	std=/c11	2			ftlc: error: '-std=c++c11': unknown language standard (for example c17, c23, c++20, c++23) 		
+67	closed	no-code	-Wperf attributes uninlined loop calls past ~397 lines to the caller's header/forward declaration instead of the call site	std=/23	NOCODE					
+68	closed	single-file	--facts=<file> pairs internal stdlib header line numbers with the user's source filename		0	0	1 /tmp/gate-68/bin|			
+69	closed	single-file	Post-incrementing a filesystem path iterator copies all components on every step	std=/20	0	0	8 5294281 5974120 393216|32 4911212 5659298 393216|128 4748977 5567927 393216|512 4925809 6109142 393216|			
+70	closed	single-file	filesystem::is_empty reads the entire directory even when the first entry answers the question	std=/20	0	1				
+71	closed	multi-block	Byte mask selecting 32-bit pixels emits a scalar branch per pixel at -O3		0	0				
+73	closed	multi-block	Linking a source file with -Wall -Werror against a precompiled -c -w .o or .a re-emits suppressed warnings and fails the build		1			ftlc: error: no definition of 'main'  1 error 		
+74	closed	single-file	"-Wpadding prints false ""(no fix-it: the default initializer of '<field>' refers to other members)"" for file-scope constexpr constants"	std=/23	0	0				
+75	closed	multi-block	--diff-opt treats .o object files after a source file as runtime argv (even before --), causing undefined-symbol link failures		1			ftlc: error: no definition of 'main'  1 error 		
+76	closed	no-code	ftlc 0.4.23 (x64-linux) fails to compile magic_enum		NOCODE					
+77	closed	no-code	"arm64-linux: link fails ""cannot convert 'httplib::Error' to 'int'"" (llama.cpp, cpp-httplib), threshold-like: apppears when adding libggml-cpu.a"		NOCODE					
+78	closed	no-code	Add first-class Windows (x64) support		NOCODE					
+80	closed	multi-block	C++ lookup picks a library function over a nearer namespace template via `using namespace`	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/80/case0.cpp:10:29: error: cannot convert 'Device' to 'int'  10 │ int test() { return connect(Device{}, 1, 2); }     │                             ^^^^^^  1 error 		
+82	closed	multi-block	False -Wdiscarded-qualifiers in a C file when a C++ file in the same command includes the same header		1			ftlc: error: no definition of 'main'  1 error 		
+83	closed	multi-block	Named ELF sections from .section and __attribute__((section)) are not emitted		0	0				
+86	closed	single-file	A struct defined in a static data member's declaration is not found as a member type (`no type named 'T' in 'V'`)	std=/20	0	0	3|			
+87	closed	multi-block	Allocator aliases resolve differently depending on translation unit order		1			ftlc: error: no definition of 'main'  1 error 		
+89	closed	multi-block	Linking: `ambiguous partial specializations` when two files include a header with `void_t<decltype(a < b)>`		1			ftlc: error: no definition of 'main'  1 error 		
+93	closed	single-file	FTLC 0.4.24 does quadratic overload work for `std::vector<T>::iterator` even without reverse iteration	std=/20	0	0				
+94	closed	no-code	Support C++26/29 accepted features		NOCODE					
+95	closed	single-file	C++: nested class cannot find a class template inherited by its enclosing class	std=/23	0	0				
+97	closed	single-file	C++: conversion to Ref<V> fails with a defaulted parameter before V	std=/23	0	0				
+98	closed	single-file	C++17 compatibility request: reversed operator== candidates in GNU C++17 mode		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/98/case0.cpp:11:27: error: call to 'operator==' is ambiguous  11 │ bool test(V v) { return v == ""x""; }     │                           ^^     note: candidate 'operator==(const char *, const A &)': argument 2 'V' to 'const A&' is a user-defined conversion   9 │ bool operator==(const char *, const A &);     │      --------     note: candidate 'operator==(const"		
+100	closed	single-file	GNU C: sizeof rejects an array initialized with an empty initializer		0	0				
+101	closed	multi-block	x64-linux: missing ioctl macros and Linux input, hidraw and integer definitions		0	0				
+102	closed	multi-block	x64-linux: missing xattr declarations, scandir and RTLD_NEXT		0	0				
+103	closed	single-file	An injected base name loses to a namespace forward declaration	std=/23	0	0				
+104	closed	single-file	Out-of-line return type rejects an inherited enum with a same-named method	std=/23	0	0				
+105	closed	single-file	Template deduction sees an enum type before its closing brace	std=/23	0	0				
+106	closed	single-file	Defaulted parameters leave a fixed enum overload ambiguous with a deduced parameter	std=/23	0	0				
+107	closed	single-file	Static constexpr aggregate member rejects initialization of a base subobject	std=/23	0	0				
+108	closed	single-file	Built-in __bf16 three-way comparison becomes ambiguous with converting constructors	std=/23	0	0				
+109	closed	single-file	x64 immintrin.h lacks _mm_rcp14_pd with AVX-512F and VL enabled		1			ftlc: error: no definition of 'main'  1 error 		
+110	closed	multi-block	Linux sys/mman.h lacks PROT_GROWSDOWN and MADV_DONTFORK	std=/23	0	0				
+111	closed	single-file	Qualified friend declaration rejects explicit member template arguments	std=/23	0	0				
+112	closed	single-file	`abs` of a `std::chrono::duration` is rejected when `<cmath>` is also included		0	0				
+114	closed	single-file	`using std::ranges::all_of;` in a namespace: the qualified call `r::all_of(...)` is an undeclared identifier		1			/tmp/t1204/suite/ftlc-issue-suite/cases/114/case0.cpp:4:35: error: use of undeclared identifier 'all_of'   4 │ int main() { int a[1]{1}; return !r::all_of(a, [](int x) { return x > 0; }); }     │                                   ^  1 error 		
+115	closed	multi-block	Linking: `redefinition of 'V'` for a class with a `constexpr friend` function when its header is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+117	closed	single-file	Member function template is rejected when a namespace-scope alias template has the same name		0	0				
+118	closed	multi-block	Linking C and C++ files: `vector_size` in the C file fails with `'__ftl_gvec' does not name a type`		1			ftlc: error: no definition of 'main'  1 error 		
+119	closed	multi-block	Linking: `using q::operator==;` in a header makes its other `operator==` ambiguous when it is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+120	closed	multi-block	Linking: a `static` operator in a header gives `multiple definition` when the header is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+121	closed	single-file	A concept with the same name as a std:: class template is rejected in template <C T>	std=/23	0	0				
+122	closed	single-file	__PRETTY_FUNCTION__ prints 0 for non-zero-offset subobject pointer NTTPs and drops member names	std=/23	0	0	std::string_view pfn() [with auto P = (& obj.S::first); std::string_view = std::basic_string_view<char>]|std::string_view pfn() [with auto P = (& obj.S::second); std::string_view = std::basic_string_v			
+123	closed	single-file	Wrong code: a call through a member function pointer does nothing when a `void *` is cast to a matching function pointer type		0	0				
+124	closed	single-file	`too few arguments to function call` for a member function pointer when function pointers are also converted to and from `void *`		0	0				
+125	closed	multi-block	Two files: `decltype(&C<T>::f)` instantiates the body of `C<T>::f`		0	0				
+126	closed	single-file	Taking the address of a qualified static member template call fails	std=/23	0	0				
+127	closed	single-file	Parameter pack lost in out-of-line constructor member initializer	std=/23	0	0				
+128	closed	single-file	Converting constructor rejected with sizeof(new T(S{})) in a substitution test	std=/23	0	0				
+129	closed	single-file	Early alias of a forward-declared class template affects name lookup in its base	std=/23	0	0				
+130	closed	multi-block	Linking C files: `incompatible function pointer types` between identical types when one file first names a struct in a parameter list		1			ftlc: error: no definition of 'main'  1 error 		
+131	closed	multi-block	Linking: the macros of `<termios.h>` (`B0`, ...) are also defined in files that do not include it		1			ftlc: error: no definition of 'main'  1 error 		
+132	closed	no-code	Linking many C files needs a lot of memory: headers are shared between C++ files but not between C files		NOCODE					
+134	closed	single-file	a64-macos: unbuffered fread() after setbuf(f, NULL) is over 10,000x slower than Apple libc		0	0				
+136	closed	multi-block	a64-macos: missing TIOCSCTTY in <sys/ioctl.h> and sockaddr_un.sun_path size mismatch (108 vs macOS 104)		0	0	TIOCSCTTY = 0x540e|			
+137	closed	single-file	a64-macos: differences.md says no DNS, but getaddrinfo resolves hostnames via libSystem (+ reusing unchanged vendored C files)		0	1	getaddrinfo: Name or service not known|			
+138	closed	multi-block	Linking C and C++ files: a C struct member named `template` is rejected after `.` and `->`		1			ftlc: error: no definition of 'main'  1 error 		
+139	closed	no-code	Linking many C files needs a lot of memory: function pointer dispatchers are rebuilt for every file		NOCODE					
+140	closed	single-file	`std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'`		0	0				
+141	closed	multi-block	Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object		0	0				
+142	closed	multi-block	Wrong code: a constrained partial specialization is ignored if an earlier file has seen one with the same arguments		1			ftlc: error: no definition of 'main'  1 error 		
+143	closed	multi-block	Linking: `does not name a type` for a partial specialization over a class template in an anonymous namespace		1			ftlc: error: no definition of 'main'  1 error 		
+144	closed	multi-block	Linking: a virtual function defined in a header does not see the anonymous namespace of the file that uses it		1			ftlc: error: no definition of 'main'  1 error 		
+145	closed	no-code	Compiling many files needs a lot of memory: a header with `static constexpr int size = 4 * 4;` is not shared between files		NOCODE					
+146	closed	single-file	A `vector_size` that depends on a template parameter is rejected in a function template's parameter		0	0				
+147	closed	single-file	A concept with the same name as a class template of an outer namespace is not found in `template<C T>`		0	0				
+148	closed	single-file	A string literal is rejected as a template argument when another overload takes a type there		0	0				
+149	closed	single-file	Scoped enum values from a pack expansion are rejected as template arguments (`f<T::value...>()`)		0	0				
+153	closed	multi-block	Wrong code: binary &, |, ^ between unsigned __int128 and an enum silently ignore user-defined operator overloads	std=/17	0	0	u128 & Sq   got=0x0000000000001000:0000000000000000  expect=0x0000000000001000:0000000000000000  OK|Sq & u128   got=0x0000000000001000:0000000000000000  expect=0x0000000000001000:0000000000000000  OK|			
+154	closed	single-file	"static constexpr unsigned __int128[] class member array initializer rejected as ""not a compile-time constant"""	std=/17	0	0				
+157	closed	single-file	Wrong code: a call through a function pointer does nothing when the target is a static member function with other pointer parameter types		0	0				
+158	closed	multi-block	Linking: every member of an archive is compiled in when a source file is on the command line		1			ftlc: error: no definition of 'main'  1 error 		
+159	closed	single-file	C++: compiler stack limit during list initialization with a dependent initializer_list element type	std=/23	0	0				
+160	closed	single-file	C++: non-viable constructor template makes an unrelated overload ambiguous	std=/23	0	0				
+161	closed	single-file	C++: class alias hides an explicitly namespace-qualified return type in an out-of-line definition	std=/23	0	0				
+162	closed	single-file	C++: Trailing return type `Obj<decltype(std::make_tuple(f(args)...))>` instantiates `Obj<void>` (breaks LLVM 19.1.7 FormatVariadic.h)	std=/23	0	0				
+163	closed	single-file	C/C++: `__int128` rejected as element type of `__attribute__((__vector_size__(16)))` (breaks SIMDe / Box2D 3.0.0)	std=/c23	0	0				
+164	closed	single-file	C++: Free `operator+=(std::string&, T)` is ignored when RHS converts to `T` via user-defined conversion (breaks LLVM 19.1.7 CSKYAttributeParser.cpp)	std=/23	0	0				
+165	closed	single-file	C++ multi-TU: Linking amalgamated `simdjson.cpp` + `simdjson.h` treats identical types as distinct (`invalid conversion from 'simdjson::error_code' to 'simdjson	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/165/case0.cpp:1:2: error: 'simdjson.h' file not found   1 │ #include ""simdjson.h""     │  ^^^^^^^  1 error "		
+166	closed	single-file	x86 intrinsics: Missing 14 legacy MMX / SSE-MMX intrinsics (`_mm_sll_pi16`, `_mm_cvt_ps2pi`, `_m_to_int`, etc.) when `__MMX__`/`__SSE__` are defined (breaks SIM	std=/c23	0	0				
+167	closed	multi-block	Wrong code: a variable template used inside a class sees that class's members instead of its own namespace	std=/23	0	0				
+168	closed	multi-block	Wrong code: when a header is read again for a second file, functions declared further down in it are already visible		1			ftlc: error: no definition of 'main'  1 error 		
+169	closed	single-file	Wrong code: initializing an empty base with `{}` overwrites the first byte of another base in constexpr and global objects	std=/23	0	0				
+170	closed	multi-block	`std::span<int>()` is rejected when the program has a concept named `span` in any namespace	std=/23	0	0				
+171	closed	single-file	C++23: <cmath> makes __builtin_fmin and __builtin_fmax ambiguous inside same-named namespace wrappers	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+172	closed	single-file	x64-linux: `SOL_TCP`, `SOL_IP`, `SOL_UDP`, `SOL_IPV6`, `PF_NETLINK` and `PF_PACKET` are missing		0	0				
+173	closed	single-file	x64-linux: `<linux/netlink.h>` and `<linux/rtnetlink.h>` are accepted but declare nothing		0	0				
+174	closed	single-file	x64-linux: `dl_iterate_phdr` is missing from `<link.h>`		0	0				
+175	closed	single-file	An explicit specialization of a member function template with an empty trailing pack is rejected		0	0				
+176	closed	single-file	A delegating constructor calls the base class when the base has the same name		0	0				
+177	closed	single-file	`{v}` is rejected as a `std::vector<T>` argument when `v` is a `std::vector<T>`		0	0				
+178	closed	single-file	SFINAE: `typename enable_if<same<..., T>>::type` in a partial specialization is evaluated too early		0	0				
+179	closed	multi-block	Linking: `redefinition` of a class that calls `std::bind` when its header is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+180	closed	multi-block	Linking: `redefinition` of a member class template defined outside its class when two classes use the same name		1			ftlc: error: no definition of 'main'  1 error 		
+181	closed	multi-block	Linking: `multiple definition` for names in an unnamed namespace of a header that is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+182	closed	multi-block	Wrong code across translation units: explicitly instantiated function template uses the body of an unsatisfied overload	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+183	closed	single-file	A template sees functions through a `using namespace` that comes after it	std=/23	0	0				
+184	closed	single-file	`return {k, v}` for a `std::pair` is rejected when the pair was named while a member type was incomplete	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/184/case0.cpp:7:45: error: converting to 'std::pair<S, V>' from initializer list would use explicit constructor   7 │ std::pair<S, V> f(const S &k, const V &v) { return {k, v}; }     │                                             ^^^^^^  1 error 		
+185	closed	single-file	"`S s({1, 2})` for an aggregate with one `std::vector` member: ""this designated initializer is not supported"""	std=/23	0	0				
+186	closed	single-file	`*v->front().id` is rejected when `v` is an `optional<vector<I>>` and `id` an `optional`	std=/23	0	0				
+187	closed	single-file	"`L{""abc"", 1}` with an `initializer_list<V>` constructor is rejected when `V` has a deleted pointer constructor template"	std=/23	0	0				
+188	closed	single-file	`using namespace std;` inside a namespace works as if it were written at global scope	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/188/case0.cpp:10:21: error: invalid operands 'std::unique_ptr<int>' and 'int' to binary 'operator=='  10 │   return erase(v, 1);     │                     ^     note: in instantiation of 'erase<vector<unique_ptr<int,default_delete<int>>>,int>'     note: in the standard library  1 error 		
+189	closed	single-file	Wrong code: templated assignment from a temporary invokes a destructor with stale state	std=/23	0	0				
+190	closed	multi-block	Wrong code: a function template that only another file declares takes part in overload resolution	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+191	closed	multi-block	Wrong code: direct ::operator new call ignores a replacement defined in another translation unit	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/191/case0.cpp:2:21: error: 'called' is declared but never defined   2 │ extern volatile int called;     │                     ^^^^^^   3 │    4 │ int main() {     │     ---- used in 'main()'  1 error 		
+192	closed	single-file	C++20 aggregate initialization with parentheses fails for an out-of-class static member definition	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+193	closed	multi-block	Defaulted move assignment rejects a member with a viable assignment template and deleted copy assignment	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+194	closed	multi-block	Injected class name in Window::Window::Impl triggers a spurious default-constructor lookup	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+195	closed	single-file	Block-scope using-declaration for an enumerator is lost inside a lambda	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+196	closed	single-file	Nested initializer_list construction fails when one element is an empty braced list	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+197	closed	multi-block	Address of ::operator new ignores the target function pointer type for nothrow and aligned overloads	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+198	closed	single-file	Redeclaring the standard sized operator delete makes FTLC report it as undefined	std=/23	0	0				
+200	closed	single-file	A&&... in a requires-clause makes is_constructible_v<int, A&&...> fail for f(1)	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+201	closed	single-file	Designated initializer .v{1} rejects an explicit constructor during direct-list-initialization	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+202	closed	no-code	"Internal compiler error ""token stream capacity exceeded"" when code counts the members of large aggregates"	std=/23	NOCODE					
+204	closed	single-file	x64: `vpermq $imm`, `vpermd`, `vpshufd`, `vpsrldq`, `vshufi32x4`, `vextracti64x4`, `vbroadcasti32x4` ... are not assembled in EVEX form		1			/tmp/t1204/suite/ftlc-issue-suite/cases/204/case0.c:2:6: error: 'f(void*)' is declared but never defined   2 │ void f(const void *p);     │      ^   3 │ int main(int argc, char **argv) { if (argc > 1) f(argv); return 0; }     │                                                 - used here, in 'main(int, char**)'  1 error 		
+206	closed	single-file	x64: code in `.section .init` of an assembly file is rejected		0	1				
+207	closed	single-file	x64: a global `@object` that assembly defines in `.text` is `declared but never defined` in C		1			/tmp/t1204/suite/ftlc-issue-suite/cases/207/case0.c:2:18: error: 'table' is declared but never defined   2 │ extern const int table[4];     │                  ^^^^^   3 │ int third(void);   4 │ int main(void) { return table[1] != 2 || third() != 3; }     │     ---- used in 'main()'  1 error 		
+208	closed	multi-block	Linking: an archive member made from an assembly file is left out		1			/tmp/t1204/suite/ftlc-issue-suite/cases/208/case0.c:2:5: error: 'f()' is declared but never defined   2 │ int f(void);     │     ^   3 │ int main(void) { return f() != 7; }     │                         - used here, in 'main()'  1 error 		
+209	closed	multi-block	Linking: argument-dependent lookup finds a function that only another file declares		1			ftlc: error: no definition of 'main'  1 error 		
+211	closed	multi-block	Wrong code when a program has C and C++ files: implicit virtual destructor compiled before a member's type is complete	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+212	closed	multi-block	Two C++ files: a recursive overloaded `static` function from a header is ambiguous when the header is read again	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+213	closed	multi-block	Two C++ files: a namespace alias on the last line of a header is missing in the second file	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+215	closed	single-file	Crash (signal 11) on the address of a const global with a flexible array member of pointers		1			ftlc: error: no definition of 'main'  1 error 		
+216	closed	single-file	Wrong code: a call through `reinterpret_cast<int (*)(const void *)>(f)` does nothing, the C-style cast works	std=/23	0	0	5|			
+218	closed	no-code	Linking many C files is slow: each file preprocesses the same headers again (C++ files share them)		NOCODE					
+219	closed	single-file	Wrong code: `auto a{x}` skips the `std::initializer_list` constructor, `T a{x}` uses it	std=/17,std=/23	2			ftlc: error: '-std=c++17,c++23': unknown language standard (for example c17, c23, c++20, c++23) 		
+220	closed	multi-block	Wrong code: an `extern` variable declared inside a function counts as a definition, so its real definition in an archive is not linked		0	5				
+221	closed	single-file	Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions		0	0				
+222	closed	no-code	a64-linux: hardcoded 4096-byte madvise/mmap/mremap rounding corrupts heap on 16 KiB / 64 KiB page kernels	std=/23	NOCODE					
+223	closed	no-code	a64-linux: GCC 14 source bootstrap fails on __builtin_ia32_pause() and explicit-object lambdas	std=/23	NOCODE					
+230	closed	single-file	C++ library: unordered_map, unordered_set and deque call user-defined free through ADL	std=/23	0	0	map=0 set=0 deque=0|			
+232	closed	single-file	std::find scans chars individually where string::find uses a fast byte search	std=/23	0	0	243203933 327675000|			
+235	closed	multi-block	Float to signed 16-bit audio conversion stays scalar on x86-64	std=/23	0	0				
+236	closed	multi-block	Unsigned byte to normalized float conversion uses scalar 64-bit conversions	std=/23	0	0				
+238	closed	single-file	Keep a class template's unused default member initializer unread	std=/20	0	0				
+239	closed	single-file	Accept typeid of a polymorphic reference member	std=/20	0	0				
+240	closed	single-file	Find the enclosing class's member template in a nested class	std=/20	0	0				
+241	closed	single-file	Find operator[] by name in a class based on std::vector	std=/20	0	0				
+242	closed	single-file	Accept std::filesystem::directory_iterator in std::ranges::all_of	std=/20	0	0				
+243	closed	single-file	Accept a deduction guide with its parameter in the result type	std=/20	0	0				
+244	closed	single-file	Add settimeofday, mknod, lutimes and four more names on x64-linux		0	0				
+245	closed	multi-block	Add struct ifreq and the ifaddrs addresses on x64-linux		0	0				
+246	closed	multi-block	Wrong code: generic lambda taking const auto& loses the bound of a temporary array	std=/23	0	3				
+248	closed	multi-block	Linking: explicitly instantiated member function template is not found in a static archive	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+250	closed	single-file	Fix a macro whose value starts with ( under the end of its name		0	0				
+251	closed	single-file	Find a nested class's own member before the enclosing class's alias	std=/20	0	0				
+252	closed	multi-block	Fix linking of a C function declared in a namespace	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/252/case0.cpp:4:5: error: 'app::lib_get(Info*)' is declared but never defined   4 │ int lib_get(struct Info* i);     │     ^^^^^^^     ⋮   7 │ int main() { app::Info i{7}; return app::lib_get(&i) == 7 ? 0 : 1; }     │                                          ------- used here, in 'main()'  1 error 		
+254	closed	single-file	std::vector's range constructor needs a copyable element type when it has a destructor	std=/20	0	0				
+255	closed	single-file	C++: a member class template defined outside its class cannot be used in an array bound: `expected '(' but found '::'`	std=/23	0	0				
+256	closed	multi-block	C++: a constructor inherited through an alias template base gets only the first argument	std=/23	0	0				
+257	closed	multi-block	C++: a partial specialization that is declared again after its definition is `ambiguous` with itself	std=/23	0	0				
+258	closed	multi-block	C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view`	std=/23	0	0				
+259	closed	multi-block	C++: a call with a `std` argument also finds functions of the global namespace: wrong overload or `ambiguous`	std=/23	0	0				
+261	closed	single-file	C++: deduction fails for a class derived from `std::basic_string` with a custom allocator	std=/23	0	0				
+262	closed	single-file	C++: a partial specialization of `std::hash` is not found if an alias names the container before it	std=/23	0	0				
+263	closed	single-file	C++: `for (const auto *& p : a)` makes `p` read-only	std=/23	0	0				
+264	closed	single-file	C++: a static member array of `std::string` is rejected: `global initializer is not a compile-time constant`	std=/23	0	0				
+265	closed	single-file	C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`	std=/23	0	0				
+266	closed	single-file	Accept C.UTF-8 in newlocale		0	0	setlocale: accepted|newlocale: accepted|			
+267	closed	single-file	C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`	std=/23	0	0				
+268	closed	single-file	C++: a constructor cannot be specialized through an alias of the class	std=/23	0	0				
+269	closed	single-file	C++: the definition of a static member cannot use a private constant of its class in its type	std=/23	0	0				
+270	closed	single-file	C++: `unsigned << enum` selects an `operator<<` template that is not viable	std=/23	0	0				
+271	closed	single-file	C++: an explicit instantiation does not match a template that was declared with an alias of the parameter type	std=/23	0	0				
+272	closed	single-file	C++: a const enum member is not initialized through a conversion operator if a later member has a default initializer	std=/23	0	0				
+273	closed	single-file	C++ library: `std::unique_ptr<int[]> p(0);` is rejected	std=/23	0	0				
+275	closed	multi-block	Linking: a header with `typedef int(CB)(int);` fails in the second file: `expected a declarator name`		1			ftlc: error: no definition of 'main'  1 error 		
+276	closed	multi-block	"Linking: an `extern ""C""` function that C++ declares in a namespace is not matched to its definition in C"		1			ftlc: error: no definition of 'main'  1 error 		
+284	closed	single-file	`abi::__cxa_demangle` always returns null with status -2		0	0				
+285	closed	single-file	Wrong code: a partial specialization with `decltype(C::f(...))` is chosen when `C` has no member `f`		0	0				
+286	closed	single-file	`std::is_nothrow_move_constructible` is false when the class also has a `const T&&` constructor		0	0				
+287	closed	multi-block	Linking: `no declaration of 'make' in 'F<int>'` when a header with an explicit specialization is seen with different macros		1			ftlc: error: no definition of 'main'  1 error 		
+289	closed	single-file	A data member named `mutex` or `vector` is undeclared in `sizeof` when the standard header is included		0	0				
+290	closed	single-file	`W::*` is rejected in an explicit specialization `template<> struct W<void>`		0	0				
+291	closed	single-file	The injected class name of a nested class is not found in `M::P::P::f`		0	0				
+292	closed	single-file	A typedef from a base class template is not found in the definition of a static member (`D::S::v`)		0	0				
+293	closed	single-file	`std::reverse_iterator` needs a const `operator*` in the iterator it wraps		0	0				
+296	closed	single-file	An unnamed member class with a base clause cannot find a type inherited by the enclosing class	std=/23	0	0				
+298	closed	single-file	Dependent member template in base alias misparsed when derived class shadows the alias	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/298/case0.c:1:2: error: 'utility' file not found   1 │ #include <utility>     │  ^^^^^^^  1 error 		
+299	closed	single-file	Wrong code: `std::totally_ordered<int>` is false when the program has a concept named `a` in any namespace	std=/23	0	0				
+300	closed	multi-block	Wrong code: the type of a template's value parameter is looked up in the class that uses the template		0	0				
+301	closed	multi-block	Wrong code: `push_back` of an object with a conversion function template stores an empty element		0	0				
+302	closed	multi-block	`return local;` through a converting constructor copies a `std::vector` or `std::string` instead of moving it		0	0				
+303	closed	single-file	`const auto f = [&](int) -> auto & { ... };` returns a reference to const		0	0				
+304	closed	single-file	An element of a `constexpr` array is not a constant expression if its class has a destructor		0	0				
+305	closed	multi-block	A member of a `constexpr` reference is not a constant inside a lambda		0	0				
+306	closed	single-file	`decltype(x)::value` in a lambda that does not capture `x`: `'x' is not captured`		0	0				
+308	closed	single-file	A type of the class is not found in the parameters of an explicit specialization of its member function template		0	0				
+309	closed	single-file	`Derived::f<T>(...)` does not see the overloads that `using Base::f;` brings in		0	0				
+310	closed	single-file	`requires { &T::x; }` is true when `x` is ambiguous between two base classes		0	0				
+311	closed	single-file	`sizeof(*std::declval<P>())` is rejected in the parameter type of a function template		0	0				
+312	closed	single-file	A concept in any namespace hides a member function template of the same name		0	0				
+313	closed	single-file	A member of a nested class is `declared but never defined` if the enclosing class template also has an alias for it		0	0				
+314	closed	single-file	A member of a class template defined as `A<T>::A::f` is `declared but never defined`		0	0				
+317	closed	single-file	`a == b` is ambiguous if the class of `b` has a defaulted `operator==` and a template one		0	0				
+318	closed	single-file	`std::vector<int> w{std::from_range, r};` is rejected		0	0				
+319	closed	single-file	`sqrt(long double)` is ambiguous after `using std::sqrt;` if `<complex>` is included		0	0				
+320	closed	single-file	C: `complex` cannot be used as a name after `#undef complex`		0	0				
+321	closed	multi-block	Linking: a function that a header of one file declares hides a class of the same name in a later file		1			ftlc: error: no definition of 'main'  1 error 		
+322	closed	multi-block	Linking: a member function of a class template is instantiated in a file that only sees its declaration		1			ftlc: error: no definition of 'main'  1 error 		
+323	closed	multi-block	Linking: an explicit specialization of a member function template does not see the anonymous namespace of its file		1			ftlc: error: no definition of 'main'  1 error 		
+324	closed	multi-block	Linking: an `extern` variable template is `declared but never defined` if a later file defines it		1			ftlc: error: no definition of 'main'  1 error 		
+325	closed	multi-block	Linking C and C++ files: a C file cannot declare a name that is a namespace in a C++ file		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/325/case0.cpp:3:16: error: 'c()' is declared but never defined   3 │ extern ""C"" int c(void);     │                ^   4 │ int main() { return S2::f() + c() - 3; }     │                               - used here, in 'main()'  1 error "		
+326	closed	single-file	`__builtin_clear_padding` is not supported		0	0				
+327	closed	single-file	C++26: structured binding packs (P1061) are not supported: `const auto &[... x] = t;`	std=/26	0	0				
+328	closed	multi-block	C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing	std=/26	0	0				
+329	closed	single-file	x64: `<cpuid.h>` lacks `bit_PCLMULQDQ`, `bit_GFNI`, `bit_VAES` and seven more names		0	0				
+330	closed	single-file	Wrong code at -O1 and higher: x86 load and store intrinsics lose or reuse values when the memory has another type	std=/20	0	0	store: 0.5 0.5 0.5 0.5 0.5 0.5|load: 4|			
+331	closed	single-file	Wrong code at -O1 and higher: x86 load and store intrinsics lose or reuse values when the memory has another type	std=/20	0	0	store: 0.5 0.5 0.5 0.5 0.5 0.5|load: 4|			
+332	closed	single-file	A missing field in aggregate initialization is accepted if its class only has a constructor template	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/332/case0.cpp:8:13: error: no matching constructor for initialization of 'Need'   8 │     Props p{.kind = 1};     │             ^  1 error 		
+333	closed	single-file	wrong code on O3: struct field aliased by other pointer assumed to stay constant after mutation		0	0	13 8|			
+335	closed	single-file	A member named `strong_ordering` disappears when its type is `long`, and is rejected when its type is `int`	std=/23	0	0				
+339	closed	single-file	a64-linux: the first command of `docs/build.md` fails without `-fsigned-char`: `static_assert(char(-1) < 0)`	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+340	closed	multi-block	C++: `(void)x` in a `constexpr` function reads `x`, so the call is not a constant expression	std=/23	0	0				
+341	closed	single-file	Wrong code: a parameter pack is ignored if an enclosing function or class already uses its name		0	0				
+342	closed	single-file	`v[i]` is rejected for `std::vector` if the class of `i` has a conversion function template		0	0				
+349	closed	single-file	C++: a function template that is declared again is `ambiguous` with itself	std=/23	0	0				
+354	closed	single-file	Pack expansion `a<P{N}...>` is rejected if the template parameter has a class type (`template<P N>`)	std=/23	0	0				
+355	closed	single-file	"C++26: valid overload rejected when another overload uses = delete(""reason"") (P2573R2)"	std=/26	0	0				
+356	closed	single-file	x64: missing AVX-512F masked permutexvar intrinsics for float and double	std=/23	0	-4				
+358	closed	single-file	C++: `::b` and `Q::b` in a fold are taken for the parameter pack `b`		0	0				
+359	closed	single-file	C++26 pack indexing (P2662): sizeof(T...[I]) through an alias silently yields zero	std=/26	0	0	1 8 4|			
+360	closed	single-file	C++: a `consteval` call that is not a constant expression is accepted inside a `constexpr` function and runs at run time	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/360/case0.cpp:6:46: error: call to consteval constructor 'Plan' is not a constant expression   6 │ constexpr bool is_free(Plan p) { return p == ""x""; }     │                                              ^^^     note: evaluation stopped: a throw expression (not a constant expression)   3 │     consteval Plan(const char* s) : n(s[0] == 'f' ? 0 : throw ""no such "		
+361	closed	single-file	C++26: the text of a `static_assert` message object (P2741) is not shown	std=/26	1			/tmp/t1204/suite/ftlc-issue-suite/cases/361/case0.cpp:5:15: error: static assertion failed: the size is wrong   5 │ static_assert(sizeof(int) == 8, Message{});     │               ^^^^^^^^^^^^^^^^ false  1 error 		
+364	closed	single-file	wasm: `-s` is ignored without a warning, the `name` section stays		1			ftlc: error: no definition of 'main'  1 error 		
+365	closed	single-file	Wrong code: `T{1, 2}` prefers `initializer_list<Class>` over an initializer list that needs no conversion		0	0				
+366	closed	multi-block	Wrong code: `T{a, b}` skips an initializer-list constructor that is a template or inherited		0	0				
+368	closed	single-file	Wrong code: an `offsetof` written with casts from a constant address makes a constant initializer run late		0	0				
+370	closed	multi-block	Linking: a header that a file includes later is visible from the start of the file		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/370/case0.cpp:3:2: error: 'i.h' file not found   3 │ #include ""i.h""     │  ^^^^^^^  1 error "		
+371	closed	multi-block	Linking: `redefinition` of a class that uses `__FILE__` when the files find its header under two paths		1			ftlc: error: no definition of 'main'  1 error 		
+372	closed	multi-block	Linking: a class template of one file conflicts with a class of the same name in a later file		1			ftlc: error: no definition of 'main'  1 error 		
+373	closed	multi-block	Linking: a member specialization that is only declared in a header does not find its definition in another file		1			ftlc: error: no definition of 'main'  1 error 		
+375	closed	multi-block	Explicit instantiation `template int f(int *);` takes the first template that fits, not the most specialized one		1			ftlc: error: no definition of 'main'  1 error 		
+376	closed	multi-block	Linking C and C++ files: `strerror_r` in a C file has the GNU type without `_GNU_SOURCE`		1			ftlc: error: no definition of 'main'  1 error 		
+377	closed	single-file	Linking at `-O0`: an undefined function is reported although only an unused inline function takes its address		0	0				
+378	closed	single-file	Valid code rejected: `new (std::nothrow) struct T` declares a new incomplete `T` instead of finding the class		0	0				
+379	closed	single-file	Valid code rejected: `new const volatile T` loses `volatile`		0	0				
+380	closed	single-file	Valid code rejected: `friend class ns::X<X, Y>` is looked up outside the class, so the friend is refused		0	0				
+381	closed	single-file	C++ library: `std::vector::insert(pos, first, last)` needs `operator[]` in iterators that have `operator-`		0	0				
+382	closed	single-file	With `NDEBUG`, a program's own name `assert` becomes `__ftl_assert_off` when it comes from a macro argument		0	0				
+383	closed	single-file	`switch` on a pointer or a floating-point value is accepted with a warning		1			/tmp/t1204/suite/ftlc-issue-suite/cases/383/case0.cpp:4:13: error: switch condition has type 'char*', not an integer or enumeration type   4 │     switch (p) { case 0: return 1; }     │             ^  1 error 		
+385	closed	single-file	"Crash (signal 7): two `extern ""C""` functions with the same `export_name` in different namespaces"	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/385/case0.cpp:2:65: error: redefinition of 'extern ""C""' function 'b::f'   1 │ namespace a { extern ""C"" __attribute__((export_name(""f""))) void f() {} }     │                                                                 - first defined here   2 │ namespace b { extern ""C"" __attribute__((export_name(""f""))) void f() {} }     │                                  "		
+387	closed	multi-block	Wrong code: `using` and ambiguity checks ignore a `std::vector` or `std::string` base class		0	0				
+390	closed	multi-block	Two C++ files: macros are missing in the second file when headers include each other	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/390/case0.cpp:5:2: error: 'y.h' file not found   5 │ #include ""y.h""     │  ^^^^^^^  1 error "		
+392	closed	multi-block	`-O0` is ignored without a message when one of the object files was compiled with `-O3`		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/392/case0.c:3:5: error: 'twice(int)' is declared but never defined   3 │ int twice(int);     │     ^^^^^   4 │ static int sq(int x) { return x * x; }   5 │ int main(void) { int s = 0; for (int i = 0; i < 100; i++) s += sq(i) + twice(i); printf(""%d\n"", s); }     │                                                                        ----- used here, in 'main"		
+395	closed	single-file	Wrong code: a call through `&f<int>` does nothing when `f` returns `auto`		0	0				
+396	closed	single-file	Wrong code: a template uses a declaration that comes after it		0	0				
+397	closed	multi-block	C++: calling a lambda that was passed as a parameter is not a constant expression	std=/23	0	0				
+399	closed	single-file	C++26: template for over a braced list of integral constants is rejected (P1306)	std=/26	0	0				
+400	closed	single-file	Wrong code: `&f` in a template argument inside `decltype` is lost, so calls to `f` do nothing		0	7				
+401	closed	single-file	Local class member cannot resolve a block-scope namespace alias visible at its definition	std=/26	0	0				
+402	closed	single-file	Explicit conversion call fails when the conversion-type-id is an alias for a reference	std=/26	0	0				
+404	closed	multi-block	Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejected if `hash` is something else	std=/23	0	0				
+409	closed	multi-block	`const` is lost from an array parameter `const A t[]` when `A` is an alias of a class template instance that is not instantiated yet	std=/23	0	0				
+412	closed	multi-block	`std::function<int>` is rejected when only named, and `std::function<int() const>` is treated as defined	std=/23	0	0				
+415	closed	single-file	Wrong code: the template argument `&T::f...` passes an `int` instead of the function address		0	0				
+416	closed	multi-block	C++: renaming a parameter in a `requires` clause breaks the definition outside the class	std=/23	0	0				
+417	closed	multi-block	C++: a conversion function template defined outside its class is not matched correctly to its declaration	std=/23	0	0				
+418	closed	multi-block	A member that a derived class hides is called ambiguous when it comes from a virtual base		0	0				
+435	closed	single-file	std::mutex uncontended lock/unlock is 18-45% slower than glibc		0	0	599999970000000|			
+441	closed	single-file	large operator new/delete blocks are 1.9-2.9x slower than glibc		0	0	600179100|			
+444	closed	single-file	C++ local class member parameters conflict with names from an enclosing block	std=/26	0	0				
+446	closed	single-file	C++: non-deduced constructor parameter makes an unrelated overload ambiguous (follow-up to #160)	std=/23	0	0				
+448	closed	multi-block	C++: captureless lambda calling a static member template cannot convert to a function pointer	std=/23	0	0	1 42|42|			
+449	closed	single-file	a64-linux: preadv and pwritev missing from <sys/uio.h>	std=/23	0	0				
+450	closed	single-file	x64-linux: PIPE_BUF, EREMOTE, and SYS_arch_prctl are missing from system headers		0	0				
+452	closed	single-file	x86-64: storing a floating comparison as 0 or 1 stays scalar at -O3 on AVX2	std=/23	0	0				
+453	closed	single-file	No way to enable bounds checks for vector, span, string or optional		0	-11				
+455	closed	single-file	x64-linux: <linux/openat2.h> declares no struct open_how or RESOLVE_* flags (plus SYS_openat2)		0	0				
+457	closed	single-file	C++: out-of-line nested class definition fails to find a base class template declared in the enclosing class	std=/20	0	0				
+458	closed	single-file	C++: struct defined in a private static thread_local member declaration is not found out of line	std=/20	0	0				
+459	closed	single-file	C++: taking &std::function<R(Args...)>::operator() is rejected, breaking callable traits	std=/20	0	0				
+460	closed	single-file	C++: derived using-declaration fails when base class has both public overloads and a private using-declaration	std=/20	0	0				
+461	closed	single-file	std::unordered_map::find(const K&) instantiates K's forwarding constructor with const U for a non-const lvalue	std=/20	0	0				
+467	closed	single-file	memmove copies byte-by-byte and is ~3x slower than glibc on 2 MiB moves		0	0	101936|			
+471	closed	single-file	Integer division and modulo by constants stay scalar and are ~2.3x slower than GCC and Clang		0	0	660500|			
+472	closed	single-file	std::rotl on unsigned arrays stays scalar and is ~2.5x slower than GCC and Clang		0	0	859949299053|			
+477	closed	single-file	std::random_device issues a fresh getrandom syscall per call and is ~12x slower		0	0	1|			
+478	closed	multi-block	C++: implicit conversion fails when a constructor is inherited through a namespace-qualified type alias	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+479	closed	single-file	C++: member initializer item({1, 2}) is treated as two arguments to a one-parameter constructor	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+480	closed	multi-block	C++: using Base::operator= fails to expose an implicitly declared assignment operator	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+482	closed	single-file	x64-linux: <sched.h> is missing sched_getparam and sched_setparam	std=/c17	2			ftlc: error: '-std=c++c17': unknown language standard (for example c17, c23, c++20, c++23) 		
+484	closed	single-file	std::copysign uses 128-bit XMM ops and is ~2.4x slower than GCC and Clang		0	0	13185.0432|			
+498	closed	single-file	std::byteswap on unsigned arrays stays scalar instead of using vector byte shuffle		0	0	3219955030290|			
+499	closed	single-file	std::bit_cast<float> loop stays scalar instead of a vector bit-copy		0	0	1664316181258|			
+500	closed	single-file	Dense switch returning constants uses a jump table instead of a lookup table and is 3-5x slower		0	0	22560768000|			
+504	closed	single-file	wstring_convert::from_bytes overallocates 5x and is 2.7-3.2x slower than GCC and Clang		0	0	4195368|			
+505	closed	single-file	regex_search with non-pointer iterators copies the whole input range and is 30x slower than GCC and Clang		0	0	4800|			
+508	closed	single-file	getauxval rescans envp and auxv on every call and is 2.6-2.8x slower than glibc		0	0	3356800000|			
+523	closed	multi-block	A C++ caller can bypass a replacement getopt_long that matches the macOS SDK	std=/20	0	1	-1|			
+524	closed	single-file	Single-threaded stdout writes over 64 KiB lose data on short writes and hide errors		0	0	xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx			
+529	closed	single-file	16-bit integer compare/select stays scalar and is 5.8-8.2x slower than GCC and Clang		0	0	38321480|			
+534	closed	single-file	Loop-invariant branch is unswitched but both resulting loops stay scalar and are 2.2-2.5x slower		0	0	1636608657526|			
+547	closed	single-file	Conditional select with a two-array compound predicate is refused on Select and is 3.4-5x slower		0	0	140717461532428|			
+552	closed	single-file	Induction-only sum loop with no memory operand is refused as a reduction and is 3.5-12x slower		0	0	164926272352350|			
+559	closed	single-file	std::rint(float) array loop is not vectorized and is 2.1-2.5x slower than GCC and Clang		0	0	18446744073709551067|			
+560	closed	single-file	16-bit bit-reversal loop is refused at op Shr after range loss and is 9.7-16.7x slower		0	0	1966046171|			
+561	closed	single-file	Copying arrays of 16-byte rows of uint16_t stays scalar (7.8x / 5.8x slower)		0	0	1587936320|			
+562	closed	single-file	12-byte struct copy and AoS-to-SoA split with non-unit stride are refused vectorization (2.2-3.1x slower)		0	0	306877584|			
+563	closed	single-file	std::midpoint for mixed-sign float/double arrays emits scalar branches and is 5-12x slower		0	0	146235046494208|			
+570	closed	single-file	std::string::copy copies characters one-by-one instead of memcpy (2.9-3.1x slower)		0	0	2097370836|			
+575	closed	single-file	Simple threshold if arm updating both a count and a sum is refused vectorization (2.5-2.7x slower)		0	0	2802546646239356212|			
+577	closed	single-file	Arrays at file scope of structs with const members: 'call to deleted copy assignment operator'	std=/23	0	0	one 16|many 24|			
+579	closed	single-file	getaddrinfo(NULL, port) with AF_UNSPEC returns only the IPv4 address		0	0	1 1|			
+580	closed	single-file	fseek and rewind leave the file descriptor where it was		0	0	first|			
+583	closed	single-file	Widened Select addend `acc += (x > y) ? x : y` into int64 is refused on op Phi (3-3.5x slower)		0	0	47100574547649664|			
+585	closed	single-file	32x32-to-64 widening multiply-accumulate is refused on op Phi and is 2.5-2.7x slower		0	0	-5163376885296136192|			
+586	closed	single-file	uint8-to-uint16 array widening loop is refused at narrow Load and is 4.3-4.7x slower		0	0	189244|			
+587	closed	single-file	int16-to-uint8 narrowing conversion loop is refused on load address Shl and is 3.8-5.3x slower		0	0	191940|			
+589	closed	single-file	Variable shift count loaded from an array or masked expression is refused vectorization (2.4-2.8x slower)		0	0	24735672537|			
+592	closed	no-code	__has_builtin(__builtin_assoc_barrier) returns 1 but the builtin is undeclared		NOCODE					
+594	closed	single-file	uint8/uint16 array arithmetic widened through uint64 and truncated back is refused on narrow Load/ZExt and is 5.5-10x slower		0	0	524288|			
+595	closed	multi-block	`__builtin_bswap32` of a constant is rejected as a case label	std=/c11	2			ftlc: error: '-std=c++c11': unknown language standard (for example c17, c23, c++20, c++23) 		
+596	closed	single-file	Comparison used both as select mask and stored bool value is refused and is 4.7-6.5x slower		0	0	16098766263436977454|			
+598	closed	single-file	x64-linux: close_range is missing from <unistd.h>		0	0				
+600	closed	single-file	x64-linux: mkdirat and fchmodat are missing from <sys/stat.h>		0	0				
+602	closed	single-file	SoA-to-AoS arithmetic into two-field int32 structs is refused at store address Shl and is 2.3-2.9x slower		0	0	14571962812390282195|			
+604	closed	single-file	Bit-test Select expression `(x & 1) ? (x | y) : x` is refused because And is not a mask and is 3.2-3.9x slower		0	0	17036799946901558627|			
+605	closed	single-file	x64-linux: posix_spawn_file_actions_addclosefrom_np is missing from <spawn.h>		0	0				
+612	closed	single-file	Valid code rejected: the type argument of `std::enable_if` is instantiated		0	0				
+613	closed	multi-block	Internal compiler error (signal 11) on `typename alias<...>::type` when the alias fails to substitute (breaks `asio::make_work_guard`)		0	0				
+614	closed	single-file	uint8 popcount/parity array loop is refused at Op::Popcnt and is 2.5-15.8x slower		0	0	40370176|			
+615	closed	multi-block	Wrong code at -O1 and -O3: mem2reg skips narrowing/extension on narrow allocas stored from wider loads or ALU ops		0	0	0x3|			
+616	closed	single-file	Wrong code at -O1 and -O3: FullUnroller::latch_counted unrolls Slt(Add, Add) loops without checking nsw	std=/20	0	0	n=1 out=(2147483646,0,0,0)|			
+618	closed	single-file	Mixed double-compute/float-store loop is refused at FRound32 because f32_ is chosen from the first load (2.5-2.7x slower)		0	0	7628996165814519781|			
+621	closed	single-file	uint32-to-float/double array conversion is refused at ZExt and is 2.4-3.9x slower		0	0	6828271236195633852|			
+622	closed	single-file	float array loop with a runtime unsigned bound is refused because the I64 retry does not rerun FloatVectorizer (2.5-3.4x slower)		0	0	16102437122078626356|			
+623	closed	single-file	If/else arm longer than 16 IR instructions is never flattened or vectorized (2.6-3x slower)		0	0	5117682913117376721|			
+634	closed	single-file	std::string += {pointer, count} appends the full literal and a byte for the count	std=/23	0	0				
+636	closed	single-file	A declaration after a function template definition makes a call ambiguous	std=/23	0	0				
+638	closed	single-file	Array reference conversion is ignored in pointer arithmetic	std=/23	0	0				
+639	closed	single-file	A global qualifier after typename breaks a dependent non-type template parameter	std=/23	0	0				
+640	closed	single-file	An elaborated trailing return type causes the function body to be parsed as a type	std=/23	0	0				
+641	closed	single-file	Defining a doubly nested class outside an explicit specialization reports a redefinition	std=/23	0	0				
+642	closed	single-file	Importing a second operator<< template is diagnosed as a redefinition	std=/23	0	0				
+644	closed	single-file	make_exception_ptr rejects a string literal as a non-assignable array	std=/23	0	0				
+645	closed	single-file	std::complex<float> rejects compound addition of std::complex<double>	std=/23	0	0				
+646	closed	single-file	std::to_underlying accepts int in a requires expression	std=/23	0	0				
+649	closed	single-file	std::promise<int> rejects the allocator_arg constructor	std=/23	0	0				
+651	closed	single-file	subtract_with_carry_engine default_seed has the wrong type for unsigned short	std=/23	0	0				
+652	closed	single-file	Linux <link.h> does not expose link_map for Boost.DLL	std=/23	0	0				
+653	closed	single-file	Detection fails when the alias and the member in decltype have the same name	std=/23	0	0				
+654	closed	single-file	Support __is_literal_type for the GCC compatibility path in Boost.HOF	std=/23	0	0				
+657	closed	single-file	std::weak_ordering::equivalent makes overloads for int and weak_ordering ambiguous	std=/23	0	0				
+667	closed	single-file	Loop loading int64 and truncating to int32 data lanes is refused at Op::Trunc and is 2.6-4x slower		0	0	9205930677963619573|			
+674	closed	single-file	Mixed reverse offsets from the same base array (`b[n-1-i]` and `b[n-2-i]`) abort vectorization and are 3-4.4x slower		0	0	140807703573872|			
+677	closed	no-code	Compilation error: constrained variable template fails constraint check for NTTP in function template parameter		NOCODE					
+678	closed	single-file	linux: missing SO_PASSCRED	std=/c11	2			ftlc: error: '-std=c++c11': unknown language standard (for example c17, c23, c++20, c++23) 		
+679	closed	no-code	[website] Performance claims are incorrect		NOCODE					
+681	closed	multi-block	Wrong code in C++ when an inherited function hides a block-scope type alias	std=/17	0	3				
+683	closed	multi-block	C++20 partial specialization fails to deduce T from an object address	std=/20	0	0				
+684	closed	single-file	C++ rejects inherited vector iterator types and qualified calls through an intermediate base	std=/17	0	0				
+685	closed	multi-block	C++ overload resolution ties a nearer base with its std::string or std::vector base	std=/17	0	0				
+687	closed	single-file	macOS sys/stat.h lacks the S_IREAD, S_IWRITE and S_IEXEC aliases	std=/17	0	0				
+688	closed	multi-block	C++ direct initialization starting with a cast of a call or parenthesized expression is parsed as a declaration	std=/17	0	0				
+689	closed	single-file	Linux: pthread_create ignores the stack supplied by pthread_attr_setstack		0	0	inside supplied stack: 1|			
+691	closed	single-file	C++: `this` is not captured by a generic lambda in a plain lambda in a generic lambda	std=/23	0	0				
+692	closed	multi-block	C++: `[](std::span<const int> a, auto b)` makes `b` void when the call is the first use of the class template	std=/23	0	0				
+697	closed	no-code	No macro tells the version of FTLC		NOCODE					
+700	closed	multi-block	x64-linux: `getresuid`, `getresgid`, `SYS_sched_getaffinity`, `D_FMT`, `BUS_BLUETOOTH` and `__kernel_size_t` are missing from the system headers		0	0				
+703	closed	single-file	Wrong code: `.else` after a false `.elseif` in an assembler macro is skipped		0	0	10 20 30 99|			
+706	closed	multi-block	C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name	std=/17	1			ftlc: error: no definition of 'main'  1 error 		
+707	closed	no-code	C++ rejects a dependent static call in a reference-to-array bound	std=/23	NOCODE					
+708	closed	no-code	x64 C++ rejects a template-dependent constant rounding mode in _mm_cvtps_ph	std=/23	NOCODE					
+709	closed	no-code	Linux sys/prctl.h lacks PR_TASK_PERF_EVENTS_DISABLE and PR_TASK_PERF_EVENTS_ENABLE	std=/c23	NOCODE					
+711	closed	no-code	C++ parser treats a generic lambda body in a base template argument as the class body	std=/23	NOCODE					
+722	closed	single-file	Wide ctype/case conversion in C.UTF-8 misclassifies non-ASCII code points and leaves Unicode case folding unimplemented		0	0	1 0 1 c9 e9|			
+723	closed	single-file	C `long double _Complex` has the layout of `double _Complex` (16 bytes, align 8) instead of 32 bytes, align 16		0	0	8 16 16|4 8 8|			
+724	closed	single-file	"`sscanf(""%i"")` rejects `""0x""` and `""0xg""` instead of matching `""0""`"		0	0	0 77 / 0 77|			
+725	closed	single-file	`#pragma STDC FENV_ACCESS ON` is ignored and constant folding suppresses `FE_OVERFLOW`		0	0	1 0|			
+726	closed	single-file	Generic lambda with a parenthesized placeholder pointer declarator (`[](auto (*p)(int))`) is rejected	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/726/case0.cpp:4:13: error: no matching call to the lambda: argument 1 cannot be converted to 'int (*)(int) (*)(int)'   4 │     return f(inc) != 3;     │             ^  1 error 		
+727	closed	single-file	`std::regex` rejects all POSIX grammar flags (`basic`, `extended`, `awk`, `grep`, `egrep`) with `regex_error`	std=/23	0	0	ext_exc=FTLC does not support the std::regex POSIX grammars (basic, extended, awk, grep, egrep)|basic_exc=FTLC does not support the std::regex POSIX grammars (basic, extended, awk, grep, egrep)|awk_ex			
+728	closed	single-file	`std::moneypunct`, `put_money` and `get_money` are rejected at compile time	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/728/case0.cpp:7:40: error: FTLC does not support the money facets (moneypunct, money_get, money_put, get_money, put_money)   7 │   const auto& mp = std::use_facet<std::moneypunct<char, false>>(loc);     │                                        ^^^^^^^^^^     note: 1 follow-on error suppressed  /tmp/t1204/suite/ftlc-issue-suite/cases/728/case0.cpp:10:9: error		
+730	closed	single-file	`std::format` prints `?` instead of throwing `std::format_error` for invalid chrono month/weekday names	std=/23	0	0	b=format_error|B=format_error|a=format_error|A=format_error|			
+731	closed	single-file	`std::common_type_t<void, int>` compiles to a placeholder type instead of a substitution failure	std=/23	0	0	0 0 0 0|0 0|1 1|			
+732	closed	single-file	`std::span::first<N>` / `last<N>` / `subspan<Off,N>` omit compile-time bounds checks	std=/23	0	3				
+733	closed	single-file	x64-linux `<iconv.h>` is empty and the standard `iconv` API is missing		1			"/tmp/t1204/suite/ftlc-issue-suite/cases/733/case0.c:3:5: error: use of undeclared identifier 'iconv_t'   3 │     iconv_t cd = iconv_open(""UTF-8"", ""ASCII"");     │     ^^^^^^^  /tmp/t1204/suite/ftlc-issue-suite/cases/733/case0.c:4:5: error: use of undeclared identifier 'iconv_close'   4 │     iconv_close(cd);     │     ^^^^^^^^^^^  2 errors "		
+736	closed	single-file	uint32 multiply-high loop, (uint64_t)x[i] * y[i] >> 32, is refused at ZExt and is 3.4x slower than Clang		0	1				
+737	closed	single-file	"`setlocale(""C.foo"")` and `newlocale(""C.foo"")` accept an unsupported locale instead of failing"		0	0	null|			
+738	closed	single-file	`mblen` and `mbtowc` return `-1` for a null-byte string with `n == 0` instead of `0`		0	0	0 0|0|			
+739	closed	single-file	`std::chrono::duration` prints `us` instead of `µs` for microseconds	std=/23	0	0	5us 1234us 1.5us|			
+741	closed	single-file	`std::get_time` leaves derived `tm` fields unset for `%j` and `%U`/`%W` dates	std=/23	0	0	a fail=0 mon=0 mday=0 wday=0 yday=60|b fail=0 mon=0 mday=0 wday=4 yday=0|			
+743	closed	single-file	`std::shared_future` self-assignment clears its shared state	std=/23	0	0	before 1 7|after 1 7|			
+746	closed	single-file	`std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS`	std=/23	0	0	TAI GPS|1958-01-01 00:00:00 1980-01-06 00:00:00|			
+748	closed	single-file	C++ rejects a parenthesized array parameter name after a typedef	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+749	closed	multi-block	C++ rejects a namespace-scope `typedef struct` when a nested type has the same tag	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+757	closed	single-file	`ftw`/`nftw` return success on symlink loops and pass `FTW_SLN` through `ftw`		0	0	ftw dangling: ret=0 calls=1 type=3|ftw loop: ret=-1 errno=40|nftw loop: ret=-1 errno=40 calls=0|			
+758	closed	single-file	`getaddrinfo` ignores unsupported `AF_UNIX` hints and returns an `AF_INET` result		0	0	AF_UNIX: rc=-6 count=0 first_family=0|			
+759	closed	single-file	`glob` treats backslash-escaped slashes as pathname separators		0	0	pattern=[gd/sub/s.txt] rc=0 count=1 <gd/sub/s.txt>|pattern=[gd\/sub\/s.txt] rc=0 count=1 <gd/sub/s.txt>|pattern=[gd\/sub\/*] rc=0 count=1 <gd/sub/s.txt>|			
+762	closed	multi-block	`operator<<(streambuf*)` skips setting `badbit` for a null streambuf when the stream is already failed	std=/23	0	0	after null on failbit: 5|after null on eofbit: 3|			
+769	closed	single-file	Range format type `m` is not applied to `tuple<int,int>` elements	std=/23	0	0	vec-tuple-m: [{1: 2, 3: 4}]|tuple-m: [1: 2]|			
+770	closed	single-file	`std::range_formatter`'s `n` option cannot be overridden by a later `set_brackets`	std=/23	0	0	default: [<1; 2>]|with-n: [<1; 2>]|			
+771	closed	single-file	Escaped debug formatting does not escape General_Category `Cn` unassigned/noncharacter code points	std=/23	0	0	"u0378: ""\u{378}""|u0530: ""\u{530}""|u2fe0: ""\u{2fe0}""|ufdd0: ""\u{fdd0}""|ufffe: ""\u{fffe}""|uffff: ""\u{ffff}""|"			
+772	closed	single-file	`getaddrinfo` ignores `AI_V4MAPPED` for IPv4 numeric nodes with `AF_INET6`		0	0	rc=0 [fam=10 addr=::ffff:127.0.0.1]|			
+773	closed	single-file	`getaddrinfo(AI_CANONNAME)` and `gethostbyname` return the caller's spelling instead of the `/etc/hosts` official name		0	0	canon(LOCALHOST): r=0 canon='localhost'|canon(IP6-LOCALHOST): r=0 canon='ip6-localhost'|gethostbyname(LOCALHOST): h_name='localhost'|			
+774	closed	single-file	`getservbyname`, `getaddrinfo`, and `getnameinfo` ignore the local services database and only recognize a hardcoded subset		0	0	www/tcp=http/80|imap/tcp=imap2/143|gai http-alt r=0 port=8080|gni tcp80 r=0 host='127.0.0.1' serv='http'|			
+777	closed	multi-block	"`std::chrono::parse(""%C"", year)` treats a century alone as a complete year"	std=/23	0	0	fail=1|			
+781	closed	multi-block	C23 `stdc_bit_floor_ull` and `stdc_bit_ceil_ull` return `unsigned long` instead of `unsigned long long`		0	0	floor_type=unsigned long long|ceil_type=unsigned long long|values=9223372036854775808,0|			
+784	closed	single-file	Default-constructed `piecewise_constant_distribution`/`piecewise_linear_distribution` compare unequal to equivalent distributions	std=/23	0	0	pc default_vs_w1=1 default_vs_scaled=1 iv=0,1 dens=1|pl default_vs_w1=1 default_vs_scaled=1 iv=0,1 dens=1|			
+785	closed	multi-block	`std::shuffle` and `std::ranges::shuffle` skip self-swaps and perform fewer than `(last-first)-1` swaps	std=/23	0	0	shuffle_n2_swaps=1|shuffle_n3_swaps=2|ranges_n3_swaps=2|			
+786	closed	single-file	Distribution `operator==` ignores cached generator state and reports equal objects with different future sequences	std=/23	0	0	normal eq=0 future_sequences_same=0|lognormal eq=0 future_sequences_same=0|gamma eq=0 future_sequences_same=0|chi_squared eq=0 future_sequences_same=0|student_t eq=0 future_sequences_same=0|fisher_f e			
+787	closed	single-file	`discrete_distribution(nw=0, ...)` invokes the weight function instead of using `w0 = 1`	std=/23	0	0	fw_calls=0 p0=1|			
+789	closed	single-file	`flat_map::erase` leaves mismatched key/value sizes when a mapped move assignment throws	std=/23	0	0	keys=0 values=0 invariant=1|			
+792	closed	single-file	`basic_ios::move` does not set the destination's `rdbuf()` to `nullptr`	std=/23	0	0	p_null=1 p_is_bq=0 q_unchanged=1|			
+793	closed	single-file	`flat_set::insert` and `flat_map::emplace` leave unsorted/moved-from keys after a move constructor throws during growth	std=/23	0	0	flat_set threw=1 sorted=1 size=0 keys:|flat_map threw=1 sorted=1 aligned=1 size=0/0 keys: vals:|bad=0|			
+796	closed	single-file	`__builtin_constant_p` in the condition of an `if` stays 0 when inlining makes the argument constant		0	0	constant|			
+806	closed	single-file	`std::ranges::to` calls `emplace_back` instead of `push_back` for containers providing both	std=/23	0	0	reserves=0 push_backs=0 emplace_backs=0 data=123|			
+811	closed	single-file	`fmemopen` silently discards writes past the buffer size and `fclose` reports success		0	0	write=2 werrno=0 close=-1 closeerrno=28 buf=[abcdef]|			
+812	closed	single-file	`sem_open` ignores the process `umask` when creating the named semaphore file		0	0	open=1 errno=0 stat=1 mode=600|			
+813	closed	single-file	`addmntent` writes spaces and whitespace unescaped instead of using octal escapes		0	0	add=0 raw=[/dev/x /mnt/has\040space ext4 rw,opt=1 0 2|]|			
+815	closed	single-file	`directory_entry(path, ec)` retains the path instead of becoming empty when refresh fails	std=/23	0	0	path_empty=1 ec_set=1 ec_val=2|			
+816	closed	single-file	`filesystem::copy` with `create_symlinks` succeeds on a symlink source instead of reporting an error	std=/23	0	0	ec_set=1 ec_val=22 out_exists=0 out_is_symlink=0|			
+818	closed	single-file	`directory_entry::exists(error_code&)` clears `ec` after a failed status lookup	std=/23	0	0	exists=0 ec_set=1 ec_val=2|			
+821	closed	single-file	`co_yield elements_of(generator_lvalue)` does not move the lvalue generator into the nested awaitable	std=/23	0	0	v 0|v 1|~D lvalue|v 2|after loop|			
+822	closed	single-file	`flat_map::swap`/`flat_set::swap` have unconditional `noexcept` and swap containers before the comparator	std=/23	0	0	map noexcept=false|map caught|map state a_key=1 b_key=2 a_cmp=1 b_cmp=2|set noexcept=false|set caught|set state s_key=1 t_key=2 s_cmp=3 t_cmp=4|			
+823	closed	single-file	`std::ranges::for_each` and `for_each_n` copy the function object into the result instead of moving it	std=/23	0	0	copy|move|range_alg c1 m1 state10|copy|move|for_each_n c1 m1 state10|copy|move|move|range c1 m2 state6|			
+824	closed	single-file	Escaped debug formatting fails to escape `Grapheme_Extend=Yes` code points outside a few hard-coded ranges	std=/23	0	0	"""\u{483}""|"			
+834	closed	single-file	`std::from_chars<long double>` misrounds long decimal midpoints because it truncates input at 800 significant digits	std=/23	0	0	ec=0 off=801 m=8000000000000002 se=4a63|			
+836	closed	single-file	`std::expected<T,E>::transform_error` strips cv-qualification from the value type `T`	std=/23	0	0	type_const=1 same_const=1 same_plain=0 v=7 has2=0 e2=10 pick=const|			
+837	closed	single-file	`std::expected` equality operators use `&&`/`||` on comparison proxies instead of converting results to `bool`	std=/23	0	0	obj_obj=1 obj_val=1 val_obj=1 err_err=1 err_unexp=1 unexp_err=1 void_val=1 void_err=1 void_unexp=1|			
+838	closed	single-file	`std::optional` comparisons with non-optional values use `&&`/`||` on comparison proxies instead of converting results to `bool`	std=/23	0	0	lhs eq=1 neq=1 lt=1 gt=1 le=1 ge=1|rhs eq=1 neq=1 lt=1 gt=1 le=1 ge=1|			
+840	closed	single-file	`weakly_canonical` drops trailing separators when the existing prefix resolves to a regular file	std=/23	0	1				
+841	closed	single-file	`std::string::resize_and_overwrite` with `n > max_size()` runs the callback instead of throwing `length_error`	std=/23	0	0	length_error calls=0 size=4 data=6b656570|			
+843	closed	single-file	`boolalpha` extraction succeeds for empty or duplicate `numpunct` boolean names instead of setting `failbit`	std=/23	0	0	empty: 0 4 true|equal: 0 4 |			
+846	closed	single-file	`boolalpha` and `void*` extraction let streambuf exceptions escape instead of setting `badbit`	std=/23	0	0	0 0 1|4660 0 1|			
+847	closed	single-file	Non-boolalpha `bool` extraction constructs two sentries and flushes `tie()` twice	std=/23	0	0	1 1 0|			
+849	closed	single-file	Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal	std=/23	0	0	float: le=0 ge=0 le_rev=0 ge_rev=0 lt=0 gt=0|pord: le=0 ge=0 le_rev=0 ge_rev=0 lt=0 gt=0|			
+852	closed	single-file	`basic_filebuf::overflow(eof)` does not consume pending output and breaks unbuffered output	std=/23	0	0	buf r=0 file=[abc]|unbuf r=0 file=[12]|			
+853	closed	single-file	`std::cbrt(long double)` near `LDBL_MAX` returns `-inf` instead of a finite cube root	std=/23	0	0	max=0xf.fffffffffffffffp+16380|cbrt(max)=0xa.14517cc6b945711p+5458|cbrt(nextafter(max,0))=0xa.14517cc6b945711p+5458|cbrt(-max)=-0xa.14517cc6b945711p+5458|cbrt(1e4000)=0x9.6e6b0cdaffba1cdp+4426|			
+856	closed	single-file	Generic/wide `basic_stringbuf::pbackfail(eof)` returns the restored character instead of `traits::not_eof(c)`	std=/23	0	0	get=97 pbackfail_eof=0 pos=0|get2=97 pbackfail_eof2=0 pos2=0|			
+857	closed	single-file	`std::bitset<0>` extraction misses `failbit` when whitespace skipping reaches EOF	std=/23	0	0	rdstate=6 eof=1 fail=1|rdstate=6 eof=1 fail=1|			
+858	closed	single-file	`std::bitset(const char*, n)` truncates at an embedded NUL even when `n` is explicit	std=/23	0	0	default_n4=invalid_argument|custom_n4=1011|			
+859	closed	single-file	`std::bitset` extraction flushes a tied output stream once per character instead of once per extraction	std=/23	0	0	noskipws syncs=1 b=0101|skipws syncs=1 b=0101|			
+862	closed	single-file	A local member function pointer variable `int (n::B<int>::*p)()` is rejected when the class is a template in a namespace	std=/23	0	0				
+863	closed	no-code	"A `constexpr auto` variable template is computed again at every use, which can end in ""token stream capacity exceeded"""	std=/20,std=/23	NOCODE					
+864	closed	no-code	Compile time: each `operator co_await` moves all later tokens of the program by one place	std=/20	NOCODE					
+867	closed	no-code	Compile time: access checks in a friend operator are quadratic in the number of classes that befriend an operator of that name	std=/20	NOCODE					
+869	closed	no-code	Compile time: each unscoped enum in a class scans the enumerators of all earlier enums of that class	std=/20	NOCODE					
+871	closed	multi-block	Wrong code: C++ static data member silently reads as zero when linked from a static archive	std=/20	1			ftlc: error: no definition of 'main'  1 error 		
+873	closed	multi-block	C++: Direct-list-initialization of a static enum data member is rejected	std=/20	1			ftlc: error: no definition of 'main'  1 error 		
+874	closed	multi-block	C++: Friend function declaration is rejected when a qualified return type precedes friend	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/874/case0.cpp:1:29: error: expected ';' but found 'identifier'   1 │ std::strong_ordering friend operator<=>(const VecDeque& a, const VecDeque& b)     │                             ^^^^^^^^  1 error 		
+876	closed	single-file	x64-linux: `splice`, `vmsplice`, and `SPLICE_F_*` flags are missing from `<fcntl.h>`		0	0				
+877	closed	single-file	x64-linux: `clone` fails with `EINVAL` for any `CLONE_*` flag		0	0	value = 42|			
+880	closed	single-file	[0.5.0 regression] Large C++ overload sets silently choose an ellipsis over a valid string base	std=/17	0	0				
+881	closed	single-file	[0.5.0 build regression] Clang 23 cannot emit the conditional assignment to Type::atomic or Type::vol	std=/23	1			ftlc: error: no definition of 'main'  1 error 		
+882	closed	single-file	a64-macos: `std::chrono::steady_clock` advances in steps of 1 µs (41 ns with Clang)		0	0	smallest step: 40 ns|			
+887	closed	single-file	C++: a template that returns `int` as `std::string` is accepted, and the number becomes a character	std=/23	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/887/case0.cpp:3:48: error: cannot convert 'x' from 'int' to the return type 'std::string'   3 │ template <class T> std::string f(T x) { return x; }     │ ------------------                             ^ a 'int'     │ the return type     note: in instantiation of 'f<T>' with T = int   4 │ int main() { std::printf(""%s\n"", f(65).c_str()); }     │               "		
+891	closed	single-file	x64-linux: <netdb.h> does not declare gethostbyaddr or hstrerror with _DEFAULT_SOURCE	std=/c17	2			ftlc: error: '-std=c++c17': unknown language standard (for example c17, c23, c++20, c++23) 		
+892	closed	multi-block	C++: an unused array-reference overload causes a parse error when another template is defined in a second file	std=/23	1			/tmp/t1204/suite/ftlc-issue-suite/cases/892/case0.cpp:2:19: error: 'f<int>(int)' is declared but never defined   2 │ template<class T> int f(T);     │                   ^^^   3 │ int main() { return f(0); }     │                     - used here, in 'main()'  1 error 		
+913	closed	multi-block	C++: Unrelated deleted constructor causes ambiguity with an inherited constructor	std=/20	1			"/tmp/t1204/suite/ftlc-issue-suite/cases/913/case0.cpp:1:1: error: 'pathRet' does not name a type   1 │ pathRet = fs::path(""/"");     │ ^^^^^^^  1 error "		
+914	closed	single-file	C++: std::span conversion depends on member declaration order	std=/20	1			ftlc: error: no definition of 'main'  1 error 		
+916	closed	multi-block	C++: Initializing a const std::vector member from an initializer_list fails with braces	std=/20	1			/tmp/t1204/suite/ftlc-issue-suite/cases/916/case0.cpp:1:1: error: 'RPCResults' does not name a type   1 │ RPCResults(std::initializer_list<RPCResult> results)     │ ^^^^^^^^^^  1 error 		
+920	closed	single-file	Wrong code: x64: data before the first label of an assembly section is dropped, which moves the label		1			/tmp/t1204/suite/ftlc-issue-suite/cases/920/case0.c:2:21: error: 'addr()' is declared but never defined   2 │ const unsigned long *addr(void);     │                     ^   3 │ int main(void) {   4 │     const unsigned long *p = addr();     │                              ---- used here, in 'main()'  1 error 		
+931	closed	single-file	Feature request: `IPTOS_*` constants of `<netinet/ip.h>` are missing (`IPTOS_ECN_CE`, `IPTOS_LOWDELAY`, `IPTOS_DSCP_EF`, ...)		0	0				
+932	closed	multi-block	Linking C and C++ files: `strerror_r` in a C file with `_GNU_SOURCE` is rejected: undeclared `__ftl_strerror_gnu`		1			ftlc: error: no definition of 'main'  1 error 		
+938	closed	single-file	x64-linux: `getservbyport` is missing from `<netdb.h>`		0	0				
+951	closed	single-file	"x64: inline assembly with `""g""` or `""rm""` operands fails with ""too many register operands"" (libsecp256k1 assembly)"		0	0				
+962	closed	single-file	x64: `%h` in inline assembly silently uses the whole register when other operands take rax, rbx, rcx and rdx		0	0	4318|			
+963	closed	single-file	Compound assignment to a bit-field evaluates its object twice: `(calls++, s).b += 1`		0	0	1 1001|			
+971	closed	single-file	Feature request: source-specific multicast (`struct ip_mreq_source`, `IP_ADD_SOURCE_MEMBERSHIP`, `MCAST_JOIN_SOURCE_GROUP`, ...)		0	0				
+977	closed	single-file	"x64: inline assembly `cpuid`/`syscall`: `""+a""(v[n++])` is evaluated twice, and unused inputs such as `""b""(n++)` never"		0	0	n = 1, m = 1, v[0] written, v[1] unchanged|			
+981	closed	single-file	"x64: inline assembly `syscall` with a memory input (`""m""(*p)`) is rejected"		0	0	hi|			
+984	closed	single-file	Wrong code: a constructor's initializer list destroys a local variable of another function when an exception is thrown	std=/23	0	1		/tmp/t1204/suite/ftlc-issue-suite/cases/984/case0.cpp:12:15: warning: unused variable 'k' [-Wunused-variable]  12 │     const int k = J(1).v;     │               ^  1 warning 		
+985	closed	multi-block	C++: the right operand of a compound assignment is evaluated too late: `a[i++] += i` and `*p++ += *p` store a wrong value	std=/17	0	0	10 20|			
+987	closed	single-file	compile pocketpy error	std=/c17	2			ftlc: error: '-std=c++c17': unknown language standard (for example c17, c23, c++20, c++23) 		
+988	closed	multi-block	C++: `c ? bitfield : n` turns a negative `int` into a large unsigned value, also `bitfield ?: n` in C		0	0	1 -4|			
+1009	closed	multi-block	C++: Missing dependency in an inline virtual override causes FTLC to repeat the entire link	std=/20	1			ftlc: error: no definition of 'main'  1 error 		
+1163	closed	multi-block	C++: `a ?: b` with a temporary object copies it bit by bit: `std::shared_ptr` crashes, `std::unique_ptr` is rejected		0	0	8 1|			
+1167	closed	multi-block	C++: `H b = std::move(a)` is accepted for a class with a destructor and a `std::unique_ptr` member, and the program frees the pointer twice		1			/tmp/t1204/suite/ftlc-issue-suite/cases/1167/case0.cpp:11:11: error: call to deleted copy constructor of 'Owner'  11 │     Owner b = std::move(a);     │           ^  1 error 		
+1606	closed	no-code	I got an ICE		NOCODE					
+1646	closed	single-file	`valloc` and `pvalloc` are missing		1			/tmp/t1204/suite/ftlc-issue-suite/cases/1646/case0.c:7:15: error: use of undeclared identifier 'valloc'   7 │     void *a = valloc(10), *b = pvalloc(10);     │               ^^^^^^ did you mean 'malloc'?     note: 2 follow-on errors suppressed  1 error 		
