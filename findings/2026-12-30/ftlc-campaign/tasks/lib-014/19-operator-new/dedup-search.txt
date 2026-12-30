@@ -1,0 +1,5 @@
+# dedup search — lib-014/19-operator-new
+# known issue: #1057 — containers ignore a replaced operator new (follow-up to #191); ::operator new is called 1x instead of 2x
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+operator+new+replacement+containers+ignore -> matched #1057 [open]
+=> KNOWN #1057, no new issue.

@@ -1,0 +1,4 @@
+# dedup search — lib-014/15-thread-id-formatter
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local 1274-issue snapshot
+Q: formatter thread::id format spec d P2693R1 -> 0 matching issues for this root cause (#754 chrono literal text, #1250 range-type ?/m, #1251 stacktrace formatter are unrelated)
+=> NEW candidate (dedup 0; HP must reproduce + re-search before filing).

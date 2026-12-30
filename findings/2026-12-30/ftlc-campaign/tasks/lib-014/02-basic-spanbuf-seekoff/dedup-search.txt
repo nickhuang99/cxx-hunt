@@ -1,0 +1,5 @@
+# dedup search — lib-014/02-basic-spanbuf-seekoff
+# known issue: #826 — std::spanbuf::seekoff rejects `which` bits that are not set in the open mode
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+spanbuf+seekoff+which -> matched #826 [open]
+=> KNOWN #826, no new issue.

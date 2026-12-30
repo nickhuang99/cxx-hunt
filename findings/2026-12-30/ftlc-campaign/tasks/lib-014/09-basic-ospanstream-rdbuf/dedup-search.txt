@@ -1,0 +1,5 @@
+# dedup search — lib-014/09-basic-ospanstream-rdbuf
+# known issue: #825 — ospanstream::rdbuf() is not noexcept (P0448R4 [ospanstream.members]/1; #825 comment 8214971328 covers the rdbuf noexcept pair)
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+rdbuf+noexcept+spanbuf+spanstream -> matched #825 [open]
+=> KNOWN #825, no new issue.

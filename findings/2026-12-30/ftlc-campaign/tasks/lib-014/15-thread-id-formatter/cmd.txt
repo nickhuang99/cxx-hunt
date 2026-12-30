@@ -1,0 +1,6 @@
+# 15-thread-id-formatter -- three-way compile+run commands (-std=c++23 -O0)
+# ftlc 0.5.5 (FTLC_NOCACHE=1)
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 /home/nick/workspace/01a2c6a1-68cf-72e1-b55f-188f1cd5d835/findings/2026-12-30/ftlc-campaign/tasks/lib-014/15-thread-id-formatter/case.cpp -o /tmp/ftlc-lib-lib-014-lmd0njhp/15-thread-id-formatter_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2c6a1-68cf-72e1-b55f-188f1cd5d835/findings/2026-12-30/ftlc-campaign/tasks/lib-014/15-thread-id-formatter/case.cpp -o /tmp/ftlc-lib-lib-014-lmd0njhp/15-thread-id-formatter_gcc.out  # rc=1
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2c6a1-68cf-72e1-b55f-188f1cd5d835/findings/2026-12-30/ftlc-campaign/tasks/lib-014/15-thread-id-formatter/case.cpp -o /tmp/ftlc-lib-lib-014-lmd0njhp/15-thread-id-formatter_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=1
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

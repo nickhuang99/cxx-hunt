@@ -1,0 +1,20 @@
+1	std::basic_spanbuf::setbuf	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0ad423762e56 identical
+2	std::basic_spanbuf::seekoff	P0448R4	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #826 (no new issue)
+3	std::basic_spanbuf::seekpos	P0448R4	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #826 (no new issue)
+4	std::swap(std::basic_spanbuf)	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e37dc3701e75 identical
+5	std::swap(std::basic_spanbuf) (ADL)	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 197f6c787f2c identical
+6	std::basic_ospanstream::basic_ospanstream	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 04e4491416bc identical
+7	std::basic_ospanstream::operator=	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 d6eafbe308d5 identical
+8	std::basic_ospanstream::swap	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 36282bce62b5 identical
+9	std::basic_ospanstream::rdbuf	P0448R4	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #825 (no new issue)
+10	std::basic_ospanstream::span	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 856e25dfb738 identical
+11	std::swap(std::basic_ospanstream)	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e5b450a7228c identical
+12	std::swap(std::basic_ospanstream) (ADL)	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6329bdca57e5 identical
+13	std::operator<<(basic_ostream&, CharT / const CharT*) / rvalue stream	LWG1203	0	0	0	true	支持	3-way cc=0 run=0 md5 a7ee40b68e5f identical
+14	std::FILE	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4f8993851797 identical
+15	std::formatter<std::thread::id>	P2693R1	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0 ; NEW candidate -> issue-draft.md (dedup 0)
+16	std::formatter<std::thread::id> (real thread + FTM)	P2693R1	0	0	0	true	支持	3-way cc=0 run=0 md5 a36f154dd2dc identical
+17	std::hash<std::thread::id>	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4dde100d6c77 identical
+18	preprocessor (#elifdef / __has_include / stringize / paste)	P2334R1	0	0	0	true	支持	3-way cc=0 run=0 md5 696eb82b8016 identical
+19	operator new	N/A	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #1057 (no new issue)
+20	std::basic_string_view::ends_with	P0457R4	0	0	0	true	支持	3-way cc=0 run=0 md5 bd37c9a3af4b identical
