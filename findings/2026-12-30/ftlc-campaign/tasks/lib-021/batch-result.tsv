@@ -1,0 +1,20 @@
+1	std::ranges::basic_istream_view / views::istream (ranges)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c64916c052fa identical ; istringstream '10 20 30 x' stops on non-int; views::istream<int>(in2) alias
+2	std::views::all / all_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e179a3c202a9 identical ; all(lvalue) -> ref_view; all(rvalue) -> owning_view; lvalue mutation visible through view
+3	std::ranges::ref_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 06f7b239ec86 identical ; ref_view::base() aliases the underlying vector; mutation reflected
+4	std::ranges::filter_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 a8a85a6cbb31 identical ; filter_view base()/size via base; empty result for >4 threshold edge
+5	std::ranges::transform_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b3d5d80130ee identical ; transform_view::size() and base() on sized input
+6	std::ranges::take_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 f40bb3da0eb5 identical ; take(3) of 5; take(10) clamps; take_view::size(), base()
+7	std::ranges::take_while_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 a319401ad395 identical ; take_while stops at first false (10); predicate never true -> 0 elements
+8	std::ranges::drop_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3ba3d189d378 identical ; drop(2) of 5; drop(10) -> empty; drop_view::size()/base()
+9	std::ranges::drop_while_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 87dd86261db1 identical ; drop_while drops leading <3 only; subsequent 1,2 kept; base()
+10	std::ranges::lazy_split_view	P2210R2	0	0	0	true	支持	3-way cc=0 run=0 md5 3b08fbf55ea2 identical ; lazy_split ',' on 'a,bb,,c' -> 4 pieces/4 chars; multi-char pattern string_view '--' -> 3 pieces
+11	std::ranges::split_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 5f625d7988d9 identical ; split with string_view(",") pattern (C++20 range-pattern form); 4 pieces/4 chars; multi-char pattern 'bb' -> 2
+12	std::views::counted / counted_iterator	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 9a2c2c623383 identical ; views::counted(iter,3) is random_access; std::counted_iterator count()/deref
+13	std::ranges::common_view / views::common	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 1fd15943f3db identical ; take_while_view is not common_range (begin/end sentinel differ); views::common makes it common_range; iteration count and base() preserved
+14	std::ranges::elements_view	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 bd5e3d9d9147 identical ; elements<1> on vector<pair<int,string>> sums size; elements<0> on tuple<int,char> via views::elements
+15	std::ranges::keys_view / views::keys	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7a930a3a8350 identical ; views::keys(vector<pair<int,double>>) is elements_view<ref_view,...>,0; views::keys(std::map)
+16	std::numbers::pi / e / pi_v / sqrt2 / ln2 / phi / log10e / log2e	P0631R8	0	0	0	true	支持	3-way cc=0 run=0 md5 6adc8b816ec5 identical ; double constants + variable template pi_v<float>; static_assert on log2e
+17	std::midpoint	P0811R3	0	0	0	true	支持	3-way cc=0 run=0 md5 b2ef5a21d410 identical ; int/long/pointer/float midpoint; no overflow at INT_MAX with INT_MAX-1
+18	std::lerp	P0811R3	0	0	0	true	支持	3-way cc=0 run=0 md5 e2fc7afee879 identical ; double/float lerp at t=0,0.5,1; t=0.25; float overload
+19	<coroutine>: coroutine_handle / suspend_always / suspend_never / coroutine_traits / noop_coroutine	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 9350e1b16ea3 identical ; minimal generator with promise_type: co_yield 1; co_yield 2; handle resume/done/promise; coroutine_traits; noop_coroutine resume
+20	std::format / std::format_error / std::format_to_n / std::vformat (<format>)	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 bd14dc4381b3 identical ; format('{}-{:.2f}-{:04d}'); positional '{1}{0}{1}'; runtime std::vformat with too few args -> std::format_error; format_to_n truncation size
