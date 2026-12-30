@@ -43,3 +43,8 @@
 - lib-032: 17 支持 + 2 DIFF + 1 ftlc-unsupported (tzdb) → NEW **#1637** (chrono local_info/sys_info operator<< missing [chrono.sysinfo.observers]; godbolt sGYddGn69) and **#1638** (formatter<local_info>/<sys_info> missing, `incomplete type std::tuple_size<sys_info>`; godbolt o7ss9nxvh). HP 4-compiler: ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0.
 - lib-033: 17 支持 + 2 DIFF + 1 unsupported → same two issues (#1637 sys_info operator<<, #1638 sys_info formatter); leap_second no tzdb documented.
 - Maintainer notice (4 threads, blagodus a64-macos 0.5.6, no jrysana reply): 28517030458 lambda non-constexpr local const without capture accepted; 28492651478 dlsym fn ptr float arg; 28517029846 data member vs static member fn same name; 28517029724 enum name shadowing outer struct — noted only.
+
+## Update 21:16 — lib-034..lib-038 (01a2c6a1-64a8 [3/3], commit 62aad1b2)
+- lib-034 20 支持, lib-035 20 支持, lib-036 20 支持 (HP spot-check 01 time_point/error_code/tuple: md5 match).
+- lib-037: 18 支持 + 1 DIFF + 1 拒绝 → 01-header-generator (C++23 <generator> accepted at -std=c++20) = known family #1391 (newer-standard leak); 13 <hazard_pointer> three-way 拒绝; no new issue. HP re-ran 0.5.5/0.5.6 rc=0 `3`, gcc rc=1.
+- lib-038: 16 支持 + 1 DIFF + 1 unsupported + 2 拒绝 → 10-header-expected = known #1383 (C++23 <expected> accepted at -std=c++20); 06 <strstream> documented unsupported; <rcu>/<linalg> three-way 拒绝; no new issue. HP re-ran 0.5.5/0.5.6 rc=0 `5 1`, gcc rc=1.
