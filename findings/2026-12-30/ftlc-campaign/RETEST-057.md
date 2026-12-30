@@ -20,3 +20,8 @@
 - 对比 0.5.6 基线：0.5.6 是 PASS 1697/REGRESSION 2（旧期望）/0.5.5 是 1704/0。0.5.7 新 FIXED 10 例：cpp11-batch-01/n2255-type-traits、cpp23-lib-batch-10/basic_string-assign_range、replace_with_range、assign_range、append_range、cpp23-lib-batch-12/17-forward、cpp23-lib-batch-13/08-queue-formatter、10-std-formatter-queue、cpp23-lib-batch-16/pq-formatter、cpp26-lib-batch-02/p2870r3-remove-reserve-noarg。
 - 2 例 EXPECTATION-STALE（旧期望与 0.5.7 行为变化，非缺陷）：cpp14-lib-batch-01/02-transparent-operator-functors、cpp23-lib-batch-06/05-range-reference-traits。
 - TSV 落 `suite/baseline/run-0.5.7-stage1.tsv`；raw JSON `RETEST-057-raw.json`。
+
+## ③ 三条修好的运行期复核（HP 四家）
+- #1400：0.5.7 rc=0 输出 `int=[[1, 2]]`，gcc 16.2.0 带 gcc16 headers 同样 `int=[[1, 2]]`（早先用默认头 gcc 报缺 <format>，加 -isystem 16.2.0 后一致）。
+- #1297：两者均编译 rc=0 无输出（deprecated reserve() 无参重载可编译）。
+- #1376：两者均输出 `234`。
