@@ -1,0 +1,21 @@
+feature	page	cxx std
+std::from_range_tstd::from_range	ranges/from range	C++23
+to	ranges/to	C++23
+elements_of	ranges/elements of	C++23
+iterator_tconst_iterator_tsentinel_tconst_sentinel_t	ranges/iterator t	C++23
+range_reference_trange_const_reference_trange_rvalue_reference_trange_common_reference_t	ranges/range reference t	C++23
+constant_range	ranges/constant range	C++23
+repeat_viewviews::repeat	ranges/repeat view	C++23
+as_rvalue_viewviews::as_rvalue	ranges/as rvalue view	C++23
+join_with_viewviews::join_with	ranges/join with view	C++23
+as_const_viewviews::as_const	ranges/as const view	C++23
+enumerate_viewviews::enumerate	ranges/enumerate view	C++23
+zip_viewviews::zip	ranges/zip view	C++23
+zip_transform_viewviews::zip_transform	ranges/zip transform view	C++23
+adjacent_viewviews::adjacent	ranges/adjacent view	C++23
+views::pairwise	ranges/adjacent view	C++23
+adjacent_transform_viewviews::adjacent_transform	ranges/adjacent transform view	C++23
+views::pairwise_transform	ranges/adjacent transform view	C++23
+chunk_viewviews::chunk	ranges/chunk view	C++23
+slide_viewviews::slide	ranges/slide view	C++23
+chunk_by_viewviews::chunk_by	ranges/chunk by view	C++23

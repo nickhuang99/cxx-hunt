@@ -1,0 +1,21 @@
+feature	page	cxx std
+to_underlying	utility/to underlying	C++23
+forward_like	utility/forward like	C++23
+expected	utility/expected	C++23
+basic_spanbuf	io/basic spanbuf	C++23
+basic_ispanstream	io/basic ispanstream	C++23
+basic_ospanstream	io/basic ospanstream	C++23
+basic_spanstream	io/basic spanstream	C++23
+print	io/print	C++23
+println	io/println	C++23
+vprint_unicodevprint_unicode_buffered	io/vprint unicode	C++23
+vprint_nonunicodevprint_nonunicode_buffered	io/vprint nonunicode	C++23
+print(std::ostream)	io/basic ostream/print	C++23
+println(std::ostream)	io/basic ostream/println	C++23
+stacktrace_entry	utility/stacktrace entry	C++23
+basic_stacktrace	utility/basic stacktrace	C++23
+move_only_function	utility/functional/move only function	C++23
+bind_frontbind_back	utility/functional/bind front	C++23
+invokeinvoke_r	utility/functional/invoke	C++23
+range_formatter	utility/format/range formatter	C++23
+noreplace	io/ios base/openmode	C++23

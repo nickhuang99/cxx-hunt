@@ -1,0 +1,21 @@
+feature	page	cxx std
+flat_set	container/flat set	C++23
+flat_multiset	container/flat multiset	C++23
+flat_map	container/flat map	C++23
+flat_multimap	container/flat multimap	C++23
+mdspan	container/mdspan	C++23
+layout_left	container/mdspan/layout left	C++23
+layout_right	container/mdspan/layout right	C++23
+layout_stride	container/mdspan/layout stride	C++23
+default_accessor	container/mdspan/default accessor	C++23
+set::insert_range	container/set/insert range	C++23
+insert_range	container/set/insert range	C++23
+multiset::insert_range	container/multiset/insert range	C++23
+insert_range	container/multiset/insert range	C++23
+operator==operator	container/flat multimap/operator cmp	C++23
+std::swap(std::flat_multimap)	container/flat multimap/swap2	C++23
+erase_if(std::flat_multimap)	container/flat multimap/erase if	C++23
+std::uses_allocator	container/flat multimap/uses allocator	C++23
+sorted_equivalentsorted_equivalent_t	container/sorted equivalent	C++23
+vector::assign_range	container/vector/assign range	C++23
+vector::insert_range	container/vector/insert range	C++23
