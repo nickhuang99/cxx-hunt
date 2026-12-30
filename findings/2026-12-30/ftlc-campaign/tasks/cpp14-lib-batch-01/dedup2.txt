@@ -1,0 +1,57 @@
+Q: repo:rysana-os/ftlc static-assert-unchecked
+  total 5 None
+   #925 [open] C++: static_assert silently accepts a call with unsatisfied constraints even under -Werror=static-assert-unchecked
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporar
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+Q: repo:rysana-os/ftlc static assertion not checked
+  total 9 None
+   #410 [open] Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporar
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+   #1062 [open] C++: a class that only another file defines is complete in a concept
+Q: repo:rysana-os/ftlc cannot evaluate static_assert
+  total 5 None
+   #410 [open] Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporar
+   #397 [closed] C++: calling a lambda that was passed as a parameter is not a constant expression
+Q: repo:rysana-os/ftlc static_assert member type
+  total 16 None
+   #1317 [open] C++26: static_assert accepts a plain const char* pointer as message (P2741R3)
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+   #1175 [open] C++: `s.*p` with a pointer to member function is accepted outside a call in SFINAE contexts
+   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+   #1191 [open] C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+   #1036 [open] C++ rejects a variable template redeclaration whose type is a dependent decltype
+Q: repo:rysana-os/ftlc static_assert missing member
+  total 3 None
+   #1191 [open] C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17)
+Q: repo:rysana-os/ftlc array at constexpr out of range
+  total 4 None
+   #928 [open] 0.5.0 regression: a64: a chain of character range checks is no longer turned into a lookup table, 13x slower
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+Q: repo:rysana-os/ftlc constexpr evaluation array
+  total 2 None
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+Q: repo:rysana-os/ftlc constexpr operator complex C++14
+  total 0 None
+Q: repo:rysana-os/ftlc complex operator+ constexpr
+  total 1 None
+   #91 [open] The standard library lives in the global namespace
+Q: repo:rysana-os/ftlc integer_sequence tuple_size
+  total 0 None
+Q: repo:rysana-os/ftlc class template argument deduction less
+  total 1 None
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc CTAD std::less
+  total 0 None

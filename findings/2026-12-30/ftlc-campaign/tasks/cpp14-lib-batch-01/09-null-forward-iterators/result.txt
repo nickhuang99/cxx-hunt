@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 09-null-forward-iterators — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=aa3caea5119d70d4a88645f424815c4a
+STDOUT (identical for all three, newline shown as \n): eq=1 ne=0 same_const=1 s=1 l=1 f=1 d=1 st=1 m=1 a=1 empty_beg_end=1 copy=1\n
+
+VERDICT: 支持
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_null_iterators`: gcc = 201304L, clang = 201304L, ftlc does NOT define it → known #701 class (missing FTM macro), feature works.
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, md5 aa3caea5): null forward iterators compare equal across all containers tested. FTM absence is #701, not re-filed.

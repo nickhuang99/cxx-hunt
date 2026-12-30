@@ -1,0 +1,76 @@
+Q: repo:rysana-os/ftlc constexpr nested type static_assert
+  total 2 None
+   #464 [open] std::is_default_constructible_v returns false when a nested class initializer uses a private constant of its enclosing c
+   #92 [open] Class templates are instantiated when they are named
+Q: repo:rysana-os/ftlc static_assert false accepted
+  total 9 None
+   #1175 [open] C++: `s.*p` with a pointer to member function is accepted outside a call in SFINAE contexts
+   #488 [open] A concept defined as `a ? b : c` without parentheses is accepted and the part after `?` is ignored
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& instead o
+   #1191 [open] C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc nonexistent member type
+  total 0 None
+Q: repo:rysana-os/ftlc missing nested type accepted
+  total 3 None
+   #1181 [open] C++: explicit specialization of a member function template with decltype(lambda) template argument is rejected
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #447 [open] 12 valid C++23 snippets are rejected (reduced from a large C++ application)
+Q: repo:rysana-os/ftlc array at constexpr
+  total 19 None
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporar
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #928 [open] 0.5.0 regression: a64: a chain of character range checks is no longer turned into a lookup table, 13x slower
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #670 [open] std::max/std::min float/double array reductions stay scalar and lower to vcomisd + GPR select (3.2-4.9x slower)
+Q: repo:rysana-os/ftlc constexpr at out of range
+  total 13 None
+   #1303 [open] C++20: ftlc accepts constexpr std::string out-of-bounds subscript in a static_assert ([expr.const]/5)
+   #928 [open] 0.5.0 regression: a64: a chain of character range checks is no longer turned into a lookup table, 13x slower
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #1030 [open] Wrong code: `s.substr("l")` on a `std::string` is accepted with the pointer as the position, so `requires { s.substr(x);
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+Q: repo:rysana-os/ftlc out_of_range constant expression
+  total 0 None
+Q: repo:rysana-os/ftlc array::at constant expression
+  total 1 None
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+Q: repo:rysana-os/ftlc initializer_list constexpr
+  total 1 None
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+Q: repo:rysana-os/ftlc initializer_list pointer
+  total 3 None
+   #780 [open] `std::regex_iterator` and `std::regex_token_iterator` equality ignore required identity fields
+   #187 [closed] `L{"abc", 1}` with an `initializer_list<V>` constructor is rejected when `V` has a deleted pointer constructor template
+   #159 [closed] C++: compiler stack limit during list initialization with a dependent initializer_list element type
+Q: repo:rysana-os/ftlc initializer_list static_assert
+  total 4 None
+   #1214 [open] ftlc accepts auto x{1,2} under -std=c++17 (ill-formed per N3922 / [dcl.type.auto.deduct])
+   #265 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`
+   #267 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17)
+Q: repo:rysana-os/ftlc initializer_list iterator arithmetic
+  total 0 None
+Q: repo:rysana-os/ftlc operator""h
+  total 57 None
+   #747 [open] C++23 considers reversed `operator==` candidates despite matching nonmember `operator!=` declarations
+   #1090 [open] A local operator template in one C++ file removes a shared header’s operator== from the next file
+   #1194 [open] C++: `x == 0` is ambiguous with the built-in operator if `x` converts to a pointer to member and `operator==(X, nullptr_
+   #3 [open] a64-macos: missing <arm_neon.h> header
+   #557 [open] std::default_searcher / forward std::search rescans from every position without a first-element scan (2.6-3.6x slower)
+   #44 [open] C++: LLVM 19.1.7 `LLVMSupport` frontend failures (`ArrayRef` from `const T[N]`, `ADL::begin` ambiguity, C++20 `operator=
+Q: repo:rysana-os/ftlc chrono literal ambiguous
+  total 0 None
+Q: repo:rysana-os/ftlc duration literal int
+  total 2 None
+   #756 [open] Negative duration formatting omits or misplaces `-` before `%q` and `%%` conversion specifiers
+   #1164 [open] x64 codegen regressions vs GCC 16 (-O3 -march=haswell): __builtin_cpu_supports, unhoisted loop div, IV imul, int8 minmax
+Q: repo:rysana-os/ftlc literal operator ambiguous
+  total 1 None
+   #747 [open] C++23 considers reversed `operator==` candidates despite matching nonmember `operator!=` declarations
+Q: repo:rysana-os/ftlc chrono_literals
+  total 1 None
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work

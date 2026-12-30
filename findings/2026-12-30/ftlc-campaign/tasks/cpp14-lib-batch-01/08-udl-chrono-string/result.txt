@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 08-udl-chrono-string — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=376383cfb8e5828ad904d64b108ef882
+STDOUT (identical for all three, newline shown as \n): s1=hello s2len=5 nul_at2=1 s3len=0 s4len=11 s5=xy values_ok=1\nh=2 min=90 s=3 ms=250 us=7 ns=9 frac=1.50 fms=2.50 fh=0.50 h2=4\n
+
+CASE: probe_chrono_literal_direct_call.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA same_out=false out_md5=8b0ef1868cce1a097fef9a0997dc4afe
+ftlc  stderr[0]: 08-udl-chrono-string/probe_chrono_literal_direct_call.cpp:4:33: error: call to 'operator""h' is ambiguous
+
+VERDICT: 支持
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_chrono_udls` and `__cpp_lib_string_udls`: gcc 16.2 = 201304L, clang 23.1.7 = 201304, ftlc 0.5.5 does NOT define either → known #701 class (missing FTM macros), the feature itself works — noted, not re-filed.
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, md5 376383cf); both UDL families work including the floating literal forms. Probe `operator""h(4)` (direct call with int) is ambiguous on ftlc but accepted by gcc/clang: libstdc++ implements the integer form as a template<char...> literal-operator template, so only the long double overload is callable with an int; the standard (time.syn) declares operator""h(unsigned long long) and operator""h(long double), under which an int argument is genuinely ambiguous — ftlc is conforming, gcc/clang are the outlier (libstdc++ implementation choice) → not a ftlc bug, recorded as note only. PROBES: ftlc cc=1 `call to 'operator""h' is ambiguous` (candidates unsigned long long / long double, int->both is a conversion); gcc=clang cc=0 run=0 output `16 4.0`. Literal forms 2h/1.5s work identically on all three.

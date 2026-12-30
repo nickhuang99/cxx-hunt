@@ -1,0 +1,22 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-result-of-sfinae — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=15e87e7b433d583c7366149ed0607f57
+STDOUT (identical for all three, newline shown as \n): non-callable\nhas=1/0 nc=1\n
+
+CASE: min_static_assert_missing_type.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+gcc   stderr[0]: 03-result-of-sfinae/min_static_assert_missing_type.cpp:3:36: error: 'type' is not a member of 'NoType'
+clang stderr[0]: 03-result-of-sfinae/min_static_assert_missing_type.cpp:3:36: error: no member named 'type' in 'NoType'
+
+CASE: probe_result_of_incomplete_in_static_assert.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+gcc   stderr[0]: 03-result-of-sfinae/probe_result_of_incomplete_in_static_assert.cpp:4:60: error: 'type' is not a member of 'std::result_of<F(Incomplete&)>'
+clang stderr[0]: 03-result-of-sfinae/probe_result_of_incomplete_in_static_assert.cpp:4:60: error: no member named 'type' in 'std::result_of<F (Incomplete &)>'
+
+VERDICT: DIFF
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_result_of_sfinae` = 201210L on all three (gcc/clang print 201210 without L suffix).
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, `non-callable\nhas=1/0 nc=1\n`, md5 15e87e7b): the N3462 SFINAE surface is present and identical. DIFF probes: inside a static_assert, a missing-member type is NOT diagnosed — `static_assert(std::is_same<NoType::type, int>::value, "x")` (and `std::result_of<F(Incomplete&)>::type` in the same position) compile with ftlc (cc=0) while gcc=clang reject; outside a static_assert (`bool b = std::is_same<NoType::type,int>::value;`) all three diagnose it. Same root cause as known #410 (`static_assert` condition parsed inside `softly`, src/front/parse_decls.cpp:2350-2382) → known #410, no new issue. PROBES: min_static_assert_missing_type.cpp: ftlc cc=0 run=0 with NO diagnostic; gcc=clang cc=1 (`'type' is not a member of 'NoType'` / `no member named 'type'`). probe_result_of_incomplete_in_static_assert.cpp: ftlc cc=0, gcc=clang cc=1 (`'type' is not a member of 'std::result_of<F(Incomplete&)>'`). Non-static_assert form (k_mech.cpp, not shipped) rejects on all three. Known #410 open (same mechanism, older version); #888/#925/#1223 are the same static-assert-unchecked family.

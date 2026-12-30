@@ -1,0 +1,17 @@
+# dedup search — 01-constexpr-complex (constexpr non-member complex operators accepted under -std=c++14)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no existing issue for "constexpr operator+ on std::complex in C++14 mode".
+#   Closest: #1294 (open, C++20 complex transcendentals constexpr — different functions/standard), #1233 (open, C++23
+#   pair ctor leaking into C++17 — same std-mode leak shape, different feature), #91 (open, std namespace).
+#   -> NEW candidate draft (HP review; docs/differences.md says -std=c++<26 compiles C++23, so may be ruled by-design,
+#      but the feature here is P0415R1 C++20 constexpr complex operators and it is missing in C++14/17 modes).
+# --- raw query output ---
+Q: repo:rysana-os/ftlc complex constexpr | total 2
+   #1294 [open] C++20: ftlc accepts constexpr std::sqrt(std::complex) (complex transcendentals are not constexpr in C++20)
+   #91 [open] The standard library lives in the global namespace
+Q: repo:rysana-os/ftlc constexpr operator+ complex | total 1
+   #91 [open] The standard library lives in the global namespace
+Q: repo:rysana-os/ftlc operator+ complex C++14 | total 0
+Q: repo:rysana-os/ftlc C++14 complex | total 1
+   #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)

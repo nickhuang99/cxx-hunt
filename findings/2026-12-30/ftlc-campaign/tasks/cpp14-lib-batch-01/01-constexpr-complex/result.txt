@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 01-constexpr-complex — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=21e56eccb24dfd3fcfa6f5d0436857fe
+STDOUT (identical for all three, newline shown as \n): 1.0 2.0 0.50 2.0 1.5\n
+
+CASE: probe_constexpr_complex_operator_plus.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+gcc   stderr[0]: 01-constexpr-complex/probe_constexpr_complex_operator_plus.cpp:4:40: error: call to non-'constexpr' function 'std::complex<_Tp> std::operator+(const complex<_Tp>&, const complex<_Tp>&
+clang stderr[0]: 01-constexpr-complex/probe_constexpr_complex_operator_plus.cpp:4:32: error: constexpr variable 's' must be initialized by a constant expression
+
+VERDICT: DIFF
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_constexpr_complex` = 201711L (ftlc) — gcc 16.2 / clang 23.1.7 do NOT define it in -std=c++14 (value 201711L is the C++20 value) → #701-class FTM value/definition difference, not re-reported.
+RATIONALE: case.cpp positive surface (N3302: literal complex, real/imag/assign in constant expressions) agrees on all three (cc=0, run=0, md5 21e56ecc). DIFF probe: ftlc accepts the C++23-mode constexpr non-member operators (`constexpr std::complex<double> s = a + b;`, also `-a`, `a*b`) under -std=c++14 where gcc=clang reject (operator+ is not constexpr before C++20). Same shape as the std-mode leak #1233; no duplicate issue found — draft in issue-draft.md (note: docs/differences.md declares -std=c++<26 compiles C++23, so HP may rule it by-design). PROBES: ftlc cc=0 run=0 (out 4.0), gcc cc=1 `call to non-'constexpr' function std::operator+(const complex&, const complex&)`, clang cc=1 `constexpr variable 's' must be initialized by a constant expression`. Same in -std=c++17; with -std=c++20 gcc accepts (clang still rejects, libstdc++ 11 header).

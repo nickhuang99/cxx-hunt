@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 13-integer-sequence — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=67946f5f1955926b04f8dfdca0785fa6
+STDOUT (identical for all three, newline shown as \n): total=42 size=3\n
+
+CASE: probe_tuple_size_integer_sequence.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+gcc   stderr[0]: 13-integer-sequence/probe_tuple_size_integer_sequence.cpp:3:61: error: incomplete type 'std::tuple_size<std::integer_sequence<long unsigned int, 0, 1, 2, 3> >' used in nested name spe
+clang stderr[0]: 13-integer-sequence/probe_tuple_size_integer_sequence.cpp:3:15: error: implicit instantiation of undefined template 'std::tuple_size<std::integer_sequence<unsigned long, 0, 1, 2, 3>>'
+
+VERDICT: DIFF
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_integer_sequence` = 201304L on all three (gcc/clang print 201304 without L).
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, md5 67946f5f) — N3658 itself works. DIFF probe: `std::tuple_size<std::make_index_sequence<4>>::value` is accepted by ftlc under -std=c++14 while gcc=clang reject (the tuple_size<integer_sequence> specialization is C++26 [intseq.binding]; gcc --std=c++26 accepts, clang 23.1.7 with libstdc++ 11 does not). Generic std-mode leak (docs/differences.md: every -std=c++<26 compiles C++23 — and ftlc's prelude carries the C++26 specialization). Dedup 0 hits — draft in issue-draft.md. PROBES: ftlc cc=0 run=0; gcc cc=1 `incomplete type std::tuple_size<...> used in nested name specifier`, clang cc=1 `implicit instantiation of undefined template`. Same in -std=c++17/23 (gcc accepts at -std=c++26).

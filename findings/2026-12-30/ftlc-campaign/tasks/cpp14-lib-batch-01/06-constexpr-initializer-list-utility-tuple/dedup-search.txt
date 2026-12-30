@@ -1,0 +1,24 @@
+# dedup search — 06-constexpr-initializer-list-utility-tuple (static_assert on constexpr initializer_list iterators is "not checked")
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: KNOWN — false/unchecked static_assert family #888 (warning "static assertion not checked",
+#   open), #410 (errors in a static_assert condition ignored, open), #925/#926/#1223.
+#   Per batch constraint: #888/#410 are open known issues; no new issue.
+# --- raw queries ---
+Q: repo:rysana-os/ftlc static-assert-unchecked | total 5
+   #925 [open] C++: static_assert silently accepts a call with unsatisfied constraints even under -Werror=static-assert-unchecked
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporary
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+Q: repo:rysana-os/ftlc static assertion not checked | total 9
+   #410 [open] Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass
+   #888 [open] A false `static_assert` passes with a warning: ...
+Q: repo:rysana-os/ftlc initializer_list constexpr | total 1
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+Q: repo:rysana-os/ftlc initializer_list static_assert | total 4
+   #1214 [open] ftlc accepts auto x{1,2} under -std=c++17 ...
+   #265 [closed], #267 [closed] (auto t = {a,a})
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple ...
+Q: repo:rysana-os/ftlc initializer_list iterator arithmetic | total 0
+Q: repo:rysana-os/ftlc tuple_size integer_sequence | total 0

@@ -1,0 +1,25 @@
+# dedup search — 05-constexpr-array (constexpr std::array::at(5) out-of-range accepted in a constant expression)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no duplicate for array::at out of range in constant evaluation.
+#   Related open issue #1303 is the same class but for constexpr std::string subscript (not array::at):
+#   "ftlc accepts constexpr std::string out-of-bounds subscript in a static_assert ([expr.const]/5)" — different type.
+#   #888/#410 static_assert family also related but different cause (this one is a real evaluation result, not an unchecked assert).
+#   -> NEW candidate draft (HP review).
+# --- raw query output ---
+Q: repo:rysana-os/ftlc constexpr at out of range | total 13
+   #1303 [open] C++20: ftlc accepts constexpr std::string out-of-bounds subscript in a static_assert ([expr.const]/5)
+   #928 [open] 0.5.0 regression: a64: a chain of character range checks is no longer turned into a lookup table, 13x slower
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #1030 [open] Wrong code: `s.substr("l")` on a `std::string` is accepted with the pointer as the position ...
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+Q: repo:rysana-os/ftlc array at constexpr | total 19
+   #888 [open] A false `static_assert` passes with a warning: ...
+   #701 [open] ...
+Q: repo:rysana-os/ftlc out_of_range constant expression | total 0
+Q: repo:rysana-os/ftlc array::at constant expression | total 1
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+Q: repo:rysana-os/ftlc constexpr evaluation array | total 2
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+   #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)

@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 06-constexpr-initializer-list-utility-tuple — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=ac1784773367c72fed8086d91e2b6c51
+STDOUT (identical for all three, newline shown as \n): 3 1 8 2.5 z 1 3 9\n
+ftlc  warning[0]: 06-constexpr-initializer-list-utility-tuple/case.cpp:11:15: warning: static asserti
+
+CASE: min_static_assert_initializer_list_iter.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+ftlc  warning[0]: 06-constexpr-initializer-list-utility-tuple/min_static_assert_initializer_list_iter
+gcc   stderr[0]: 06-constexpr-initializer-list-utility-tuple/min_static_assert_initializer_list_iter.cpp:3:30: error: static assertion failed: should be FALSE: 1 != 2
+clang stderr[0]: 06-constexpr-initializer-list-utility-tuple/min_static_assert_initializer_list_iter.cpp:3:15: error: static assertion failed due to requirement 'il.begin() + 1 == il.end() - 1': shoul
+
+VERDICT: DIFF
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_constexpr_utility` = 201811L and `__cpp_lib_constexpr_tuple` = 201811L on ftlc only (C++20 values, undefined for gcc/clang in -std=c++14) → #701-class definition/value difference, not re-reported.
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, md5 ac178477) — the tuple/pair constexpr surface works. DIFF probe: a static_assert whose condition involves a constexpr initializer_list's iterators is NOT evaluated by ftlc — it emits `warning: static assertion not checked: FTLC cannot evaluate ... [-Wstatic-assert-unchecked]` and exits 0, while gcc=clang reject (`il.begin() + 1 == il.end() - 1` is false -> static assertion failed). Same family as known #888 (false static_assert passes with a warning) and #925/#410 → no new issue. (case.cpp also triggers that warning on its two initializer_list static_asserts: il.size()==3 and *il.begin()...; they are true so the program still agrees, but the checks are unchecked in ftlc.) PROBES: ftlc cc=0 run=0 with warning `static assertion not checked: FTLC cannot evaluate 'il.begin() + 1 == il.end() - 1' [-Wstatic-assert-unchecked]`; gcc=clang cc=1 `static assertion failed` (value is false). Non-constexpr initializer_list runtime iterator arithmetic works on all three.

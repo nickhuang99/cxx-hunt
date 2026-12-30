@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 02-transparent-operator-functors — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=48b1f8d234be301806e0be70b074b83b
+STDOUT (identical for all three, newline shown as \n): 1 0 1 1 1 1 1 1 1 1 1\n
+
+CASE: probe_ctad_less.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=-
+gcc   stderr[0]: 02-transparent-operator-functors/probe_ctad_less.cpp:2:23: error: missing template arguments before 'l'
+clang stderr[0]: 02-transparent-operator-functors/probe_ctad_less.cpp:2:18: error: use of class template 'std::less' requires template arguments
+
+VERDICT: DIFF
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_transparent_operators`: ftlc 201510L, clang 201510 (no L suffix), gcc 16.2 does not define it under -std=c++14 unless <version>/__glibcxx_want_all is included → no ftlc-vs-clang value difference; gcc's absence is a header-layout choice (bits/version.h gates it on __glibcxx_want_transparent_operators).
+RATIONALE: case.cpp agrees on all three (cc=0, run=0, md5 48b1f8d2): all six void specializations present and transparent, deduced comparisons and constexpr call match. DIFF probe: `std::less l;` (class template argument deduction, a C++17 feature) is accepted by ftlc under -std=c++14 while gcc=clang reject (they accept it at -std=c++17). This is the generic std-mode leak (docs/differences.md: every -std=c++<26 compiles C++23); dedup 0 hits (CTAD std::less) — draft in issue-draft.md. PROBES: ftlc cc=0 run=0 (l(1,2) -> return 0), gcc cc=1 `missing template arguments before 'l'`, clang cc=1 `use of class template 'std::less' requires template arguments`. gcc=clang accept at -std=c++17/20.

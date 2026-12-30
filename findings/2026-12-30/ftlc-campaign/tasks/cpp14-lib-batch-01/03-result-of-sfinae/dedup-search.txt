@@ -1,0 +1,38 @@
+# dedup search — 03-result-of-sfinae (static_assert condition with missing member type accepted)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: KNOWN #410 (open) — "Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass"
+#   (same mechanism: Parser::static_assertion() parses the condition inside softly, parse_decls.cpp:2350-2382).
+#   Same family: #888 (false static_assert passes with a warning), #925 (constraint call), #1223 (constexpr bad()), #926.
+#   -> no new issue; this case is a concrete instance of #410 (missing nested type inside is_same/result_of in a static_assert).
+# --- raw query output ---
+Q: repo:rysana-os/ftlc static assertion not checked | total 9
+   #410 [open] Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporary
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+Q: repo:rysana-os/ftlc cannot evaluate static_assert | total 5
+   #410 [open] Some errors in a `static_assert` condition are ignored, so a false `static_assert` can pass
+   #926 [open] C++26: constexpr std::pow(2.0, -3.0) leaves both true and false static assertions unchecked
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #888 [open] A false `static_assert` passes with a warning: a local `static constexpr` object with a destructor, made from a temporary
+   #397 [closed] C++: calling a lambda that was passed as a parameter is not a constant expression
+Q: repo:rysana-os/ftlc static_assert member type | total 16
+   #1317 [open] C++26: static_assert accepts a plain const char* pointer as message (P2741R3)
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression
+   #1175 [open] C++: `s.*p` with a pointer to member function is accepted outside a call in SFINAE contexts
+   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+   #1191 [open] C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+   #1036 [open] C++ rejects a variable template redeclaration whose type is a dependent decltype
+Q: repo:rysana-os/ftlc static_assert missing member | total 3
+   #1191 [open] C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the function pointer type
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17)
+Q: repo:rysana-os/ftlc result_of incomplete | total 0
+Q: repo:rysana-os/ftlc N3462 | total 0
+Q: repo:rysana-os/ftlc nonexistent member type | total 0
+Q: repo:rysana-os/ftlc missing nested type accepted | total 3
+   #1181 [open] C++: explicit specialization of a member function template with decltype(lambda) template argument is rejected
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #447 [open] 12 valid C++23 snippets are rejected (reduced from a large C++ application)

@@ -1,0 +1,13 @@
+# dedup search — 02-transparent-operator-functors (class template argument deduction `std::less l;` accepted under -std=c++14)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no existing issue for CTAD on std::less under -std=c++14.
+#   Closest: #1285 (open, deduction guide declared for an alias template, C++20) — different;
+#   #701 (FTM macros) — unrelated. The general "every -std=c++<26 compiles C++23" statement is in docs/differences.md,
+#   and the campaign treats std-mode leaks as DIFF candidates (cf. #1233). -> NEW candidate draft.
+# --- raw query output ---
+Q: repo:rysana-os/ftlc CTAD class template argument deduction | total 1
+   #1285 [open] C++20: deduction guide declared for an alias template is accepted ([temp.deduct.guide]/1,3)
+Q: repo:rysana-os/ftlc class template argument deduction less | total 1
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc CTAD std::less | total 0

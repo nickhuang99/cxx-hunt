@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 07-integral-constant — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=3cd92147cbe2fc9bc0ef6c6520435612
+STDOUT (identical for all three, newline shown as \n): 42 42 42 1 1 14\n
+
+VERDICT: 支持
+FTM (ftlc -std=c++14 -dM -E): `__cpp_lib_integral_constant_callable` = 201304L on all three (gcc/clang print 201304 without L).
+RATIONALE: All N3545 static_asserts compile and output is byte-identical on all three (cc=0, run=0, md5 3cd92147). operator()() is present, constexpr and noexcept on ftlc.

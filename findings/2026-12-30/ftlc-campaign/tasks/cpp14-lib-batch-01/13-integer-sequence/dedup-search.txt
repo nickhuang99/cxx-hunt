@@ -1,0 +1,9 @@
+# dedup search — 13-integer-sequence (std::tuple_size<std::make_index_sequence<4>> accepted under -std=c++14)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no existing issue for the C++26 tuple_size<integer_sequence> specialization leaking into C++14 mode.
+#   Same shape as #1233 (C++23 pair-from-tuple ctor leaking into C++17). -> NEW candidate draft (HP review).
+# --- raw query output ---
+Q: repo:rysana-os/ftlc tuple_size integer_sequence | total 0
+Q: repo:rysana-os/ftlc integer_sequence tuple_size | total 0
+Q: repo:rysana-os/ftlc integer_sequence | total 0

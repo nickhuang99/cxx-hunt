@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++14 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 04-constexpr-chrono — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=dee58a51ed253d8a1db261630e390a69
+STDOUT (identical for all three, newline shown as \n): 5000 2000000 3250 1.5 1 4500\n
+
+VERDICT: 支持
+FTM (ftlc -std=c++14 -dM -E): no __cpp_lib_constexpr_chrono macro exists in C++14 (none of the three defines it); no FTM difference.
+RATIONALE: All static_asserts compile and the runtime output is byte-identical on all three (cc=0, run=0, md5 dee58a51). duration/time_point/duration_cast constexpr surface of N3469 fully works on ftlc.
