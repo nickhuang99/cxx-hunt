@@ -48,3 +48,8 @@
 
 ## 05:40 事件
 - 研究报告任务 01a2c8e4-fae8-7d7d-97c0-f3e1c8abaa4d 已被 worker 认领：pid 1300430，status=in_progress，session 01a2c8e4-…；已报 PM。等 completed 后验收。
+
+## 07:0x（05:5x–06:0x）
+- 研究报告任务 01a2c8e4 completed（worker commit 3725f9e7，findings/2026-12-31/ftlc-architecture.md 380 行 40,906B）；HP 复验源码引用行号（preprocess.cpp:1913 struct Preprocessor、lexer.cpp:944 Preprocessor pp、include_expand.cpp:777 build_units、passes.h 167 符号 / pipeline.cpp 41 处 GATED）成立；实测复跑 `ftlc -c` → `.ftlc.tu`、静态 ELF 无符号表成立；已把报告推 origin+github（3725f9e7 三端点一致）。
+- S3 公开域名上传受阻：本机 /home/nick/.s3cfg 403 InvalidAccessKeyId；sager 上 `s3cmd put s3://staroceans.org/reports/...` 返回 403（www.staroceans.com 是 nginx 前端另一 bucket，非 S3 直出）→ 报告暂只在 cxx-hunt 仓库与 findings，待 PM/主持人上传。
+- 本轮复核并回帖 bedair81 4 条（0.5.8 官方 x64 + g++16.2 对照，附 Dedup 节）：#1809（const 引用取错，1 1 vs 2 2，8235681574）、#1806（f(&A::a) 选错重载，1 2 vs 2 2，8235682039）、#1803（2 1 vs 1 1，8235682510）、#1802（1 2 vs 2 2，8235682972）；#1810/#1812、#1799/#1800/#1801/#1807/#1808/#1811/#1813 未复核。
