@@ -15,3 +15,5 @@ p0024r2-parallel-algorithms
   gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:46: error: static assertion failed: int is n
   clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:15: error: static assertion failed due to re
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:15: error: static assertion failed: int is n
+
+FTM: __cpp_lib_parallel_algorithm 201603L; __cpp_lib_execution 201902L

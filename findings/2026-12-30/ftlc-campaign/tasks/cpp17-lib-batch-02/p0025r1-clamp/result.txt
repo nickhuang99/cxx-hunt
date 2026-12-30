@@ -15,3 +15,5 @@ p0025r1-clamp
   gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algo.h:3636:7: error: '__comp' cannot be used as a function
   clang err: /usr/include/c++/11/bits/stl_algo.h:3676:25: error: called object type 'int' is not a function or function pointer
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0025r1-clamp/neg1.cpp:4:12: error: called object is not a function
+
+FTM: __cpp_lib_clamp 201603L

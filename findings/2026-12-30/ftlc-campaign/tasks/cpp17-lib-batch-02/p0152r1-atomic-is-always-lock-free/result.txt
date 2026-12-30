@@ -15,3 +15,5 @@ p0152r1-atomic-is-always-lock-free
   gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0152r1-atomic-is-always-lock-free/neg1.cpp:3:49: error: 'std::atomic<int>::is_alwa
   clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0152r1-atomic-is-always-lock-free/neg1.cpp:3:49: error: called object type 'bool' 
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0152r1-atomic-is-always-lock-free/neg1.cpp:3:49: error: called object is not a fun
+
+FTM: __cpp_lib_atomic_is_always_lock_free 201603L

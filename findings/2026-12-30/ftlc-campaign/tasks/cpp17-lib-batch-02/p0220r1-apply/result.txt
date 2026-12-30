@@ -15,3 +15,5 @@ p0220r1-apply
   gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/utility.h:80:61: error: incomplete type 'std::tuple_size<int>' used in nested name specifier
   clang err: /usr/include/c++/11/tuple:1345:44: error: implicit instantiation of undefined template 'std::tuple_size<int>'
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-apply/neg1.cpp:4:29: error: incomplete type 'std::tuple_size<int>'
+
+FTM: __cpp_lib_apply 201603L

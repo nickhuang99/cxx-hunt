@@ -15,3 +15,5 @@ p0220r1-searchers
   gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-searchers/neg1.cpp:4:32: error: no type named 'value_type' in 'struct std::
   clang err: /usr/include/c++/11/functional:1111:49: error: no type named 'value_type' in 'std::iterator_traits<int>'
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-searchers/neg1.cpp:4:34: error: no type named 'value_type' in 'std::iterato
+
+FTM: __cpp_lib_boyer_moore_searcher gcc=clang=201603L, ftlc=undefined (known #701)

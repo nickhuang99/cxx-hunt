@@ -15,3 +15,5 @@ p0074r0-transparent-owner-less
   gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:14: error: no match for call to '(std::ow
   clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:12: error: no matching function for call 
   ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:12: error: no matching member function fo
+
+FTM: __cpp_lib_transparent_operators 201510L
