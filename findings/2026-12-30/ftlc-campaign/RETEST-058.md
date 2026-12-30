@@ -76,3 +76,11 @@
 
 **4) 一句话回答 nick**
 - **sha 不可能相同（stage1 28.9MB vs 官方 stage2+rtmemo 30.3MB，24,446,994 字节差异）；能保证且已实测的是行为一致：1559 个可运行 case 的 stdout+stderr+exit 在 -O0 下 0 差异（-O2 下 1558/1559，1 例为并发竞态），147 个失败 case 与 97 个 rc=1 issue 的诊断文本 0 差异，且两边编译出的可执行文件在 1559/1559 例上逐字节相同。**
+
+## §6 0.5.8 官方 bootstrap 流程复现（stage1→rtmemo→stage2→stage3→cmp）
+
+- 用 0.5.7 stage1 编译 0.5.8 源码（tag 5028e2fc）得到 stage1（sha256 `46029b0f…6460`，28,891,840B）。
+- 照 docs/build.md：`FTLC_RTMEMO_RECORD` 编 `src/tools/train/*.c|*.cpp`（-O0/-O3，102 次，n=102）→ `mkembed --rtmemo build/rtmemo build/gen`（`2992 functions (1591 codes, 1311696 bytes)`，rtmemo.inc 4,734,946B）→ `memo=-DFTLC_RTMEMO_IMAGE=edffa382…4ca01` → stage1 带 $memo 编 src/unity.cpp -static → **stage2**。
+- **stage2 sha256 = `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13`，30,288,192B —— 与官方 `ftlc-x64-linux` 逐字节相同！**
+- stage2 再编 → stage3 同 sha，`cmp build/stage2 build/stage3` identical。
+- 结论：**官方流程 = docs/build.md 那条 bootstrap 链，我们复现出来了**。只做 stage1（28,891,840B）与官方（stage2+rtmemo，30,288,192B）的差正是 rtmemo 预编译缓存（~1.4MB）。日志 `/mnt/sda2/clangdev/ftlc-0.5.8/flow.log`（03:29:15 start → 03:29:47 done，32s）。
