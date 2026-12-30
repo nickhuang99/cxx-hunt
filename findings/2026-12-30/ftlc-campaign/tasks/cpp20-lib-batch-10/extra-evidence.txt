@@ -1,0 +1,133 @@
+== 02-shift/repro_min gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/02-shift/repro_min.cpp:7:25: error: 'shift_
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/02-shift/repro_min.cpp:7:12: error: no memb
+   ftlc run_rc=0 out=
+== 02-shift/repro_min_const gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:402:16: error: assignment of read-only location '* __out'
+   clang not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:402:9: error: read-only variable is not assignable
+   ftlc run_rc=2 out=
+== 03-lex_compare_three_way/repro_min gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1881:21: error: static assertion failed
+   clang not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1881:21: error: static assertion failed
+   ftlc run_rc=0 out=
+== 04-ranges-for_each/repro_min gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/repro_min.cpp:10:24: err
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/repro_min.cpp:10:3: erro
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/repro_min.cpp:10:3: erro
+== 02-shift/probe_neg_moveonly_elem gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=2 out=
+   clang run_rc=2 out=
+   ftlc run_rc=2 out=
+== 02-shift/probe_ranges_shift gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/02-shift/probe_ranges_shift.cpp:7:26: error
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/02-shift/probe_ranges_shift.cpp:7:13: error
+   ftlc run_rc=0 out=rl=0,3:34545|rr=2,5:12123|big=11|
+== 03-lex_compare_three_way/probe_weak_unequal gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=weak_lt=1|
+   clang run_rc=0 out=weak_lt=1|
+   ftlc run_rc=0 out=weak_lt=1|
+== 04-ranges-for_each/probe_moveonly_fun gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=0 0|
+   clang run_rc=0 out=0 0|
+   ftlc run_rc=0 out=1 1|
+== 01-ranges-overview/neg_sized_range_proj gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=1 0|1|
+   clang run_rc=0 out=1 0|1|
+   ftlc run_rc=0 out=1 0|1|
+== 02-shift/neg_const_iter gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:402:16: error: assignment of read-only location '* __out'
+   clang not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:402:9: error: read-only variable is not assignable
+   ftlc run_rc=3 out=
+== 03-lex_compare_three_way/neg_bool_cmp gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1881:21: error: static assertion failed
+   clang not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1881:21: error: static assertion failed
+   ftlc run_rc=0 out=
+== 04-ranges-for_each/neg_bad_proj gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_bad_proj.cpp:6:24: e
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_bad_proj.cpp:6:3: er
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_bad_proj.cpp:6:78: e
+== 04-ranges-for_each/neg_nonrange gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_nonrange.cpp:2:57: e
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_nonrange.cpp:2:57: e
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/04-ranges-for_each/neg_nonrange.cpp:2:57: e
+== 05-ranges-for_each_n/neg_neg_n gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=0 0|
+   clang run_rc=0 out=0 0|
+   ftlc run_rc=0 out=0 0|
+== 06-ranges-all_any_none_of/neg_bad_pred gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/06-ranges-all_any_none_of/neg_bad_pred.cpp:
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/06-ranges-all_any_none_of/neg_bad_pred.cpp:
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/06-ranges-all_any_none_of/neg_bad_pred.cpp:
+== 06-ranges-all_any_none_of/neg_single_pass_copy gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=1 out=
+   clang run_rc=1 out=
+   ftlc run_rc=1 out=
+== 07-ranges-find/neg_bad_proj gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=
+   clang run_rc=0 out=
+   ftlc run_rc=0 out=
+== 07-ranges-find/neg_input_not_eq gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/07-ranges-find/neg_input_not_eq.cpp:5:28: e
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/07-ranges-find/neg_input_not_eq.cpp:5:11: e
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/07-ranges-find/neg_input_not_eq.cpp:5:11: e
+== 08-ranges-find_end/neg_output_as_needle gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/08-ranges-find_end/neg_output_as_needle.cpp
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/08-ranges-find_end/neg_output_as_needle.cpp
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/08-ranges-find_end/neg_output_as_needle.cpp
+== 09-ranges-find_first_of/neg_non_comparable gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/09-ranges-find_first_of/neg_non_comparable.
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/09-ranges-find_first_of/neg_non_comparable.
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/09-ranges-find_first_of/neg_non_comparable.
+== 10-ranges-adjacent_find/neg_input_iter gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/10-ranges-adjacent_find/neg_input_iter.cpp:
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/10-ranges-adjacent_find/neg_input_iter.cpp:
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/10-ranges-adjacent_find/neg_input_iter.cpp:
+== 11-ranges-count/neg_count_void_proj gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/11-ranges-count/neg_count_void_proj.cpp:5:3
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/11-ranges-count/neg_count_void_proj.cpp:5:1
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/11-ranges-count/neg_count_void_proj.cpp:5:1
+== 12-ranges-mismatch/neg_output_as_first gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/12-ranges-mismatch/neg_output_as_first.cpp:
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/12-ranges-mismatch/neg_output_as_first.cpp:
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/12-ranges-mismatch/neg_output_as_first.cpp:
+== 13-ranges-equal/neg_non_comparable gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/13-ranges-equal/neg_non_comparable.cpp:5:28
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/13-ranges-equal/neg_non_comparable.cpp:5:10
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/13-ranges-equal/neg_non_comparable.cpp:5:10
+== 14-ranges-search/neg_output_iter gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/14-ranges-search/neg_output_iter.cpp:5:29: 
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/14-ranges-search/neg_output_iter.cpp:5:10: 
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/14-ranges-search/neg_output_iter.cpp:5:10: 
+== 15-ranges-search_n/neg_zero_and_neg gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=1|0 0|
+   clang run_rc=0 out=1|0 0|
+   ftlc run_rc=0 out=1|0 0|
+== 16-ranges-copy_copy_if/neg_const_src_move gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=2 out=
+   clang run_rc=2 out=
+   ftlc run_rc=2 out=
+== 17-ranges-copy_n/neg_negative_n gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 out=0 0|
+   clang run_rc=0 out=0 0|
+   ftlc run_rc=0 out=0 0|
+== 18-ranges-copy_backward/neg_forward_only gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/18-ranges-copy_backward/neg_forward_only.cp
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/18-ranges-copy_backward/neg_forward_only.cp
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/18-ranges-copy_backward/neg_forward_only.cp
+== 19-ranges-move/neg_const_src gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/19-ranges-move/neg_const_src.cpp:5:27: erro
+   clang not_run err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_construct.h:129:4: error: no matching function for call to 'construct_at'
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/19-ranges-move/neg_const_src.cpp:5:10: erro
+== 19-ranges-move/neg_output_const gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/19-ranges-move/neg_output_const.cpp:4:27: e
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/19-ranges-move/neg_output_const.cpp:4:10: e
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/19-ranges-move/neg_output_const.cpp:4:10: e
+== 20-ranges-move_backward/neg_forward_only gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/20-ranges-move_backward/neg_forward_only.cp
+   clang not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/20-ranges-move_backward/neg_forward_only.cp
+   ftlc not_run err=/home/nick/workspace/01a2c5c6-8d5a-7cc4-9212-836f7fa6817b/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-10/20-ranges-move_backward/neg_forward_only.cp
+done
+
+# CORRECTION: 04-ranges-for_each/repro_min.cpp was rewritten after the run above (now a
+# requires-expression probe, no direct invalid call). Re-measured 2026-12-30:
+#   gcc_cc=0 out='0 0' ; clang_cc=0 out='0 0' ; ftlc_cc=0 out='1 1' (probe_moveonly_fun.cpp identical)

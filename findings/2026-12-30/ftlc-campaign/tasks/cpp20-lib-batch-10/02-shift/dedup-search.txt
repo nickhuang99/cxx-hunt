@@ -1,0 +1,11 @@
+# GitHub issue dedup search — 02-shift DIFF (shift_left/shift_right missing constraints + C++23 ranges::shift leak)
+# API: api.github.com/search/issues (anonymous), repo rysana-os/ftlc, 2026-12-30
+repo:rysana-os/ftlc shift_left                        -> total 0
+repo:rysana-os/ftlc shift_right (rate limited)        -> not_run (secondary rate limit 120.36.178.136, 10 req/min)
+repo:rysana-os/ftlc shift_left in:title,body         -> not_run (rate limited after the first query)
+# Local 1274-issue snapshot (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json):
+#   "shift_left" / "shift_right" / "permutable" / "MoveAssignable" -> 0 hits
+#   "shift" hits are all bit-shift / vectorization / valarray / std::rotl, none about std::shift_left/shift_right or ranges::shift_left
+#   nearest related: #1097 (C++23 ranges::for_each/clamp/swap_ranges omit constraints, open) — different functions
+#   #1233 (C++23 constructor leaks into C++17, open) — same class of version-gate leak, different library entity
+# Conclusion: NOT filed anywhere. NEW issue candidate -> issue-draft.md

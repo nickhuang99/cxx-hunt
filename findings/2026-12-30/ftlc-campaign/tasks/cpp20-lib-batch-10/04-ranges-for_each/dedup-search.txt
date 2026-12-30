@@ -1,0 +1,7 @@
+# GitHub issue dedup search — 04-ranges-for_each DIFF (move-only callable accepted)
+# Local 1274-issue snapshot (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json):
+#   #1097 [open] "C++23: ranges::for_each, clamp and swap_ranges omit required constraints"
+#     — explicitly covers ranges::for_each / for_each_n accepting a noncopyable function
+#     (foreach_constraints.cpp, FTLC 1 1 1 vs GCC/Clang 0 0 0).
+#   #823 [closed] for_each/for_each_n copy the function object into the result instead of moving it (different).
+# Conclusion: KNOWN #1097 — no new issue.

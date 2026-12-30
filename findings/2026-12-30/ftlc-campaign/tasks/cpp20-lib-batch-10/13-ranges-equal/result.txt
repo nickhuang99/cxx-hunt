@@ -1,0 +1,8 @@
+# 13-ranges-equal — // std::ranges::equal (P0896R4) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=70cd8977849bb80b7a71838bb25c1e27 out=eq=1 ne=0 len=0|proj=1|pred=1|ci=1|is4=1 is4p=1|empty=1 0|view=1|
+   clang run_rc=0 md5=70cd8977849bb80b7a71838bb25c1e27 out=eq=1 ne=0 len=0|proj=1|pred=1|ci=1|is4=1 is4p=1|empty=1 0|view=1|
+   ftlc run_rc=0 md5=70cd8977849bb80b7a71838bb25c1e27 out=eq=1 ne=0 len=0|proj=1|pred=1|ci=1|is4=1 is4p=1|empty=1 0|view=1|

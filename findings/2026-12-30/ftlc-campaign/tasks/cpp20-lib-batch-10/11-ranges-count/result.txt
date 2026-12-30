@@ -1,0 +1,8 @@
+# 11-ranges-count — // std::ranges::count / count_if (P0896R4) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=980fc24365314744f5c9e153ec5e19e7 out=count=3 absent=0|proj=2|if=1|is=3 2|empty=0 0|sub=3|
+   clang run_rc=0 md5=980fc24365314744f5c9e153ec5e19e7 out=count=3 absent=0|proj=2|if=1|is=3 2|empty=0 0|sub=3|
+   ftlc run_rc=0 md5=980fc24365314744f5c9e153ec5e19e7 out=count=3 absent=0|proj=2|if=1|is=3 2|empty=0 0|sub=3|

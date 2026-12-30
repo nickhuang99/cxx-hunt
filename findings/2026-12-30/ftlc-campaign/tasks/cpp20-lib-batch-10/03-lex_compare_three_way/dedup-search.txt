@@ -1,0 +1,9 @@
+# GitHub issue dedup search — 03-lex_compare_three_way DIFF (comparator mandate ReturnType not checked)
+# API: api.github.com/search/issues (anonymous), repo rysana-os/ftlc, 2026-12-30
+repo:rysana-os/ftlc lexicographical_compare_three_way -> total 0
+repo:rysana-os/ftlc lexicographical_compare             -> not_run (secondary rate limit after the query above; 10 req/min)
+# Local 1274-issue snapshot (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json):
+#   "lexicographical_compare_three_way" / "lexicographical_compare" / "comparison category" body hits:
+#     "comparison category" -> 1 hit #657 (closed, weak_ordering overload ambiguity — unrelated)
+#   "lexicographical" -> #1005 (memcmp codegen), unrelated
+# Conclusion: NOT filed anywhere. NEW issue candidate -> issue-draft.md

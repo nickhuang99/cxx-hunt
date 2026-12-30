@@ -1,0 +1,8 @@
+# 02-shift — // std::shift_left / std::shift_right (P0769R2) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=fc40a7fd9a0f6513d6137d87de51cbdf out=left=4 : 4 5 6 7 5 6 7|right=2 : 1 2 1 2 3 4 5|zero=3 0 :987|bigleft=11 bigright=11|empty=11|arr=3 :345|
+   clang run_rc=0 md5=fc40a7fd9a0f6513d6137d87de51cbdf out=left=4 : 4 5 6 7 5 6 7|right=2 : 1 2 1 2 3 4 5|zero=3 0 :987|bigleft=11 bigright=11|empty=11|arr=3 :345|
+   ftlc run_rc=0 md5=fc40a7fd9a0f6513d6137d87de51cbdf out=left=4 : 4 5 6 7 5 6 7|right=2 : 1 2 1 2 3 4 5|zero=3 0 :987|bigleft=11 bigright=11|empty=11|arr=3 :345|

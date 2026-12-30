@@ -1,0 +1,21 @@
+feature_id	feature	paper	gcc_cc	clang_cc	ftlc_cc	run_same	verdict	note
+01-ranges-overview	Constrained algorithms and algorithms on ranges	P0896R4	0	0	0	true	支持	case md5 3b3559fd4e28ea6385a5ac0d8199d8de 三方一致 (dangling/projection/views/sort); FTM __cpp_lib_ranges ftlc 201911L vs 202110L known #701
+02-shift	shift_left / shift_right	P0769R2	0	0	0	true	DIFF	case md5 fc40a7fd9a0f6513d6137d87de51cbdf same; DIFF: (a) C++23 ranges::shift_left/right accepted at -std=c++20 (and c++17) by ftlc (gcc/clang cc=1, c++23 only) — repro_min.cpp; (b) const-iterator shift_left accepted by ftlc cc=0 (gcc/clang cc=1, Cpp17MoveAssignable) — repro_min_const.cpp; new issue candidate, dedup 0; FTM __cpp_lib_shift ftlc 202202L vs 201806L #701
+03-lex_compare_three_way	lexicographical_compare_three_way	P0768R1	0	0	0	true	DIFF	case md5 113893d6de31cf7849271bea03054522 same (strong/weak/partial); DIFF: bool-returning comparator accepted by ftlc cc=0+run (gcc/clang cc=1 static_assert, [alg.three.way]/2 Mandates) — repro_min.cpp; new issue candidate, dedup 0; FTM __cpp_lib_three_way_comparison 201907L 三方一致
+04-ranges-for_each	ranges::for_each	P0896R4	0	0	0	true	DIFF	case md5 0a6e54a445177a3de91ce098088e72b4 same; DIFF: move-only callable accepted by ftlc (probe_moveonly_fun '1 1' vs gcc/clang '0 0', repro_min.cpp cc=0 vs 1) — KNOWN #1097 open, no new issue; neg_nonrange/neg_bad_proj all 3 reject
+05-ranges-for_each_n	ranges::for_each_n	P0896R4	0	0	0	true	支持	case md5 60eec016a5fd80e265e47173faa638bb same (n=0/n=dist/proj/non-common sentinel); neg_neg_n 三方一致; move-only callable defect covered by #1097 (see 04)
+06-ranges-all_any_none_of	ranges::all_of / any_of / none_of	P0896R4	0	0	0	true	支持	case md5 2c85ac5a8f097ff21b3500e1694e3e80 same (empty/proj/short-circuit); neg_bad_pred 三方 cc=1
+07-ranges-find	ranges::find / find_if / find_if_not	P0896R4	0	0	0	true	支持	case md5 fc5053851d096713f8d59a28c6c4869b same (proj/subrange/empty); neg_input_not_eq 三方 cc=1
+08-ranges-find_end	ranges::find_end	P0896R4	0	0	0	true	支持	case md5 d400f035ed8ac3abe5f7851cfb120a64 same (empty needle {last,last}); neg_output_as_needle 三方 cc=1
+09-ranges-find_first_of	ranges::find_first_of	P0896R4	0	0	0	true	支持	case md5 76e7a5c5e957f53b57ee995c597e913a same; neg_non_comparable 三方 cc=1
+10-ranges-adjacent_find	ranges::adjacent_find	P0896R4	0	0	0	true	支持	case md5 de0fc4774b1b44caaeeb1130c8903471 same; neg_input_iter 三方 cc=1
+11-ranges-count	ranges::count / count_if	P0896R4	0	0	0	true	支持	case md5 980fc24365314744f5c9e153ec5e19e7 same; neg_count_void_proj 三方 cc=1
+12-ranges-mismatch	ranges::mismatch	P0896R4	0	0	0	true	支持	case md5 35a8dc1a99b942d40e10f945171de37b same; neg_output_as_first 三方 cc=1
+13-ranges-equal	ranges::equal	P0896R4	0	0	0	true	支持	case md5 70cd8977849bb80b7a71838bb25c1e27 same; neg_non_comparable 三方 cc=1
+14-ranges-search	ranges::search	P0896R4	0	0	0	true	支持	case md5 2855caf1061be3de43a6d9deac0c8573 same; neg_output_iter 三方 cc=1
+15-ranges-search_n	ranges::search_n	P0896R4	0	0	0	true	支持	case md5 ac407136bab97f5b285e3778df5018e7 same (count==0 -> {first,first}); neg_zero_and_neg 三方一致
+16-ranges-copy_copy_if	ranges::copy / copy_if	P0896R4	0	0	0	true	支持	case md5 8e9f380679b70408edc38553ac2ac120 same; neg_const_src_move 三方一致
+17-ranges-copy_n	ranges::copy_n	P0896R4	0	0	0	true	支持	case md5 0c8c9b37299c3eb0b35a39865f2a1f8e same; neg_negative_n 三方一致
+18-ranges-copy_backward	ranges::copy_backward	P0896R4	0	0	0	true	支持	case md5 7869b4bedf3d4de74343f8ab0563699d same; neg_forward_only 三方 cc=1
+19-ranges-move	ranges::move	P0896R4	0	0	0	true	支持	case md5 1e7c29ad67ff53c33fd1f0de2684428f same (move-only); neg_const_src/neg_output_const 三方 cc=1
+20-ranges-move_backward	ranges::move_backward	P0896R4	0	0	0	true	支持	case md5 c0c57d1fcf5bee27c9578a4334f3ce1d same (unique_ptr); neg_forward_only 三方 cc=1
