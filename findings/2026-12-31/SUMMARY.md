@@ -28,3 +28,9 @@
 - 追加 comment 8233865350：godbolt 逐版本表 14.1/14.2/14.3/15.1 error（非 ICE）、14.4/15.2 ICE、16.1/16.2 OK；ubuntu-24.04 的 g++-14=14.2 正是 release.yml:88 的 fallback → 官方 fallback 在 GCC 14 上不成立。
 - findings：`findings/2026-12-31/ftlc-gcc14-ice-analysis.md`，commits c2aba1db / fd13bb20 / d3b54a59 / e44259a7。
 - 参数绕过 12 组全 ICE；Clang 路径 clang≥18（22.1.8 stage0 → stage2 == 官方 sha 7a42053f…）。
+
+## 05:2x 巡检
+- inbox pending=0（末条 e190f70c = 上轮已处理的 49 条 maintainer 通知）。
+- GitHub 现查：jrysana 于 21:03–21:04Z 批量 closed 一批旧 issue（freecodersh/mwdiers 的 0.4.x 报告，含 #805/#804/#797/#780/#779/#778/#775/#768/#767/#766/#765 等），均带 1 条 comment；#1757 仍 open（2 条评论，均 nickhuang99：8233865350 / 8234287535），无维护者回复。
+- 本轮我回帖的 #1763/#1764/#1766/#1767 均 open c=1。
+- cxx-hunt HEAD 55369359 干净。
