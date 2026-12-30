@@ -1,0 +1,29 @@
+# result.txt — 08-aggregate-nsdmi
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	d3ee1549ce92b469502e2b08a89a6119	0	0	d3ee1549ce92b469502e2b08a89a6119	0	0	d3ee1549ce92b469502e2b08a89a6119	True
+min_aggregate_base_class.cpp	1	None	None	1	None	None	0	5	d41d8cd98f00b204e9800998ecf8427e	False
+min_aggregate_private.cpp	1	None	None	1	None	None	0	2	d41d8cd98f00b204e9800998ecf8427e	False
+neg_base_class.cpp	1	None	None	1	None	None	0	5	d41d8cd98f00b204e9800998ecf8427e	False
+neg_private.cpp	1	None	None	1	None	None	0	2	d41d8cd98f00b204e9800998ecf8427e	False
+neg_too_many.cpp	1	None	None	1	None	None	1	None	None	True
+
+## stdout (case.cpp)
+gcc  : s1=2,3,4 s2=2,0,4 s3=1,0,3 t=10,20 7,20 7,8 n=10,20,9 n2=10,20,5 wa=7,8,9 wa2=1,2,3
+clang: s1=2,3,4 s2=2,0,4 s3=1,0,3 t=10,20 7,20 7,8 n=10,20,9 n2=10,20,5 wa=7,8,9 wa2=1,2,3
+ftlc : s1=2,3,4 s2=2,0,4 s3=1,0,3 t=10,20 7,20 7,8 n=10,20,9 n2=10,20,5 wa=7,8,9 wa2=1,2,3
+
+## first diagnostic line per non-zero compile
+min_aggregate_base_class.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/min_aggregate_base_class.cpp:3:24: error: no matching function for call to 'D::D(<brace-enclosed initializer list>)'
+min_aggregate_base_class.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/min_aggregate_base_class.cpp:3:16: error: no matching constructor for initialization of 'D'
+min_aggregate_private.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/min_aggregate_private.cpp:2:22: error: no matching function for call to 'P::P(<brace-enclosed initializer list>)'
+min_aggregate_private.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/min_aggregate_private.cpp:2:16: error: no matching constructor for initialization of 'P'
+neg_base_class.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_base_class.cpp:4:24: error: no matching function for call to 'D::D(<brace-enclosed initializer list>)'
+neg_base_class.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_base_class.cpp:4:16: error: no matching constructor for initialization of 'D'
+neg_private.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_private.cpp:3:22: error: no matching function for call to 'P::P(<brace-enclosed initializer list>)'
+neg_private.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_private.cpp:3:16: error: no matching constructor for initialization of 'P'
+neg_too_many.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_too_many.cpp:3:25: error: too many initializers for 'S'
+neg_too_many.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_too_many.cpp:3:24: error: excess elements in struct initializer
+neg_too_many.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/08-aggregate-nsdmi/neg_too_many.cpp:3:24: error: this designated initializer is not supported by FTLC yet

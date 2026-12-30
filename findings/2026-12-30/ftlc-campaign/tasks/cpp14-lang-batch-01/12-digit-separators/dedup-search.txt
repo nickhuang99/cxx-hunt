@@ -1,0 +1,19 @@
+# GitHub dedup search — repo:rysana-os/ftlc (and author:nickhuang99) via api.github.com/search/issues, 2026-12-30
+# unauthenticated search API (rate limited; queries spaced ~8-11s)
+# GitHub dedup search for cpp14-lang-batch-01 DIFF candidates — 2026-12-30, unauthenticated search API
+== repo:rysana-os/ftlc numeric literal no digits | total 1
+   #1212 [open] ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed per [lex.fcon])
+== repo:rysana-os/ftlc digit separator prefix | total 0
+== repo:rysana-os/ftlc 0x' digit | total 2
+   #1212 [open] ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed per [lex.fcon])
+   #724 [closed] `sscanf("%i")` rejects `"0x"` and `"0xg"` instead of matching `"0"`
+== repo:rysana-os/ftlc no digits after its prefix | total 2
+   #345 [open] a64-macos: an archive of FTLC objects made by the system `ar` is rejected: `'libf.a(#1)' is not an object file`
+   #541 [open] Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue)
+== author:nickhuang99 literal | total 12
+   #1246 [open] C++11: char16_t character literal outside BMP (u'\U0001F600') accepted
+   #1235 [open] C++11: std::is_literal_type missing from <type_traits> in ftlc
+   #1228 [open] P2201R1: ftlc accepts adjacent string literals with conflicting encoding prefixes (ill-formed)
+   #1212 [open] ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed per [lex.fcon])
+   #1223 [open] ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a constant expression)
+   #1215 [open] ftlc gives u8'a' type char8_t under -std=c++17 (should be char per N4267 / [lex.ccon])

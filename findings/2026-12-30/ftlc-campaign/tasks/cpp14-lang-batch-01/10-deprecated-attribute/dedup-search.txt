@@ -1,0 +1,12 @@
+# GitHub dedup search — repo:rysana-os/ftlc (and author:nickhuang99) via api.github.com/search/issues, 2026-12-30
+# unauthenticated search API (rate limited; queries spaced ~8-11s)
+# GitHub dedup search for cpp14-lang-batch-01 DIFF candidates — 2026-12-30, unauthenticated search API
+== repo:rysana-os/ftlc deprecated attribute | total 0
+== repo:rysana-os/ftlc deprecated attribute argument | total 0
+== repo:rysana-os/ftlc deprecated takes | total 0
+== repo:rysana-os/ftlc deprecated message string | total 0
+== author:nickhuang99 deprecated | total 4
+   #1297 [open] C++20: ftlc rejects the deprecated no-argument std::basic_string::reserve() overload ([string.capacity], P0966R1)
+   #1218 [open] ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003R5)
+   #1235 [open] C++11: std::is_literal_type missing from <type_traits> in ftlc
+   #677 [closed] c++20 deprecated "top-level comma expression in array subscript" 

@@ -1,0 +1,17 @@
+# result.txt — 09-omitting-memory-allocations
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+alloc_construct.cpp	0	0	582b670e6d9f737bfe1488bda5c2c1ec	0	0	582b670e6d9f737bfe1488bda5c2c1ec	1	None	None	False
+case.cpp	0	0	9bb2ef7469395cdc6d3cf5ce885fb00e	0	0	9bb2ef7469395cdc6d3cf5ce885fb00e	0	0	9bb2ef7469395cdc6d3cf5ce885fb00e	True
+min_allocator_construct.cpp	0	9	d41d8cd98f00b204e9800998ecf8427e	0	9	d41d8cd98f00b204e9800998ecf8427e	1	None	None	False
+
+## stdout (case.cpp)
+gcc  : news=1 dels=1 live=0 v=42 s=4 qv=7 alloc_ok=1
+clang: news=1 dels=1 live=0 v=42 s=4 qv=7 alloc_ok=1
+ftlc : news=1 dels=1 live=0 v=42 s=4 qv=7 alloc_ok=1
+
+## first diagnostic line per non-zero compile
+alloc_construct.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/09-omitting-memory-allocations/alloc_construct.cpp:9:8: error: no member function named 'construct' in 'std::allocator<Plain>'
+min_allocator_construct.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/09-omitting-memory-allocations/min_allocator_construct.cpp:3:59: error: no member function named 'construct' in 'std::allocator<P>'

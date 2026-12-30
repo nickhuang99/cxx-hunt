@@ -1,0 +1,29 @@
+# GitHub dedup search — repo:rysana-os/ftlc (and author:nickhuang99) via api.github.com/search/issues, 2026-12-30
+# unauthenticated search API (rate limited; queries spaced ~8-11s)
+# GitHub dedup search for cpp14-lang-batch-01 DIFF candidates — 2026-12-30, unauthenticated search API
+== repo:rysana-os/ftlc operator delete second parameter | total 4
+   #347 [open] C++: a conversion function template is ignored if its target type starts with `::`
+   #493 [open] Compile time: the time for one `a + b` is proportional to the number of `operator+` declared anywhere in the program
+   #1274 [open] C++: `[&r = s.b]` reads the wrong bits of a const bit-field, and a lambda with a const capture cannot take itself by value
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+== repo:rysana-os/ftlc operator delete size_t | total 9
+   #1057 [open] Wrong code: containers and strings ignore a replaced `operator new` (follow-up to #191)
+   #1098 [open] Calling a replacement operator new directly and through its address invokes different functions
+   #1190 [open] Wrong code: direct ::operator new ignores a replacement in another translation unit (still reproduces #191 on 0.5.5)
+   #790 [open] `std::generator::promise_type::yield_value(ranges::elements_of(range, alloc))` ignores the allocator
+   #1055 [open] C++23: valarray arithmetic mutates operands, proxy assignments invalidate references, and proxy APIs violate synopsis
+   #441 [closed] large operator new/delete blocks are 1.9-2.9x slower than glibc
+== repo:rysana-os/ftlc operator delete char | total 6
+   #1057 [open] Wrong code: containers and strings ignore a replaced `operator new` (follow-up to #191)
+   #1104 [open] C++23: std::not_fn and std::bind report invocability for invalid forwarded calls
+   #493 [open] Compile time: the time for one `a + b` is proportional to the number of `operator+` declared anywhere in the program
+   #790 [open] `std::generator::promise_type::yield_value(ranges::elements_of(range, alloc))` ignores the allocator
+   #577 [closed] Arrays at file scope of structs with const members: 'call to deleted copy assignment operator'
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+== author:nickhuang99 delete | total 12
+   #1243 [open] C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
+   #1249 [open] C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& instead of indirect
+   #1180 [open] C++: valid array parameter with decltype-in-template parameter type is rejected as "creating array of 'void'"
+   #1227 [open] P2223R2: ftlc does not trim U+000B/U+000C before line splicing (gcc/clang accept, ftlc rejects)

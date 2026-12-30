@@ -1,0 +1,26 @@
+# result.txt — 10-deprecated-attribute
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	821d52f6188a97fa9b149fb5de494c8a	0	0	821d52f6188a97fa9b149fb5de494c8a	0	0	821d52f6188a97fa9b149fb5de494c8a	True
+edge_has_cpp_attribute.cpp	0	0	d41d8cd98f00b204e9800998ecf8427e	0	0	d41d8cd98f00b204e9800998ecf8427e	0	0	d41d8cd98f00b204e9800998ecf8427e	True
+min_deprecated_nonstring.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+min_deprecated_two_args.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+neg_nonstring.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+neg_two_args.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+
+## stdout (case.cpp)
+gcc  : r=28
+clang: r=28
+ftlc : r=28
+
+## first diagnostic line per non-zero compile
+min_deprecated_nonstring.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/min_deprecated_nonstring.cpp:1:25: error: deprecated message is not a string
+min_deprecated_nonstring.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/min_deprecated_nonstring.cpp:1:14: error: expected string literal as argument of 'deprecated' attribute
+min_deprecated_two_args.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/min_deprecated_two_args.cpp:1:32: error: wrong number of arguments specified for 'deprecated' attribute
+min_deprecated_two_args.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/min_deprecated_two_args.cpp:1:3: error: 'deprecated' attribute takes no more than 1 argument
+neg_nonstring.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/neg_nonstring.cpp:2:25: error: deprecated message is not a string
+neg_nonstring.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/neg_nonstring.cpp:2:14: error: expected string literal as argument of 'deprecated' attribute
+neg_two_args.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/neg_two_args.cpp:2:32: error: wrong number of arguments specified for 'deprecated' attribute
+neg_two_args.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/10-deprecated-attribute/neg_two_args.cpp:2:3: error: 'deprecated' attribute takes no more than 1 argument

@@ -1,0 +1,23 @@
+# result.txt — 02-binary-literals
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	0e22288a4615fcd0b00a4bec665d55a3	0	0	0e22288a4615fcd0b00a4bec665d55a3	0	0	0e22288a4615fcd0b00a4bec665d55a3	True
+min_empty_binary_literal.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+neg_empty.cpp	1	None	None	1	None	None	0	0	d41d8cd98f00b204e9800998ecf8427e	False
+neg_invalid_digit.cpp	1	None	None	1	None	None	1	None	None	True
+
+## stdout (case.cpp)
+gcc  : a=0 b=10 u=255 l=1024 ull=4042322160 byte=85 sw=1 sum=6
+clang: a=0 b=10 u=255 l=1024 ull=4042322160 byte=85 sw=1 sum=6
+ftlc : a=0 b=10 u=255 l=1024 ull=4042322160 byte=85 sw=1 sum=6
+
+## first diagnostic line per non-zero compile
+min_empty_binary_literal.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/min_empty_binary_literal.cpp:1:21: error: unable to find numeric literal operator 'operator""b'
+min_empty_binary_literal.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/min_empty_binary_literal.cpp:1:22: error: invalid digit 'b' in octal constant
+neg_empty.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/neg_empty.cpp:1:21: error: unable to find numeric literal operator 'operator""b'
+neg_empty.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/neg_empty.cpp:1:22: error: invalid digit 'b' in octal constant
+neg_invalid_digit.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/neg_invalid_digit.cpp:1:21: error: invalid digit '2' in binary constant
+neg_invalid_digit.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/neg_invalid_digit.cpp:1:25: error: invalid digit '2' in binary constant
+neg_invalid_digit.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/02-binary-literals/neg_invalid_digit.cpp:1:21: error: invalid digit '2' in binary constant

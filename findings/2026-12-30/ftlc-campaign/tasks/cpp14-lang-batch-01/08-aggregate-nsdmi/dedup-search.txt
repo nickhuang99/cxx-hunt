@@ -1,0 +1,27 @@
+# GitHub dedup search — repo:rysana-os/ftlc (and author:nickhuang99) via api.github.com/search/issues, 2026-12-30
+# unauthenticated search API (rate limited; queries spaced ~8-11s)
+# GitHub dedup search for cpp14-lang-batch-01 DIFF candidates — 2026-12-30, unauthenticated search API
+== repo:rysana-os/ftlc aggregate NSDMI | total 1
+   #1236 [open] C++11: aggregate initialization of class with NSDMI accepted without error
+== repo:rysana-os/ftlc non-aggregate | total 5
+   #1289 [open] C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init.aggr])
+   #1236 [open] C++11: aggregate initialization of class with NSDMI accepted without error
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+   #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+== repo:rysana-os/ftlc private member aggregate init | total 3
+   #1289 [open] C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init.aggr])
+   #1236 [open] C++11: aggregate initialization of class with NSDMI accepted without error
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+== repo:rysana-os/ftlc aggregate base class | total 12
+   #1236 [open] C++11: aggregate initialization of class with NSDMI accepted without error
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+   #1120 [open] Wrong code: `E{}` for an empty `[[no_unique_address]]` member of a second base clears the first byte of the first base in a global
+   #344 [open] `f({v, v})` considers an overload whose aggregate cannot be initialized from the list: `call to 'f' is ambiguous`
+   #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+   #9 [closed] Overload resolution: braced aggregate argument incorrectly ambiguous after a class member
+== author:nickhuang99 aggregate | total 4
+   #1236 [open] C++11: aggregate initialization of class with NSDMI accepted without error
+   #1289 [open] C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init.aggr])
+   #1234 [open] ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+   #1217 [open] ftlc accepts block-scope inline variable under C++17 (ill-formed per [dcl.spec.auto]/[basic.def])

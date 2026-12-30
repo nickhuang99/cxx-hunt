@@ -1,0 +1,21 @@
+# result.txt — 06-variable-templates
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	46469e8835f58a4cc67a82bcd061f813	0	0	46469e8835f58a4cc67a82bcd061f813	0	0	46469e8835f58a4cc67a82bcd061f813	True
+neg_no_args.cpp	1	None	None	1	None	None	1	None	None	True
+neg_too_many.cpp	1	None	None	1	None	None	1	None	None	True
+
+## stdout (case.cpp)
+gcc  : zero=0 global=1 pi=3.0 pi_f=3.142 scale=2 dim=3.0 sq=25
+clang: zero=0 global=1 pi=3.0 pi_f=3.142 scale=2 dim=3.0 sq=25
+ftlc : zero=0 global=1 pi=3.0 pi_f=3.142 scale=2 dim=3.0 sq=25
+
+## first diagnostic line per non-zero compile
+neg_no_args.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_no_args.cpp:3:23: error: missing template arguments before ';' token
+neg_no_args.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_no_args.cpp:3:21: error: use of variable template 'pi' requires template arguments
+neg_no_args.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_no_args.cpp:3:21: error: invalid conversion from 'void (*)()' to 'int'
+neg_too_many.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_too_many.cpp:3:32: error: wrong number of template arguments (2, should be 1)
+neg_too_many.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_too_many.cpp:3:21: error: too many template arguments for variable template 'pi'
+neg_too_many.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/06-variable-templates/neg_too_many.cpp:3:33: error: too many template arguments for 'pi'

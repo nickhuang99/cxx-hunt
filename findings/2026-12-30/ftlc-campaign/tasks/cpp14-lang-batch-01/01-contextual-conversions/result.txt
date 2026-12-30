@@ -1,0 +1,21 @@
+# result.txt — 01-contextual-conversions
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	b0d44a4566730e0fc24ba84b85a3e0ba	0	0	b0d44a4566730e0fc24ba84b85a3e0ba	0	0	b0d44a4566730e0fc24ba84b85a3e0ba	True
+neg_implicit.cpp	1	None	None	1	None	None	1	None	None	True
+neg_operator_int.cpp	1	None	None	1	None	None	1	None	None	True
+
+## stdout (case.cpp)
+gcc  : hits=9 r=10
+clang: hits=9 r=10
+ftlc : hits=9 r=10
+
+## first diagnostic line per non-zero compile
+neg_implicit.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_implicit.cpp:3:33: error: cannot convert 'Flag' to 'bool' in initialization
+neg_implicit.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_implicit.cpp:3:29: error: no viable conversion from 'Flag' to 'bool'
+neg_implicit.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_implicit.cpp:3:33: error: cannot convert 'Flag' to 'bool'
+neg_operator_int.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_operator_int.cpp:3:31: error: invalid user-defined conversion from 'OnlyInt' to 'bool' [-fpermissive]
+neg_operator_int.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_operator_int.cpp:3:31: error: value of type 'OnlyInt' is not contextually convertible to 'bool'
+neg_operator_int.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/01-contextual-conversions/neg_operator_int.cpp:3:31: error: used type 'OnlyInt' where a scalar is required

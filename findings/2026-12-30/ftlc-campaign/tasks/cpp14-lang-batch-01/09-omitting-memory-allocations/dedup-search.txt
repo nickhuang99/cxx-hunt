@@ -1,0 +1,10 @@
+# GitHub dedup search — repo:rysana-os/ftlc (and author:nickhuang99) via api.github.com/search/issues, 2026-12-30
+# unauthenticated search API (rate limited; queries spaced ~8-11s)
+# GitHub dedup search for cpp14-lang-batch-01 DIFF candidates — 2026-12-30, unauthenticated search API
+== repo:rysana-os/ftlc allocator construct | total 9
+   #1126 [open] C++23: polymorphic_allocator construct copies a mutable pair as const
+   #1091 [open] shared_ptr allocator constructors reject valid move-only and nullptr_t deleters
+   #1125 [open] C++23: allocator-aware list and extracted map nodes mishandle allocator preservation and ADL swap
+   #790 [open] `std::generator::promise_type::yield_value(ranges::elements_of(range, alloc))` ignores the allocator
+   #60 [open] 0.4.23 rejects scoped enum callbacks in mixed builds and lacks Darwin thread and backtrace APIs
+   #1123 [open] C++23: unique_ptr discards a stateful default_delete specialization and rejects nullptr plus array deleter

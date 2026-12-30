@@ -1,0 +1,21 @@
+# result.txt — 07-extended-constexpr
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	fcc2e563b6d12e873cd87f84c7739c19	0	0	fcc2e563b6d12e873cd87f84c7739c19	0	0	fcc2e563b6d12e873cd87f84c7739c19	True
+neg_non_constexpr.cpp	1	None	None	1	None	None	1	None	None	True
+neg_uninit.cpp	1	None	None	1	None	None	1	None	None	True
+
+## stdout (case.cpp)
+gcc  : sum_to10=55 collatz27=111 classify=-1 0 1 arrsum=10 p=4 mut=3
+clang: sum_to10=55 collatz27=111 classify=-1 0 1 arrsum=10 p=4 mut=3
+ftlc : sum_to10=55 collatz27=111 classify=-1 0 1 arrsum=10 p=4 mut=3
+
+## first diagnostic line per non-zero compile
+neg_non_constexpr.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_non_constexpr.cpp:5:35: error: 'constexpr int bad(int)' called in a constant expression
+neg_non_constexpr.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_non_constexpr.cpp:5:28: error: constexpr variable 'y' must be initialized by a constant expression
+neg_non_constexpr.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_non_constexpr.cpp:5:28: error: constexpr variable 'y' must be initialized by a constant expression
+neg_uninit.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_uninit.cpp:2:27: error: uninitialized variable 'x' in 'constexpr' function
+neg_uninit.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_uninit.cpp:3:28: error: constexpr variable 'y' must be initialized by a constant expression
+neg_uninit.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/07-extended-constexpr/neg_uninit.cpp:3:28: error: constexpr variable 'y' must be initialized by a constant expression

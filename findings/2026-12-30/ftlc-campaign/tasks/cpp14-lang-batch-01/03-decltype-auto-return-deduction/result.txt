@@ -1,0 +1,18 @@
+# result.txt — 03-decltype-auto-return-deduction
+# flags: -std=c++14 -O0 (all three); sandbox /tmp/ftlc-c14-* (nested HOME/TMPDIR, FTLC_NOCACHE=1)
+# compilers: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+
+file	gcc_cc	gcc_run	gcc_md5	clang_cc	clang_run	clang_md5	ftlc_cc	ftlc_run	ftlc_md5	agree
+case.cpp	0	0	0059c5bfee413ded718d61ebb457b7e0	0	0	0059c5bfee413ded718d61ebb457b7e0	0	0	0059c5bfee413ded718d61ebb457b7e0	True
+neg_mismatch.cpp	1	None	None	1	None	None	1	None	None	True
+probe_return_void.cpp	0	0	d41d8cd98f00b204e9800998ecf8427e	0	0	d41d8cd98f00b204e9800998ecf8427e	0	0	d41d8cd98f00b204e9800998ecf8427e	True
+
+## stdout (case.cpp)
+gcc  : i=10 add=5 to_double=3.0 choose=1 lambda=42 trail=2 s.x=77 mv=77
+clang: i=10 add=5 to_double=3.0 choose=1 lambda=42 trail=2 s.x=77 mv=77
+ftlc : i=10 add=5 to_double=3.0 choose=1 lambda=42 trail=2 s.x=77 mv=77
+
+## first diagnostic line per non-zero compile
+neg_mismatch.cpp gcc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/03-decltype-auto-return-deduction/neg_mismatch.cpp:2:44: error: inconsistent deduction for auto return type: 'int' and then 'double'
+neg_mismatch.cpp clang: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/03-decltype-auto-return-deduction/neg_mismatch.cpp:2:37: error: 'auto' in return type deduced as 'double' here but deduced as 'int' in earlier
+neg_mismatch.cpp ftlc: cc=1 | /home/nick/workspace/01a2c4f9-d9a5-762e-9de0-ec281402ecc8/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lang-batch-01/03-decltype-auto-return-deduction/neg_mismatch.cpp:2:37: error: inconsistent deduction for auto return type: 'int' and then 'double'
