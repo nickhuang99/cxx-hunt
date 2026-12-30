@@ -1,0 +1,7 @@
+# 20-is_arithmetic — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='int=1 cdouble=1 bool=1 void=0 np=0 enum=0 cls=0 ptr=0\n' md5=adda6f539b1d
+clang cc=0 run=0 stdout='int=1 cdouble=1 bool=1 void=0 np=0 enum=0 cls=0 ptr=0\n' md5=adda6f539b1d
+ftlc  cc=0 run=0 stdout='int=1 cdouble=1 bool=1 void=0 np=0 enum=0 cls=0 ptr=0\n' md5=adda6f539b1d
+

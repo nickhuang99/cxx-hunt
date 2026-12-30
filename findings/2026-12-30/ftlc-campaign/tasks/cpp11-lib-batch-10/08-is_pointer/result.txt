@@ -1,0 +1,7 @@
+# 08-is_pointer — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-ihbokiwo)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='intp=1 constp=1 fnp=1 arrp=1 memp=0 int=0 ref=0\n' md5=2a2f4e34309b
+clang cc=0 run=0 stdout='intp=1 constp=1 fnp=1 arrp=1 memp=0 int=0 ref=0\n' md5=2a2f4e34309b
+ftlc  cc=0 run=0 stdout='intp=1 constp=1 fnp=1 arrp=1 memp=0 int=0 ref=0\n' md5=2a2f4e34309b
+

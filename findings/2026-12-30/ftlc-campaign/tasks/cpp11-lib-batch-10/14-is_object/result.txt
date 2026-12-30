@@ -1,0 +1,7 @@
+# 14-is_object — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='void=0 int=1 intref=0 intp=1 intpref=0 cls=1 clsref=0 clsp=1 fn=0 fnpref=0\n' md5=d88f29e8337c
+clang cc=0 run=0 stdout='void=0 int=1 intref=0 intp=1 intpref=0 cls=1 clsref=0 clsp=1 fn=0 fnpref=0\n' md5=d88f29e8337c
+ftlc  cc=0 run=0 stdout='void=0 int=1 intref=0 intp=1 intpref=0 cls=1 clsref=0 clsp=1 fn=0 fnpref=0\n' md5=d88f29e8337c
+

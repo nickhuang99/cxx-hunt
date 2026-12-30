@@ -1,0 +1,7 @@
+# 10-is_union — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='U=1 cU=1 WithU=0 S=0 C=0 int=0\n' md5=7c05df636037
+clang cc=0 run=0 stdout='U=1 cU=1 WithU=0 S=0 C=0 int=0\n' md5=7c05df636037
+ftlc  cc=0 run=0 stdout='U=1 cU=1 WithU=0 S=0 C=0 int=0\n' md5=7c05df636037
+

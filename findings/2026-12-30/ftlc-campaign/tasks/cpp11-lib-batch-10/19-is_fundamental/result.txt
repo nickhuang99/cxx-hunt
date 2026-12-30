@@ -1,0 +1,7 @@
+# 19-is_fundamental — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='int=1 cint=1 double=1 void=1 cvoid=1 np=1 ptr=0 ref=0 arr=0 cls=0 union=0 enum=0 fn=0\n' md5=66f7d6c55ee2
+clang cc=0 run=0 stdout='int=1 cint=1 double=1 void=1 cvoid=1 np=1 ptr=0 ref=0 arr=0 cls=0 union=0 enum=0 fn=0\n' md5=66f7d6c55ee2
+ftlc  cc=0 run=0 stdout='int=1 cint=1 double=1 void=1 cvoid=1 np=1 ptr=0 ref=0 arr=0 cls=0 union=0 enum=0 fn=0\n' md5=66f7d6c55ee2
+

@@ -1,0 +1,7 @@
+# 03-nullptr_t — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-ihbokiwo)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='f(int*)\nf(int*)\nf(int)\nconv 1 1 1 1\neqnull 1 1\ntmpl 1\nbool 0 0\nzero_type_int 1\n' md5=93f3652a3089
+clang cc=0 run=0 stdout='f(int*)\nf(int*)\nf(int)\nconv 1 1 1 1\neqnull 1 1\ntmpl 1\nbool 0 0\nzero_type_int 1\n' md5=93f3652a3089
+ftlc  cc=0 run=0 stdout='f(int*)\nf(int*)\nf(int)\nconv 1 1 1 1\neqnull 1 1\ntmpl 1\nbool 0 0\nzero_type_int 1\n' md5=93f3652a3089
+

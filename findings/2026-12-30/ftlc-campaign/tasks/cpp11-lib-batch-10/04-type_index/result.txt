@@ -1,0 +1,7 @@
+# 04-type_index — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='size=5\nfind_int=int\nfind_double=double\ndyn=B\ncmp 0 1 1 1\ncopy 1\nhash_nonzero 1\nname_nonempty 1\nhash_eq 1\nordered 2 2\n' md5=7038084f21c4
+clang cc=0 run=0 stdout='size=5\nfind_int=int\nfind_double=double\ndyn=B\ncmp 0 1 1 1\ncopy 1\nhash_nonzero 1\nname_nonempty 1\nhash_eq 1\nordered 2 2\n' md5=7038084f21c4
+ftlc  cc=0 run=0 stdout='size=5\nfind_int=int\nfind_double=double\ndyn=B\ncmp 0 1 1 1\ncopy 1\nhash_nonzero 1\nname_nonempty 1\nhash_eq 1\nordered 2 2\n' md5=7038084f21c4
+

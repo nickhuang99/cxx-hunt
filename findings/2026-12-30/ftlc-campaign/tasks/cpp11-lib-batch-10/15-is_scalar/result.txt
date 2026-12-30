@@ -1,0 +1,7 @@
+# 15-is_scalar — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='int=1 ptr=1 memp=1 memfp=1 enum=1 np=1 arr=0 ref=0 fn=0 void=0 cls=0\n' md5=6916fdcbc330
+clang cc=0 run=0 stdout='int=1 ptr=1 memp=1 memfp=1 enum=1 np=1 arr=0 ref=0 fn=0 void=0 cls=0\n' md5=6916fdcbc330
+ftlc  cc=0 run=0 stdout='int=1 ptr=1 memp=1 memfp=1 enum=1 np=1 arr=0 ref=0 fn=0 void=0 cls=0\n' md5=6916fdcbc330
+

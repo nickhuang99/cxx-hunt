@@ -1,0 +1,7 @@
+# 18-is_floating_point — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='float=1 double=1 ld=1 cdouble=1 int=0 bool=0 ptr=0 void=0\n' md5=74d068e4e480
+clang cc=0 run=0 stdout='float=1 double=1 ld=1 cdouble=1 int=0 bool=0 ptr=0 void=0\n' md5=74d068e4e480
+ftlc  cc=0 run=0 stdout='float=1 double=1 ld=1 cdouble=1 int=0 bool=0 ptr=0 void=0\n' md5=74d068e4e480
+

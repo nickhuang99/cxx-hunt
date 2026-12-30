@@ -1,0 +1,7 @@
+# 05-is_void — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='void=1 constvoid=1 voidp=0 int=0 nullptr=0\n' md5=f4d1c9661cba
+clang cc=0 run=0 stdout='void=1 constvoid=1 voidp=0 int=0 nullptr=0\n' md5=f4d1c9661cba
+ftlc  cc=0 run=0 stdout='void=1 constvoid=1 voidp=0 int=0 nullptr=0\n' md5=f4d1c9661cba
+

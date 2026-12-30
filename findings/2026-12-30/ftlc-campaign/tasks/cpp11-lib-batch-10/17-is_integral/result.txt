@@ -1,0 +1,7 @@
+# 17-is_integral — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-9zlunbiz)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='bool=1 char=1 wchar=1 char16=1 char32=1 int=1 constuint=1 ll=1 usize=1\nfloat=0 double=0 enum=0 ptr=0 cls=0 void=0 np=0\n' md5=51f20490f455
+clang cc=0 run=0 stdout='bool=1 char=1 wchar=1 char16=1 char32=1 int=1 constuint=1 ll=1 usize=1\nfloat=0 double=0 enum=0 ptr=0 cls=0 void=0 np=0\n' md5=51f20490f455
+ftlc  cc=0 run=0 stdout='bool=1 char=1 wchar=1 char16=1 char32=1 int=1 constuint=1 ll=1 usize=1\nfloat=0 double=0 enum=0 ptr=0 cls=0 void=0 np=0\n' md5=51f20490f455
+

@@ -1,0 +1,7 @@
+# 12-is_function — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='F=1 int_int=1 declf=1 Fp=0 Fref=0 stdfn=0 lam=0 fn=2\n' md5=f35e2ac32db9
+clang cc=0 run=0 stdout='F=1 int_int=1 declf=1 Fp=0 Fref=0 stdfn=0 lam=0 fn=2\n' md5=f35e2ac32db9
+ftlc  cc=0 run=0 stdout='F=1 int_int=1 declf=1 Fp=0 Fref=0 stdfn=0 lam=0 fn=2\n' md5=f35e2ac32db9
+

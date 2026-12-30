@@ -1,0 +1,7 @@
+# 06-is_null_pointer — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-ihbokiwo)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='np=1 cnp=1 vnp=1 nullp=0 int=0\n' md5=1e251b92a239
+clang cc=0 run=0 stdout='np=1 cnp=1 vnp=1 nullp=0 int=0\n' md5=1e251b92a239
+ftlc  cc=0 run=0 stdout='np=1 cnp=1 vnp=1 nullp=0 int=0\n' md5=1e251b92a239
+

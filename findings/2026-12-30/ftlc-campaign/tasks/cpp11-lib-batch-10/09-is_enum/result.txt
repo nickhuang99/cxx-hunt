@@ -1,0 +1,7 @@
+# 09-is_enum — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='E=1 E2=1 EC=1 EC2=1 cE=1 int=0 Host=0\n' md5=9355d6b2c4af
+clang cc=0 run=0 stdout='E=1 E2=1 EC=1 EC2=1 cE=1 int=0 Host=0\n' md5=9355d6b2c4af
+ftlc  cc=0 run=0 stdout='E=1 E2=1 EC=1 EC2=1 cE=1 int=0 Host=0\n' md5=9355d6b2c4af
+

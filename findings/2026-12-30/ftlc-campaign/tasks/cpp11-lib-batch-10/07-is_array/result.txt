@@ -1,0 +1,7 @@
+# 07-is_array — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='unb=1 b5=1 b2d=1 ptr=0 ref=0 int=0\n' md5=ca09460052bc
+clang cc=0 run=0 stdout='unb=1 b5=1 b2d=1 ptr=0 ref=0 int=0\n' md5=ca09460052bc
+ftlc  cc=0 run=0 stdout='unb=1 b5=1 b2d=1 ptr=0 ref=0 int=0\n' md5=ca09460052bc
+

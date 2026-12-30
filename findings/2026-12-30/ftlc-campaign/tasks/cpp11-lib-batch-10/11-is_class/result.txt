@@ -1,0 +1,7 @@
+# 11-is_class — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='S=1 C=1 cS=1 Empty=1 U=0 E=0 int=0\n' md5=29aaccec75c3
+clang cc=0 run=0 stdout='S=1 C=1 cS=1 Empty=1 U=0 E=0 int=0\n' md5=29aaccec75c3
+ftlc  cc=0 run=0 stdout='S=1 C=1 cS=1 Empty=1 U=0 E=0 int=0\n' md5=29aaccec75c3
+

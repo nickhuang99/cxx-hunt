@@ -1,0 +1,7 @@
+# 13-is_reference — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='lr=1 rr=1 cint=1 int=0 ptr=0 strip=1 1\n' md5=8d543adaecbf
+clang cc=0 run=0 stdout='lr=1 rr=1 cint=1 int=0 ptr=0 strip=1 1\n' md5=8d543adaecbf
+ftlc  cc=0 run=0 stdout='lr=1 rr=1 cint=1 int=0 ptr=0 strip=1 1\n' md5=8d543adaecbf
+

@@ -1,0 +1,7 @@
+# 16-is_compound — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-tvldboca)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='intp=1 ref=1 arr=1 cls=1 union=1 enum=1 fn=1 fp=1 int=0 void=0 np=0\n' md5=e98ae8cfbbd8
+clang cc=0 run=0 stdout='intp=1 ref=1 arr=1 cls=1 union=1 enum=1 fn=1 fp=1 int=0 void=0 np=0\n' md5=e98ae8cfbbd8
+ftlc  cc=0 run=0 stdout='intp=1 ref=1 arr=1 cls=1 union=1 enum=1 fn=1 fp=1 int=0 void=0 np=0\n' md5=e98ae8cfbbd8
+
