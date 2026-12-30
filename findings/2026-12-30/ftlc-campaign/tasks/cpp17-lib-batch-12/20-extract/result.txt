@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ins=1 key=3 val=two size=2\ndup ins=0 pos=3 node_empty=0 size=1\nmiss node_empty=1 size=1\n' md5=4b57321351a5
+clang cc=0 run=0 stdout='ins=1 key=3 val=two size=2\ndup ins=0 pos=3 node_empty=0 size=1\nmiss node_empty=1 size=1\n' md5=4b57321351a5
+ftlc  cc=0 run=0 stdout='ins=1 key=3 val=two size=2\ndup ins=0 pos=3 node_empty=0 size=1\nmiss node_empty=1 size=1\n' md5=4b57321351a5
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-extract/neg1.cpp:5:89: error: no matching function for call to 'std::map<int, int>::extract(std::map<long int, int>::const_iterator)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-extract/neg1.cpp:5:82: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-extract/neg1.cpp:5:82: error: no matching member function for call to 'extract(__ftl_map_iter<long, int, __ftl_tree<long, int, std::less<long>, false>, true>)'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-extract/probe_het_extract.cpp:6:72: error: no matching function for call to 'std::map<std::__cxx11::basic_string<char>, int, C>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-extract/probe_het_extract.cpp:6:65: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

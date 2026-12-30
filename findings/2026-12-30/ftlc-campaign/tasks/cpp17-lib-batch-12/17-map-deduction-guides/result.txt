@@ -1,0 +1,31 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sizes=2 1 2 1 2 g2first=3 g2val=c\n' md5=f0360ef1ffb1
+clang cc=0 run=0 stdout='sizes=2 1 2 1 2 g2first=3 g2val=c\n' md5=f0360ef1ffb1
+ftlc  cc=0 run=0 stdout='sizes=2 1 2 1 2 g2first=3 g2val=c\n' md5=f0360ef1ffb1
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/neg1.cpp:4:37: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/neg1.cpp:4:22: error: no viable constructor or deduction guide for deduction of template arguments of 'std::map'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/neg1.cpp:4:22: error: cannot deduce template arguments from a braced list
+
+## probe_four_arg.cpp
+gcc   cc=0 run=0 stdout='2\n' md5=26ab0db90d72
+clang cc=0 run=0 stdout='2\n' md5=26ab0db90d72
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/probe_four_arg.cpp:13:14: error: no matching member function for call to 'operator()(std::pair<int, std::string>*, std::pair<int, std::string>* const)'
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/probe_from_range.cpp:5:77: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/probe_from_range.cpp:5:77: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=0 run=2 stdout='' md5=-
+clang cc=0 run=2 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 17-map-deduction-guides/repro_min.cpp:12:14: error: no matching member function for call to 'operator()(std::pair<int, std::string>*, std::pair<int, std::string>* const)'

@@ -1,0 +1,25 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=7 b=0 a1=3 a2=3 a3=1 refok=3\nrv a=9 c=0 a7=2\nself a=9\n' md5=06c52f8e69e9
+clang cc=0 run=0 stdout='a=7 b=0 a1=3 a2=3 a3=1 refok=3\nrv a=9 c=0 a7=2\nself a=9\n' md5=06c52f8e69e9
+ftlc  cc=0 run=0 stdout='a=7 b=0 a1=3 a2=3 a3=1 refok=3\nrv a=9 c=0 a7=2\nself a=9\n' md5=06c52f8e69e9
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-merge-unordered-multiset/neg1.cpp:2:91: error: no matching function for call to 'std::unordered_multiset<int>::merge(std::unordered_multiset<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-merge-unordered-multiset/neg1.cpp:2:86: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## probe_merge_keytype.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/hashtable.h:1433:25: error: static assertion failed: Node types are compatible
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/hashtable.h:1433:18: error: static assertion failed due to requirement 'is_same_v<std::_Node_handle<int, int, std::allocator<std::__detail::_Hash_node<int, true>>>, std::_Node_handle<int, int
+ftlc  cc=0 run=0 stdout='a=4 b=0 a2=2\n' md5=942134fcf12d
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-merge-unordered-multiset/repro_min.cpp:4:92: error: no matching function for call to 'std::unordered_multiset<int>::merge(std::unordered_multiset<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-merge-unordered-multiset/repro_min.cpp:4:87: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-

@@ -1,0 +1,13 @@
+# dedup search — unconstrained merge(source) (group C: 03,06,08,11,14)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, 7-8s sleep
+  "merge containers" -> total 0
+  "merge key type" -> total 0
+  "merge wrong type" -> total 3: #405, #1265, #870 — unrelated
+  "merge unconstrained" -> total 0
+  "merge accepts" -> total 6: #1217 (block-scope inline var), #405, #1038, #981, #1265, #870 — unrelated
+  "merge ill-formed" -> total 1: #1217 — unrelated
+  "merge template" -> total 5: #1217, #1265, #870, #981, #420 — unrelated
+  "std::map merge" -> total 0
+  "merge unordered_multiset" -> total 0
+  "merge map long" -> total 0
+conclusion: no duplicate -> candidate NEW (merge(O&) template is unconstrained; also swaps node types/keys and can produce uninitialised values).

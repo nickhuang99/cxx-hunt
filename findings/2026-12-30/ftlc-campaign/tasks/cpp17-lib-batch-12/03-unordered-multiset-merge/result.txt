@@ -1,0 +1,32 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=5 b=0 a2=3 a1=1 a3=1\nafter_rvalue a=6 c=0 a9=1\nself a=6\n' md5=b5f3ee95d578
+clang cc=0 run=0 stdout='a=5 b=0 a2=3 a1=1 a3=1\nafter_rvalue a=6 c=0 a9=1\nself a=6\n' md5=b5f3ee95d578
+ftlc  cc=0 run=0 stdout='a=5 b=0 a2=3 a1=1 a3=1\nafter_rvalue a=6 c=0 a9=1\nself a=6\n' md5=b5f3ee95d578
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/neg1.cpp:3:91: error: no matching function for call to 'std::unordered_multiset<int>::merge(std::unordered_multiset<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/neg1.cpp:3:86: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## probe_merge_keytype.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/probe_merge_keytype.cpp:5:18: error: 'unordered_multiset' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/probe_merge_keytype.cpp:5:18: error: no template named 'unordered_multiset' in namespace 'std'; did you mean 'unordered_multimap'?
+ftlc  cc=0 run=0 stdout='a=2 b=0\n' md5=b1e7dedf1a4b
+
+## probe_merge_keytype_run.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/probe_merge_keytype_run.cpp:4:95: error: no matching function for call to 'std::unordered_multiset<int>::merge(std::unordered_multiset<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/probe_merge_keytype_run.cpp:4:90: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='1 3 4 | a=3 b=0\n' md5=1e7c81da243f
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/repro_min.cpp:4:92: error: no matching function for call to 'std::unordered_multiset<int>::merge(std::unordered_multiset<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-multiset-merge/repro_min.cpp:4:87: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-

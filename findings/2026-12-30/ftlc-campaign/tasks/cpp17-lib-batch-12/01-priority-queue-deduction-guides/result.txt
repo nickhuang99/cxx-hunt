@@ -1,0 +1,35 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='top lo=1 hi=5 it=5 sizes=3 3 3 3\n' md5=7261e564a0fb
+clang cc=0 run=0 stdout='top lo=1 hi=5 it=5 sizes=3 3 3 3\n' md5=7261e564a0fb
+ftlc  cc=0 run=0 stdout='top lo=1 hi=5 it=5 sizes=3 3 3 3\n' md5=7261e564a0fb
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/neg1.cpp:2:41: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/neg1.cpp:2:33: error: no viable constructor or deduction guide for deduction of template arguments of 'std::priority_queue'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/neg1.cpp:2:33: error: cannot deduce template arguments for 'priority_queue'
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_from_range.cpp:4:66: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_from_range.cpp:4:66: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## probe_lwg3506_4.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_queue.h:584:57: error: no type named 'const_reference' in 'class __gnu_cxx::__normal_iterator<int*, std::vector<int> >'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_queue.h:584:35: error: no type named 'const_reference' in '__gnu_cxx::__normal_iterator<int *, std::vector<int>>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_lwg3506_4.cpp:6:60: error: no member function named 'operator()' in 'std::allocator<int>'
+
+## probe_lwg3506_5.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_lwg3506_5.cpp:7:124: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_lwg3506_5.cpp:7:60: error: no viable constructor or deduction guide for deduction of template arguments of 'std::priority_queue'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-priority-queue-deduction-guides/probe_lwg3506_5.cpp:7:125: error: expected ';' but found 'identifier'

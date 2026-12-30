@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='key=1 mapped_is_1=1 empty=0 size=2 count1=1\nins=5,B size=3\npos_key=2 pos_val=c size=2\nmiss_empty=1 size=2\n' md5=f20f15bc3258
+clang cc=0 run=0 stdout='key=1 mapped_is_1=1 empty=0 size=2 count1=1\nins=5,B size=3\npos_key=2 pos_val=c size=2\nmiss_empty=1 size=2\n' md5=f20f15bc3258
+ftlc  cc=0 run=0 stdout='key=1 mapped_is_1=1 empty=0 size=2 count1=1\nins=5,B size=3\npos_key=2 pos_val=c size=2\nmiss_empty=1 size=2\n' md5=f20f15bc3258
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-unordered-multimap-extract/neg1.cpp:3:86: error: invalid conversion from 'const char*' to 'std::unordered_multimap<int, std::__cxx11::basic_string<char> >::key_type' {aka 'int'} [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-unordered-multimap-extract/neg1.cpp:3:78: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-unordered-multimap-extract/neg1.cpp:3:78: error: no matching member function for call to 'extract(const char[2])'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-unordered-multimap-extract/probe_het_extract.cpp:12:89: error: no matching function for call to 'std::unordered_multimap<std::__cxx11::basic_string<char>, int, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-unordered-multimap-extract/probe_het_extract.cpp:12:82: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

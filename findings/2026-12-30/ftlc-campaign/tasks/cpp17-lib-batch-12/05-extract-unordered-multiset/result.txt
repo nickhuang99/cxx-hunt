@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='val=a empty=0 size=2 count_a=1\ndst=1 dst_a=1 ins=a src=2\ndst2=2 has_a=1 has_b=1 ins2=b\npos_val=20 size=2 stable=1\nmiss_empty=1\n' md5=54f440314a6c
+clang cc=0 run=0 stdout='val=a empty=0 size=2 count_a=1\ndst=1 dst_a=1 ins=a src=2\ndst2=2 has_a=1 has_b=1 ins2=b\npos_val=20 size=2 stable=1\nmiss_empty=1\n' md5=54f440314a6c
+ftlc  cc=0 run=0 stdout='val=a empty=0 size=2 count_a=1\ndst=1 dst_a=1 ins=a src=2\ndst2=2 has_a=1 has_b=1 ins2=b\npos_val=20 size=2 stable=1\nmiss_empty=1\n' md5=54f440314a6c
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-extract-unordered-multiset/neg1.cpp:3:83: error: use of deleted function 'std::_Node_handle<int, int, std::allocator<std::__detail::_Hash_node<int, false> > >::_Node_handle(const std::_Node_handle<int, int, std::allocator<std::__detail::
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-extract-unordered-multiset/neg1.cpp:3:77: error: call to implicitly-deleted copy constructor of 'node_type' (aka '_Node_handle<int, int, allocator<std::__detail::_Hash_node<int, false>>>')
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-extract-unordered-multiset/neg1.cpp:3:77: error: call to deleted copy constructor of '__ftl_node_nh<int, __ftl_none, true, __ftl_cnode<int, __ftl_none, false>>'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-extract-unordered-multiset/probe_het_extract.cpp:12:81: error: no matching function for call to 'std::unordered_multiset<std::__cxx11::basic_string<char>, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-extract-unordered-multiset/probe_het_extract.cpp:12:74: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

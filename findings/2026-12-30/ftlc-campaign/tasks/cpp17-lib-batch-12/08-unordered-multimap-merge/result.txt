@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=4 b=0 a2=2 a3=1\nrv a=5 c=0 a9=1\nself a=5\neqrange2=2\n' md5=d10756e4ff23
+clang cc=0 run=0 stdout='a=4 b=0 a2=2 a3=1\nrv a=5 c=0 a9=1\nself a=5\neqrange2=2\n' md5=d10756e4ff23
+ftlc  cc=0 run=0 stdout='a=4 b=0 a2=2 a3=1\nrv a=5 c=0 a9=1\nself a=5\neqrange2=2\n' md5=d10756e4ff23
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-multimap-merge/neg1.cpp:3:116: error: no matching function for call to 'std::unordered_multimap<int, std::__cxx11::basic_string<char> >::merge(std::unordered_multimap<int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-multimap-merge/neg1.cpp:3:111: error: no matching member function for call to 'merge'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-multimap-merge/neg1.cpp:3:111: error: no matching constructor for call to 'std::pair<const int, std::string>(std::pair<int, int>)'
+
+## probe_merge_keytype.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-multimap-merge/probe_merge_keytype.cpp:6:128: error: no matching function for call to 'std::unordered_multimap<int, std::__cxx11::basic_string<char> >::merge(std::unordered_multimap<long int, std::__cxx11::basic_string<char> >&
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-multimap-merge/probe_merge_keytype.cpp:6:123: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='a=2 b=0\n' md5=b1e7dedf1a4b

@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r1=1 r2=0 c1=1 c2=0 h1=2 h2=126 c3=1 v1=123 v2=126 size=2\nt1=1 t2=0 k=[k] v=[v1]\n' md5=798b7ee52c8e
+clang cc=0 run=0 stdout='r1=1 r2=0 c1=1 c2=0 h1=2 h2=126 c3=1 v1=123 v2=126 size=2\nt1=1 t2=0 k=[k] v=[v1]\n' md5=798b7ee52c8e
+ftlc  cc=0 run=0 stdout='r1=1 r2=0 c1=1 c2=0 h1=2 h2=126 c3=1 v1=123 v2=126 size=2\nt1=1 t2=0 k=[k] v=[v1]\n' md5=798b7ee52c8e
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-map-try-emplace/neg1.cpp:5:76: error: no matching function for call to 'std::map<std::__cxx11::basic_string<char>, int, std::less<void> >::try_emplace(std::string_view, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-map-try-emplace/neg1.cpp:5:65: error: no matching member function for call to 'try_emplace'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-map-try-emplace/neg1.cpp:5:65: error: no matching member function for call to 'try_emplace(std::string_view, int)'

@@ -1,0 +1,37 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=3 b=1 a2=two b2=DUP refok=1\nrv a=4 c=0 a9=nine\nmm a=5 mm=2 a4=mm4\nself a=5\n' md5=5d3bc6384eee
+clang cc=0 run=0 stdout='a=3 b=1 a2=two b2=DUP refok=1\nrv a=4 c=0 a9=nine\nmm a=5 mm=2 a4=mm4\nself a=5\n' md5=5d3bc6384eee
+ftlc  cc=0 run=0 stdout='a=3 b=1 a2=two b2=DUP refok=1\nrv a=4 c=0 a9=nine\nmm a=5 mm=2 a4=mm4\nself a=5\n' md5=5d3bc6384eee
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/neg1.cpp:2:77: error: no matching function for call to 'std::map<int, int>::merge(std::map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/neg1.cpp:2:72: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## probe_merge_keytype.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/probe_merge_keytype.cpp:5:88: error: no matching function for call to 'std::map<int, int>::merge(std::map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/probe_merge_keytype.cpp:5:83: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='1=10 3=0 4=0 | a=3 b=0\n' md5=930e19b354f4
+
+## probe_merge_keytype_run.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/probe_merge_keytype_run.cpp:5:88: error: no matching function for call to 'std::map<int, int>::merge(std::map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/probe_merge_keytype_run.cpp:5:83: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=0 stdout='1=10 3=0 4=0 | a=3 b=0\n' md5=930e19b354f4
+
+## probe_merge_multimap_cross.cpp
+gcc   cc=0 run=0 stdout='a=3 mm=2 a4=four\n' md5=1bfa489ccaeb
+clang cc=0 run=0 stdout='a=3 mm=2 a4=four\n' md5=1bfa489ccaeb
+ftlc  cc=0 run=0 stdout='a=3 mm=2 a4=four\n' md5=1bfa489ccaeb
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/repro_min.cpp:4:78: error: no matching function for call to 'std::map<int, int>::merge(std::map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-map-merge/repro_min.cpp:4:73: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-

@@ -1,0 +1,11 @@
+# dedup search — heterogeneous extract(K&&) leak (group B: 02,05,07,10,13,20)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, 7-8s sleep
+  "heterogeneous extract" -> total 1: #701 (FTM) — no feature issue
+  "extract string_view" -> total 1: #701
+  "P2077R3" -> total 0
+  "heterogeneous erasure" -> total 1: #701
+  "unordered_multiset extract" -> total 0
+  "extract K&&" -> total 4: #666, #2, #701, #204 — unrelated
+  "C++23 extract overload C++17" -> total 0
+  "heterogeneous" -> total 5: #1344 (C++26 heterogeneous try_emplace/insert_or_assign, P2363R5 — C++26 additions, different), #1370 (vector CTAD), #998, #849, #701
+conclusion: no duplicate. Same version-gate family as #1371/#1373/#1393 (C++23 library overload accepted in C++17) -> candidate NEW.

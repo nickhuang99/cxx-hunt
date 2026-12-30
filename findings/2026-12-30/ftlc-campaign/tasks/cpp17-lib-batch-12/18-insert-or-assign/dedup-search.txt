@@ -1,0 +1,11 @@
+# dedup search — insert_or_assign on map<int, const int> (group E: 18)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, 7-8s sleep
+  "insert_or_assign const" -> total 1: #1192 (std::set/map accept a key that cannot be moved in insert(std::move(k)) — different defect)
+  "mapped_type assignable" -> total 0
+  "const mapped_type" -> total 0
+  "insert_or_assign template" -> total 0
+  "insert_or_assign assignable" -> total 0
+  "const mapped" -> total 4: #1125, #789, #701, #793 — unrelated
+  "const member assignment" -> total 20 (top: #260, #1126, #1274, #1171, #1055, #979, #1272, #1173, #447, #1185) — unrelated
+  "insert_or_assign" -> total 2: #1344 (C++26 heterogeneous overloads), #1192
+conclusion: no duplicate -> candidate NEW.

@@ -1,0 +1,11 @@
+# dedup search — from_range deduction guides leak (group A: 01,04,09,12)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, 7-8s sleep
+  "from_range C++17" -> total 0
+  "from_range_t" -> total 1: #318 (closed, vector w{from_range, r} rejected in 0.4.25 — different: reject, not leak)
+  "from_range leak" -> total 0
+  "P1206R7" -> total 3: #1379 (string::insert_range(int,range) aborts), #1366 (elements_of), #1376 (basic_string *_range) — none about from_range leaking into C++17
+  "from_range constructor" -> total 1: #701 (FTM macros)
+  "stack from_range" -> total 1: #701
+  "priority_queue from_range" -> total 0
+  "C++23 overload C++17" -> total 12: #1233 (pair from tuple leak), #1371 (string_view ctor leak), #1393 (pointer_cast rvalue leak), #1373 (ranges leak), #1365 (is_clock leak), #1374, #1364, #1123, #958, #1219, #98, #177 — family confirmed, none about from_range guides
+conclusion: no duplicate; same family as #1371/#1373/#1393 (version gate missing) -> candidate NEW (one issue can cover 01/04/09/12 probes).

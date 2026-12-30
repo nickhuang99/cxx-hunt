@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='value=1 empty=0 size=3 count1=1\nreinsert=1 size=4 count1=2\npos_empty=0 size=3\nrestored=4\nmiss_empty=1 size=4\nmoved=3 src_empty=1\n' md5=112c55e566fb
+clang cc=0 run=0 stdout='value=1 empty=0 size=3 count1=1\nreinsert=1 size=4 count1=2\npos_empty=0 size=3\nrestored=4\nmiss_empty=1 size=4\nmoved=3 src_empty=1\n' md5=112c55e566fb
+ftlc  cc=0 run=0 stdout='value=1 empty=0 size=3 count1=1\nreinsert=1 size=4 count1=2\npos_empty=0 size=3\nrestored=4\nmiss_empty=1 size=4\nmoved=3 src_empty=1\n' md5=112c55e566fb
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-multiset-extract/neg1.cpp:3:68: error: invalid conversion from 'const char*' to 'std::unordered_multiset<int>::key_type' {aka 'int'} [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-multiset-extract/neg1.cpp:3:60: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-multiset-extract/neg1.cpp:3:60: error: no matching member function for call to 'extract(const char[2])'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-multiset-extract/probe_het_extract.cpp:12:81: error: no matching function for call to 'std::unordered_multiset<std::__cxx11::basic_string<char>, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-multiset-extract/probe_het_extract.cpp:12:74: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

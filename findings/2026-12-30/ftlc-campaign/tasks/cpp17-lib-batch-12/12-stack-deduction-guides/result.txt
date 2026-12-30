@@ -1,0 +1,33 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sizes=3 3 1 top=3\n' md5=d18959fc56c3
+clang cc=0 run=0 stdout='sizes=3 3 1 top=3\n' md5=d18959fc56c3
+ftlc  cc=0 run=0 stdout='sizes=3 3 1 top=3\n' md5=d18959fc56c3
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/neg1.cpp:2:35: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/neg1.cpp:2:24: error: no viable constructor or deduction guide for deduction of template arguments of 'std::stack'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/neg1.cpp:2:24: error: cannot deduce template arguments for 'stack'
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/probe_from_range.cpp:4:56: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/probe_from_range.cpp:4:56: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## probe_iter_pair.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_stack.h:150:57: error: no type named 'const_reference' in 'class __gnu_cxx::__normal_iterator<int*, std::vector<int> >'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_stack.h:150:35: error: no type named 'const_reference' in '__gnu_cxx::__normal_iterator<int *, std::vector<int>>'
+ftlc  cc=0 run=0 stdout='3 3\n' md5=7805a58bc9b1
+
+## probe_iter_pair_alloc.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/probe_iter_pair_alloc.cpp:6:94: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-stack-deduction-guides/probe_iter_pair_alloc.cpp:6:51: error: no viable constructor or deduction guide for deduction of template arguments of 'std::stack'
+ftlc  cc=0 run=0 stdout='3 3\n' md5=7805a58bc9b1

@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='nh=1,b empty=0 msize=2\ndst=2 src=2 ins=1,b\nref_alive=1 nh2=seven\n' md5=0447bb199c5c
+clang cc=0 run=0 stdout='nh=1,b empty=0 msize=2\ndst=2 src=2 ins=1,b\nref_alive=1 nh2=seven\n' md5=0447bb199c5c
+ftlc  cc=0 run=0 stdout='nh=1,b empty=0 msize=2\ndst=2 src=2 ins=1,b\nref_alive=1 nh2=seven\n' md5=0447bb199c5c
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-extract-unordered-multimap/neg1.cpp:3:86: error: invalid conversion from 'const char*' to 'std::unordered_multimap<int, std::__cxx11::basic_string<char> >::key_type' {aka 'int'} [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-extract-unordered-multimap/neg1.cpp:3:78: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-extract-unordered-multimap/neg1.cpp:3:78: error: no matching member function for call to 'extract(const char[2])'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-extract-unordered-multimap/probe_het_extract.cpp:12:89: error: no matching function for call to 'std::unordered_multimap<std::__cxx11::basic_string<char>, int, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-extract-unordered-multimap/probe_het_extract.cpp:12:82: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

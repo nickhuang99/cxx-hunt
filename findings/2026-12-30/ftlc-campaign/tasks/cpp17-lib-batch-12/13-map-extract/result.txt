@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='m=3 k1=mango k3=guava k4=papaya\nnone_empty=1 size=3\ndup_pre=4\nmo_empty=0 mo_val=5 mo_size=0\npos_key=10 pos_val=1 q_size=1\n' md5=fbcd86b2408d
+clang cc=0 run=0 stdout='m=3 k1=mango k3=guava k4=papaya\nnone_empty=1 size=3\ndup_pre=4\nmo_empty=0 mo_val=5 mo_size=0\npos_key=10 pos_val=1 q_size=1\n' md5=fbcd86b2408d
+ftlc  cc=0 run=0 stdout='m=3 k1=mango k3=guava k4=papaya\nnone_empty=1 size=3\ndup_pre=4\nmo_empty=0 mo_val=5 mo_size=0\npos_key=10 pos_val=1 q_size=1\n' md5=fbcd86b2408d
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-map-extract/neg1.cpp:2:61: error: invalid conversion from 'const char*' to 'std::map<int, int>::key_type' {aka 'int'} [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-map-extract/neg1.cpp:2:53: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-map-extract/neg1.cpp:2:53: error: no matching member function for call to 'extract(const char[2])'
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-map-extract/probe_het_extract.cpp:6:72: error: no matching function for call to 'std::map<std::__cxx11::basic_string<char>, int, C>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-map-extract/probe_het_extract.cpp:6:65: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

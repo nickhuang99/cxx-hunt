@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r=1 r2=0 v=6 h=2 hv=7 size=2\nsame_addr=1 v=8\ns=short size=1\n' md5=245f6a01de6b
+clang cc=0 run=0 stdout='r=1 r2=0 v=6 h=2 hv=7 size=2\nsame_addr=1 v=8\ns=short size=1\n' md5=245f6a01de6b
+ftlc  cc=0 run=0 stdout='r=1 r2=0 v=6 h=2 hv=7 size=2\nsame_addr=1 v=8\ns=short size=1\n' md5=245f6a01de6b
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_map.h:1132:25: error: assignment of read-only member 'std::pair<const int, const int>::second'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_map.h:1132:18: error: cannot assign to non-static data member 'second' with const-qualified type 'const int'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_map.h:1132:25: error: assignment of read-only member 'std::pair<const int, const int>::second'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_map.h:1132:18: error: cannot assign to non-static data member 'second' with const-qualified type 'const int'
+ftlc  cc=0 run=1 stdout='' md5=-

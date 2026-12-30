@@ -1,0 +1,13 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r1=1 r2=0 i=TWO i2=two m2=two size=2\ns1=1 s2=0 sval=2 k=[key]\nmo 1 0 8 1\n' md5=5d9cf8032c3f
+clang cc=0 run=0 stdout='r1=1 r2=0 i=TWO i2=two m2=two size=2\ns1=1 s2=0 sval=2 k=[key]\nmo 1 0 8 1\n' md5=5d9cf8032c3f
+ftlc  cc=0 run=0 stdout='r1=1 r2=0 i=TWO i2=two m2=two size=2\ns1=1 s2=0 sval=2 k=[key]\nmo 1 0 8 1\n' md5=5d9cf8032c3f
+      warnings[0]: /home/nick/workspace/01a2c5e9-eedf-7c0a-a6bb-73b1f8dfb3da/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-12/15-map-insert-or-assign/case.cpp:22:76: warning: 'k' is used after it was moved fro
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-map-insert-or-assign/neg1.cpp:5:81: error: no matching function for call to 'std::map<std::__cxx11::basic_string<char>, int, std::less<void> >::insert_or_assign(std::string_view, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-map-insert-or-assign/neg1.cpp:5:65: error: no matching member function for call to 'insert_or_assign'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-map-insert-or-assign/neg1.cpp:5:65: error: no matching member function for call to 'insert_or_assign(std::string_view, int)'

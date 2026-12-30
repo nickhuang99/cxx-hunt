@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sizes=2 1 2 2 2 1 1 1\n' md5=669e6450b8c9
+clang cc=0 run=0 stdout='sizes=2 1 2 2 2 1 1 1\n' md5=669e6450b8c9
+ftlc  cc=0 run=0 stdout='sizes=2 1 2 2 2 1 1 1\n' md5=669e6450b8c9
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-multimap-deduction-guides/neg1.cpp:3:55: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-multimap-deduction-guides/neg1.cpp:3:37: error: no viable constructor or deduction guide for deduction of template arguments of 'std::unordered_multimap'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-multimap-deduction-guides/neg1.cpp:3:37: error: cannot deduce template arguments from a braced list
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-multimap-deduction-guides/probe_from_range.cpp:5:92: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-multimap-deduction-guides/probe_from_range.cpp:5:92: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=1 stdout='' md5=-

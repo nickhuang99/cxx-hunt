@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='r1=1 r2=0 v=xxx size=1\np1=1 v=42 size=1\ni1=5 i2=5 a=1 b=2 size=1\n' md5=d873220fb2f7
+clang cc=0 run=0 stdout='r1=1 r2=0 v=xxx size=1\np1=1 v=42 size=1\ni1=5 i2=5 a=1 b=2 size=1\n' md5=d873220fb2f7
+ftlc  cc=0 run=0 stdout='r1=1 r2=0 v=xxx size=1\np1=1 v=42 size=1\ni1=5 i2=5 a=1 b=2 size=1\n' md5=d873220fb2f7
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2945:9: error: no matching function for call to 'S::S(int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2945:2: error: no matching constructor for initialization of 'S'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-try-emplace/neg1.cpp:4:35: error: too many initializers

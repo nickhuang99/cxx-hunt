@@ -1,0 +1,6 @@
+# dedup search — map 4-argument deduction guide (group D: 17)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, 7-8s sleep
+  "map deduction guide allocator" -> total 1: #1369 (set/multiset/multimap 4-arg guide missing) — same defect family, map not listed (body checked: mentions std::map only in the standard-quote line, repro covers set/multiset/multimap only) -> SAME-ROOT-AS #1369 (add-map note), no new issue
+  "map 4-argument deduction" -> total 1: #1369
+  "deduction guide set" -> 0; "InputIt Comp Alloc deduction" -> 0
+conclusion: same family as #1369, not a new issue; HP can append a std::map repro to #1369.
