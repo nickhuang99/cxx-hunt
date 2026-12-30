@@ -183,3 +183,29 @@
     reference_wrapper/reference_wrapper（C++11）、copyable_function（C++26，需 -std=c++26） —— 5 页
   共 12 页；atomic_fetch_max（C++26）留到下一批（需 gcc16.2 -std=c++26，12-25 已验可跑）。
 - 口径：先本地写 12 个 .cpp + matrix，最后才逐页官网「确认」（每页 1-2 请求）。
+
+## FTLC 部分（2026-12-30/31）
+
+### 官方 bootstrap 构建流程（一手核实，2026-12-31）
+- 出处：源码仓库 `docs/build.md`；**实测复现**见 `findings/2026-12-31/ftlc-build-repro.md`。
+- 链：**seed = 上一版 ftlc**（CI cache `ftlc-<VERSION>`）→ `mkembed`/`mkimage`（由 seed 编；失败回退 g++-14）→ `seed -std=c++23 -O3 -Wall -Wextra -Wno-unused-parameter -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage1` →
+  **rtmemo**：`FTLC_RTMEMO_RECORD=… FTLC_NOCACHE=1 build/stage1 $o src/tools/train/*`（-O0/-O3 各一遍）→ `mkembed --rtmemo build/rtmemo build/gen` →
+  `memo=-DFTLC_RTMEMO_IMAGE=$(sha256sum build/gen/rtmemo.inc|cut -c1-64)` → `build/stage1 $flags $memo … -o build/stage2` →
+  `build/stage2 $flags $memo … -o build/stage3` 且 **`cmp build/stage2 build/stage3` 必须相同**。
+- **官方 `ftlc-x64-linux` = stage2**（`its SHA-256 matches checksums.txt`）；官方无 reproducible 声明。
+- 无 seed 时第一推动：`g++ -std=c++23 -O0 -w -Isrc -Ibuild/gen -o build/stage0`（build.md 写 **GCC 14 or later**）→ stage0 造 stage1 → 再走 rtmemo → stage2。
+  **本机实测**：g++ 14.4.0 **ICE**（`src/front/sema_library.cpp:4285` Segmentation fault，-O0）；**g++ 16.2.0 成功**（stage0 66,700,600B sha `ebc78f55…`）。
+- 0.5.8 实测（两条 seed 路）：seed=0.5.7 stage1 → stage2 sha `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13` 30,288,192B **== 官方**；
+  seed=g++16.2 stage0 → stage1 不同 sha（28,891,712B `42a0a6e0…`）但 rtmemo 相同（`memo edffa382…`）→ stage2 **仍 == 官方**。stage2==stage3 identical。
+
+### 经验教训（务必记）
+- 只做到 **stage1** 的后果：28,891,840B vs 官方 30,288,192B，差 ~1.4MB（= rtmemo 预编译缓存 + stage2 重编），**sha 不同**，但**不是「做错」是「做少了」**。
+- **sha 一致不是判据，行为一致才是**（nick 2026-12-31）。自建 stage1 与官方二进制：同源码、不同构建阶段，sha 不可能相同。
+- 行为一致的验证法（已做成实测，见 `findings/2026-12-30/ftlc-campaign/RETEST-058.md §5`）：
+  a. 240 条 issue compile rc（-O0）逐条比（0 差异）；
+  b. suite 1706 例 verdict 逐行比（PASS 1694 REGRESSION 0，0 差异）；
+  c. **1559 个可运行 case 各自独立临时目录编译→运行，比 stdout+stderr+exit（-O0 1559/1559 相同，-O2 1558/1559，1 例 jthread 竞态）**；
+  d. **编译产物可执行文件 sha256 逐例比（-O0 与 -O2 均 1559/1559 相同）**；
+  e. 诊断文本（规范化路径/行号/数字后）：失败 147 例 147/147 相同、240 条 rc=1 的 97/97 相同。
+- 复现官方流程本身就是最强验证：**stage2 sha == checksums.txt 逐字节相同**（2026-12-31 实测）。
+- 参考公开报告：https://www.staroceans.com/reports/ftlc-official-bootstrap-investigation-20261230.md 、https://www.staroceans.com/reports/ftlc-official-build-public-verification-20261230.md

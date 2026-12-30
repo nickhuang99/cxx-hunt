@@ -1,0 +1,24 @@
+# 2026-12-31 HP 工作日志（FTLC）
+
+## 0.5.8 复验（结论：0 变化）
+- 官方 x64-linux 二进制：sha256 `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13`（30,288,192B，与 checksums.txt 一致）。
+- 240 条 issue compile rc（-O0）：0.5.7→0.5.8 变化 **0 条**（143/97 不变；==gcc 55/240）；新回归 0、新修好 0。跨 0.5.6 仍只 #1400/#1363。
+- suite 1706：PASS 1694 / REGRESSION 0 / STALE 2 / FIXED 10 / NEW-FAIL 0；与 0.5.7 逐行 0 差异。
+- 今日第三方 7 条 0.5.7 回归 + 5 条 wrong-code 在 0.5.8 **全未修**（13 条回帖已发）；#677 保持修好。
+- 报告：`findings/2026-12-30/ftlc-campaign/RETEST-058.md`、`RETEST-058-raw.json`、`RETEST-058-raw-official.json`。
+
+## 行为横向对比 §5（官方 vs 自建 stage1）
+- 1559 个可运行 case：-O0 stdout+stderr+exit **1559/1559 相同**；-O2 1558/1559（1 例 jthread 竞态，产物 sha 相同、20/20 次 j_ran=1）。
+- 产物字节：-O0 与 -O2 **1559/1559 sha256 相同**。
+- 诊断文本：失败 147 例 147/147、rc=1 的 97/97 相同。
+- 二进制：官方 30,288,192B vs stage1 28,891,840B；cmp 差 24,446,994 字节；同源不同构建阶段。
+- `RETEST-058-behavior.json`。
+
+## 官方 bootstrap 流程复现（ftlc-build-repro.md）
+- seed=0.5.7 stage1 → stage1 28,891,840B → rtmemo n=102（2992 functions）→ memo edffa382… → **stage2 sha == 官方 7a42053f…（30,288,192B）**；stage3 同 sha，cmp identical（32 秒）。
+- seed=g++ stage0：**g++14.4.0 ICE**（sema_library.cpp:4285）；**g++16.2.0 OK**（stage0 66,700,600B）→ stage1 42a0a6e0…（不同）→ rtmemo 相同 → stage2 **仍 == 官方**。
+- 结论：官方流程可完全复现；我们之前只做到 stage1（做少了 rtmemo+stage2），非做错。
+- 公开报告：https://www.staroceans.com/reports/ftlc-official-bootstrap-investigation-20261230.md 、https://www.staroceans.com/reports/ftlc-official-build-public-verification-20261230.md
+
+## cherry-pick 流水线（GCC Bugzilla + LLVM）
+- PLAN-cherrypick.md 已交（0ebd643d）；脚本 cherrypick.py 已跑 GCC 最近 100 条（后续见 out/ 与 SUMMARY）。
