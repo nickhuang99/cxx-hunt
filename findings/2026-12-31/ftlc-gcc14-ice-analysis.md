@@ -152,3 +152,5 @@ ubuntu-24.04 的 g++-14 是 **14.2**（noble/universe 包 14-20240412-0ubuntu1�
 - 需要 libstdc++ 头（GCC 的 C++ 标准库头；实测 HP 用 libstdc++-16 头给 clang 22.1.8、sager 用 libstdc++-14 头给 clang 19.1.7，均可）；不需要 libc++。
 
 → 给 #1757 的 comment：clang 实测 17 拒（不认 deducing-this）/18 语法过但 alias-template CTAD 编不过 unity.cpp/19.1.7 OK 得官方 stage2 sha/20–23 OK；所以 docs 的「Clang 18+」实际是 19+；另 Ubuntu 22.04 默认 gcc 11 被 sanity.h #error 拦。
+
+（Clang 版本表已作 #1757 comment 8234287535 发布，2026-12-30T20:51Z。）
