@@ -11,3 +11,5 @@
 - 查重（API 现查）：gcd→#1046；"std::ranges" C++17→2 条已关闭无关；assoc_laguerre→仅 #701；"long double" special functions→0
 - 结论：worker 交付真实；2 条新 issue（#1373/#1374），#1046 不重提。
 - 注：worker 的 19/20 probe 里 clang 报 rc=1 是链接期缺 -lstdc++（HP 复测补 -L/-lstdc++ 后 clang 编译通过），不影响 DIFF 判定（ftlc 是编译期 undeclared identifier）。
+
+- 今日累计口径（2026-12-30 15:2x API 现查）：今日新建 issue 总数 = **133 条**（author=nickhuang99, created:2026-12-30）；取数与分解见 ../../NUMBERING.md。

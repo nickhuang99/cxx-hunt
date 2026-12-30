@@ -12,3 +12,5 @@
 - 查重（API 现查）：formatter disabled specialization / format_context locale / format_args default constructor / format_kind C++20 / formattable C++20 全 0
 - 5 条新 issue 均 open / nickhuang99 / 正文带 godbolt+Dedup；2 条 known（#995/#1043）不重提
 - 结论：worker 交付真实；5 条新 issue（#1380–#1384）。
+
+- 今日累计口径（2026-12-30 15:2x API 现查）：今日新建 issue 总数 = **133 条**（author=nickhuang99, created:2026-12-30）；取数与分解见 ../../NUMBERING.md。
