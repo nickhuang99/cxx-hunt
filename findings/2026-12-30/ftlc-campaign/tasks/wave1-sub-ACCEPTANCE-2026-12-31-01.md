@@ -37,3 +37,9 @@
 ## Update 20:58 — lib-014 (01a2c6a1-68cf [1/12])
 - lib-014: 20 rows 15 支持 + 5 DIFF (commit 8ca339ee). known: 2 basic_spanbuf::seekoff, 3 seekpos → #826; 9 basic_ospanstream::rdbuf → #825; 19 operator new → #1057. NEW: 15-thread-id-formatter → **#1636** (std::formatter<std::thread::id> accepts ill-formed specs {:d}/{:s}/{:x}, P2693R1; HP 4-compiler: ftlc 0.5.5/0.5.6 rc=0 `eq_lt=1 w20=36 d=36`, gcc/clang rc=1 consteval __throw_format_error, same at -std=c++26; godbolt ohMeebs9G; dedup: only #1251 stacktrace, different).
 - inbox: PM heartbeat said 5 pending, actual pending=0 (all events already taken); queue 14 completed / 4 in_progress / 0 pending.
+
+## Update 21:06 — lib-030..lib-033 (01a2c6a1-6489 [2/3], commit ff2a8413) + maintainer notice
+- lib-030 20 支持, lib-031 20 支持.
+- lib-032: 17 支持 + 2 DIFF + 1 ftlc-unsupported (tzdb) → NEW **#1637** (chrono local_info/sys_info operator<< missing [chrono.sysinfo.observers]; godbolt sGYddGn69) and **#1638** (formatter<local_info>/<sys_info> missing, `incomplete type std::tuple_size<sys_info>`; godbolt o7ss9nxvh). HP 4-compiler: ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0.
+- lib-033: 17 支持 + 2 DIFF + 1 unsupported → same two issues (#1637 sys_info operator<<, #1638 sys_info formatter); leap_second no tzdb documented.
+- Maintainer notice (4 threads, blagodus a64-macos 0.5.6, no jrysana reply): 28517030458 lambda non-constexpr local const without capture accepted; 28492651478 dlsym fn ptr float arg; 28517029846 data member vs static member fn same name; 28517029724 enum name shadowing outer struct — noted only.
