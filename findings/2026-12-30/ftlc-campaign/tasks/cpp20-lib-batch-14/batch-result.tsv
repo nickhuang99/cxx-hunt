@@ -1,0 +1,20 @@
+01-set-contains	set::contains	P0458R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 bcddbb384a7387a3d77949c0bee3befe；n01neg three-way cc=1
+02-set-operator-eq	operator== / operator<=> (std::set)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 b2a9f5689207fe3a0341b242bcea84c3；n01neg three-way cc=1
+03-set-erase-if	erase_if(std::set)	P1209R0	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 70f2d24f4804c6627fd64e61006c6355；n01neg three-way cc=1
+04-set-contains-const	contains (const / transparent overload)	P0458R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 5dec11262dbfd5366d3ea84c204aa863；n01neg three-way cc=1
+05-set-relational	operator== != < <= > >= (std::set)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 0e0a77e3f86501dac732955a9c57f7d1；n01neg three-way cc=1
+06-multiset-contains	multiset::contains	P0458R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 645932a58f75ebb2f552dd0bca0af0c1；n01neg three-way cc=1
+07-multiset-erase-if	erase_if(std::multiset)	P1209R0	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 f23f73596e22157ba0801d5fd6f26df7；n01neg three-way cc=1
+08-multiset-operator-eq	operator== / operator<=> (std::multiset)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 7dedf4551df0e212eea378e9fc0bfaa1；n01neg three-way cc=1
+09-multiset-contains-const	contains (multiset, transparent overload)	P0458R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 5dec11262dbfd5366d3ea84c204aa863；n01neg three-way cc=1
+10-multiset-relational	operator== != < <= > >= (std::multiset)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 bfff2256753b3140bfea7ddf755729e2；n01neg three-way cc=1
+11-array-operator-eq	operator== / operator<=> (std::array)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 594b54bcb995642c93e59223af75cdd8；n01neg three-way cc=1
+12-to-array	std::to_array()	P0325R4	0	0	0	true	DIFF	正例三方 cc=0 run=0 同输出 md5 241fa9447f3a936810bf21851e1f27b7；DIFF: repro_min.cpp std::to_array(unique_ptr lvalue) [array.creation]/1 Mandates is_constructible_v<remove_cv_t<T>,T&> gcc_cc=1 clang_cc=1 ftlc_cc=0（ftlc 运行 rc=134 double free）；ftlc 源码 array_optional.hpp:636 无 Mandates 检查；新候选（issue-draft + dedup-search）
+13-array-relational	operator== != < <= > >= (std::array)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 7de830cc0d56516b98748249bdbb5c14；n01neg three-way cc=1
+14-vector-operator-eq	operator== / operator<=> (std::vector)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 91f85455216a833245d0909af526ea4e；n01neg three-way cc=1
+15-vector-erase	erase / erase_if (std::vector)	P1115R3	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 c46f434b6c7c1fefab899f9861898bbf；n01neg three-way cc=1
+16-vector-relational	operator== != < <= > >= (std::vector)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 bfff2256753b3140bfea7ddf755729e2；n01neg three-way cc=1
+17-queue-relational	operator== != < <= > >= (std::queue)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 8b3b2f7dc62d876c08abcd809a089b8e；n01neg three-way cc=1
+18-queue-spaceship	operator<=> (std::queue)	P1614R2	0	0	0	true	DIFF	正例三方 cc=0 run=0 同输出 md5 ca2b5716c136493d670c362a7a2b3c2c；DIFF: repro_min.cpp queue<int,MyCont>(非 three_way_comparable Container) 的 operator<=> [queue.ops]/7 gcc_cc=1 clang_cc=1 ftlc_cc=0（ftlc 走 < 回退接受）；ftlc 源码 adaptors.hpp 无 queue::operator<=>；新候选（issue-draft + dedup-search）
+19-list-operator-eq	operator== / operator<=> (std::list)	P1614R2	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 c5ebf0d04410f527994f4c863b812663；n01neg three-way cc=1
+20-list-erase	erase / erase_if (std::list)	P1115R3	0	0	0	true	支持	case three-way cc=0 run=0 same stdout md5 31a097062478d10c681bd7f8eb0b2b2e；n01neg three-way cc=1

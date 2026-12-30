@@ -1,0 +1,11 @@
+# 11-array-operator-eq — three-way -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers)
+# env: ftlc 0.5.5 (x64-linux) source HEAD 04df8fc49ed8 / g++ (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic / sandbox /tmp/ftlc-b14-857vPT
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=594b54bcb995642c93e59223af75cdd8 out=10 1 1 1 1 11|
+   clang run_rc=0 md5=594b54bcb995642c93e59223af75cdd8 out=10 1 1 1 1 11|
+   ftlc run_rc=0 md5=594b54bcb995642c93e59223af75cdd8 out=10 1 1 1 1 11|
+-- n01neg : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1197:29: error: no match for 'operator==' (operand types are 'const NoCmp' and 'const NoCmp')
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1197:22: error: invalid operands to binary expression ('const NoCmp' and 'const NoCmp')
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-14/11-array-operator-eq/n01neg.cpp:6:19: error: std::array compares 'NoCmp' values with '==', and no 'oper

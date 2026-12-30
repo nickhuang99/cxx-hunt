@@ -1,0 +1,9 @@
+# Dedup search — rysana-os/ftlc (GitHub search API, anonymous, 2026-12-30)
+# Query 1: repo:rysana-os/ftlc to_array                                  -> total_count 0
+# Query 2: repo:rysana-os/ftlc to_array unique_ptr                        -> total_count 0
+# Query 3: repo:rysana-os/ftlc to_array array                             -> total_count 0
+# Query 4: repo:rysana-os/ftlc "to_array" in:title,body                   -> total_count 0
+# Related known issues checked by inspection:
+#   #410 static_assert errors ignored (different root cause: here ftlc ACCEPTS a program that
+#        violates the [array.creation]/1 Mandates; ftlc's own to_array lacks the mandate check entirely)
+# Conclusion: no duplicate -> new issue candidate (issue-draft.md)

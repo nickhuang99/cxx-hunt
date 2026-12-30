@@ -1,0 +1,11 @@
+# 10-multiset-relational — three-way -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers)
+# env: ftlc 0.5.5 (x64-linux) source HEAD 04df8fc49ed8 / g++ (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic / sandbox /tmp/ftlc-b14-857vPT
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=bfff2256753b3140bfea7ddf755729e2 out=011100|010011|100101|
+   clang run_rc=0 md5=bfff2256753b3140bfea7ddf755729e2 out=011100|010011|100101|
+   ftlc run_rc=0 md5=bfff2256753b3140bfea7ddf755729e2 out=011100|010011|100101|
+-- n01neg : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-14/10-multiset-relational/n01neg.cpp:6:15: error: no match for 'operator==' (operand types are 'std::multi
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-14/10-multiset-relational/n01neg.cpp:6:15: error: invalid operands to binary expression ('std::multiset<in
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-14/10-multiset-relational/n01neg.cpp:6:15: error: invalid operands 'std::multiset<int, std::greater<int>>'

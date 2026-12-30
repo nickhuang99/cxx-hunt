@@ -1,0 +1,20 @@
+01-set-contains	set::contains	container/set/contains	P0458R2
+02-set-operator-eq	operator== / operator<=> (std::set)	container/set/operator_cmp	P1614R2
+03-set-erase-if	erase_if(std::set)	container/set/erase_if	P1209R0
+04-set-contains-const	contains (const / transparent overload)	container/set/contains	P0458R2
+05-set-relational	operator== != < <= > >= (std::set)	container/set/operator_cmp	P1614R2
+06-multiset-contains	multiset::contains	container/multiset/contains	P0458R2
+07-multiset-erase-if	erase_if(std::multiset)	container/multiset/erase_if	P1209R0
+08-multiset-operator-eq	operator== / operator<=> (std::multiset)	container/multiset/operator_cmp	P1614R2
+09-multiset-contains-const	contains (multiset, transparent overload)	container/multiset/contains	P0458R2
+10-multiset-relational	operator== != < <= > >= (std::multiset)	container/multiset/operator_cmp	P1614R2
+11-array-operator-eq	operator== / operator<=> (std::array)	container/array/operator_cmp	P1614R2
+12-to-array	std::to_array()	container/array/to_array	P0325R4
+13-array-relational	operator== != < <= > >= (std::array)	container/array/operator_cmp	P1614R2
+14-vector-operator-eq	operator== / operator<=> (std::vector)	container/vector/operator_cmp	P1614R2
+15-vector-erase	erase / erase_if (std::vector)	container/vector/erase2	P1115R3
+16-vector-relational	operator== != < <= > >= (std::vector)	container/vector/operator_cmp	P1614R2
+17-queue-relational	operator== != < <= > >= (std::queue)	container/queue/operator_cmp	P1614R2
+18-queue-spaceship	operator<=> (std::queue)	container/queue/operator_cmp	P1614R2
+19-list-operator-eq	operator== / operator<=> (std::list)	container/list/operator_cmp	P1614R2
+20-list-erase	erase / erase_if (std::list)	container/list/erase2	P1115R3

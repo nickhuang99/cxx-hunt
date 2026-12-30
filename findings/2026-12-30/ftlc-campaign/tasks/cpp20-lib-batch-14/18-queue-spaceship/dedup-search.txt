@@ -1,0 +1,7 @@
+# Dedup search — rysana-os/ftlc (GitHub search API, anonymous, 2026-12-30)
+# Query 1: repo:rysana-os/ftlc three_way_comparable                     -> 1 (#1392 lexicographical_compare_three_way bool comparator — unrelated)
+# Query 2: repo:rysana-os/ftlc three_way_comparable container           -> 0
+# Query 3: repo:rysana-os/ftlc adaptor three-way                         -> 0
+# Query 4: repo:rysana-os/ftlc "queue" in:title                          -> 3 (#1400 formatter, #648 priority_queue ctor, #992 search_n/expected/priority_queue::swap — unrelated)
+# Query 5: repo:rysana-os/ftlc queue operator<=>                         -> 6 (all #648/#992/#701 family, none about queue::operator<=>)
+# Conclusion: no duplicate -> new issue candidate (issue-draft.md)

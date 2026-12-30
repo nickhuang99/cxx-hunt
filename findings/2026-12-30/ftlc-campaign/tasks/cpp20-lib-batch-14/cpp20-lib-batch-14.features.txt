@@ -1,0 +1,21 @@
+feature	page	cxx std
+set::contains	container/set/contains	C++20
+operator==operator	container/set/operator cmp	C++20
+erase_if(std::set)	container/set/erase if	C++20
+contains	container/set/contains	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	container/set/operator cmp	C++20
+multiset::contains	container/multiset/contains	C++20
+erase_if(std::multiset)	container/multiset/erase if	C++20
+operator==operator	container/multiset/operator cmp	C++20
+contains	container/multiset/contains	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	container/multiset/operator cmp	C++20
+operator==operator	container/array/operator cmp	C++20
+to_array	container/array/to array	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	container/array/operator cmp	C++20
+operator==operator	container/vector/operator cmp	C++20
+erase(std::vector)erase_if(std::vector)	container/vector/erase2	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	container/vector/operator cmp	C++20
+operator==operator!=operatoroperator>operatoroperator>=operator	container/queue/operator cmp	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	container/queue/operator cmp	C++20
+operator==operator	container/list/operator cmp	C++20
+erase(std::list)erase_if(std::list)	container/list/erase2	C++20

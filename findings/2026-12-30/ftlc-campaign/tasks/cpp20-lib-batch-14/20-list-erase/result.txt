@@ -1,0 +1,11 @@
+# 20-list-erase — three-way -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers)
+# env: ftlc 0.5.5 (x64-linux) source HEAD 04df8fc49ed8 / g++ (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic / sandbox /tmp/ftlc-b14-857vPT
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=31a097062478d10c681bd7f8eb0b2b2e out=erase=3 size=2|erase_if=1 size=1|str_erase=2 size=2|str_erase_if=2 size=0|miss=0 size=2|
+   clang run_rc=0 md5=31a097062478d10c681bd7f8eb0b2b2e out=erase=3 size=2|erase_if=1 size=1|str_erase=2 size=2|str_erase_if=2 size=0|miss=0 size=2|
+   ftlc run_rc=0 md5=31a097062478d10c681bd7f8eb0b2b2e out=erase=3 size=2|erase_if=1 size=1|str_erase=2 size=2|str_erase_if=2 size=0|miss=0 size=2|
+-- n01neg : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/list.tcc:553:23: error: no match for call to '(main()::<lambda(int, int)>) (int&)'
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/list.tcc:553:10: error: no matching function for call to object of type '(lambda at /home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-camp
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-c5bc-7ef6-8c71-d189f9e8ff08/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-14/20-list-erase/n01neg.cpp:5:12: error: no overload of '(lambda)::operator()' takes 1 argument
