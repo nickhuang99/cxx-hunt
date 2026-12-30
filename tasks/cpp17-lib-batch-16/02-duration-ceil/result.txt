@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ceil 2 -1 1 1 0 3 3\n' md5=02ac53638d9e
+clang cc=0 run=0 stdout='ceil 2 -1 1 1 0 3 3\n' md5=02ac53638d9e
+ftlc  cc=0 run=0 stdout='ceil 2 -1 1 1 0 3 3\n' md5=02ac53638d9e
+
+## probe_sfinae.cpp
+gcc   cc=0 run=0 stdout='ceil_int_valid=0\n' md5=97fc6d4d5bf3
+clang cc=0 run=0 stdout='ceil_int_valid=0\n' md5=97fc6d4d5bf3
+ftlc  cc=0 run=0 stdout='ceil_int_valid=1\n' md5=59958d86703b

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ok=1 sec_big=1 nsec_in_range=1\nbad_base=0\n' md5=fbc39fe918f6
+clang cc=0 run=0 stdout='ok=1 sec_big=1 nsec_in_range=1\nbad_base=0\n' md5=fbc39fe918f6
+ftlc  cc=0 run=0 stdout='ok=1 sec_big=1 nsec_in_range=1\nbad_base=0\n' md5=fbc39fe918f6

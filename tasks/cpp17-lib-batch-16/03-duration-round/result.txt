@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='round(1500)=2 want=2\nround(2500)=2 want=2\nround(3500)=4 want=4\nround(4500)=4 want=4\nround(500)=0 want=0\nround(1499)=1 want=1\nround(-1500)=-2 want=-2\nround(-2500)=-2 want=-2\nround(-3500)=-4 want=-4\nround(-500)=0 want=0\nround(-1499)=-1 want=-1\nround(1000)=1 want=1\nround(-1000)=-1 want=-1\nround(0)=0 want=0\nbad=0\n' md5=1c2ead596944
+clang cc=0 run=0 stdout='round(1500)=2 want=2\nround(2500)=2 want=2\nround(3500)=4 want=4\nround(4500)=4 want=4\nround(500)=0 want=0\nround(1499)=1 want=1\nround(-1500)=-2 want=-2\nround(-2500)=-2 want=-2\nround(-3500)=-4 want=-4\nround(-500)=0 want=0\nround(-1499)=-1 want=-1\nround(1000)=1 want=1\nround(-1000)=-1 want=-1\nround(0)=0 want=0\nbad=0\n' md5=1c2ead596944
+ftlc  cc=0 run=0 stdout='round(1500)=2 want=2\nround(2500)=2 want=2\nround(3500)=4 want=4\nround(4500)=4 want=4\nround(500)=0 want=0\nround(1499)=1 want=1\nround(-1500)=-2 want=-2\nround(-2500)=-2 want=-2\nround(-3500)=-4 want=-4\nround(-500)=0 want=0\nround(-1499)=-1 want=-1\nround(1000)=1 want=1\nround(-1000)=-1 want=-1\nround(0)=0 want=0\nbad=0\n' md5=1c2ead596944
+
+## probe_sfinae.cpp
+gcc   cc=0 run=0 stdout='round_int_valid=0\n' md5=b43826015f84
+clang cc=0 run=0 stdout='round_int_valid=0\n' md5=b43826015f84
+ftlc  cc=0 run=0 stdout='round_int_valid=1\n' md5=2e4f1ced15d4

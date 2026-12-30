@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='locked=42 const=9 expired=0\n' md5=9c2c01f02ecb
+clang cc=0 run=0 stdout='locked=42 const=9 expired=0\n' md5=9c2c01f02ecb
+ftlc  cc=0 run=0 stdout='locked=42 const=9 expired=0\n' md5=9c2c01f02ecb

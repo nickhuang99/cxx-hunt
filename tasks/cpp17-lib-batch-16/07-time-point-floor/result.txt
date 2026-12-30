@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='tp_floor 1 -2 1 0 2\n' md5=ccb20f3fcc9b
+clang cc=0 run=0 stdout='tp_floor 1 -2 1 0 2\n' md5=ccb20f3fcc9b
+ftlc  cc=0 run=0 stdout='tp_floor 1 -2 1 0 2\n' md5=ccb20f3fcc9b

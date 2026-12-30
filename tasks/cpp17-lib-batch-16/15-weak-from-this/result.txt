@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='lock_eq=1 c_lock_eq=1 u0=1 u1=1 u2=1 u3=2 unowned_expired=1\n' md5=452d20042ad9
+clang cc=0 run=0 stdout='lock_eq=1 c_lock_eq=1 u0=1 u1=1 u2=1 u3=2 unowned_expired=1\n' md5=452d20042ad9
+ftlc  cc=0 run=0 stdout='lock_eq=1 c_lock_eq=1 u0=1 u1=1 u2=1 u3=2 unowned_expired=1\n' md5=452d20042ad9

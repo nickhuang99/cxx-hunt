@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='nested size=1 inner=2\nstr=abc size=3\nok\n' md5=a6112c2d3243
+clang cc=0 run=0 stdout='nested size=1 inner=2\nstr=abc size=3\nok\n' md5=a6112c2d3243
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: ftlc: error: no matching function for call to '__ftl_range_assign(std::string, std::string, const std::scoped_allocator_adaptor<std::allocator<std::string>>)'
+
+## probe_ctad.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-scoped-allocator-adaptor/probe_ctad.cpp:8:41: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-scoped-allocator-adaptor/probe_ctad.cpp:8:33: error: no viable constructor or deduction guide for deduction of template arguments of 'std::scoped_allocator_adaptor'
+ftlc  cc=0 run=0 stdout='' md5=-

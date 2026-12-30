@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ok=1 nondecreasing=1 cps_positive=1\n' md5=269c11353d1e
+clang cc=0 run=0 stdout='ok=1 nondecreasing=1 cps_positive=1\n' md5=269c11353d1e
+ftlc  cc=0 run=0 stdout='ok=1 nondecreasing=1 cps_positive=1\n' md5=269c11353d1e

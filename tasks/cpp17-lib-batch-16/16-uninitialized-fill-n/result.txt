@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='triv 7 7 7 end_ok=1\nnontriv 3 3 abc\nzero=1\n' md5=c0d607f132d8
+clang cc=0 run=0 stdout='triv 7 7 7 end_ok=1\nnontriv 3 3 abc\nzero=1\n' md5=c0d607f132d8
+ftlc  cc=0 run=0 stdout='triv 7 7 7 end_ok=1\nnontriv 3 3 abc\nzero=1\n' md5=c0d607f132d8
+
+## probe_execpolicy.cpp
+gcc   cc=0 run=0 stdout='9 9 9\n' md5=2e3699dfa14c
+clang cc=0 run=0 stdout='9 9 9\n' md5=2e3699dfa14c
+ftlc  cc=0 run=0 stdout='9 9 9\n' md5=2e3699dfa14c

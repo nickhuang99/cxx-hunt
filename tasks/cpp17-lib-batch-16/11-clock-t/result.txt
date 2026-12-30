@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='clock_t size=8 signed=1 ok=1\n' md5=891c21d59b56
+clang cc=0 run=0 stdout='clock_t size=8 signed=1 ok=1\n' md5=891c21d59b56
+ftlc  cc=0 run=0 stdout='clock_t size=8 signed=1 ok=1\n' md5=891c21d59b56

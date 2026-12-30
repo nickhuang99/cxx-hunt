@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='tcast 2 -2 2000 1\n' md5=cf01736289a4
+clang cc=0 run=0 stdout='tcast 2 -2 2000 1\n' md5=cf01736289a4
+ftlc  cc=0 run=0 stdout='tcast 2 -2 2000 1\n' md5=cf01736289a4
+
+## probe_constraint.cpp
+gcc   cc=0 run=0 stdout='tcast_int_valid=0\n' md5=bdfa73f7b780
+clang cc=0 run=0 stdout='tcast_int_valid=0\n' md5=bdfa73f7b780
+ftlc  cc=0 run=0 stdout='tcast_int_valid=1\n' md5=462b67ececa9

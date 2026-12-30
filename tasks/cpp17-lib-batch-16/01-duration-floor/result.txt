@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='floor 1 -2 -1 0 2 2 1\n' md5=3909da457d2b
+clang cc=0 run=0 stdout='floor 1 -2 -1 0 2 2 1\n' md5=3909da457d2b
+ftlc  cc=0 run=0 stdout='floor 1 -2 -1 0 2 2 1\n' md5=3909da457d2b
+
+## probe_sfinae.cpp
+gcc   cc=0 run=0 stdout='floor_int_valid=0\n' md5=ee013206c195
+clang cc=0 run=0 stdout='floor_int_valid=0\n' md5=ee013206c195
+ftlc  cc=0 run=0 stdout='floor_int_valid=1\n' md5=61293b8abf44

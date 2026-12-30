@@ -1,0 +1,8 @@
+# dedup search — scoped_allocator_adaptor emplace/construct of inner containers rejected by ftlc
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+  "scoped_allocator_adaptor" -> total 2: #1390 (open) "C++20 P0591R4: std::string construction from std::scoped_allocator_adaptor rejected ...", #1466 (open, max_size fallback)
+  "scoped_allocator_adaptor vector emplace" -> (search rate-limited; retried via "uses_allocator"? not run)
+  locally stored draft tasks/cpp20-lib-batch-11/16/17/18-*/issue-draft.md all point at #1390 for the same
+  '__ftl_range_assign(..., const scoped_allocator_adaptor<...>)' error text.
+conclusion: KNOWN #1390 (same error family, same root cause: uses-allocator construct path does not accept
+  scoped_allocator_adaptor for a nested container/string). No new issue; report as known #1390.

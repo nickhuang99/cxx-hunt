@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='abs 5 5 1 2.50 7\n' md5=9162acb7a6e2
+clang cc=0 run=0 stdout='abs 5 5 1 2.50 7\n' md5=9162acb7a6e2
+ftlc  cc=0 run=0 stdout='abs 5 5 1 2.50 7\n' md5=9162acb7a6e2
+
+## probe_unsigned.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-duration-abs/probe_unsigned.cpp:7:28: error: no matching function for call to 'abs(std::chrono::duration<unsigned int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-duration-abs/probe_unsigned.cpp:7:12: error: no matching function for call to 'abs'
+ftlc  cc=0 run=0 stdout='abs_unsigned=1\n' md5=ba338e2ec952

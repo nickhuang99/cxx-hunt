@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p2=42 p3=7 p4=3 w2_ok=1\n' md5=0c67e7020155
+clang cc=0 run=0 stdout='p2=42 p3=7 p4=3 w2_ok=1\n' md5=0c67e7020155
+ftlc  cc=0 run=0 stdout='p2=42 p3=7 p4=3 w2_ok=1\n' md5=0c67e7020155

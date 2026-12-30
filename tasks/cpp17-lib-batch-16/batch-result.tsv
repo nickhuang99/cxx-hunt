@@ -1,0 +1,20 @@
+01-duration-floor	std::chrono::floor (duration)	P0092R1 (C++17)	0	0	0	true	DIFF	case 正例三方一致 md5 3909da457d2b；probe_sfinae/repro_min: floor<int>(seconds) detection gcc/clang=0、ftlc=1（缺 ToDuration 约束）→ known #1044 (chrono.hpp:240)
+02-duration-ceil	std::chrono::ceil (duration)	P0092R1 (C++17)	0	0	0	true	DIFF	case 正例三方一致 md5 02ac53638d9e；probe_sfinae/repro_min: ceil<int>(seconds) gcc/clang=0、ftlc=1 → known #1044 (chrono.hpp:245)
+03-duration-round	std::chrono::round (duration)	P0092R1 (C++17)	0	0	0	true	DIFF	case 正例三方一致 md5 1c2ead596944；probe_sfinae/repro_min: round<int>(seconds) gcc/clang=0、ftlc=1 → known #1044 (chrono.hpp:250)
+04-duration-abs	std::chrono::abs (duration)	P0092R1 (C++17)	0	0	0	true	DIFF	case 正例三方一致 md5 9162acb7a6e2；probe_unsigned/repro: abs(duration<unsigned>) gcc/clang 拒(cc=1)、ftlc 接受并输出 abs_unsigned=1 → known #997 §3 (chrono.hpp:224)
+05-timespec-get	std::timespec_get	P0063R3 / C11 7.27.2.5 (C++17)	0	0	0	true	支持	case 三方一致 md5 fbc39fe918f6；TIME_UTC 成功返回、tv_nsec 范围、非法 base 返回 0
+06-timespec	std::timespec	P0063R3 (C++17)	0	0	0	true	支持	case 三方一致 md5 d487d38f253d
+07-time-point-floor	std::chrono::floor (time_point)	P0092R1 (C++17)	0	0	0	true	支持	case 三方一致 md5 ccb20f3fcc9b（含 constexpr）；time_point 约束缺口 known #1142
+08-time-point-ceil	std::chrono::ceil (time_point)	P0092R1 (C++17)	0	0	0	true	支持	case 三方一致 md5 5792e0b3bc6a（含 constexpr）；约束缺口 known #1142
+09-time-point-round	std::chrono::round (time_point)	P0092R1 (C++17)	0	0	0	true	支持	case 三方一致 md5 1b1547d612d4（含 ties-to-even、constexpr）；约束缺口 known #1142
+10-clock	std::clock	<ctime> C++17 重纳入 std	0	0	0	true	支持	case 三方一致 md5 269c11353d1e
+11-clock-t	std::clock_t	<ctime> C++17 重纳入 std	0	0	0	true	支持	case 三方一致 md5 891c21d59b56
+12-duration-cast	std::chrono::duration_cast	C++17 constexpr 化	0	0	0	true	支持	case 三方一致 md5 c9972a31f718；probe_constraint: duration_cast<int> gcc/clang=0、ftlc=1 → note, known #1044
+13-time-point-cast	std::chrono::time_point_cast	C++17 constexpr 化	0	0	0	true	DIFF	case 正例三方一致 md5 cf01736289a4；probe_constraint/repro_min: time_point_cast<int>(time_point) gcc/clang=0、ftlc=1（缺 ToDuration 约束 chrono.hpp:411），查重无同名 issue（兄弟 #1044/#1142）→ 候选新 issue
+14-scoped-allocator-adaptor	std::scoped_allocator_adaptor	P0433R2 (CTAD) / [allocator.adaptor]	0	0	1	false	DIFF	case.cpp 嵌套 vector<vector<int>>/vector<string> emplace：gcc/clang 0 输出 nested size=1 inner=2 / str=abc / ok，ftlc CC=1 no matching '__ftl_range_assign(..., scoped_allocator_adaptor)' → known #1390；probe_ctad 是 libstdc++16 头缺口（仅 ftlc 对，note）
+15-weak-from-this	std::enable_shared_from_this::weak_from_this	P0033R1 (C++17)	0	0	0	true	支持	case 三方一致 md5 452d20042ad9（含 const 重载、noexcept、未接管返回空）
+16-uninitialized-fill-n	std::uninitialized_fill_n	C++17 ExecutionPolicy overload	0	0	0	true	支持	case 三方一致 md5 c0d607f132d8；probe_execpolicy（execution::seq）三方一致 md5 2e3699dfa14c
+17-shared-ptr-operator-at	std::shared_ptr<T>::operator[]	P0414R2 (C++17)	0	0	0	true	支持	case 三方一致 md5 fa91131c6259
+18-shared-ptr-deduction-guides	deduction guides for std::shared_ptr	P0433R2 (C++17)	0	0	0	true	支持	case 三方一致 md5 0c67e7020155
+19-weak-ptr-deduction-guides	deduction guide for std::weak_ptr	P0433R2 (C++17)	0	0	0	true	支持	case 三方一致 md5 9c2c01f02ecb
+20-owner-less	std::owner_less	C++17 default T=void + owner_less<void>	0	0	0	true	支持	case 三方一致 md5 fe84bf8584a0

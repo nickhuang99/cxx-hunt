@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='dcast 2 2000 -2 2 0.50 1 1\n' md5=c9972a31f718
+clang cc=0 run=0 stdout='dcast 2 2000 -2 2 0.50 1 1\n' md5=c9972a31f718
+ftlc  cc=0 run=0 stdout='dcast 2 2000 -2 2 0.50 1 1\n' md5=c9972a31f718
+
+## probe_constraint.cpp
+gcc   cc=0 run=0 stdout='dcast_int_valid=0\n' md5=a1fff912c1d6
+clang cc=0 run=0 stdout='dcast_int_valid=0\n' md5=a1fff912c1d6
+ftlc  cc=0 run=0 stdout='dcast_int_valid=1\n' md5=ee0128e274d1

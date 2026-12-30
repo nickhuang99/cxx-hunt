@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='mixed_antisym=1 self_equiv=1 alias_equiv=1\ns_ab=1 w_ab=1 same_as=1\nmap=2 v=11\n' md5=fe84bf8584a0
+clang cc=0 run=0 stdout='mixed_antisym=1 self_equiv=1 alias_equiv=1\ns_ab=1 w_ab=1 same_as=1\nmap=2 v=11\n' md5=fe84bf8584a0
+ftlc  cc=0 run=0 stdout='mixed_antisym=1 self_equiv=1 alias_equiv=1\ns_ab=1 w_ab=1 same_as=1\nmap=2 v=11\n' md5=fe84bf8584a0

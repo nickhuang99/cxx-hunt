@@ -1,0 +1,8 @@
+# dedup search — chrono duration floor/ceil/round miss the ToDuration-is-a-duration constraint (group A: 01,02,03)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+  "chrono floor constraint" -> total 1: #1044 (open) "C++23: four chrono duration conversion functions omit required destination-type constraints"
+  "duration abs" -> total 3: #997 (open, abs unsigned), #1044, #112 (closed)
+  "duration abs" -> #1044 explicitly covers duration_cast, floor, ceil, round (chrono.hpp:237-255)
+conclusion: KNOWN #1044, no new issue. Same root cause: src/rt/prelude/chrono.hpp:240 (floor), :245 (ceil), :250 (round)
+  declare the templates with no destination constraint. Probes run under -std=c++17 here: gcc/clang libstdc++ 16.2.0
+  evaluate the detection idiom false, ftlc true. Also #1142 covers the time_point overloads (see 07/08/09 note).

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='tp_round(1500)=2 want=2\ntp_round(2500)=2 want=2\ntp_round(3500)=4 want=4\ntp_round(-1500)=-2 want=-2\ntp_round(-2500)=-2 want=-2\ntp_round(1499)=1 want=1\ntp_round(-1499)=-1 want=-1\ntp_round(500)=0 want=0\ntp_round(1000)=1 want=1\nbad=0\n' md5=1b1547d612d4
+clang cc=0 run=0 stdout='tp_round(1500)=2 want=2\ntp_round(2500)=2 want=2\ntp_round(3500)=4 want=4\ntp_round(-1500)=-2 want=-2\ntp_round(-2500)=-2 want=-2\ntp_round(1499)=1 want=1\ntp_round(-1499)=-1 want=-1\ntp_round(500)=0 want=0\ntp_round(1000)=1 want=1\nbad=0\n' md5=1b1547d612d4
+ftlc  cc=0 run=0 stdout='tp_round(1500)=2 want=2\ntp_round(2500)=2 want=2\ntp_round(3500)=4 want=4\ntp_round(-1500)=-2 want=-2\ntp_round(-2500)=-2 want=-2\ntp_round(1499)=1 want=1\ntp_round(-1499)=-1 want=-1\ntp_round(500)=0 want=0\ntp_round(1000)=1 want=1\nbad=0\n' md5=1b1547d612d4

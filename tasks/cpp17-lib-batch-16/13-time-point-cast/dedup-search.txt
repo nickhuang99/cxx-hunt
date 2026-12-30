@@ -1,0 +1,11 @@
+# dedup search — time_point_cast participates for a non-duration ToDuration
+method: GitHub REST search API (repo:rysana-os/ftlc is:issue <kw>), 2026-12-30
+  "time_point_cast"                   -> total 0
+  "time_point_cast constraint"        -> total 0
+  "time_point floor"                  -> total 1: #1142 (open) "C++23: time_point floor, ceil and round instantiate invalid destination types inside requires"
+  "chrono floor constraint"           -> total 1: #1044 (open) "C++23: four chrono duration conversion functions omit required destination-type constraints"
+  "duration abs"                      -> total 3: #997 (open, abs unsigned), #1044 (open), #112 (closed)
+  later confirm queries hit GitHub rate limit (HTTP 403); noted as not run — no retry made
+conclusion: no issue names time_point_cast. Same family as #1044 (duration_cast/floor/ceil/round) and #1142
+  (time_point floor/ceil/round); src/rt/prelude/chrono.hpp:411 declares time_point_cast with no constraint on D.
+  -> candidate NEW issue (small), or a comment on #1044.

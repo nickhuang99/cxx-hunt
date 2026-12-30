@@ -1,0 +1,6 @@
+# dedup search — chrono::abs participates for unsigned rep (no is_signed constraint)
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+  "duration abs unsigned" -> total 1: #997 (open) "C++23 library: five valarray, duration and ratio conformance defects"
+  "is_signed duration" -> total 1: #997
+issue #997 section 3 verbatim: "chrono::abs participates for an unsigned duration representation ... Likely cause: The overload lacks this constraint. chrono.hpp:224"
+conclusion: KNOWN #997 section 3, no new issue. ftlc chrono.hpp:224 declares abs(duration<R,P>) unconstrained.

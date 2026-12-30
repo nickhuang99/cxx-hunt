@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sum=45 cp=7,80,9 size_ok=1\nfixed=4,5,6\n' md5=fa91131c6259
+clang cc=0 run=0 stdout='sum=45 cp=7,80,9 size_ok=1\nfixed=4,5,6\n' md5=fa91131c6259
+ftlc  cc=0 run=0 stdout='sum=45 cp=7,80,9 size_ok=1\nfixed=4,5,6\n' md5=fa91131c6259

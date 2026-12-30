@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ts 1700000000 123456789 42 99 size_ok=1\n' md5=d487d38f253d
+clang cc=0 run=0 stdout='ts 1700000000 123456789 42 99 size_ok=1\n' md5=d487d38f253d
+ftlc  cc=0 run=0 stdout='ts 1700000000 123456789 42 99 size_ok=1\n' md5=d487d38f253d
