@@ -22,3 +22,9 @@
 
 ## cherry-pick 流水线（GCC Bugzilla + LLVM）
 - PLAN-cherrypick.md 已交（0ebd643d）；脚本 cherrypick.py 已跑 GCC 最近 100 条（后续见 out/ 与 SUMMARY）。
+
+## GCC 14 ICE → ftlc issue #1757（2026-12-31 04:2x–04:4x）
+- 已用 nickhuang99 向 rysana-os/ftlc 提 **#1757**「docs/build.md says GCC 14+, but GCC 14/15 ICE on src/unity.cpp (deducing-this lambda)」https://github.com/rysana-os/ftlc/issues/1757 （body 按 PM 审过草稿 + Jakub Jelinek PR124154 一句；含 6 行最小复现、stage0 命令/报错、上游 #124154、Request GCC 16+、Dedup 节）。
+- 追加 comment 8233865350：godbolt 逐版本表 14.1/14.2/14.3/15.1 error（非 ICE）、14.4/15.2 ICE、16.1/16.2 OK；ubuntu-24.04 的 g++-14=14.2 正是 release.yml:88 的 fallback → 官方 fallback 在 GCC 14 上不成立。
+- findings：`findings/2026-12-31/ftlc-gcc14-ice-analysis.md`，commits c2aba1db / fd13bb20 / d3b54a59 / e44259a7。
+- 参数绕过 12 组全 ICE；Clang 路径 clang≥18（22.1.8 stage0 → stage2 == 官方 sha 7a42053f…）。
