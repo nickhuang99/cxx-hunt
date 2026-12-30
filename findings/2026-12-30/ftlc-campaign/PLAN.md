@@ -121,3 +121,23 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 6. PR 通道：实测 rysana-os/ftlc `has_pull_requests=false`、`POST /repos/.../pulls` → 404、
    网页 pulls 页 "Pull request creation is restricted"、token 权限 push=false/pull=true → **开不了 PR**。
    补丁只走 issue comment 贴出（附最小复现 + before/after 记录 + godbolt 链接）。
+
+## 20. 全量 regression suite（nick 2026-12-30 指示：每次 ftlc 更新 → 全量重跑，通过的用例也要跑）
+
+- 目录：`suite/manifest.tsv`（1706 行 = 237 lang + 1469 lib，覆盖所有已测 batch 用例；列：
+  case_id / kind / std / batch / dir / src / flags / baseline_verdict / baseline_ftlc_rc / gcc_cc / clang_cc / extra）。
+  每行＝一个最小源码（tasks/<batch>/<dir>/case.cpp）+ 编译命令 flags + 基线 ftlc rc（来自 worker batch-result）。
+  生成器：`python3 suite/build_manifest.py`（1706/1706 行均解析到 case.cpp，0 未解析；多文件仅 05-inline-variables 带 extra=tu2.cpp）。
+- 跑全量：`suite/run-suite.sh [--ftlc BIN] [--jobs N] [--kind lang|lib] [--limit N] [--out FILE]`
+  分类：**PASS**（rc==基线）、**REGRESSION**（基线 0→现在 ≠0）、**FIXED**（基线 ≠0→现在 0）、**NEW-FAIL**（都 ≠0 且不同）、**SKIP**（缺源码/超时）。
+  输出计数+秒数，并写逐 case TSV（默认 `baseline/run-<ver>.tsv`）。
+- 今日两份基线（1706 case，8 并行，13s 内）：
+  - 0.5.5（官方二进制 /mnt/sda2/clangdev/ftlc/bin/ftlc）：PASS 1704、FIXED 2、REGRESSION 0 → `suite/baseline/run-0.5.5.tsv`
+  - 0.5.6（源码 stage1）：PASS 1697、FIXED 7、**REGRESSION 2** → `suite/baseline/run-0.5.6.tsv`
+  - 两份对比（compare-baselines.py）：same_pass 1551、same_fail 148、FIXED 5、REGRESSION 2
+  - **0.5.6 两处 regression**（0.5.5 通过 → 0.5.6 失败）：① `cpp14-lib-batch-01/02-transparent-operator-functors`
+    （`std::less<int>::first_argument_type` 不再存在——0.5.6 起去掉 C++14 transparent functor typedef，与标准一致，worker 用例本身是错期望）；
+    ② `cpp23-lib-batch-06/05-range-reference-traits`（`std::ranges::range_common_reference_t` 不可见，0.5.6 头文件改动）。
+    两条为「测试用例期望」与「0.5.6 行为变化」不一致，非编译器新缺陷，标注后不动基线。
+- 版本更新触发：`ftlc-upstream-watch.sh`（每 30 分钟 timer，已有）发现新 commit → 调 `suite/run-on-upstream-change.sh`：
+  git fetch + 建 stage1 + 全量 suite → `suite/baseline/run-<ver>-<sha>.tsv`；一次性，无常驻守护（GOPI.md §4.13）。
