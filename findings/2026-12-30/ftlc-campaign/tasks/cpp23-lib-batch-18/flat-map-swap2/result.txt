@@ -1,0 +1,11 @@
+# flat-map-swap2 -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=e62c9447ffd031f2e606efe234d18b71 out='A0: 1:a 2:b 3:c\nB0: 7:Z 8:Y 9:X 10:W\nA1: 7:Z 8:Y 9:X 10:W\nB1: 1:a 2:b 3:c\nA2: 1:a 2:b 3:c\nB2: 7:Z 8:Y 9:X 10:W\nA3:\nE3=0 A3sz=0\n'
+run clang rc=0 md5=e62c9447ffd031f2e606efe234d18b71 out='A0: 1:a 2:b 3:c\nB0: 7:Z 8:Y 9:X 10:W\nA1: 7:Z 8:Y 9:X 10:W\nB1: 1:a 2:b 3:c\nA2: 1:a 2:b 3:c\nB2: 7:Z 8:Y 9:X 10:W\nA3:\nE3=0 A3sz=0\n'
+run ftlc  rc=0 md5=e62c9447ffd031f2e606efe234d18b71 out='A0: 1:a 2:b 3:c\nB0: 7:Z 8:Y 9:X 10:W\nA1: 7:Z 8:Y 9:X 10:W\nB1: 1:a 2:b 3:c\nA2: 1:a 2:b 3:c\nB2: 7:Z 8:Y 9:X 10:W\nA3:\nE3=0 A3sz=0\n'
+
+verdict=支持

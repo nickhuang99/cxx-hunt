@@ -1,0 +1,11 @@
+# unordered-map-insert -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=73aa6b70982ac1fa326a54cd7fdd9857 out='ok1=0 val1=11 ok2=1 val2=33\nhint1=44 hint_dup=44\nsize=7 val2=22 val6=66 val7=77\nr1_ins=1 r1_ret=1 r2_ins=1 nh2_empty=1 val50=55\n1:11 2:22 3:33 4:44 6:66 7:77 50:55 \n'
+run clang rc=0 md5=73aa6b70982ac1fa326a54cd7fdd9857 out='ok1=0 val1=11 ok2=1 val2=33\nhint1=44 hint_dup=44\nsize=7 val2=22 val6=66 val7=77\nr1_ins=1 r1_ret=1 r2_ins=1 nh2_empty=1 val50=55\n1:11 2:22 3:33 4:44 6:66 7:77 50:55 \n'
+run ftlc  rc=0 md5=73aa6b70982ac1fa326a54cd7fdd9857 out='ok1=0 val1=11 ok2=1 val2=33\nhint1=44 hint_dup=44\nsize=7 val2=22 val6=66 val7=77\nr1_ins=1 r1_ret=1 r2_ins=1 nh2_empty=1 val50=55\n1:11 2:22 3:33 4:44 6:66 7:77 50:55 \n'
+
+verdict=支持

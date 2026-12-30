@@ -1,0 +1,8 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json): 0 hits for uses_allocator
+q: "uses_allocator+flat_map" -> #1361 (MATCH)
+  "flat_map+uses_allocator" -> #1361
+  "uses_allocator+flat_set" -> #1361
+# GET /repos/rysana-os/ftlc/issues/1361: open, created 2026-12-30T06:14:14Z,
+#   title "C++23: std::uses_allocator<flat_*<...>, Alloc> is false (no specialization for flat containers)"
+=> KNOWN #1361, no new issue.

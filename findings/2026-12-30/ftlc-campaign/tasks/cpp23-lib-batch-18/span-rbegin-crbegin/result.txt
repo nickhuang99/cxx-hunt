@@ -1,0 +1,12 @@
+# span-rbegin-crbegin -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=cfe97213a80326a258da13b363da4d1c out='password\nrfirst=4 crfirst=4 rdist=4 empty_req=1 rev=4,3,2,1\n'
+run clang rc=0 md5=cfe97213a80326a258da13b363da4d1c out='password\nrfirst=4 crfirst=4 rdist=4 empty_req=1 rev=4,3,2,1\n'
+run ftlc  rc=0 md5=cfe97213a80326a258da13b363da4d1c out='password\nrfirst=4 crfirst=4 rdist=4 empty_req=1 rev=4,3,2,1\n'
+ftlc warning: case.cpp:23:17: warning: static assertion not checked: FTLC cannot evaluate '*cs.rbegin() == 'c'' [-Wstatic-assert-unchecked]
+
+verdict=支持

@@ -1,0 +1,20 @@
+flat-map-operator-cmp	operator==,<=>(std::flat_map)	P0429R9	0	0	0	true	支持	three-way cc=0 run=0 md5 1e900f3ee987311a7445f470536ea712 identical
+flat-map-swap2	std::swap(std::flat_map)	P0429R9	0	0	0	true	支持	three-way cc=0 run=0 md5 e62c9447ffd031f2e606efe234d18b71 identical
+flat-map-erase-if	std::erase_if(std::flat_map)	P0429R9	0	0	0	true	支持	three-way cc=0 run=0 md5 a67cf9fad2059679b409b71569d5ee3e identical
+flat-map-uses-allocator	std::uses_allocator<std::flat_map>	P0429R9	0	0	1	false	DIFF	DIFF: ftlc static_assert failed (uses_allocator<flat_map,allocator<int>>::value == false, gcc/clang true); known #1361 no new issue
+unordered-multimap-insert-range	unordered_multimap::insert_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 05ae48be787a21e8d10204a04af0dd27 identical
+stack-push-range	stack::push_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 5044a4f2bbbc79cd8f7c9d49837ed8a4 identical
+map-insert-range	map::insert_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 1ea6f7d12a23b62b7aedf6fdf1fd117e identical
+deque-assign-range	deque::assign_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 4efc555a0c7fbe6b03875239f8747f36 identical
+deque-insert-range	deque::insert_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 b58d5ddbefb6b91459da47a869910dbe identical
+deque-prepend-range	deque::prepend_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 c2a52d5c6f209c6fac85b6319caac5a6 identical
+deque-append-range	deque::append_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 86c202e2a9951f37630927094cc721f6 identical
+span-begin-cbegin	span::begin, span::cbegin	P0122R7	0	0	0	true	支持	three-way cc=0 run=0 md5 53ec1556c9a8d23e210f3016716c7986 identical; ftlc warns static-assert-unchecked on constexpr span access (not affecting rc/output)
+span-end-cend	span::end, span::cend	P0122R7	0	0	0	true	支持	three-way cc=0 run=0 md5 c662450b98feb7240ba432468b7539f6 identical; ftlc warns static-assert-unchecked on constexpr span access (not affecting rc/output)
+span-rbegin-crbegin	span::rbegin, span::crbegin	P0122R7	0	0	0	true	支持	three-way cc=0 run=0 md5 cfe97213a80326a258da13b363da4d1c identical; ftlc warns static-assert-unchecked on constexpr span access (not affecting rc/output)
+span-rend-crend	span::rend, span::crend	P0122R7	0	0	0	true	支持	three-way cc=0 run=0 md5 a5c739984a6e01e6354512fdeb8efdd1 identical; ftlc warns static-assert-unchecked on constexpr span access (not affecting rc/output)
+unordered-set-insert-range	unordered_set::insert_range	P1206R7	0	0	0	true	支持	three-way cc=0 run=0 md5 984dbfd73dfedff658b83dfc6ba2bac3 identical
+stack-uses-allocator	std::uses_allocator<std::stack>	C++11 [stack.adaptor]	0	0	0	true	支持	three-way cc=0 run=0 md5 ac28402742d3adf7729717d686179366 identical
+stack-push	stack::push	C++98 [stack.adaptor]	0	0	0	true	支持	three-way cc=0 run=0 md5 c1f6fe9e44aa2c4154167c93919baea2 identical
+unordered-map-insert	unordered_map::insert	C++11 [unord.map.modifiers]	0	0	0	true	支持	three-way cc=0 run=0 md5 73aa6b70982ac1fa326a54cd7fdd9857 identical
+unordered-set-insert	unordered_set::insert	C++11 [unord.set.modifiers]	0	0	0	true	支持	three-way cc=0 run=0 md5 9eb455daac843e7be9c81e86284fe661 identical

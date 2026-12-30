@@ -1,0 +1,12 @@
+# span-end-cend -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=c662450b98feb7240ba432468b7539f6 out='last=5 n=4 cend_last=5 empty_eq=1 fxlast=9 cend=1\n'
+run clang rc=0 md5=c662450b98feb7240ba432468b7539f6 out='last=5 n=4 cend_last=5 empty_eq=1 fxlast=9 cend=1\n'
+run ftlc  rc=0 md5=c662450b98feb7240ba432468b7539f6 out='last=5 n=4 cend_last=5 empty_eq=1 fxlast=9 cend=1\n'
+ftlc warning: case.cpp:18:17: warning: static assertion not checked: FTLC cannot evaluate '*(cs.end() - 1) == 'o'' [-Wstatic-assert-unchecked]
+
+verdict=支持

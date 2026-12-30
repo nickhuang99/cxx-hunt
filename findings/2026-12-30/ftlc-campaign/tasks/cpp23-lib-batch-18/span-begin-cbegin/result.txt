@@ -1,0 +1,12 @@
+# span-begin-cbegin -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=53ec1556c9a8d23e210f3016716c7986 out='first=1 new=2 dist=4\ncfirst=2 empty_begin_eq_end=1 ce=1 fx=2 cb=2\n'
+run clang rc=0 md5=53ec1556c9a8d23e210f3016716c7986 out='first=1 new=2 dist=4\ncfirst=2 empty_begin_eq_end=1 ce=1 fx=2 cb=2\n'
+run ftlc  rc=0 md5=53ec1556c9a8d23e210f3016716c7986 out='first=1 new=2 dist=4\ncfirst=2 empty_begin_eq_end=1 ce=1 fx=2 cb=2\n'
+ftlc warning: case.cpp:18:17: warning: static assertion not checked: FTLC cannot evaluate '*cs.begin() == 'a'' [-Wstatic-assert-unchecked]
+
+verdict=支持

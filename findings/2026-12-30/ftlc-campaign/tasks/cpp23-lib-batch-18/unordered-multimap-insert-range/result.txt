@@ -1,0 +1,11 @@
+# unordered-multimap-insert-range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=05ae48be787a21e8d10204a04af0dd27 out='size=7 count3=2 count1=1\nsize2=9 count5=1 count1_2=2\n-2 -1 1 1 2 3 3 4 5 \n-33 -22 -11 11 12 22 33 44 55 \n'
+run clang rc=0 md5=05ae48be787a21e8d10204a04af0dd27 out='size=7 count3=2 count1=1\nsize2=9 count5=1 count1_2=2\n-2 -1 1 1 2 3 3 4 5 \n-33 -22 -11 11 12 22 33 44 55 \n'
+run ftlc  rc=0 md5=05ae48be787a21e8d10204a04af0dd27 out='size=7 count3=2 count1=1\nsize2=9 count5=1 count1_2=2\n-2 -1 1 1 2 3 3 4 5 \n-33 -22 -11 11 12 22 33 44 55 \n'
+
+verdict=支持

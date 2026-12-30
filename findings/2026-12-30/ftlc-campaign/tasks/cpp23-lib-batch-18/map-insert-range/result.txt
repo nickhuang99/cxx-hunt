@@ -1,0 +1,11 @@
+# map-insert-range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=1ea6f7d12a23b62b7aedf6fdf1fd117e out='after sz=6: {-2,-22} {-1,-11} {1,11} {2,22} {3,33} {4,44}\nall sz=9: {-2,-22} {-1,-11} {0,0} {1,11} {2,22} {3,33} {4,44} {7,7} {8,8}\nat3=33 at1=11\n'
+run clang rc=0 md5=1ea6f7d12a23b62b7aedf6fdf1fd117e out='after sz=6: {-2,-22} {-1,-11} {1,11} {2,22} {3,33} {4,44}\nall sz=9: {-2,-22} {-1,-11} {0,0} {1,11} {2,22} {3,33} {4,44} {7,7} {8,8}\nat3=33 at1=11\n'
+run ftlc  rc=0 md5=1ea6f7d12a23b62b7aedf6fdf1fd117e out='after sz=6: {-2,-22} {-1,-11} {1,11} {2,22} {3,33} {4,44}\nall sz=9: {-2,-22} {-1,-11} {0,0} {1,11} {2,22} {3,33} {4,44} {7,7} {8,8}\nat3=33 at1=11\n'
+
+verdict=支持

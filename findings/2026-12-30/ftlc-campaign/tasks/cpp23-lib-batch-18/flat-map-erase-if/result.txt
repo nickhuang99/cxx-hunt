@@ -1,0 +1,11 @@
+# flat-map-erase-if -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=a67cf9fad2059679b409b71569d5ee3e out='orig sz=5: {1, a} {2, b} {3, c} {4, d} {5, e}\nodd sz=2: {2, b} {4, d}\nremoved=3\nn0=0 nall=2 left=0\n'
+run clang rc=0 md5=a67cf9fad2059679b409b71569d5ee3e out='orig sz=5: {1, a} {2, b} {3, c} {4, d} {5, e}\nodd sz=2: {2, b} {4, d}\nremoved=3\nn0=0 nall=2 left=0\n'
+run ftlc  rc=0 md5=a67cf9fad2059679b409b71569d5ee3e out='orig sz=5: {1, a} {2, b} {3, c} {4, d} {5, e}\nodd sz=2: {2, b} {4, d}\nremoved=3\nn0=0 nall=2 left=0\n'
+
+verdict=支持

@@ -1,0 +1,12 @@
+# span-rend-crend -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=a5c739984a6e01e6354512fdeb8efdd1 out='a b c d  d c b a \nrlast=1 crlast=1 empty=1 ce=1\n'
+run clang rc=0 md5=a5c739984a6e01e6354512fdeb8efdd1 out='a b c d  d c b a \nrlast=1 crlast=1 empty=1 ce=1\n'
+run ftlc  rc=0 md5=a5c739984a6e01e6354512fdeb8efdd1 out='a b c d  d c b a \nrlast=1 crlast=1 empty=1 ce=1\n'
+ftlc warning: case.cpp:30:17: warning: static assertion not checked: FTLC cannot evaluate '*(cs.rend() - 1) == 'a'' [-Wstatic-assert-unchecked]
+
+verdict=支持
