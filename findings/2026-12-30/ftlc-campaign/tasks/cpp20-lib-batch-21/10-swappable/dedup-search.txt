@@ -1,0 +1,7 @@
+GitHub issue dedup search — cpp20-lib-batch-21 / std::swappable<T> true for potentially-throwing destructor
+Date: 2026-12-30 ; repo rysana-os/ftlc ; local full issue dump /tmp/ftlcstats/issues.json (1274 issues) filter over title+body
+Queries and results:
+- "swappable"  -> 7 hits: #822 (closed, flat_map/flat_set::swap noexcept), #980 (open, swap on enums/pointers ignores ADL), #982 (open, using std::swap rejects immovable class with base swap), #983 (open, ambiguous unqualified swap accepted), #1051, #1095, #1125 — none about the std::swappable concept predicate for a type with a potentially-throwing destructor
+- "noexcept.*destructor" / "destructible.*noexcept" -> 0 hits
+- "move_constructible" -> #286, #343, #982, #1080, #1099, #1167, #1173, #1229, #1235 — unrelated
+Conclusion: NEW issue candidate.

@@ -1,0 +1,9 @@
+# 06-integral — std::integral — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=1f5fd9c108725cfdffc5b58160ea3acd out=use=42,6,4,,1,111|i=1111111111111111|no=0000000000001|eq=111
+   clang run_rc=0 md5=1f5fd9c108725cfdffc5b58160ea3acd out=use=42,6,4,,1,111|i=1111111111111111|no=0000000000001|eq=111
+   ftlc run_rc=0 md5=1f5fd9c108725cfdffc5b58160ea3acd out=use=42,6,4,,1,111|i=1111111111111111|no=0000000000001|eq=111
+-- neg.cpp : all three cc!=0 (rejected) — verified via neg3.sh

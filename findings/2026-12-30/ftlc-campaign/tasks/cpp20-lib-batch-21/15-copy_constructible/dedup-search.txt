@@ -1,0 +1,8 @@
+GitHub issue dedup search — cpp20-lib-batch-21 / std::is_convertible_v<T&, T> with explicit copy constructor
+Date: 2026-12-30 ; repo rysana-os/ftlc ; local full issue dump /tmp/ftlcstats/issues.json (1274 issues) filter over title+body
+Queries and results:
+- "copy_constructible" -> 6 hits: #701 (FTM macros), #1080 (rand), #1099 (type_info copyable), #1118 (initializer-list emplace), #1256/#1258 (ranges filter_view) — none about explicit copy constructors in the trait/concept
+- "is_convertible" -> 4 hits: #29 (closed, span), #887 (closed, template returning int as string), #992 (closed? open: search_n/expected/priority_queue), #1171 (deleted member with unsatisfied requires) — none related
+- "convertible_to" -> 3 hits: #317 (closed), #1130, #1256 — none related
+- "explicit.*(copy|convert)" -> #656 (open) is the closest: "Passing a class by value ignores a converting constructor when the copy constructor is explicit" — overload resolution for a by-value parameter, NOT the std::is_convertible trait / concept predicate. Distinct defect.
+Conclusion: NEW issue candidate (cite #656 as related-but-different).

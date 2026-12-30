@@ -1,0 +1,7 @@
+GitHub issue dedup search — cpp20-lib-batch-21 / std::assignable_from<VA&,VA> true while is_assignable is false
+Date: 2026-12-30 ; repo rysana-os/ftlc ; local full issue dump /tmp/ftlcstats/issues.json (1274 issues) filter over title+body
+Queries and results:
+- "assignable_from" -> 0 hits
+- "volatile" -> 146 hits (mostly codegen), none about the assignable_from concept
+- "concept" -> 51 hits (#13, #33 closed; #121, #147, #170, #242, #299, #310, #312, #317, #488, #646, #701 ...) — none about assignable_from
+Conclusion: NEW issue candidate.

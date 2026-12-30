@@ -1,0 +1,13 @@
+# 15-copy_constructible — std::copy_constructible — `-std=c++20 -O0`
+
+**判定：DIFF**
+
+- **feature**：`std::copy_constructible`（C++20，P0898R3 Concepts library）
+- **page**：cppreference `cpp/concepts/copy_constructible`；规范：ISO C++20 [concept.copyconstructible]（/mnt/sda3/diabloforum/cxx-2026-12-02/concept.copyconstructible.html；cppreference /mnt/sda3/diabloforum/cpp-20250209/en/cpp/cpp/concepts/copy_constructible.html）
+- **为什么引入**：move_constructible 且可从 T& / const T& / const T 隐式拷贝（convertible_to）。
+- **用例**（`case.cpp`）：std::copy_constructible 的约束模板典型用法 + 全类型矩阵逐条打印 concept/type-trait 布尔位（含 cv/ref/数组/函数/void/自定义类型的边界与反例，矩阵内嵌）；`neg.cpp` 独立最小反例，三方均须拒绝（已实测三方 cc=1）。
+- **实测**：case.cpp 三方 cc=0 run=0，但输出不同：gcc/clang md5 0b4917949648137a99db112cfffe9d3a（`use=7,5|cc=11110011100|ex=0000|st=1`），ftlc md5 033cc87f12a86dcd317087170751b484（`use=7,5|cc=11110011100|ex=1111|st=1`）。
+- **依据/备注**：**DIFF 依据**：ISO C++20 [concept.copyconstructible]：copy_constructible<T> = move_constructible<T> && constructible_from<T, T&> && **convertible_to<T&, T>** && ...；convertible_to<F,T> = **is_convertible_v<F,T>** && requires { static_cast<T>(declval<F>()); }（[concept.convertible]）。若拷贝构造为 `explicit T(const T&) = default;`，则 `T u = v;`（拷贝初始化）不合法 → is_convertible_v<T&, T> = false（GCC/Clang 实测 0）→ copy_constructible<T> = false。ftlc 的 `std::is_convertible_v<E&, E>` 对这类类型返回 1（probe_convertible→probe_copy_init 在 src/front/sema_templates.cpp:10404 用 init_object 直接初始化路径，未区分 explicit 拷贝构造的拷贝初始化语境；且带移动构造时更明显），连 std::is_convertible 本身也错 → copy_constructible / copyable 连带错。 最小复现 `repro_min.cpp`：gcc/clang `ex=0000（std::copy_constructible<ExpCopy>=0, is_convertible_v<ExpCopy&,ExpCopy>=0, convertible_to<ExpCopy&,ExpCopy>=0, copyable<ExpCopy>=0）`，ftlc `ex=1111（四个全为 1）`（实测，见 result/issue-draft）。查重关键词 ['is_convertible', 'explicit', 'copy_constructible', 'copy_constructible', 'convertible_to', 'probe_copy_init']；本地 issues dump 过滤："copy_constructible" 6 条（#701/#1080/#1099/#1118/#1256/#1258）均不涉 is_convertible/explicit 拷贝构造；"is_convertible" 4 条（#29/#887/#992/#1171）均不涉。最接近的是 **#656 (open)「Passing a class by value ignores a converting constructor when the copy constructor is explicit」** —— 相关但不同（#656 是实参传递跳过 explicit 拷贝构造而误用转换模板；本缺陷是 std::is_convertible_v<T&,T> 对 explicit 拷贝构造返回 true，是 type-trait/concept 求值错）。→ 新 issue 候选，body 里引用 #656 说明区别 → 新 issue 候选，见 `issue-draft.md`、`dedup-search.txt`。
+- **FTM**：`__cpp_concepts` ftlc 201907L vs gcc/clang 202002L（属 #701 已知 FTM 宏族，不重报）。
+- **环境**：ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (+GCC16 libstdc++ headers, -nostdinc++) ; `uname -sr`: Linux 5.15.0-185-generic ; -std=c++20 -O0
+- **DIFF 附件**：`repro_min.cpp`、`dedup-search.txt`、`issue-draft.md`（HP 复核后再提 issue）。

@@ -1,0 +1,9 @@
+# 18-totally_ordered — std::totally_ordered / _with — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=4dcf742589b9ad8d9c9527cd0f25c3e0 out=use=1,1,1,1|to=11100111110|tw=111110|ptr=11
+   clang run_rc=0 md5=4dcf742589b9ad8d9c9527cd0f25c3e0 out=use=1,1,1,1|to=11100111110|tw=111110|ptr=11
+   ftlc run_rc=0 md5=4dcf742589b9ad8d9c9527cd0f25c3e0 out=use=1,1,1,1|to=11100111110|tw=111110|ptr=11
+-- neg.cpp : all three cc!=0 (rejected) — verified via neg3.sh

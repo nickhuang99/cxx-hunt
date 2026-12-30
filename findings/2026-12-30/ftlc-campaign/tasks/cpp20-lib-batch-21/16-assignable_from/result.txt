@@ -1,0 +1,10 @@
+# 16-assignable_from — std::assignable_from — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=373a55568c3e9dec6d943fabc9973f7d out=use=1,1,10|as=1111001010110010|ref=1|va=00
+   clang run_rc=0 md5=373a55568c3e9dec6d943fabc9973f7d out=use=1,1,10|as=1111001010110010|ref=1|va=00
+   ftlc run_rc=0 md5=bbb61235f98e683c8b974fec44c70e2e out=use=1,1,10|as=1111001010110010|ref=1|va=10
+-- neg.cpp : all three cc!=0 (rejected) — verified via neg3.sh
+-- repro_min : gcc is_assignable=0 assignable_from=0 | clang same | ftlc is_assignable=0 assignable_from=1

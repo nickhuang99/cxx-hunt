@@ -1,0 +1,10 @@
+# 10-swappable — std::swappable / swappable_with — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=6752e99f8c49219626f8a37b2f8a10a2 out=use=2,1,4,3,6,5|sw=11101110|with=100110|td=000|adl=1|no=1
+   clang run_rc=0 md5=6752e99f8c49219626f8a37b2f8a10a2 out=use=2,1,4,3,6,5|sw=11101110|with=100110|td=000|adl=1|no=1
+   ftlc run_rc=0 md5=5d14c266876c05aa2eba419008697595 out=use=2,1,4,3,6,5|sw=11101110|with=100110|td=111|adl=1|no=1
+-- neg.cpp : all three cc!=0 (rejected) — verified via neg3.sh
+-- repro_min : gcc swappable=0 | clang swappable=0 | ftlc swappable=1
