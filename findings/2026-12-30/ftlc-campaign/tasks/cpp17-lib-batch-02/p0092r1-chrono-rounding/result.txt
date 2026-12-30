@@ -1,0 +1,17 @@
+# p0092r1-chrono-rounding
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0092r1-chrono-rounding
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=17a365db3ddb016a4877980a15025549 out=2 3 2|-3 -2 -2|1 2 2|-2 -1 -2|0 0 0|3 3 3|1 2 2|-2 -1 -2|
+  gcc run_rc=0 md5=17a365db3ddb016a4877980a15025549 out=2 3 2|-3 -2 -2|1 2 2|-2 -1 -2|0 0 0|3 3 3|1 2 2|-2 -1 -2|
+  clang run_rc=0 md5=17a365db3ddb016a4877980a15025549 out=2 3 2|-3 -2 -2|1 2 2|-2 -1 -2|0 0 0|3 3 3|1 2 2|-2 -1 -2|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0092r1-chrono-rounding
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0092r1-chrono-rounding/neg1.cpp:4:52: error: no matching function for call to 'flo
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0092r1-chrono-rounding/neg1.cpp:4:12: error: no matching function for call to 'flo
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0092r1-chrono-rounding/neg1.cpp:4:12: error: no overload of 'floor' takes 2 argume

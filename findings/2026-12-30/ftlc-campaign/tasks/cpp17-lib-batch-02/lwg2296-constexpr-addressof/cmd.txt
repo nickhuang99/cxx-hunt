@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+# lwg2296-constexpr-addressof
+# 三方实测命令（-std=c++17 -O0），沙盒 mktemp -d /tmp/ftlc-lib02-XXXXXX
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -O0 case.cpp -o $SANDBOX/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 case.cpp -o $SANDBOX/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -O0 \
+  -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 case.cpp -o $SANDBOX/clang.out \
+  -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm
+./run3x.sh "$PWD/lwg2296-constexpr-addressof/case.cpp" "$SANDBOX"
+
+# 负例（应为三方拒绝）:
+./run3x.sh "$PWD/lwg2296-constexpr-addressof/neg1.cpp" "$SANDBOX"
+
+# FTM 宏探测:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -dM -E -x c++ /dev/null | grep __cpp_lib_
+/mnt/sda1/gccdev/install/bin/g++ -std=c++17 -dM -E -x c++ /dev/null | grep __cpp_lib_
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -dM -E -x c++ /dev/null | grep __cpp_lib_

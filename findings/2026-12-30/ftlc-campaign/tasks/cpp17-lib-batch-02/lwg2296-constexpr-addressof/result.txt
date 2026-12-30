@@ -1,0 +1,17 @@
+# lwg2296-constexpr-addressof
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+lwg2296-constexpr-addressof
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b0a056937a5e3feb19e164a548eb60e3 out=addr=1|fake=1 real_ok=0|cx=1|
+  gcc run_rc=0 md5=b0a056937a5e3feb19e164a548eb60e3 out=addr=1|fake=1 real_ok=0|cx=1|
+  clang run_rc=0 md5=b0a056937a5e3feb19e164a548eb60e3 out=addr=1|fake=1 real_ok=0|cx=1|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+lwg2296-constexpr-addressof
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/lwg2296-constexpr-addressof/neg1.cpp:3:26: error: no matching function for call to 
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/lwg2296-constexpr-addressof/neg1.cpp:3:12: error: no matching function for call to 
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/lwg2296-constexpr-addressof/neg1.cpp:3:12: error: no overload of 'addressof' takes 

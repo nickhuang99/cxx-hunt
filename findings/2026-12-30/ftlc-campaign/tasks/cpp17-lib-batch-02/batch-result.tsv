@@ -1,0 +1,14 @@
+P0092R1	Rounding functions for std::chrono::duration and std::chrono::time_point (FTM)*	P0092R1	0	0	0	true	支持	case all same md5 17a365db; chrono FTM ftlc=201907L vs gcc/clang=201611L; neg rejected all 3
+P0074R0	Transparent std::owner_less (std::owner_less<void>) (FTM)*	P0074R0	0	0	0	true	支持	case all same md5 c4de7677; transparent_operators=201510L same
+P0005R4	std::not_fn (FTM)*	P0005R4P0358R1	0	0	0	true	支持	case all same md5 b72ef096; __cpp_lib_not_fn=201603L same; constexpr not_fn guarded _GLIBCXX20_CONSTEXPR in gcc/clang so runtime probe only
+P0024R2	Parallel algorithms and execution policies (FTM)* (FTM)*	P0024R2	0	0	0	true	支持	case all same md5 dd5be300; __cpp_lib_parallel_algorithm=201603L execution=201902L same; par/par_unseq/conseq/unseq all callable
+P0025R1	std::clamp() (FTM)*	P0025R1	0	0	0	true	支持	case all same md5 24a4618b; __cpp_lib_clamp=201603L same; constexpr+ref semantics verified
+P0185R1	(nothrow-)swappable traits (FTM)*	P0185R1	0	0	0	true	支持	case all same md5 c41fcee5; __cpp_lib_is_swappable=201603L same; ADL/throwing/no-swap negative traits match
+P0220R1a	Polymorphic memory resources (FTM)*	P0220R1	0	0	0	true	支持	case all same md5 b9e08af7; __cpp_lib_memory_resource=201603L same; memory_resource/monotonic/pool/null all run
+P0220R1b	std::apply (FTM)*	P0220R1	0	0	0	true	支持	case all same md5 399ada32; __cpp_lib_apply=201603L same
+P0220R1c	Searchers (FTM)*	P0220R1	0	0	0	true	支持	case all same md5 646113cc; FTM __cpp_lib_boyer_moore_searcher missing in ftlc only -> known #701 (function works, not reported)
+P0220R1d	std::sample (FTM)*	P0220R1	0	0	0	true	支持	case all same md5 ea906b44; __cpp_lib_sample=201603L same
+P0226R1	Mathematical special functions (FTM)*	P0226R1	0	0	0	true	支持	case all same md5 61a05b73; FTM __cpp_lib_math_special_functions missing in ftlc only -> known #701 (functions work, not reported)
+LWG2296	constexpr std::addressof (FTM)*	LWG2296	0	0	0	true	支持	case all same md5 b0a05693; FTM __cpp_lib_addressof_constexpr missing in ftlc only -> known #701 (constexpr addressof works, not reported)
+P0031R0	constexpr for std::reverse_iterator, std::move_iterator, std::array and range access (FTM)*	P0031R0	0	0	0	true	支持	case all same md5 17609722; FTM __cpp_lib_array_constexpr missing in ftlc only -> known #701 (constexpr array/reverse work, not reported)
+P0152R1	constexpr std::atomic<T>::is_always_lock_free (FTM)*	P0152R1	0	0	0	true	支持	case all same md5 ad5c80fa; __cpp_lib_atomic_is_always_lock_free=201603L same

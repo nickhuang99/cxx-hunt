@@ -1,0 +1,17 @@
+# p0025r1-clamp
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0025r1-clamp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=24a4618b61b27087dc8677e4eaeb5c50 out=1 2 3 3|refs=1 1 1|cmp=5 10 0|str=mmm|
+  gcc run_rc=0 md5=24a4618b61b27087dc8677e4eaeb5c50 out=1 2 3 3|refs=1 1 1|cmp=5 10 0|str=mmm|
+  clang run_rc=0 md5=24a4618b61b27087dc8677e4eaeb5c50 out=1 2 3 3|refs=1 1 1|cmp=5 10 0|str=mmm|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0025r1-clamp
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algo.h:3636:7: error: '__comp' cannot be used as a function
+  clang err: /usr/include/c++/11/bits/stl_algo.h:3676:25: error: called object type 'int' is not a function or function pointer
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0025r1-clamp/neg1.cpp:4:12: error: called object is not a function

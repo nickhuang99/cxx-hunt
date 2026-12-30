@@ -1,0 +1,17 @@
+# p0220r1-polymorphic-memory-resources
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0220r1-polymorphic-memory-resources
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b9e08af7335a062868bda341bdb424a4 out=counted=1 1 s=hello v2=3|eq=1 neq=0|pool=1 2|null_throws=1|default_set=1|
+  gcc run_rc=0 md5=b9e08af7335a062868bda341bdb424a4 out=counted=1 1 s=hello v2=3|eq=1 neq=0|pool=1 2|null_throws=1|default_set=1|
+  clang run_rc=0 md5=b9e08af7335a062868bda341bdb424a4 out=counted=1 1 s=hello v2=3|eq=1 neq=0|pool=1 2|null_throws=1|default_set=1|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0220r1-polymorphic-memory-resources
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-polymorphic-memory-resources/neg1.cpp:5:23: error: no matching function for
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-polymorphic-memory-resources/neg1.cpp:5:24: error: too few arguments to fun
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-polymorphic-memory-resources/neg1.cpp:5:15: error: no overload of 'std::pmr

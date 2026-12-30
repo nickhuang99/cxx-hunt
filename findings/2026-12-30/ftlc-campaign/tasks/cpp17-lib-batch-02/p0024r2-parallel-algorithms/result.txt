@@ -1,0 +1,17 @@
+# p0024r2-parallel-algorithms
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0024r2-parallel-algorithms
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=dd5be3004415db9e057902855a542a3e out=sorted=1 2 3 4 5|reduce_seq=15|par=20 par_unseq=20 w0=2|count_if=20|tr=55 scan=1 15|
+  gcc run_rc=0 md5=dd5be3004415db9e057902855a542a3e out=sorted=1 2 3 4 5|reduce_seq=15|par=20 par_unseq=20 w0=2|count_if=20|tr=55 scan=1 15|
+  clang run_rc=0 md5=dd5be3004415db9e057902855a542a3e out=sorted=1 2 3 4 5|reduce_seq=15|par=20 par_unseq=20 w0=2|count_if=20|tr=55 scan=1 15|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0024r2-parallel-algorithms
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:46: error: static assertion failed: int is n
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:15: error: static assertion failed due to re
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0024r2-parallel-algorithms/neg1.cpp:3:15: error: static assertion failed: int is n

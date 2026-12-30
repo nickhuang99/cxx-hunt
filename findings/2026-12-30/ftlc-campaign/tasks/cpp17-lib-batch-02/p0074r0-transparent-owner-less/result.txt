@@ -1,0 +1,17 @@
+# p0074r0-transparent-owner-less
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0074r0-transparent-owner-less
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=c4de76771235d4894aeb5a7f17b9a2c3 out=transparent=1|lt=1 0 0|weak=1 0 0|empty=1 0|setsize=2|typed=1|diff=1|
+  gcc run_rc=0 md5=c4de76771235d4894aeb5a7f17b9a2c3 out=transparent=1|lt=1 0 0|weak=1 0 0|empty=1 0|setsize=2|typed=1|diff=1|
+  clang run_rc=0 md5=c4de76771235d4894aeb5a7f17b9a2c3 out=transparent=1|lt=1 0 0|weak=1 0 0|empty=1 0|setsize=2|typed=1|diff=1|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0074r0-transparent-owner-less
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:14: error: no match for call to '(std::ow
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:12: error: no matching function for call 
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0074r0-transparent-owner-less/neg1.cpp:5:12: error: no matching member function fo

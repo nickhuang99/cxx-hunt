@@ -1,0 +1,17 @@
+# p0220r1-sample
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0220r1-sample
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=ea906b44e1f264ba802c382641b3a051 out=n=3 inrange=1 sum_ok=1|n0=0|nbig=7 eq=1|list_n=2|empty=0|repro=1|
+  gcc run_rc=0 md5=ea906b44e1f264ba802c382641b3a051 out=n=3 inrange=1 sum_ok=1|n0=0|nbig=7 eq=1|list_n=2|empty=0|repro=1|
+  clang run_rc=0 md5=ea906b44e1f264ba802c382641b3a051 out=n=3 inrange=1 sum_ok=1|n0=0|nbig=7 eq=1|list_n=2|empty=0|repro=1|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0220r1-sample
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-sample/neg1.cpp:6:14: error: no matching function for call to 'sample(std::
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-sample/neg1.cpp:6:3: error: no matching function for call to 'sample'
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-sample/neg1.cpp:6:3: error: no overload of 'sample' takes 4 arguments

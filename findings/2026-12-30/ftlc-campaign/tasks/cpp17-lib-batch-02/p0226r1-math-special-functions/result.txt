@@ -1,0 +1,17 @@
+# p0226r1-math-special-functions
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0226r1-math-special-functions
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=61a05b73917e6992d227335d79296fc5 out=0.765198 0.234786 0.565159|0.083333 3.178054 1.644934|1.685750 1.467462|1.895118 0.062035|-0.125000 1.625000|-0.083333 0.000000|nan=0|
+  gcc run_rc=0 md5=61a05b73917e6992d227335d79296fc5 out=0.765198 0.234786 0.565159|0.083333 3.178054 1.644934|1.685750 1.467462|1.895118 0.062035|-0.125000 1.625000|-0.083333 0.000000|nan=0|
+  clang run_rc=0 md5=61a05b73917e6992d227335d79296fc5 out=0.765198 0.234786 0.565159|0.083333 3.178054 1.644934|1.685750 1.467462|1.895118 0.062035|-0.125000 1.625000|-0.083333 0.000000|nan=0|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0226r1-math-special-functions
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0226r1-math-special-functions/neg1.cpp:3:29: error: no matching function for call 
+  clang err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0226r1-math-special-functions/neg1.cpp:3:12: error: no matching function for call 
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0226r1-math-special-functions/neg1.cpp:3:12: error: no overload of 'cyl_bessel_j' 

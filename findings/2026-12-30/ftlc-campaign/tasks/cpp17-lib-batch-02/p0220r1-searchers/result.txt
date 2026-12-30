@@ -1,0 +1,17 @@
+# p0220r1-searchers
+# cmd: see cmd.txt (three-way -std=c++17 -O0)
+p0220r1-searchers
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=646113cc7737bbcfb109840502d29af4 out=first=2 2 2|second_end=5|search=2|empty=0 nf=1 1|start=0 end=2 5|ci=7|
+  gcc run_rc=0 md5=646113cc7737bbcfb109840502d29af4 out=first=2 2 2|second_end=5|search=2|empty=0 nf=1 1|start=0 end=2 5|ci=7|
+  clang run_rc=0 md5=646113cc7737bbcfb109840502d29af4 out=first=2 2 2|second_end=5|search=2|empty=0 nf=1 1|start=0 end=2 5|ci=7|
+
+# neg1.cpp (negative probe, expected rejected by all 3)
+p0220r1-searchers
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-searchers/neg1.cpp:4:32: error: no type named 'value_type' in 'struct std::
+  clang err: /usr/include/c++/11/functional:1111:49: error: no type named 'value_type' in 'std::iterator_traits<int>'
+  ftlc err: /home/nick/workspace/01a2c440-0ae2-7976-adc0-b27255f69790/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-02/p0220r1-searchers/neg1.cpp:4:34: error: no type named 'value_type' in 'std::iterato
