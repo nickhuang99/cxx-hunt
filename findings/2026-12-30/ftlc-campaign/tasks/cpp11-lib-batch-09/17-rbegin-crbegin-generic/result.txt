@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='last=3:c cr=3 same=1\norder=cba\n' md5=52317454cf61
+clang cc=0 run=0 stdout='last=3:c cr=3 same=1\norder=cba\n' md5=52317454cf61
+ftlc  cc=0 run=0 stdout='last=3:c cr=3 same=1\norder=cba\n' md5=52317454cf61
+

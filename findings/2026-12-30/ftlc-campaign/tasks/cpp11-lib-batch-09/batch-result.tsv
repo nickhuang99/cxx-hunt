@@ -1,0 +1,20 @@
+01-array	std::array	N3337-23.3.2	0	0	0	true	支持	aggregate init, fill, sort(begin,end), swap, at, empty array; 三方 stdout md5 35d829abddc0 一致
+02-forward-list	std::forward_list	N3337-23.3.4	0	0	0	true	支持	push_front/emplace_after/insert_after/pop_front/erase_after/reverse/sort/unique/merge/remove/clear; 三方 md5 d6e4b8fb58d5 一致
+03-unordered-set	std::unordered_set	N3337-23.5.6	0	0	0	true	DIFF	case 三方一致 md5 0b0a5aaf00b9; min_repro/probe_contains(C++20 contains) 在 -std=c++11 下 gcc/clang 拒(1/1) ftlc 接受(0 并运行) -> 版本门缺失(同族 #1371/#1373/#1413/#1414)
+04-unordered-multiset	std::unordered_multiset	N3337-23.5.7	0	0	0	true	DIFF	case 三方一致 md5 a7120e36b500; min_repro/probe_extract(C++17 extract)、probe_merge(C++17 merge) 在 c++11 下 gcc/clang 拒(1/1) ftlc 接受(0 并运行) -> 版本门缺失
+05-unordered-map	std::unordered_map	N3337-23.5.4	0	0	0	true	DIFF	case 三方一致 md5 e603e82d04db; min_repro/probe_try_emplace(C++17 try_emplace) 在 c++11 下 gcc/clang 拒(1/1) ftlc 接受(0 并运行) -> 版本门缺失
+06-unordered-multimap	std::unordered_multimap	N3337-23.5.5	0	0	0	true	支持	多重键 insert/emplace/equal_range 求和/find+erase; 三方 md5 4cb9f5aca651 一致
+07-tuple-element	std::tuple_element	N3337-20.4.2.5	0	0	0	true	DIFF	case 三方一致 md5 f1f5237c42d2; neg1(越界 tuple_element<5,tuple<int>>) 三方均拒; neg2_array_oob/min_repro 越界 std::tuple_element<3,std::array<int,2>> gcc/clang 拒(static_assert array index is in range, 1/1) ftlc 接受(0 并运行, 类型= int) -> 诊断缺失
+08-tuple-size	std::tuple_size	N3337-20.4.2.6	0	0	0	true	支持	6 static_assert(tuple/array/pair/空/const) 三方 md5 6ead125cef73 一致
+09-set-begin-cbegin	set::begin / set::cbegin	N3337-23.2.4	0	0	0	true	支持	begin/cbegin 类型 static_assert、const 容器、erase(begin)、cbegin..cend 遍历; 三方 md5 583f8e72aba2 一致
+10-set-end-cend	set::end / set::cend	N3337-23.2.4	0	0	0	true	支持	end==cend、find miss、--end、distance; 三方 md5 1ff31e6709a6 一致
+11-set-rbegin-crbegin	set::rbegin / set::crbegin	N3337-23.2.4	0	0	0	true	支持	rbegin/crbegin 类型与相等、逆序拼接、const 容器、std::next(rbegin); 三方 md5 f32bd83934e8 一致
+12-set-rend-crend	set::rend / set::crend	N3337-23.2.4	0	0	0	true	支持	rend==crend、逆序计数、--rend、空 set rbegin==rend; 三方 md5 c276ac69cacf 一致
+13-set-emplace	set::emplace	N3337-23.2.4	0	0	0	true	DIFF	case 三方一致 md5 3448614373fc; neg1/min_repro: set<int>::emplace("text") gcc/clang 拒(1/1) ftlc 接受(0 并运行 size=1, 插入垃圾值) -> 变参未约束/诊断缺失
+14-set-emplace-hint	set::emplace_hint	N3337-23.2.4	0	0	0	true	支持	好提示 lower_bound、end、坏提示仍正确插入、重复键返回已存在元素; 三方 md5 ab9204e856e3 一致
+15-begin-cbegin-generic	begin / cbegin (generic)	N3337-23.2.1/23.5.6	0	0	0	true	支持	unordered_set begin/cbegin 类型、multiset begin/cbegin、const set begin; 三方 md5 25b0afd50f6e 一致
+16-end-cend-generic	end / cend (generic)	N3337-23.5.4	0	0	0	true	支持	unordered_map end==cend、sum、erase 循环至空; 三方 md5 7c342f79d00d 一致
+17-rbegin-crbegin-generic	rbegin / crbegin (generic)	N3337-23.4.4	0	0	0	true	支持	map rbegin/crbegin 类型、逆序拼串; 三方 md5 52317454cf61 一致
+18-rend-crend-generic	rend / crend (generic)	N3337-23.4.4	0	0	0	true	支持	map rend==crend、逆序位值、multiset crend 逆序计数; 三方 md5 eb06519248e5 一致
+19-emplace-generic	emplace (generic)	N3337-23.5.4	0	0	0	true	支持	unordered_map emplace 成功/重复保留旧值、unordered_set emplace(3,z); 三方 md5 94931c36f3f9 一致
+20-emplace-hint-generic	emplace_hint (generic)	N3337-23.4.4	0	0	0	true	支持	map emplace_hint 三位置+重复键、multiset 重复键提示插入; 三方 md5 f46254760395 一致

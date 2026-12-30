@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='front=0 second=99\nn=8 sum=126 front=3\nsorted=0,1,2,3\nmerged_size=7 g_empty=1 front=0\ncleared_empty=1\n' md5=d6e4b8fb58d5
+clang cc=0 run=0 stdout='front=0 second=99\nn=8 sum=126 front=3\nsorted=0,1,2,3\nmerged_size=7 g_empty=1 front=0\ncleared_empty=1\n' md5=d6e4b8fb58d5
+ftlc  cc=0 run=0 stdout='front=0 second=99\nn=8 sum=126 front=3\nsorted=0,1,2,3\nmerged_size=7 g_empty=1 front=0\ncleared_empty=1\n' md5=d6e4b8fb58d5
+

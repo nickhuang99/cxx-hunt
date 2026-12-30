@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='hint_good=2 size=4\nhint_end=9 size=5\nhint_bad=4 size=6 next=5\ndup=3 size=6\nall=123459\n' md5=ab9204e856e3
+clang cc=0 run=0 stdout='hint_good=2 size=4\nhint_end=9 size=5\nhint_bad=4 size=6 next=5\ndup=3 size=6\nall=123459\n' md5=ab9204e856e3
+ftlc  cc=0 run=0 stdout='hint_good=2 size=4\nhint_end=9 size=5\nhint_bad=4 size=6 next=5\ndup=3 size=6\nall=123459\n' md5=ab9204e856e3
+

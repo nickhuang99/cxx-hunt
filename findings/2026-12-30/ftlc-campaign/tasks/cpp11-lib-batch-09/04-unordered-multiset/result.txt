@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=5 count1=3 count2=1\nequal_range_count=3\nerase1=3 size=2 count1=0\nsize=4 count9=2\nafter_pos_erase size=3 count2=0\n' md5=a7120e36b500
+clang cc=0 run=0 stdout='size=5 count1=3 count2=1\nequal_range_count=3\nerase1=3 size=2 count1=0\nsize=4 count9=2\nafter_pos_erase size=3 count2=0\n' md5=a7120e36b500
+ftlc  cc=0 run=0 stdout='size=5 count1=3 count2=1\nequal_range_count=3\nerase1=3 size=2 count1=0\nsize=4 count9=2\nafter_pos_erase size=3 count2=0\n' md5=a7120e36b500
+
+## min_repro.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/min_repro.cpp:3:63: e
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/min_repro.cpp:3:63: e
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+
+## probe_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/probe_extract.cpp:3:6
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/probe_extract.cpp:3:6
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+
+## probe_merge.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/probe_merge.cpp:3:42:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/04-unordered-multiset/probe_merge.cpp:3:42:
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+

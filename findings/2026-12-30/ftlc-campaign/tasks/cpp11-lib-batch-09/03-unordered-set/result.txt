@@ -1,0 +1,24 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=5 has3=1 has9=0\nfound=4\nafter_erase size=4\nbuckets_ge64=1 load_ok=1\nstr=hello\nempty=1\n' md5=0b0a5aaf00b9
+clang cc=0 run=0 stdout='size=5 has3=1 has9=0\nfound=4\nafter_erase size=4\nbuckets_ge64=1 load_ok=1\nstr=hello\nempty=1\n' md5=0b0a5aaf00b9
+ftlc  cc=0 run=0 stdout='size=5 has3=1 has9=0\nfound=4\nafter_erase size=4\nbuckets_ge64=1 load_ok=1\nstr=hello\nempty=1\n' md5=0b0a5aaf00b9
+
+## min_repro.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/03-unordered-set/min_repro.cpp:3:53: error:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/03-unordered-set/min_repro.cpp:3:53: error:
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+
+## neg1.cpp
+gcc   cc=0 run=0 stdout='size=1\n' md5=965fa4e4e756
+clang cc=0 run=0 stdout='size=1\n' md5=965fa4e4e756
+ftlc  cc=0 run=0 stdout='size=1\n' md5=965fa4e4e756
+
+## probe_contains.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/03-unordered-set/probe_contains.cpp:3:58: e
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/03-unordered-set/probe_contains.cpp:3:58: e
+ftlc  cc=0 run=1 stdout='' md5=d41d8cd98f00
+

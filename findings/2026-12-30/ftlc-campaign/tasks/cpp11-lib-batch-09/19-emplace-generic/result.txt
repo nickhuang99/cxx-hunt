@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ok=1 k=key v=7 size=1\ndup=0 v=7 size=1\ns_size=1 dup=0\nsum=30\n' md5=94931c36f3f9
+clang cc=0 run=0 stdout='ok=1 k=key v=7 size=1\ndup=0 v=7 size=1\ns_size=1 dup=0\nsum=30\n' md5=94931c36f3f9
+ftlc  cc=0 run=0 stdout='ok=1 k=key v=7 size=1\ndup=0 v=7 size=1\ns_size=1 dup=0\nsum=30\n' md5=94931c36f3f9
+

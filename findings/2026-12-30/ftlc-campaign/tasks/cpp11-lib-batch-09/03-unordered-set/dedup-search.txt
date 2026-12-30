@@ -1,0 +1,21 @@
+# dedup search — C++20 contains() on unordered containers leaks into -std=c++11
+method: GitHub search API anonymous (rate limited at times), 2026-12-30
+  q=repo:rysana-os/ftlc is:issue "extract -std=c++11" -> 0
+  q=repo:rysana-os/ftlc is:issue "contains C++11 gated" -> 0
+  q=repo:rysana-os/ftlc is:issue "try_emplace c++11" -> 0
+  q=repo:rysana-os/ftlc is:issue "version gate c++11" -> 2 (#1233 pair-from-tuple leak, #1217 inline var) unrelated
+  q=repo:rysana-os/ftlc is:issue "contains c++20 leak" -> 0
+  q=repo:rysana-os/ftlc is:issue "unordered_set contains c++11" -> 0
+  q=repo:rysana-os/ftlc is:issue "tuple_element" -> 3 (#1306 alias on non-tuple types, #1036, #1332) — none out-of-range array
+  q=repo:rysana-os/ftlc is:issue "tuple_element array" -> 0
+  q=repo:rysana-os/ftlc is:issue "tuple_element out of range" -> 0
+  q=repo:rysana-os/ftlc is:issue "set emplace invalid" / "emplace invalid argument" -> 0
+  q=repo:rysana-os/ftlc is:issue "emplace_hint" -> 0
+  q=repo:rysana-os/ftlc is:issue "unordered_set contains" -> 0
+related existing issues (documented, different flags/scope):
+  #1414 C++23 heterogeneous extract(K&&) leaks into -std=c++17
+  #1415 container merge() unconstrained (C++17)
+  #1413 C++23 from_range deduction guides leak into -std=c++17
+  #1371/#1373 version-gate family (C++17)
+  #1306 tuple_element_t alias for non-tuple-like types (C++14)
+conclusion: no duplicate for the -std=c++11 member-leak report, the set::emplace unconstrained-argument report, or the tuple_element array out-of-range report -> candidate NEW.

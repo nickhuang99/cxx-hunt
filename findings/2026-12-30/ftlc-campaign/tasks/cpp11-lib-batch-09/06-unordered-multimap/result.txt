@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=5 count_k=3 count_missing=0\nsum_k=6\nafter_erase size=4 has_x=0\n' md5=4cb9f5aca651
+clang cc=0 run=0 stdout='size=5 count_k=3 count_missing=0\nsum_k=6\nafter_erase size=4 has_x=0\n' md5=4cb9f5aca651
+ftlc  cc=0 run=0 stdout='size=5 count_k=3 count_missing=0\nsum_k=6\nafter_erase size=4 has_x=0\n' md5=4cb9f5aca651
+

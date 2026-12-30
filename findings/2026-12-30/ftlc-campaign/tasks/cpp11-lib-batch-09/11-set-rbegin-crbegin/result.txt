@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rbegin=5 crbegin=5 same=1\ndesc=5431\nconst_rbegin=5\nrbegin_next=4\n' md5=f32bd83934e8
+clang cc=0 run=0 stdout='rbegin=5 crbegin=5 same=1\ndesc=5431\nconst_rbegin=5\nrbegin_next=4\n' md5=f32bd83934e8
+ftlc  cc=0 run=0 stdout='rbegin=5 crbegin=5 same=1\ndesc=5431\nconst_rbegin=5\nrbegin_next=4\n' md5=f32bd83934e8
+

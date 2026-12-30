@@ -1,0 +1,27 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='T0=42 sizeof=8\n' md5=f1f5237c42d2
+clang cc=0 run=0 stdout='T0=42 sizeof=8\n' md5=f1f5237c42d2
+ftlc  cc=0 run=0 stdout='T0=42 sizeof=8\n' md5=f1f5237c42d2
+
+## min_repro.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/array:502:26: error: static assertion failed: array index is in range
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/array:502:21: error: static assertion failed due to requirement '3UL < 2UL': array index is in range
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2478:25: error: static assertion failed: tuple index must be in range
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2478:21: error: static assertion failed due to requirement '5UL < sizeof...(_Types)': tuple index must be in r
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-c929-7384-a439-d405742623bc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-09/07-tuple-element/neg1.cpp:4:60: error: too 
+
+## neg2_array_oob.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/array:502:26: error: static assertion failed: array index is in range
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/array:502:21: error: static assertion failed due to requirement '3UL < 2UL': array index is in range
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+

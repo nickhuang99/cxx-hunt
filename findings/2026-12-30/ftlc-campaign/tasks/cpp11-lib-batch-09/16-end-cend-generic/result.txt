@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='end_eq=1 count=0\nsum=30\nmm_empty=1\n' md5=7c342f79d00d
+clang cc=0 run=0 stdout='end_eq=1 count=0\nsum=30\nmm_empty=1\n' md5=7c342f79d00d
+ftlc  cc=0 run=0 stdout='end_eq=1 count=0\nsum=30\nmm_empty=1\n' md5=7c342f79d00d
+

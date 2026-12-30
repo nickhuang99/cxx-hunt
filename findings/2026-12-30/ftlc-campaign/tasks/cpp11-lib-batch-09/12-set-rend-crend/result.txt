@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='end_eq=1 rbegin_neq=1\nreverse_count=3\nlast_in_reverse=2\nempty_rbegin_eq_rend=1\n' md5=c276ac69cacf
+clang cc=0 run=0 stdout='end_eq=1 rbegin_neq=1\nreverse_count=3\nlast_in_reverse=2\nempty_rbegin_eq_rend=1\n' md5=c276ac69cacf
+ftlc  cc=0 run=0 stdout='end_eq=1 rbegin_neq=1\nreverse_count=3\nlast_in_reverse=2\nempty_rbegin_eq_rend=1\n' md5=c276ac69cacf
+

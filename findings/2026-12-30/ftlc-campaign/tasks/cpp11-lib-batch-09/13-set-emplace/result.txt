@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p1 ok=1 first=3 second=4 size=1\ndup ok=0 size=1\nstr= ok=1\nstr2=ab\norder=0,1,2\n' md5=3448614373fc
+clang cc=0 run=0 stdout='p1 ok=1 first=3 second=4 size=1\ndup ok=0 size=1\nstr= ok=1\nstr2=ab\norder=0,1,2\n' md5=3448614373fc
+ftlc  cc=0 run=0 stdout='p1 ok=1 first=3 second=4 size=1\ndup ok=0 size=1\nstr= ok=1\nstr2=ab\norder=0,1,2\n' md5=3448614373fc
+
+## min_repro.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:53: error: invalid conversion from 'const char*' to 'int' [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:23: error: cannot initialize a new value of type 'int' with an lvalue of type 'const char[5
+ftlc  cc=0 run=0 stdout='size=1\n' md5=965fa4e4e756
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:53: error: invalid conversion from 'const char*' to 'int' [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:23: error: cannot initialize a new value of type 'int' with an lvalue of type 'const char[5
+ftlc  cc=0 run=0 stdout='' md5=d41d8cd98f00
+

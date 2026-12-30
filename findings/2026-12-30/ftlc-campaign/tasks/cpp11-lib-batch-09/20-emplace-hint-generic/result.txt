@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='first=2 v=20,21 size=1\nsecond=1 v=10\ndup_first=2 dup_v=20 size=2\nms=1,2,2,2 size=4\n' md5=f46254760395
+clang cc=0 run=0 stdout='first=2 v=20,21 size=1\nsecond=1 v=10\ndup_first=2 dup_v=20 size=2\nms=1,2,2,2 size=4\n' md5=f46254760395
+ftlc  cc=0 run=0 stdout='first=2 v=20,21 size=1\nsecond=1 v=10\ndup_first=2 dup_v=20 size=2\nms=1,2,2,2 size=4\n' md5=f46254760395
+

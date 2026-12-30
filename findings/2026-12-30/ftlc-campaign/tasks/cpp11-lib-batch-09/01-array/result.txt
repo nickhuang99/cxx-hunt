@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=4 front=4 back=2 b0=0\nfill=7,7,7,7\nsorted=1,2,3,4 max=4\nswap=0,4 empty=1\nconst_at=4\n' md5=35d829abddc0
+clang cc=0 run=0 stdout='size=4 front=4 back=2 b0=0\nfill=7,7,7,7\nsorted=1,2,3,4 max=4\nswap=0,4 empty=1\nconst_at=4\n' md5=35d829abddc0
+ftlc  cc=0 run=0 stdout='size=4 front=4 back=2 b0=0\nfill=7,7,7,7\nsorted=1,2,3,4 max=4\nswap=0,4 empty=1\nconst_at=4\n' md5=35d829abddc0
+

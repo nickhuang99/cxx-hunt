@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='u=7 same=1 size=1\nms_begin=2 ms_cbegin=2\nconst_set_begin=1\n' md5=25b0afd50f6e
+clang cc=0 run=0 stdout='u=7 same=1 size=1\nms_begin=2 ms_cbegin=2\nconst_set_begin=1\n' md5=25b0afd50f6e
+ftlc  cc=0 run=0 stdout='u=7 same=1 size=1\nms_begin=2 ms_cbegin=2\nconst_set_begin=1\n' md5=25b0afd50f6e
+

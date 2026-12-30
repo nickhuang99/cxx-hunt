@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='begin=1 size=4\ncbegin=1 same=1\nconst_begin=1\nafter_erase_begin=2\nsum=15\nempty_begin_eq_end=1\n' md5=583f8e72aba2
+clang cc=0 run=0 stdout='begin=1 size=4\ncbegin=1 same=1\nconst_begin=1\nafter_erase_begin=2\nsum=15\nempty_begin_eq_end=1\n' md5=583f8e72aba2
+ftlc  cc=0 run=0 stdout='begin=1 size=4\ncbegin=1 same=1\nconst_begin=1\nafter_erase_begin=2\nsum=15\nempty_begin_eq_end=1\n' md5=583f8e72aba2
+

@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='end_eq=1 rneq=1\nacc=941\nms_n=3 ms_first=5\n' md5=eb06519248e5
+clang cc=0 run=0 stdout='end_eq=1 rneq=1\nacc=941\nms_n=3 ms_first=5\n' md5=eb06519248e5
+ftlc  cc=0 run=0 stdout='end_eq=1 rneq=1\nacc=941\nms_n=3 ms_first=5\n' md5=eb06519248e5
+
