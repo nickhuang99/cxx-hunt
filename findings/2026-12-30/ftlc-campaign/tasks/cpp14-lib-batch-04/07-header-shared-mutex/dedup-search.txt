@@ -1,0 +1,8 @@
+# GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API (anonymous), 2026-12-30
+QUERY: repo:rysana-os/ftlc std::shared_mutex   total 1 -> #701 (FTM macros)
+QUERY: repo:rysana-os/ftlc shared_mutex        total 1 -> #701
+QUERY: repo:rysana-os/ftlc shared_mutex C++14  total 0
+QUERY: repo:rysana-os/ftlc C++14 accepts C++17 total 16 -> #1329, #1330, #1233, #1332, #1218 (std-mode leak family)
+docs/differences.md:33-35: "C++ is C++23 (__cplusplus is 202302). Every -std=c++ value below c++26 compiles C++23"
+issue #16 (closed, jrysana: By design: FTLC compiles C++ as C++23 today).
+Conclusion: documented std-mode behaviour (by design), same family as #1329/#1330/#1332/#1233 -> NO NEW ISSUE.

@@ -1,0 +1,10 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+18-timedlockable             gcc   cc=0   run=0   md5=862a6d7691dec83c1569e258bcc799a1 out=a=1 b=1 c=1 d=1 tl=1 tm=1|
+18-timedlockable             clang cc=0   run=0   md5=862a6d7691dec83c1569e258bcc799a1 out=a=1 b=1 c=1 d=1 tl=1 tm=1|
+18-timedlockable             ftlc  cc=0   run=0   md5=862a6d7691dec83c1569e258bcc799a1 out=a=1 b=1 c=1 d=1 tl=1 tm=1|
+-- probes (negative / min repro, -std=c++14 -O0):
+neg_mutex_no_timed           gcc   cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/18-timedlockable/neg_mu
+neg_mutex_no_timed           clang cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/18-timedlockable/neg_mu
+neg_mutex_no_timed           ftlc  cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/18-timedlockable/neg_mu

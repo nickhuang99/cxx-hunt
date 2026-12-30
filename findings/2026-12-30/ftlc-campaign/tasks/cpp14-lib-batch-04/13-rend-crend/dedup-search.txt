@@ -1,0 +1,18 @@
+# GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API (anonymous), 2026-12-30
+QUERY: repo:rysana-os/ftlc reverse_iterator
+  total 5 -> #1389 (open, C++20 ranges::rend/rbegin), #91 (open, std namespace), #293 (closed, reverse_iterator const operator*),
+             #1385 (open, vector iterators raw pointers), #32 (closed, 0.4.22: reverse_iterator type mismatch ...)
+QUERY: repo:rysana-os/ftlc make_reverse_iterator
+  total 2 -> #32 (closed, SAME ROOT CAUSE), #701 (open, FTM macros)
+QUERY: repo:rysana-os/ftlc reverse_iterator type mismatch
+  total 1 -> #32 (closed)
+QUERY: repo:rysana-os/ftlc rbegin array
+  total 2 -> #1389 (ranges, different), #701
+#32 body read (api.github.com/repos/rysana-os/ftlc/issues/32): item 1 「std::reverse_iterator is not the type returned by
+.rend() (__ftl_rev)」, repro = std::find_if(std::make_reverse_iterator(v.end()), v.rend(), ...) -> no matching function.
+jrysana 2026-12-26: "Not changed: the reverse_iterator type ... are by design".
+jrysana 2026-12-30 (0.5.6 update): "the reverse_iterator part ... is fixed. rbegin() and rend() of every container
+return std::reverse_iterator<iterator>".
+docs/differences.md:87 (source HEAD 04df8fc49ed8): "rbegin() returns the container's own type, not
+std::reverse_iterator<iterator>."
+Conclusion: KNOWN #32 (closed; fixed in 0.5.6, still present in tested 0.5.5) -- NO NEW ISSUE.

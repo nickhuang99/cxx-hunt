@@ -1,0 +1,10 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+16-cplusplus-201309          gcc   cc=0   run=0   md5=57999fa0c5d9dc2dba5e1ac9623bf29f out=cplusplus=201402 is14=0 sized=201309 cplx=201309 nullp=201309|
+16-cplusplus-201309          clang cc=0   run=0   md5=57999fa0c5d9dc2dba5e1ac9623bf29f out=cplusplus=201402 is14=0 sized=201309 cplx=201309 nullp=201309|
+16-cplusplus-201309          ftlc  cc=0   run=0   md5=09df2c605738a5a3409fc4a4e826ed3d out=cplusplus=202302 is14=0 sized=201309 cplx=201309 nullp=201309|
+-- probes (negative / min repro, -std=c++14 -O0):
+min_cplusplus                gcc   cc=0   run=0   md5=ace9473feb3e9c6b8421b5a755fab001 out=__cplusplus=201402|
+min_cplusplus                clang cc=0   run=0   md5=ace9473feb3e9c6b8421b5a755fab001 out=__cplusplus=201402|
+min_cplusplus                ftlc  cc=0   run=0   md5=8045129ef7e46d3f4ff20717acaf3c66 out=__cplusplus=202302|

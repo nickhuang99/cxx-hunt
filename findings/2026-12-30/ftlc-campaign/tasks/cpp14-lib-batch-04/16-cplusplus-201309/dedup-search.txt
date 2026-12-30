@@ -1,0 +1,5 @@
+# GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API (anonymous), 2026-12-30
+QUERY: repo:rysana-os/ftlc C++14 accepts C++17  total 16 -> #1329, #1330, #1233, #1332, #1218
+QUERY: repo:rysana-os/ftlc __cplusplus            (not queried; covered by the family above)
+Issue #16 (closed): jrysana "By design: FTLC compiles C++ as C++23 today"; docs/differences.md:33-35 states the same.
+Conclusion: __cplusplus always 202302L is documented/by design -> NO NEW ISSUE.

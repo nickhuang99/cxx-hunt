@@ -1,0 +1,10 @@
+# GitHub issue duplicate search — repo:rysana-os/ftlc, GitHub Search API (anonymous), 2026-12-30
+QUERY: repo:rysana-os/ftlc NotIter                    total 0
+QUERY: repo:rysana-os/ftlc reverse_iterator invalid    total 1 -> #293 (closed, const operator*)
+QUERY: repo:rysana-os/ftlc iterator_traits reverse_iterator total 0
+QUERY: repo:rysana-os/ftlc lazy template invalid      total 7 -> #421 (open, "Lazy parsing of templates inherently
+   accepts invalid code"), #1220, #1217, #1219, #1218
+#421: lazy template body parsing skips ill-formed constructs in templates (open).
+ftlc reverse_iterator is defined in src/rt/prelude/type_traits.hpp:1081 (requirements only via iter_value_t/requires, so
+std::reverse_iterator<NotIter> instantiates without diagnosing the missing iterator_traits specialisation).
+Conclusion: known #421 family (lazy template validation) -> NO NEW ISSUE.

@@ -1,0 +1,13 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+19-reverse_iterator          gcc   cc=0   run=0   md5=3d4f8da0c0eea19d8d6f9ac7b0481eb6 out=n=5 d=54321 idx=1 base=1 tr=1 out=54321 lt=0 eq=1|
+19-reverse_iterator          clang cc=0   run=0   md5=3d4f8da0c0eea19d8d6f9ac7b0481eb6 out=n=5 d=54321 idx=1 base=1 tr=1 out=54321 lt=0 eq=1|
+19-reverse_iterator          ftlc  cc=0   run=0   md5=3d4f8da0c0eea19d8d6f9ac7b0481eb6 out=n=5 d=54321 idx=1 base=1 tr=1 out=54321 lt=0 eq=1|
+-- probes (negative / min repro, -std=c++14 -O0):
+min_make_reverse_iterator_not_iter gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_iterator.h:131:11: error: no type named 'iterator_category' in 'struct std::iterator_tr
+min_make_reverse_iterator_not_iter clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/bits/stl_iterator.h:129:60: error: no type named 'iterator_category' in 'std::iterator_traits<NotIter>'
+min_make_reverse_iterator_not_iter ftlc  cc=0   run=0   md5=d41d8cd98f00b204e9800998ecf8427e out=
+min_reverse_iterator_not_iter gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_iterator.h:131:11: error: no type named 'iterator_category' in 'struct std::iterator_tr
+min_reverse_iterator_not_iter clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/bits/stl_iterator.h:129:60: error: no type named 'iterator_category' in 'std::iterator_traits<NotIter>'
+min_reverse_iterator_not_iter ftlc  cc=0   run=0   md5=d41d8cd98f00b204e9800998ecf8427e out=

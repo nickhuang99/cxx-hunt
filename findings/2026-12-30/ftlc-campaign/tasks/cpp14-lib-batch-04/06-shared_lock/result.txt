@@ -1,0 +1,10 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+06-shared_lock               gcc   cc=0   run=0   md5=678ad8808a80de4f112c140979fe47e0 out=v=1 b=111111|
+06-shared_lock               clang cc=0   run=0   md5=678ad8808a80de4f112c140979fe47e0 out=v=1 b=111111|
+06-shared_lock               ftlc  cc=0   run=0   md5=678ad8808a80de4f112c140979fe47e0 out=v=1 b=111111|
+-- probes (negative / min repro, -std=c++14 -O0):
+neg_copy_ctor                gcc   cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/06-shared_lock/neg_copy
+neg_copy_ctor                clang cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/06-shared_lock/neg_copy
+neg_copy_ctor                ftlc  cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/06-shared_lock/neg_copy

@@ -1,0 +1,10 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+04-variable-template         gcc   cc=0   run=0   md5=55ddc6e412fb4e9003da45815a6a35df out=pd=3.1416 pf=3.1416 diff=0 zp=1 ci=6 cd=2.5 max=100/100 conv=4 same_t=1|
+04-variable-template         clang cc=0   run=0   md5=55ddc6e412fb4e9003da45815a6a35df out=pd=3.1416 pf=3.1416 diff=0 zp=1 ci=6 cd=2.5 max=100/100 conv=4 same_t=1|
+04-variable-template         ftlc  cc=0   run=0   md5=55ddc6e412fb4e9003da45815a6a35df out=pd=3.1416 pf=3.1416 diff=0 zp=1 ci=6 cd=2.5 max=100/100 conv=4 same_t=1|
+-- probes (negative / min repro, -std=c++14 -O0):
+neg_redefinition             gcc   cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/04-variable-template/ne
+neg_redefinition             clang cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/04-variable-template/ne
+neg_redefinition             ftlc  cc=1   run=NA  md5=NA out= err=/home/nick/workspace/01a2c644-6651-76b0-85f8-aa6cc9350aa5/findings/2026-12-30/ftlc-campaign/tasks/cpp14-lib-batch-04/04-variable-template/ne
