@@ -1,0 +1,21 @@
+feature	page	cxx std
+atomic_ref	atomic/atomic ref	C++20
+atomic_waitatomic_wait_explicit	atomic/atomic wait	C++20
+atomic_notify_one	atomic/atomic notify one	C++20
+atomic_notify_all	atomic/atomic notify all	C++20
+atomic_flag_testatomic_flag_test_explicit	atomic/atomic flag test	C++20
+atomic_flag_waitatomic_flag_wait_explicit	atomic/atomic flag wait	C++20
+atomic_flag_notify_one	atomic/atomic flag notify one	C++20
+atomic_flag_notify_all	atomic/atomic flag notify all	C++20
+notify_one	atomic/atomic flag/notify one	C++20
+notify_all	atomic/atomic flag/notify all	C++20
+notify_one	atomic/atomic/notify one	C++20
+notify_all	atomic/atomic/notify all	C++20
+atomic_flag::test	atomic/atomic flag/test	C++20
+atomic_flag::wait	atomic/atomic flag/wait	C++20
+atomic_flag::notify_one	atomic/atomic flag/notify one	C++20
+atomic_flag::notify_all	atomic/atomic flag/notify all	C++20
+test	atomic/atomic flag/test	C++20
+wait	atomic/atomic flag/wait	C++20
+atomic	atomic/atomic	C++20
+atomic::wait	atomic/atomic/wait	C++20

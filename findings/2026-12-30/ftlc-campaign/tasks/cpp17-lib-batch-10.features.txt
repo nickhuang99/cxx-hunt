@@ -1,0 +1,21 @@
+feature	page	cxx std
+create_hard_link	filesystem/create hard link	C++17
+create_symlinkcreate_directory_symlink	filesystem/create symlink	C++17
+current_path	filesystem/current path	C++17
+exists	filesystem/exists	C++17
+equivalent	filesystem/equivalent	C++17
+file_size	filesystem/file size	C++17
+hard_link_count	filesystem/hard link count	C++17
+last_write_time	filesystem/last write time	C++17
+permissions	filesystem/permissions	C++17
+read_symlink	filesystem/read symlink	C++17
+removeremove_all	filesystem/remove	C++17
+rename	filesystem/rename	C++17
+resize_file	filesystem/resize file	C++17
+space	filesystem/space	C++17
+statussymlink_status	filesystem/status	C++17
+temp_directory_path	filesystem/temp directory path	C++17
+is_block_file	filesystem/is block file	C++17
+is_character_file	filesystem/is character file	C++17
+is_directory	filesystem/is directory	C++17
+is_empty	filesystem/is empty	C++17

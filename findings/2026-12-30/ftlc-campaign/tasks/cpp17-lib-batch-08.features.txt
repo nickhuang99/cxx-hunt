@@ -1,0 +1,21 @@
+feature	page	cxx std
+basic_string_view	string/basic string view	C++17
+operator basic_string_view	string/basic string/operator basic string view	C++17
+operator	string/basic string view/operator ltlt	C++17
+basic_string::operator basic_string_view	string/basic string/operator basic string view	C++17
+Deduction guides	string/basic string/deduction guides	C++17
+basic_string	string/basic string	C++17
+operator==operator!=operatoroperator>operatoroperator>=operator	string/basic string view/operator cmp	C++17
+std::hashstd::hashstd::hashstd::hashstd::hash	string/basic string view/hash	C++17
+hash	string/basic string/hash	C++17
+basic_string::c_str	string/basic string/c str	C++17
+(constructor)	string/basic string/basic string	C++17
+std::string_view	string/basic string view	C++17
+std::u16string_view	string/basic string view	C++17
+std::u32string_view	string/basic string view	C++17
+std::wstring_view	string/basic string view	C++17
+std::pmr::basic_string	string/basic string	C++17
+std::pmr::string	string/basic string	C++17
+std::pmr::u16string	string/basic string	C++17
+std::pmr::u32string	string/basic string	C++17
+std::pmr::wstring	string/basic string	C++17

@@ -1,0 +1,21 @@
+feature	page	cxx std
+Mathematical special functions	numeric/special functions	C++17
+gcd	numeric/gcd	C++17
+lcm	numeric/lcm	C++17
+reduce	algorithm/reduce	C++17
+transform_reduce	algorithm/transform reduce	C++17
+inclusive_scan	algorithm/inclusive scan	C++17
+exclusive_scan	algorithm/exclusive scan	C++17
+transform_inclusive_scan	algorithm/transform inclusive scan	C++17
+transform_exclusive_scan	algorithm/transform exclusive scan	C++17
+ranges::sort	algorithm/ranges/sort	C++17
+is_execution_policy	algorithm/is execution policy	C++17
+execution::seqexecution::parexecution::par_unseqexecution::unseq	algorithm/execution policy tag	C++17
+execution::sequenced_policyexecution::parallel_policyexecution::parallel_unsequenced_policyexecution::parallel_unsequenced	algorithm/execution policy tag t	C++17
+for_each_n	algorithm/for each n	C++17
+sample	algorithm/sample	C++17
+clamp	algorithm/clamp	C++17
+sequenced_policyparallel_policyparallel_unsequenced_policyunsequenced_policy	algorithm/execution policy tag t	C++17
+seqparpar_unsequnseq	algorithm/execution policy tag	C++17
+assoc_laguerreassoc_laguerrefassoc_laguerrel	numeric/special functions/assoc laguerre	C++17
+assoc_legendreassoc_legendrefassoc_legendrel	numeric/special functions/assoc legendre	C++17

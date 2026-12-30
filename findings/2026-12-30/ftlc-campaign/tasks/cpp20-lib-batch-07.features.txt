@@ -1,0 +1,20 @@
+feature	page	cxx std
+jthread	thread/jthread	C++20
+stop_token	thread/stop token	C++20
+stop_source	thread/stop source	C++20
+stop_callback	thread/stop callback	C++20
+counting_semaphorebinary_semaphore	thread/counting semaphore	C++20
+latch	thread/latch	C++20
+barrier	thread/barrier	C++20
+counting_semaphore	thread/counting semaphore	C++20
+binary_semaphore	thread/counting semaphore	C++20
+never_stop_token	thread/never stop token	C++20
+operator==	thread/stop source/operator cmp	C++20
+swap(std::stop_source)	thread/stop source/swap2	C++20
+nostopstatenostopstate_t	thread/stop source/nostopstate	C++20
+thread	thread/thread	C++20
+swap(std::jthread)	thread/jthread/swap2	C++20
+operator==	thread/stop token/operator cmp	C++20
+swap(std::stop_token)	thread/stop token/swap2	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	thread/thread/id/operator cmp	C++20
+id::id	thread/thread/id/id	C++20

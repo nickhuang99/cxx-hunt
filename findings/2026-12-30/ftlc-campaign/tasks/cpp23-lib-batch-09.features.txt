@@ -1,0 +1,21 @@
+feature	page	cxx std
+ranges::iota	algorithm/ranges/iota	C++23
+ranges::containsranges::contains_subrange	algorithm/ranges/contains	C++23
+ranges::find_lastranges::find_last_ifranges::find_last_if_not	algorithm/ranges/find last	C++23
+ranges::starts_with	algorithm/ranges/starts with	C++23
+ranges::ends_with	algorithm/ranges/ends with	C++23
+ranges::fold_left	algorithm/ranges/fold left	C++23
+ranges::fold_left_first	algorithm/ranges/fold left first	C++23
+ranges::fold_right	algorithm/ranges/fold right	C++23
+ranges::fold_right_last	algorithm/ranges/fold right last	C++23
+ranges::fold_left_with_iter	algorithm/ranges/fold left with iter	C++23
+ranges::fold_left_first_with_iter	algorithm/ranges/fold left first with iter	C++23
+ranges::shift_leftranges::shift_right	algorithm/ranges/shift	C++23
+byteswap	numeric/byteswap	C++23
+ranges::in_value_result	algorithm/ranges/return types/in value result	C++23
+ranges::out_value_result	algorithm/ranges/return types/out value result	C++23
+bit_cast	numeric/bit cast	C++23
+containscontains_subrange	algorithm/ranges/contains	C++23
+find_lastfind_last_iffind_last_if_not	algorithm/ranges/find last	C++23
+starts_with	algorithm/ranges/starts with	C++23
+ends_with	algorithm/ranges/ends with	C++23

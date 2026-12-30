@@ -1,0 +1,21 @@
+feature	page	cxx std
+basic_string::assign_range	string/basic string/assign range	C++23
+basic_string::insert_range	string/basic string/insert range	C++23
+basic_string::append_range	string/basic string/append range	C++23
+basic_string::replace_with_range	string/basic string/replace with range	C++23
+basic_string::resize_and_overwrite	string/basic string/resize and overwrite	C++23
+basic_string::contains	string/basic string/contains	C++23
+assign_range	string/basic string/assign range	C++23
+insert_range	string/basic string/insert range	C++23
+append_range	string/basic string/append range	C++23
+replace_with_range	string/basic string/replace with range	C++23
+resize_and_overwrite	string/basic string/resize and overwrite	C++23
+contains	string/basic string/contains	C++23
+basic_string_view::contains	string/basic string view/contains	C++23
+contains	string/basic string view/contains	C++23
+basic_string::append	string/basic string/append	C++23
+basic_string::replace	string/basic string/replace	C++23
+basic_string::resize	string/basic string/resize	C++23
+basic_string::assign	string/basic string/assign	C++23
+basic_string::insert	string/basic string/insert	C++23
+basic_string::ends_with	string/basic string/ends with	C++23

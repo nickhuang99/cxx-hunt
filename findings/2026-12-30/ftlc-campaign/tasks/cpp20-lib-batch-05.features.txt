@@ -1,0 +1,21 @@
+feature	page	cxx std
+formatter	utility/format/formatter	C++20
+format	utility/format/format	C++20
+format_to	utility/format/format to	C++20
+basic_format_parse_contextformat_parse_contextwformat_parse_context	utility/format/basic format parse context	C++20
+basic_format_contextformat_contextwformat_context	utility/format/basic format context	C++20
+basic_format_arg	utility/format/basic format arg	C++20
+basic_format_argsformat_argswformat_args	utility/format/basic format args	C++20
+basic_format_stringformat_stringwformat_string	utility/format/basic format string	C++20
+format_error	utility/format/format error	C++20
+format_to_n	utility/format/format to n	C++20
+formatted_size	utility/format/formatted size	C++20
+vformat	utility/format/vformat	C++20
+vformat_to	utility/format/vformat to	C++20
+visit_format_arg	utility/format/visit format arg	C++20
+make_format_argsmake_wformat_args	utility/format/make format args	C++20
+basic_format_arg::handle	utility/format/basic format arg/handle	C++20
+enable_nonlocking_formatter_optimization	utility/format/enable nonlocking formatter optimization	C++20
+format_kind	utility/format/format kind	C++20
+handle	utility/format/basic format arg/handle	C++20
+formattable	utility/format/formattable	C++20
