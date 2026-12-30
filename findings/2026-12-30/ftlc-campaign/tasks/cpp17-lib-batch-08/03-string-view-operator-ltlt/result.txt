@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-string-view-operator-ltlt — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=9174fada5626f65d9a463c9c5c2b030c
+STDOUT (gcc): p=abc | pad=...abc| w=0 | l=abc  | | emb=3 | w=wide 4 | empty=0 |
+STDOUT (clang): p=abc | pad=...abc| w=0 | l=abc  | | emb=3 | w=wide 4 | empty=0 |
+STDOUT (ftlc): p=abc | pad=...abc| w=0 | l=abc  | | emb=3 | w=wide 4 | empty=0 |

@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 06-basic-string — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=7ae19e29aff0d0d89cc87d055ce6ef1b
+STDOUT (gcc): s=hello, world len=12 e=0 | f=7 n=1 | sub= worl cmp=0 | rev=dlrow ,olleh front=h back=d | add=hello, world? npos=1 | r=helloxxx cap=1 | ce=01 | pg=a1 | take=hel! at=e |
+STDOUT (clang): s=hello, world len=12 e=0 | f=7 n=1 | sub= worl cmp=0 | rev=dlrow ,olleh front=h back=d | add=hello, world? npos=1 | r=helloxxx cap=1 | ce=01 | pg=a1 | take=hel! at=e |
+STDOUT (ftlc): s=hello, world len=12 e=0 | f=7 n=1 | sub= worl cmp=0 | rev=dlrow ,olleh front=h back=d | add=hello, world? npos=1 | r=helloxxx cap=1 | ce=01 | pg=a1 | take=hel! at=e |

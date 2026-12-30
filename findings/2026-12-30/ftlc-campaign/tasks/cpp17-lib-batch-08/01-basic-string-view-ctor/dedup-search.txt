@@ -1,0 +1,17 @@
+KEYWORDS: string_view constructor C++17 | string_view C++20 constructor | basic_string_view C++17 constructor | feature leaks into C++17 | accepts C++20 feature in C++17 mode
+
+Searches run 2026-12-30 against api.github.com/search/issues?q=repo:rysana-os/ftlc+... (8s sleep between calls):
+1) string_view constructor C++17 -> total 0
+2) string_view leaks C++20 -> total 0
+3) "basic_string_view" C++17 constructor -> total 0
+4) string_view range constructor C++17 -> total 0
+5) C++20 constructor accepted in C++17 -> total 5: #1233 open (C++17: pair ctor from tuple — C++23 P2321R2 leaks), #1249 open, #1309 open, #1234 open, #1236 open -> none about string_view
+6) accepts C++20 feature in C++17 mode -> total 1: #1233 -> different feature
+7) C++23 constructor leaks into C++17 -> total 2: #1233, #1329 (constexpr std::complex P0415R1 leaks) -> different feature
+8) feature leaks into C++17 -> total 1: #1233
+9) version gate library C++20 -> total 1: #1283 (std::terminate without <exception>) -> unrelated
+10) C++20: std::pair construction from std::tuple C++23 P2321R2 constructor leaks into C++17 -> #1233 (same FAMILY: version gate missing, different feature)
+
+Also checked by full-text: #1084 (C++23 span/string_view range-ctor defects) — about ADL/sentinels/borrowed_range of the range ctor itself (C++23), NOT about leaking into C++17; #701 FTM macros.
+
+Conclusion: no duplicate. Candidate NEW (same family as #1233/#1329 — could be filed as "C++17: library version gate" sibling).

@@ -1,0 +1,10 @@
+KEYWORDS: operator basic_string_view | operator std::string_view | named conversion operator | &std::string::operator std::string_view
+
+1) q=repo:rysana-os/ftlc string_view operator -> total 7: #1348 open (C++26 wstring+wstring_view), #1084 open (C++23 span/string_view range ctor), #231, #317 closed, #6 closed, #701 open FTM, #164 closed -> none match
+2) q=repo:rysana-os/ftlc operator basic_string_view -> total 2: #1348, #1053 -> none match
+3) q=repo:rysana-os/ftlc "operator std::string_view" -> total 4: #317, #164, #6, #701 -> none match
+4) q=repo:rysana-os/ftlc string_view implicit conversion -> total 0
+5) q=repo:rysana-os/ftlc "no member named operator" string -> total 1: #241 closed (vector operator[] by name) -> none match
+6) q=repo:rysana-os/ftlc conversion operator not found -> total 15, top hits #347/#958/#316/#1181/#447/#493/#1095/#38 -> none about basic_string::operator basic_string_view
+
+No duplicate found (searched 2026-12-30). Candidate NEW.

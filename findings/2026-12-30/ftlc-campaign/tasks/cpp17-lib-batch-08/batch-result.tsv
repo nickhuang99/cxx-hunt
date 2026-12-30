@@ -1,0 +1,20 @@
+01-basic-string-view-ctor	basic_string_view (constructor)	N3921/P0220R1	1	1	0	false	DIFF	DIFF: case.cpp 三方 cc=1/1/0（ftlc 编译过并 run=4 输出 4）；-std=c++17 下 ftlc 接受 cppreference (5) It/End 构造(since C++20) 与 (6) range 构造(since C++23, leak_range.cpp)；gcc/clang 均拒；C++17 合法 (1)-(4) 正对照 probe_positive.cpp 三方一致 md5 453e49ebd5f8cb12b2cb112644d55f47
+02-string-operator-basic-string-view	operator basic_string_view (std::string → std::string_view 隐式转换)	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 650f31e18043a331f99ef3f413d1c89a
+03-string-view-operator-ltlt	operator<<(std::basic_string_view)	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 9174fada5626f65d9a463c9c5c2b030c
+04-basic-string-operator-basic-string-view	basic_string::operator basic_string_view (具名成员形式 &std::string::operator std::string_view)	N3921/P0220R1	0	0	1	false	DIFF	DIFF: case.cpp 三方 cc=0/0/1（ftlc 拒 error: no member named 'operator' in 'std::string'）；具名 s.operator std::string_view() 与 &std::string::operator std::string_view 报错，隐式转换/static_cast 可用（probe_named_form.cpp 三方一致 md5 d611d43ef8a01aa74a7fd12d8cbe7d55）
+05-deduction-guides	Deduction guides (std::basic_string)	P0433R2	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 eb434dd20b54f4a52c21ad01b40be98c
+06-basic-string	std::basic_string (成员全览穿透用例)	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 7ae19e29aff0d0d89cc87d055ce6ef1b
+07-sv-operator-cmp	operator==,!=,<,<=,>,>= (std::basic_string_view)	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 0fc0ef1b7748639d2f4e548914c5402c
+08-sv-hash	std::hash<basic_string_view>	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 c8874a5ffd670989f5d463b778ef8db3
+09-string-hash	std::hash<std::basic_string>	P0220R1/LWG2117	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 06f74e57ccf6889b650a7431a8ae6d1b
+10-c-str	basic_string::c_str	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 b88e22c189a2498a6b5fe35cda7e7448
+11-constructor	(constructor) std::basic_string	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 5f2c4cd8d3691d9ae07a13cea9d27f0f
+12-string-view	std::string_view (别名 + 成员穿透)	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 6d1babb7bfaf3c828032b662175e2a24
+13-u16string-view	std::u16string_view	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 9ee595f5e5ac02a0692bc38ac05506e5
+14-u32string-view	std::u32string_view	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 755b0025e8bc48a07c24f2fefa0ff7a9
+15-wstring-view	std::wstring_view	N3921/P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 21348f3c90e5644ad6ee219ec09555b2
+16-pmr-basic-string	std::pmr::basic_string	P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 3bcf0baf649e2831a34aa96dbeb01d47
+17-pmr-string	std::pmr::string	P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 efb7ff72ebf91b86fb207bd384cea9db
+18-pmr-u16string	std::pmr::u16string	P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 36f45dbb358eaee91cdfaa46996997e0
+19-pmr-u32string	std::pmr::u32string	P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 36f45dbb358eaee91cdfaa46996997e0
+20-pmr-wstring	std::pmr::wstring	P0220R1	0	0	0	true	支持	case.cpp 三方 cc=0/0/0 run=0/0/0 md5 96d8afb727ea8739f53f7a96c083b6cc

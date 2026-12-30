@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 16-pmr-basic-string — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=3bcf0baf649e2831a34aa96dbeb01d47
+STDOUT (gcc): 37|pmr-basic-string-long-enough-for-heap-ext|1|0 | def=1 | ln=small51 |
+STDOUT (clang): 37|pmr-basic-string-long-enough-for-heap-ext|1|0 | def=1 | ln=small51 |
+STDOUT (ftlc): 37|pmr-basic-string-long-enough-for-heap-ext|1|0 | def=1 | ln=small51 |

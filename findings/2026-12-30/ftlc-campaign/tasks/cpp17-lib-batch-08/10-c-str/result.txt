@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 10-c-str — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=b88e22c189a2498a6b5fe35cda7e7448
+STDOUT (gcc): t=1 eq=1 d=1 | m=c-str-more 10 | e=311 | z=11 | c=c5 | clear=1 |
+STDOUT (clang): t=1 eq=1 d=1 | m=c-str-more 10 | e=311 | z=11 | c=c5 | clear=1 |
+STDOUT (ftlc): t=1 eq=1 d=1 | m=c-str-more 10 | e=311 | z=11 | c=c5 | clear=1 |
