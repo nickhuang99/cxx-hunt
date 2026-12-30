@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-scoped-allocator-deduction-guides/case.cpp:12:57: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-scoped-allocator-deduction-guides/case.cpp:12:33: error: no viable constructor or deduction guide for deduction of template arguments of 'std::scoped_allocator_adaptor'
+ftlc  cc=0 run=0 stdout='ok 1 1 2 outer_eq=1 inner_eq=1\n' md5=3b54037be243
+
+## probe_scoped_vector_string.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: ftlc: error: no matching function for call to '__ftl_range_assign(std::string, std::string, const std::scoped_allocator_adaptor<std::allocator<std::string>>)'

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='int 7 7 7 7\npartial 11 11 7\ntrack 9 9 9 alive=3\ndestroyed alive=0\nbomb caught=1 copies=3 dtor=3\nempty_ok=1 11\nfill_n end=1 vals=4 4 alive=2\nalive_after=0\n' md5=154e15144b7b
+clang cc=0 run=0 stdout='int 7 7 7 7\npartial 11 11 7\ntrack 9 9 9 alive=3\ndestroyed alive=0\nbomb caught=1 copies=3 dtor=3\nempty_ok=1 11\nfill_n end=1 vals=4 4 alive=2\nalive_after=0\n' md5=154e15144b7b
+ftlc  cc=0 run=0 stdout='int 7 7 7 7\npartial 11 11 7\ntrack 9 9 9 alive=3\ndestroyed alive=0\nbomb caught=1 copies=3 dtor=3\nempty_ok=1 11\nfill_n end=1 vals=4 4 alive=2\nalive_after=0\n' md5=154e15144b7b

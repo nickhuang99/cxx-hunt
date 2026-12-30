@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='upstream=1\nreuse_no_new_chunk=1\nopts_pos=1 ge_req=1\nover_threshold_direct=1\nrelease_frees=1\ndefault_ok=1\n' md5=a809514fbdf6
+clang cc=0 run=0 stdout='upstream=1\nreuse_no_new_chunk=1\nopts_pos=1 ge_req=1\nover_threshold_direct=1\nrelease_frees=1\ndefault_ok=1\n' md5=a809514fbdf6
+      warnings[0]: 03-pmr-synchronized-pool-resource/case.cpp:30:39: warning: comparison of nonnull function call 'sp2.allocate(8, 8)' not equal to a null pointer is 'true' on first encounter [-Wtautological-pointer-compare]
+ftlc  cc=0 run=0 stdout='upstream=1\nreuse_no_new_chunk=1\nopts_pos=1 ge_req=1\nover_threshold_direct=1\nrelease_frees=1\ndefault_ok=1\n' md5=a809514fbdf6

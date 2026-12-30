@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='dtor_ok=1\nvec 500 0 998\nzero=1\nalign64=1\neq=1 0\n' md5=2afb87c75b80
+clang cc=0 run=0 stdout='dtor_ok=1\nvec 500 0 998\nzero=1\nalign64=1\neq=1 0\n' md5=2afb87c75b80
+ftlc  cc=0 run=0 stdout='dtor_ok=1\nvec 500 0 998\nzero=1\nalign64=1\neq=1 0\n' md5=2afb87c75b80

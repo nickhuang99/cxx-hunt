@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='singleton=1\nsz=0 throws=1\nsz=1 throws=1\nsz=16 throws=1\nsz=4096 throws=1\neq 1 0 0\npool_with_null_upstream_throws=1 inbuf=1\n' md5=cde6b8024e4b
+clang cc=0 run=0 stdout='singleton=1\nsz=0 throws=1\nsz=1 throws=1\nsz=16 throws=1\nsz=4096 throws=1\neq 1 0 0\npool_with_null_upstream_throws=1 inbuf=1\n' md5=cde6b8024e4b
+      warnings[0]: 02-pmr-null-memory-resource/case.cpp:25:78: warning: comparison of nonnull function call 'mbr.allocate(32, 8)' not equal to a null pointer is 'true' on first encounter [-Wtautological-pointer-compare]
+ftlc  cc=0 run=0 stdout='singleton=1\nsz=0 throws=1\nsz=1 throws=1\nsz=16 throws=1\nsz=4096 throws=1\neq 1 0 0\npool_with_null_upstream_throws=1 inbuf=1\n' md5=cde6b8024e4b

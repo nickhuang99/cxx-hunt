@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='initial_is_null=1\nreturns_old=1\ninstalled=1\nthrew=1 handler_called=1\nrestored=1 now_null=1\narray_threw=1 handler_calls=0\n' md5=a5a2b5707926
+clang cc=0 run=0 stdout='initial_is_null=1\nreturns_old=1\ninstalled=1\nthrew=1 handler_called=1\nrestored=1 now_null=1\narray_threw=1 handler_calls=0\n' md5=a5a2b5707926
+ftlc  cc=0 run=0 stdout='initial_is_null=1\nreturns_old=1\ninstalled=1\nthrew=1 handler_called=1\nrestored=1 now_null=1\narray_threw=1 handler_calls=0\n' md5=a5a2b5707926

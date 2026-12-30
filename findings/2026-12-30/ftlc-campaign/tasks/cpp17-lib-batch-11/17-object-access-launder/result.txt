@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='before=1 2\nlaunder=7 9 same=1\nconst_launder=7\ny=42 same=1\n' md5=9cc73cae1775
+clang cc=0 run=0 stdout='before=1 2\nlaunder=7 9 same=1\nconst_launder=7\ny=42 same=1\n' md5=9cc73cae1775
+ftlc  cc=0 run=0 stdout='before=1 2\nlaunder=7 9 same=1\nconst_launder=7\ny=42 same=1\n' md5=9cc73cae1775

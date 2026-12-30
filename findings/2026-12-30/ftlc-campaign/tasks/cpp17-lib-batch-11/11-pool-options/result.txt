@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='zero_replaced=1 1\nhonoured=0 1\nchunks_ge_8=0\nover_threshold=1 1\n' md5=271c80aedd7b
+clang cc=0 run=0 stdout='zero_replaced=1 1\nhonoured=0 1\nchunks_ge_8=0\nover_threshold=1 1\n' md5=271c80aedd7b
+ftlc  cc=0 run=0 stdout='zero_replaced=1 1\nhonoured=0 1\nchunks_ge_8=0\nover_threshold=1 1\n' md5=271c80aedd7b

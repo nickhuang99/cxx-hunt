@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sp-sp 0 1 0 0\nsp-wp 0 1 0\nwp-sp 0 0\nwp-wp 0 1 0\nalias_same_owner=0 0\ntyped 1 0 1 0\nset_size=2\nempty 0 0\n' md5=2d4ad65e80ef
+clang cc=0 run=0 stdout='sp-sp 0 1 0 0\nsp-wp 0 1 0\nwp-sp 0 0\nwp-wp 0 1 0\nalias_same_owner=0 0\ntyped 1 0 1 0\nset_size=2\nempty 0 0\n' md5=2d4ad65e80ef
+ftlc  cc=0 run=0 stdout='sp-sp 0 1 0 0\nsp-wp 0 1 0\nwp-sp 0 0\nwp-wp 0 1 0\nalias_same_owner=0 0\ntyped 1 0 1 0\nset_size=2\nempty 0 0\n' md5=2d4ad65e80ef

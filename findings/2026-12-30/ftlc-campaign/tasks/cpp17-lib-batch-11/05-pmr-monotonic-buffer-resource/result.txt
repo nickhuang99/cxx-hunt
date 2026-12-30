@@ -1,0 +1,6 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='upstream=1\nfrom_initial_buffer=1\ngrew=1 aligned=1\nrelease_returns_to_up=1\nusable_after_release=1\ninbuffer=1 1\noverflow_throws=1\ndefault_ok=1\n' md5=6320e40b4e3a
+clang cc=0 run=0 stdout='upstream=1\nfrom_initial_buffer=1\ngrew=1 aligned=1\nrelease_returns_to_up=1\nusable_after_release=1\ninbuffer=1 1\noverflow_throws=1\ndefault_ok=1\n' md5=6320e40b4e3a
+      warnings[0]: 05-pmr-monotonic-buffer-resource/case.cpp:33:38: warning: comparison of nonnull function call 'm3.allocate(8, 8)' not equal to a null pointer is 'true' on first encounter [-Wtautological-pointer-compare]
+ftlc  cc=0 run=0 stdout='upstream=1\nfrom_initial_buffer=1\ngrew=1 aligned=1\nrelease_returns_to_up=1\nusable_after_release=1\ninbuffer=1 1\noverflow_throws=1\ndefault_ok=1\n' md5=6320e40b4e3a
+      warnings[0]: 05-pmr-monotonic-buffer-resource/case.cpp:15:7: warning: unused variable 'a' [-Wunused-variable]

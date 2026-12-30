@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='singleton=1\nbad_align=0 unusable=0\neq 1 0 0 1\n' md5=c93aef647b21
+clang cc=0 run=0 stdout='singleton=1\nbad_align=0 unusable=0\neq 1 0 0 1\n' md5=c93aef647b21
+ftlc  cc=0 run=0 stdout='singleton=1\nbad_align=0 unusable=0\neq 1 0 0 1\n' md5=c93aef647b21

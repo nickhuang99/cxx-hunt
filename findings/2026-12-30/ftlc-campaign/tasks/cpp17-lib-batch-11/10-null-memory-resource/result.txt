@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='default_is_null=1\npmr_vector_throws=1\npa_throws=1\npb_ok=1\n' md5=2ffa589a64d5
+clang cc=0 run=0 stdout='default_is_null=1\npmr_vector_throws=1\npa_throws=1\npb_ok=1\n' md5=2ffa589a64d5
+ftlc  cc=0 run=0 stdout='default_is_null=1\npmr_vector_throws=1\npa_throws=1\npb_ok=1\n' md5=2ffa589a64d5

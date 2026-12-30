@@ -1,0 +1,22 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='static=2 dynamic=2\ndyn_fail_empty=1\nconst=2\nreinterpret=2 5\nuse_count=7\nowner=1 1\nnull=1 1\n' md5=ef9206424e83
+clang cc=0 run=0 stdout='static=2 dynamic=2\ndyn_fail_empty=1\nconst=2\nreinterpret=2 5\nuse_count=7\nowner=1 1\nnull=1 1\n' md5=ef9206424e83
+ftlc  cc=0 run=0 stdout='static=2 dynamic=2\ndyn_fail_empty=1\nconst=2\nreinterpret=2 5\nuse_count=7\nowner=1 1\nnull=1 1\n' md5=ef9206424e83
+
+## probe_const_cast.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/shared_ptr.h:711:23: error: invalid 'const_cast' from type 'std::__shared_ptr<B, __gnu_cxx::_S_atomic>::element_type*' {aka 'B*'} to type 'std::shared_ptr<D>::element_type*' {aka 'D*'}
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/shared_ptr.h:594:23: error: const_cast from 'element_type *' (aka 'B *') to 'typename _Sp::element_type *' (aka 'D *') is not allowed
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## probe_mi_reinterpret.cpp
+gcc   cc=0 run=0 stdout='same_ptr=1\n' md5=eeb9bb2b005a
+clang cc=0 run=0 stdout='same_ptr=1\n' md5=eeb9bb2b005a
+      warnings[0]: 15-pointer-casts/probe_mi_reinterpret.cpp:11:58: warning: 'reinterpret_cast' from class 'element_type *' (aka 'C *') to its base at non-zero offset 'B *' behaves differently from 'static_cast' [-Wreinterpret-base-class]
+ftlc  cc=0 run=0 stdout='same_ptr=0\n' md5=a86eb1d4e672
+
+## probe_rvalue.cpp
+gcc   cc=0 run=0 stdout='b=1 d_empty=0\n' md5=dde5eac7a0a5
+clang cc=0 run=0 stdout='b=1 d_empty=0\n' md5=dde5eac7a0a5
+ftlc  cc=0 run=1 stdout='b=1 d_empty=1\n' md5=1b98a425ac1c

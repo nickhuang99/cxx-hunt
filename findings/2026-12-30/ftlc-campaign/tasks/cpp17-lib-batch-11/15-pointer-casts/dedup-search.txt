@@ -1,0 +1,15 @@
+KEYWORDS (GitHub api.github.com/search/issues?q=repo:rysana-os/ftlc+..., run 2026-12-30, 7s sleep between calls):
+1) "const_pointer_cast" -> total 0
+2) "pointer_cast" -> total 0
+3) "pointer_cast rvalue" -> total 0
+4) "static_pointer_cast rvalue C++17" -> total 0
+5) "shared_ptr rvalue cast overload" -> total 0
+6) "const_pointer_cast ill-formed" -> total 0
+7) "static_pointer_cast" -> 1: #993 (C++23 library: five smart-pointer ownership, casts, deleter and array-interface defects) — its "cast" item (#4) is reinterpret_pointer_cast multiple-inheritance pointer adjustment, which still reproduces on 0.5.5 (probe_mi_reinterpret.cpp) -> KNOWN #993, not re-filed here.
+8) "const_cast" -> (rate-limited call retried) 0.
+9) issue #993 body checked in full (5,155 bytes, 5 items): #1 typed-null shared_ptr, #2 derived deleter, #3 get_deleter<const D>, #4 reinterpret_pointer_cast MI adjustment, #5 unique_ptr<T[], D> operator* — none covers the C++20 rvalue cast overload leaking into C++17, nor const_pointer_cast accepting an ill-formed const_cast.
+
+Conclusion:
+- probe_rvalue.cpp (C++20 rvalue cast overloads for all four *_pointer_cast accepted under -std=c++17 and actually move-from the source) -> NEW, no duplicate. Same family as #1233/#1330/#1329 (version-gate leaks).
+- probe_const_cast.cpp (const_pointer_cast<D>(shared_ptr<B>) accepted though const_cast<D*>(B*) is ill-formed, memory.hpp:820 forwards to static_pointer_cast) -> NEW, no duplicate.
+- probe_mi_reinterpret.cpp -> KNOWN #993 item 4, no new issue.

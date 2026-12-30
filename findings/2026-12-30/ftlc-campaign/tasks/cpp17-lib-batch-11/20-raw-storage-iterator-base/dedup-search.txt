@@ -1,0 +1,10 @@
+KEYWORDS (api.github.com/search/issues?q=repo:rysana-os/ftlc+..., run 2026-12-30):
+1) "raw_storage_iterator" -> total 0
+2) "raw_storage" -> 0 (rate-limited call retried later -> 0)
+3) "raw storage iterator" -> 0 (retried -> 0)
+4) "raw_storage iterator" -> 0
+5) "deprecated removed C++17 C++20" -> 2: #1218 (throw(T) removed in C++17 accepted), #1235 (C++11 is_literal_type missing) — neither about raw_storage_iterator
+6) "deprecated" -> 9: #1311, #1297, #1328, #1337, #1315, #1218, #1235, ... — no raw_storage_iterator
+7) "CTAD" -> 6 (#1330, #1351, #810, #1369, #1370, #1285) — unrelated
+
+Conclusion: no duplicate. Candidate NEW ("C++17: std::raw_storage_iterator and its base() missing from <memory>").

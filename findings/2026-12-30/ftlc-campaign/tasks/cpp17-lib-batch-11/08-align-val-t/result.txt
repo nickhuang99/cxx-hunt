@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='default_new_align=16 cpp_aligned_new=201606\nbefore=0 0\nA64 calls=1 addr_ok=1 x=7\ndel_calls=1\nA128[] calls=2 addr_ok=1\nplain_not_aligned=1\ndirect_ok=1 aligned=1\n' md5=3691f0390a9c
+clang cc=0 run=0 stdout='default_new_align=16 cpp_aligned_new=201606\nbefore=0 0\nA64 calls=1 addr_ok=1 x=7\ndel_calls=1\nA128[] calls=2 addr_ok=1\nplain_not_aligned=1\ndirect_ok=1 aligned=1\n' md5=3691f0390a9c
+ftlc  cc=0 run=0 stdout='default_new_align=16 cpp_aligned_new=201606\nbefore=0 0\nA64 calls=1 addr_ok=1 x=7\ndel_calls=1\nA128[] calls=2 addr_ok=1\nplain_not_aligned=1\ndirect_ok=1 aligned=1\n' md5=3691f0390a9c

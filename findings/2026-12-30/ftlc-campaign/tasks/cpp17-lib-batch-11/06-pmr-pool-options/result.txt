@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='default 0 0\nagg 4 256\ncopy 16 512\nroundtrip_ge=1\n' md5=10d6cb5327d2
+clang cc=0 run=0 stdout='default 0 0\nagg 4 256\ncopy 16 512\nroundtrip_ge=1\n' md5=10d6cb5327d2
+ftlc  cc=0 run=0 stdout='default 0 0\nagg 4 256\ncopy 16 512\nroundtrip_ge=1\n' md5=10d6cb5327d2

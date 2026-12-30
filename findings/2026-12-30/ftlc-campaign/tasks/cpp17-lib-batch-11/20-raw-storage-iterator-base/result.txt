@@ -1,0 +1,13 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='base_before=1\nbase_after=1 vals=5 6\n' md5=c5c846ec9ffb
+      warnings[0]: 20-raw-storage-iterator-base/case.cpp:7:8: warning: 'template<class _OutputIterator, class _Tp> class std::raw_storage_iterator' is deprecated [-Wdeprecated-declarations]
+clang cc=0 run=0 stdout='base_before=1\nbase_after=1 vals=5 6\n' md5=c5c846ec9ffb
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-raw-storage-iterator-base/case.cpp:7:3: error: use of undeclared identifier 'raw_storage_iterator'
+
+## probe_raw_storage_min.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+      warnings[0]: 20-raw-storage-iterator-base/probe_raw_storage_min.cpp:4:8: warning: 'template<class _OutputIterator, class _Tp> class std::raw_storage_iterator' is deprecated [-Wdeprecated-declarations]
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-raw-storage-iterator-base/probe_raw_storage_min.cpp:4:3: error: use of undeclared identifier 'raw_storage_iterator'
