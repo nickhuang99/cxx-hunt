@@ -1,0 +1,21 @@
+batch=lib-059 slug=17-types-remove-extent std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=1181c1834012245d785120e3505ed169 md5_clang=1181c1834012245d785120e3505ed169 md5_ftlc=1181c1834012245d785120e3505ed169
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+111
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+111
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+111
+
+--- ftlc stderr (head) ---
+
+verdict=支持

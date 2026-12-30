@@ -1,0 +1,21 @@
+batch=lib-063 slug=04-container-multiset-end std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=7805a58bc9b1c7cec1c724a8869ccf57 md5_clang=7805a58bc9b1c7cec1c724a8869ccf57 md5_ftlc=7805a58bc9b1c7cec1c724a8869ccf57
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+3 3
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+3 3
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+3 3
+
+--- ftlc stderr (head) ---
+
+verdict=支持

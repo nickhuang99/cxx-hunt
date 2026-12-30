@@ -1,0 +1,21 @@
+batch=lib-056 slug=18-header-condition-variable std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=171a632d74974a00508f521e9a28f199 md5_clang=171a632d74974a00508f521e9a28f199 md5_ftlc=171a632d74974a00508f521e9a28f199
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+cv
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+cv
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+cv
+
+--- ftlc stderr (head) ---
+
+verdict=支持

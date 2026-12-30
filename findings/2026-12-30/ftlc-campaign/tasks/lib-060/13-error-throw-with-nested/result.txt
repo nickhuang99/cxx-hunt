@@ -1,0 +1,21 @@
+batch=lib-060 slug=13-error-throw-with-nested std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=7720d86e3e282ffd4420f58ef736f620 md5_clang=7720d86e3e282ffd4420f58ef736f620 md5_ftlc=7720d86e3e282ffd4420f58ef736f620
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+inner
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+inner
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+inner
+
+--- ftlc stderr (head) ---
+
+verdict=支持

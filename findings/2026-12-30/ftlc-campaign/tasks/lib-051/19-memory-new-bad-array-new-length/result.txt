@@ -1,0 +1,21 @@
+batch=lib-051 slug=19-memory-new-bad-array-new-length std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=6d1b5440d06ff5394c1d96e14ce2c3e1 md5_clang=6d1b5440d06ff5394c1d96e14ce2c3e1 md5_ftlc=6d1b5440d06ff5394c1d96e14ce2c3e1
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1 std::bad_array_new_length
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1 std::bad_array_new_length
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1 std::bad_array_new_length
+
+--- ftlc stderr (head) ---
+
+verdict=支持

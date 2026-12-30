@@ -1,0 +1,21 @@
+batch=lib-063 slug=07-container-multiset-emplace std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=d9ea5914a98311a469db00406c85e2dc md5_clang=d9ea5914a98311a469db00406c85e2dc md5_ftlc=d9ea5914a98311a469db00406c85e2dc
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+3 1 0
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+3 1 0
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+3 1 0
+
+--- ftlc stderr (head) ---
+
+verdict=支持

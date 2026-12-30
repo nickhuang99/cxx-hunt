@@ -1,0 +1,21 @@
+batch=lib-057 slug=11-iterator-move-iterator std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=bece262d90e8a2ce75a9f3a4e6d6a9e9 md5_clang=bece262d90e8a2ce75a9f3a4e6d6a9e9 md5_ftlc=bece262d90e8a2ce75a9f3a4e6d6a9e9
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+3 ac
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+3 ac
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+3 ac
+
+--- ftlc stderr (head) ---
+
+verdict=支持

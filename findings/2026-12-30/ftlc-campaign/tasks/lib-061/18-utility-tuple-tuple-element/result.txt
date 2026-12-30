@@ -1,0 +1,21 @@
+batch=lib-061 slug=18-utility-tuple-tuple-element std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=2acb1b797a4d06178b6f9673f12516cb md5_clang=2acb1b797a4d06178b6f9673f12516cb md5_ftlc=2acb1b797a4d06178b6f9673f12516cb
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1x
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1x
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1x
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,21 @@
+batch=lib-054 slug=18-algorithm-move std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=daa8075d6ac5ff8d0c6d4650adb4ef29 md5_clang=daa8075d6ac5ff8d0c6d4650adb4ef29 md5_ftlc=daa8075d6ac5ff8d0c6d4650adb4ef29
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+ab
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+ab
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+ab
+
+--- ftlc stderr (head) ---
+
+verdict=支持

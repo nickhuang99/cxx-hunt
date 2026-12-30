@@ -1,0 +1,21 @@
+batch=lib-054 slug=16-algorithm-copy std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=034d1ada7392cbdbceb03820d8ed6086 md5_clang=034d1ada7392cbdbceb03820d8ed6086 md5_ftlc=034d1ada7392cbdbceb03820d8ed6086
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+4 130
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+4 130
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+4 130
+
+--- ftlc stderr (head) ---
+
+verdict=支持

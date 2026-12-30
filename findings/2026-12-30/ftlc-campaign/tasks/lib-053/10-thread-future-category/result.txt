@@ -1,0 +1,21 @@
+batch=lib-053 slug=10-thread-future-category std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=bce5575a1e974f9376d288525a044a40 md5_clang=bce5575a1e974f9376d288525a044a40 md5_ftlc=bce5575a1e974f9376d288525a044a40
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+future 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+future 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+future 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

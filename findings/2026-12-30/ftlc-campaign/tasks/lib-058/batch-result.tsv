@@ -1,0 +1,20 @@
+lib-058/01-types-is-const	01-types-is-const	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/02-types-is-volatile	02-types-is-volatile	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/03-types-is-empty	03-types-is-empty	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/04-types-is-polymorphic	04-types-is-polymorphic	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/05-types-is-abstract	05-types-is-abstract	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/06-types-is-trivial	06-types-is-trivial	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/07-types-is-trivially-copyable	07-types-is-trivially-copyable	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/08-types-is-standard-layout	08-types-is-standard-layout	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/09-types-is-literal-type	09-types-is-literal-type	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'is_literal_type'
+lib-058/10-types-is-pod	10-types-is-pod	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/11-types-is-signed	11-types-is-signed	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=2fe51daae840
+lib-058/12-types-is-unsigned	12-types-is-unsigned	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/13-types-integral-constant	13-types-integral-constant	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=d3e2d8aa417b
+lib-058/14-types-is-constructible	14-types-is-constructible	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=2fe51daae840
+lib-058/15-types-is-default-constructible	15-types-is-default-constructible	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/16-types-is-copy-constructible	16-types-is-copy-constructible	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=919d117956d3
+lib-058/17-types-is-move-constructible	17-types-is-move-constructible	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=1181c1834012
+lib-058/18-types-is-assignable	18-types-is-assignable	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=2fe51daae840
+lib-058/19-types-is-copy-assignable	19-types-is-copy-assignable	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=31d30eea8d09
+lib-058/20-types-is-move-assignable	20-types-is-move-assignable	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=166d77ac1b46

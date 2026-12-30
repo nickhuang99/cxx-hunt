@@ -1,0 +1,31 @@
+batch=lib-052 slug=03-filesystem std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=1 clang_cc=1
+gcc_run=None clang_run=None ftlc_run=0
+md5_gcc=None md5_clang=None md5_ftlc=3b5d5c3712955042212316173ccf37be
+same_out(gcc==clang)=False same_out(all)=False
+--- gcc stderr ---
+--- gcc stderr (head) ---
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp: In function 'int main()':
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp:5:8: error: 'std::filesystem' has not been declared; did you mean 'std::system'?
+    5 |   std::filesystem::path p("/a/b");
+      |        ^~~~~~~~~~
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp:6:16: error: 'p' was not declared in this scope
+    6 |   std::cout << p.filename().string() << "\n";
+      |                ^
+
+--- clang stderr ---
+--- clang stderr (head) ---
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp:5:8: error: no member named 'filesystem' in namespace 'std'
+    5 |   std::filesystem::path p("/a/b");
+      |   ~~~~~^
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp:6:16: error: use of undeclared identifier 'p'
+    6 |   std::cout << p.filename().string() << "\n";
+      |                ^
+2 errors generated.
+
+--- ftlc stdout ---
+b
+
+--- ftlc stderr (head) ---
+
+verdict=DIFF

@@ -1,0 +1,21 @@
+batch=lib-062 slug=16-utility-functional-reference-wrapper std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=b4f0f7e9720d872c1041eaf9d173c92b md5_clang=b4f0f7e9720d872c1041eaf9d173c92b md5_ftlc=b4f0f7e9720d872c1041eaf9d173c92b
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+11 11 3
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+11 11 3
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+11 11 3
+
+--- ftlc stderr (head) ---
+
+verdict=支持

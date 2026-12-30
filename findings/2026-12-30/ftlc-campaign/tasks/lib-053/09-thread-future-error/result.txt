@@ -1,0 +1,21 @@
+batch=lib-053 slug=09-thread-future-error std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=419f42819f7681fcaeb6176c20fb9808 md5_clang=419f42819f7681fcaeb6176c20fb9808 md5_ftlc=419f42819f7681fcaeb6176c20fb9808
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+Broken promise
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+Broken promise
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+Broken promise
+
+--- ftlc stderr (head) ---
+
+verdict=支持

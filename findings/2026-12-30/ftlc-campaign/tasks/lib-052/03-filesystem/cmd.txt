@@ -1,0 +1,6 @@
+# three-way compile+run for lib-052 / 03-filesystem  (sandbox: /tmp/ftlc-worker-TQhs49/w/lib-052/03-filesystem)
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 -pthread /home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp -o /tmp/ftlc-worker-TQhs49/w/lib-052/03-filesystem/out_f
+/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 -pthread /home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp -o /tmp/ftlc-worker-TQhs49/w/lib-052/03-filesystem/out_g
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 -pthread /home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-052/03-filesystem/case.cpp -o /tmp/ftlc-worker-TQhs49/w/lib-052/03-filesystem/out_c -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+
+# run each produced binary; compare stdout md5

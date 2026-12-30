@@ -1,0 +1,20 @@
+lib-051/01-identifier-with-special-meaning-final	01-identifier-with-special-meaning-final	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=30cf3d7d133b
+lib-051/02-identifier-with-special-meaning-override	02-identifier-with-special-meaning-override	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=26ab0db90d72
+lib-051/03-algorithm-iota	03-algorithm-iota	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=790886b34712
+lib-051/04-memory-uninitialized-copy-n	04-memory-uninitialized-copy-n	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=b046aa8a6b3f
+lib-051/05-memory-allocator-traits	05-memory-allocator-traits	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=50a2fabfdd27
+lib-051/06-memory-allocator-arg	06-memory-allocator-arg	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=066e61f40cd5
+lib-051/07-memory-gc-declare-reachable	07-memory-gc-declare-reachable	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'declare_reachable'
+lib-051/08-memory-gc-undeclare-reachable	08-memory-gc-undeclare-reachable	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'declare_reachable'
+lib-051/09-memory-gc-declare-no-pointers	09-memory-gc-declare-no-pointers	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'declare_no_pointers'
+lib-051/10-memory-gc-undeclare-no-pointers	10-memory-gc-undeclare-no-pointers	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'declare_no_pointers'
+lib-051/11-memory-gc-pointer-safety	11-memory-gc-pointer-safety	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'pointer_safety'
+lib-051/12-memory-gc-get-pointer-safety	12-memory-gc-get-pointer-safety	-	0	0	1	false	DIFF	gcc_cc=0 clang_cc=0 ftlc_cc=1 error: use of undeclared identifier 'pointer_safety'
+lib-051/13-memory-shared-ptr	13-memory-shared-ptr	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=efa9787cec8f
+lib-051/14-memory-weak-ptr	14-memory-weak-ptr	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=4439a7a296ee
+lib-051/15-memory-enable-shared-from-this	15-memory-enable-shared-from-this	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=19bd110323cc
+lib-051/16-memory-bad-weak-ptr	16-memory-bad-weak-ptr	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=674441960ca1
+lib-051/17-memory-default-delete	17-memory-default-delete	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=1dcca2335527
+lib-051/18-memory-new-get-new-handler	18-memory-new-get-new-handler	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=b026324c6904
+lib-051/19-memory-new-bad-array-new-length	19-memory-new-bad-array-new-length	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=6d1b5440d06f
+lib-051/20-memory-addressof	20-memory-addressof	-	0	0	0	true	支持	三方 cc=0 run=0 同输出 md5=3e49d46d6c57

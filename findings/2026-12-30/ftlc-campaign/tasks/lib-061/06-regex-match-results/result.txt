@@ -1,0 +1,21 @@
+batch=lib-061 slug=06-regex-match-results std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=1 clang_run=1 ftlc_run=1
+md5_gcc=71399978aab560e8eeb3b4078791405d md5_clang=71399978aab560e8eeb3b4078791405d md5_ftlc=71399978aab560e8eeb3b4078791405d
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+3 abc
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+3 abc
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+3 abc
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,1 @@
+atomic/ATOMIC FLAG INIT

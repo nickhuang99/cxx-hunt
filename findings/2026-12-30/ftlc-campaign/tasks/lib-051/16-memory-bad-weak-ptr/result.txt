@@ -1,0 +1,21 @@
+batch=lib-051 slug=16-memory-bad-weak-ptr std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=674441960ca1ba2de08ad4e50c9fde98 md5_clang=674441960ca1ba2de08ad4e50c9fde98 md5_ftlc=674441960ca1ba2de08ad4e50c9fde98
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+null
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+null
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+null
+
+--- ftlc stderr (head) ---
+
+verdict=支持

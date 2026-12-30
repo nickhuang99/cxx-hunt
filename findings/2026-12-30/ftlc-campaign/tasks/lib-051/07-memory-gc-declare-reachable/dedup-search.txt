@@ -1,0 +1,5 @@
+# dedup-search — 07-memory-gc-declare-reachable  (own GitHub search NOT re-run this round; prior campaign record reused)
+# prior record (same defect): findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2670-gc-support/{issue-draft.md,dedup.txt}
+#   "Garbage Collection and Reachability-Based Leak Detection (library support)" N2670 -> ftlc cc=1, gcc/clang cc=0 run=0
+#   dedup: 5 keywords 0 hits (per cpp11-batch-05/n2670-gc-support/dedup.txt)
+# conclusion: known N2670 (already drafted in cpp11-batch-05) — NOT a new candidate; no new issue-draft needed beyond the pointer.

@@ -1,0 +1,21 @@
+batch=lib-054 slug=12-regex std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=d435995db532fa3eead7cfcb4e817d67 md5_clang=d435995db532fa3eead7cfcb4e817d67 md5_ftlc=d435995db532fa3eead7cfcb4e817d67
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1 123
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1 123
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1 123
+
+--- ftlc stderr (head) ---
+
+verdict=支持

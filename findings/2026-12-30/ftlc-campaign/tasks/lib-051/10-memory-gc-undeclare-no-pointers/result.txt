@@ -1,0 +1,28 @@
+batch=lib-051 slug=10-memory-gc-undeclare-no-pointers std=-std=c++11 opt=-O0
+ftlc_cc=1 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=None
+md5_gcc=c30f7472766d25af1dc80b3ffc9a58c7 md5_clang=c30f7472766d25af1dc80b3ffc9a58c7 md5_ftlc=None
+same_out(gcc==clang)=True same_out(all)=False
+--- gcc stdout ---
+8
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+8
+
+--- clang stderr (head) ---
+
+--- ftlc stderr ---
+--- ftlc stderr (head) ---
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-051/10-memory-gc-undeclare-no-pointers/case.cpp:5:3: error: use of undeclared identifier 'declare_no_pointers'
+  5 │   std::declare_no_pointers(buf, sizeof(buf));
+    │   ^^^
+
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-051/10-memory-gc-undeclare-no-pointers/case.cpp:6:3: error: use of undeclared identifier 'undeclare_no_pointers'
+  6 │   std::undeclare_no_pointers(buf, sizeof(buf));
+    │   ^^^
+
+2 errors
+
+verdict=DIFF

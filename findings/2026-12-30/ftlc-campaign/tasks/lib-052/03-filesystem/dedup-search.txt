@@ -1,0 +1,7 @@
+# dedup search — 03-filesystem  (GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>, per_page=15)
+Q `filesystem` -> total 29; top: #1364 (filesystem_error copy ctor not noexcept), #817 (last_write_time EOVERFLOW), #1136 (char8_t path), #1078, #1053, #507, #336, #540, #506, #66 (-Winclude ignores unused C++17/20/23 headers incl <filesystem>), #1408, #839, #913, #1191, #242 — none about <filesystem> accepted under -std=c++11
+Q `"filesystem" C++11` -> total 3: #66 (-Winclude warning only), #336 (x64-windows absolute path), #242 (directory_iterator ranges, closed) — none match
+Q `"<filesystem>" in:title` -> total 16: same set (all functional/behavior bugs), none about the -std=c++11 version gate
+Q `"std::filesystem" -std=c++11` -> total 2: #336, #242 — none match
+related family: #1371/#1373 (version-gate leaks for other C++17/20/23 features) — different entities
+conclusion: NEW candidate — <filesystem>/std::filesystem visible under -std=c++11 (0 hits on this face)

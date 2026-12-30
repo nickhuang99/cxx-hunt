@@ -1,0 +1,21 @@
+batch=lib-053 slug=14-atomic-atomic-var-init std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=4692d489b0638e49682df4f46dacd3c3 md5_clang=4692d489b0638e49682df4f46dacd3c3 md5_ftlc=4692d489b0638e49682df4f46dacd3c3
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+345
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+345
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+345
+
+--- ftlc stderr (head) ---
+
+verdict=支持

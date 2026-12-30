@@ -1,0 +1,21 @@
+batch=lib-052 slug=07-thread-sleep-until std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=678e5e019a79526d0fcca5e29f6e5f78 md5_clang=678e5e019a79526d0fcca5e29f6e5f78 md5_ftlc=678e5e019a79526d0fcca5e29f6e5f78
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+done
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+done
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+done
+
+--- ftlc stderr (head) ---
+
+verdict=支持

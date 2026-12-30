@@ -1,0 +1,21 @@
+batch=lib-052 slug=12-thread-lock std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=6695bfad5b17c19efd236a560f93f620 md5_clang=6695bfad5b17c19efd236a560f93f620 md5_ftlc=6695bfad5b17c19efd236a560f93f620
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+locked
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+locked
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+locked
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,21 @@
+batch=lib-061 slug=09-regex-regex-replace std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=334e59bf2b3ca0675236e39edc56a7e3 md5_clang=334e59bf2b3ca0675236e39edc56a7e3 md5_ftlc=334e59bf2b3ca0675236e39edc56a7e3
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+[cat] [dog]
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+[cat] [dog]
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+[cat] [dog]
+
+--- ftlc stderr (head) ---
+
+verdict=支持

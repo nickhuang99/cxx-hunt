@@ -1,0 +1,21 @@
+batch=lib-053 slug=12-atomic-atomic-flag std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=f6dedea061d8a1be7485765716fef2d9 md5_clang=f6dedea061d8a1be7485765716fef2d9 md5_ftlc=f6dedea061d8a1be7485765716fef2d9
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+future_errc
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+future_errc
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+future_errc
+
+--- ftlc stderr (head) ---
+
+verdict=支持

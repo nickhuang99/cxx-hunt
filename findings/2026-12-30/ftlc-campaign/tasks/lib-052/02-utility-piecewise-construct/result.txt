@@ -1,0 +1,21 @@
+batch=lib-052 slug=02-utility-piecewise-construct std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=b8f7a65e9910317ae20becfe9fff0c85 md5_clang=b8f7a65e9910317ae20becfe9fff0c85 md5_ftlc=b8f7a65e9910317ae20becfe9fff0c85
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+7 1 2.5
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+7 1 2.5
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+7 1 2.5
+
+--- ftlc stderr (head) ---
+
+verdict=支持

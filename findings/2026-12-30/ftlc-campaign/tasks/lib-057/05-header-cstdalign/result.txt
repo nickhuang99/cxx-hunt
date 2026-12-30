@@ -1,0 +1,21 @@
+batch=lib-057 slug=05-header-cstdalign std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=6fe989de299223dd1e53866bad6504fa md5_clang=6fe989de299223dd1e53866bad6504fa md5_ftlc=6fe989de299223dd1e53866bad6504fa
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+8 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+8 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+8 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

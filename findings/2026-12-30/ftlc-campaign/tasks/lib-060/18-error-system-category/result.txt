@@ -1,0 +1,21 @@
+batch=lib-060 slug=18-error-system-category std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=ca2b5716c136493d670c362a7a2b3c2c md5_clang=ca2b5716c136493d670c362a7a2b3c2c md5_ftlc=ca2b5716c136493d670c362a7a2b3c2c
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1 1 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1 1 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1 1 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,21 @@
+batch=lib-056 slug=05-header-tuple std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=b9f7c9eb4e6deb2616eb2c7202d662c0 md5_clang=b9f7c9eb4e6deb2616eb2c7202d662c0 md5_ftlc=b9f7c9eb4e6deb2616eb2c7202d662c0
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1ab2.5 3
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1ab2.5 3
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1ab2.5 3
+
+--- ftlc stderr (head) ---
+
+verdict=支持

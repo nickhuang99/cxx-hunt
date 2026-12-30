@@ -1,0 +1,21 @@
+batch=lib-054 slug=07-atomic-atomic-fetch-or std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=5ed36cc98309043317f95a15467f696c md5_clang=5ed36cc98309043317f95a15467f696c md5_ftlc=5ed36cc98309043317f95a15467f696c
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+12 15
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+12 15
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+12 15
+
+--- ftlc stderr (head) ---
+
+verdict=支持

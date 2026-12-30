@@ -1,0 +1,1 @@
+memory/enable shared from this

@@ -1,0 +1,21 @@
+batch=lib-055 slug=20-header-initializer-list std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=ff967f0745732b7fff718721c9c629d4 md5_clang=ff967f0745732b7fff718721c9c629d4 md5_ftlc=ff967f0745732b7fff718721c9c629d4
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+6 3
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+6 3
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+6 3
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,21 @@
+batch=lib-062 slug=04-utility-pair-tuple-size std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=166d77ac1b46a1ec38aa35ab7e628ab5 md5_clang=166d77ac1b46a1ec38aa35ab7e628ab5 md5_ftlc=166d77ac1b46a1ec38aa35ab7e628ab5
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+11
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+11
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+11
+
+--- ftlc stderr (head) ---
+
+verdict=支持

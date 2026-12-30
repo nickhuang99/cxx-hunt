@@ -1,0 +1,21 @@
+batch=lib-060 slug=20-error-errc std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=4439a7a296ee24e78e402d0cd534fa27 md5_clang=4439a7a296ee24e78e402d0cd534fa27 md5_ftlc=4439a7a296ee24e78e402d0cd534fa27
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

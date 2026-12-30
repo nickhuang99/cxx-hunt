@@ -1,0 +1,21 @@
+batch=lib-055 slug=18-locale-codecvt-mode std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=1 clang_run=1 ftlc_run=1
+md5_gcc=b75cbbdbf7998c3ad56add7f3d19a0da md5_clang=b75cbbdbf7998c3ad56add7f3d19a0da md5_ftlc=b75cbbdbf7998c3ad56add7f3d19a0da
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1 4
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1 4
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1 4
+
+--- ftlc stderr (head) ---
+
+verdict=支持

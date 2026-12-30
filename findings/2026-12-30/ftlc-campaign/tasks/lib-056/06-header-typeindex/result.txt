@@ -1,0 +1,21 @@
+batch=lib-056 slug=06-header-typeindex std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=2737b49252e2a4c0fe4c342e92b13285 md5_clang=2737b49252e2a4c0fe4c342e92b13285 md5_ftlc=2737b49252e2a4c0fe4c342e92b13285
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+12
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+12
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+12
+
+--- ftlc stderr (head) ---
+
+verdict=支持

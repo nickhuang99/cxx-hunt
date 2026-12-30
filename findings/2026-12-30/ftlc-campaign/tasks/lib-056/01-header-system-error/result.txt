@@ -1,0 +1,21 @@
+batch=lib-056 slug=01-header-system-error std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=1baecc758797af3a5db79c56f81b16be md5_clang=1baecc758797af3a5db79c56f81b16be md5_ftlc=1baecc758797af3a5db79c56f81b16be
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+22 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+22 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+22 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

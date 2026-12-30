@@ -1,0 +1,21 @@
+batch=lib-051 slug=01-identifier-with-special-meaning-final std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=30cf3d7d133b08543cb6c8933c29dfd7 md5_clang=30cf3d7d133b08543cb6c8933c29dfd7 md5_ftlc=30cf3d7d133b08543cb6c8933c29dfd7
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+B
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+B
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+B
+
+--- ftlc stderr (head) ---
+
+verdict=支持

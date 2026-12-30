@@ -1,0 +1,21 @@
+batch=lib-056 slug=20-header-mutex std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=3a5241673d671a7a92455174f046f397 md5_clang=3a5241673d671a7a92455174f046f397 md5_ftlc=3a5241673d671a7a92455174f046f397
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+mutex
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+mutex
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+mutex
+
+--- ftlc stderr (head) ---
+
+verdict=支持

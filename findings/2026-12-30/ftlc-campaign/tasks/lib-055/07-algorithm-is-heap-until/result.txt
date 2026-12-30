@@ -1,0 +1,21 @@
+batch=lib-055 slug=07-algorithm-is-heap-until std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=449b4c882a80a39f02a9a3d03abc83de md5_clang=449b4c882a80a39f02a9a3d03abc83de md5_ftlc=449b4c882a80a39f02a9a3d03abc83de
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+3 10
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+3 10
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+3 10
+
+--- ftlc stderr (head) ---
+
+verdict=支持

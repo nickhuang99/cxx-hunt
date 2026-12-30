@@ -1,0 +1,26 @@
+batch=lib-056 slug=14-header-random std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=b026324c6904b2a9cb4b88d6d61c81d1 md5_clang=b026324c6904b2a9cb4b88d6d61c81d1 md5_ftlc=b026324c6904b2a9cb4b88d6d61c81d1
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+1
+
+--- ftlc stderr (head) ---
+/home/nick/workspace/01a2c69f-8bd5-7748-ae93-b9f15ae0e0e2/findings/2026-12-30/ftlc-campaign/tasks/lib-056/14-header-random/case.cpp:6:22: warning: unused variable 'b' [-Wunused-variable]
+  6 │   int a = dist(gen), b = dist(gen);
+    │                      ^
+
+1 warning
+
+verdict=支持

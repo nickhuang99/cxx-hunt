@@ -1,0 +1,21 @@
+batch=lib-061 slug=11-regex-regex-token-iterator std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=603702191eb572b961fa8f627fd314ed md5_clang=603702191eb572b961fa8f627fd314ed md5_ftlc=603702191eb572b961fa8f627fd314ed
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+xy
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+xy
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+xy
+
+--- ftlc stderr (head) ---
+
+verdict=支持

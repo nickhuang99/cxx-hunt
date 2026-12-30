@@ -1,0 +1,4 @@
+# dedup-search — 09-types-is-literal-type  (own GitHub search NOT re-run this round; prior campaign record reused)
+# prior record (same defect): findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-01/n2255-type-traits/issue-draft.md
+#   std::is_literal_type<int> (N2255 C++11 type trait) -> gcc/clang cc=0 run=0, ftlc cc=1 use of undeclared identifier 'is_literal_type'
+# conclusion: known N2255 draft (cpp11-batch-01) — NOT a new candidate.

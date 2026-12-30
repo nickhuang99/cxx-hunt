@@ -1,0 +1,21 @@
+batch=lib-057 slug=20-types-is-member-function-pointer std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=31d30eea8d0968d6458e0ad0027c9f80 md5_clang=31d30eea8d0968d6458e0ad0027c9f80 md5_ftlc=31d30eea8d0968d6458e0ad0027c9f80
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+10
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+10
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+10
+
+--- ftlc stderr (head) ---
+
+verdict=支持

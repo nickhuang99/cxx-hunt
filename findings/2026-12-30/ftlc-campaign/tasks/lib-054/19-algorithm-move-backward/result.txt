@@ -1,0 +1,21 @@
+batch=lib-054 slug=19-algorithm-move-backward std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=1 clang_run=1 ftlc_run=1
+md5_gcc=10520295bfb533945c64b8283eeb70c6 md5_clang=10520295bfb533945c64b8283eeb70c6 md5_ftlc=10520295bfb533945c64b8283eeb70c6
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+-1-112
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+-1-112
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+-1-112
+
+--- ftlc stderr (head) ---
+
+verdict=支持

@@ -1,0 +1,21 @@
+batch=lib-056 slug=16-header-cinttypes std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=f872e25c4c318b7347974101013c1f81 md5_clang=f872e25c4c318b7347974101013c1f81 md5_ftlc=f872e25c4c318b7347974101013c1f81
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+108 1
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+108 1
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+108 1
+
+--- ftlc stderr (head) ---
+
+verdict=支持

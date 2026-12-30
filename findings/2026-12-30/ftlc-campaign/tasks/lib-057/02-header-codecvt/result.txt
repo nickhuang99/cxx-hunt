@@ -1,0 +1,21 @@
+batch=lib-057 slug=02-header-codecvt std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=764efa883dda1e11db47671c4a3bbd9e md5_clang=764efa883dda1e11db47671c4a3bbd9e md5_ftlc=764efa883dda1e11db47671c4a3bbd9e
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+hi
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+hi
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+hi
+
+--- ftlc stderr (head) ---
+
+verdict=支持

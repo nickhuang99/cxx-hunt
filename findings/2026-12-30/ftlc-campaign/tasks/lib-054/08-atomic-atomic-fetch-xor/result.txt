@@ -1,0 +1,21 @@
+batch=lib-054 slug=08-atomic-atomic-fetch-xor std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=0 clang_run=0 ftlc_run=0
+md5_gcc=d539062fba0835e503168a06f56ee4b6 md5_clang=d539062fba0835e503168a06f56ee4b6 md5_ftlc=d539062fba0835e503168a06f56ee4b6
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+15 12
+
+--- gcc stderr (head) ---
+
+--- clang stdout ---
+15 12
+
+--- clang stderr (head) ---
+
+--- ftlc stdout ---
+15 12
+
+--- ftlc stderr (head) ---
+
+verdict=支持

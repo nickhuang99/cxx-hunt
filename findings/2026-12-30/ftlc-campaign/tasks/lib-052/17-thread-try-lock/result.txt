@@ -1,0 +1,27 @@
+batch=lib-052 slug=17-thread-try-lock std=-std=c++11 opt=-O0
+ftlc_cc=0 gcc_cc=0 clang_cc=0
+gcc_run=-6 clang_run=-6 ftlc_run=-6
+md5_gcc=d41d8cd98f00b204e9800998ecf8427e md5_clang=d41d8cd98f00b204e9800998ecf8427e md5_ftlc=d41d8cd98f00b204e9800998ecf8427e
+same_out(gcc==clang)=True same_out(all)=True
+--- gcc stdout ---
+
+--- gcc stderr (head) ---
+
+[run stderr] terminate called after throwing an instance of 'std::system_error'
+  what():  Resource deadlock avoided
+
+--- clang stdout ---
+
+--- clang stderr (head) ---
+
+[run stderr] terminate called after throwing an instance of 'std::system_error'
+  what():  Resource deadlock avoided
+
+--- ftlc stdout ---
+
+--- ftlc stderr (head) ---
+
+[run stderr] terminate called after throwing an instance of 'std::system_error'
+  what():  Resource deadlock avoided
+
+verdict=支持
