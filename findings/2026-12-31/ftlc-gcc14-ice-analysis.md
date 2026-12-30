@@ -136,3 +136,19 @@ Searched rysana-os/ftlc issues for GCC 14 stage0 ICE / sema_library / internal c
 ubuntu-24.04 的 g++-14 是 **14.2**（noble/universe 包 14-20240412-0ubuntu1，即 GCC 14.2.0）。
 对上表：**14.2 对 min 形态报 error（不是 ICE）**；对 unity.cpp 这个形态我们本机没法直接跑 14.2（noble 包要求 GLIBC 2.36，HP 与 sager 均为 GLIBC 2.35，实测跑不起来），但按 14.2 行为 = 拒绝，**官方 fallback 在 ubuntu-24.04 的 g++-14 上不成立**（要么 error 拒绝，要么在 14.3/14.4 上 ICE）；官方 release 靠的是 seed 缓存（`if ! test -x seed/ftlc ...` 分支）才编得出来。
 → docs/build.md 应写 **GCC 16+**；release.yml 的 fallback 也应改 g++-16 或注明。
+
+## 追加三（2026-12-31 04:4x–04:5x）：Clang 最低可用版本实测（18 与 19）
+
+| clang | 6 行 min.cpp（`[&](this auto& self){ return m; }` 数据成员） | 成员函数形态 n2.cpp | `sema_library.cpp -c` | 全流程 stage0→stage2 |
+|---|---|---|---|---|
+| 17.0.6 | error `expected parameter declarator`（不认 deducing-this） | 同左 | 先被 sanity.h 拦；强行 `-D__clang_major__=18` 后 ast.h:101 报错 | — |
+| 18.1.0 / 18.1.8 | error `no matching function`（**不崩**，但同日另一处编不过：见下） | **rc=0** | rc=0 | **失败**：`src/front/parse_decls.cpp:2149: alias template 'Pair' requires template arguments; argument deduction only allowed for class templates`（alias-template CTAD 是 C++23，clang 支持要 19；godbolt 复现 18.1.8 同错，19.1.7 起 OK） |
+| 19.1.7（apt.llvm.org jammy，14 头） | error `no matching function`（不崩） | rc=0 | rc=0 | **成功**：`unity.cpp` 53.7s → stage0 58,185,392B → `bootstrap-ftlc.sh --seed stage0_clang19 --check` → **stage2 sha `7a42053f…09efe13` == 官方，check=OK cmp identical，120s** |
+| 20.1.8 | error（不崩） | rc=0 | rc=0 | — |
+| 21.1.8 / 22.1.8 / 23.1.7 | error（不崩） | rc=0 | rc=0 | 22.1.8 全流程 → 官方 sha（之前实测 165s） |
+
+- Godbolt 逐版本（min.cpp，-fsyntax-only，均「不崩、报 no matching function」）：clang 18.1.0/18.1.8/19.1.0/19.1.7/20.1.8/22.1.8/23.1.8；17.0.6 才 `expected parameter declarator`。
+- **最低可用 Clang = 19.1.x**（19.1.7 实测）；**clang 18.1.x 编不了 0.5.8 的 unity.cpp**（alias template CTAD 不支持），所以 `sanity.h:13` 的「Clang 18+」也不准 → 实际 Clang 19+；GCC 则 16+。
+- 需要 libstdc++ 头（GCC 的 C++ 标准库头；实测 HP 用 libstdc++-16 头给 clang 22.1.8、sager 用 libstdc++-14 头给 clang 19.1.7，均可）；不需要 libc++。
+
+→ 给 #1757 的 comment：clang 实测 17 拒（不认 deducing-this）/18 语法过但 alias-template CTAD 编不过 unity.cpp/19.1.7 OK 得官方 stage2 sha/20–23 OK；所以 docs 的「Clang 18+」实际是 19+；另 Ubuntu 22.04 默认 gcc 11 被 sanity.h #error 拦。
