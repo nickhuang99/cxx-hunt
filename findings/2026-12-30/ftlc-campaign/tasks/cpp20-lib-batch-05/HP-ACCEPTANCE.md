@@ -1,6 +1,6 @@
 # HP 验收 · cpp20-lib-batch-05（task 01a2c5a4-c7be-7d32-84fc-e35a677ac255，C++20 <format> 20 成员）
 
-- 20 成员：12 支持 + 7 DIFF + 1 拒绝（17-enable_nonlocking_formatter_optimization 为 C++26，三方一致拒）
+- 20 成员：12 支持 + 7 DIFF + 1 拒绝（17-enable_nonlocking_formatter_optimization 是 C++23 实体（[format.formatter.locking]），-std=c++20 下三方一致拒（cc=1/1/1））
 - HP 亲测 7 个 DIFF 探针（-std=c++20 -O0，ftlc / gcc 16.2.0 / clang 23.1.7+gcc16头）全部确认：
   - 01-formatter n01disabled：ftlc dc=1 cc=1 mc=1 ca=1 ma=1 vs gcc dc=0…ma=0 → **#1380**（godbolt Mhnd48sf1）
   - 05-basic_format_context n05locale：ftlc=1 gcc=0 clang=0 → **#1381**（locale() 缺失 + copy ctor 未 delete，MrvG33da1）
