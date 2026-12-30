@@ -1,0 +1,21 @@
+feature	page	cxx std
+iostream_category	io/iostream category	C++11
+io_errc	io/io errc	C++11
+basic_filebuf::operator=	io/basic filebuf/operator=	C++11
+basic_filebuf::swap	io/basic filebuf/swap	C++11
+swap(std::basic_filebuf)	io/basic filebuf/swap2	C++11
+operator=	io/basic filebuf/operator=	C++11
+swap	io/basic filebuf/swap	C++11
+std::swap(std::basic_filebuf)	io/basic filebuf/swap2	C++11
+operator=	io/basic streambuf/operator=	C++11
+swap	io/basic streambuf/swap	C++11
+printffprintfsprintfsnprintf	io/c/fprintf	C++11
+fixedscientifichexfloatdefaultfloat	io/manip/fixed	C++11
+get_money	io/manip/get money	C++11
+get_time	io/manip/get time	C++11
+put_money	io/manip/put money	C++11
+put_time	io/manip/put time	C++11
+basic_ostream::operator=	io/basic ostream/operator=	C++11
+basic_ostream::swap	io/basic ostream/swap	C++11
+operator=	io/basic ostream/operator=	C++11
+swap	io/basic ostream/swap	C++11

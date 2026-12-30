@@ -1,0 +1,21 @@
+feature	page	cxx std
+NAN	numeric/math/NAN	C++11
+math_errhandlingMATH_ERRNOMATH_ERREXCEPT	numeric/math/math errhandling	C++11
+FP_NORMALFP_SUBNORMALFP_ZEROFP_INFINITEFP_NAN	numeric/math/FP categories	C++11
+abs(float)fabsfabsffabsl	numeric/math/fabs	C++11
+fmodfmodffmodl	numeric/math/fmod	C++11
+remainderremainderfremainderl	numeric/math/remainder	C++11
+remquoremquofremquol	numeric/math/remquo	C++11
+fmafmaffmal	numeric/math/fma	C++11
+fmaxfmaxffmaxl	numeric/math/fmax	C++11
+fminfminffminl	numeric/math/fmin	C++11
+fdimfdimffdiml	numeric/math/fdim	C++11
+nannanfnanl	numeric/math/nan	C++11
+expexpfexpl	numeric/math/exp	C++11
+exp2exp2fexp2l	numeric/math/exp2	C++11
+expm1expm1fexpm1l	numeric/math/expm1	C++11
+loglogflogl	numeric/math/log	C++11
+log10log10flog10l	numeric/math/log10	C++11
+log2log2flog2l	numeric/math/log2	C++11
+log1plog1pflog1pl	numeric/math/log1p	C++11
+powpowfpowl	numeric/math/pow	C++11

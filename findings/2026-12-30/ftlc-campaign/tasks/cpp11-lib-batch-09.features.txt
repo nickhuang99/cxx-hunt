@@ -1,0 +1,21 @@
+feature	page	cxx std
+array	container/array	C++11
+forward_list	container/forward list	C++11
+unordered_set	container/unordered set	C++11
+unordered_multiset	container/unordered multiset	C++11
+unordered_map	container/unordered map	C++11
+unordered_multimap	container/unordered multimap	C++11
+std::tuple_element	container/array/tuple element	C++11
+std::tuple_size	container/array/tuple size	C++11
+set::beginset::cbegin	container/set/begin	C++11
+set::endset::cend	container/set/end	C++11
+set::rbeginset::crbegin	container/set/rbegin	C++11
+set::rendset::crend	container/set/rend	C++11
+set::emplace	container/set/emplace	C++11
+set::emplace_hint	container/set/emplace hint	C++11
+begincbegin	container/set/begin	C++11
+endcend	container/set/end	C++11
+rbegincrbegin	container/set/rbegin	C++11
+rendcrend	container/set/rend	C++11
+emplace	container/set/emplace	C++11
+emplace_hint	container/set/emplace hint	C++11

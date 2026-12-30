@@ -1,0 +1,21 @@
+feature	page	cxx std
+Fixed width integer types	types/integer	C++11
+max_align_t	types/max align t	C++11
+nullptr_t	types/nullptr t	C++11
+type_index	types/type index	C++11
+is_void	types/is void	C++11
+is_null_pointer	types/is null pointer	C++11
+is_array	types/is array	C++11
+is_pointer	types/is pointer	C++11
+is_enum	types/is enum	C++11
+is_union	types/is union	C++11
+is_class	types/is class	C++11
+is_function	types/is function	C++11
+is_reference	types/is reference	C++11
+is_object	types/is object	C++11
+is_scalar	types/is scalar	C++11
+is_compound	types/is compound	C++11
+is_integral	types/is integral	C++11
+is_floating_point	types/is floating point	C++11
+is_fundamental	types/is fundamental	C++11
+is_arithmetic	types/is arithmetic	C++11

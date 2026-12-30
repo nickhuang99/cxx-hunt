@@ -1,0 +1,21 @@
+feature	page	cxx std
+normal_distribution	numeric/random/normal distribution	C++11
+lognormal_distribution	numeric/random/lognormal distribution	C++11
+chi_squared_distribution	numeric/random/chi squared distribution	C++11
+cauchy_distribution	numeric/random/cauchy distribution	C++11
+fisher_f_distribution	numeric/random/fisher f distribution	C++11
+student_t_distribution	numeric/random/student t distribution	C++11
+discrete_distribution	numeric/random/discrete distribution	C++11
+piecewise_constant_distribution	numeric/random/piecewise constant distribution	C++11
+piecewise_linear_distribution	numeric/random/piecewise linear distribution	C++11
+std::begin(std::valarray)	numeric/valarray/begin2	C++11
+std::end(std::valarray)	numeric/valarray/end2	C++11
+operatoroperator>>	numeric/random/uniform int distribution/operator ltltgtgt	C++11
+ceilceilfceill	numeric/math/ceil	C++11
+roundroundfroundllroundlroundflroundlllroundllroundfllroundl	numeric/math/round	C++11
+floorfloorffloorl	numeric/math/floor	C++11
+abs(int)labsllabs	numeric/math/abs	C++11
+operator==operator!=	numeric/random/poisson distribution/operator cmp	C++11
+operator()	numeric/random/uniform int distribution/operator()	C++11
+HUGE_VALFHUGE_VALHUGE_VALL	numeric/math/HUGE VAL	C++11
+INFINITY	numeric/math/INFINITY	C++11

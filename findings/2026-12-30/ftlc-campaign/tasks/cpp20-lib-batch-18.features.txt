@@ -1,0 +1,21 @@
+feature	page	cxx std
+zoned_time	chrono/zoned time	C++20
+time_zone_link	chrono/time zone link	C++20
+leap_second	chrono/leap second	C++20
+leap_second_info	chrono/utc clock/leap second info	C++20
+get_leap_second_info	chrono/utc clock/get leap second info	C++20
+parse	chrono/parse	C++20
+from_stream(std::chrono::sys_time)	chrono/system clock/from stream	C++20
+from_stream(std::chrono::utc_time)	chrono/utc clock/from stream	C++20
+from_stream(std::chrono::tai_time)	chrono/tai clock/from stream	C++20
+from_stream(std::chrono::gps_time)	chrono/gps clock/from stream	C++20
+from_stream(std::chrono::file_time)	chrono/file clock/from stream	C++20
+from_stream(std::chrono::local_time)	chrono/local t/from stream	C++20
+from_stream	chrono/year/from stream	C++20
+from_stream	chrono/month/from stream	C++20
+from_stream	chrono/day/from stream	C++20
+from_stream	chrono/weekday/from stream	C++20
+from_stream	chrono/month day/from stream	C++20
+from_stream	chrono/year month/from stream	C++20
+from_stream	chrono/year month day/from stream	C++20
+operator==operator	chrono/day/operator cmp	C++20

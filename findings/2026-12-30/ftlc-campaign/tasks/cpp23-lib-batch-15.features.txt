@@ -1,0 +1,21 @@
+feature	page	cxx std
+sentinel	ranges/slide view/sentinel	C++23
+reverse_viewviews::reverse	ranges/reverse view	C++23
+stride	ranges/stride view/stride	C++23
+iterator	ranges/stride view/iterator	C++23
+values_viewviews::values	ranges/values view	C++23
+iterator	ranges/enumerate view/iterator	C++23
+sentinel	ranges/enumerate view/sentinel	C++23
+owning_view	ranges/owning view	C++23
+operator==operatoroperator>operatoroperator>=operator	ranges/adjacent view/iterator/operator cmp	C++23
+operator+operator-	ranges/adjacent view/iterator/operator arith2	C++23
+iter_move	ranges/adjacent view/iterator/iter move	C++23
+iter_swap	ranges/adjacent view/iterator/iter swap	C++23
+operator==	ranges/adjacent view/sentinel/operator cmp	C++23
+operator-	ranges/adjacent view/sentinel/operator-	C++23
+operator[]	ranges/adjacent view/iterator/operator at	C++23
+operator==operatoroperator>operatoroperator>=operator	ranges/adjacent transform view/iterator/operator cmp	C++23
+operator+operator-	ranges/adjacent transform view/iterator/operator arith2	C++23
+operator==	ranges/adjacent transform view/sentinel/operator cmp	C++23
+operator-	ranges/adjacent transform view/sentinel/operator-	C++23
+operator*	ranges/adjacent transform view/iterator/operator*	C++23
