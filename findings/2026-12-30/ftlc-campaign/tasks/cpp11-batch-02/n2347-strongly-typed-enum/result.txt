@@ -3,3 +3,20 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'
 clang_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'
 ftlc_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_compare_int.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_compare_int.cpp:2
+   gcc_err: e
+   clang_err: e
+ext_implicit_int.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   gcc_err: e
+   clang_err: e
+ext_opaque_no_base.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: e
+   clang_err: e
+ext_switch_unscoped.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:run=0,md5=d41d8cd9,out= ftlc:run=0,md5=d41d8cd9,out=
+repro_opaque_enum.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: r
+   clang_err: r

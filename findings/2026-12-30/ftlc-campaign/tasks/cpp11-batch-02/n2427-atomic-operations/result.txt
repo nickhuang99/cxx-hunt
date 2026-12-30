@@ -3,3 +3,18 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'
 clang_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'
 ftlc_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_atomic_assign.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=5,md5=d41d8cd9,out= clang:run=5,md5=d41d8cd9,out= ftlc:run=5,md5=d41d8cd9,out=
+ext_atomic_copy.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_atomic_copy.cpp:2:5
+   gcc_err: ext
+   clang_err: ext
+ext_atomic_flag_init.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:run=0,md5=d41d8cd9,out= ftlc:run=0,md5=d41d8cd9,out=
+ext_atomic_nontrivial.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: atomic:215:21: error: static assertion failed: std::atomic requires a trivially copyable type
+   clang_err: atomic:211:21: error: static assertion failed due to requirement '__is_trivially_copyable(S)': std::atomic requires a tr
+repro_atomic_nontrivial.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: atomic:215:21: error: static assertion failed: std::atomic requires a trivially copyable type
+   clang_err: atomic:211:21: error: static assertion failed due to requirement '__is_trivially_copyable(S)': std::atomic requires a tr

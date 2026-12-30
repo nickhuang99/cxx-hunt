@@ -3,3 +3,11 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
 clang_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
 ftlc_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_alias_non_template.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:run=0,md5=d41d8cd9,out= ftlc:run=0,md5=d41d8cd9,out=
+ext_alias_specialize.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_alias_specialize.cpp
+   gcc_err: ext_
+   clang_err: ext_

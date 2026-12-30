@@ -3,3 +3,23 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'
 clang_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'
 ftlc_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_call_lvalue_on_rvalue.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_call_lvalue_on_rvalue.
+   gcc_err: ext_ca
+   clang_err: ext_ca
+ext_call_rvalue_on_lvalue.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_call_rvalue_on_lvalue.
+   gcc_err: ext_ca
+   clang_err: ext_ca
+ext_const_rvalue.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=3,md5=d41d8cd9,out= clang:run=3,md5=d41d8cd9,out= ftlc:run=3,md5=d41d8cd9,out=
+ext_mix_qualified.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_mix_qualified.cpp:2:26
+   gcc_err: ext_mi
+   clang_err: ext_mi
+ext_ref_on_static.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_ref_on_static.cpp:1:29
+   gcc_err: ext_re
+   clang_err: ext_re

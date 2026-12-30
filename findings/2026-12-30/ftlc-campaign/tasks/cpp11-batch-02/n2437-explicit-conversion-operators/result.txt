@@ -3,3 +3,19 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'
 clang_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'
 ftlc_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_bool_arith.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_bool_ar
+   gcc_err: n2437-explicit-conversion-o
+   clang_err: n2437-explicit-conversion-o
+ext_bool_op_negation.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=255,md5=d41d8cd9,out= clang:run=255,md5=d41d8cd9,out= ftlc:run=255,md5=d41d8cd9,out=
+ext_implicit_bool_to_int.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_implici
+   gcc_err: n2437-explicit-conversion-o
+   clang_err: n2437-explicit-conversion-o
+ext_implicit_int.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_implici
+   gcc_err: n2437-explicit-conversion-o
+   clang_err: n2437-explicit-conversion-o

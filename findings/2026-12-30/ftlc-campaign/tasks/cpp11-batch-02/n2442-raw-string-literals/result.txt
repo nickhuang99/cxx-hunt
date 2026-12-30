@@ -3,3 +3,29 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'
 clang_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'
 ftlc_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_delim_bad_char.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_delim_bad_char.cp
+   gcc_err: e
+   clang_err: e
+ext_delim_too_long.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_delim_too_long.cp
+   gcc_err: e
+   clang_err: e
+ext_paren_depth.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=c30f7472,out=8| clang:run=0,md5=c30f7472,out=8| ftlc:run=0,md5=c30f7472,out=8|
+ext_u8raw.cpp: gcc=0,clang=0,ftlc=1 | gcc:run=0,md5=59a16ef0,out=104 3| clang:run=0,md5=59a16ef0,out=104 3| ftlc:not_run
+   ftlc_err: ext_u8raw.cpp:2:29: e
+ext_u8raw_ptr.cpp: gcc=0,clang=0,ftlc=1 | gcc:run=0,md5=14c68951,out=3 0| clang:run=0,md5=14c68951,out=3 0| ftlc:not_run
+   ftlc_err: ext_u8raw_ptr.cpp:3:2
+ext_u8raw_type.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=5928dd99,out=0 0|
+   gcc_err: e
+   clang_err: e
+ext_unterminated.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   gcc_err: e
+   clang_err: e
+ext_wide_raw.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=50109f00,out=8 110| clang:run=0,md5=50109f00,out=8 110| ftlc:run=0,md5=50109f00,out=8 110|
+ext_wide_raw2.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=3677f407,out=12 6| clang:run=0,md5=3677f407,out=12 6| ftlc:run=0,md5=3677f407,out=12 6|
+repro_u8raw_ptr.cpp: gcc=0,clang=0,ftlc=1 | gcc:run=0,md5=49ebb25e,out=3 104| clang:run=0,md5=49ebb25e,out=3 104| ftlc:not_run
+   ftlc_err: repro_u8raw_ptr.cpp:2

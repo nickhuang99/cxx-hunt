@@ -3,3 +3,18 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'
 clang_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'
 ftlc_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_bad_align3.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_bad_align3.cpp:1:16: error: r
+   gcc_err: ext_bad_align
+   clang_err: ext_bad_align
+ext_on_func.cpp: gcc=0,clang=1,ftlc=1 | gcc:run=0,md5=d41d8cd9,out= clang:not_run ftlc:not_run
+   ftlc_err: ext_on_func.cpp:1:10: error: expe
+   clang_err: ext_on_func.c
+ext_on_typedef.cpp: gcc=0,clang=1,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   clang_err: ext_on_typede
+ext_weaker_align.cpp: gcc=0,clang=1,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   clang_err: ext_weaker_al
+ext_zero_align.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=d41d8cd9,out= clang:run=0,md5=d41d8cd9,out= ftlc:run=0,md5=d41d8cd9,out=

@@ -3,3 +3,25 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=1201184c85959f79547cd943816a27ca out='u8=héllo len=6 size=7\u16_len=6 u16_bytes= 0043 004a 004b 0020 4e2d 0000\u32_len=8 u32: 00000073 0000006d 00000069 0000006c 00000065 00000020 0001f600 00000000\wlen=7 wbytes= 77 69 64 65 20 e9 0\types=2,4,2,4\'
 clang_run_rc=0 md5=1201184c85959f79547cd943816a27ca out='u8=héllo len=6 size=7\u16_len=6 u16_bytes= 0043 004a 004b 0020 4e2d 0000\u32_len=8 u32: 00000073 0000006d 00000069 0000006c 00000065 00000020 0001f600 00000000\wlen=7 wbytes= 77 69 64 65 20 e9 0\types=2,4,2,4\'
 ftlc_run_rc=0 md5=1201184c85959f79547cd943816a27ca out='u8=héllo len=6 size=7\u16_len=6 u16_bytes= 0043 004a 004b 0020 4e2d 0000\u32_len=8 u32: 00000073 0000006d 00000069 0000006c 00000065 00000020 0001f600 00000000\wlen=7 wbytes= 77 69 64 65 20 e9 0\types=2,4,2,4\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_bad_escape.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_bad_escape.cp
+   gcc_err: n2442-unicode-string-litera
+   clang_err: n2442-unicode-string-litera
+ext_char16_surrogate.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=4f1efe64,out=f600|
+   gcc_err: n2442-unicode-string-litera
+   clang_err: n2442-unicode-string-litera
+ext_concat_conflict.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_concat_confli
+   gcc_err: n2442-unicode-string-litera
+   clang_err: n2442-unicode-string-litera
+ext_u16_type.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=48f5df91,out=2 4| clang:run=0,md5=48f5df91,out=2 4| ftlc:run=0,md5=48f5df91,out=2 4|
+ext_u8_literal.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=6d7fce9f,out=3| clang:run=0,md5=6d7fce9f,out=3| ftlc:run=0,md5=6d7fce9f,out=3|
+ext_u8ptr.cpp: gcc=0,clang=0,ftlc=1 | gcc:run=0,md5=14c68951,out=3 0| clang:run=0,md5=14c68951,out=3 0| ftlc:not_run
+   ftlc_err: ext_u8ptr.cpp:3:2
+repro_char16_surrogate.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=4f1efe64,out=f600|
+   gcc_err: n2442-unicode-string-litera
+   clang_err: n2442-unicode-string-litera
+repro_u8_ptr.cpp: gcc=0,clang=0,ftlc=1 | gcc:run=0,md5=49ebb25e,out=3 104| clang:run=0,md5=49ebb25e,out=3 104| ftlc:not_run

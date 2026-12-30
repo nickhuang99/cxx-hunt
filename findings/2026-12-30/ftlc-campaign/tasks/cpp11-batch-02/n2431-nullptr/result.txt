@@ -3,3 +3,21 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'
 clang_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'
 ftlc_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_nt_member.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=b026324c,out=1| clang:run=0,md5=b026324c,out=1| ftlc:run=0,md5=b026324c,out=1|
+ext_nullptr_arith.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: ext_nullptr_a
+   clang_err: ext_nullptr_a
+ext_nullptr_tmpl.cpp: gcc=0,clang=0,ftlc=0 | gcc:run=0,md5=b026324c,out=1| clang:run=0,md5=b026324c,out=1| ftlc:run=0,md5=b026324c,out=1|
+ext_nullptr_to_int.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   ftlc_err: ext_nullptr_to_int.cpp:1:21: erro
+   gcc_err: ext_nullptr_t
+   clang_err: ext_nullptr_t
+ext_nullptr_type.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=f2160c8f,out=1|1|
+   gcc_err: ext_nullptr_t
+   clang_err: ext_nullptr_t
+repro_nullptr_arith.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=d41d8cd9,out=
+   gcc_err: repro_nullptr
+   clang_err: repro_nullptr

@@ -3,3 +3,21 @@ gcc_cc=0 clang_cc=0 ftlc_cc=0
 gcc_run_rc=0 md5=761fa29db1266561fc8a7a9ffdf07a1d out='int=4 but_alignof=4\S=16 alignof(S)=8\Aligned=32 alignof(Aligned)=32\char=1 double=8 ptr=8 empty=1\arr=4 arr2d=1\alof=8,32,1\'
 clang_run_rc=0 md5=761fa29db1266561fc8a7a9ffdf07a1d out='int=4 but_alignof=4\S=16 alignof(S)=8\Aligned=32 alignof(Aligned)=32\char=1 double=8 ptr=8 empty=1\arr=4 arr2d=1\alof=8,32,1\'
 ftlc_run_rc=0 md5=761fa29db1266561fc8a7a9ffdf07a1d out='int=4 but_alignof=4\S=16 alignof(S)=8\Aligned=32 alignof(Aligned)=32\char=1 double=8 ptr=8 empty=1\arr=4 arr2d=1\alof=8,32,1\'
+
+# --- probes (ext_*.cpp / repro_*.cpp) ---
+
+ext_alignof_func.cpp: gcc=1,clang=1,ftlc=1 | gcc:not_run clang:not_run ftlc:not_run
+   gcc_err: ext_alignof_f
+   clang_err: ext_alignof_f
+ext_alignof_incomplete.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=1,md5=d41d8cd9,out=
+   gcc_err: ext_alignof_i
+   clang_err: ext_alignof_i
+ext_alignof_void.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=b026324c,out=1|
+   gcc_err: ext_alignof_v
+   clang_err: ext_alignof_v
+repro_alignof_incomplete.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=1,md5=d41d8cd9,out=
+   gcc_err: repro_alignof
+   clang_err: repro_alignof
+repro_alignof_void.cpp: gcc=1,clang=1,ftlc=0 | gcc:not_run clang:not_run ftlc:run=0,md5=b026324c,out=1|
+   gcc_err: repro_alignof
+   clang_err: repro_alignof
