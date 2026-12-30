@@ -1,0 +1,22 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 08-pair-tuple-n4387 — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=dff2c6907c319b68b8108c9d1be37c6a
+STDOUT (identical for all three, one line joined by \n): p2=1/hi t1=1/hi t2=1/hi t4=2/3 p6=77/1 t6=88/2 p7=xxx/yy t7=9/8
+
+CASE: min_tuple_to_pair.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=6b479676a6bff5cc3902ec8c71d1af45
+STDOUT/NOTE: ftlc cc=0 run=0 out='constructed from tuple: 1/a'; gcc & clang cc=1 (no matching constructor)
+NOTE: C++23 P2321R2 added pair's constructor from tuple; under -std=c++17 it must not exist. ftlc accepts it.
+
+CASE: neg_is_constructible.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA same_out=NA out_md5=d41d8cd98f00b204e9800998ecf8427e
+STDOUT/NOTE: gcc & clang cc=0 run=0 (empty) - the static_assert !is_constructible passes; ftlc cc=1 (static assertion failed)
+NOTE: trait form: ftlc reports std::is_constructible<std::pair<int,int>, std::tuple<int,int>>::value == true in C++17
+
+VERDICT: DIFF
+FTM (ftlc -std=c++17 -dM -E): no feature-test macro is associated with N4387; __cpp_lib_tuple_element_t present in all three
+RATIONALE: The positive N4387 surface (converting pair/tuple constructors, move-only elements, piecewise) agrees on all three (md5 dff2c6907c319b68b8108c9d1be37c6a). BUT under -std=c++17 ftlc accepts std::pair<int,std::string> construction from std::tuple<int,std::string> (and reports is_constructible< pair<int,int>, tuple<int,int> >::value == true), while gcc 16.2.0 and clang 23.1.7 both reject. That constructor is a C++23 (P2321R2) addition, so under -std=c++17 it is an ill-formed program that ftlc accepts — DIFF (ftlc accepts, gcc=clang reject). Minimal repro min_tuple_to_pair.cpp; trait form neg_is_constructible.cpp. See issue-draft.md + dedup-search.txt.

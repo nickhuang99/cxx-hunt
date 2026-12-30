@@ -1,0 +1,49 @@
+# dedup search — 08-pair-tuple-n4387 (typo: std::pair constructible from std::tuple under -std=c++17)
+# method: GitHub search API (authenticated token from /home/nick/.git-credentials), 2026-12-30,
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no existing issue for "pair constructible from tuple in C++17".
+#   Closest hits, all different: #1047 (C++23 pair-like assignment constraints), #701 (missing FTM macros),
+#   #735/#769 (format specs), #1178 (initializer_list ambiguity), #184 (closed: return {k,v} pair incomplete member).
+#   -> new finding, draft is a NEW issue candidate (HP to review and file).
+# --- raw query output ---
+Q: repo:rysana-os/ftlc pair tuple | total 8 
+   #735 [open] Nested C++23 format specs are ignored for `std::map` and pair/tuple formatting
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #334 [open] `std::formatter<T>` is default constructible for types without a formatter
+   #1085 [open] [0.5.5 regression] A nested class silently picks a global alias instead of the enclosing class alias
+   #769 [closed] Range format type `m` is not applied to `tuple<int,int>` elements
+   #849 [closed] Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal
+   #3 [open] a64-macos: missing <arm_neon.h> header
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc tuple pair constructor | total 2 
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc is_constructible | total 0 
+Q: repo:rysana-os/ftlc P2321 | total 0 
+Q: repo:rysana-os/ftlc N4387 | total 0 
+Q: repo:rysana-os/ftlc c++17 tuple | total 1 
+   #3 [open] a64-macos: missing <arm_neon.h> header
+Q: repo:rysana-os/ftlc pair converting constructor | total 3 
+   #1178 [open] C++: `a = {std::pair{...}}` is ambiguous between two `std::initializer_list` overloads if a converting constru
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #184 [closed] `return {k, v}` for a `std::pair` is rejected when the pair was named while a member type was incomplete
+Q: repo:rysana-os/ftlc pair-like | total 19 
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #576 [open] Explicit step-2 counted loop is refused with "its counter steps by 2" and is 2.2-2.8x slower
+   #568 [open] Per-iteration RAII guard taking a reference leaves an aliasable scalar add/sub loop and is 3.6-4.4x slower
+   #572 [open] Storing std::min and std::max into two arrays emits an 8-block scalar loop and is 5.3-5.8x slower
+   #558 [open] Feature request: Zig-style cross-compilation with --target, starting with Windows x64 to Linux x64
+   #632 [open] f32 SLP pass duplicates Splat constants without a cache, causing 192 broadcasts and 177 spills (3-4x slower)
+   #662 [open] f64 pair SLP lacks a vector constant node and packs differing per-lane constants as scalar VPack (3-3.7x slowe
+   #569 [open] Per-iteration placement-new and explicit polymorphic destructor is refused as op Phi and is 2.6-3.2x slower
+Q: repo:rysana-os/ftlc pair from tuple | total 5 
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #769 [closed] Range format type `m` is not applied to `tuple<int,int>` elements
+   #849 [closed] Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal
+   #3 [open] a64-macos: missing <arm_neon.h> header
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc std::pair tuple | total 4 
+   #1047 [open] C++23: pair-like assignments omit element constraints and tuple cannot assign assign-only elements from array
+   #735 [open] Nested C++23 format specs are ignored for `std::map` and pair/tuple formatting
+   #1085 [open] [0.5.5 regression] A nested class silently picks a global alias instead of the enclosing class alias
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work

@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 11-incomplete-type-container-n4510 — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=10638db44189b70a6b17e0ce517a5313
+STDOUT (identical for all three, one line joined by \n): node t=1 c=2 c0=1/2 order=2/6 fwd=7 forest=1/1 holder=3/2/2
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_lib_incomplete_container_elements NOT defined by ftlc (known #701 family); gcc/clang define it (201505)
+RATIONALE: Self-referential (incomplete-type) members in std::vector/std::list/std::forward_list compile, run and produce identical output on all three (md5 10638db44189b70a6b17e0ce517a5313). FTM __cpp_lib_incomplete_container_elements absent from ftlc -dM (known #701); the feature itself works — noted, not a new issue.

@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-size-empty-data — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=18c63e6b6232d0898ae55d70762251ea
+STDOUT (identical for all three, one line joined by \n): carr=4/0 carr_data=3 ccarr=3/0 v=3/0 ve=0/1 a=2/8 s=5/0 m=2/0 l=0/1 il=5 dvc=1
+
+VERDICT: 支持
+FTM (ftlc -std=c++17 -dM -E): __cpp_lib_nonmember_container_access=201411L (all 3, identical)
+RATIONALE: Array/container/initializer_list overloads, return types, noexcept and values all match; byte-identical output (md5 18c63e6b6232d0898ae55d70762251ea). (Note: std::size on std::forward_list is correctly rejected by all three — forward_list has no .size() — and was not part of the accepted case.)
