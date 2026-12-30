@@ -1,0 +1,7 @@
+# dedup search — lib-016/18-map-ctor
+# GitHub search API (authenticated, live 2026-12-30, repo:rysana-os/ftlc is:issue) + local 1274-issue snapshot
+Q: repo:rysana-os/ftlc is:issue "set from_range_t Compare Allocator constructor" -> total=0
+Q: repo:rysana-os/ftlc is:issue "from_range_t Compare Allocator" -> total=0
+Q: repo:rysana-os/ftlc is:issue "set from_range constructor" -> total=1 (only #701 FTM)
+local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json: #318 (closed, vector braced from_range) and #1413/#1414/#1415 family (unrelated: from_range deduction guides / extract / merge) — no hit for the missing (from_range, R&&, Compare, Allocator) 4-arg constructor
+=> NEW candidate (same root cause across 17/18/19/20; file ONE issue for the family).

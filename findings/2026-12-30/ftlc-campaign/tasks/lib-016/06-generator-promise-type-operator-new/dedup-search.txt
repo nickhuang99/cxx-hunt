@@ -1,0 +1,7 @@
+# dedup search — lib-016/06-generator-promise-type-operator-new
+# GitHub search API (authenticated, live 2026-12-30, repo:rysana-os/ftlc is:issue) + local 1274-issue snapshot
+Q: repo:rysana-os/ftlc is:issue "promise_type operator new" -> total=1 (only #790 yield_value allocator, unrelated)
+Q: repo:rysana-os/ftlc is:issue "std::generator::promise_type::operator new" -> total=0
+Q: repo:rysana-os/ftlc is:issue "generator operator new void allocator" -> total=2 (#790, #701 FTM)
+local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues): hits = #790 (yield_value), #701 (FTM) only
+=> NEW candidate (HP must reproduce + re-search before filing).

@@ -1,0 +1,11 @@
+# 19-multiset-ctor -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=a5464be09c1b out='4 1 2 4\n3\n'
+run clang rc=0 md5=a5464be09c1b out='4 1 2 4\n3\n'
+ftlc  cc=1 err="/home/nick/workspace/01a2c6a1-6914-71f2-8f96-807b54244873/findings/2026-12-30/ftlc-campaign/tasks/lib-016/19-multiset-ctor/case.cpp:9:22: error: no matching constructor for call to 'std::multiset<int>(const std::from_range_t, std::vector<in"
+
+verdict=DIFF
