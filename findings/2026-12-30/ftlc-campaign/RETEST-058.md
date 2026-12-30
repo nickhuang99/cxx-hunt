@@ -1,0 +1,51 @@
+# FTLC 0.5.8 复测（HP，2026-12-31 03:xx CST）
+
+## 0.5.8 从哪来（实测）
+- releases API：tag `0.5.8` published_at `2026-12-30T18:48:11Z`，10 assets；checksums.txt（502B）实测取到：
+  `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13  ftlc-x64-linux`（30,288,192B）。
+- **官方 x64-linux 二进制已下载并校验**：sha256 = `7a42053ffcecd6fb8678ac6d4de20aae0207e3a4b525f4bb9abcbdeaf09efe13` 与 checksums.txt 一致（200，30,288,192B）；
+  存 `/mnt/sda2/clangdev/ftlc-0.5.8/official/ftlc-x64-linux`，`--version` = `ftlc 0.5.8 (x64-linux)`。
+- 另从 tag `0.5.8`（commit 5028e2fc99af1d34d73efc2f833dcba5f1f20f1d）源码用 0.5.7 自建 stage1：
+  `/mnt/sda2/clangdev/ftlc-0.5.8/ftlc-0.5.8-stage1`，28,891,840B，sha256 `46029b0f9d890503b908911ca027ac2b569f7a09fd4881f755512c2955ac6460`（stage1，非 rtmemo stage2）。
+- **两套二进制结果一致**：240 issue compile rc（stage1 vs 官方）0 差异；suite 1706 例两边同为 PASS=1694 REGRESSION=0 EXPECTATION-STALE=2 FIXED=10 NEW-FAIL=0（仅 build 列名不同）。
+
+## 头部结论（口径：compile rc，-O0，不含运行期）
+- 240 条 issue：**0.5.7 → 0.5.8 变化 0 条**（逐条 compile rc 完全相同：0.5.8 rc=0 143 / rc=1 97，与 0.5.7 相同；== gcc 也是 55/240 不变）。
+- **0.5.7→0.5.8 新回归 0 条；新修好 0 条。**
+- 相对 0.5.6（跨两版看）：变化仍是 2 条 —— #1400 修好（0.5.7 起 rc=0）、#1363 改正确拒绝（0.5.7 起 rc=1，gcc=1）。
+- 矩阵计数：0.5.5 rc=0 145 / rc=1 95；0.5.6 rc=0 143 / rc=1 97；0.5.7 同 0.5.6；0.5.8 同 0.5.6/0.5.7；gcc 16.2.0 rc=0 90 / rc=1 150。
+- 说明：本报告为 **compile rc** 口径；运行期（wrong-code 类）不在 240 条 compile matrix 内 —— 见 §3 今日第三方 wrong-code 的 0.5.8 复验。
+- 平台范围：只做 **x64-linux**；a64-linux / a64-macos / x64-windows / wasm 未测，结论不外推。
+
+## suite 1706 例（全量回归 suite，run-suite.sh --jobs 8）
+- 0.5.8 官方：`cases=1706 PASS=1694 REGRESSION=0 EXPECTATION-STALE=2 FIXED=10 NEW-FAIL=0 SKIP=0`（13s）。
+- 0.5.8 自建 stage1：同样 PASS=1694 REGRESSION=0 FIXED=10 STALE=2（12s）。
+- 与 0.5.7 逐行（case_id+verdict 列）比对：**0 差异**；两例 EXPECTATION-STALE 仍为 cpp14-lib-batch-01/02-transparent-operator-functors、cpp23-lib-batch-06/05-range-reference-traits（已归档 #1569 / #1663，0.5.6 起行为变化，非 0.5.8 新）。
+- TSV：`suite/baseline/run-0.5.8-stage1.tsv`、`run-0.5.8-official.tsv`；raw JSON：`RETEST-058-raw.json`（stage1）、`RETEST-058-raw-official.json`（官方）。
+
+## 今日第三方回归/错码在 0.5.8 的复验（实测，0.5.5/0.5.6/0.5.7/0.5.8 四版 + g++ 16.2.0）
+| issue | 类别 | 0.5.5 | 0.5.6 | 0.5.7 | 0.5.8 | gcc |
+|---|---|---|---|---|---|---|
+| #1670 tomholz | 0.5.7 回归（rc） | 0 | 0 | 1 | **1（未修）** | 0 |
+| #1671 tomholz | 0.5.5 起 rejects-valid | 1 | 1 | 1 | **1（未修）** | 0 |
+| #1672 tomholz | 0.5.7 回归 | 0 | 0 | 1 | **1（未修）** | 0 |
+| #1673 tomholz | 0.5.7 回归 | 0 | 0 | 1 | **1（未修）** | 0 |
+| #1674 rosenk | 0.5.7 回归 | 0 | 0 | 1 | **1（未修）** | 0 |
+| #1675 rosenk | 0.5.7 回归（C） | 0 | 0 | 1 | **1（未修）** | 0 |
+| #1676 rosenk | 0.5.7 回归 | 0 | 0 | 1 | **1（未修）** | 0 |
+| #677 wmamrak | 0.5.7 已修 | 1 | 1 | 0 | **0（保持修好）** | 0 |
+| #1677 blagodus | wrong-code（运行期） | 坏 | 坏 | 坏 | **坏（未修）** | 正常 |
+| #1678 sadie-f2 | wrong-code（运行期） | 坏（2） | 坏 | 坏 | **坏（未修）** | 2.5 |
+| #1679 sadie-f2 | wrong-code（运行期） | 坏（5/4） | 坏 | 坏 | **坏（未修）** | 5/5 |
+| #1680 sadie-f2 | wrong-code（-O2 LICM） | 坏 | 坏 | 坏 | **坏（-O2 仍 0 0 0）** | 3 6 9 |
+| #1681 sadie-f2 | wrong-code（运行期） | 坏（abcdef） | 坏 | 坏 | **坏（未修）** | def |
+
+结论：**0.5.8 没有修任何一条今日 tomholz/rosenk/sadie-f2/blagodus 的回归或错码**；也没有引入新的 compile rc 回归。
+
+## 回帖
+- 0.5.7→0.5.8 无「修好/回归」，240 条 issue 无需回帖；今日第三方 7 条 0.5.7 回归 + 4 条 wrong-code + #1677 已在各 issue 回帖 0.5.8 状态（见 VERIFY-2026-12-30.md）。
+
+## 回帖编号（0.5.8 实测状态，全部用 0.5.8 官方二进制）
+- 0.5.7 回归未修：#1670 → 8231600409、#1672 → 8231601713、#1673 → 8231603047、#1674 → 8231604391、#1675 → 8231605857、#1676 → 8231607215。
+- 非回归仍失败：#1671 → 8231608605；0.5.7 已修保持：#677 → 8231610021。
+- wrong-code 未修：#1677 → 8231611346、#1678 → 8231612726、#1679 → 8231614237、#1680 → 8231615611、#1681 → 8231616969。
