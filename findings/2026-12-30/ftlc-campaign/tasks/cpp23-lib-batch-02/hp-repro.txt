@@ -1,0 +1,1 @@
+HP repro 2026-12-30: p2340 ftlc=0 gcc=1 clang=1; p2387 output 1 vs 0 (gcc/clang); p0429 ftlc=0 gcc=1 clang=1
