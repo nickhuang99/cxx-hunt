@@ -1,0 +1,21 @@
+feature	page	cxx std
+pmr::new_delete_resource	memory/new delete resource	C++17
+pmr::null_memory_resource	memory/null memory resource	C++17
+pmr::synchronized_pool_resource	memory/synchronized pool resource	C++17
+pmr::unsynchronized_pool_resource	memory/unsynchronized pool resource	C++17
+pmr::monotonic_buffer_resource	memory/monotonic buffer resource	C++17
+pmr::pool_options	memory/pool options	C++17
+owner_less	memory/owner less void	C++17
+align_val_t	memory/new/align val t	C++17
+new_delete_resource	memory/new delete resource	C++17
+null_memory_resource	memory/null memory resource	C++17
+pool_options	memory/pool options	C++17
+synchronized_pool_resource	memory/synchronized pool resource	C++17
+unsynchronized_pool_resource	memory/unsynchronized pool resource	C++17
+monotonic_buffer_resource	memory/monotonic buffer resource	C++17
+static_pointer_castdynamic_pointer_castconst_pointer_castreinterpret_pointer_cast	memory/shared ptr/pointer cast	C++17
+set_new_handler	memory/new/set new handler	C++17
+Object access	memory/new	C++17
+uninitialized_fill	memory/uninitialized fill	C++17
+Deduction guides	memory/scoped allocator adaptor/deduction guides	C++17
+raw_storage_iterator::base	memory/raw storage iterator/base	C++17

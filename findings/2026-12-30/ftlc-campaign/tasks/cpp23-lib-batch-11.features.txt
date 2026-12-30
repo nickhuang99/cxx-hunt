@@ -1,0 +1,21 @@
+feature	page	cxx std
+stride_viewviews::stride	ranges/stride view	C++23
+cartesian_product_viewviews::cartesian_product	ranges/cartesian product view	C++23
+range_adaptor_closure	ranges/range adaptor closure	C++23
+copyable-boxmovable-box	ranges/copyable wrapper	C++23
+ranges::range_adaptor_closure	ranges/range adaptor closure	C++23
+ranges::stride_viewviews::stride	ranges/stride view	C++23
+ranges::cartesian_product_viewviews::cartesian_product	ranges/cartesian product view	C++23
+cbegin	ranges/view interface/cbegin	C++23
+cend	ranges/view interface/cend	C++23
+iota_viewviews::iota	ranges/iota view	C++23
+contiguous_range	ranges/contiguous range	C++23
+outer_iterator	ranges/chunk view/outer iterator	C++23
+inner_iterator	ranges/chunk view/inner iterator	C++23
+iterator	ranges/chunk view/iterator	C++23
+join_viewviews::join	ranges/join view	C++23
+operator==(join_with_view::iterator)	ranges/join with view/iterator/operator cmp	C++23
+iter_move(join_with_view::iterator)	ranges/join with view/iterator/iter move	C++23
+iter_swap(join_with_view::iterator)	ranges/join with view/iterator/iter swap	C++23
+operator==(join_with_view::sentinel)	ranges/join with view/sentinel/operator cmp	C++23
+iterator	ranges/slide view/iterator	C++23

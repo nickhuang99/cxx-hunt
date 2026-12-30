@@ -1,0 +1,21 @@
+feature	page	cxx std
+ranges::begin	ranges/begin	C++20
+ranges::end	ranges/end	C++20
+ranges::cbegin	ranges/cbegin	C++20
+ranges::cend	ranges/cend	C++20
+ranges::rbegin	ranges/rbegin	C++20
+ranges::rend	ranges/rend	C++20
+ranges::crbegin	ranges/crbegin	C++20
+ranges::crend	ranges/crend	C++20
+ranges::size	ranges/size	C++20
+ranges::ssize	ranges/ssize	C++20
+ranges::empty	ranges/empty	C++20
+ranges::data	ranges/data	C++20
+ranges::cdata	ranges/cdata	C++20
+ranges::range_difference_tranges::range_size_tranges::range_value_t	ranges/range size t	C++20
+ranges::dangling	ranges/dangling	C++20
+ranges::borrowed_iterator_tranges::borrowed_subrange_t	ranges/borrowed iterator t	C++20
+ranges::range	ranges/range	C++20
+ranges::borrowed_range	ranges/borrowed range	C++20
+ranges::sized_range	ranges/sized range	C++20
+ranges::view	ranges/view	C++20

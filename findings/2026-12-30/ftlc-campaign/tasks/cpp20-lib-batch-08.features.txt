@@ -1,0 +1,21 @@
+feature	page	cxx std
+clock_time_conversion	chrono/clock time conversion	C++20
+clock_cast	chrono/clock cast	C++20
+is_clock	chrono/is clock	C++20
+utc_clock	chrono/utc clock	C++20
+tai_clock	chrono/tai clock	C++20
+gps_clock	chrono/gps clock	C++20
+file_clock	chrono/file clock	C++20
+local_t	chrono/local t	C++20
+is_amis_pm	chrono/hour fun	C++20
+make12make24	chrono/hour fun	C++20
+hh_mm_ss	chrono/hh mm ss	C++20
+day	chrono/day	C++20
+month	chrono/month	C++20
+year	chrono/year	C++20
+weekday	chrono/weekday	C++20
+operator/	chrono/operator slash	C++20
+year_month_day	chrono/year month day	C++20
+year_month_day_last	chrono/year month day last	C++20
+year_month_weekday	chrono/year month weekday	C++20
+year_month_weekday_last	chrono/year month weekday last	C++20

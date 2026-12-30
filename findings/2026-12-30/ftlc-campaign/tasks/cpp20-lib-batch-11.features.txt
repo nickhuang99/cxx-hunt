@@ -1,0 +1,21 @@
+feature	page	cxx std
+construct_at	memory/construct at	C++20
+ranges::uninitialized_copy	memory/ranges/uninitialized copy	C++20
+ranges::uninitialized_fill	memory/ranges/uninitialized fill	C++20
+ranges::uninitialized_move	memory/ranges/uninitialized move	C++20
+ranges::construct_at	memory/ranges/construct at	C++20
+ranges::destroy	memory/ranges/destroy	C++20
+ranges::destroy_n	memory/ranges/destroy n	C++20
+ranges::destroy_at	memory/ranges/destroy at	C++20
+ranges::uninitialized_copy_n	memory/ranges/uninitialized copy n	C++20
+ranges::uninitialized_fill_n	memory/ranges/uninitialized fill n	C++20
+ranges::uninitialized_move_n	memory/ranges/uninitialized move n	C++20
+ranges::uninitialized_default_construct	memory/ranges/uninitialized default construct	C++20
+ranges::uninitialized_value_construct	memory/ranges/uninitialized value construct	C++20
+ranges::uninitialized_default_construct_n	memory/ranges/uninitialized default construct n	C++20
+ranges::uninitialized_value_construct_n	memory/ranges/uninitialized value construct n	C++20
+uses_allocator_construction_args	memory/uses allocator construction args	C++20
+make_obj_using_allocator	memory/make obj using allocator	C++20
+uninitialized_construct_using_allocator	memory/uninitialized construct using allocator	C++20
+destroying_delete_t	memory/new/destroying delete t	C++20
+to_address	memory/to address	C++20

@@ -1,0 +1,21 @@
+feature	page	cxx std
+Constrained algorithms and algorithms on ranges	algorithm/ranges	C++20
+shift_leftshift_right	algorithm/shift	C++20
+lexicographical_compare_three_way	algorithm/lexicographical compare three way	C++20
+ranges::for_each	algorithm/ranges/for each	C++20
+ranges::for_each_n	algorithm/ranges/for each n	C++20
+ranges::all_ofranges::any_ofranges::none_of	algorithm/ranges/all any none of	C++20
+ranges::findranges::find_ifranges::find_if_not	algorithm/ranges/find	C++20
+ranges::find_end	algorithm/ranges/find end	C++20
+ranges::find_first_of	algorithm/ranges/find first of	C++20
+ranges::adjacent_find	algorithm/ranges/adjacent find	C++20
+ranges::countranges::count_if	algorithm/ranges/count	C++20
+ranges::mismatch	algorithm/ranges/mismatch	C++20
+ranges::equal	algorithm/ranges/equal	C++20
+ranges::search	algorithm/ranges/search	C++20
+ranges::search_n	algorithm/ranges/search n	C++20
+ranges::copyranges::copy_if	algorithm/ranges/copy	C++20
+ranges::copy_n	algorithm/ranges/copy n	C++20
+ranges::copy_backward	algorithm/ranges/copy backward	C++20
+ranges::move	algorithm/ranges/move	C++20
+ranges::move_backward	algorithm/ranges/move backward	C++20
