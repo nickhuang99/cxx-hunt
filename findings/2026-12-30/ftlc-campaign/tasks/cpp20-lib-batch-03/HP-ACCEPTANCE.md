@@ -6,4 +6,4 @@
   - p1032r1 constexpr unique_ptr under -std=c++20: ftlc=0 run rc=42, gcc=1, clang=1 → 复现 ✔ **#1301** https://godbolt.org/z/vE91qGz3o
   - p0811r3 midpoint(1,2.0) static_assert (neg_midpoint_mixed): ftlc=0 rc=0, gcc=1, clang=1 → 复现但 **dup of #410**（static_assert 条件错误被忽略），worker 已正确标 DUPLICATE，不重提
 - 查重: assume_aligned 0 命中、constexpr unique_ptr 仅 #701 无关 → 两条新 issue
-- 结论: worker 交付真实，#1300 #1301 关闭本条（#1302 跳过，号未用）
+- 结论: worker 交付真实，#1300 #1301 关闭本条（注：编号 1299 在 1298 之后由他人占用，故新号从 1300 起）
