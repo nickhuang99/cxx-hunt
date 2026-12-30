@@ -1,0 +1,20 @@
+01-cpo	standard library/cpo	C++20	0	0	0	false	DIFF	CPO 定制点：ranges::iter_move 的 ADL 重载值范畴丢失（左值/右值都走 const 重载）与 ranges::iter_swap 的 ADL 定制走 const 重载（mut 实例）——两者均命中已知 open issue #1056 第 1/2 节（-std=c++20 下同样复现）；证据见本目录 repro_min.cpp / repro_swap.cpp / dedup-search.txt / issue-draft.md
+02-synth-three-way	standard library/synth-three-way	C++20	0	0	0	true	支持	synth-three-way：ranges::max_element 对仅 <=> 的类型走 <=>、对仅 < 的类型回退 <；array 的 operator< 亦用 synth-three-way
+03-ranges-push-heap	algorithm/ranges/push_heap	P0896R4	0	0	0	true	支持	ranges::push_heap：把尾部新元素上浮进堆；ranges::push_heap 标准用法
+04-ranges-pop-heap	algorithm/ranges/pop_heap	P0896R4	0	0	0	true	支持	ranges::pop_heap：堆顶降到尾部并恢复前缀堆；ranges::pop_heap 标准用法
+05-ranges-make-heap	algorithm/ranges/make_heap	P0896R4	0	0	0	true	支持	ranges::make_heap：带比较器 + 投影构建小顶堆；ranges::make_heap 带 greater<>
+06-ranges-sort-heap	algorithm/ranges/sort_heap	P0896R4	0	0	0	true	支持	ranges::sort_heap：堆排序成升序；ranges::sort_heap 标准用法
+07-ranges-is-heap	algorithm/ranges/is_heap	P0896R4	0	0	0	true	支持	ranges::is_heap：默认与自定义比较器；ranges::is_heap 边界
+08-ranges-is-heap-until	algorithm/ranges/is_heap_until	P0896R4	0	0	0	true	支持	ranges::is_heap_until：返回首个破坏堆序的位置偏移；ranges::is_heap_until 偏移
+09-ranges-max	algorithm/ranges/max	P0896R4	0	0	0	true	支持	ranges::max：range 形式 + initializer_list + 投影；ranges::max 投影
+10-ranges-max-element	algorithm/ranges/max_element	P0896R4	0	0	0	true	支持	ranges::max_element：返回迭代器，投影取字段；ranges::max_element 投影
+11-ranges-min	algorithm/ranges/min	P0896R4	0	0	0	true	支持	ranges::min：range 形式 + initializer_list + 投影；ranges::min 投影
+12-ranges-min-element	algorithm/ranges/min_element	P0896R4	0	0	0	true	支持	ranges::min_element：返回迭代器，投影取字段；ranges::min_element 投影
+13-ranges-minmax	algorithm/ranges/minmax	P0896R4	0	0	0	true	支持	ranges::minmax：返回 pair<min,max>；ranges::minmax 双形式
+14-ranges-minmax-element	algorithm/ranges/minmax_element	P0896R4	0	0	0	true	支持	ranges::minmax_element：返回 minmax_result 迭代器对；ranges::minmax_element
+15-ranges-clamp	algorithm/ranges/clamp	P0896R4	0	0	0	true	支持	ranges::clamp：下夹/上夹/夹内三态；ranges::clamp 三态
+16-ranges-lexicographical-compare	algorithm/ranges/lexicographical_compare	P0896R4	0	0	0	true	支持	ranges::lexicographical_compare：前缀/相等/字典序；ranges::lexicographical_compare 三态
+17-ranges-next-permutation	algorithm/ranges/next_permutation	P0896R4	0	0	0	true	支持	ranges::next_permutation：返回 next_permutation_result{found, in}；ranges::next_permutation 环绕
+18-ranges-prev-permutation	algorithm/ranges/prev_permutation	P0896R4	0	0	0	true	支持	ranges::prev_permutation：返回 prev_permutation_result{found, in}；ranges::prev_permutation 环绕
+19-ranges-is-permutation	algorithm/ranges/is_permutation	P0896R4	0	0	0	true	支持	ranges::is_permutation：range-range 与 range-iterator 两重载；ranges::is_permutation 两形式
+20-header-syncstream	header/syncstream	P0053R7	0	0	0	true	支持	<syncstream>：osyncstream 写 ostringstream 并 emit；<syncstream> osyncstream 穿透

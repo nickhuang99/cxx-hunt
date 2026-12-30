@@ -1,0 +1,10 @@
+// std::ranges::next_permutation (C++20) — /mnt/sda3/diabloforum/cpp-20250209/en/cpp/algorithm/ranges/next_permutation.html
+#include <algorithm>
+#include <vector>
+#include <cstdio>
+int main(){ std::vector<int> v{1, 2, 3};
+  auto r = std::ranges::next_permutation(v);
+  printf("%d %d %d %d\n", (int)r.found, v[0], v[1], v[2]);
+  std::vector<int> w{3, 2, 1};
+  auto r2 = std::ranges::next_permutation(w);
+  printf("%d %d %d %d\n", (int)r2.found, w[0], w[1], w[2]); return 0; }

@@ -1,0 +1,11 @@
+# 01-cpo — standard library/cpo (C++20)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=f356f9f936f5b276ca5228e92de4e409 out='move=1 2 3\nswap=102 1\ncpo=2 1 6 3\nconstrained=0\n'
+clang_run_rc=0 md5=f356f9f936f5b276ca5228e92de4e409 out='move=1 2 3\nswap=102 1\ncpo=2 1 6 3\nconstrained=0\n'
+ftlc_run_rc=0 md5=671a440af4111c3c6405bd5fe2b2db7b out='move=2 2 2\nswap=2 1\ncpo=2 1 6 3\nconstrained=0\n'
+run_same=false
+# verdict: DIFF
+# note: CPO 定制点：ranges::iter_move 的 ADL 重载值范畴丢失（左值/右值都走 const 重载）与 ranges::iter_swap 的 ADL 定制走 const 重载（mut 实例）——两者均命中已知 open issue #1056 第 1/2 节（-std=c++20 下同样复现）；证据见本目录 repro_min.cpp / repro_swap.cpp / dedup-search.txt / issue-draft.md
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

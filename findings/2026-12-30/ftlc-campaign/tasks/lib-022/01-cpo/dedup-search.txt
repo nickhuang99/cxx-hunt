@@ -1,0 +1,22 @@
+# GitHub 查重记录（本地全量 issues 缓存 1274 条，来源 GitHub API /repos/rysana-os/ftlc/issues state=all）
+# 缓存：findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json
+# 查询键：body+title 含 iter_move / iter_swap / ranges cpo
+
+$ local-filter issues-2026-12-30.json for "iter_move"
+total 2
+  #1056 open C++23: ranges ignores iterator customization value categories, mishandles size ADL and permits invalid sized subrange construction
+  #1128 open C++23: ranges::move and ranges::move_backward reject valid ADL iter_move result types
+
+$ local-filter issues-2026-12-30.json for "iter_swap"
+total 3
+  #785 closed `std::shuffle` and `std::ranges::shuffle` skip self-swaps and perform fewer than `(last-first)-1` swaps
+  #1056 open C++23: ranges ignores iterator customization value categories, mishandles size ADL and permits invalid sized subrange construction
+  #1095 open C++23: std::iter_swap exposes a non-void return type; partial_sort_copy rejects assignment-compatible elements
+
+$ local-filter issues-2026-12-30.json for "ranges iterator customization"
+total 0
+
+# 结论: iter_move 的 ADL 重载选择（左值/右值都被按 const 重载处理）与 iter_swap 的 ADL 定制（mut 实例走 const 重载）
+# 命中已知 open issue #1056（"C++23: ranges ignores iterator customization value categories..."）第 1 节与第 2 节，
+# 其正文自述 ftlc 0.5.5 源码 04df8fc49ed8，复现用 -std=c++23，但缺陷在 -std=c++20 同样复现（本 batch 的 result.txt）。
+# 非新 candidate；不重复开 issue。
