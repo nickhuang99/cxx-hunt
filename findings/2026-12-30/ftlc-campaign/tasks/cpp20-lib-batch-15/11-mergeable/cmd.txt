@@ -1,0 +1,17 @@
+# 11-mergeable — std::mergeable (P0896R4) · three-way compile/run, -std=c++20 -O0
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ + -latomic)
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
+export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+W=/home/nick/workspace/01a2c5e9-cdc0-7297-9952-d106e638da16/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-15/11-mergeable
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+for f in $W/*.cpp; do
+  b=$(basename $f .cpp)
+  FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 $f -o $S/$b.ftlc; echo "ftlc_cc=$?"
+  /mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 $f -o $S/$b.gcc -pthread; echo "gcc_cc=$?"
+  /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 \
+    -nostdinc++ -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu -isystem $C16/backward \
+    $f -o $S/$b.clang -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -latomic; echo "clang_cc=$?"
+  for t in ftlc gcc clang; do $S/$b.$t > $S/$b.$t.out; echo "$t run_rc=$? md5=$(md5sum < $S/$b.$t.out | cut -d' ' -f1)"; done
+done
+# batch runner: bash gen-results.sh <sandbox>  → 每目录 result.txt + <sandbox>/records.tsv
+# FTM: FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -dM -E -x c++ /dev/null | grep -E '__cpp_lib_(concepts|ranges) '

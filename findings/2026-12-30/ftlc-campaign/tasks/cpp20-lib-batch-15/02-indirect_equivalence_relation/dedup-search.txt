@@ -1,0 +1,21 @@
+# GitHub issue dedup search — DIFF (01/02/03 indirect_binary_predicate / indirect_equivalence_relation / indirect_strict_weak_order)
+#   ftlc's three indirect_* concepts check only ONE combination (F&, iter_reference_t<I1>, iter_reference_t<I2>)
+#   instead of all 4 combinations of indirect-value-t / iter_reference_t
+#   -> indirect_binary_predicate<Pure, ByVal, ByVal> = 1 in ftlc where gcc/clang = 0
+# API: api.github.com/search/issues (anonymous, +40 remaining) + local 1274-issue snapshot
+#      findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (2026-12-30)
+# date: 2026-12-30
+repo:rysana-os/ftlc "indirect_binary_predicate"     -> total 0
+repo:rysana-os/ftlc "indirect_equivalence_relation" -> total 0
+repo:rysana-os/ftlc "indirect_strict_weak_order"    -> total 1: #1097 (ranges::for_each/clamp/swap_ranges constraints; unrelated)
+repo:rysana-os/ftlc "indirect value"                -> total 15: #1258 #1052 #1256 #408 #980 ... none about indirect_* concept definitions
+repo:rysana-os/ftlc "indirect-value-t"              -> total 7:  #1258 #1256 #1097 #72 #205 #384 ... none about indirect_* concepts
+repo:rysana-os/ftlc "indirect_binary"               -> total 0
+repo:rysana-os/ftlc "indirect predicate"            -> total 4:  #1256 #1130 #1258 #384 (unrelated)
+# local snapshot grep (title+body): indirect_binary / indirect_equivalence / indirect_strict_weak / indirect-value-t
+#   -> #701 (FTM only), #1097, #1256, #1258.  NONE describes indirect_binary_predicate / indirect_equivalence_relation /
+#      indirect_strict_weak_order being underspecified (single combination instead of 4).
+# #1258 (P2609R3, indirectly_unary_invocable) is a DIFFERENT concept (unary) and its body does NOT mention
+#   indirect_binary_predicate / indirect_equivalence_relation / indirect_strict_weak_order.
+# Conclusion: NOT previously filed for these three concepts -> issue-draft.md (NEW issue candidate; HP to verify);
+#   01/02/03 share ONE root cause -> one issue, three concept lines.

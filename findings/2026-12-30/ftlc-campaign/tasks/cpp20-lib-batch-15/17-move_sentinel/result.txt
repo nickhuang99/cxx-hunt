@@ -1,0 +1,7 @@
+# 17-move_sentinel — three-way compile/run, -std=c++20 -O0
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -nostdinc++)
+# env: Linux 5.15.0-185-generic ; GCC16=/mnt/sda1/gccdev/install
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=022ce27c7fe60a939ca54b930d1c3b9d out=n=4 eq=0 dist=4 base_ok=1 cti=0|
+   clang run_rc=0 md5=022ce27c7fe60a939ca54b930d1c3b9d out=n=4 eq=0 dist=4 base_ok=1 cti=0|
+   ftlc run_rc=0 md5=022ce27c7fe60a939ca54b930d1c3b9d out=n=4 eq=0 dist=4 base_ok=1 cti=0|

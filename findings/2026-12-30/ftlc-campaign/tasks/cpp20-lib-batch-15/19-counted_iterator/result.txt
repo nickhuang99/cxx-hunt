@@ -1,0 +1,7 @@
+# 19-counted_iterator — three-way compile/run, -std=c++20 -O0
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -nostdinc++)
+# env: Linux 5.15.0-185-generic ; GCC16=/mnt/sda1/gccdev/install
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=a51a6a066b6cdb7a8e765849fbbcb3e7 out=count=4 dir=10 ci_eq_sent=0 dist=4 idx=30 base_ok=1|sum=150 n=5 cmp=0|
+   clang run_rc=0 md5=a51a6a066b6cdb7a8e765849fbbcb3e7 out=count=4 dir=10 ci_eq_sent=0 dist=4 idx=30 base_ok=1|sum=150 n=5 cmp=0|
+   ftlc run_rc=0 md5=a51a6a066b6cdb7a8e765849fbbcb3e7 out=count=4 dir=10 ci_eq_sent=0 dist=4 idx=30 base_ok=1|sum=150 n=5 cmp=0|

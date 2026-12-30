@@ -1,0 +1,13 @@
+# 03-indirect_strict_weak_order — three-way compile/run, -std=c++20 -O0
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -nostdinc++)
+# env: Linux 5.15.0-185-generic ; GCC16=/mnt/sda1/gccdev/install
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=d3c0b060ab6857bfdbd51da2855e7404 out=less_ptr=1 less_ptr_long=1 vpred=0 pure_int=1 pure_byval=0|
+   clang run_rc=0 md5=d3c0b060ab6857bfdbd51da2855e7404 out=less_ptr=1 less_ptr_long=1 vpred=0 pure_int=1 pure_byval=0|
+   ftlc run_rc=0 md5=3ac14900a00212cfdf291c5325e2cdc1 out=less_ptr=1 less_ptr_long=1 vpred=0 pure_int=1 pure_byval=1|
+-- repro_min : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc   run_rc=0 out=ibp=0 ier=0 isw=0
+   clang run_rc=0 out=ibp=0 ier=0 isw=0
+   ftlc  run_rc=0 out=ibp=1 ier=1 isw=1
+-- probe_ftlc_source_terms : gcc_cc=0 clang_cc=0 ftlc_cc=0 (three identical)
+   all three: pred_rr=1 pred_vv=1 pred_rv=0 pred_vr=0 ; val=1 ref=1

@@ -1,0 +1,20 @@
+01-indirect_binary_predicate	std::indirect_binary_predicate	P0896R4	0	0	0	false	DIFF	DIFF (same root cause as 01: indirect_* concepts check only iter_reference_t combo)
+02-indirect_equivalence_relation	std::indirect_equivalence_relation	P0896R4	0	0	0	false	DIFF	DIFF (same root cause as 01: indirect_* concepts check only iter_reference_t combo)
+03-indirect_strict_weak_order	std::indirect_strict_weak_order	P0896R4	0	0	0	false	DIFF	DIFF (same root cause as 01: indirect_* concepts check only iter_reference_t combo)
+04-indirectly_movable	std::indirectly_movable	P0896R4	0	0	0	true	支持	positive: int*->int*; negative: int*->const int*; ByVal（prvalue *）->int* = 1
+05-indirectly_movable_storable	std::indirectly_movable_storable	P0896R4	0	0	0	true	支持	positive: int*->int*; negative: int*->const int*; NoMoveIt（value_type 不可移动）= 0
+06-indirectly_copyable	std::indirectly_copyable	P0896R4	0	0	0	true	支持	positive: int*->int*；negative: int*->const int*；back_insert_iterator 为输出 = 1
+07-indirectly_copyable_storable	std::indirectly_copyable_storable	P0896R4	0	0	0	true	支持	positive: int*->int*; negative: int*->const int*; NoCopyIt（value_type 不可拷贝）= 0
+08-indirectly_swappable	std::indirectly_swappable	P0896R4	0	0	0	true	支持	int*=1, int*/const int*=0, int*/long*=1, NoSwapIt（无可交换值）=1（三方一致，iter_swap 走 move 交换）
+09-indirectly_comparable	std::indirectly_comparable	P0896R4	0	0	0	true	支持	int*: less=1; S*+成员投影=1; void 比较器=0; ToLong 投影=1; int*/long*=1
+10-permutable	std::permutable	P0896R4	0	0	0	true	支持	int*/list/flist=1; const int*=0; vector<MoveOnly>=1
+11-mergeable	std::mergeable	P0896R4	0	0	0	true	支持	int*/int*/int*=1; Out=const int*=0; 成员投影=1; void 比较器=0
+12-sortable	std::sortable	P0896R4	0	0	0	true	支持	int*/list=1; S*（无 <）默认 less=0; S*+成员投影=1; const int*=0; void 比较器=0
+13-indirect_result_t	std::indirect_result_t	P0896R4	0	0	0	true	支持	cppreference 例子 5 例（const int*→long, move_iterator→int, const Fn+2→short, float*→int&, int**→void）+ identity/NoInv 探测
+14-projected	std::projected	P0896R4	0	0	0	true	支持	P0=projected<int*,identity>、P1=projected<int*,Neg>、P2=projected<S*,int S::*> 的 value_type/iter_reference_t/difference_type 全一致；含 cppreference Holder<I
+15-default_sentinel_t	std::default_sentinel_t / std::default_sentinel	P0896R4	0	0	0	true	支持	类型为空、default_sentinel 常量类型正确、sentinel_for<default_sentinel_t, counted_iterator> 成立；运行期 sum=10 n=4
+16-unreachable_sentinel_t	std::unreachable_sentinel_t / std::unreachable_sentinel	P0896R4	0	0	0	true	支持	eq/eq2=0；constexpr strlen（ranges::find with unreachable_sentinel）=19 与 find_first("unsigned short int","short")=9 都在 static_assert 里成立
+17-move_sentinel	std::move_sentinel	P0896R4	0	0	0	true	支持	sentinel_for/sized_sentinel_for/semiregular 均成立；运行期 n=4 dist=4 base 一致
+18-common_iterator	std::common_iterator	P0896R4	0	0	0	true	支持	input_or_output/forward_iterator/sentinel_for 均成立；运行期 sum=15 n=5 e-b=5
+19-counted_iterator	std::counted_iterator	P0896R4	0	0	0	true	支持	random_access_iterator 成立；count=4 dist=4 ci[2]=30；与 default_sentinel 遍历 sum=150 n=5
+20-ranges-iter_move	std::ranges::iter_move	P0896R4	0	0	0	true	支持	int*/move_iterator/ProxIt（ADL iter_move）→ int&&；MoveOnly 搬走 v=1；NoDeref（ADL iter_move 但 * 返回 Tag&）仍可调用；int 不可调用
