@@ -19,7 +19,7 @@
 - cxx-hunt 三端点同 sha（最终 commit 见页脚）
 - 本轮任务 id: 01a2c43f-a9d0/a9f7/aa14/aa30/aa6e (C++23 lib b01-05)、01a2c440-0abb/0ae2/0b08/0b29 (C++17 lib b01-04)、01a2c440-6d7c/6da0/6ddb/6dff/6e1d (C++11 b01-05)，另 C++17 lang 01a2c409-ee3c/f81f/0095/08a4 与 C++23 lang 01a2c421-b1c0/bb13/cc75/d6d3 早已 completed 并验收。全部 14/14 in_progress→completed。
 
-## 3. 新 issue 清单（41 条，HP 亲自复现后 filed）
+## 3. 新 issue 清单（41 条新 + 既有 #1210，HP 亲自复现后 filed；表内共 42 行，#1210 为既有）
 
 | issue | 标题 | 对应 batch 目录 | 备注 |
 |---|---|---|---|
