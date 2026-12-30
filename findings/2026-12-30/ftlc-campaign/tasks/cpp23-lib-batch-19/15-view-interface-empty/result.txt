@@ -1,0 +1,12 @@
+# 15-view-interface-empty — three-way results (cpp23-lib-batch-19)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses libstdc++ 16.2.0 headers (-isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=ebc01a8a570ec9677b2b646f44306ce2 out='sized_only_empty=1 nonempty=0 cppref=ok empty_vec=1 empty_view=1~'
+run clang rc=0 md5=ebc01a8a570ec9677b2b646f44306ce2 out='sized_only_empty=1 nonempty=0 cppref=ok empty_vec=1 empty_view=1~'
+run ftlc  rc=0 md5=ebc01a8a570ec9677b2b646f44306ce2 out='sized_only_empty=1 nonempty=0 cppref=ok empty_vec=1 empty_view=1~'
+
+
+
+verdict=支持

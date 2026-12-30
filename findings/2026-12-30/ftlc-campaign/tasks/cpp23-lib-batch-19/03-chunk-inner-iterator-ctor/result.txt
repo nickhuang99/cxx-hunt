@@ -1,0 +1,12 @@
+# 03-chunk-inner-iterator-ctor — three-way results (cpp23-lib-batch-19)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses libstdc++ 16.2.0 headers (-isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=378e5603b55b1bb77fc3118f677bc5f7 out='first=A~i2=A~next=B~'
+run clang rc=0 md5=378e5603b55b1bb77fc3118f677bc5f7 out='first=A~i2=A~next=B~'
+run ftlc  rc=0 md5=378e5603b55b1bb77fc3118f677bc5f7 out='first=A~i2=A~next=B~'
+
+
+
+verdict=支持

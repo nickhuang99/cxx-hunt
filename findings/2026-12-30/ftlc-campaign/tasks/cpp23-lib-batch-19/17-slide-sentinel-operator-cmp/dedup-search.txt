@@ -1,0 +1,6 @@
+# GitHub dedup search — repo:rysana-os/ftlc (query 2026-12-30, api.github.com/search/issues)
++ slide_view sentinel   -> 0
++ slide_view operator<=> -> 1: #1522 open (slide_view, adjacent_view and adjacent_transform_view falsely model common_range for a non-common forward base)
++ slide_view            -> 1: #1522 open
++ slide_view nameable   -> 0
+=> ROOT CAUSE ALREADY FILED: known open #1522. No new issue.

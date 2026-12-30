@@ -1,0 +1,9 @@
+# GitHub dedup search — repo:rysana-os/ftlc (query 2026-12-30, api.github.com/search/issues)
++ cartesian_product                  -> 2: #804 open (views::cartesian_product consumes input-only first range twice), #1397 open (cartesian_product_view class template not nameable)
++ cartesian_product_view iterator    -> 0
++ cartesian_product default_sentinel -> 0
++ cprod_it                           -> 0
++ default_sentinel cartesian         -> 0
++ cartesian_product sentinel         -> 0
++ cpv sentinel                       -> 0
+=> no duplicate of "cartesian_product_view::iterator lacks operator==(iterator, default_sentinel_t)". Related-but-different: #1397, #804.

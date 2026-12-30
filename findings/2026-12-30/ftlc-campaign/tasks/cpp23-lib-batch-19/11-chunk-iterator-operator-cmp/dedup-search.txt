@@ -1,0 +1,9 @@
+# GitHub dedup search — repo:rysana-os/ftlc (query 2026-12-30, api.github.com/search/issues)
++ chunk spaceship                   -> 0
++ chunk_view spaceship              -> 0
++ chunk_view operator               -> 2: #1399 open (default_sentinel), #1522 open (slide_view common_range)
++ chunk_view iterator operator<=>   -> 0 (searched "operator<=> ranges iterator": 27 general, none about chunk_view)
++ three_way_comparable              -> 2: #1404 (queue::operator<=>), #1392 (lexicographical_compare_three_way)
++ spaceship                          -> 0
++ operator<=> view iterator         -> 10: #833,#1422,#1399,#805,#1522,#1256,#1084,#701,#1423,#495 (none about chunk_view::iterator)
+=> no duplicate of "chunk_view::iterator operator<=> rejected". Related-but-different: #1399 (sentinel comparison), #1522.

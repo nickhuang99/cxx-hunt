@@ -1,0 +1,12 @@
+# 07-chunk-inner-iterator-iter-swap — three-way results (cpp23-lib-batch-19)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses libstdc++ 16.2.0 headers (-isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=3b7b484577431187ed1ce53dffbe604f out='swapped=BB buf=AB~'
+run clang rc=0 md5=3b7b484577431187ed1ce53dffbe604f out='swapped=BB buf=AB~'
+run ftlc  rc=0 md5=3b7b484577431187ed1ce53dffbe604f out='swapped=BB buf=AB~'
+
+
+
+verdict=支持

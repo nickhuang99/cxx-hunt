@@ -1,0 +1,8 @@
+# GitHub dedup search — repo:rysana-os/ftlc (query 2026-12-30, api.github.com/search/issues)
++ chunk_view base        -> 3: #1368 open (common_range/sized_range modelling), #1399 open (default_sentinel comparison), #1522 open (slide/adjacent common_range)
++ chunk inner base       -> 2: #1368, #1399
++ inner-iterator base    -> 2: #1399, #833
++ inner-iterator         -> 5: #1399, #833, #72, #701, #32
++ chunk_view inner base  -> 2: #1368, #1399
++ outer_iterator         -> 0
+=> no duplicate of "chunk_view::inner-iterator has no base()". Related-but-different: #1399 (default_sentinel), #1521 (enumerate_view::iterator base — different iterator class).

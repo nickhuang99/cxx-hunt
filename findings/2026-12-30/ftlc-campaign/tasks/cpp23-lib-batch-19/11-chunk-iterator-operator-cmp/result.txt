@@ -1,0 +1,12 @@
+# 11-chunk-iterator-operator-cmp — three-way results (cpp23-lib-batch-19)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses libstdc++ 16.2.0 headers (-isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=47b09c40d7e8a4e0049483744b71cf81 out='eq=0 ne=1 lt=1 gt=1 le=1 ge=0~cmp=-1~end_eq=1~'
+run clang rc=0 md5=47b09c40d7e8a4e0049483744b71cf81 out='eq=0 ne=1 lt=1 gt=1 le=1 ge=0~cmp=-1~end_eq=1~'
+run ftlc  rc=NR md5=none out=''
+err_ftlc=/home/nick/workspace/01a2c666-5bce-71d1-b21e-f21552651098/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-19/11-chunk-iterator-operator-cmp/case.cpp:14:14: error: invalid operands '__subrange_view<int*, false>' and '__subrange_view<int*, false>' to binary 'operator<'
+
+
+verdict=DIFF
