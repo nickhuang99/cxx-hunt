@@ -1,0 +1,11 @@
+# 14-year-month-day-last-operator-cmp — std::chrono::year_month_day_last::operator cmp (C++20)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=a1d48d9af199f109a21545ae3cc355fb out='11|1\n'
+clang_run_rc=0 md5=a1d48d9af199f109a21545ae3cc355fb out='11|1\n'
+ftlc_run_rc=0 md5=a1d48d9af199f109a21545ae3cc355fb out='11|1\n'
+run_same=true
+# verdict: 支持
+# note: year_month_day_last 的 ==/!= 与 <=>
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

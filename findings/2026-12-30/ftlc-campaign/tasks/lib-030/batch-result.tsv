@@ -1,0 +1,20 @@
+01-day-operator-ltlt	std::chrono::operator<<(std::chrono::day)	C++20	0	0	0	true	支持	day 的 operator<<：day(15)/day(0)/day(31) 流输出
+02-day-formatter	std::formatter<std::chrono::day>	C++20	0	0	0	true	支持	day 的 std::formatter：默认与 %d 格式
+03-tai-clock-operator-ltlt	std::chrono::operator<<(std::chrono::tai_time)	C++20	0	0	0	true	支持	tai_clock::from_utc 固定时刻的 operator<<
+04-tai-clock-formatter	std::formatter<std::chrono::tai_time>	C++20	0	0	0	true	支持	tai_time 的 formatter 默认与 %F %T
+05-local-t-operator-ltlt	std::chrono::operator<<(std::chrono::local_time)	C++20	0	0	0	true	支持	local_time<seconds> 的 operator<<
+06-local-t-formatter	std::formatter<std::chrono::local_time>	C++20	0	0	0	true	支持	local_time 的 formatter 默认与 %F %T
+07-month-weekday-operator-cmp	std::chrono::month_weekday::operator cmp	C++20	0	0	0	true	支持	month_weekday 的 ==/!= 与 <=>
+08-month-weekday-operator-ltlt	std::chrono::operator<<(std::chrono::month_weekday)	C++20	0	0	0	true	支持	month_weekday 的 operator<<
+09-month-weekday-formatter	std::formatter<std::chrono::month_weekday>	C++20	0	0	0	true	支持	month_weekday 的 formatter 默认与 %b/%w
+10-year-operator-cmp	std::chrono::year::operator cmp	C++20	0	0	0	true	支持	year 的 ==/!= 与 <=>
+11-year-operator-arith2	std::chrono::year::operator arith 2	C++20	0	0	0	true	支持	year += years / -= years
+12-year-operator-ltlt	std::chrono::operator<<(std::chrono::year)	C++20	0	0	0	true	支持	year 的 operator<<
+13-year-formatter	std::formatter<std::chrono::year>	C++20	0	0	0	true	支持	year 的 formatter 默认与 %Y
+14-weekday-operator-cmp	std::chrono::weekday::operator cmp	C++20	0	0	0	true	支持	weekday 的 ==/!= 与 <=>
+15-weekday-operator-arith2	std::chrono::weekday::operator arith 2	C++20	0	0	0	true	支持	weekday += days / -= days
+16-weekday-operator-ltlt	std::chrono::operator<<(std::chrono::weekday)	C++20	0	0	0	true	支持	weekday 的 operator<<
+17-weekday-formatter	std::formatter<std::chrono::weekday>	C++20	0	0	0	true	支持	weekday 的 formatter 默认与 %a %u
+18-weekday-indexed-operator-cmp	std::chrono::weekday_indexed::operator cmp	C++20	0	0	0	true	支持	weekday_indexed 的 ==/!= 与 <=>
+19-weekday-indexed-operator-ltlt	std::chrono::operator<<(std::chrono::weekday_indexed)	C++20	0	0	0	true	支持	weekday_indexed 的 operator<<
+20-weekday-indexed-formatter	std::formatter<std::chrono::weekday_indexed>	C++20	0	0	0	true	支持	weekday_indexed 的 formatter 默认与 %a

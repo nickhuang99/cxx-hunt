@@ -1,0 +1,20 @@
+01-local-info-operator-ltlt	std::chrono::operator<<(std::chrono::local_info)	C++20	0	0	1	n/a	DIFF	local_info 的 operator<<（合成 local_info 值） ; NEW candidate -> issue-draft.md (dedup 0); operator<<(local_info) missing; repro_min.cpp
+02-local-info-formatter	std::formatter<std::chrono::local_info>	C++20	0	0	1	n/a	DIFF	local_info 的 formatter 默认格式 ; NEW candidate -> issue-draft.md (dedup 0); formatter<local_info> missing (incomplete tuple_size<sys_info>); repro_min.cpp
+03-time-zone-operator-cmp	std::chrono::time_zone::operator cmp	C++20	0	0	0	true	支持	time_zone 引用相等（locate_zone）
+04-chrono-library	std::chrono (library)	C++20	0	0	0	true	支持	chrono 库页：字面量/日历/时长/time_point 组合
+05-month-day-operator-cmp	std::chrono::month_day::operator cmp	C++20	0	0	0	true	支持	month_day 的 ==/!= 与 <=>
+06-month-day-operator-ltlt	std::chrono::operator<<(std::chrono::month_day)	C++20	0	0	0	true	支持	month_day 的 operator<<
+07-month-day-formatter	std::formatter<std::chrono::month_day>	C++20	0	0	0	true	支持	month_day 的 formatter 默认与 %b/%d
+08-year-month-weekday-operator-cmp	std::chrono::year_month_weekday::operator cmp	C++20	0	0	0	true	支持	year_month_weekday 的 ==/!= 与 <=>
+09-year-month-weekday-operator-arith2	std::chrono::year_month_weekday::operator arith 2	C++20	0	0	0	true	支持	year_month_weekday += years / months
+10-year-month-weekday-operator-ltlt	std::chrono::operator<<(std::chrono::year_month_weekday)	C++20	0	0	0	true	支持	year_month_weekday 的 operator<<
+11-year-month-weekday-formatter	std::formatter<std::chrono::year_month_weekday>	C++20	0	0	0	true	支持	year_month_weekday 的 formatter 默认与 %Y-%b
+12-steady-clock	std::chrono::steady_clock	C++20	0	0	0	true	支持	steady_clock::now() 单调性与 is_steady
+13-chrono-library-2	std::chrono (library, calendar)	C++20	0	0	0	true	支持	chrono 库页：year_month_day ok / weekday / leap
+14-year-month-day-last-operator-cmp	std::chrono::year_month_day_last::operator cmp	C++20	0	0	0	true	支持	year_month_day_last 的 ==/!= 与 <=>
+15-year-month-day-last-operator-arith2	std::chrono::year_month_day_last::operator arith 2	C++20	0	0	0	true	支持	year_month_day_last += years / months
+16-year-month-day-last-operator-ltlt	std::chrono::operator<<(std::chrono::year_month_day_last)	C++20	0	0	0	true	支持	year_month_day_last 的 operator<<
+17-year-month-day-last-formatter	std::formatter<std::chrono::year_month_day_last>	C++20	0	0	0	true	支持	year_month_day_last 的 formatter 默认与 %Y-%b
+18-time-zone-link-operator-cmp	std::chrono::time_zone_link::operator cmp	C++20	0	0	1	n/a	ftlc-unsupported	time_zone_link 比较（等价 link 名） ; ftlc documented limitation: no tzdb (get_tzdb unsupported); gcc/clang run 151 links same md5 (no issue)
+19-year-month-day-operator-cmp	std::chrono::year_month_day::operator cmp	C++20	0	0	0	true	支持	year_month_day 的 ==/!= 与 <=>
+20-year-month-day-operator-arith2	std::chrono::year_month_day::operator arith 2	C++20	0	0	0	true	支持	year_month_day += years / months

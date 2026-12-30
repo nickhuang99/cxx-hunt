@@ -1,0 +1,20 @@
+01-utc-clock-operator-ltlt	std::chrono::operator<<(std::chrono::utc_time)	C++20	0	0	0	true	支持	utc_clock::from_sys(epoch) 的 operator<<
+02-utc-clock-formatter	std::formatter<std::chrono::utc_time>	C++20	0	0	0	true	支持	utc_time 的 formatter 默认与 %F %T
+03-high-resolution-clock	std::chrono::high_resolution_clock	C++20	0	0	0	true	支持	high_resolution_clock::now() 与 is_clock
+04-gps-clock-operator-ltlt	std::chrono::operator<<(std::chrono::gps_time)	C++20	0	0	0	true	支持	gps_clock::from_utc 固定时刻的 operator<<
+05-gps-clock-formatter	std::formatter<std::chrono::gps_time>	C++20	0	0	0	true	支持	gps_time 的 formatter 默认与 %F %T
+06-year-month-operator-cmp	std::chrono::year_month::operator cmp	C++20	0	0	0	true	支持	year_month 的 ==/!= 与 <=>
+07-year-month-operator-arith2	std::chrono::year_month::operator arith 2	C++20	0	0	0	true	支持	year_month += years / += months
+08-year-month-operator-ltlt	std::chrono::operator<<(std::chrono::year_month)	C++20	0	0	0	true	支持	year_month 的 operator<<
+09-year-month-formatter	std::formatter<std::chrono::year_month>	C++20	0	0	0	true	支持	year_month 的 formatter 默认与 %Y-%m
+10-month-operator-cmp	std::chrono::month::operator cmp	C++20	0	0	0	true	支持	month 的 ==/!= 与 <=>
+11-month-operator-arith2	std::chrono::month::operator arith 2	C++20	0	0	0	true	支持	month += months / -= months
+12-month-operator-ltlt	std::chrono::operator<<(std::chrono::month)	C++20	0	0	0	true	支持	month 的 operator<<
+13-month-formatter	std::formatter<std::chrono::month>	C++20	0	0	0	true	支持	month 的 formatter 默认与 %b %B
+14-duration-operator-cmp	std::chrono::duration::operator cmp	C++20	0	0	0	true	支持	duration 的 ==/</<=> 跨单位
+15-duration-operator-ltlt	std::chrono::operator<<(std::chrono::duration)	C++20	0	0	0	true	支持	duration 的 operator<< 多单位
+16-duration-from-stream	std::chrono::from_stream(std::chrono::duration)	C++20	0	0	0	true	支持	from_stream 解析 %M / %S
+17-duration-formatter	std::formatter<std::chrono::duration>	C++20	0	0	0	true	支持	duration 的 formatter 默认与 %Q %q
+18-weekday-last-operator-cmp	std::chrono::weekday_last::operator cmp	C++20	0	0	0	true	支持	weekday_last 的 ==/!= 与 <=>
+19-weekday-last-operator-ltlt	std::chrono::operator<<(std::chrono::weekday_last)	C++20	0	0	0	true	支持	weekday_last 的 operator<<
+20-weekday-last-formatter	std::formatter<std::chrono::weekday_last>	C++20	0	0	0	true	支持	weekday_last 的 formatter 默认与 %a

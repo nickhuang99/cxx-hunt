@@ -1,0 +1,11 @@
+# 06-sys-info-operator-ltlt — std::chrono::operator<<(std::chrono::sys_info) (C++20)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=a68b7ad86ede4adbca0b7f1fc136588b out='[1970-01-01 00:00:00,1970-01-01 01:00:00,01:00:00,0min,GMT]\n'
+clang_run_rc=0 md5=a68b7ad86ede4adbca0b7f1fc136588b out='[1970-01-01 00:00:00,1970-01-01 01:00:00,01:00:00,0min,GMT]\n'
+ftlc_cc=1 err="tasks/lib-033/06-sys-info-operator-ltlt/case.cpp:8:29: error: invalid operands 'std::ostringstream' and 'std::chrono::sys_info' to binary 'operator<<'"
+run_same=n/a
+# verdict: DIFF
+# note: sys_info 的 operator<<（合成 sys_info）
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

@@ -1,0 +1,20 @@
+01-year-month-day-operator-ltlt	std::chrono::operator<<(std::chrono::year_month_day)	C++20	0	0	0	true	支持	year_month_day 的 operator<<
+02-year-month-day-formatter	std::formatter<std::chrono::year_month_day>	C++20	0	0	0	true	支持	year_month_day 的 formatter 默认与 %F
+03-month-weekday-last-operator-cmp	std::chrono::month_weekday_last::operator cmp	C++20	0	0	0	true	支持	month_weekday_last 的 ==/!= 与 <=>
+04-month-weekday-last-operator-ltlt	std::chrono::operator<<(std::chrono::month_weekday_last)	C++20	0	0	0	true	支持	month_weekday_last 的 operator<<
+05-month-weekday-last-formatter	std::formatter<std::chrono::month_weekday_last>	C++20	0	0	0	true	支持	month_weekday_last 的 formatter 默认与 %b
+06-sys-info-operator-ltlt	std::chrono::operator<<(std::chrono::sys_info)	C++20	0	0	1	n/a	DIFF	sys_info 的 operator<<（合成 sys_info） ; NEW candidate -> issue-draft.md (dedup 0); operator<<(sys_info) missing; repro_min.cpp
+07-sys-info-formatter	std::formatter<std::chrono::sys_info>	C++20	0	0	1	n/a	DIFF	sys_info 的 formatter 默认格式 ; NEW candidate -> issue-draft.md (dedup 0); formatter<sys_info> missing (incomplete tuple_size); repro_min.cpp
+08-system-clock-operator-ltlt	std::chrono::operator<<(std::chrono::sys_time)	C++20	0	0	0	true	支持	system_clock::time_point 的 operator<<
+09-system-clock-formatter	std::formatter<std::chrono::sys_time>	C++20	0	0	0	true	支持	sys_time 的 formatter 默认与 %F %T
+10-time-point	std::chrono::time_point	C++20	0	0	0	true	支持	time_point 构造、time_since_epoch、time_point_cast
+11-duration-formatter-r2	std::formatter<std::chrono::duration>	C++20	0	0	0	true	支持	duration formatter：%Q %q 与默认
+12-leap-second-operator-cmp	std::chrono::leap_second::operator cmp	C++20	0	0	1	n/a	ftlc-unsupported	leap_second 的 ==/!= 与 <=> ; ftlc documented limitation: no tzdb (get_tzdb.leap_seconds unsupported); gcc/clang run 27 leap seconds same md5 (no issue)
+13-hh-mm-ss-operator-ltlt	std::chrono::operator<<(std::chrono::hh_mm_ss)	C++20	0	0	0	true	支持	hh_mm_ss 的 operator<<
+14-hh-mm-ss-formatter	std::formatter<std::chrono::hh_mm_ss>	C++20	0	0	0	true	支持	hh_mm_ss 的 formatter 默认与 %H:%M:%S
+15-month-day-last-operator-cmp	std::chrono::month_day_last::operator cmp	C++20	0	0	0	true	支持	month_day_last 的 ==/!= 与 <=>
+16-month-day-last-operator-ltlt	std::chrono::operator<<(std::chrono::month_day_last)	C++20	0	0	0	true	支持	month_day_last 的 operator<<
+17-month-day-last-formatter	std::formatter<std::chrono::month_day_last>	C++20	0	0	0	true	支持	month_day_last 的 formatter 默认与 %b
+18-file-clock-operator-ltlt	std::chrono::operator<<(std::chrono::file_time)	C++20	0	0	0	true	支持	file_clock::time_point 的 operator<<
+19-file-clock-formatter	std::formatter<std::chrono::file_time>	C++20	0	0	0	true	支持	file_time 的 formatter 默认与 %F %T
+20-time-point-operator-inc-dec	std::chrono::time_point::operator inc dec	C++20	0	0	0	true	支持	time_point 的 ++/--

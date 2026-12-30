@@ -1,0 +1,11 @@
+# 18-time-zone-link-operator-cmp — std::chrono::time_zone_link::operator cmp (C++20)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=d9ab75efdf9da3b654bc704d1846bb64 out='151|11|Africa/Asmera->Africa/Asmara|1\n'
+clang_run_rc=0 md5=d9ab75efdf9da3b654bc704d1846bb64 out='151|11|Africa/Asmera->Africa/Asmara|1\n'
+ftlc_cc=1 err='tasks/lib-032/18-time-zone-link-operator-cmp/case.cpp:5:20: error: FTLC does not support a time-zone database (time zones other than UTC)'
+run_same=n/a
+# verdict: ftlc-unsupported
+# note: time_zone_link 比较（等价 link 名）
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

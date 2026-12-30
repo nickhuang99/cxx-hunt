@@ -1,0 +1,11 @@
+# GitHub dedup search — lib-033/06-sys-info-operator-ltlt
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc sys_info              -> total 0
+  repo:rysana-os/ftlc local_info            -> total 0
+  repo:rysana-os/ftlc chrono formatter      -> 4 hits (#751, #746, #730, #701) — none about sys_info/local_info
+  repo:rysana-os/ftlc "operator<<" chrono   -> 7 hits (#1138, #1137, ...) — none about sys_info/local_info
+  repo:rysana-os/ftlc "time zone link"      -> total 0
+  local snapshot issues_all.json (1612 issues) for sys_info/local_info/leap_second -> 0 hits
+conclusion: NEW candidate — 0 individual issue found; issue-draft.md
