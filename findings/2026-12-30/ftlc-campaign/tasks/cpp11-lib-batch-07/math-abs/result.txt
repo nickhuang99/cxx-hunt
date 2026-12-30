@@ -1,0 +1,8 @@
+# math-abs — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='int=1\nlong=1\nllong=1\nllabs=1\nzero=0 0 0\nintmax+1=1\ndouble=1 float=1\nc-fno=1\n' md5=1b9f1ea2e038
+clang cc=0 run=0 stdout='int=1\nlong=1\nllong=1\nllabs=1\nzero=0 0 0\nintmax+1=1\ndouble=1 float=1\nc-fno=1\n' md5=1b9f1ea2e038
+ftlc  cc=0 run=0 stdout='int=1\nlong=1\nllong=1\nllabs=1\nzero=0 0 0\nintmax+1=1\ndouble=1 float=1\nc-fno=1\n' md5=1b9f1ea2e038
+same_out=true
+

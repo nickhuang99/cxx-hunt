@@ -1,0 +1,22 @@
+# student-t-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-yswmiwle)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='n-ok=1\nminmax-inf=0 0\nmean-ok=1\nvar-ok=1\nn1-symmetric=1\neq=0\nne=1 n=1\n' md5=0cdf39bf00aa
+clang cc=0 run=0 stdout='n-ok=1\nminmax-inf=0 0\nmean-ok=1\nvar-ok=1\nn1-symmetric=1\neq=0\nne=1 n=1\n' md5=0cdf39bf00aa
+ftlc  cc=0 run=0 stdout='n-ok=1\nminmax-inf=0 0\nmean-ok=1\nvar-ok=1\nn1-symmetric=1\neq=0\nne=1 n=1\n' md5=0cdf39bf00aa
+same_out=true
+
+## min_repro.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/student-t-distribution/min_repro.cpp:6:28: error: expected ')' but found '('
+same_out=false
+
+## probe_param_type.cpp
+gcc   cc=0 run=0 stdout='n=3.5\n' md5=39006a5588b3
+clang cc=0 run=0 stdout='n=3.5\n' md5=39006a5588b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/student-t-distribution/probe_param_type.cpp:3:98: error: expected ')' but found '('
+same_out=false
+

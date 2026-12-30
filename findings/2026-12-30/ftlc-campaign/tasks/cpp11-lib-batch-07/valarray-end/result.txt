@@ -1,0 +1,8 @@
+# valarray-end — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-99n8gkmr)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='last=9\nsize=4\nend-is-past-last=1\nmutated-last=77\nconst-last=77\nempty=1\ntotal=4\ndouble-val=1\n' md5=4fb36417b9fa
+clang cc=0 run=0 stdout='last=9\nsize=4\nend-is-past-last=1\nmutated-last=77\nconst-last=77\nempty=1\ntotal=4\ndouble-val=1\n' md5=4fb36417b9fa
+ftlc  cc=0 run=0 stdout='last=9\nsize=4\nend-is-past-last=1\nmutated-last=77\nconst-last=77\nempty=1\ntotal=4\ndouble-val=1\n' md5=4fb36417b9fa
+same_out=true
+

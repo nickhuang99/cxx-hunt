@@ -1,0 +1,8 @@
+# math-floor — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='floor=1 1 1 1\nneg-zero=1 1\nfloat-long=1 1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\ninequality-ok=1\n' md5=108978760bba
+clang cc=0 run=0 stdout='floor=1 1 1 1\nneg-zero=1 1\nfloat-long=1 1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\ninequality-ok=1\n' md5=108978760bba
+ftlc  cc=0 run=0 stdout='floor=1 1 1 1\nneg-zero=1 1\nfloat-long=1 1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\ninequality-ok=1\n' md5=108978760bba
+same_out=true
+

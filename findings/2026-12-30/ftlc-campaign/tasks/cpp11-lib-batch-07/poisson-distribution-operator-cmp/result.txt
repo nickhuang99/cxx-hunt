@@ -1,0 +1,8 @@
+# poisson-distribution-operator-cmp — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-9jy_kin4)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1\nne=1\nnot-eq-same=0\neq-diff=0\nafter-param-eq=1 1\nparam-type=1 1 0\ncopy-eq=1 mean-ok=1\nsym=1\n' md5=0089baacfe12
+clang cc=0 run=0 stdout='eq=1\nne=1\nnot-eq-same=0\neq-diff=0\nafter-param-eq=1 1\nparam-type=1 1 0\ncopy-eq=1 mean-ok=1\nsym=1\n' md5=0089baacfe12
+ftlc  cc=0 run=0 stdout='eq=1\nne=1\nnot-eq-same=0\neq-diff=0\nafter-param-eq=1 1\nparam-type=1 1 0\ncopy-eq=1 mean-ok=1\nsym=1\n' md5=0089baacfe12
+same_out=true
+

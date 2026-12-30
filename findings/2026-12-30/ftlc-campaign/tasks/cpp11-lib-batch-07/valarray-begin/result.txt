@@ -1,0 +1,8 @@
+# valarray-begin — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='first=10\ndistance=4\nmutated=99\nconst-first=99\nrandom-access=30 40\nrange-for-sum=189\nempty=1\none=1 7\n' md5=dcc6abeac9cf
+clang cc=0 run=0 stdout='first=10\ndistance=4\nmutated=99\nconst-first=99\nrandom-access=30 40\nrange-for-sum=189\nempty=1\none=1 7\n' md5=dcc6abeac9cf
+ftlc  cc=0 run=0 stdout='first=10\ndistance=4\nmutated=99\nconst-first=99\nrandom-access=30 40\nrange-for-sum=189\nempty=1\none=1 7\n' md5=dcc6abeac9cf
+same_out=true
+

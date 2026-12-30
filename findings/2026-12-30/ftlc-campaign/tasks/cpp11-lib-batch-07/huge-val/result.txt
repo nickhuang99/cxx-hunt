@@ -1,0 +1,8 @@
+# huge-val — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='positive=1 1 1\nlarge=1 1 1\ntypes=1 1\ninf-or-max=1\noverflow-matches=1 errno-ok=1\nconstexpr-ok=1\n' md5=d5d9fc6dedbd
+clang cc=0 run=0 stdout='positive=1 1 1\nlarge=1 1 1\ntypes=1 1\ninf-or-max=1\noverflow-matches=1 errno-ok=1\nconstexpr-ok=1\n' md5=d5d9fc6dedbd
+ftlc  cc=0 run=0 stdout='positive=1 1 1\nlarge=1 1 1\ntypes=1 1\ninf-or-max=1\noverflow-matches=1 errno-ok=1\nconstexpr-ok=1\n' md5=d5d9fc6dedbd
+same_out=true
+

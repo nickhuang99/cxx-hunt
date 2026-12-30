@@ -1,0 +1,22 @@
+# piecewise-constant-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-yswmiwle)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='densities-ok=1\nintervals-ok=1\nminmax=1 1\nin-range=1 half-ok=1\nzero-weight-interval=1\nprob-sum1=1\neq=1\n' md5=dc692fc99d8f
+clang cc=0 run=0 stdout='densities-ok=1\nintervals-ok=1\nminmax=1 1\nin-range=1 half-ok=1\nzero-weight-interval=1\nprob-sum1=1\neq=1\n' md5=dc692fc99d8f
+ftlc  cc=0 run=0 stdout='densities-ok=1\nintervals-ok=1\nminmax=1 1\nin-range=1 half-ok=1\nzero-weight-interval=1\nprob-sum1=1\neq=1\n' md5=dc692fc99d8f
+same_out=true
+
+## min_repro.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/piecewise-constant-distribution/min_repro.cpp:6:28: error: expected ')' but found '('
+same_out=false
+
+## probe_param_type.cpp
+gcc   cc=0 run=0 stdout='n=2\n' md5=20f68ff99da8
+clang cc=0 run=0 stdout='n=2\n' md5=20f68ff99da8
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/piecewise-constant-distribution/probe_param_type.cpp:3:157: error: expected ')' but found '('
+same_out=false
+

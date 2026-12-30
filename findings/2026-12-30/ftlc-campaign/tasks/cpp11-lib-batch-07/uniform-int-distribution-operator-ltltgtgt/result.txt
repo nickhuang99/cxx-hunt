@@ -1,0 +1,8 @@
+# uniform-int-distribution-operator-ltltgtgt — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-9jy_kin4)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='wrote-nonempty=1\nroundtrip-ok=1 1 1 1\noverwrite-ok=1 1\nempty-fail=1 untouched=1 1\nwide-roundtrip=1\nseq-same=1\n' md5=7d5d9ba9d791
+clang cc=0 run=0 stdout='wrote-nonempty=1\nroundtrip-ok=1 1 1 1\noverwrite-ok=1 1\nempty-fail=1 untouched=1 1\nwide-roundtrip=1\nseq-same=1\n' md5=7d5d9ba9d791
+ftlc  cc=0 run=0 stdout='wrote-nonempty=1\nroundtrip-ok=1 1 1 1\noverwrite-ok=1 1\nempty-fail=1 untouched=1 1\nwide-roundtrip=1\nseq-same=1\n' md5=7d5d9ba9d791
+same_out=true
+

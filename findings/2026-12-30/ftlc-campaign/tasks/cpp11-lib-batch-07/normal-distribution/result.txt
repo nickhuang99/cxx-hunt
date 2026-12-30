@@ -1,0 +1,22 @@
+# normal-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-yswmiwle)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fresh-eq=1\nparams=1 1\nminmax-extreme=1 1\nsample-mean-ok=1\nsample-stddev-ok=1\neq-before=1 ne-after=1\nparam-reset=1 1 ne=1\nparam-type-eq=1\nreset-keeps-params=1\n' md5=f43b66a491bd
+clang cc=0 run=0 stdout='fresh-eq=1\nparams=1 1\nminmax-extreme=1 1\nsample-mean-ok=1\nsample-stddev-ok=1\neq-before=1 ne-after=1\nparam-reset=1 1 ne=1\nparam-type-eq=1\nreset-keeps-params=1\n' md5=f43b66a491bd
+ftlc  cc=0 run=0 stdout='fresh-eq=1\nparams=1 1\nminmax-extreme=1 1\nsample-mean-ok=1\nsample-stddev-ok=1\neq-before=1 ne-after=1\nparam-reset=1 1 ne=1\nparam-type-eq=1\nreset-keeps-params=1\n' md5=f43b66a491bd
+same_out=true
+
+## min_repro.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/normal-distribution/min_repro.cpp:6:28: error: expected ')' but found '('
+same_out=false
+
+## probe_param_type.cpp
+gcc   cc=0 run=0 stdout='mean=1.5 stddev=2.5\n' md5=1cfa7f3ccda6
+clang cc=0 run=0 stdout='mean=1.5 stddev=2.5\n' md5=1cfa7f3ccda6
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/normal-distribution/probe_param_type.cpp:3:92: error: expected ')' but found '('
+same_out=false
+

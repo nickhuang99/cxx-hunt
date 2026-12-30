@@ -1,0 +1,8 @@
+# math-ceil — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ceil=1\nneg-zero-sign=1 1\nzero-sign=1 0\nceilf=1 ceill=1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\nint-overload=1\n' md5=e7334b6a6c69
+clang cc=0 run=0 stdout='ceil=1\nneg-zero-sign=1 1\nzero-sign=1 0\nceilf=1 ceill=1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\nint-overload=1\n' md5=e7334b6a6c69
+ftlc  cc=0 run=0 stdout='ceil=1\nneg-zero-sign=1 1\nzero-sign=1 0\nceilf=1 ceill=1\ninf=1 -inf=1 nan=1\nlarge=1\nidempotent=1\nint-overload=1\n' md5=e7334b6a6c69
+same_out=true
+

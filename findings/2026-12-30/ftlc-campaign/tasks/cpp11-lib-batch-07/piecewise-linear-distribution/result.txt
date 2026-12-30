@@ -1,0 +1,22 @@
+# piecewise-linear-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-yswmiwle)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='densities-ok=1\nminmax=1 1\nprob-half=1\nin-range=1 peak-ok=1 edge-ok=1\nconstant-density=1\neq=1\n' md5=5a3c77b97c58
+clang cc=0 run=0 stdout='densities-ok=1\nminmax=1 1\nprob-half=1\nin-range=1 peak-ok=1 edge-ok=1\nconstant-density=1\neq=1\n' md5=5a3c77b97c58
+ftlc  cc=0 run=0 stdout='densities-ok=1\nminmax=1 1\nprob-half=1\nin-range=1 peak-ok=1 edge-ok=1\nconstant-density=1\neq=1\n' md5=5a3c77b97c58
+same_out=true
+
+## min_repro.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/piecewise-linear-distribution/min_repro.cpp:6:28: error: expected ')' but found '('
+same_out=false
+
+## probe_param_type.cpp
+gcc   cc=0 run=0 stdout='n=3\n' md5=1a99d47657b0
+clang cc=0 run=0 stdout='n=3\n' md5=1a99d47657b0
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/piecewise-linear-distribution/probe_param_type.cpp:3:157: error: expected ')' but found '('
+same_out=false
+

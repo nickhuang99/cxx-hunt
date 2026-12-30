@@ -1,0 +1,8 @@
+# uniform-int-distribution-operator-call — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-9jy_kin4)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='minmax=1 1\nin-range=1 all-values=1\ndeterministic=1\nparam-overload=1 d-unchanged=1 1\ndegenerate=1\nnegative-range=1\n' md5=139587330879
+clang cc=0 run=0 stdout='minmax=1 1\nin-range=1 all-values=1\ndeterministic=1\nparam-overload=1 d-unchanged=1 1\ndegenerate=1\nnegative-range=1\n' md5=139587330879
+ftlc  cc=0 run=0 stdout='minmax=1 1\nin-range=1 all-values=1\ndeterministic=1\nparam-overload=1 d-unchanged=1 1\ndegenerate=1\nnegative-range=1\n' md5=139587330879
+same_out=true
+

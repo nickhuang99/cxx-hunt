@@ -1,0 +1,21 @@
+feature_id	feature	paper	gcc_cc	clang_cc	ftlc_cc	run_same	verdict	note
+1	std::normal_distribution	N1933	0	0	0	true	DIFF	case md5 f43b66a491bd agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+2	std::lognormal_distribution	N1933	0	0	0	true	DIFF	case md5 473cd13a4242 agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+3	std::chi_squared_distribution	N1933	0	0	0	true	DIFF	case md5 f66e100efca9 agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+4	std::cauchy_distribution	N1933	0	0	0	true	DIFF	case md5 befed98f0ec4 agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+5	std::fisher_f_distribution	N1933	0	0	0	true	DIFF	case md5 ccd7b8f30a79 agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+6	std::student_t_distribution	N1933	0	0	0	true	DIFF	case md5 0cdf39bf00aa agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+7	std::discrete_distribution	N1933	0	0	0	true	DIFF	case md5 3e72d2f1cb4f agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+8	std::piecewise_constant_distribution	N1933	0	0	0	true	DIFF	case md5 dc692fc99d8f agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+9	std::piecewise_linear_distribution	N1933	0	0	0	true	DIFF	case md5 5a3c77b97c58 agree; DIFF probe_param_type/min_repro (qualified template-id functional cast in direct-initialization) ftlc cc=1 gcc/clang cc=0 -> new issue-draft.md (no dup found); known #701 N/A
+10	std::begin(std::valarray)	C++11 [valarray.begin]	0	0	0	true	支持	case md5 dcc6abeac9cf agree (three-way cc=0 run=0 identical stdout)
+11	std::end(std::valarray)	C++11 [valarray.end]	0	0	0	true	支持	case md5 4fb36417b9fa agree (three-way cc=0 run=0 identical stdout)
+12	operator<<,>> (std::uniform_int_distribution)	N1933 [rand.dist.uint.ops]	0	0	0	true	支持	case md5 7d5d9ba9d791 agree (three-way cc=0 run=0 identical stdout)
+13	std::ceil / ceilf / ceill	C99/C++11 [c.math]	0	0	0	true	支持	case md5 e7334b6a6c69 agree (three-way cc=0 run=0 identical stdout)
+14	std::round / roundf / roundl / lround / llround / lroundf / llroundf / lroundl / llroundl	C99/C++11 [c.math]	0	0	0	true	支持	case md5 3466e4cefabe agree (three-way cc=0 run=0 identical stdout)
+15	std::floor / floorf / floorl	C99/C++11 [c.math]	0	0	0	true	支持	case md5 108978760bba agree (three-way cc=0 run=0 identical stdout)
+16	std::abs(int)/std::abs(long)/std::abs(long long) + labs/llabs	C99/C++11 [c.math.abs]	0	0	0	true	支持	case md5 1b9f1ea2e038 agree (three-way cc=0 run=0 identical stdout)
+17	operator==, operator!= (std::poisson_distribution)	N1933	0	0	0	true	支持	case md5 0089baacfe12 agree (three-way cc=0 run=0 identical stdout); same front-end defect as normal-distribution DIFF exists for param_type ctor (noted, operator== itself OK)
+18	operator() (std::uniform_int_distribution)	N1933	0	0	0	true	支持	case md5 139587330879 agree (three-way cc=0 run=0 identical stdout); same front-end defect noted for param_type ctor (operator() itself OK)
+19	HUGE_VALF / HUGE_VAL / HUGE_VALL	C99/C++11 [c.math]	0	0	0	true	支持	case md5 d5d9fc6dedbd agree (three-way cc=0 run=0 identical stdout)
+20	INFINITY	C99/C++11 [c.math]	0	0	0	true	支持	case md5 a8c946455666 agree (three-way cc=0 run=0 identical stdout)

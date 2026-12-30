@@ -1,0 +1,8 @@
+# infinity — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-_ltr3cdc)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='isinf=1 pos=1\nfloat-type=1\nmatches-limits=1\narith=1 1\nsub-inf-nan=1\ngreater=1 greater-eq=1\ndouble-cmp=1\nisinf-double=1\n' md5=a8c946455666
+clang cc=0 run=0 stdout='isinf=1 pos=1\nfloat-type=1\nmatches-limits=1\narith=1 1\nsub-inf-nan=1\ngreater=1 greater-eq=1\ndouble-cmp=1\nisinf-double=1\n' md5=a8c946455666
+ftlc  cc=0 run=0 stdout='isinf=1 pos=1\nfloat-type=1\nmatches-limits=1\narith=1 1\nsub-inf-nan=1\ngreater=1 greater-eq=1\ndouble-cmp=1\nisinf-double=1\n' md5=a8c946455666
+same_out=true
+

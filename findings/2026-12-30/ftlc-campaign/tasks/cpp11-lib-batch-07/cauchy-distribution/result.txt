@@ -1,0 +1,22 @@
+# cauchy-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-yswmiwle)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='params=1 1\nminmax-inf=0 0\nmedian-near-0=1\nsymmetric=1\nscale-ok=1\neq=1\nne=1 1 1\n' md5=befed98f0ec4
+clang cc=0 run=0 stdout='params=1 1\nminmax-inf=0 0\nmedian-near-0=1\nsymmetric=1\nscale-ok=1\neq=1\nne=1 1 1\n' md5=befed98f0ec4
+ftlc  cc=0 run=0 stdout='params=1 1\nminmax-inf=0 0\nmedian-near-0=1\nsymmetric=1\nscale-ok=1\neq=1\nne=1 1 1\n' md5=befed98f0ec4
+same_out=true
+
+## min_repro.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/cauchy-distribution/min_repro.cpp:6:28: error: expected ')' but found '('
+same_out=false
+
+## probe_param_type.cpp
+gcc   cc=0 run=0 stdout='a=1.5 b=2.5\n' md5=04f59e8d16a9
+clang cc=0 run=0 stdout='a=1.5 b=2.5\n' md5=04f59e8d16a9
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c61a-bc3a-7d53-b36f-33bc2bc6f624/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-07/cauchy-distribution/probe_param_type.cpp:3:92: error: expected ')' but found '('
+same_out=false
+
