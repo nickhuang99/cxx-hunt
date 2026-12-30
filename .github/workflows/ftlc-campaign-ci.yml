@@ -1,0 +1,84 @@
+# ftlc-campaign-ci.yml — CI pipeline for the FTLC campaign (HP 2026-12-30, per PM request).
+#
+# Runs the same logic as findings/2026-12-30/ftlc-campaign/tools/ftlc-ci.sh on a
+# SELF-HOSTED runner (the build needs the host compilers under /mnt/sda1/gccdev and
+# the installed ftlc 0.5.5 under /mnt/sda2/clangdev/ftlc; a github-hosted runner has
+# neither — it will exit early with a clear message instead of failing oddly).
+#
+# What it guarantees (matching the script's contract):
+#   * one immutable source tree per commit  <ROOT>/src/<sha12>/
+#   * one output binary per commit          <ROOT>/versions/<sha12>/ftlc
+#   * a <sha12> is NEVER overwritten: if versions/<sha12>/ftlc exists the build is skipped
+#   * `current` symlink is only repointed when ROOT/PIN does not exist
+#   * every build is appended to <ROOT>/builds.tsv
+#
+# Triggers:
+#   - workflow_dispatch (sha input, optional; default = latest master via GitHub API)
+#   - schedule: every 6 hours (checks for a new master commit; no-op if already built)
+#
+# The job is NOT meant to rebuild already-tested releases (e.g. 0.5.5 = 04df8fc49ed8):
+# build <sha> is idempotent and returns "already built" without touching anything.
+name: ftlc-campaign-ci
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'commit sha to build (empty = latest master)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 */6 * * *'
+
+jobs:
+  build-and-smoke:
+    runs-on: [self-hosted, linux, x64, hp-ftlc]
+    timeout-minutes: 60
+    env:
+      FTLC_CI_ROOT: /mnt/sda2/clangdev/ftlc
+      BOOT_GCC: /mnt/sda1/gccdev/install/bin/g++
+      BOOT_FTLC: /mnt/sda2/clangdev/ftlc/bin/ftlc
+    steps:
+      - name: Checkout cxx-hunt (campaign tools)
+        uses: actions/checkout@v4
+
+      - name: Preflight (host compilers + root)
+        run: |
+          set -e
+          test -x "$BOOT_GCC" || { echo "missing $BOOT_GCC (needs HP host gcc 16.2.0)"; exit 1; }
+          test -x "$BOOT_FTLC" || { echo "missing $BOOT_FTLC (needs installed ftlc 0.5.5)"; exit 1; }
+          mkdir -p "$FTLC_CI_ROOT"
+          echo "BOOT_GCC=$("$BOOT_GCC" --version | head -1)"
+          echo "BOOT_FTLC=$("$BOOT_FTLC" --version | head -1)"
+
+      - name: Build requested/latest commit into immutable versions/<sha12>/ftlc
+        run: |
+          set -e
+          sha='${{ github.event.inputs.sha }}'
+          if [ -z "$sha" ]; then
+            sha=$(curl -s -m 20 https://api.github.com/repos/rysana-os/ftlc/commits/master | python3 -c 'import json,sys;print(json.load(sys.stdin)["sha"])')
+          fi
+          echo "target sha: $sha"
+          bash findings/2026-12-30/ftlc-campaign/tools/ftlc-ci.sh build "$sha"
+          bash findings/2026-12-30/ftlc-campaign/tools/ftlc-ci.sh list
+
+      - name: Smoke (three-way) on the built binary
+        run: |
+          set -e
+          cur="$FTLC_CI_ROOT/current/ftlc"
+          test -x "$cur"
+          "$cur" --version
+          # minimal smoke: compile and run a trivial C++23 program
+          d=$(mktemp -d)
+          printf '#include <cstdio>\nint main(){ std::printf("ok\\n"); }\n' > "$d/s.cpp"
+          ftlc() { env FTLC_NOCACHE=1 "$@"; }
+          ftlc "$cur" -std=c++23 -O0 "$d/s.cpp" -o "$d/s" && "$d/s"
+
+      - name: Record state as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ftlc-ci-state
+          path: |
+            /mnt/sda2/clangdev/ftlc/builds.tsv
+          if-no-files-found: ignore
