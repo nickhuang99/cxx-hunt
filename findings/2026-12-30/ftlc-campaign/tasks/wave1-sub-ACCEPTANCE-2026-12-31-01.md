@@ -48,3 +48,6 @@
 - lib-034 20 支持, lib-035 20 支持, lib-036 20 支持 (HP spot-check 01 time_point/error_code/tuple: md5 match).
 - lib-037: 18 支持 + 1 DIFF + 1 拒绝 → 01-header-generator (C++23 <generator> accepted at -std=c++20) = known family #1391 (newer-standard leak); 13 <hazard_pointer> three-way 拒绝; no new issue. HP re-ran 0.5.5/0.5.6 rc=0 `3`, gcc rc=1.
 - lib-038: 16 支持 + 1 DIFF + 1 unsupported + 2 拒绝 → 10-header-expected = known #1383 (C++23 <expected> accepted at -std=c++20); 06 <strstream> documented unsupported; <rcu>/<linalg> three-way 拒绝; no new issue. HP re-ran 0.5.5/0.5.6 rc=0 `5 1`, gcc rc=1.
+
+## Update 21:30 — lib-018 (01a2c6a1-6952 [5/12], commit 431c011f)
+- lib-018: 20 rows 15 支持 + 5 DIFF. known: 06 sentinel operator== and 07 operator- → #1367 common_range family. NEW: 01/02 join_with_view iterator/sentinel converting ctor from !Const missing → **#1639** (godbolt 8jcYMd9sd; ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0 `deref=a eq=0`); 03 enumerate_view::iterator lacks iterator_concept/iterator_category → **#1640** (godbolt xca45nYjv; ftlc `concept=0 category=0`, gcc/clang `1 1`).
