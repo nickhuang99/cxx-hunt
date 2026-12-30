@@ -1,0 +1,6 @@
+# 03-numeric-random-lognormal-distribution-min - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='min=0 zero=1\nlo>=min=1\n' md5=3cf8b8d91e6e
+clang cc=0 run=0 same_out=true stdout='min=0 zero=1\nlo>=min=1\n' md5=3cf8b8d91e6e
+ftlc  cc=0 run=0 same_out=true stdout='min=0 zero=1\nlo>=min=1\n' md5=3cf8b8d91e6e

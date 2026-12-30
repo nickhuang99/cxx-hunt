@@ -1,0 +1,6 @@
+# 02-header-complex - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='c=7,1 abs=5 norm=25\nconj=-4 arg=1\nf=1,2\n' md5=6d11d6d1f897
+clang cc=0 run=0 same_out=true stdout='c=7,1 abs=5 norm=25\nconj=-4 arg=1\nf=1,2\n' md5=6d11d6d1f897
+ftlc  cc=0 run=0 same_out=true stdout='c=7,1 abs=5 norm=25\nconj=-4 arg=1\nf=1,2\n' md5=6d11d6d1f897

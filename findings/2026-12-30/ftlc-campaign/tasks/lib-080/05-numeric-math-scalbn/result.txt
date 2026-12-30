@@ -1,0 +1,6 @@
+# 05-numeric-math-scalbn - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nbln=1 blnf=1 blnl=1\nbig-n=1\nnan=1\n' md5=8d483ea57efd
+clang cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nbln=1 blnf=1 blnl=1\nbig-n=1\nnan=1\n' md5=8d483ea57efd
+ftlc  cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nbln=1 blnf=1 blnl=1\nbig-n=1\nnan=1\n' md5=8d483ea57efd

@@ -1,0 +1,6 @@
+# 08-numeric-math-atan2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='q1=1 q2=1 q3=1 q4=1\naxis=1 1 zero=1\nf=1 l=1 nan=1 inf=1\n' md5=c335438428a3
+clang cc=0 run=0 same_out=true stdout='q1=1 q2=1 q3=1 q4=1\naxis=1 1 zero=1\nf=1 l=1 nan=1 inf=1\n' md5=c335438428a3
+ftlc  cc=0 run=0 same_out=true stdout='q1=1 q2=1 q3=1 q4=1\naxis=1 1 zero=1\nf=1 l=1 nan=1 inf=1\n' md5=c335438428a3

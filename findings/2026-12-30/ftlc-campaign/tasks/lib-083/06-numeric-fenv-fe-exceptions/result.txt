@@ -1,0 +1,6 @@
+# 06-numeric-fenv-fe-exceptions - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pos=1 distinct=1 all=1\nboth=1\n' md5=8f6d7ae62f74
+clang cc=0 run=0 same_out=true stdout='pos=1 distinct=1 all=1\nboth=1\n' md5=8f6d7ae62f74
+ftlc  cc=0 run=0 same_out=true stdout='pos=1 distinct=1 all=1\nboth=1\n' md5=8f6d7ae62f74

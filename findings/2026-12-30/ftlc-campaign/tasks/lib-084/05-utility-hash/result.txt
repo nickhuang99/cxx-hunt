@@ -1,0 +1,6 @@
+# 05-utility-hash - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='int_det=1 str_det=1\ndouble=1 ptr=1\nint_range=1\n' md5=310a8d12a42c
+clang cc=0 run=0 same_out=true stdout='int_det=1 str_det=1\ndouble=1 ptr=1\nint_range=1\n' md5=310a8d12a42c
+ftlc  cc=0 run=0 same_out=true stdout='int_det=1 str_det=1\ndouble=1 ptr=1\nint_range=1\n' md5=310a8d12a42c

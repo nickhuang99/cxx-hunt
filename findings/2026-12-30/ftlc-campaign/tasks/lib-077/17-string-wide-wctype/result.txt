@@ -1,0 +1,6 @@
+# 17-string-wide-wctype - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='t=1 a=1 1=0\nupper=1 lower=1 case=1\ntr=1 x=1\n' md5=65493756f269
+clang cc=0 run=0 same_out=true stdout='t=1 a=1 1=0\nupper=1 lower=1 case=1\ntr=1 x=1\n' md5=65493756f269
+ftlc  cc=0 run=0 same_out=true stdout='t=1 a=1 1=0\nupper=1 lower=1 case=1\ntr=1 x=1\n' md5=65493756f269

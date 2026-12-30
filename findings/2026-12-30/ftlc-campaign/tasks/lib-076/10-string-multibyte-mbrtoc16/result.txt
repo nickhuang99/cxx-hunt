@@ -1,0 +1,6 @@
+# 10-string-multibyte-mbrtoc16 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='k=-1 u0=0041 u1=0000\nk2=-1 hi=0000 lo=0000\n' md5=ce1de6a11d11
+clang cc=0 run=0 same_out=true stdout='k=-1 u0=0041 u1=0000\nk2=-1 hi=0000 lo=0000\n' md5=ce1de6a11d11
+ftlc  cc=0 run=0 same_out=true stdout='k=-1 u0=0041 u1=0000\nk2=-1 hi=0000 lo=0000\n' md5=ce1de6a11d11

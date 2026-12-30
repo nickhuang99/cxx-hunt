@@ -1,0 +1,6 @@
+# 02-numeric-random-poisson-distribution-reset - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='after_reset_mean=3\nsame_seq_after_reset=0\n' md5=2ed1f7a3fa94
+clang cc=0 run=0 same_out=true stdout='after_reset_mean=3\nsame_seq_after_reset=0\n' md5=2ed1f7a3fa94
+ftlc  cc=0 run=0 same_out=true stdout='after_reset_mean=3\nsame_seq_after_reset=0\n' md5=2ed1f7a3fa94

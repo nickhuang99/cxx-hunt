@@ -1,0 +1,8 @@
+# 03-header-memory-resource - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-081/03-header-memory-resource/case.cpp:5:8: error: 'std::pmr' has not been declared
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-081/03-header-memory-resource/case.cpp:5:8: error: no member named 'pmr' in namespace 'std'
+ftlc  cc=0 run=0 same_out=false stdout='r=1\n' md5=ba9ab89d51bd

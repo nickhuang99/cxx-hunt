@@ -1,0 +1,6 @@
+# 15-utility-bitset-hash - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='same=1 ne=1\nsz=1\n' md5=bb1cb94067dc
+clang cc=0 run=0 same_out=true stdout='same=1 ne=1\nsz=1\n' md5=bb1cb94067dc
+ftlc  cc=0 run=0 same_out=true stdout='same=1 ne=1\nsz=1\n' md5=bb1cb94067dc

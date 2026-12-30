@@ -1,0 +1,6 @@
+# 11-string-multibyte-mbrtoc32 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=18446744073709551615 c=0\nr2=18446744073709551615 d=0\n' md5=409d56c9b417
+clang cc=0 run=0 same_out=true stdout='r=18446744073709551615 c=0\nr2=18446744073709551615 d=0\n' md5=409d56c9b417
+ftlc  cc=0 run=0 same_out=true stdout='r=18446744073709551615 c=0\nr2=18446744073709551615 d=0\n' md5=409d56c9b417

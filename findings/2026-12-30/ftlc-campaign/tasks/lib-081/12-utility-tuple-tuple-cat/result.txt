@@ -1,0 +1,6 @@
+# 12-utility-tuple-tuple-cat - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sz=4 1 2.5 x z\nempty=0\none=4\n' md5=71a11f8e2fe4
+clang cc=0 run=0 same_out=true stdout='sz=4 1 2.5 x z\nempty=0\none=4\n' md5=71a11f8e2fe4
+ftlc  cc=0 run=0 same_out=true stdout='sz=4 1 2.5 x z\nempty=0\none=4\n' md5=71a11f8e2fe4

@@ -1,0 +1,6 @@
+# 02-numeric-complex-acos - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1\npair=1\nacos1=1\n' md5=94a032bd44e9
+clang cc=0 run=0 same_out=true stdout='eq=1\npair=1\nacos1=1\n' md5=94a032bd44e9
+ftlc  cc=0 run=0 same_out=true stdout='eq=1\npair=1\nacos1=1\n' md5=94a032bd44e9

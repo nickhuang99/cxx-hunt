@@ -1,0 +1,6 @@
+# 20-numeric-random-fisher-f-distribution-reset - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='m=2 n=3\nseq=0\n' md5=06bc9c182708
+clang cc=0 run=0 same_out=true stdout='m=2 n=3\nseq=0\n' md5=06bc9c182708
+ftlc  cc=0 run=0 same_out=true stdout='m=2 n=3\nseq=0\n' md5=06bc9c182708

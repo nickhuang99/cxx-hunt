@@ -1,0 +1,7 @@
+# 01-error-error-condition-is-error-condition-enum - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=false stdout='val=1 eq=1 neq=1\ntrait_user=1 trait_int=0 trait_errc=1\nerrc_make=1\n' md5=a0c5a315462a
+clang cc=0 run=0 same_out=false stdout='val=1 eq=1 neq=1\ntrait_user=1 trait_int=0 trait_errc=1\nerrc_make=1\n' md5=a0c5a315462a
+ftlc  cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-076/01-error-error-condition-is-error-condition-enum/case.cpp:11:40: error: no matching function for call to 'make_error_condition(MyCond)

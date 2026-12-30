@@ -1,0 +1,7 @@
+# 15-numeric-random-shuffle-order-engine-base - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='base_eq=0\nctor_base=0\nbase_ref=1\n' md5=e9d5d17f2a11
+clang cc=0 run=0 same_out=true stdout='base_eq=0\nctor_base=0\nbase_ref=1\n' md5=e9d5d17f2a11
+      warnings[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-086/15-numeric-random-shuffle-order-engine-base/case.cpp:10:41: warning: reference cannot be bound
+ftlc  cc=0 run=0 same_out=true stdout='base_eq=0\nctor_base=0\nbase_ref=1\n' md5=e9d5d17f2a11

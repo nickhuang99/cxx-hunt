@@ -1,0 +1,6 @@
+# 10-numeric-random-discrete-distribution-discrete-distribution - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='n=3 p0=0.25 p2=0.5\neq_w=0.111111\npt_n=2\n' md5=9385f79d2ec7
+clang cc=0 run=0 same_out=true stdout='n=3 p0=0.25 p2=0.5\neq_w=0.111111\npt_n=2\n' md5=9385f79d2ec7
+ftlc  cc=0 run=0 same_out=true stdout='n=3 p0=0.25 p2=0.5\neq_w=0.111111\npt_n=2\n' md5=9385f79d2ec7

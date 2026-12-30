@@ -1,0 +1,6 @@
+# 09-string-wide-wcstof - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='f=1.5 d=-25 ld=0.125\ninf=1 erange=1 nan=1\n' md5=86ccd85aafd2
+clang cc=0 run=0 same_out=true stdout='f=1.5 d=-25 ld=0.125\ninf=1 erange=1 nan=1\n' md5=86ccd85aafd2
+ftlc  cc=0 run=0 same_out=true stdout='f=1.5 d=-25 ld=0.125\ninf=1 erange=1 nan=1\n' md5=86ccd85aafd2

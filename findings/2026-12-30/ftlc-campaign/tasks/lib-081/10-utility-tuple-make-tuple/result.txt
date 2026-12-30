@@ -1,0 +1,6 @@
+# 10-utility-tuple-make-tuple - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sz=4 1 a 2.5 s\nempty_sz=0\ncopy=5 9\n' md5=c8b82d8279c6
+clang cc=0 run=0 same_out=true stdout='sz=4 1 a 2.5 s\nempty_sz=0\ncopy=5 9\n' md5=c8b82d8279c6
+ftlc  cc=0 run=0 same_out=true stdout='sz=4 1 a 2.5 s\nempty_sz=0\ncopy=5 9\n' md5=c8b82d8279c6

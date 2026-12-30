@@ -1,0 +1,6 @@
+# 05-numeric-valarray-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=2:4 b=3:3\nback=3:1\n' md5=79e58af808e3
+clang cc=0 run=0 same_out=true stdout='a=2:4 b=3:3\nback=3:1\n' md5=79e58af808e3
+ftlc  cc=0 run=0 same_out=true stdout='a=2:4 b=3:3\nback=3:1\n' md5=79e58af808e3

@@ -1,0 +1,6 @@
+# 11-numeric-math-isfinite - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='n=1 z=1 d=1 inf=0 nan=0\nf=1 l=1\nint=1\n' md5=f80a56d533e7
+clang cc=0 run=0 same_out=true stdout='n=1 z=1 d=1 inf=0 nan=0\nf=1 l=1\nint=1\n' md5=f80a56d533e7
+ftlc  cc=0 run=0 same_out=true stdout='n=1 z=1 d=1 inf=0 nan=0\nf=1 l=1\nint=1\n' md5=f80a56d533e7

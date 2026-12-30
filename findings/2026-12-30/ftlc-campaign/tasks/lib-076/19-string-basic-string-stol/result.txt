@@ -1,0 +1,6 @@
+# 19-string-basic-string-stol - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='i=-42 pos=5 l=2147483648 ll=9000000000\nhex=255\ninval=1\noor=1\np2=5\n' md5=8f0543872e92
+clang cc=0 run=0 same_out=true stdout='i=-42 pos=5 l=2147483648 ll=9000000000\nhex=255\ninval=1\noor=1\np2=5\n' md5=8f0543872e92
+ftlc  cc=0 run=0 same_out=true stdout='i=-42 pos=5 l=2147483648 ll=9000000000\nhex=255\ninval=1\noor=1\np2=5\n' md5=8f0543872e92

@@ -1,0 +1,6 @@
+# 18-numeric-fenv-feclearexcept - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='clear=1\nraised=1 afterclear=1\n' md5=ef136253bf71
+clang cc=0 run=0 same_out=true stdout='clear=1\nraised=1 afterclear=1\n' md5=ef136253bf71
+ftlc  cc=0 run=0 same_out=true stdout='clear=1\nraised=1 afterclear=1\n' md5=ef136253bf71

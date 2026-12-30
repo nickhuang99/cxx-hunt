@@ -1,0 +1,6 @@
+# 01-numeric-math-rint - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=1 b=1 tie=1 1\nneg=1 1\nf=1 l=1\nlrint=3 lround=3 ll=-3\ninf=1 nan=1\n' md5=01df55ebf16e
+clang cc=0 run=0 same_out=true stdout='a=1 b=1 tie=1 1\nneg=1 1\nf=1 l=1\nlrint=3 lround=3 ll=-3\ninf=1 nan=1\n' md5=01df55ebf16e
+ftlc  cc=0 run=0 same_out=true stdout='a=1 b=1 tie=1 1\nneg=1 1\nf=1 l=1\nlrint=3 lround=3 ll=-3\ninf=1 nan=1\n' md5=01df55ebf16e

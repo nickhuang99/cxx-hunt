@@ -1,0 +1,6 @@
+# 18-numeric-random-fisher-f-distribution-operator-ltltgtgt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 m=2.5 n=3.5\nfail=1\n' md5=de1b424bb390
+clang cc=0 run=0 same_out=true stdout='eq=1 m=2.5 n=3.5\nfail=1\n' md5=de1b424bb390
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 m=2.5 n=3.5\nfail=1\n' md5=de1b424bb390

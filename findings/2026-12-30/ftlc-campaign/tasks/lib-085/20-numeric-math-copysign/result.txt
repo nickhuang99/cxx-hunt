@@ -1,0 +1,6 @@
+# 20-numeric-math-copysign - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=-3 b=3\nzero=1\nnegzero=0\nf=-2 l=-2\nnan=1 signed=-1\n' md5=99b042527ce5
+clang cc=0 run=0 same_out=true stdout='a=-3 b=3\nzero=1\nnegzero=0\nf=-2 l=-2\nnan=1 signed=-1\n' md5=99b042527ce5
+ftlc  cc=0 run=0 same_out=true stdout='a=-3 b=3\nzero=1\nnegzero=0\nf=-2 l=-2\nnan=1 signed=-1\n' md5=99b042527ce5

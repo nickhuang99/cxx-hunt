@@ -1,0 +1,6 @@
+# 15-string-basic-string-begin - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='b=h dist=5 cb=h\nmod=Hello\nempty=1\nconst=a\nrange=ello\n' md5=16e98703b87b
+clang cc=0 run=0 same_out=true stdout='b=h dist=5 cb=h\nmod=Hello\nempty=1\nconst=a\nrange=ello\n' md5=16e98703b87b
+ftlc  cc=0 run=0 same_out=true stdout='b=h dist=5 cb=h\nmod=Hello\nempty=1\nconst=a\nrange=ello\n' md5=16e98703b87b

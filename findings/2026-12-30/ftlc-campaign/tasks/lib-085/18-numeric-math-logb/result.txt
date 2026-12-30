@@ -1,0 +1,6 @@
+# 18-numeric-math-logb - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nneg=3 same=1\nf=3 l=3\nzero_is_inf=1 nan=1 inf=1\n' md5=14f06f8fd57d
+clang cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nneg=3 same=1\nf=3 l=3\nzero_is_inf=1 nan=1 inf=1\n' md5=14f06f8fd57d
+ftlc  cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nneg=3 same=1\nf=3 l=3\nzero_is_inf=1 nan=1 inf=1\n' md5=14f06f8fd57d

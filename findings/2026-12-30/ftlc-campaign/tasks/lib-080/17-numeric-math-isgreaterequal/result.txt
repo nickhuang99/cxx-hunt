@@ -1,0 +1,6 @@
+# 17-numeric-math-isgreaterequal - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='t=1 eq=1 f=0\nnan=0 0\nf=1 l=0\n' md5=dc473f4e88c4
+clang cc=0 run=0 same_out=true stdout='t=1 eq=1 f=0\nnan=0 0\nf=1 l=0\n' md5=dc473f4e88c4
+ftlc  cc=0 run=0 same_out=true stdout='t=1 eq=1 f=0\nnan=0 0\nf=1 l=0\n' md5=dc473f4e88c4

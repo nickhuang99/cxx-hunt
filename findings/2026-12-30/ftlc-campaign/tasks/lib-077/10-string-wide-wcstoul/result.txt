@@ -1,0 +1,6 @@
+# 10-string-wide-wcstoul - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='u=255 uu=18446744073709551615 errno=0\nbig=18446744073709551615 erange=1\n' md5=f177421f3139
+clang cc=0 run=0 same_out=true stdout='u=255 uu=18446744073709551615 errno=0\nbig=18446744073709551615 erange=1\n' md5=f177421f3139
+ftlc  cc=0 run=0 same_out=true stdout='u=255 uu=18446744073709551615 errno=0\nbig=18446744073709551615 erange=1\n' md5=f177421f3139

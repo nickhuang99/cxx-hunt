@@ -1,0 +1,6 @@
+# 02-numeric-random-lognormal-distribution-param - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pt=1,0.5\neq=1 now=2,1\n' md5=1c5b797ca0fd
+clang cc=0 run=0 same_out=true stdout='pt=1,0.5\neq=1 now=2,1\n' md5=1c5b797ca0fd
+ftlc  cc=0 run=0 same_out=true stdout='pt=1,0.5\neq=1 now=2,1\n' md5=1c5b797ca0fd

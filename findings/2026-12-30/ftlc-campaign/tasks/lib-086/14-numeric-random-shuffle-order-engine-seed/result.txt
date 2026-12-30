@@ -1,0 +1,6 @@
+# 14-numeric-random-shuffle-order-engine-seed - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='seed_eq=1\nseedseq_eq=1\n' md5=3a8f9cd40602
+clang cc=0 run=0 same_out=true stdout='seed_eq=1\nseedseq_eq=1\n' md5=3a8f9cd40602
+ftlc  cc=0 run=0 same_out=true stdout='seed_eq=1\nseedseq_eq=1\n' md5=3a8f9cd40602

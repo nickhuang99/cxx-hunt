@@ -1,0 +1,6 @@
+# 04-numeric-random-poisson-distribution-param - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pt_mean=4\nset_mean=1.5 eq=1\n' md5=2d3b5b404f08
+clang cc=0 run=0 same_out=true stdout='pt_mean=4\nset_mean=1.5 eq=1\n' md5=2d3b5b404f08
+ftlc  cc=0 run=0 same_out=true stdout='pt_mean=4\nset_mean=1.5 eq=1\n' md5=2d3b5b404f08

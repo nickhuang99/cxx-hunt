@@ -1,0 +1,6 @@
+# 13-utility-tuple-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\nself=1\n' md5=0eaec01c8842
+clang cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\nself=1\n' md5=0eaec01c8842
+ftlc  cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\nself=1\n' md5=0eaec01c8842

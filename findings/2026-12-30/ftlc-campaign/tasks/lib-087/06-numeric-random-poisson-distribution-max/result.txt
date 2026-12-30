@@ -1,0 +1,6 @@
+# 06-numeric-random-poisson-distribution-max - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='max=2147483647 iq=1\nge_min=1\n' md5=1210ed6b4fce
+clang cc=0 run=0 same_out=true stdout='max=2147483647 iq=1\nge_min=1\n' md5=1210ed6b4fce
+ftlc  cc=0 run=0 same_out=true stdout='max=2147483647 iq=1\nge_min=1\n' md5=1210ed6b4fce

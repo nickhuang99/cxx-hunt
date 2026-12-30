@@ -1,0 +1,6 @@
+# 14-string-multibyte - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='mbrlen=1 mbtowc=1 wc=120 mblen=1\n' md5=81dc26b0c100
+clang cc=0 run=0 same_out=true stdout='mbrlen=1 mbtowc=1 wc=120 mblen=1\n' md5=81dc26b0c100
+ftlc  cc=0 run=0 same_out=true stdout='mbrlen=1 mbtowc=1 wc=120 mblen=1\n' md5=81dc26b0c100

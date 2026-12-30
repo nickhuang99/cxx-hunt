@@ -1,0 +1,7 @@
+# 09-numeric-random-random-device-random-device - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='result_type=1 min=0 max=4294967295\nrange=1\nok=1\n' md5=10d7ffd4829b
+clang cc=0 run=0 same_out=true stdout='result_type=1 min=0 max=4294967295\nrange=1\nok=1\n' md5=10d7ffd4829b
+ftlc  cc=0 run=0 same_out=true stdout='result_type=1 min=0 max=4294967295\nrange=1\nok=1\n' md5=10d7ffd4829b
+      warnings[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-086/09-numeric-random-random-device-random-device/case.cpp:6:20: warning: unused variable 'b' [-Wu

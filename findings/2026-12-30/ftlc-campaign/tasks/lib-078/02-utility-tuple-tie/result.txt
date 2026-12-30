@@ -1,0 +1,6 @@
+# 02-utility-tuple-tie - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=7 b=0 c=z sz=3\n' md5=3ec8f5ca6387
+clang cc=0 run=0 same_out=true stdout='a=7 b=0 c=z sz=3\n' md5=3ec8f5ca6387
+ftlc  cc=0 run=0 same_out=true stdout='a=7 b=0 c=z sz=3\n' md5=3ec8f5ca6387

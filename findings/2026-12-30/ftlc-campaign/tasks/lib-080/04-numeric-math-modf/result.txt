@@ -1,0 +1,6 @@
+# 04-numeric-math-modf - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='fp=0.25 ip=3\nneg fp=-0.25 ip=-3\nnegzero=1 ip=1 fp=-0.75\nf=0.5 1\nl=-0.5 -1\ninf: fp_nan=0 ip_inf=1\n' md5=151f61e20b01
+clang cc=0 run=0 same_out=true stdout='fp=0.25 ip=3\nneg fp=-0.25 ip=-3\nnegzero=1 ip=1 fp=-0.75\nf=0.5 1\nl=-0.5 -1\ninf: fp_nan=0 ip_inf=1\n' md5=151f61e20b01
+ftlc  cc=0 run=0 same_out=true stdout='fp=0.25 ip=3\nneg fp=-0.25 ip=-3\nnegzero=1 ip=1 fp=-0.75\nf=0.5 1\nl=-0.5 -1\ninf: fp_nan=0 ip_inf=1\n' md5=151f61e20b01

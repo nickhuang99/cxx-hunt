@@ -1,0 +1,6 @@
+# 16-string-basic-string-end - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='dist=2 last=b cend_eq=1\nafter_push=3\nconst_end=2\n' md5=4b08841dfe17
+clang cc=0 run=0 same_out=true stdout='dist=2 last=b cend_eq=1\nafter_push=3\nconst_end=2\n' md5=4b08841dfe17
+ftlc  cc=0 run=0 same_out=true stdout='dist=2 last=b cend_eq=1\nafter_push=3\nconst_end=2\n' md5=4b08841dfe17

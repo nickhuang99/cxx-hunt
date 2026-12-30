@@ -1,0 +1,6 @@
+# 13-numeric-random-discrete-distribution-param - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='n=2\ngrow=3 eq=1\n' md5=ccb972a4d70c
+clang cc=0 run=0 same_out=true stdout='n=2\ngrow=3 eq=1\n' md5=ccb972a4d70c
+ftlc  cc=0 run=0 same_out=true stdout='n=2\ngrow=3 eq=1\n' md5=ccb972a4d70c

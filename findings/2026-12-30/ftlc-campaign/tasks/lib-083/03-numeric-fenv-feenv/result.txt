@@ -1,0 +1,6 @@
+# 03-numeric-fenv-feenv - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='flags_restored=1 round_restored=1\ndfl=0\n' md5=22df21e8e1c0
+clang cc=0 run=0 same_out=true stdout='flags_restored=1 round_restored=1\ndfl=0\n' md5=22df21e8e1c0
+ftlc  cc=0 run=0 same_out=true stdout='flags_restored=1 round_restored=1\ndfl=0\n' md5=22df21e8e1c0

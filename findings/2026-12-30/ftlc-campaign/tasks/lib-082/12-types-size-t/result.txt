@@ -1,0 +1,6 @@
+# 12-types-size-t - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='s=4 max=1 uns=1\nelem=4\n' md5=92697c96fa81
+clang cc=0 run=0 same_out=true stdout='s=4 max=1 uns=1\nelem=4\n' md5=92697c96fa81
+ftlc  cc=0 run=0 same_out=true stdout='s=4 max=1 uns=1\nelem=4\n' md5=92697c96fa81

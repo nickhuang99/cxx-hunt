@@ -1,0 +1,6 @@
+# 06-numeric-random-exponential-distribution-operator-ltltgtgt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 lambda=2.5\nfail=1\n' md5=1c162464effc
+clang cc=0 run=0 same_out=true stdout='eq=1 lambda=2.5\nfail=1\n' md5=1c162464effc
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 lambda=2.5\nfail=1\n' md5=1c162464effc

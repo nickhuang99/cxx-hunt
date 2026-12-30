@@ -1,0 +1,6 @@
+# 01-numeric-fenv-feexceptflag - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='get=0 set=0 ovf=1 inv=0\n' md5=ec29405ab21a
+clang cc=0 run=0 same_out=true stdout='get=0 set=0 ovf=1 inv=0\n' md5=ec29405ab21a
+ftlc  cc=0 run=0 same_out=true stdout='get=0 set=0 ovf=1 inv=0\n' md5=ec29405ab21a

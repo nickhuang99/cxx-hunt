@@ -1,0 +1,8 @@
+# 02-types-floating-point - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-076/02-types-floating-point/case.cpp:6:8: error: 'float32_t' is not a member of 'std'
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-076/02-types-floating-point/case.cpp:6:8: error: no type named 'float32_t' in namespace 'std'
+ftlc  cc=0 run=0 same_out=false stdout='x=1.5\n' md5=85a176959228

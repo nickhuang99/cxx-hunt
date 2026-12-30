@@ -1,0 +1,6 @@
+# 03-numeric-math-ldexp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nunder=1\nov=1 inf=1\nint-arg=1\n' md5=6f90669f1fdd
+clang cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nunder=1\nov=1 inf=1\nint-arg=1\n' md5=6f90669f1fdd
+ftlc  cc=0 run=0 same_out=true stdout='a=1 b=1 c=1\nf=1 l=1\nunder=1\nov=1 inf=1\nint-arg=1\n' md5=6f90669f1fdd

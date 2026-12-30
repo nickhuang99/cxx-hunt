@@ -1,0 +1,6 @@
+# 02-numeric-fenv-feround - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='default_tonear=1\nset_up=0 now_up=1\ndown=0 1\nrestored=1 bad=1\n' md5=a3026db60b47
+clang cc=0 run=0 same_out=true stdout='default_tonear=1\nset_up=0 now_up=1\ndown=0 1\nrestored=1 bad=1\n' md5=a3026db60b47
+ftlc  cc=0 run=0 same_out=true stdout='default_tonear=1\nset_up=0 now_up=1\ndown=0 1\nrestored=1 bad=1\n' md5=a3026db60b47

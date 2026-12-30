@@ -1,0 +1,6 @@
+# 04-string-byte-atoi - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=42 b=-17 c=0 d=2147483647\nl=-5 ll=9000000000 seven=7\n' md5=b82d2b6a76af
+clang cc=0 run=0 same_out=true stdout='a=42 b=-17 c=0 d=2147483647\nl=-5 ll=9000000000 seven=7\n' md5=b82d2b6a76af
+ftlc  cc=0 run=0 same_out=true stdout='a=42 b=-17 c=0 d=2147483647\nl=-5 ll=9000000000 seven=7\n' md5=b82d2b6a76af

@@ -1,0 +1,8 @@
+# 13-string-multibyte-mbrtoc8 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-077/13-string-multibyte-mbrtoc8/case.cpp:6:25: error: 'char8_t' was not declared in this scope; did you mean 'wchar_t'?
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-077/13-string-multibyte-mbrtoc8/case.cpp:6:25: error: unknown type name 'char8_t'
+ftlc  cc=0 run=0 same_out=false stdout='r=1 c=65\n' md5=176b137a9630

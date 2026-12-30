@@ -1,0 +1,6 @@
+# 05-numeric-fenv-feupdateenv - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=0 round=1 inexact=1\ndfl=0\n' md5=629fa7db1ac2
+clang cc=0 run=0 same_out=true stdout='r=0 round=1 inexact=1\ndfl=0\n' md5=629fa7db1ac2
+ftlc  cc=0 run=0 same_out=true stdout='r=0 round=1 inexact=1\ndfl=0\n' md5=629fa7db1ac2

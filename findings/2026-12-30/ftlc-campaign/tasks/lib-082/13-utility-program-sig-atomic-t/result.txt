@@ -1,0 +1,6 @@
+# 13-utility-program-sig-atomic-t - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='flag=1 sz_pos=1\n' md5=5af29c369a13
+clang cc=0 run=0 same_out=true stdout='flag=1 sz_pos=1\n' md5=5af29c369a13
+ftlc  cc=0 run=0 same_out=true stdout='flag=1 sz_pos=1\n' md5=5af29c369a13

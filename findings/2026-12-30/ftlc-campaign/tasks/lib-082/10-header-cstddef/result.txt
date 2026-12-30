@@ -1,0 +1,6 @@
+# 10-header-cstddef - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sz=8 pd=8 np=8 off=4\nmaxalign=16 byte=1\nnull=1\n' md5=852e925cb56c
+clang cc=0 run=0 same_out=true stdout='sz=8 pd=8 np=8 off=4\nmaxalign=16 byte=1\nnull=1\n' md5=852e925cb56c
+ftlc  cc=0 run=0 same_out=true stdout='sz=8 pd=8 np=8 off=4\nmaxalign=16 byte=1\nnull=1\n' md5=852e925cb56c

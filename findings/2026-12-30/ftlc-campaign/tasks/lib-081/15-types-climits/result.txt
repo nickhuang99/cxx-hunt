@@ -1,0 +1,6 @@
+# 15-types-climits - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='char_bit=8\nchar=-128..127 schar=-128..127 uchar=255\nshort=-32768,32767 int=-2147483648,2147483647 uint=4294967295\nlong_pos=1 longlong_pos=1\nmb_len_max=16\n' md5=6bee6edc00a1
+clang cc=0 run=0 same_out=true stdout='char_bit=8\nchar=-128..127 schar=-128..127 uchar=255\nshort=-32768,32767 int=-2147483648,2147483647 uint=4294967295\nlong_pos=1 longlong_pos=1\nmb_len_max=16\n' md5=6bee6edc00a1
+ftlc  cc=0 run=0 same_out=true stdout='char_bit=8\nchar=-128..127 schar=-128..127 uchar=255\nshort=-32768,32767 int=-2147483648,2147483647 uint=4294967295\nlong_pos=1 longlong_pos=1\nmb_len_max=16\n' md5=6bee6edc00a1

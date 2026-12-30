@@ -1,0 +1,6 @@
+# 04-utility-program-quick-exit - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='quick-handler\n' md5=33a5b622a7c3
+clang cc=0 run=0 same_out=true stdout='quick-handler\n' md5=33a5b622a7c3
+ftlc  cc=0 run=0 same_out=true stdout='quick-handler\n' md5=33a5b622a7c3

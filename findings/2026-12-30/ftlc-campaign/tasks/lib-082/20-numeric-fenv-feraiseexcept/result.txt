@@ -1,0 +1,6 @@
+# 20-numeric-fenv-feraiseexcept - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='ovf=1 inv=0\ninex=1\n' md5=81365fc9f20e
+clang cc=0 run=0 same_out=true stdout='ovf=1 inv=0\ninex=1\n' md5=81365fc9f20e
+ftlc  cc=0 run=0 same_out=true stdout='ovf=1 inv=0\ninex=1\n' md5=81365fc9f20e

@@ -1,0 +1,6 @@
+# 05-string-basic-string-rbegin - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=d dist=4 cr=d\nrev=dcba\nmod=abcD\n' md5=b6147d1c8124
+clang cc=0 run=0 same_out=true stdout='r=d dist=4 cr=d\nrev=dcba\nmod=abcD\n' md5=b6147d1c8124
+ftlc  cc=0 run=0 same_out=true stdout='r=d dist=4 cr=d\nrev=dcba\nmod=abcD\n' md5=b6147d1c8124

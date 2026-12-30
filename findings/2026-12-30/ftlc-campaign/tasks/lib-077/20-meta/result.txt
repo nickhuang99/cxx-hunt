@@ -1,0 +1,6 @@
+# 20-meta - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='same=1 cond=1\nid=4 20\nbase=1 const=1 arith=1\nrank=2 size=4\n' md5=94cf60c138b9
+clang cc=0 run=0 same_out=true stdout='same=1 cond=1\nid=4 20\nbase=1 const=1 arith=1\nrank=2 size=4\n' md5=94cf60c138b9
+ftlc  cc=0 run=0 same_out=true stdout='same=1 cond=1\nid=4 20\nbase=1 const=1 arith=1\nrank=2 size=4\n' md5=94cf60c138b9

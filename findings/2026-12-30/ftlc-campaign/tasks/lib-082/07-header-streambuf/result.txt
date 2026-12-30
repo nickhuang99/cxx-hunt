@@ -1,0 +1,6 @@
+# 07-header-streambuf - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='c=a d=b\nrdbuf=1\n' md5=073729b6ad45
+clang cc=0 run=0 same_out=true stdout='c=a d=b\nrdbuf=1\n' md5=073729b6ad45
+ftlc  cc=0 run=0 same_out=true stdout='c=a d=b\nrdbuf=1\n' md5=073729b6ad45

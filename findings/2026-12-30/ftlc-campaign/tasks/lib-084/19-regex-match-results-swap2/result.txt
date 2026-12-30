@@ -1,0 +1,6 @@
+# 19-regex-match-results-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='m1=123 m2_ready=0\nswapped=123 ready=0\nback=123\n' md5=ba529090dfa9
+clang cc=0 run=0 same_out=true stdout='m1=123 m2_ready=0\nswapped=123 ready=0\nback=123\n' md5=ba529090dfa9
+ftlc  cc=0 run=0 same_out=true stdout='m1=123 m2_ready=0\nswapped=123 ready=0\nback=123\n' md5=ba529090dfa9

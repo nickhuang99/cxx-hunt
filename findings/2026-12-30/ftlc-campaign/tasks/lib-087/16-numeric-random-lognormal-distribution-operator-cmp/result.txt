@@ -1,0 +1,6 @@
+# 16-numeric-random-lognormal-distribution-operator-cmp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 ne=1\npt_eq=1\n' md5=b71bf5045fe1
+clang cc=0 run=0 same_out=true stdout='eq=1 ne=1\npt_eq=1\n' md5=b71bf5045fe1
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 ne=1\npt_eq=1\n' md5=b71bf5045fe1

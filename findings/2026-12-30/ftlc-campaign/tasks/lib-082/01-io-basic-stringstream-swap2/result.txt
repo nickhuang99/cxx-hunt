@@ -1,0 +1,6 @@
+# 01-io-basic-stringstream-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='after=y=2 x=1\nparse=y=2 0\nback=x=1\n' md5=314359b43fde
+clang cc=0 run=0 same_out=true stdout='after=y=2 x=1\nparse=y=2 0\nback=x=1\n' md5=314359b43fde
+ftlc  cc=0 run=0 same_out=true stdout='after=y=2 x=1\nparse=y=2 0\nback=x=1\n' md5=314359b43fde

@@ -1,0 +1,6 @@
+# 06-string-basic-string-rend - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='dist=3 first=x crend_eq=1\nrev=zyx\nempty=1\n' md5=15da9abc8e63
+clang cc=0 run=0 same_out=true stdout='dist=3 first=x crend_eq=1\nrev=zyx\nempty=1\n' md5=15da9abc8e63
+ftlc  cc=0 run=0 same_out=true stdout='dist=3 first=x crend_eq=1\nrev=zyx\nempty=1\n' md5=15da9abc8e63

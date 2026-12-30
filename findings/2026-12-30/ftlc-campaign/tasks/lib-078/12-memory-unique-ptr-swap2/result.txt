@@ -1,0 +1,6 @@
+# 12-memory-unique-ptr-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=2 b=1\nback=1\nnull=1 a_null=1\n' md5=2759a8acb0ab
+clang cc=0 run=0 same_out=true stdout='a=2 b=1\nback=1\nnull=1 a_null=1\n' md5=2759a8acb0ab
+ftlc  cc=0 run=0 same_out=true stdout='a=2 b=1\nback=1\nnull=1 a_null=1\n' md5=2759a8acb0ab

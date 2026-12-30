@@ -1,0 +1,6 @@
+# 02-header-string - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='len=4 wlen=1 cmp=1 npos=1 slen_t=8\nto=1\nto_string=42 stoi=7\nu16ok=1 u32ok=1\n' md5=0d920d350dc0
+clang cc=0 run=0 same_out=true stdout='len=4 wlen=1 cmp=1 npos=1 slen_t=8\nto=1\nto_string=42 stoi=7\nu16ok=1 u32ok=1\n' md5=0d920d350dc0
+ftlc  cc=0 run=0 same_out=true stdout='len=4 wlen=1 cmp=1 npos=1 slen_t=8\nto=1\nto_string=42 stoi=7\nu16ok=1 u32ok=1\n' md5=0d920d350dc0

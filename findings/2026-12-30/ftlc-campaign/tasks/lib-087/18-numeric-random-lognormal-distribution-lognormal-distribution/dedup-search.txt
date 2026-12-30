@@ -1,0 +1,4 @@
+# GitHub 查重（curl api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>，2026-12-30）
+q=repo:rysana-os/ftlc -std=c++11 header -> hit #1485 [open]
+  #1485 open  C++11: qualified template-id typedef direct-initialized with a functional cast of the same type is rejected (expected ')' but found '(') — breaks std::*_distribution::param_type
+-> SAME issue (already filed). Recorded as known #1485, no new issue-draft body beyond this one.

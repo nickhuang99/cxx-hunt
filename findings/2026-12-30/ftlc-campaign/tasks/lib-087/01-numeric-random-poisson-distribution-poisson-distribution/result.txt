@@ -1,0 +1,7 @@
+# 01-numeric-random-poisson-distribution-poisson-distribution - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=false stdout='mean=4 default=1 param=2.5\nsample=1\n' md5=49e23ebd4f06
+clang cc=0 run=0 same_out=false stdout='mean=4 default=1 param=2.5\nsample=1\n' md5=49e23ebd4f06
+ftlc  cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-087/01-numeric-random-poisson-distribution-poisson-distribution/case.cpp:7:78: error: expected ')' but found '('

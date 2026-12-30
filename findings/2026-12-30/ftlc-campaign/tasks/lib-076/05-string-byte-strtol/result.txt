@@ -1,0 +1,6 @@
+# 05-string-byte-strtol - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='v=-31 rest=[ rest] errno=0\nll=9223372036854775807 errno=0\noct=0 rest=[8] errno=0\nov=9223372036854775807 erange=1\n' md5=e7451e89d717
+clang cc=0 run=0 same_out=true stdout='v=-31 rest=[ rest] errno=0\nll=9223372036854775807 errno=0\noct=0 rest=[8] errno=0\nov=9223372036854775807 erange=1\n' md5=e7451e89d717
+ftlc  cc=0 run=0 same_out=true stdout='v=-31 rest=[ rest] errno=0\nll=9223372036854775807 errno=0\noct=0 rest=[8] errno=0\nov=9223372036854775807 erange=1\n' md5=e7451e89d717

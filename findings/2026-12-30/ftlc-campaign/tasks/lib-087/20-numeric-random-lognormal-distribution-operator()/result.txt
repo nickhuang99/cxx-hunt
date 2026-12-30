@@ -1,0 +1,6 @@
+# 20-numeric-random-lognormal-distribution-operator() - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pos_finite=1\ns0=1\nmean_kept=0\n' md5=0e4988d4bb43
+clang cc=0 run=0 same_out=true stdout='pos_finite=1\ns0=1\nmean_kept=0\n' md5=0e4988d4bb43
+ftlc  cc=0 run=0 same_out=true stdout='pos_finite=1\ns0=1\nmean_kept=0\n' md5=0e4988d4bb43

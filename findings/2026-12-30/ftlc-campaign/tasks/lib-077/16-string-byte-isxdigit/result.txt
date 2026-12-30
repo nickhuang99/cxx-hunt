@@ -1,0 +1,6 @@
+# 16-string-byte-isxdigit - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='count=6 zero=1 eof=1 space=0\n' md5=ad3a66161b26
+clang cc=0 run=0 same_out=true stdout='count=6 zero=1 eof=1 space=0\n' md5=ad3a66161b26
+ftlc  cc=0 run=0 same_out=true stdout='count=6 zero=1 eof=1 space=0\n' md5=ad3a66161b26

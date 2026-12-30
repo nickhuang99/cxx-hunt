@@ -1,0 +1,6 @@
+# 18-string-wide-iswblank - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sp=1 tab=1 nl=0 alpha=0 eof=1\nvtab=0 nul=0\n' md5=6d407a556cae
+clang cc=0 run=0 same_out=true stdout='sp=1 tab=1 nl=0 alpha=0 eof=1\nvtab=0 nul=0\n' md5=6d407a556cae
+ftlc  cc=0 run=0 same_out=true stdout='sp=1 tab=1 nl=0 alpha=0 eof=1\nvtab=0 nul=0\n' md5=6d407a556cae

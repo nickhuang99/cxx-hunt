@@ -1,0 +1,6 @@
+# 06-header-ios - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='s=ff,42,true\np=1.50\nfl=1\n' md5=f78e1b6754a3
+clang cc=0 run=0 same_out=true stdout='s=ff,42,true\np=1.50\nfl=1\n' md5=f78e1b6754a3
+ftlc  cc=0 run=0 same_out=true stdout='s=ff,42,true\np=1.50\nfl=1\n' md5=f78e1b6754a3

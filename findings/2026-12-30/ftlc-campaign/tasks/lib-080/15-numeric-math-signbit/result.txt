@@ -1,0 +1,6 @@
+# 15-numeric-math-signbit - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='neg=1 pos=0 negzero=1 poszero=0\nneg_nan=1\nf=1 l=1\nint=1\n' md5=b493b5795bf8
+clang cc=0 run=0 same_out=true stdout='neg=1 pos=0 negzero=1 poszero=0\nneg_nan=1\nf=1 l=1\nint=1\n' md5=b493b5795bf8
+ftlc  cc=0 run=0 same_out=true stdout='neg=1 pos=0 negzero=1 poszero=0\nneg_nan=1\nf=1 l=1\nint=1\n' md5=b493b5795bf8

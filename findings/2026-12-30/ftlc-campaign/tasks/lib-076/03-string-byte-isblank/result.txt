@@ -1,0 +1,6 @@
+# 03-string-byte-isblank - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='blanks=2 alpha=0 nul=0 eof=1\nspace=1 vtab=0 tab=1 nl=0\n' md5=35db9a3a911c
+clang cc=0 run=0 same_out=true stdout='blanks=2 alpha=0 nul=0 eof=1\nspace=1 vtab=0 tab=1 nl=0\n' md5=35db9a3a911c
+ftlc  cc=0 run=0 same_out=true stdout='blanks=2 alpha=0 nul=0 eof=1\nspace=1 vtab=0 tab=1 nl=0\n' md5=35db9a3a911c

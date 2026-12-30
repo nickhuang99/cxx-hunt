@@ -1,0 +1,6 @@
+# 13-numeric-random-exponential-distribution-max - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='max=1 eq=1\n' md5=23ae1f72217b
+clang cc=0 run=0 same_out=true stdout='max=1 eq=1\n' md5=23ae1f72217b
+ftlc  cc=0 run=0 same_out=true stdout='max=1 eq=1\n' md5=23ae1f72217b

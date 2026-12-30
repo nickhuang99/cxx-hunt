@@ -1,0 +1,6 @@
+# 04-numeric-random-lognormal-distribution-max - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='max=1 iq=1\nge_min=1\n' md5=949a2f4b456b
+clang cc=0 run=0 same_out=true stdout='max=1 iq=1\nge_min=1\n' md5=949a2f4b456b
+ftlc  cc=0 run=0 same_out=true stdout='max=1 iq=1\nge_min=1\n' md5=949a2f4b456b

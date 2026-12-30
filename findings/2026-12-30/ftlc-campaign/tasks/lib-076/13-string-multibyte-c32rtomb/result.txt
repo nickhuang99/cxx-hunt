@@ -1,0 +1,6 @@
+# 13-string-multibyte-c32rtomb - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=18446744073709551615 b=000000\nr2=18446744073709551615 b2=00000000\n' md5=0bb9bf3d837c
+clang cc=0 run=0 same_out=true stdout='r=18446744073709551615 b=000000\nr2=18446744073709551615 b2=00000000\n' md5=0bb9bf3d837c
+ftlc  cc=0 run=0 same_out=true stdout='r=18446744073709551615 b=000000\nr2=18446744073709551615 b2=00000000\n' md5=0bb9bf3d837c

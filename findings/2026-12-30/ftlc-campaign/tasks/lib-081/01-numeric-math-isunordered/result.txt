@@ -1,0 +1,6 @@
+# 01-numeric-math-isunordered - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='nn=1 n1=1 1n=1 ord=0 eq=0\nf=1 l=0\n' md5=d8f50619d2a9
+clang cc=0 run=0 same_out=true stdout='nn=1 n1=1 1n=1 ord=0 eq=0\nf=1 l=0\n' md5=d8f50619d2a9
+ftlc  cc=0 run=0 same_out=true stdout='nn=1 n1=1 1n=1 ord=0 eq=0\nf=1 l=0\n' md5=d8f50619d2a9

@@ -1,0 +1,7 @@
+# 04-numeric-random-seed-seq - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='size=3 out0_nz=1 g=1710881851 g2=1710881851\nempty_size=0 h=2872601305\n' md5=787489dc0b14
+clang cc=0 run=0 same_out=true stdout='size=3 out0_nz=1 g=1710881851 g2=1710881851\nempty_size=0 h=2872601305\n' md5=787489dc0b14
+      warnings[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-082/04-numeric-random-seed-seq/case.cpp:12:83: warning: format specifies type 'unsigned int' but t
+ftlc  cc=0 run=0 same_out=true stdout='size=3 out0_nz=1 g=1710881851 g2=1710881851\nempty_size=0 h=2872601305\n' md5=787489dc0b14

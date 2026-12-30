@@ -1,0 +1,6 @@
+# 12-numeric-math-isinf - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='inf=1 ninf=1 one=0 nan=0 zero=0\nf=1 l=1\n' md5=42a3ee8eb657
+clang cc=0 run=0 same_out=true stdout='inf=1 ninf=1 one=0 nan=0 zero=0\nf=1 l=1\n' md5=42a3ee8eb657
+ftlc  cc=0 run=0 same_out=true stdout='inf=1 ninf=1 one=0 nan=0 zero=0\nf=1 l=1\n' md5=42a3ee8eb657

@@ -1,0 +1,6 @@
+# 11-numeric-random-exponential-distribution-param - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pt=1\nset=4 eq=1\n' md5=a2ac012671ee
+clang cc=0 run=0 same_out=true stdout='pt=1\nset=4 eq=1\n' md5=a2ac012671ee
+ftlc  cc=0 run=0 same_out=true stdout='pt=1\nset=4 eq=1\n' md5=a2ac012671ee

@@ -1,0 +1,6 @@
+# 09-numeric-complex-proj - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1\ninf_re=1 im=0\nf=1\n' md5=6f6cf2daae7c
+clang cc=0 run=0 same_out=true stdout='eq=1\ninf_re=1 im=0\nf=1\n' md5=6f6cf2daae7c
+ftlc  cc=0 run=0 same_out=true stdout='eq=1\ninf_re=1 im=0\nf=1\n' md5=6f6cf2daae7c

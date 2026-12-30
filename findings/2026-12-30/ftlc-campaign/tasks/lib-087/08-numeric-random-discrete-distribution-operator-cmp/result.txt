@@ -1,0 +1,6 @@
+# 08-numeric-random-discrete-distribution-operator-cmp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 ne=1\nparam_eq=1\n' md5=1aefffd0e63f
+clang cc=0 run=0 same_out=true stdout='eq=1 ne=1\nparam_eq=1\n' md5=1aefffd0e63f
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 ne=1\nparam_eq=1\n' md5=1aefffd0e63f

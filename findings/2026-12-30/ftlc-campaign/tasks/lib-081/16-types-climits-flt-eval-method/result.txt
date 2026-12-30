@@ -1,0 +1,6 @@
+# 16-types-climits-flt-eval-method - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='FLT_EVAL_METHOD=0 is_one_of=1\nradix=2 mant=24 dig=15\n' md5=94333f382f66
+clang cc=0 run=0 same_out=true stdout='FLT_EVAL_METHOD=0 is_one_of=1\nradix=2 mant=24 dig=15\n' md5=94333f382f66
+ftlc  cc=0 run=0 same_out=true stdout='FLT_EVAL_METHOD=0 is_one_of=1\nradix=2 mant=24 dig=15\n' md5=94333f382f66

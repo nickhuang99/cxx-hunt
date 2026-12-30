@@ -1,0 +1,6 @@
+# 17-numeric-random-lognormal-distribution-operator-ltltgtgt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 m=1.5 s=0.25\nfail=1\n' md5=b03841a49586
+clang cc=0 run=0 same_out=true stdout='eq=1 m=1.5 s=0.25\nfail=1\n' md5=b03841a49586
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 m=1.5 s=0.25\nfail=1\n' md5=b03841a49586

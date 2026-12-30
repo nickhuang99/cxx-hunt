@@ -1,0 +1,6 @@
+# 13-utility-pair-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\n' md5=f5b70fce3265
+clang cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\n' md5=f5b70fce3265
+ftlc  cc=0 run=0 same_out=true stdout='a=2,b b=1,a\nback=1\n' md5=f5b70fce3265

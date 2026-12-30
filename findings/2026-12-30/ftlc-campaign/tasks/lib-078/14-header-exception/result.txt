@@ -1,0 +1,6 @@
+# 14-header-exception - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='before=0\ndtor_uncaught=0\ncaught=x\nnullptr=1\nre=y\n' md5=4923ab11c817
+clang cc=0 run=0 same_out=true stdout='before=0\ndtor_uncaught=0\ncaught=x\nnullptr=1\nre=y\n' md5=4923ab11c817
+ftlc  cc=0 run=0 same_out=true stdout='before=0\ndtor_uncaught=0\ncaught=x\nnullptr=1\nre=y\n' md5=4923ab11c817

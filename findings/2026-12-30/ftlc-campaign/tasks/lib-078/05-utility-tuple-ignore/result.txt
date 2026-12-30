@@ -1,0 +1,6 @@
+# 05-utility-tuple-ignore - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=3 s=hi\nignore-ok=1\n' md5=07aa6206fecd
+clang cc=0 run=0 same_out=true stdout='a=3 s=hi\nignore-ok=1\n' md5=07aa6206fecd
+ftlc  cc=0 run=0 same_out=true stdout='a=3 s=hi\nignore-ok=1\n' md5=07aa6206fecd

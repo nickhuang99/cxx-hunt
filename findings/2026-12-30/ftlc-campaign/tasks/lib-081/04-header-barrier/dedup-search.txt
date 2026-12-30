@@ -1,0 +1,7 @@
+# GitHub 查重（curl api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>，2026-12-30）
+q=repo:rysana-os/ftlc -std=c++11 header -> 10 hits; relevant:
+  #1615 open C++11: ftlc accepts C++17 <filesystem> / std::filesystem under -std=c++11 (missing version gate)
+  #1494 open C++11: unordered_set::contains (C++20) and unordered_*::extract/merge ...
+  #1614 open C++11: ftlc accepts C++14 std::tuple_size_v ...
+  #1244 open C++11: std::atomic<T> accepts non-trivially-copyable T
+-> same root (missing __cplusplus gate in embedded library); known family, NOT re-filed.

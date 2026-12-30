@@ -1,0 +1,7 @@
+# 18-numeric-math-lgamma - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='pos=1\nf=1\nl=1\nnan=1\n' md5=31c9af7dfae8
+clang cc=0 run=0 same_out=true stdout='pos=1\nf=1\nl=1\nnan=1\n' md5=31c9af7dfae8
+ftlc  cc=0 run=0 same_out=true stdout='pos=1\nf=1\nl=1\nnan=1\n' md5=31c9af7dfae8
+      warnings[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-079/18-numeric-math-lgamma/case.cpp:8:19: warning: unused variable 'inf' [-Wunused-variable]

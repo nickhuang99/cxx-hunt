@@ -1,0 +1,6 @@
+# 13-numeric-ratio-ratio-divide - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='=1/4 isquarter=1\n' md5=cf5941c1748d
+clang cc=0 run=0 same_out=true stdout='=1/4 isquarter=1\n' md5=cf5941c1748d
+ftlc  cc=0 run=0 same_out=true stdout='=1/4 isquarter=1\n' md5=cf5941c1748d

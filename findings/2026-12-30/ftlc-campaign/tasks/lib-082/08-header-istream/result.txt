@@ -1,0 +1,6 @@
+# 08-header-istream - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='i=42 d=3.5 w=word rest=line two\nu=a �\n' md5=f93d2f9cbcd8
+clang cc=0 run=0 same_out=true stdout='i=42 d=3.5 w=word rest=line two\nu=a �\n' md5=f93d2f9cbcd8
+ftlc  cc=0 run=0 same_out=true stdout='i=42 d=3.5 w=word rest=line two\nu=a �\n' md5=f93d2f9cbcd8

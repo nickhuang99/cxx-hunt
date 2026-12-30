@@ -1,0 +1,6 @@
+# 16-numeric-random-mersenne-twister-engine-operator-ltltgtgt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 next_eq=1\nfail=1\n' md5=62999e11cf81
+clang cc=0 run=0 same_out=true stdout='eq=1 next_eq=1\nfail=1\n' md5=62999e11cf81
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 next_eq=1\nfail=1\n' md5=62999e11cf81

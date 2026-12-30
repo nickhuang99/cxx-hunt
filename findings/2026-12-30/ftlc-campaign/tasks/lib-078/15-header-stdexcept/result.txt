@@ -1,0 +1,6 @@
+# 15-header-stdexcept - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='l1=ia\nl2=oor\ne1=rt\nl3=dm\nat_oor=1\n' md5=8dd4430eaad4
+clang cc=0 run=0 same_out=true stdout='l1=ia\nl2=oor\ne1=rt\nl3=dm\nat_oor=1\n' md5=8dd4430eaad4
+ftlc  cc=0 run=0 same_out=true stdout='l1=ia\nl2=oor\ne1=rt\nl3=dm\nat_oor=1\n' md5=8dd4430eaad4

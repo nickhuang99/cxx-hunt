@@ -1,0 +1,6 @@
+# 06-string-byte-strtoul - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='negwrap=1 errno=0\null=18446744073709551615 errno=0\nov=18446744073709551615 erange=1\n' md5=1a543192d54c
+clang cc=0 run=0 same_out=true stdout='negwrap=1 errno=0\null=18446744073709551615 errno=0\nov=18446744073709551615 erange=1\n' md5=1a543192d54c
+ftlc  cc=0 run=0 same_out=true stdout='negwrap=1 errno=0\null=18446744073709551615 errno=0\nov=18446744073709551615 erange=1\n' md5=1a543192d54c

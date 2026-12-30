@@ -1,0 +1,6 @@
+# 07-header-cstring - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='cpy=hello len=5\nmv=hehell\nset=xxx\ncmp=1 ch=1 mch=1\n' md5=2feefe5a356e
+clang cc=0 run=0 same_out=true stdout='cpy=hello len=5\nmv=hehell\nset=xxx\ncmp=1 ch=1 mch=1\n' md5=2feefe5a356e
+ftlc  cc=0 run=0 same_out=true stdout='cpy=hello len=5\nmv=hehell\nset=xxx\ncmp=1 ch=1 mch=1\n' md5=2feefe5a356e

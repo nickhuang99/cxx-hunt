@@ -1,0 +1,6 @@
+# 08-error-errno - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='erange=1\nassign=1\ncleared=1\nmacros=1\n' md5=2f310f97af24
+clang cc=0 run=0 same_out=true stdout='erange=1\nassign=1\ncleared=1\nmacros=1\n' md5=2f310f97af24
+ftlc  cc=0 run=0 same_out=true stdout='erange=1\nassign=1\ncleared=1\nmacros=1\n' md5=2f310f97af24

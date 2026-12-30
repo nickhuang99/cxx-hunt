@@ -1,0 +1,6 @@
+# 08-numeric-random - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='v_in=1 ige_sz=1 dbe_range=1\nbernoulli=0 exponential_ref=1\n' md5=67f954ff0448
+clang cc=0 run=0 same_out=true stdout='v_in=1 ige_sz=1 dbe_range=1\nbernoulli=0 exponential_ref=1\n' md5=67f954ff0448
+ftlc  cc=0 run=0 same_out=true stdout='v_in=1 ige_sz=1 dbe_range=1\nbernoulli=0 exponential_ref=1\n' md5=67f954ff0448

@@ -1,0 +1,6 @@
+# 03-utility-functional-mem-fn - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=42 v=21\nsum=12 ptr=42\n' md5=c62a164e08b2
+clang cc=0 run=0 same_out=true stdout='r=42 v=21\nsum=12 ptr=42\n' md5=c62a164e08b2
+ftlc  cc=0 run=0 same_out=true stdout='r=42 v=21\nsum=12 ptr=42\n' md5=c62a164e08b2

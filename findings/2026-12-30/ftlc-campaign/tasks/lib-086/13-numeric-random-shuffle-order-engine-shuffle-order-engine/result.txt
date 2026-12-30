@@ -1,0 +1,6 @@
+# 13-numeric-random-shuffle-order-engine-shuffle-order-engine - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='default_eq=1 f_ne_d=1\ne_eq=1 base_eq=0\n' md5=8d9ce52012bd
+clang cc=0 run=0 same_out=true stdout='default_eq=1 f_ne_d=1\ne_eq=1 base_eq=0\n' md5=8d9ce52012bd
+ftlc  cc=0 run=0 same_out=true stdout='default_eq=1 f_ne_d=1\ne_eq=1 base_eq=0\n' md5=8d9ce52012bd

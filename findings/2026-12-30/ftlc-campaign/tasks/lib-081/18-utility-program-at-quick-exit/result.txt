@@ -1,0 +1,6 @@
+# 18-utility-program-at-quick-exit - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='reg=0 0\n' md5=ed5adc034ece
+clang cc=0 run=0 same_out=true stdout='reg=0 0\n' md5=ed5adc034ece
+ftlc  cc=0 run=0 same_out=true stdout='reg=0 0\n' md5=ed5adc034ece

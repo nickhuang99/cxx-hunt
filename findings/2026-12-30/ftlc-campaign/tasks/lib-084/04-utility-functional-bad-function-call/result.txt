@@ -1,0 +1,6 @@
+# 04-utility-functional-bad-function-call - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='empty=1\ncaught=bad_function_call\ncaught2=1\n' md5=bda60b1267bf
+clang cc=0 run=0 same_out=true stdout='empty=1\ncaught=bad_function_call\ncaught2=1\n' md5=bda60b1267bf
+ftlc  cc=0 run=0 same_out=true stdout='empty=1\ncaught=bad_function_call\ncaught2=1\n' md5=bda60b1267bf

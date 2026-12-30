@@ -1,0 +1,6 @@
+# 17-numeric-ratio-ratio-less-equal - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='lt=1 eq=1 gt=0\n' md5=868d796127a7
+clang cc=0 run=0 same_out=true stdout='lt=1 eq=1 gt=0\n' md5=868d796127a7
+ftlc  cc=0 run=0 same_out=true stdout='lt=1 eq=1 gt=0\n' md5=868d796127a7

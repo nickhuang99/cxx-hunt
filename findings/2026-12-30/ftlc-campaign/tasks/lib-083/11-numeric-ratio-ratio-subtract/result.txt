@@ -1,0 +1,6 @@
+# 11-numeric-ratio-ratio-subtract - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='=1/6 issixth=1\nneg=1\n' md5=e4b86fbbf1c6
+clang cc=0 run=0 same_out=true stdout='=1/6 issixth=1\nneg=1\n' md5=e4b86fbbf1c6
+ftlc  cc=0 run=0 same_out=true stdout='=1/6 issixth=1\nneg=1\n' md5=e4b86fbbf1c6

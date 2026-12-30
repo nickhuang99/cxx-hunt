@@ -1,0 +1,6 @@
+# 10-numeric-random-random-device-entropy - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='entropy_nonneg=1 finite=1\nis_double=1\n' md5=3e2b51814035
+clang cc=0 run=0 same_out=true stdout='entropy_nonneg=1 finite=1\nis_double=1\n' md5=3e2b51814035
+ftlc  cc=0 run=0 same_out=true stdout='entropy_nonneg=1 finite=1\nis_double=1\n' md5=3e2b51814035

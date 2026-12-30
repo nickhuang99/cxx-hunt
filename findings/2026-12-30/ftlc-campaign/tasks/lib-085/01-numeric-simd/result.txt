@@ -1,0 +1,9 @@
+# 01-numeric-simd - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-085/01-numeric-simd/case.cpp:6:8: error: 'simd' is not a member of 'std'
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-085/01-numeric-simd/case.cpp:6:8: error: no member named 'simd' in namespace 'std'
+ftlc  cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-085/01-numeric-simd/case.cpp:3:2: error: 'simd' file not found

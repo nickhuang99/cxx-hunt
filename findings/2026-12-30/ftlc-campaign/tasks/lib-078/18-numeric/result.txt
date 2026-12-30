@@ -1,0 +1,6 @@
+# 18-numeric - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sum=10 ip=30 p3=10 iota=13\ncabs=1\n' md5=937001fdc82c
+clang cc=0 run=0 same_out=true stdout='sum=10 ip=30 p3=10 iota=13\ncabs=1\n' md5=937001fdc82c
+ftlc  cc=0 run=0 same_out=true stdout='sum=10 ip=30 p3=10 iota=13\ncabs=1\n' md5=937001fdc82c

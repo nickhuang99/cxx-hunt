@@ -1,0 +1,6 @@
+# 08-string-wide-wcstol - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='v=-31 rest=32 errno=0\nll=9223372036854775807 errno=0\nov=9223372036854775807 erange=1\n' md5=82cbc696a5d6
+clang cc=0 run=0 same_out=true stdout='v=-31 rest=32 errno=0\nll=9223372036854775807 errno=0\nov=9223372036854775807 erange=1\n' md5=82cbc696a5d6
+ftlc  cc=0 run=0 same_out=true stdout='v=-31 rest=32 errno=0\nll=9223372036854775807 errno=0\nov=9223372036854775807 erange=1\n' md5=82cbc696a5d6

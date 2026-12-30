@@ -1,0 +1,6 @@
+# 07-numeric-fenv-fe-round - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='distinct=1\nroundtrip=1\n' md5=5895f9f124b3
+clang cc=0 run=0 same_out=true stdout='distinct=1\nroundtrip=1\n' md5=5895f9f124b3
+ftlc  cc=0 run=0 same_out=true stdout='distinct=1\nroundtrip=1\n' md5=5895f9f124b3

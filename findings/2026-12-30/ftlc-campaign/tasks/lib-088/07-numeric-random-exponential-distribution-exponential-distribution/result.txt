@@ -1,0 +1,7 @@
+# 07-numeric-random-exponential-distribution-exponential-distribution - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=false stdout='lambda=2 def=1\nnonneg=1\np=5\n' md5=998c266c1a5e
+clang cc=0 run=0 same_out=false stdout='lambda=2 def=1\nnonneg=1\np=5\n' md5=998c266c1a5e
+ftlc  cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-088/07-numeric-random-exponential-distribution-exponential-distribution/case.cpp:9:92: error: expected ')' but found '('

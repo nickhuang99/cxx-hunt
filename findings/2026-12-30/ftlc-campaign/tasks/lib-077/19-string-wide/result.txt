@@ -1,0 +1,6 @@
+# 19-string-wide - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='len=5 cmp=0 nc=hel\nchr=2\nncat=hel!\n' md5=3c8564938e5a
+clang cc=0 run=0 same_out=true stdout='len=5 cmp=0 nc=hel\nchr=2\nncat=hel!\n' md5=3c8564938e5a
+ftlc  cc=0 run=0 same_out=true stdout='len=5 cmp=0 nc=hel\nchr=2\nncat=hel!\n' md5=3c8564938e5a

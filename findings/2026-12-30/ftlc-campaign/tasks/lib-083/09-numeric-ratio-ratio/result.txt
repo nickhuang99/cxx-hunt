@@ -1,0 +1,6 @@
+# 09-numeric-ratio-ratio - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='num=1 den=2 eq=0\nmilli=1000 micro=1000000\nkilo_num=1000\nneg=1\n' md5=eab8e5c2de3f
+clang cc=0 run=0 same_out=true stdout='num=1 den=2 eq=0\nmilli=1000 micro=1000000\nkilo_num=1000\nneg=1\n' md5=eab8e5c2de3f
+ftlc  cc=0 run=0 same_out=true stdout='num=1 den=2 eq=0\nmilli=1000 micro=1000000\nkilo_num=1000\nneg=1\n' md5=eab8e5c2de3f

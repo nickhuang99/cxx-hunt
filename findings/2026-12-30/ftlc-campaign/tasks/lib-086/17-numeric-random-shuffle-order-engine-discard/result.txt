@@ -1,0 +1,6 @@
+# 17-numeric-random-shuffle-order-engine-discard - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='same=1\nnext_eq=1\nzero=1\n' md5=6270d7e309af
+clang cc=0 run=0 same_out=true stdout='same=1\nnext_eq=1\nzero=1\n' md5=6270d7e309af
+ftlc  cc=0 run=0 same_out=true stdout='same=1\nnext_eq=1\nzero=1\n' md5=6270d7e309af

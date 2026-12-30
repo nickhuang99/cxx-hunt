@@ -1,0 +1,5 @@
+# GitHub 查重（curl api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>，2026-12-30）
+q=repo:rysana-os/ftlc __cplusplus -> 10 hits, none about the macro VALUE (all about conditional compilation / throw(T) / char8_t / auto{1,2})
+q=repo:rysana-os/ftlc __cplusplus+202302 -> 0 hits (param dropped, total_count 0 per q=202302)
+q=repo:rysana-os/ftlc __cplusplus+macro+value -> 1 (#1218 unrelated: removed dynamic exception specification)
+q=repo:rysana-os/ftlc version+gate+__cplusplus -> 0

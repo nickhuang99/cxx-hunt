@@ -1,0 +1,6 @@
+# 07-utility-functional-ref - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=5 get=5\ncref_const=1\nb=12\n' md5=315bb5ba4712
+clang cc=0 run=0 same_out=true stdout='a=5 get=5\ncref_const=1\nb=12\n' md5=315bb5ba4712
+ftlc  cc=0 run=0 same_out=true stdout='a=5 get=5\ncref_const=1\nb=12\n' md5=315bb5ba4712

@@ -1,0 +1,6 @@
+# 11-numeric-random-shuffle-order-engine-operator-cmp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 ne=0\nafter_draw_eq=0\ncopy_eq=1\n' md5=eba380074004
+clang cc=0 run=0 same_out=true stdout='eq=1 ne=0\nafter_draw_eq=0\ncopy_eq=1\n' md5=eba380074004
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 ne=0\nafter_draw_eq=0\ncopy_eq=1\n' md5=eba380074004

@@ -1,0 +1,6 @@
+# 19-numeric-fenv-fetestexcept - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='raise_ret=0 invalid=1 divzero=0\nmasked=1 any=1\n' md5=a7fd9b9ee300
+clang cc=0 run=0 same_out=true stdout='raise_ret=0 invalid=1 divzero=0\nmasked=1 any=1\n' md5=a7fd9b9ee300
+ftlc  cc=0 run=0 same_out=true stdout='raise_ret=0 invalid=1 divzero=0\nmasked=1 any=1\n' md5=a7fd9b9ee300

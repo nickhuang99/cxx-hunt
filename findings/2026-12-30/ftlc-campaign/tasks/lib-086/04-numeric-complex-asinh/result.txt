@@ -1,0 +1,6 @@
+# 04-numeric-complex-asinh - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='roundtrip=1\nasinh0=1\nneg=1\n' md5=a792c10301b7
+clang cc=0 run=0 same_out=true stdout='roundtrip=1\nasinh0=1\nneg=1\n' md5=a792c10301b7
+ftlc  cc=0 run=0 same_out=true stdout='roundtrip=1\nasinh0=1\nneg=1\n' md5=a792c10301b7

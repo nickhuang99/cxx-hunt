@@ -1,0 +1,6 @@
+# 04-numeric-fenv-feholdexcept - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=0 flags_now=1\nraised=1\nafter_update=1\n' md5=a4ba1c872837
+clang cc=0 run=0 same_out=true stdout='r=0 flags_now=1\nraised=1\nafter_update=1\n' md5=a4ba1c872837
+ftlc  cc=0 run=0 same_out=true stdout='r=0 flags_now=1\nraised=1\nafter_update=1\n' md5=a4ba1c872837

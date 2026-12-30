@@ -1,0 +1,6 @@
+# 15-numeric-complex-atanh - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='roundtrip=1\nzero=1\nreal=1\n' md5=08b94c3c4dd8
+clang cc=0 run=0 same_out=true stdout='roundtrip=1\nzero=1\nreal=1\n' md5=08b94c3c4dd8
+ftlc  cc=0 run=0 same_out=true stdout='roundtrip=1\nzero=1\nreal=1\n' md5=08b94c3c4dd8

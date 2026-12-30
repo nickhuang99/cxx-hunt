@@ -1,0 +1,6 @@
+# 11-numeric-random-discrete-distribution-reset - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='w=3 sum=1\nseq=1\n' md5=845c24b5bbfd
+clang cc=0 run=0 same_out=true stdout='w=3 sum=1\nseq=1\n' md5=845c24b5bbfd
+ftlc  cc=0 run=0 same_out=true stdout='w=3 sum=1\nseq=1\n' md5=845c24b5bbfd

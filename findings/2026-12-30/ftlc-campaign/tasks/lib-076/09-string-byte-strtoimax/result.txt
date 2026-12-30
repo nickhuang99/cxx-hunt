@@ -1,0 +1,6 @@
+# 09-string-byte-strtoimax - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=-1234567890123 b=18446744073709551615\nc=0 end0=122 erange=0\n' md5=982700a76f5e
+clang cc=0 run=0 same_out=true stdout='a=-1234567890123 b=18446744073709551615\nc=0 end0=122 erange=0\n' md5=982700a76f5e
+ftlc  cc=0 run=0 same_out=true stdout='a=-1234567890123 b=18446744073709551615\nc=0 end0=122 erange=0\n' md5=982700a76f5e

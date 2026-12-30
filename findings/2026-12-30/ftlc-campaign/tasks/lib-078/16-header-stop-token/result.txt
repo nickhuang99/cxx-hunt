@@ -1,0 +1,8 @@
+# 16-header-stop-token - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-078/16-header-stop-token/case.cpp:5:8: error: 'stop_token' is not a member of 'std'
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-078/16-header-stop-token/case.cpp:5:8: error: no type named 'stop_token' in namespace 'std'
+ftlc  cc=0 run=0 same_out=false stdout='stop=0\n' md5=dda34b9d9b47

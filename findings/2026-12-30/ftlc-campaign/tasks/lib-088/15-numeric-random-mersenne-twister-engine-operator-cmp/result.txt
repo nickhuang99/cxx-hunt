@@ -1,0 +1,6 @@
+# 15-numeric-random-mersenne-twister-engine-operator-cmp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='eq=1 ne=1\nafter_draw_ne=1\ncopy_eq=1\n' md5=1d394d96a0ff
+clang cc=0 run=0 same_out=true stdout='eq=1 ne=1\nafter_draw_ne=1\ncopy_eq=1\n' md5=1d394d96a0ff
+ftlc  cc=0 run=0 same_out=true stdout='eq=1 ne=1\nafter_draw_ne=1\ncopy_eq=1\n' md5=1d394d96a0ff

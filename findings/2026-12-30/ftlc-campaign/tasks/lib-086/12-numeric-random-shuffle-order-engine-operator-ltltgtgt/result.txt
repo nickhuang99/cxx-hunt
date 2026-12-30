@@ -1,0 +1,6 @@
+# 12-numeric-random-shuffle-order-engine-operator-ltltgtgt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='roundtrip=1 empty=0\nfailbit=1\n' md5=0e53db0ecaed
+clang cc=0 run=0 same_out=true stdout='roundtrip=1 empty=0\nfailbit=1\n' md5=0e53db0ecaed
+ftlc  cc=0 run=0 same_out=true stdout='roundtrip=1 empty=0\nfailbit=1\n' md5=0e53db0ecaed

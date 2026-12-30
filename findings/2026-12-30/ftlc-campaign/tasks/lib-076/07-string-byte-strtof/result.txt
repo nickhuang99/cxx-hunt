@@ -1,0 +1,6 @@
+# 07-string-byte-strtof - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='f=1.5 d=250 ld=-0.25\ninf=1 erange=1 nan=1\n' md5=165440d64d39
+clang cc=0 run=0 same_out=true stdout='f=1.5 d=250 ld=-0.25\ninf=1 erange=1 nan=1\n' md5=165440d64d39
+ftlc  cc=0 run=0 same_out=true stdout='f=1.5 d=250 ld=-0.25\ninf=1 erange=1 nan=1\n' md5=165440d64d39

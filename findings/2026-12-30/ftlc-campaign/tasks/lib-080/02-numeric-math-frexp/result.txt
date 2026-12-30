@@ -1,0 +1,6 @@
+# 02-numeric-math-frexp - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='8-> m=0.5 e=4\n0.5-> m=0.5 e=0\n0-> m=1 e=0\n-3.5-> ok=1 e=2\nf=0.5 4\nl=0.5 4\nnan=1\n' md5=ed14148a9072
+clang cc=0 run=0 same_out=true stdout='8-> m=0.5 e=4\n0.5-> m=0.5 e=0\n0-> m=1 e=0\n-3.5-> ok=1 e=2\nf=0.5 4\nl=0.5 4\nnan=1\n' md5=ed14148a9072
+ftlc  cc=0 run=0 same_out=true stdout='8-> m=0.5 e=4\n0.5-> m=0.5 e=0\n0-> m=1 e=0\n-3.5-> ok=1 e=2\nf=0.5 4\nl=0.5 4\nnan=1\n' md5=ed14148a9072

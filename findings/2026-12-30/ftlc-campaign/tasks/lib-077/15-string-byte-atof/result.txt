@@ -1,0 +1,6 @@
+# 15-string-byte-atof - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=3.5 b=-250 c=0\ninf=1\n' md5=21e5017077ae
+clang cc=0 run=0 same_out=true stdout='a=3.5 b=-250 c=0\ninf=1\n' md5=21e5017077ae
+ftlc  cc=0 run=0 same_out=true stdout='a=3.5 b=-250 c=0\ninf=1\n' md5=21e5017077ae

@@ -1,0 +1,6 @@
+# 11-types-ptrdiff-t - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='d=7 sz=8 sgn=1\nneg=-5\n' md5=34c27130be81
+clang cc=0 run=0 same_out=true stdout='d=7 sz=8 sgn=1\nneg=-5\n' md5=34c27130be81
+ftlc  cc=0 run=0 same_out=true stdout='d=7 sz=8 sgn=1\nneg=-5\n' md5=34c27130be81

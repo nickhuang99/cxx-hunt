@@ -1,0 +1,6 @@
+# 09-numeric-random-exponential-distribution-operator() - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='nonneg=1 ld_kept=1\ndistinct_obj=1\n' md5=866ee043540e
+clang cc=0 run=0 same_out=true stdout='nonneg=1 ld_kept=1\ndistinct_obj=1\n' md5=866ee043540e
+ftlc  cc=0 run=0 same_out=true stdout='nonneg=1 ld_kept=1\ndistinct_obj=1\n' md5=866ee043540e

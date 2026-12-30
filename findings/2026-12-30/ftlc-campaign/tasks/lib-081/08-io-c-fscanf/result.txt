@@ -1,0 +1,6 @@
+# 08-io-c-fscanf - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sscanf n=3 a=42 w=hello d=2.5\nfscanf m=2 b=7 u=world\nbad=0 eof=-1\n' md5=7d1a6d1b0f04
+clang cc=0 run=0 same_out=true stdout='sscanf n=3 a=42 w=hello d=2.5\nfscanf m=2 b=7 u=world\nbad=0 eof=-1\n' md5=7d1a6d1b0f04
+ftlc  cc=0 run=0 same_out=true stdout='sscanf n=3 a=42 w=hello d=2.5\nfscanf m=2 b=7 u=world\nbad=0 eof=-1\n' md5=7d1a6d1b0f04

@@ -1,0 +1,6 @@
+# 19-numeric-math-sqrt - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='4=1 2=1 neg_nan=1\nf=1 l=1\ninf=1 zero=1 negzero=1\nint=1\n' md5=d3d69fb65177
+clang cc=0 run=0 same_out=true stdout='4=1 2=1 neg_nan=1\nf=1 l=1\ninf=1 zero=1 negzero=1\nint=1\n' md5=d3d69fb65177
+ftlc  cc=0 run=0 same_out=true stdout='4=1 2=1 neg_nan=1\nf=1 l=1\ninf=1 zero=1 negzero=1\nint=1\n' md5=d3d69fb65177

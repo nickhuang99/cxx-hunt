@@ -1,0 +1,6 @@
+# 18-regex-basic-regex-swap2 - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='a=1 b=1\nback=1\n' md5=49d276bc49c6
+clang cc=0 run=0 same_out=true stdout='a=1 b=1\nback=1\n' md5=49d276bc49c6
+ftlc  cc=0 run=0 same_out=true stdout='a=1 b=1\nback=1\n' md5=49d276bc49c6

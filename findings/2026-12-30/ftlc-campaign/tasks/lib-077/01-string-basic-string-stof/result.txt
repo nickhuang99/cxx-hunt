@@ -1,0 +1,6 @@
+# 01-string-basic-string-stof - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='f=15 pos=6 d=0.25 ld=-2.5\ninval=1\noor=1\n' md5=4906375eb7b6
+clang cc=0 run=0 same_out=true stdout='f=15 pos=6 d=0.25 ld=-2.5\ninval=1\noor=1\n' md5=4906375eb7b6
+ftlc  cc=0 run=0 same_out=true stdout='f=15 pos=6 d=0.25 ld=-2.5\ninval=1\noor=1\n' md5=4906375eb7b6

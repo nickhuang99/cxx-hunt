@@ -1,0 +1,6 @@
+# 10-memory-unique-ptr-hash - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='nonzero=1 same=1 empty=0\n' md5=68e4935dbc9d
+clang cc=0 run=0 same_out=true stdout='nonzero=1 same=1 empty=0\n' md5=68e4935dbc9d
+ftlc  cc=0 run=0 same_out=true stdout='nonzero=1 same=1 empty=0\n' md5=68e4935dbc9d

@@ -1,0 +1,6 @@
+# 17-numeric-math-ilogb - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nf=3 l=3\nzero=-2147483648 erange=0\nnan=-2147483648 inf=2147483647\n' md5=84a6fec90197
+clang cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nf=3 l=3\nzero=-2147483648 erange=0\nnan=-2147483648 inf=2147483647\n' md5=84a6fec90197
+ftlc  cc=0 run=0 same_out=true stdout='8=3 1=0 0.5=-1\nf=3 l=3\nzero=-2147483648 erange=0\nnan=-2147483648 inf=2147483647\n' md5=84a6fec90197

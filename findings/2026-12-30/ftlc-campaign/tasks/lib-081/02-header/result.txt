@@ -1,0 +1,6 @@
+# 02-header - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=false stdout='sum=4 a0=4 sz=3\nheaders-ok=1 c++11=201103\n' md5=3f6189593bef
+clang cc=0 run=0 same_out=false stdout='sum=4 a0=4 sz=3\nheaders-ok=1 c++11=201103\n' md5=3f6189593bef
+ftlc  cc=0 run=0 same_out=false stdout='sum=4 a0=4 sz=3\nheaders-ok=1 c++11=202302\n' md5=a12d9c77c00d

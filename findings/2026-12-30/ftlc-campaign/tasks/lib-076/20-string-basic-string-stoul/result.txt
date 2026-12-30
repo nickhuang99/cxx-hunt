@@ -1,0 +1,6 @@
+# 20-string-basic-string-stoul - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='u=77 pos=3 uu=18446744073709551615\nhex=255\nuoor=1\n' md5=b0e1934f7d9e
+clang cc=0 run=0 same_out=true stdout='u=77 pos=3 uu=18446744073709551615\nhex=255\nuoor=1\n' md5=b0e1934f7d9e
+ftlc  cc=0 run=0 same_out=true stdout='u=77 pos=3 uu=18446744073709551615\nhex=255\nuoor=1\n' md5=b0e1934f7d9e

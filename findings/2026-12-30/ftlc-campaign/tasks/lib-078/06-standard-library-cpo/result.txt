@@ -1,0 +1,6 @@
+# 06-standard-library-cpo - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='begin=1 sum=4 swap=2,1\n' md5=26c190679397
+clang cc=0 run=0 same_out=true stdout='begin=1 sum=4 swap=2,1\n' md5=26c190679397
+ftlc  cc=0 run=0 same_out=true stdout='begin=1 sum=4 swap=2,1\n' md5=26c190679397

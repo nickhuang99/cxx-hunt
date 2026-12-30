@@ -1,0 +1,8 @@
+# 03-header-numbers - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-082/03-header-numbers/case.cpp:5:37: error: 'std::numbers' has not been declared
+clang cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-082/03-header-numbers/case.cpp:5:37: error: no member named 'numbers' in namespace 'std'
+ftlc  cc=0 run=0 same_out=false stdout='pi=1\n' md5=0805a7ce187a

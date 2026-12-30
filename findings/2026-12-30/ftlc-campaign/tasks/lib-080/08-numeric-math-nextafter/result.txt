@@ -1,0 +1,6 @@
+# 08-numeric-math-nextafter - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='up>1=1 dn<1=1\nup=1 dn=1\nf=1 l=1\ntoward=1\nmax_to_inf=1 inf_to_max=1\nsame=1\n' md5=1ae111be43a3
+clang cc=0 run=0 same_out=true stdout='up>1=1 dn<1=1\nup=1 dn=1\nf=1 l=1\ntoward=1\nmax_to_inf=1 inf_to_max=1\nsame=1\n' md5=1ae111be43a3
+ftlc  cc=0 run=0 same_out=true stdout='up>1=1 dn<1=1\nup=1 dn=1\nf=1 l=1\ntoward=1\nmax_to_inf=1 inf_to_max=1\nsame=1\n' md5=1ae111be43a3

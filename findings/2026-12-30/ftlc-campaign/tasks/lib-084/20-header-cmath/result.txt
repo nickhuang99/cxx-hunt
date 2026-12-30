@@ -1,0 +1,6 @@
+# 20-header-cmath - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='sqrt=1 pow=1 fmod=1\nabs_over=1\nnan=1 isnan=1\nfma_like=1\n' md5=33e598bddea4
+clang cc=0 run=0 same_out=true stdout='sqrt=1 pow=1 fmod=1\nabs_over=1\nnan=1 isnan=1\nfma_like=1\n' md5=33e598bddea4
+ftlc  cc=0 run=0 same_out=true stdout='sqrt=1 pow=1 fmod=1\nabs_over=1\nnan=1 isnan=1\nfma_like=1\n' md5=33e598bddea4

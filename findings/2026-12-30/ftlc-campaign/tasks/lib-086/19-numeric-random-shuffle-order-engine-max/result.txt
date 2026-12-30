@@ -1,0 +1,6 @@
+# 19-numeric-random-shuffle-order-engine-max - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='max=2147483646 eq_base=1\ngt_min=1\n' md5=dea558788877
+clang cc=0 run=0 same_out=true stdout='max=2147483646 eq_base=1\ngt_min=1\n' md5=dea558788877
+ftlc  cc=0 run=0 same_out=true stdout='max=2147483646 eq_base=1\ngt_min=1\n' md5=dea558788877

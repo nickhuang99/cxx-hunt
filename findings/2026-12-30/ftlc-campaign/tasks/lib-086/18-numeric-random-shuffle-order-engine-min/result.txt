@@ -1,0 +1,6 @@
+# 18-numeric-random-shuffle-order-engine-min - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='min=1 eq_base=1\nstatic_vs_obj=1\n' md5=40c6c5c1edd4
+clang cc=0 run=0 same_out=true stdout='min=1 eq_base=1\nstatic_vs_obj=1\n' md5=40c6c5c1edd4
+ftlc  cc=0 run=0 same_out=true stdout='min=1 eq_base=1\nstatic_vs_obj=1\n' md5=40c6c5c1edd4

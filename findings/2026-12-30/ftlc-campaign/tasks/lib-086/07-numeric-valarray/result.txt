@@ -1,0 +1,6 @@
+# 07-numeric-valarray - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='c=11,22,33 sum=110 max=44 min=11\nd=36 e=8 sz=4\nsqrt=3\nslice=10,30\n' md5=fd208fbb95b3
+clang cc=0 run=0 same_out=true stdout='c=11,22,33 sum=110 max=44 min=11\nd=36 e=8 sz=4\nsqrt=3\nslice=10,30\n' md5=fd208fbb95b3
+ftlc  cc=0 run=0 same_out=true stdout='c=11,22,33 sum=110 max=44 min=11\nd=36 e=8 sz=4\nsqrt=3\nslice=10,30\n' md5=fd208fbb95b3

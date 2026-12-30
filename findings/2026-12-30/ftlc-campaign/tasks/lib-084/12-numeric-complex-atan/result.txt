@@ -1,0 +1,6 @@
+# 12-numeric-complex-atan - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='roundtrip=1\npair=1\natan0=1\n' md5=aaf6d3a48d12
+clang cc=0 run=0 same_out=true stdout='roundtrip=1\npair=1\natan0=1\n' md5=aaf6d3a48d12
+ftlc  cc=0 run=0 same_out=true stdout='roundtrip=1\npair=1\natan0=1\n' md5=aaf6d3a48d12

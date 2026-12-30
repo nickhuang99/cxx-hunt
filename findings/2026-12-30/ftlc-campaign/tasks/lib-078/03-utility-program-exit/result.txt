@@ -1,0 +1,6 @@
+# 03-utility-program-exit - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=3 same_out=false stdout='' md5=-
+clang cc=0 run=3 same_out=false stdout='' md5=-
+ftlc  cc=0 run=3 same_out=false stdout='' md5=-

@@ -1,0 +1,7 @@
+# 19-numeric-random-fisher-f-distribution-fisher-f-distribution - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=false stdout='m=3 n=4 def=1,1\npos=1\npt=5,6\n' md5=f7389f819987
+clang cc=0 run=0 same_out=false stdout='m=3 n=4 def=1,1\npos=1\npt=5,6\n' md5=f7389f819987
+ftlc  cc=1 run=n/a same_out=false stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c69f-8c33-7b82-a10a-a8fce52aa2e4/findings/2026-12-30/ftlc-campaign/tasks/lib-088/19-numeric-random-fisher-f-distribution-fisher-f-distribution/case.cpp:9:86: error: expected ')' but found '('

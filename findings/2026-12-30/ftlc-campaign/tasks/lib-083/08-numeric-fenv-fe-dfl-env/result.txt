@@ -1,0 +1,6 @@
+# 08-numeric-fenv-fe-dfl-env - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='r=0 tonear=1 flags=1\nupd=0\n' md5=0a656cad252d
+clang cc=0 run=0 same_out=true stdout='r=0 tonear=1 flags=1\nupd=0\n' md5=0a656cad252d
+ftlc  cc=0 run=0 same_out=true stdout='r=0 tonear=1 flags=1\nupd=0\n' md5=0a656cad252d

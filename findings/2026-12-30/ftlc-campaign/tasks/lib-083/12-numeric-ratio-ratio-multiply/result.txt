@@ -1,0 +1,6 @@
+# 12-numeric-ratio-ratio-multiply - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='=1/2 ishalf=1\nkilo_milli=1\n' md5=031e123fc7de
+clang cc=0 run=0 same_out=true stdout='=1/2 ishalf=1\nkilo_milli=1\n' md5=031e123fc7de
+ftlc  cc=0 run=0 same_out=true stdout='=1/2 ishalf=1\nkilo_milli=1\n' md5=031e123fc7de

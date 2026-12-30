@@ -1,0 +1,6 @@
+# 13-numeric-math-isnan - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='nan=1 qnan=1 snan=1 one=0 inf=0\nself=1 f=1 l=1\n' md5=3a7feaef675b
+clang cc=0 run=0 same_out=true stdout='nan=1 qnan=1 snan=1 one=0 inf=0\nself=1 f=1 l=1\n' md5=3a7feaef675b
+ftlc  cc=0 run=0 same_out=true stdout='nan=1 qnan=1 snan=1 one=0 inf=0\nself=1 f=1 l=1\n' md5=3a7feaef675b

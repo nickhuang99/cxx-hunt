@@ -1,0 +1,6 @@
+# 01-numeric-complex-asin - three-way -std=c++11 -O0
+
+## case.cpp
+gcc   cc=0 run=0 same_out=true stdout='roundtrip=1 re=0.5 im=0\npair=1\nf=1\n' md5=1845dc9f2dda
+clang cc=0 run=0 same_out=true stdout='roundtrip=1 re=0.5 im=0\npair=1\nf=1\n' md5=1845dc9f2dda
+ftlc  cc=0 run=0 same_out=true stdout='roundtrip=1 re=0.5 im=0\npair=1\nf=1\n' md5=1845dc9f2dda
