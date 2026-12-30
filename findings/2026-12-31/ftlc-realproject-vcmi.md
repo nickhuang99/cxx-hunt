@@ -173,3 +173,10 @@ LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 bash $S/work/scanp.sh gcc16 5 /mn
 - `$S/work/include/{boost,tbb,oneapi}`（rsync 自 sager）
 - `$S/work/scanp.sh`、`$S/work/scanp-ftlc.tsv`、`$S/work/scanp-ftlc/`（330 个日志）、`$S/work/scanp-gcc16.raw`、`$S/work/scanp-gcc16/`
 - `$S/work/min/min1.cpp`、`min_r3.cpp`、`min_r9.cpp`、`min_inh2.cpp`、`min_inh4.cpp`、`min_auto2.cpp` 等最小复现
+
+## 9. 验收（HP，2026-12-31 06:5x）
+- 报告与 commit `70691abe` 读毕；对两个最小复现做 HP 独立复测（ftlc 0.5.8 官方 x64 / g++ 16.2.0，`-std=gnu++20 -O0`）：
+  - `min_inh4.cpp`（两层模板 inherited constructor + enum→类）→ ftlc rc=1 `no matching member function for call to 'hasBuilt(Base::Type)'`，gcc rc=0 ✔
+  - `std::auto_ptr<int>` → ftlc rc=1 `'std::auto_ptr' does not name a type`，gcc rc=0 ✔
+- 已据其提两条 ftlc issue（正文含 godbolt 短链 + Dedup 节）：**#1830**（inherited ctor 链，https://godbolt.org/z/bsWbfcW86）、**#1831**（std::auto_ptr 缺失，https://godbolt.org/z/dGahnTMGv）。
+- 报告写入 `findings/2026-12-31/ftlc-realproject-vcmi.md`；worker 的 commit 70691abe 已在 origin/master；HP 复核提交随本条。
