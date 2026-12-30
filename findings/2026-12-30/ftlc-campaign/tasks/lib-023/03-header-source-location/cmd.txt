@@ -1,0 +1,7 @@
+# 03-header-source-location -- three-way compile+run commands (-std=c++20 -O0)
+# ftlc 0.5.5 (FTLC_NOCACHE=1); gcc 16.2.0 (LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64); clang 23.1.7 (gcc16 headers + -lstdc++ -lm)
+# sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 /home/nick/workspace/01a2c6a1-69f9-70a1-a987-1c36c2969194/findings/2026-12-30/ftlc-campaign/tasks/lib-023/03-header-source-location/case.cpp -o /tmp/ftlc-lib-lib-023-hh8vaasl/03-header-source-location_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 /home/nick/workspace/01a2c6a1-69f9-70a1-a987-1c36c2969194/findings/2026-12-30/ftlc-campaign/tasks/lib-023/03-header-source-location/case.cpp -o /tmp/ftlc-lib-lib-023-hh8vaasl/03-header-source-location_gcc.out  # rc=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2c6a1-69f9-70a1-a987-1c36c2969194/findings/2026-12-30/ftlc-campaign/tasks/lib-023/03-header-source-location/case.cpp -o /tmp/ftlc-lib-lib-023-hh8vaasl/03-header-source-location_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

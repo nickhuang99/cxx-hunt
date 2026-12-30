@@ -1,0 +1,12 @@
+# 05-header-concepts -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=e9b760c14bd2 out='same=1 0 1\nderived=1 0\nconv=1 1\ncommon=1\ninteg=1 1 0\nsigned=1 0\nunsign=1 0\nfp=1 1\nassign=1 0\nswappable=1\ndestruct=1\ncf=1 0\ndefinit=1 0\nmov=1 1\ncopy=1 0\neqcomp=1 0\ntotord=1 0\nmovable=1 1\ncopyable=1\nsemireg=1 0\nregular=1\ninvocable=1 0\npredicate=1\nrelation=1\n'
+run clang rc=0 md5=e9b760c14bd2 out='same=1 0 1\nderived=1 0\nconv=1 1\ncommon=1\ninteg=1 1 0\nsigned=1 0\nunsign=1 0\nfp=1 1\nassign=1 0\nswappable=1\ndestruct=1\ncf=1 0\ndefinit=1 0\nmov=1 1\ncopy=1 0\neqcomp=1 0\ntotord=1 0\nmovable=1 1\ncopyable=1\nsemireg=1 0\nregular=1\ninvocable=1 0\npredicate=1\nrelation=1\n'
+run ftlc  rc=0 md5=e9b760c14bd2 out='same=1 0 1\nderived=1 0\nconv=1 1\ncommon=1\ninteg=1 1 0\nsigned=1 0\nunsign=1 0\nfp=1 1\nassign=1 0\nswappable=1\ndestruct=1\ncf=1 0\ndefinit=1 0\nmov=1 1\ncopy=1 0\neqcomp=1 0\ntotord=1 0\nmovable=1 1\ncopyable=1\nsemireg=1 0\nregular=1\ninvocable=1 0\npredicate=1\nrelation=1\n'
+
+verdict=支持

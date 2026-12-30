@@ -1,0 +1,9 @@
+# GitHub 查重记录 — lib-023/15-feature-test
+# 来源：本地全量 issue 快照 findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json（1274 条 #1..#1274, state=all, 2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue __cplusplus ; __cplusplus 202302 ; feature test macro ; __has_cpp_attribute
+
+$ local-filter issues for "__cplusplus" -> 0 hits (title); issue #1619 (filed from lib-081/02-header, `__cplusplus = 202302 under -std=c++11/14/17/20`) is already tracked in findings/2026-12-30/ftlc-campaign/tasks/wave1-060708-ACCEPTANCE.md and has an issue-filed.md in lib-081/02-header.
+$ local-filter issues for "feature test" -> 0 hits
+$ local-filter issues for "<version>" -> #701 open `<version>`: 43 feature-test macros are not defined and 15 have an older value (known, no new issue)
+
+结论: __cplusplus=202302L under -std=c++20 (gcc/clang 202002L) 命中已知 #1619；FTM 数值差异族命中 #701。均 known，不新报 issue。

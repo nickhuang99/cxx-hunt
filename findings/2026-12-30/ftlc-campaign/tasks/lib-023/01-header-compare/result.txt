@@ -1,0 +1,12 @@
+# 01-header-compare -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=8747fe524884 out='ord=1,1,0,0\nnamed=011010\ncat=1 1 1\nrtt=1\nctw=1 1 1\nso=1 wo=1 po=1\nfb=1 1 1\npt=1 1 1\neq=1 0\nsz=1\n'
+run clang rc=0 md5=8747fe524884 out='ord=1,1,0,0\nnamed=011010\ncat=1 1 1\nrtt=1\nctw=1 1 1\nso=1 wo=1 po=1\nfb=1 1 1\npt=1 1 1\neq=1 0\nsz=1\n'
+run ftlc  rc=0 md5=8747fe524884 out='ord=1,1,0,0\nnamed=011010\ncat=1 1 1\nrtt=1\nctw=1 1 1\nso=1 wo=1 po=1\nfb=1 1 1\npt=1 1 1\neq=1 0\nsz=1\n'
+
+verdict=支持

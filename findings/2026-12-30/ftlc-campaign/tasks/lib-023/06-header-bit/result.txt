@@ -1,0 +1,12 @@
+# 06-header-bit -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=7ae4dfa9afd4 out='pop=4 0 16\nleading=31 32 trailing=3 3\nl1=1 r1=8\nrotl=3 rotr=2147483648\nbitswap=1065353216 1065353216\nceil=8 floor=4 pow2=1\nwidth=3 0 sizeof=8\nendian=1\nuint128=64\nenum=1\n'
+run clang rc=0 md5=7ae4dfa9afd4 out='pop=4 0 16\nleading=31 32 trailing=3 3\nl1=1 r1=8\nrotl=3 rotr=2147483648\nbitswap=1065353216 1065353216\nceil=8 floor=4 pow2=1\nwidth=3 0 sizeof=8\nendian=1\nuint128=64\nenum=1\n'
+run ftlc  rc=0 md5=7ae4dfa9afd4 out='pop=4 0 16\nleading=31 32 trailing=3 3\nl1=1 r1=8\nrotl=3 rotr=2147483648\nbitswap=1065353216 1065353216\nceil=8 floor=4 pow2=1\nwidth=3 0 sizeof=8\nendian=1\nuint128=64\nenum=1\n'
+
+verdict=支持

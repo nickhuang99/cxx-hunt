@@ -1,0 +1,12 @@
+# 10-header-numbers -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=df9174d14985 out='pi=3.1415926536\npif=3.1415927 pid=3.141592653589793\ne=2.7182818285 phi=1.6180339887\nln2=0.6931471806 ln10=2.3025850930\nsqrt2=1.4142135624 sqrt3=1.7320508076\ninvpi=0.3183098862 invsqrtpi=0.5641895835\negamma=0.5772156649\nsz=8\ntypes=0\n'
+run clang rc=0 md5=df9174d14985 out='pi=3.1415926536\npif=3.1415927 pid=3.141592653589793\ne=2.7182818285 phi=1.6180339887\nln2=0.6931471806 ln10=2.3025850930\nsqrt2=1.4142135624 sqrt3=1.7320508076\ninvpi=0.3183098862 invsqrtpi=0.5641895835\negamma=0.5772156649\nsz=8\ntypes=0\n'
+run ftlc  rc=0 md5=df9174d14985 out='pi=3.1415926536\npif=3.1415927 pid=3.141592653589793\ne=2.7182818285 phi=1.6180339887\nln2=0.6931471806 ln10=2.3025850930\nsqrt2=1.4142135624 sqrt3=1.7320508076\ninvpi=0.3183098862 invsqrtpi=0.5641895835\negamma=0.5772156649\nsz=8\ntypes=0\n'
+
+verdict=支持

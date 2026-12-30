@@ -1,0 +1,12 @@
+# 16-header-chrono -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=5c2c1fc3bc89 out='ymd=2023-3-15 ok=1\ndays=19431\nwd=3 c_encoding=3 iso=3\nsplit=2023 3 15\ntp=0\nhms=2 3 4\nyme=2024 2 29 ok=1\nymw=1 1\nlast=29\nwk=3\ndur=5400\nmonthday=10 5\nmdo=0\nym=2024 2\nyears=365 days=365\n'
+run clang rc=0 md5=5c2c1fc3bc89 out='ymd=2023-3-15 ok=1\ndays=19431\nwd=3 c_encoding=3 iso=3\nsplit=2023 3 15\ntp=0\nhms=2 3 4\nyme=2024 2 29 ok=1\nymw=1 1\nlast=29\nwk=3\ndur=5400\nmonthday=10 5\nmdo=0\nym=2024 2\nyears=365 days=365\n'
+run ftlc  rc=0 md5=5c2c1fc3bc89 out='ymd=2023-3-15 ok=1\ndays=19431\nwd=3 c_encoding=3 iso=3\nsplit=2023 3 15\ntp=0\nhms=2 3 4\nyme=2024 2 29 ok=1\nymw=1 1\nlast=29\nwk=3\ndur=5400\nmonthday=10 5\nmdo=0\nym=2024 2\nyears=365 days=365\n'
+
+verdict=支持

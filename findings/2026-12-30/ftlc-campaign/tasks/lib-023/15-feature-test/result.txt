@@ -1,0 +1,12 @@
+# 15-feature-test -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+sandbox: /tmp/ftlc-lib-lib-023-hh8vaasl
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=ea57527496a2 out='hi_version=1\nattr_nodiscard=201907\nattr_maybe_unused=201603\nattr_likely=201803\nattr_deprecated=201309\nattr_no_unique_address=201803\nattr_likely_exp=201803\nhas_cpp_attrs=201603\ncpp=202002\nconcepts=1\ninline_vars=1\nconstexpr=1\nchar8=1\nimplcoro=1\nconsteval=1\n'
+run clang rc=0 md5=ea57527496a2 out='hi_version=1\nattr_nodiscard=201907\nattr_maybe_unused=201603\nattr_likely=201803\nattr_deprecated=201309\nattr_no_unique_address=201803\nattr_likely_exp=201803\nhas_cpp_attrs=201603\ncpp=202002\nconcepts=1\ninline_vars=1\nconstexpr=1\nchar8=1\nimplcoro=1\nconsteval=1\n'
+run ftlc  rc=0 md5=fac0b7206219 out='hi_version=1\nattr_nodiscard=201907\nattr_maybe_unused=201603\nattr_likely=201803\nattr_deprecated=201309\nattr_no_unique_address=201803\nattr_likely_exp=201803\nhas_cpp_attrs=201603\ncpp=202302\nconcepts=1\ninline_vars=1\nconstexpr=1\nchar8=1\nimplcoro=1\nconsteval=1\n'
+
+verdict=DIFF
