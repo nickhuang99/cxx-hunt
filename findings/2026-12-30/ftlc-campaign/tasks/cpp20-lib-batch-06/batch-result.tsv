@@ -1,0 +1,20 @@
+P0019R8	std::atomic_ref	P0019R8	0	0	0	false	DIFF	case.md5 d3f021effb264a42b610e2de53f7acd8 三方一致 (fetch_add/exchange/CAS/wait/notify); DIFF: std::atomic_ref<NC> non-trivially-copyable (and atomic_ref<int&>) accepted by ftlc cc=0, gcc/clang cc=1 ([atomics.ref.generic.general]/2) -> new issue candidate repro_min.cpp + issue-draft.md; related #1244 (std::atomic<T> path)
+P1135R6	std::atomic_wait / std::atomic_wait_explicit	P1135R6	0	0	0	true	支持	case blocked=1 val=1 same md5 1f4a14f1df79c5abb928034040554fec; neg 3-arg atomic_wait rejected by all 3; note: volatile atomic<T>* overload accepted by ftlc (per [atomics.syn]) but gcc/clang libstdc++16 lack it (TODO in atomic_base.h) — host header gap, not DIFF
+P1135R6	std::atomic_notify_one	P1135R6	0	0	0	true	支持	2 waiters: notify_one wakes >=1 then notify_all->2, same md5 4b1da8d6793d66c0d62fb260807d2ccf
+P1135R6	std::atomic_notify_all	P1135R6	0	0	0	true	支持	2 waiters all woken (woke=2), no-waiter no-op, same md5 f3eeeaa6a5336e091baae2fb1e9afe51
+P1135R6	std::atomic_flag_test / atomic_flag_test_explicit	P1135R6	0	0	0	true	支持	seq_cst/acquire/relaxed 读值 0/1/0 same md5 b968f608b1b8cd59df295bd824d8f284; __cpp_lib_atomic_flag_test=201907L all 3
+P1135R6	std::atomic_flag_wait / atomic_flag_wait_explicit	P1135R6	0	0	0	true	支持	wait_explicit(&f,true,acquire) blocks then returns test=0, immediate when !=old, same md5 24773f5be25979f0212c9eba08f14cfc
+P1135R6	std::atomic_flag_notify_one	P1135R6	0	0	0	true	支持	2 waiters: notify_one wakes >=1, notify_all->2, same md5 4b1da8d6793d66c0d62fb260807d2ccf
+P1135R6	std::atomic_flag_notify_all	P1135R6	0	0	0	true	支持	2 waiters all woken (woke=2), same md5 c5425f9245e680fad1b8e180dc461017
+P1135R6	atomic_flag::notify_one	P1135R6	0	0	0	true	支持	member f.notify_one(): notify_one wakes >=1 then notify_all->2, same md5 4b1da8d6793d66c0d62fb260807d2ccf
+P1135R6	atomic_flag::notify_all	P1135R6	0	0	0	true	支持	member f.notify_all(): woke=2, no-waiter no-op, same md5 f3eeeaa6a5336e091baae2fb1e9afe51
+P1135R6	atomic<T>::notify_one	P1135R6	0	0	0	true	支持	member a.notify_one(): notify_one wakes >=1 then notify_all->2, same md5 4b1da8d6793d66c0d62fb260807d2ccf
+P1135R6	atomic<T>::notify_all	P1135R6	0	0	0	true	支持	member a.notify_all(): woke=2, no-op, same md5 f3eeeaa6a5336e091baae2fb1e9afe51
+P1135R6	atomic_flag::test	P1135R6	0	0	0	true	支持	test()/test(acquire/seq_cst/relaxed) + const overload 0/0/1/0/0 same md5 6ec4df8f10ee33643cb6ea4e7970e8d6
+P1135R6	atomic_flag::wait	P1135R6	0	0	0	true	支持	f.wait(true,acquire) blocks (>=50ms) then test=0, immediate when !=old, same md5 0776f088cb28ce25b7d7039676dc922c
+P1135R6	atomic_flag::notify_one	P1135R6	0	0	0	true	支持	case member notify_one same md5 4b1da8d6793d66c0d62fb260807d2ccf; probe_volatile_member_overload: vf.notify_one() ftlc cc=0 (per [atomics.flag] volatile overload) vs gcc/clang cc=1 (libstdc++16 TODO missing volatile overload) = host header gap, not DIFF
+P1135R6	atomic_flag::notify_all	P1135R6	0	0	0	true	支持	case member notify_all same md5 f3eeeaa6a5336e091baae2fb1e9afe51; probe_volatile_member_overload: vf.notify_all() ftlc cc=0 (per [atomics.flag]) vs gcc/clang cc=1 (libstdc++16 TODO) = host header gap, not DIFF
+P1135R6	std::atomic_flag_test	P1135R6	0	0	0	true	支持	free atomic_flag_test incl const* overload: 0/1/1/0 same md5 1b919cf3483bda12315b749c27b09be1
+P1135R6	std::atomic_flag_wait	P1135R6	0	0	0	true	支持	free atomic_flag_wait(&f,true) blocks then test=0, immediate when !=old, same md5 0776f088cb28ce25b7d7039676dc922c
+P0883R2	std::atomic<T>::atomic (value-initializing default ctor)	P0883R2+LWG4169	0	0	0	false	DIFF	case same md5 b4e7219ed73e231446cd4e298edbdff0 (default ctor value-inits 0, constexpr atomic{}, atomic_flag default clear, non-copyable); repro_min.cpp: constexpr atomic<int> ai{}; static_assert(ai.load()==0) ftlc cc=0 with only -Wstatic-assert-unchecked warning vs gcc/clang cc=1 -> KNOWN family #410/#888/#925/#1223 (batch-04 17-p0883r2 already reported same), no new issue; neg copy ctor rejected by all 3
+P1135R6	atomic<T>::wait	P1135R6	0	0	0	true	支持	a.wait(0,acquire) blocks then val=7, wait(3) immediate, const overload ok, same md5 8c0e8fcbd91632e81c6a8551bb6d8686

@@ -1,0 +1,22 @@
+# GitHub issue dedup search — 01-atomic_ref DIFF: ftlc accepts std::atomic_ref<non-trivially-copyable T>
+# (and std::atomic_ref<int&>) where [atomics.ref.generic.general]/2 says the program is ill-formed
+# API: api.github.com/search/issues (anonymous), repo rysana-os/ftlc, 2026-12-30
+repo:rysana-os/ftlc atomic_ref trivially_copyable            -> total 0
+repo:rysana-os/ftlc atomic_ref non-trivially-copyable        -> total 0
+repo:rysana-os/ftlc atomic_ref is_trivially_copyable         -> total 0
+repo:rysana-os/ftlc atomic_ref static_assert                 -> total 0
+repo:rysana-os/ftlc atomic_ref nontrivial                    -> total 0
+repo:rysana-os/ftlc atomic_ref static assert                 -> total 0
+repo:rysana-os/ftlc atomic_ref ill-formed                    -> total 1: #1359 "C++26: std::atomic<const int> accepted (P3323R1 cv-qualified atomic)" (different: std::atomic<const int>, C++26 cv-qualified)
+repo:rysana-os/ftlc atomic_ref                               -> total 4: #1358 atomic_ref::address() missing; #994 atomic_ref padding + float bitwise; #1359 std::atomic<const int>; #1298 std::atomic<T> padding CAS
+repo:rysana-os/ftlc atomic_ref Mandates                      -> total 0
+repo:rysana-os/ftlc atomic_ref reference type                -> total 2: #994, #1359 (neither is the trivially-copyable / reference mandate)
+repo:rysana-os/ftlc atomic_ref int&                          -> total 4: #1358 #1359 #994 #1298 (none about atomic_ref<int&>)
+repo:rysana-os/ftlc atomic_ref reference                     -> total 4: same 4
+repo:rysana-os/ftlc atomic_ref ill-formed static_assert      -> total 0
+# Local 1274-issue snapshot (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json):
+#   atomic_ref hits: #994 (padding CAS), #1358 (address() missing), #1359 (C++26 cv-qualified atomic), #1298 (atomic<T> padding CAS)
+#   #1244 "C++11: std::atomic<T> accepts non-trivially-copyable T (missing static_assert)" — same class of
+#   missing mandate check but for std::atomic<T>, NOT atomic_ref.
+# Conclusion: atomic_ref non-trivially-copyable / reference-type acceptance is NOT filed anywhere.
+# NEW issue candidate -> issue-draft.md (HP to verify). Likely same family as #1244 (missing static_assert / mandate).

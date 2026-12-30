@@ -1,0 +1,12 @@
+# GitHub issue dedup search — 19-atomic_ctor DIFF: `constexpr std::atomic<int> ai{}; static_assert(ai.load()==0);`
+# ftlc cc=0 with only `warning: static assertion not checked ... [-Wstatic-assert-unchecked]`; gcc/clang cc=1
+# API: api.github.com/search/issues (anonymous), repo rysana-os/ftlc, 2026-12-30
+repo:rysana-os/ftlc static-assert-unchecked           -> known family: #410 #888 #925 #926 #1223
+repo:rysana-os/ftlc atomic load constexpr             -> total 2 (#72, #1054 unrelated)
+repo:rysana-os/ftlc atomic load static_assert         -> total 1 (#277 unrelated)
+repo:rysana-os/ftlc static-assert-unchecked atomic    -> total 0
+repo:rysana-os/ftlc atomic_ref static_assert          -> total 0
+# Local 1274-issue snapshot: #888, #925, #926, #1223 = ftlc skips evaluating constexpr calls in static_assert
+# with only -Wstatic-assert-unchecked warning.
+# Same case was already reported by batch-04 17-p0883r2-constexpr-atomic-default-ctor (issue-draft.md there,
+# HP-ACCEPTANCE: "same family #410", not re-filed). Conclusion: NOT a new issue.

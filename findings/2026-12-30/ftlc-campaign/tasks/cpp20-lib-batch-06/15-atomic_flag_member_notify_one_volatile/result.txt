@@ -1,0 +1,12 @@
+# 15-atomic_flag_member_notify_one_volatile — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=4b1da8d6793d66c0d62fb260807d2ccf out=after_one_ge1=1 after_all=2|
+   clang run_rc=0 md5=4b1da8d6793d66c0d62fb260807d2ccf out=after_one_ge1=1 after_all=2|
+   ftlc run_rc=0 md5=4b1da8d6793d66c0d62fb260807d2ccf out=after_one_ge1=1 after_all=2|
+-- probe_volatile_member_overload : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5a4-cd31-74c7-9d02-fc079645904a/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-06/15-atomic_flag_member_notify_one_volatile/probe_volatile_member_overload.cpp:14:16: error: passing 'vol
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5a4-cd31-74c7-9d02-fc079645904a/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-06/15-atomic_flag_member_notify_one_volatile/probe_volatile_member_overload.cpp:14:3: error: 'this' argume
+   ftlc run_rc=0 md5=9c1d3bafabf43752ded56c491e44cc94 out=woke=1|

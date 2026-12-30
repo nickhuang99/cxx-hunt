@@ -1,0 +1,20 @@
+# 01-atomic_ref — std::atomic_ref (FTM)*
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=d3f021effb264a42b610e2de53f7acd8 out=old=10 prev=15 cas=1 ld=100 v=100|aligned=1 lf=1 always=1|wait_imm=1|
+   clang run_rc=0 md5=d3f021effb264a42b610e2de53f7acd8 out=old=10 prev=15 cas=1 ld=100 v=100|aligned=1 lf=1 always=1|wait_imm=1|
+   ftlc run_rc=0 md5=d3f021effb264a42b610e2de53f7acd8 out=old=10 prev=15 cas=1 ld=100 v=100|aligned=1 lf=1 always=1|wait_imm=1|
+-- probe_neg_atomic_ref_nontrivial : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1679:21: error: static assertion failed
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1679:21: error: static assertion failed due to requirement 'is_trivially_copyable_v<NC>'
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- probe_neg_atomic_ref_ref : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1729:12: error: invalid use of incomplete type 'struct std::__atomic_ref_base<int&>'
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1730:9: error: base class has incomplete type
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- repro_min : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1679:21: error: static assertion failed
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/atomic_base.h:1679:21: error: static assertion failed due to requirement 'is_trivially_copyable_v<NC>'
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
