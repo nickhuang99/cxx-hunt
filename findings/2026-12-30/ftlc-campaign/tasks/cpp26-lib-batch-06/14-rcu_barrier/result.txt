@@ -1,0 +1,16 @@
+# 14-rcu_barrier — three-way matrix (-std=c++26 -O0)
+Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+-std=c++26 -O0 (all three). FTLC_NOCACHE=1; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+CASE: case.cpp
+METHOD:official three-way (-std=c++26 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=1 clang11_cc=1
+OUT[gcc] run_rc=not_run md5=- out=[]
+ERR1[gcc]=/tmp/ftlc-worker-mBTKlP/cases/14-rcu_barrier//case.cpp:3:10: fatal error: rcu: No such file or directory
+OUT[clang] run_rc=not_run md5=- out=[]
+ERR1[clang]=/tmp/ftlc-worker-mBTKlP/cases/14-rcu_barrier//case.cpp:3:10: fatal error: 'rcu' file not found
+OUT[clang11] run_rc=not_run md5=- out=[]
+ERR1[clang11]=/tmp/ftlc-worker-mBTKlP/cases/14-rcu_barrier//case.cpp:3:10: fatal error: 'rcu' file not found
+OUT[ftlc] run_rc=not_run md5=- out=[]
+ERR1[ftlc]=/tmp/ftlc-worker-mBTKlP/cases/14-rcu_barrier//case.cpp:3:2: error: 'rcu' file not found
+FTM: gcc16 __cpp_lib_execution=201902L __cpp_lib_jthread=201911L (no __cpp_lib_senders/__cpp_lib_rcu/__cpp_lib_hazard_pointer); ftlc same two macros, same absence

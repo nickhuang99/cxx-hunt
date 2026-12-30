@@ -1,0 +1,16 @@
+# 03-inplace_stop_source — three-way matrix (-std=c++26 -O0)
+Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+-std=c++26 -O0 (all three). FTLC_NOCACHE=1; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+CASE: case.cpp
+METHOD:official three-way (-std=c++26 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=1 clang11_cc=1
+OUT[gcc] run_rc=not_run md5=- out=[]
+ERR1[gcc]=/tmp/ftlc-worker-mBTKlP/cases/03-inplace_stop_source//case.cpp:6:8: error: 'inplace_stop_source' is not a member of 'std'
+OUT[clang] run_rc=not_run md5=- out=[]
+ERR1[clang]=/tmp/ftlc-worker-mBTKlP/cases/03-inplace_stop_source//case.cpp:6:8: error: no type named 'inplace_stop_source' in namespace 'std'
+OUT[clang11] run_rc=not_run md5=- out=[]
+ERR1[clang11]=/tmp/ftlc-worker-mBTKlP/cases/03-inplace_stop_source//case.cpp:6:8: error: no type named 'inplace_stop_source' in namespace 'std'
+OUT[ftlc] run_rc=not_run md5=- out=[]
+ERR1[ftlc]=/tmp/ftlc-worker-mBTKlP/cases/03-inplace_stop_source//case.cpp:6:3: error: use of undeclared identifier 'inplace_stop_source'
+FTM: gcc16 __cpp_lib_execution=201902L __cpp_lib_jthread=201911L (no __cpp_lib_senders/__cpp_lib_rcu/__cpp_lib_hazard_pointer); ftlc same two macros, same absence

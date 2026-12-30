@@ -1,0 +1,51 @@
+# dedup search — 09-stoppable-callback-for (capture-default lambda [&]{} wrongly convertible to function pointer / accepted by stop_callback ctor)
+# 1) LOCAL LEDGER (/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues, snapshot 2026-12-30):
+#   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda
+#   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*`
+#   #448 [closed] C++: captureless lambda calling a static member template cannot convert to a function pointer
+#   #887 [closed] C++: a template that returns `int` as `std::string` is accepted, and the number becomes a character
+#   #992 [open] C++ library: four correctness bugs in search_n, expected, priority_queue::swap and istream::readsome
+#   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+#   #1222 [open] C++: a capture-default that is not first in a lambda introducer is accepted ([x = 1, &])
+# 2) GITHUB search API (live 2026-12-30, repo:rysana-os/ftlc):
+Q: capture-default+function+pointer
+   total_count=0
+Q: lambda+function+pointer+capture-default
+   total_count=0
+Q: captureless+is_convertible
+   total_count=0
+Q: lambda+function+pointer+conversion
+   total_count=2
+   #1181 [open] C++: explicit specialization of a member function template with decltype(lambda) template argument is rejected
+   #448 [closed] C++: captureless lambda calling a static member template cannot convert to a function pointer
+Q: is_convertible_v
+   total_count=6
+   #1571 [open] C++20: is_convertible<E&,E> and copy_constructible<E> are true for a type with only an explicit copy constructor
+   #1265 [open] C++: a class that converts to `std::function` is rejected in an assignment and as an argument
+   #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+   #992 [open] C++ library: four correctness bugs in search_n, expected, priority_queue::swap and istream::readsome
+   #887 [closed] C++: a template that returns `int` as `std::string` is accepted, and the number becomes a character
+   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*`
+Q: lambda-capture
+   total_count=19
+   #1287 [open] C++20: ftlc accepts [=, this] lambda capture in a non-member function ([expr.prim.lambda.capture])
+   #1492 [open] C++23: lambdas accept conflicting explicit-object and mutable/static combinations and static captures
+   #1221 [open] ftlc rejects lambda trailing-return-type naming its own init-capture (P2036R3 DR to C++11)
+   #1222 [open] C++: a capture-default that is not first in a lambda introducer is accepted ([x = 1, &])
+   #1274 [open] C++: `[&r = s.b]` reads the wrong bits of a const bit-field, and a lambda with a const capture cannot take itself by val
+   #691 [closed] C++: `this` is not captured by a generic lambda in a plain lambda in a generic lambda
+   #1149 [open] a64: always_inline on a lambda is accepted and ignored
+   #306 [closed] `decltype(x)::value` in a lambda that does not capture `x`: `'x' is not captured`
+   #1268 [open] C++: `[&r = (n++, a)]` captures a copy, and `[&r = ++v]` is rejected
+   #1318 [open] C++26: duplicate '_' function parameters accepted (P2169R4 exemption must not apply)
+Q: stop_callback
+   total_count=1
+   #1547 [open] C++23: stop_callback accepts a type that does not satisfy invocable
+# conclusion:
+#   no matching open/closed issue for "a lambda with a capture-default but ZERO captures ([&]{} / [=]{}) is
+#   wrongly treated as captureless and gets the conversion to function pointer (is_convertible=1,
+#   is_constructible=1, std::stop_callback<void(*)()> ctor accepted)".
+#   closest: #1222 (capture-default not first in introducer — different rule), #448 [closed] (captureless
+#   lambda calling static member template — opposite direction), #1547 [open] (stop_callback accepts a type
+#   that does not satisfy invocable — different constraint, the callback TYPE is invocable here).
+#   -> NEW issue candidate; this is a DIFF (gcc=clang != ftlc).

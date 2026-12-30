@@ -1,0 +1,10 @@
+# Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+# -std=c++26 -O0 (all three). FTLC_NOCACHE=1; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+# sandbox: SB=$(mktemp -d /tmp/ftlc-worker-XXXXXX) ; HOME=$SB/home TMPDIR=$SB/tmp (all intermediates inside the sandbox)
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -O0 case.cpp -o $SB/ftlc.out ; echo ftlc_cc=$?
+/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 case.cpp -o $SB/gcc.out ; echo gcc_cc=$?
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward case.cpp -o $SB/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ ; echo clang_cc=$?
+# secondary reference (old headers, NOT the matrix): clang23 with libstdc++-11 headers
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 case.cpp -o $SB/clang11.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+# run: $SB/<t>.out ; echo run_rc=$?
+# FTM probe: FTLC_NOCACHE=1 ftlc -std=c++26 -dM -E ftm.cpp | grep -E '__cpp_lib_(senders|execution|jthread|rcu|hazard|stop)'  (ftm.cpp = #include <execution> <stop_token> <thread> <version>)

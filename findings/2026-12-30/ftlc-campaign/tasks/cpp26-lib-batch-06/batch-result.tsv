@@ -1,0 +1,20 @@
+01	this_thread::sync_wait	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 (gcc 'sync_wait is not a member of std::this_thread'; clang no member; ftlc 'use of undeclared identifier sync_wait') — none of the 3 implements P2300/P3396 sync_wait at -std=c++26; no __cpp_lib_senders in gcc16/clang23/ftlc; no issue
+02	inplace_stop_token	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 (gcc/clang 'inplace_stop_token is not a member of std'; ftlc 'use of undeclared identifier inplace_stop_token') — P2300R10 stop-token additions not in libstdc++16/11 or ftlc prelude; no issue
+03	inplace_stop_source	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 — inplace_stop_source not implemented by any of the 3; no issue
+04	inplace_stop_callback	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 — inplace_stop_callback (+inplace_stop_source) not implemented by any of the 3; no issue
+05	stop_callback_for_t	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 — stop_callback_for_t alias not implemented by any of the 3; no issue
+06	stoppable_token	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 — concept stoppable_token not implemented by any of the 3 (std::stop_token::callback_type absent too); no issue
+07	unstoppable_token	P2300R10	1	1	1	false	拒绝	all 3 reject cc=1 — concept unstoppable_token not implemented by any of the 3; no issue
+08	stoppable-source	P2300R10	0	0	0	true	支持	exposition-only concept (no std name): transcribed per [stoptoken.concepts]/8; 3-way cc=0 run=0 identical md5 64790f0cea9ddfb9f05c0ae004d7419b (model=1 noreq=0 first=1 second=0 requested=1); user model + negative case
+09	stoppable-callback-for	P2300R10	0	0	0	false	DIFF	gcc=clang(gcc16h & libstdc++11) md5 1bab4e0f474c842ca6ccece5fd6559ec 'scb_from_capture_default=0 scb_from_captureless=1'; ftlc md5 fecdd99811a792f46a9d451bd4c42bb5 'scb_from_capture_default=1 ...' -> ftlc treats zero-capture [&]{} / [=]{} as captureless (is_convertible=1, stop_callback<void(*)()>(t,[&]{}) accepted); min repro + dedup (no hit) + issue-draft.md; root cause sema_funcptr.cpp:824 is_captureless(); NEW issue candidate; probe_ss_known410 = known #410 family
+10	rcu_obj_base	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing (gcc 'rcu: No such file or directory', clang/ftlc "'rcu' file not found"); none of the 3 ships <rcu>; no issue
+11	rcu_domain	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing in gcc16/clang23/ftlc; no issue
+12	rcu_default_domain	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing; no issue
+13	rcu_synchronize	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing; no issue
+14	rcu_barrier	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing; no issue
+15	rcu_retire	P2545R4	1	1	1	false	拒绝	all 3 reject cc=1: <rcu> header missing; no issue
+16	hazard_pointer_obj_base	P2530R3	1	1	1	false	拒绝	all 3 reject cc=1: <hazard_pointer> header missing (gcc 'hazard_pointer: No such file or directory', clang/ftlc "'hazard_pointer' file not found"); no issue
+17	hazard_pointer	P2530R3	1	1	1	false	拒绝	all 3 reject cc=1: <hazard_pointer> header missing; no issue
+18	make_hazard_pointer	P2530R3	1	1	1	false	拒绝	all 3 reject cc=1: <hazard_pointer> header missing; no issue
+19	stoppable-source (alt: std::stop_source model)	P2300R10	0	0	0	true	支持	lib-side observation of stoppable-source requirements on std::stop_source/std::stop_token; 3-way cc=0 run=0 identical md5 bc5267b69e9f285c4ceb5926d140b51d (concept=1 token_iface=1 before_possible=1 first=1 second=0 requested=1)
+20	stoppable-callback-for (alt: user model)	P2300R10	0	0	0	true	支持	exposition-only concept transcribed + user Token model; 3-way cc=0 run=0 identical md5 5891ca6073273f79247b3d4e9960309e (pos=1 neg_invocable=0 neg_init=0 neg_no_cbt=0 hits=1)

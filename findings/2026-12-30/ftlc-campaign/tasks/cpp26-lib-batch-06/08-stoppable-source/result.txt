@@ -1,0 +1,12 @@
+# 08-stoppable-source — three-way matrix (-std=c++26 -O0)
+Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+-std=c++26 -O0 (all three). FTLC_NOCACHE=1; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+CASE: case.cpp
+METHOD:official three-way (-std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0 clang11_cc=0
+OUT[gcc] run_rc=0 md5=64790f0cea9ddfb9f05c0ae004d7419b out=[model=1 noreq=0 first=1 second=0 requested=1~]
+OUT[clang] run_rc=0 md5=64790f0cea9ddfb9f05c0ae004d7419b out=[model=1 noreq=0 first=1 second=0 requested=1~]
+OUT[clang11] run_rc=0 md5=64790f0cea9ddfb9f05c0ae004d7419b out=[model=1 noreq=0 first=1 second=0 requested=1~]
+OUT[ftlc] run_rc=0 md5=64790f0cea9ddfb9f05c0ae004d7419b out=[model=1 noreq=0 first=1 second=0 requested=1~]
+FTM: gcc16 __cpp_lib_execution=201902L __cpp_lib_jthread=201911L (no __cpp_lib_senders/__cpp_lib_rcu/__cpp_lib_hazard_pointer); ftlc same two macros, same absence
