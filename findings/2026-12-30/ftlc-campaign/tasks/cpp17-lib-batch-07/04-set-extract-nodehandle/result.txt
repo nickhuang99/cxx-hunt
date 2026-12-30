@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 04-set-extract-nodehandle — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=fc0505820e016c61fd53d5a82a927fc2
+STDOUT (gcc): inserted=1 ptr_stable=1 a_size=2 b_size=2 | dup_inserted=0 still_owned=1 d_size=2 | rest=2 sum=10 took=5 last_minus_first=2
+STDOUT (clang): inserted=1 ptr_stable=1 a_size=2 b_size=2 | dup_inserted=0 still_owned=1 d_size=2 | rest=2 sum=10 took=5 last_minus_first=2
+STDOUT (ftlc): inserted=1 ptr_stable=1 a_size=2 b_size=2 | dup_inserted=0 still_owned=1 d_size=2 | rest=2 sum=10 took=5 last_minus_first=2

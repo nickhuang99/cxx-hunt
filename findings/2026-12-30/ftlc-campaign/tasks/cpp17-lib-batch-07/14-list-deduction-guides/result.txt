@@ -1,0 +1,15 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 14-list-deduction-guides — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=f921abe935fb4d4e8bb28ba2e84fd645
+STDOUT (gcc): l=4 sum=8 l2=4 l3front=1.5
+STDOUT (clang): l=4 sum=8 l2=4 l3front=1.5
+STDOUT (ftlc): l=4 sum=8 l2=4 l3front=1.5
+
+CASE: neg.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=false out_md5=NA
+ERR1 (gcc): /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_list.h:752:57: error: 'int' is not a class, struct, or union type
+ERR1 (clang): /usr/include/c++/11/ext/alloc_traits.h:47:47: error: type 'int' cannot be used prior to '::' because it has no members
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/14-list-deduction-guides/neg.cpp:3:53: error: no matching function for call to '__dealloc(int, __ftl_lnode<int>*, int)'

@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 02-set-merge — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=a8856c63ec87efb392b0b1b87237e383
+STDOUT (gcc): p: [3] { A, B, C } | q: [3] { C, D, E } | p.merge(q); | p: [5] { A, B, C, D, E } | q: [1] { C } | a_size=3 b_size=3 | 1 2 3 | 1 2 2  | c_size=3 | 4 5 7 
+STDOUT (clang): p: [3] { A, B, C } | q: [3] { C, D, E } | p.merge(q); | p: [5] { A, B, C, D, E } | q: [1] { C } | a_size=3 b_size=3 | 1 2 3 | 1 2 2  | c_size=3 | 4 5 7 
+STDOUT (ftlc): p: [3] { A, B, C } | q: [3] { C, D, E } | p.merge(q); | p: [5] { A, B, C, D, E } | q: [1] { C } | a_size=3 b_size=3 | 1 2 3 | 1 2 2  | c_size=3 | 4 5 7 

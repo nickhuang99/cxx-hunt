@@ -1,0 +1,27 @@
+# dedup search — 12-vector-deduction-guides
+# family: "std::vector CTAD with a heterogeneous braced list (int + double) takes the FIRST element
+#          as value_type: rejects valid {1,2.0} and accepts ill-formed {2.0,1} (narrowing)"
+# method: GitHub search API (anonymous, 2026-12-30, ~10 s between queries).
+# conclusion: no existing issue covers braced-list element-type deduction for container CTAD.
+#   Closest hits, all different in kind: #1330 (C++14 CTAD accepted), #1285 (alias-template guide),
+#   #1087 / #1040 (guide lost in 2nd TU), #810 / #1351 (span/mdspan CTAD), #1233 (pair from tuple in
+#   C++17), #1178 (initializer_list overload ambiguity), #113/#916/#219/#365/#187 (initializer_list
+#   constructor selection), #45 (C23 ill-formed constructs accepted), #1176, #1203.
+#   -> new finding, draft is a NEW issue candidate.
+# --- raw query output ---
+Q: repo:rysana-os/ftlc vector initializer_list narrowing | total 0
+Q: repo:rysana-os/ftlc braced initializer narrowing | total 2
+   #45 [open] C++: Conformance: Four ill-formed C23/C++23 constructs accepted without error (even under `-fstrict-std`
+   #1176 [open] C++: `typename X<T>::type{...}` is rejected in a template when the type is an array
+Q: repo:rysana-os/ftlc heterogeneous initializer_list element type | total 0
+Q: repo:rysana-os/ftlc common_type initializer_list braced | total 0
+Q: repo:rysana-os/ftlc vector deduction | total 3
+   #1072 [open] C++: `operator==` is ambiguous for a class that converts to `std::vector`
+   #1256 [open] C++23: ranges::filter_view accepts a move-only predicate
+   #701 [open] <version>: 43 feature-test macros are not defined ...
+Q: repo:rysana-os/ftlc "vector v{1, 2.0}" | total 2
+   #12 [closed] std::visit leaks std::vector and std::string temporaries and skips element destructors
+   #894 [open] a64: loops over records of three floats (cross, dot, normalise, add) stay scalar
+Q: repo:rysana-os/ftlc CTAD | total 4 -> #1330, #1351, #810, #1285
+Q: repo:rysana-os/ftlc initializer_list constructor | total 14 -> #1178, #113, #916, #1118, #1233, #187[closed], #219[closed], #365[closed]
+Q: repo:rysana-os/ftlc narrowing | total 22 -> #668, #45, #503, #1203, #1180, #1176, #542, #1191

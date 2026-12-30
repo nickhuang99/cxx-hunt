@@ -1,0 +1,20 @@
+01-set-extract	set::extract	P0083R3	0	0	0	true	支持	case.cpp 三方 cc=0/run=0 md5 73b06a7e1c6c2e7dbd0339cbb7b2f892 一致；extract(key) 空/非空、改键回插 insert_return_type、iterator 重载、move-only 元素取出
+02-set-merge	set::merge	P0083R3	0	0	0	true	支持	md5 a8856c63ec87efb392b0b1b87237e383 一致；cppreference 示例原样+multiset 源冲突键留源+右值源重载
+03-set-deduction-guides	Deduction guides (std::set)	P0433R2	0	0	1	false	DIFF	DIFF：前三条 guide 三方一致；set(It,It,Comp,Alloc) 4 参形态 ftlc 缺 guide，推断 set<int*,int*,greater<int>> 编译失败（gcc/clang 得 set<int,greater<int>,allocator<int>>）；neg.cpp 三方均拒；issue-draft.md + dedup-search.txt
+04-set-extract-nodehandle	extract (std::set, same page row 2)	P0083R3	0	0	0	true	支持	md5 fc0505820e016c61fd53d5a82a927fc2 一致；节点跨容器转移指针稳定、重复键 insert_return_type inserted=0 节点回退、剩余迭代器有效
+05-set-merge-edge	merge (std::set, same page row 2)	P0083R3	0	0	0	true	支持	md5 a96a21c8c16d16f6745e774abf2c7c8a 一致；比较器取自目标、全冲突源不动、空源
+06-multiset-extract	multiset::extract	P0083R3	0	0	0	true	支持	md5 15a2bc1f23591a7c5987089316b6a1ff 一致；cppreference 示例原样+重复键只取第一个+iterator 重载+缺失键空句柄
+07-multiset-merge	multiset::merge	P0083R3	0	0	0	true	支持	md5 26284689914d326e642003b3f1fd44da 一致；cppreference 示例原样+set 源重载+右值 multiset 源
+08-multiset-deduction-guides	Deduction guides (std::multiset)	P0433R2	0	0	1	false	DIFF	DIFF：同 03 家族——multiset(It,It,Comp,Alloc) 缺失 guide，ftlc 得 multiset<int*,int*,greater<int>>；gcc/clang 正确；issue-draft.md + dedup-search.txt
+09-multiset-extract-nodehandle	extract (std::multiset, same page row 2)	P0083R3	0	0	0	true	支持	md5 e9b09e15e7a4d5cdb7168caeac2e3f57 一致；multiset::insert(node) 返回 iterator 接受重复键、set 目标重复键回退、iterator 取节点
+10-multiset-merge-edge	merge (std::multiset, same page row 2)	P0083R3	0	0	0	true	支持	md5 c4c39493dd0153915240d405f8db0171 一致；指针稳定、set 源、空源
+11-array-deduction-guides	Deduction guides (std::array)	P0433R2	0	0	0	true	支持	md5 4d271c7b716a393aded5acf298a2717d 一致；array(T,U...)→array<int,5>、单元素包、复制候选；neg1 {1,2u} 与 neg2 array<short>{3,2,1} 三方均拒
+12-vector-deduction-guides	Deduction guides (std::vector)	P0433R2	0	0	1	false	DIFF	DIFF：case.cpp 混元素花括号 std::vector k{1,2.0} ftlc=1(narrowing 误报) gcc=clang=0；probe_b v{2.0,1} ftlc=0 推 vector<double> 运行 rc=2、gcc=clang=1；正例部分(区间/allocator/同质列表)三方 md5 一致；issue-draft.md + dedup-search.txt
+13-queue-deduction-guides	Deduction guides (std::queue)	P0433R2	0	0	0	true	支持	md5 b1cf15297b924e870b609b177b4ef36a 一致；deque/list 底层容器推导+右值容器+allocator 重载
+14-list-deduction-guides	Deduction guides (std::list)	P0433R2	0	0	0	true	支持	md5 f921abe935fb4d4e8bb28ba2e84fd645 一致；迭代器区间+allocator+复制候选；neg list(1,2,3) 三方均拒
+15-forward-list-deduction-guides	Deduction guides (std::forward_list)	P0433R2	0	0	0	true	支持	md5 f9a50ab42d954b39ff22edcb094b954c 一致；迭代器区间+allocator+复制候选
+16-multimap-merge	multimap::merge	P0083R3	0	0	0	true	支持	md5 ba4d74965138c0b63918e97a3263fdb0 一致；cppreference 示例原样+map 源合并到 multimap
+17-multimap-extract	multimap::extract	P0083R3	0	0	0	true	支持	md5 8d3ea40c4a99c92889524f4d3e01d7e2 一致；cppreference 示例原样+重复键只取第一个+缺失键空句柄
+18-multimap-deduction-guides	Deduction guides (std::multimap)	P0433R2	0	0	1	false	DIFF	DIFF：multimap(It,It,Comp,Alloc) 缺失 guide，ftlc 得 multimap<pair*,pair*,greater<int>>（gcc/clang 得 multimap<int,string,greater<int>,allocator<pair<const int,string>>>）；issue-draft.md + dedup-search.txt
+19-multimap-extract-nodehandle	extract (std::multimap, same page row 2)	P0083R3	0	0	0	true	支持	md5 369f21a3b17df29fd8fdf331e5f9ffcd 一致；节点取出改键值、map 目标重复键回退、转投 multimap
+20-multimap-merge-edge	merge (std::multimap, same page row 2)	P0083R3	0	0	0	true	支持	md5 ab1ad6e59c3e97766d1b9269e5feec9b 一致；指针稳定、空源、右值源

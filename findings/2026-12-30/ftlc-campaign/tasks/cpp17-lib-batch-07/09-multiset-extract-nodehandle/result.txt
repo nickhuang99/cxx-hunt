@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 09-multiset-extract-nodehandle — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=e9b09e15e7a4d5cdb7168caeac2e3f57
+STDOUT (gcc): took=1 size=2 left1=1 | it_value=5 dst_size=3 count5=2 | set_dup_inserted=0 still=5 s_size=2 | iter_took=2 rest=2
+STDOUT (clang): took=1 size=2 left1=1 | it_value=5 dst_size=3 count5=2 | set_dup_inserted=0 still=5 s_size=2 | iter_took=2 rest=2
+STDOUT (ftlc): took=1 size=2 left1=1 | it_value=5 dst_size=3 count5=2 | set_dup_inserted=0 still=5 s_size=2 | iter_took=2 rest=2

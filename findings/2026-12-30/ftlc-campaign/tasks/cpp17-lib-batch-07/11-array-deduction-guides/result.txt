@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 11-array-deduction-guides — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=4d271c7b716a393aded5acf298a2717d
+STDOUT (gcc): size=5 back=10 one=42 d=2.5 copy_back=10
+STDOUT (clang): size=5 back=10 one=42 d=2.5 copy_back=10
+STDOUT (ftlc): size=5 back=10 one=42 d=2.5 copy_back=10
+
+CASE: neg1.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=false out_md5=NA
+ERR1 (gcc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg1.cpp:3:32: error: class template argument deduction failed:
+ERR1 (clang): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg1.cpp:3:25: error: no viable constructor or deduction guide for deduction of template arguments of 'std::array'
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg1.cpp:3:25: error: cannot deduce 'std::array' from different element types
+
+CASE: neg2.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=false out_md5=NA
+ERR1 (gcc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg2.cpp:3:30: error: wrong number of template arguments (1, should be 2)
+ERR1 (clang): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg2.cpp:3:19: error: too few template arguments for class template 'array'
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/11-array-deduction-guides/neg2.cpp:3:32: error: too few template arguments for 'array'

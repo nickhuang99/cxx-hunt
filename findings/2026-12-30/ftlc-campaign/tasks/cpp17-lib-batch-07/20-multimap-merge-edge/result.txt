@@ -1,0 +1,9 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 20-multimap-merge-edge — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=ab1ad6e59c3e97766d1b9269e5feec9b
+STDOUT (gcc): a=3 b=0 ptr_stable=1 | 1a 1b 2c  | a_after_empty=3 | a_final=4 last=3d
+STDOUT (clang): a=3 b=0 ptr_stable=1 | 1a 1b 2c  | a_after_empty=3 | a_final=4 last=3d
+STDOUT (ftlc): a=3 b=0 ptr_stable=1 | 1a 1b 2c  | a_after_empty=3 | a_final=4 last=3d

@@ -1,0 +1,39 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 12-vector-deduction-guides — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=None same_out=false out_md5=NA
+STDOUT (gcc): d=3 sum=6 e=3 f=3 g=3 h=2 h1=2.5 k=2 k1=2
+STDOUT (clang): d=3 sum=6 e=3 f=3 g=3 h=2 h1=2.5 k=2 k1=2
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/case.cpp:27:22: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer
+
+CASE: neg.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=false out_md5=NA
+ERR1 (gcc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/neg.cpp:4:49: error: class template argument deduction failed:
+ERR1 (clang): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/neg.cpp:4:26: error: no viable constructor or deduction guide for deduction of template arguments of 'std::vector'
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/neg.cpp:4:45: error: cannot convert 'std::string' to 'const char*'
+
+CASE: probe_a.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=None same_out=false out_md5=NA
+STDOUT (gcc): 
+STDOUT (clang): 
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/probe_a.cpp:3:31: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer
+
+CASE: probe_b.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=2 same_out=false out_md5=d41d8cd98f00b204e9800998ecf8427e
+ERR1 (gcc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/probe_b.cpp:4:34: error: narrowing conversion of '2.0e+0' from 'double' to 'int' [-Wnarrowing]
+ERR1 (clang): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/probe_b.cpp:4:28: error: type 'double' cannot be narrowed to 'value_type' (aka 'int') in initializer list [-Wc++11-n
+STDOUT (ftlc): 
+
+CASE: repro_min.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=None same_out=false out_md5=NA
+STDOUT (gcc): 
+STDOUT (clang): 
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/repro_min.cpp:4:22: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer
+
+CASE: repro_min_b.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=false out_md5=NA
+ERR1 (gcc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/repro_min_b.cpp:4:25: error: narrowing conversion of '2.0e+0' from 'double' to 'int' [-Wnarrowing]
+ERR1 (clang): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/repro_min_b.cpp:4:19: error: type 'double' cannot be narrowed to 'value_type' (aka 'int') in initializer list [-Wc++
+ERR1 (ftlc): /home/nick/workspace/01a2c583-efe6-72de-a3b1-efe3009ce50b/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-07/12-vector-deduction-guides/repro_min_b.cpp:5:19: error: static assertion failed

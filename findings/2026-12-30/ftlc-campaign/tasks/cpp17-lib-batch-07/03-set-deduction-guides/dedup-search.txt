@@ -1,0 +1,43 @@
+# dedup search — 03-set-deduction-guides / 08-multiset-deduction-guides / 18-multimap-deduction-guides
+# family: "4-argument deduction guide (InputIt, InputIt, Comp, Alloc) missing for associative containers"
+# method: GitHub search API (anonymous, 2026-12-30, 9-10 s between queries to stay under rate limit)
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: no existing issue describes a missing 4-argument associative-container deduction guide.
+#   Closest hits, all different in kind: #1330 (C++14 CTAD accepted), #1285 (C++20 alias-template
+#   guide accepted), #1087 / #1040 (guide disappears in 2nd TU), #810 / #1351 (span/mdspan CTAD),
+#   #1233 (pair from tuple in C++17), #1178 (initializer_list ambiguity), #113 (initializer_list
+#   ctor not used with two+ elements), #701 (FTM macros).
+#   -> new finding, draft is a NEW issue candidate.
+# --- raw query output ---
+Q: repo:rysana-os/ftlc set deduction guide | total 0
+Q: repo:rysana-os/ftlc deduction guide initializer_list | total 0
+Q: repo:rysana-os/ftlc class template argument deduction | total 14
+   #1330 [open] C++14: class template argument deduction accepted (std::less l; — CTAD is C++17)
+   #1285 [open] C++20: deduction guide declared for an alias template is accepted ([temp.deduct.guide]/1,3)
+   #905 [open] C++: frontend template instantiation, overload resolution, and unevaluated return-type deduction optimizations (up to 2.77x faster
+   #1087 [open] [0.5.5 regression] A user-written deduction guide disappears in the second translation unit
+   #1072 [open] C++: `operator==` is ambiguous for a class that converts to `std::vector`
+   #1256 [open] C++23: ranges::filter_view accepts a move-only predicate (missing copy_constructible / indirect_unary_predicate constraint)
+   #1040 [open] [0.5.5 regression] Three C++ files: `L lc(&c);` fails with `cannot deduce template arguments for 'L'` when the header of `L` was r
+   #111 [closed] Qualified friend declaration rejects explicit member template arguments
+Q: repo:rysana-os/ftlc deduction guide 3 arguments | total 7
+   #810 [open] `std::extents`/`std::mdspan` CTAD deduces dynamic extents from integral-constant arguments in C++26
+   #1087 [open] [0.5.5 regression] A user-written deduction guide disappears in the second translation unit
+   #3 [open] a64-macos: missing <arm_neon.h> header
+   #1256 [open] C++23: ranges::filter_view accepts a move-only predicate
+   #1351 [open] C++26: std::span CTAD with integral_constant deduces dynamic extent (P3029R1)
+   #1040 [open] [0.5.5 regression] Three C++ files: `L lc(&c);` fails with `cannot deduce template arguments for 'L'`
+   #243 [closed] Accept a deduction guide with its parameter in the result type
+Q: repo:rysana-os/ftlc InputIt Comp Alloc deduction | total 0
+Q: repo:rysana-os/ftlc CTAD | total 4
+   #1330 [open] C++14: class template argument deduction accepted
+   #1351 [open] C++26: std::span CTAD with integral_constant deduces dynamic extent
+   #810 [open] std::extents/std::mdspan CTAD deduces dynamic extents from integral-constant arguments
+   #1285 [open] C++20: deduction guide declared for an alias template is accepted
+Q: repo:rysana-os/ftlc std::set deduction guide four arguments | total 0
+Q: repo:rysana-os/ftlc multimap deduction | total 1 -> #701 [open] <version>: 43 feature-test macros...
+Q: repo:rysana-os/ftlc vector deduction | total 3 -> #1072, #1256, #701
+Q: repo:rysana-os/ftlc initializer_list constructor | total 14 -> #1178, #113, #916, #1118, #1233, #187[closed], #219[closed], #365[closed]
+Q: repo:rysana-os/ftlc narrowing | total 22 -> #668 (SLP), #45 (C23 ill-formed accepted), #503 (stoll), #1203, #1180, #1176, #542, #1191
+# rate limit note: one query (repo:rysana-os/ftlc vector v{1, 2.0}) tripped the anonymous
+#   10/min limit; retried after 65 s -> total 2 (#12 closed visit-temporaries, #894 SLP) — unrelated.
