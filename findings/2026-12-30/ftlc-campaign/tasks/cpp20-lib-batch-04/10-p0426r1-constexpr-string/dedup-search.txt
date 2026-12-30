@@ -1,0 +1,13 @@
+# GitHub dedup search — 10-p0426r1 constexpr std::string out-of-bounds in constant evaluation accepted by ftlc
+# API: api.github.com/search/issues (anonymous); 2026-12-30
+repo:rysana-os/ftlc constexpr string out of bounds                 -> total 1 (#122 __PRETTY_FUNCTION__, unrelated)
+repo:rysana-os/ftlc constexpr bounds vector                       -> total 1 (#1 unrelated)
+repo:rysana-os/ftlc constexpr vector index                         -> total 7 (no constexpr-eval UB issue)
+repo:rysana-os/ftlc constant expression out-of-bounds string      -> total 0
+repo:rysana-os/ftlc constexpr evaluation undefined behavior       -> total 0
+repo:rysana-os/ftlc string operator[] constexpr evaluation        -> total 1 (#863 closed, unrelated codegen)
+repo:rysana-os/ftlc std::string constexpr UB                      -> rate-limited (retry later)
+repo:rysana-os/ftlc constexpr static_assert accepted out of bounds -> rate-limited (retry later)
+repo:rysana-os/ftlc author:nickhuang99 constexpr string           -> total 2 (#1297 reserve() overload, #1263 formatter const — unrelated)
+repo:rysana-os/ftlc static-assert-unchecked                       -> total 5 (#925 #926 #1223 #888 #451 — same family of unchecked static_assert, different trigger)
+# conclusion: no direct duplicate; new issue-draft.md. 2 queries rate-limited (core API 60/h exhausted), noted honestly.

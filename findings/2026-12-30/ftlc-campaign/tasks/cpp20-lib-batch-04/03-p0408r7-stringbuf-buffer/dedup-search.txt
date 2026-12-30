@@ -1,0 +1,12 @@
+# GitHub dedup search — 03-p0408r7 basic_stringbuf(basic_stringbuf&&, const Allocator&) missing in ftlc embedded std
+# API: api.github.com/search/issues (anonymous, 10 req/min; sleeps 7-9s between calls); 2026-12-30
+repo:rysana-os/ftlc basic_stringbuf allocator move constructor   -> total 0
+repo:rysana-os/ftlc P0408R7 stringbuf                              -> total 0
+repo:rysana-os/ftlc basic_stringbuf allocator                      -> total 0
+repo:rysana-os/ftlc stringbuf move constructor allocator          -> total 0
+repo:rysana-os/ftlc basic_stringbuf constructor allocator          -> total 0
+repo:rysana-os/ftlc stringbuf allocator                           -> total 0
+repo:rysana-os/ftlc basic_stringbuf move                          -> total 0
+repo:rysana-os/ftlc author:nickhuang99 stringbuf                  -> total 0
+# our own issue list (author:nickhuang99 in:title, per_page=100): 70 issues #1211..#1297 — none about basic_stringbuf
+# conclusion: no existing issue; new issue-draft.md prepared (HP to verify before filing).

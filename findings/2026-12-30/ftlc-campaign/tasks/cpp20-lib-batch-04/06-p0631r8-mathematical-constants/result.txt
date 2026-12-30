@@ -1,0 +1,12 @@
+# 06-p0631r8-mathematical-constants — Mathematical constants (FTM)* (P0631R8)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=52088a66c6734b77c2fd97b37a9dce4d out='pi=3.14159265358979 e=2.71828182845905 sqrt2=1.4142135623731 sqrt3=1.73205080756888 phi=1.61803398874989\nln2=0.693147180559945 ln10=2.30258509299405 log2e=1.44269504088896 log10e=0.434294481903252 in'
+clang_run_rc=0 md5=52088a66c6734b77c2fd97b37a9dce4d out='pi=3.14159265358979 e=2.71828182845905 sqrt2=1.4142135623731 sqrt3=1.73205080756888 phi=1.61803398874989\nln2=0.693147180559945 ln10=2.30258509299405 log2e=1.44269504088896 log10e=0.434294481903252 in'
+ftlc_run_rc=0 md5=52088a66c6734b77c2fd97b37a9dce4d out='pi=3.14159265358979 e=2.71828182845905 sqrt2=1.4142135623731 sqrt3=1.73205080756888 phi=1.61803398874989\nln2=0.693147180559945 ln10=2.30258509299405 log2e=1.44269504088896 log10e=0.434294481903252 in'
+run_same=true
+# verdict: 支持
+# note: case.cpp: three-way cc=0 run=0 same stdout md5 52088a66c6734b77c2fd97b37a9dce4d (pi=3.14159265358979 e=2.71828182845905 sqrt2=1.4142135623731 sqrt3=1.73205080756888 phi=1.61803398874989\nln2=0.69314718)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-tNXMzh (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

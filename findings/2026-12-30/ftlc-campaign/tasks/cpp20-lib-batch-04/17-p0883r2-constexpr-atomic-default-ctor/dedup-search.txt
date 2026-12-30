@@ -1,0 +1,13 @@
+# GitHub dedup search — 17-p0883r2 `static_assert(ai.load()==0)` silently skipped by ftlc
+# API: api.github.com/search/issues (anonymous); 2026-12-30
+repo:rysana-os/ftlc atomic load constexpr                          -> total 2 (#72, #1054 unrelated)
+repo:rysana-os/ftlc atomic load static_assert                     -> total 1 (#277 unrelated)
+repo:rysana-os/ftlc std::atomic constexpr constant expression     -> total 0
+repo:rysana-os/ftlc static-assert-unchecked                        -> total 5 (#925 #926 #1223 #888 #451)
+repo:rysana-os/ftlc FTLC cannot evaluate static assert            -> total 6 (#410 #888 #926 #1223 #541 #397)
+repo:rysana-os/ftlc P0883R2                                       -> total 0
+repo:rysana-os/ftlc P0883R2 atomic                                -> total 0
+repo:rysana-os/ftlc atomic_flag constexpr                         -> total 0
+repo:rysana-os/ftlc author:nickhuang99 atomic static_assert       -> total 1 (#1244 atomic non-trivially-copyable, different)
+# conclusion: trigger (atomic::load in static_assert) not directly filed; SAME ROOT CAUSE family as #410/#888/#925/#1223
+# (ftlc skips evaluating constexpr function calls in static_assert with only -Wstatic-assert-unchecked warning). issue-draft.md notes likely merge.

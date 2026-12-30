@@ -1,0 +1,12 @@
+# 19-p0586r2-safe-integral-comparisons — Safe integral comparisons (FTM)* (P0586R2)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d7ab6db3465a68528ac5b7de428f4e83 out='a=0 1 0\nb=1 1 1 1\nc=1 1\ne=1 0\nf=1\ng=1 2\n'
+clang_run_rc=0 md5=d7ab6db3465a68528ac5b7de428f4e83 out='a=0 1 0\nb=1 1 1 1\nc=1 1\ne=1 0\nf=1\ng=1 2\n'
+ftlc_run_rc=0 md5=d7ab6db3465a68528ac5b7de428f4e83 out='a=0 1 0\nb=1 1 1 1\nc=1 1\ne=1 0\nf=1\ng=1 2\n'
+run_same=true
+# verdict: DIFF
+# note: 正例 case.cpp 三方 cc=0 同输出（md5 d7ab6db3465a）；反例 n19bool/repro_min.cpp：`std::cmp_equal(true, 1)` bool 非标准整数类型（[utility.intcmp]/1 仅标准/扩展整数），gcc/clang 因 libstdc++ static_assert 拒 cc=1，ftlc 接受 cc=0 run=1 → DIFF；与已报 #1121（cmp_equal 接受 double，C++23）同根因（缺实参类型检查），issue-draft.md 建议作为 #1121 补充而非新 issue
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-tNXMzh (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

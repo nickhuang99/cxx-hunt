@@ -1,0 +1,11 @@
+# GitHub dedup search — 19-p0586r2 std::cmp_equal(bool, 1) accepted (bool not standard integer type)
+# API: api.github.com/search/issues (anonymous); 2026-12-30
+repo:rysana-os/ftlc cmp_equal                                    -> total 1: #1121 "C++23: Integer comparison accepts floating-point types despite C++23 mandate" OPEN
+   #1121 body: cmp_equal(1.0,1.0) accepted, GCC/Clang reject; [utility.intcmp]/1 only standard/extended integer types; suspected src/rt/prelude/c_headers.hpp
+repo:rysana-os/ftlc bool cmp_equal                               -> total 0
+repo:rysana-os/ftlc integer_comparison_functions                 -> total 0
+repo:rysana-os/ftlc cmp_equal bool                               -> total 0
+repo:rysana-os/ftlc P0586R2                                      -> total 0
+repo:rysana-os/ftlc author:nickhuang99 cmp_                      -> total 0
+# conclusion: SAME ROOT CAUSE as open #1121 (missing argument-type check in cmp_equal family). Do NOT file a new issue;
+# recommended: post a comment on #1121 adding bool/char as a second repro (issue-draft.md written as #1121 follow-up comment).
