@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=1788f01b6c8568d87e6f940fc792af9a
+STDOUT(g): 7 9| md5=1788f01b6c8568d87e6f940fc792af9a
+STDOUT(c): 7 9| md5=1788f01b6c8568d87e6f940fc792af9a
+STDOUT(f): 7 9| md5=1788f01b6c8568d87e6f940fc792af9a
+
+CASE: edge_destroy_then_new.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d41d8cd98f00b204e9800998ecf8427e
+
+CASE: min_arena_buffer.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=NA
+gcc16_ERR: 06-p2747r2-constexpr-placement-new/min_arena_buffer.cpp:7:19: error: non-constant condition for static assertion
+clang23_ERR: 06-p2747r2-constexpr-placement-new/min_arena_buffer.cpp:7:15: error: static assertion expression is not an integral constant expression
+
+CASE: min_double_destroy.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=NA
+gcc16_ERR: 06-p2747r2-constexpr-placement-new/min_double_destroy.cpp:4:19: error: non-constant condition for static assertion
+clang23_ERR: 06-p2747r2-constexpr-placement-new/min_double_destroy.cpp:4:15: error: static assertion expression is not an integral constant expression

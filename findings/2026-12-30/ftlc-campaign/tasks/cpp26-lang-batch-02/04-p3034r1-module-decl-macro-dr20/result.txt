@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 04-p3034r1-module-decl-macro-dr20/case.cpp:3:8: error: 'module' does not name a type
+clang23_ERR: 04-p3034r1-module-decl-macro-dr20/case.cpp:3:15: error: module name component 'M' cannot be a object-like macro
+ftlc_ERR: 04-p3034r1-module-decl-macro-dr20/case.cpp:3:1: error: FTLC does not support C++ modules other than `import std;`   3 │ export module M;     │ ^^^^^^ 
+
+CASE: case_macro_partition.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 04-p3034r1-module-decl-macro-dr20/case_macro_partition.cpp:2:8: error: 'module' does not name a type
+clang23_ERR: 04-p3034r1-module-decl-macro-dr20/case_macro_partition.cpp:2:17: error: unexpected preprocessing token ':' after module name, only ';' and '[' (start of attribute specifier sequence) are allowed
+ftlc_ERR: 04-p3034r1-module-decl-macro-dr20/case_macro_partition.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`   2 │ export module X P;     │ ^^^^^^ 
+
+CASE: neg_no_macro.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 04-p3034r1-module-decl-macro-dr20/neg_no_macro.cpp:1:8: error: 'module' does not name a type
+clang23_ERR: clang-23: error: linker command failed with exit code 1 (use -v to see invocation)
+ftlc_ERR: 04-p3034r1-module-decl-macro-dr20/neg_no_macro.cpp:1:1: error: FTLC does not support C++ modules other than `import std;`   1 │ export module OkName;     │ ^^^^^^ 

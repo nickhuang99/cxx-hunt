@@ -1,0 +1,14 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: structured binding pack
+total=3
+  #327 [closed] C++26: structured binding packs (P1061) are not supported: `const auto &[... x] = t;`
+  #359 [closed] C++26 pack indexing (P2662): sizeof(T...[I]) through an alias silently yields zero
+  #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+
+QUERY: structured binding constexpr
+total=1
+  #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+
+Conclusion: no existing issue covers a non-template structured-binding pack accepted; #327 (closed) said P1061 unsupported in an old build, #399 unrelated. Not a duplicate.

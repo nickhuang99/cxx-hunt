@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 08-p2963r3-fold-expanded-constraints/case.cpp:9:38: error: call of overloaded 'g(int, int)' is ambiguous
+clang23_ERR: 08-p2963r3-fold-expanded-constraints/case.cpp:9:46: error: no matching function for call to 'g'
+ftlc_ERR: 08-p2963r3-fold-expanded-constraints/case.cpp:9:37: error: call to 'g' is ambiguous   9 │ int main() { std::printf("%d %d\n", g(1, 2), g<int&>(1)); return 0; }     │                                     ^ 
+
+CASE: neg_fold_nonpack.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 08-p2963r3-fold-expanded-constraints/neg_fold_nonpack.cpp:1:40: error: operand of fold expression has no unexpanded parameter packs
+clang23_ERR: 08-p2963r3-fold-expanded-constraints/neg_fold_nonpack.cpp:1:40: error: pack expansion does not contain any unexpanded parameter packs
+ftlc_ERR: 08-p2963r3-fold-expanded-constraints/neg_fold_nonpack.cpp:2:21: error: no matching function for call to 'g(int, int)'   2 │ int main() { return g(1, 2); }     │                     ^ 
+
+CASE: probe_gcc.cpp
+MATRIX: gcc_cc=1 clang_cc=0 ftlc_cc=1 gcc_run=NA clang_run=0 ftlc_run=NA same_out=false out_md5=NA
+STDOUT(c): 2| md5=26ab0db90d72e28ad0ba1e22ee510510
+gcc16_ERR: 08-p2963r3-fold-expanded-constraints/probe_gcc.cpp:8:35: error: call of overloaded 'g(int)' is ambiguous
+ftlc_ERR: 08-p2963r3-fold-expanded-constraints/probe_gcc.cpp:8:34: error: call to 'g' is ambiguous   8 │ int main() { std::printf("%d\n", g(1)); return 0; }     │                                  ^ 

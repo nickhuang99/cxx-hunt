@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=ecae960626cdbcaee506798aadf6b2a5
+STDOUT(g): 3 4 1 2 5| md5=ecae960626cdbcaee506798aadf6b2a5
+STDOUT(c): 3 4 1 2 5| md5=ecae960626cdbcaee506798aadf6b2a5
+STDOUT(f): 3 4 1 2 5| md5=ecae960626cdbcaee506798aadf6b2a5
+
+CASE: edge_constexpr_array_binding.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA same_out=false out_md5=d41d8cd98f00b204e9800998ecf8427e
+ftlc_ERR: 11-p2686r5-constexpr-structured-bindings/edge_constexpr_array_binding.cpp:2:16: error: cannot decompose 'const int*'   2 │ constexpr auto [x, y] = arr;     │                ^ 
+
+CASE: min_local_init.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=false out_md5=NA
+gcc16_ERR: 11-p2686r5-constexpr-structured-bindings/min_local_init.cpp:2:45: error: the value of 's' is not usable in a constant expression
+clang23_ERR: 11-p2686r5-constexpr-structured-bindings/min_local_init.cpp:2:36: error: constexpr variable '[x, y]' must be initialized by a constant expression

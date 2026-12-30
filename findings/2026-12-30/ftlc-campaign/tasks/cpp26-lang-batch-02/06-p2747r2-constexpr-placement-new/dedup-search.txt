@@ -1,0 +1,11 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: constexpr placement new
+total=0
+
+QUERY: placement new constexpr
+total=1
+  #569 [open] Per-iteration placement-new and explicit polymorphic destructor is refused as op Phi and is 2.6-3.2x slower
+
+Conclusion: no existing issue covers constexpr placement-new transparent-replaceability checks (#569 is a codegen bug about per-iteration placement-new in loops, unrelated). Not a duplicate.

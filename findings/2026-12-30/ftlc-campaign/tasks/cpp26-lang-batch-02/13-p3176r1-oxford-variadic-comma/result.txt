@@ -1,0 +1,8 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1
+STDOUT(g): 6| md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1
+STDOUT(c): 6| md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1
+STDOUT(f): 6| md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1

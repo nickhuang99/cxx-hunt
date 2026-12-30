@@ -1,0 +1,20 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: array == comparison
+total=29
+  #993 [open] C++23 library: five smart-pointer ownership, casts, deleter and array-interface defects
+  #546 [open] Filtered reduction with a two-array compound predicate stays scalar and is 3.9-5.4x slower
+  #470 [open] std::clamp on int arrays stays scalar and is ~4x slower than GCC and Clang
+  #1093 [open] Smart-pointer constraints reject valid conversions and accept invalid array conversions
+  #1124 [open] C++23: make_shared array fill invokes assignment instead of copy construction for over-aligned types
+  #1123 [open] C++23: unique_ptr discards a stateful default_delete specialization and rejects nullptr plus array deleter
+  #572 [open] Storing std::min and std::max into two arrays emits an 8-block scalar loop and is 5.3-5.8x slower
+  #1272 [open] C++: a friend class cannot be assigned if a member's `operator=` is private
+  #850 [open] `layout_stride::mapping::is_exhaustive()` ignores the required stride-permutation criterion for unit and zero extents
+  #1189 [open] Wrong code: optimized build corrupts shape passed through view constructor chain
+
+QUERY: array compare operator
+total=0
+
+Conclusion: no existing issue covers array-vs-array comparison accepted in -std=c++26 (P2865R6). Not a duplicate.

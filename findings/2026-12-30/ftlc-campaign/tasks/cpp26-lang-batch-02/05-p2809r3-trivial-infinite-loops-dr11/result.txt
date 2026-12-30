@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=4eb0dd5343aceec2c97a83efa343ad46
+STDOUT(g): 7 4 2 3| md5=4eb0dd5343aceec2c97a83efa343ad46
+STDOUT(c): 7 4 2 3| md5=4eb0dd5343aceec2c97a83efa343ad46
+STDOUT(f): 7 4 2 3| md5=4eb0dd5343aceec2c97a83efa343ad46
+
+CASE: edge_nontrivial_loop.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=1dcca23355272056f04fe8bf20edfce0
+STDOUT(g): 5| md5=1dcca23355272056f04fe8bf20edfce0
+STDOUT(c): 5| md5=1dcca23355272056f04fe8bf20edfce0
+STDOUT(f): 5| md5=1dcca23355272056f04fe8bf20edfce0
+
+CASE: neg_constexpr_inf.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 05-p2809r3-trivial-infinite-loops-dr11/neg_constexpr_inf.cpp:2:19: error: non-constant condition for static assertion
+clang23_ERR: 05-p2809r3-trivial-infinite-loops-dr11/neg_constexpr_inf.cpp:2:15: error: static assertion expression is not an integral constant expression
+ftlc_ERR: 05-p2809r3-trivial-infinite-loops-dr11/neg_constexpr_inf.cpp:2:16: error: non-constant condition for static assertion   2 │ static_assert(f() == 1);     │                ^ 

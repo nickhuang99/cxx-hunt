@@ -1,0 +1,18 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: variadic friend
+total=0
+
+QUERY: friend declaration list
+total=3
+  #1106 [open] C++: inline on a friend declaration is lost when the definition follows the class in a header
+  #874 [closed] C++: Friend function declaration is rejected when a qualified return type precedes friend
+  #111 [closed] Qualified friend declaration rejects explicit member template arguments
+
+QUERY: friend pack expansion
+total=2
+  #870 [open] Building a Qt 6 application with 0.4.28: measurements, causes and reference patches (105 s and 18.4 GiB to 36 s and 10.5 GiB)
+  #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+Conclusion: no existing issue covers either the comma friend-class list (valid rejected) or the friend Ts... over-grant (#48/#1106/#1272/#380 are about friend function lookup/inline, unrelated). Not a duplicate.

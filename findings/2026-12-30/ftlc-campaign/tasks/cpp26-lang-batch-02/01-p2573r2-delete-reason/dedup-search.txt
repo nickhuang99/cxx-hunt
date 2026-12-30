@@ -1,0 +1,30 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: deleted destructor
+total=10
+  #1249 [open] C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+  #413 [open] Plugins: an attribute on a destructor gives the `derive` hook the constructor
+  #1099 [open] C++23: std::type_info is erroneously copyable and lacks its required virtual destructor
+  #1167 [open] C++: `H b = std::move(a)` is accepted for a class with a destructor and a `std::unique_ptr` member, and the program frees the pointer twice
+  #1272 [open] C++: a friend class cannot be assigned if a member's `operator=` is private
+  #1192 [open] C++: `std::set` and `std::map` accept a key that cannot be moved in `insert(std::move(k))`, and the program crashes
+  #1274 [open] C++: `[&r = s.b]` reads the wrong bits of a const bit-field, and a lambda with a const capture cannot take itself by value
+  #254 [closed] std::vector's range constructor needs a copyable element type when it has a destructor
+  #230 [closed] C++ library: unordered_map, unordered_set and deque call user-defined free through ADL
+  #1152 [open] Explicit instantiation of a class template member does not define it in its own file: `use of undeclared identifier`
+
+QUERY: delete reason message
+total=18
+  #1123 [open] C++23: unique_ptr discards a stateful default_delete specialization and rejects nullptr plus array deleter
+  #1173 [open] C++: a defaulted move constructor is deleted if a member is moved by a constructor template and has a deleted copy constructor
+  #1243 [open] C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
+  #1312 [open] C++14: invalid class operator delete signature (void*, char) accepted
+  #913 [open] C++: Unrelated deleted constructor causes ambiguity with an inherited constructor
+  #648 [open] priority_queue with a deleted comparator constructor appears default constructible
+  #1091 [open] shared_ptr allocator constructors reject valid move-only and nullptr_t deleters
+  #993 [open] C++23 library: five smart-pointer ownership, casts, deleter and array-interface defects
+  #927 [open] std::array<T, 0> copy incorrectly requires the deleted copy constructor of T
+  #1171 [open] C++: a deleted member function whose `requires` clause is not satisfied is still chosen
+
+Conclusion: no existing issue covers 'deleted destructor use accepted by ftlc' (nearest #1249 is about union dtor defaulting, unrelated; #1243 about repeated =delete declarations, unrelated). Not a duplicate.

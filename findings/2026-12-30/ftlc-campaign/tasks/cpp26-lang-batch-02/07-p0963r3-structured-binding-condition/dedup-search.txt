@@ -1,0 +1,10 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: structured binding condition
+total=0
+
+QUERY: P0963
+total=0
+
+Conclusion: no existing issue covers structured-binding declaration as a condition (P0963R3). Not a duplicate.

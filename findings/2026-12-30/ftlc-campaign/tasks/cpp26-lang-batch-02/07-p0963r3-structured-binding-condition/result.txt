@@ -1,0 +1,24 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA same_out=false out_md5=abe83cfcaebcc877b7d13fb6bda0f1b8
+STDOUT(g): init-stmt 5|cond 7| md5=abe83cfcaebcc877b7d13fb6bda0f1b8
+STDOUT(c): init-stmt 5|cond 7| md5=abe83cfcaebcc877b7d13fb6bda0f1b8
+ftlc_ERR: 07-p0963r3-structured-binding-condition/case.cpp:9:15: error: use of undeclared identifier 'ok'   9 │     if (auto [ok, v] = r) std::printf("cond %d\n", v);          // P0963R3: declaration IS the condition     │               ^^ 
+
+CASE: min_condition.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA same_out=false out_md5=d41d8cd98f00b204e9800998ecf8427e
+ftlc_ERR: 07-p0963r3-structured-binding-condition/min_condition.cpp:3:35: error: use of undeclared identifier 'ok'   3 │ int main() { R r{true}; if (auto [ok] = r) return ok ? 0 : 1; return 0; }     │                                   ^^ 
+
+CASE: neg_array_condition.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 07-p0963r3-structured-binding-condition/neg_array_condition.cpp:1:42: error: array initializer for structured binding declaration in condition
+clang23_ERR: 07-p0963r3-structured-binding-condition/neg_array_condition.cpp:1:42: error: an array type is not allowed here
+ftlc_ERR: 07-p0963r3-structured-binding-condition/neg_array_condition.cpp:1:43: error: use of undeclared identifier 'x'   1 │ int main() { int a[2] = {1, 2}; if (auto [x, y] = a) return x; return 0; }     │                                           ^ 
+
+CASE: neg_condition.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 07-p0963r3-structured-binding-condition/neg_condition.cpp:3:62: error: could not convert '<structured bindings>' from 'std::pair<bool, int>' to 'bool'
+clang23_ERR: 07-p0963r3-structured-binding-condition/neg_condition.cpp:3:52: error: value of type 'std::pair<bool, int>' (aka 'pair<bool, int>') is not contextually convertible to 'bool'
+ftlc_ERR: 07-p0963r3-structured-binding-condition/neg_condition.cpp:3:53: error: use of undeclared identifier 'ok'   3 │ int main() { auto p = std::pair(true, 5); if (auto [ok, v] = p) return v; return 0; }     │                                                     ^

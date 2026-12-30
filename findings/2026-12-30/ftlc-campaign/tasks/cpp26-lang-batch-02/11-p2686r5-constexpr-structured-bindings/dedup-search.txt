@@ -1,0 +1,11 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: structured binding constexpr
+total=1
+  #399 [closed] C++26: template for over a braced list of integral constants is rejected (P1306)
+
+QUERY: P0963
+total=0
+
+Conclusion: no existing issue covers constexpr structured bindings (P2686R5) array-form rejection or the non-constexpr acceptance (#399 unrelated). Not a duplicate.

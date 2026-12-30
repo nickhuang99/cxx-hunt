@@ -1,0 +1,28 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=fa1c53cfad89089136b377113339ff82
+STDOUT(g): 1 0| md5=fa1c53cfad89089136b377113339ff82
+STDOUT(c): 1 0| md5=fa1c53cfad89089136b377113339ff82
+STDOUT(f): 1 0| md5=fa1c53cfad89089136b377113339ff82
+
+CASE: min_array_eq.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=NA
+gcc16_ERR: 14-p2865r6-remove-array-comparisons/min_array_eq.cpp:2:23: error: comparison between two arrays is not allowed in C++26 [-Warray-compare]
+clang23_ERR: 14-p2865r6-remove-array-comparisons/min_array_eq.cpp:2:23: error: comparison between two arrays is ill-formed in C++26; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare-cxx26]
+
+CASE: neg_array_eq.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=NA
+gcc16_ERR: 14-p2865r6-remove-array-comparisons/neg_array_eq.cpp:2:23: error: comparison between two arrays is not allowed in C++26 [-Warray-compare]
+clang23_ERR: 14-p2865r6-remove-array-comparisons/neg_array_eq.cpp:2:23: error: comparison between two arrays is ill-formed in C++26; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare-cxx26]
+
+CASE: neg_array_lt.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=false out_md5=NA
+gcc16_ERR: 14-p2865r6-remove-array-comparisons/neg_array_lt.cpp:2:23: error: comparison between two arrays is not allowed in C++26 [-Warray-compare]
+clang23_ERR: 14-p2865r6-remove-array-comparisons/neg_array_lt.cpp:2:23: error: comparison between two arrays is ill-formed in C++26; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare-cxx26]
+
+CASE: neg_array_ne.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=false out_md5=NA
+gcc16_ERR: 14-p2865r6-remove-array-comparisons/neg_array_ne.cpp:2:23: error: comparison between two arrays is not allowed in C++26 [-Warray-compare]
+clang23_ERR: 14-p2865r6-remove-array-comparisons/neg_array_ne.cpp:2:23: error: comparison between two arrays is ill-formed in C++26; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare-cxx26]

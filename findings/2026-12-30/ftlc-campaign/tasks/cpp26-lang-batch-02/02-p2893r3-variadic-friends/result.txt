@@ -1,0 +1,22 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=93bd106024f81a965d274d87a548900b
+STDOUT(g): 42 9| md5=93bd106024f81a965d274d87a548900b
+STDOUT(c): 42 9| md5=93bd106024f81a965d274d87a548900b
+STDOUT(f): 42 9| md5=93bd106024f81a965d274d87a548900b
+
+CASE: min_friend_list.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=7 clang_run=7 ftlc_run=NA same_out=false out_md5=d41d8cd98f00b204e9800998ecf8427e
+ftlc_ERR: 02-p2893r3-variadic-friends/min_friend_list.cpp:5:50: error: 'x' is a private member of 'Y'   5 │ class A { public: int peek(Y& y) const { return y.x; } };     │                                                  ^ 
+
+CASE: min_friend_pack_overgrant.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=7 same_out=false out_md5=NA
+gcc16_ERR: 02-p2893r3-variadic-friends/min_friend_pack_overgrant.cpp:4:46: error: 'int Y<A>::x' is private within this context
+clang23_ERR: 02-p2893r3-variadic-friends/min_friend_pack_overgrant.cpp:4:46: error: 'x' is a private member of 'Y<A>'
+
+CASE: min_undeclared.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=false out_md5=NA
+gcc16_ERR: 02-p2893r3-variadic-friends/min_undeclared.cpp:4:28: error: 'B' has not been declared
+clang23_ERR: 02-p2893r3-variadic-friends/min_undeclared.cpp:4:28: error: a type specifier is required for all declarations

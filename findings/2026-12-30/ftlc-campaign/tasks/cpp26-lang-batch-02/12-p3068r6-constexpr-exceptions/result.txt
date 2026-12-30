@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=384dff9e3897956a54ad023334f43d37
+STDOUT(g): 6 0| md5=384dff9e3897956a54ad023334f43d37
+STDOUT(c): 6 0| md5=384dff9e3897956a54ad023334f43d37
+STDOUT(f): 6 0| md5=384dff9e3897956a54ad023334f43d37
+
+CASE: edge_constexpr_var.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 gcc_run=0 clang_run=NA ftlc_run=NA same_out=false out_md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1
+STDOUT(g): 6| md5=9ae0ea9e3c9c6e1b9b6252c8395efdc1
+clang23_ERR: 12-p3068r6-constexpr-exceptions/edge_constexpr_var.cpp:3:15: error: constexpr variable 'v' must be initialized by a constant expression
+ftlc_ERR: 12-p3068r6-constexpr-exceptions/edge_constexpr_var.cpp:3:15: error: constexpr variable 'v' must be initialized by a constant expression   3 │ constexpr int v = f(5);     │               ^ 
+
+CASE: neg_uncaught.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d41d8cd98f00b204e9800998ecf8427e
+
+CASE: probe_no_throw_path.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d41d8cd98f00b204e9800998ecf8427e

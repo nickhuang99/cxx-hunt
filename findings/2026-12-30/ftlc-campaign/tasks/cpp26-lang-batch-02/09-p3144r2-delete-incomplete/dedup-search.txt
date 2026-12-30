@@ -1,0 +1,15 @@
+GitHub issue duplicate search (repo:rysana-os/ftlc, GitHub Search API, anonymous, 2026-12-30, 9s spacing; raw output in the session evidence dir). Also our own filed issues #1211-#1312 were scanned by the keyword queries below.
+
+
+QUERY: delete incomplete type
+total=2
+  #211 [closed] Wrong code when a program has C and C++ files: implicit virtual destructor compiled before a member's type is complete
+  #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+QUERY: incomplete type delete
+total=3
+  #875 [open] x64-linux: `<sys/syscall.h>` only defines 112 of 368 `SYS_` names and 14 `__NR_` names
+  #211 [closed] Wrong code when a program has C and C++ files: implicit virtual destructor compiled before a member's type is complete
+  #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+Conclusion: no existing issue covers delete on a pointer to an incomplete type (#211 wrong-code C/C++, #701 version, #875 sys/syscall.h — unrelated). Not a duplicate.

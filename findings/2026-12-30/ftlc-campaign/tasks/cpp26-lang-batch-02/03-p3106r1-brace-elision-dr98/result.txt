@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | flags: -std=c++26 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-worker-JDm0pc
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out out_md5
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=141dd13bdd8ea845e642b02c7b3359f0
+STDOUT(g): 2 4 6 2 4 2 ab cd 4 6| md5=141dd13bdd8ea845e642b02c7b3359f0
+STDOUT(c): 2 4 6 2 4 2 ab cd 4 6| md5=141dd13bdd8ea845e642b02c7b3359f0
+STDOUT(f): 2 4 6 2 4 2 ab cd 4 6| md5=141dd13bdd8ea845e642b02c7b3359f0
+
+CASE: edge_empty_unknown.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d41d8cd98f00b204e9800998ecf8427e
+
+CASE: neg_incomplete_member_array.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=false out_md5=NA
+gcc16_ERR: 03-p3106r1-brace-elision-dr98/neg_incomplete_member_array.cpp:4:21: error: invalid application of 'sizeof' to incomplete type 'A []'
+clang23_ERR: 03-p3106r1-brace-elision-dr98/neg_incomplete_member_array.cpp:4:27: error: invalid application of 'sizeof' to an incomplete type 'A[]'
+ftlc_ERR: 03-p3106r1-brace-elision-dr98/neg_incomplete_member_array.cpp:4:21: error: invalid application of 'sizeof' to incomplete type 'A[]'   4 │ int main() { return sizeof(b.b); }     │                     ^^^^^^ 

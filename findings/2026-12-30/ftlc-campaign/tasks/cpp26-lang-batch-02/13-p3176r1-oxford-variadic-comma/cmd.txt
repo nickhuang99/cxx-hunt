@@ -1,0 +1,18 @@
+# 13-p3176r1-oxford-variadic-comma — reproduce every file in this folder (-std=c++26 -O0, three-way)
+# sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); export HOME=$FTLC_SANDBOX/home; export TMPDIR=$FTLC_SANDBOX/tmp
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+CLANG_FLAGS="-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++"
+
+# --- case.cpp
+FTLC_NOCACHE=1 $FTLC -std=c++26 -O0 case.cpp -o $FTLC_SANDBOX/x_f; echo "ftlc_cc=$?"
+$GCC -std=c++26 -O0 case.cpp -o $FTLC_SANDBOX/x_g; echo "gcc_cc=$?"
+$CLANG -std=c++26 -O0 $CLANG_FLAGS case.cpp -o $FTLC_SANDBOX/x_c; echo "clang_cc=$?"
+$FTLC_SANDBOX/x_f; echo "ftlc_run=$?"; $FTLC_SANDBOX/x_g; echo "gcc_run=$?"; $FTLC_SANDBOX/x_c; echo "clang_run=$?"
+
+# feature-test macro probe (-std=c++26):
+# FTLC_NOCACHE=1 $FTLC -std=c++26 -dM -E -x c++ /dev/null | grep __cpp_<name>
+# echo | $GCC -std=c++26 -dM -E -x c++ - | grep __cpp_<name>
+# echo | $CLANG -std=c++26 -dM -E -x c++ - | grep __cpp_<name>

@@ -1,0 +1,5 @@
+Diagnostics note (-std=c++26 -O0):
+- gcc 16.2.0: warning: omission of ',' before varargs '...' is deprecated in C++26 [-Wdeprecated-variadic-comma-omission]  (cc=0)
+- clang 23.1.7: warning: declaration of a variadic function without a comma before '...' is deprecated [-Wdeprecated-missing-comma-variadic-parameter]  (cc=0)
+- ftlc 0.5.5: NO diagnostic for void old_style(int...); (cc=0)
+FTM: none for P3176R1.
