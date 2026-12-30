@@ -21,3 +21,7 @@
 - lib-070: 18 支持 + 2 DIFF (basic_istream::operator= protected member access via base glvalue) — worker filed #1616; HP re-verified 0.5.5/0.5.6 rc=0 ok=1, gcc/clang rc=1.
 - lib-071: 19 支持 + 1 DIFF (basic_iostream::operator= same family) — added to #1516 as comment 8220522057 with both godbolt links (c4h4hdeca, GE9rdxjYT).
 - lib-024: 19 支持 + 1 DIFF (common_reference_t<A,B> unrelated classes → placeholder type, same root as closed #731) → NEW issue **#1627** (godbolt YjasrWxr8; 0.5.5/0.5.6 rc=0 sizeof=1, gcc/clang rc=1). worker commit bd3451c1.
+
+## Update 20:31 — lib-019 (01a2c6a1-696f [6/12]) + maintainer notice
+- lib-019: 20 rows 18 支持 + 2 DIFF → 16-feature-test is KNOWN #701; 19-ranges-swap → NEW issue **#1628** (std::ranges::swap rejects heterogeneous arrays [range.swap]/4; godbolt bW9nsYKnc; HP re-ran 0.5.5/0.5.6 rc=1, gcc/clang rc=0 `4 6 1`, also at -std=c++20; dedup: #1613 is version-gate only, #1389 unrelated). worker commits 2b1ae352, 36d84dc7.
+- Maintainer auto-notice 4 threads (third-party, no jrysana reply): 28496274859 zaydiscold C/C++ redefinition (0.5.6 a64-macos), 28500240054 zaydiscold a[--i]=a[i] wrong copy (0.5.6), 28516789218 blagodus export_name crash on system thread, 28439607672 sdcb native object/SQLite packaging — noted only, not answering on behalf.
