@@ -25,3 +25,11 @@
 ## Update 20:31 — lib-019 (01a2c6a1-696f [6/12]) + maintainer notice
 - lib-019: 20 rows 18 支持 + 2 DIFF → 16-feature-test is KNOWN #701; 19-ranges-swap → NEW issue **#1628** (std::ranges::swap rejects heterogeneous arrays [range.swap]/4; godbolt bW9nsYKnc; HP re-ran 0.5.5/0.5.6 rc=1, gcc/clang rc=0 `4 6 1`, also at -std=c++20; dedup: #1613 is version-gate only, #1389 unrelated). worker commits 2b1ae352, 36d84dc7.
 - Maintainer auto-notice 4 threads (third-party, no jrysana reply): 28496274859 zaydiscold C/C++ redefinition (0.5.6 a64-macos), 28500240054 zaydiscold a[--i]=a[i] wrong copy (0.5.6), 28516789218 blagodus export_name crash on system thread, 28439607672 sdcb native object/SQLite packaging — noted only, not answering on behalf.
+
+## Update 20:50 — lib-016, lib-017, lib-020, lib-022, lib-023, lib-026..lib-029
+- lib-016 (01a2c6a1-6914 [3/12], commit 544b2ab9): 20 rows 15 支持 + 5 DIFF → → **#1633** (set/multiset/map/multimap 4-arg from_range ctor P1206R7 missing) and **#1634** (generator promise_type::operator new missing for Allocator=void P2502R2). HP 4-compiler re-run: ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0 (set 3, map 2, generator 1). 
+- lib-017 (01a2c6a1-6933 [4/12]): 19 支持 + 1 DIFF (07-stack unconstrained C2 ctor) → NEW **#1632** (godbolt 9TaTPdTW5; ftlc rc=0 `2 2`, gcc/clang rc=1).
+- lib-020 (01a2c6a1-698e [7/12]): 19 支持 + 1 DIFF (16-ranges-viewable-range) → known #1421 (same root at -std=c++20), no new issue.
+- lib-022 (01a2c6a1-69d6 [9/12]): 19 支持 + 1 DIFF (01-cpo iter_move/iter_swap ADL const overload) → known #1056, no new issue.
+- lib-023 (01a2c6a1-69f9 [10/12]): 19 支持 + 1 DIFF (15-feature-test __cplusplus=202302L under -std=c++20) → known #1619 (documented C++23 alias), no new issue.
+- lib-026..lib-029 (01a2c6a1-6469 [1/3], commit 06aca425): lib-026 20 支持, lib-028 20 支持, lib-029 20 支持, lib-027 19 支持 + 1 DIFF (11 counted_iterator operator- default_sentinel not constexpr) → NEW **#1635** (godbolt PnddP9s56; ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0 `d1=-4 d2=4`).
