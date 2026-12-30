@@ -1,0 +1,20 @@
+01-ranges-begin	ranges::begin	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5; n01neg (rvalue vector begin) three-way cc=1
+02-ranges-end	ranges::end	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (array/vector/ADL range with sentinel-for iterator); rvalue non-borrowed end covered by 01 semantics; no DIFF
+03-ranges-cbegin	ranges::cbegin	P0896R4	0	0	0	true	DIFF	case three-way cc=0 run=0 same md5; repro_min/n01neg: MutOnly (non-const begin) -> gcc/clang cc=1, ftlc cc=0 (cbegin ignores const-cast requirement; __ftl_pconst falls back to non-const range)
+04-ranges-cend	ranges::cend	P0896R4	0	0	0	true	DIFF	case three-way cc=0; repro_min/n01neg: cend on non-const-only range accepted by ftlc (ftlc_cc=0 vs gcc/clang cc=1) — same root cause as 03
+05-ranges-rbegin	ranges::rbegin	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5; n01neg forward_list (no bidirectional) three-way cc=1
+06-ranges-rend	ranges::rend	P0896R4	0	0	1	na	DIFF	case/repro_min: ranges::rend(array) evaluated BEFORE ranges::rbegin in same TU -> ftlc cc=1 'no matching function for call to __ranges_rbegin(int[3])'; gcc/clang cc=0 run=0. Swap order -> ftlc OK => order-dependent resolution bug
+07-ranges-crbegin	ranges::crbegin	P0896R4	0	0	0	true	DIFF	case three-way cc=0 run=0 same md5; repro_min/n01neg: crbegin on non-const-only range accepted by ftlc (ftlc_cc=0 vs gcc/clang cc=1) — same root cause as 03 (const-cast requirement not enforced)
+08-ranges-crend	ranges::crend	P0896R4	0	0	1	false	DIFF	case/repro_min: ranges::crend(array) before ranges::crbegin -> ftlc cc=1 'no matching function for call to __ranges_rbegin(const int[3])' (same order bug as 06); n01neg crend on non-const-only range accepted by ftlc (relaxation as 03/07)
+09-ranges-size	ranges::size	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (array/vector/ADL size/sized-sentinel); n01neg unbounded array three-way cc=1
+10-ranges-ssize	ranges::ssize	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (signed result, sizeof == ptrdiff_t)
+11-ranges-empty	ranges::empty	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (member empty / size==0 / begin==end paths)
+12-ranges-data	ranges::data	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (array/vector/member data/contiguous); n01neg rvalue vector data three-way cc=1
+13-ranges-cdata	ranges::cdata	P0896R4	0	0	0	true	DIFF	case three-way cc=0 run=0 same md5; repro_min: cdata on non-const-only range -> gcc/clang cc=1, ftlc cc=0 (same __ftl_pconst relaxation as 03/04/07)
+14-ranges-range-size-aliases	ranges::range_size_t / range_difference_t / range_value_t	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (vector/list/array/raw array aliases); n01neg non-range substitution check three-way cc=0 run=0 same
+15-ranges-dangling	ranges::dangling	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (empty/trivially_default_constructible, variadic ctor, borrowed_iterator_t mapping)
+16-ranges-borrowed-iterator-subrange	ranges::borrowed_iterator_t / borrowed_subrange_t	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (lvalue vector, rvalue vector->dangling, string_view, span, subrange)
+17-ranges-range-concept	ranges::range	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (member range, ADL range, array, vector, non-range int/void*/BadBegin)
+18-ranges-borrowed-range	ranges::borrowed_range	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (string_view/array/span/lvalue ref, user enable_borrowed_range specialization, non-borrowed class)
+19-ranges-sized-range	ranges::sized_range	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (vector/array/HasSize/disable_sized_range opt-out/sized sentinel)
+20-ranges-view-concept	ranges::view	P0896R4	0	0	0	true	支持	case three-way cc=0 run=0 same md5 (string_view/ref_view, enable_view specialization, view_base, non-view vector, non-movable)

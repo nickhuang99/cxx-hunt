@@ -1,0 +1,28 @@
+GitHub issue dedup search — cpp20-lib-batch-12 (ranges CPO DIFFs)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous, rate-limited)
+
+Queries and results (total_count ; relevant hits):
+1. q=repo:rysana-os/ftlc+rbegin              -> 2 hits: #1385 (vector/string iterators are raw pointers), #701 (FTM macros). Neither covers ranges::rend/rbegin ordering.
+2. q=repo:rysana-os/ftlc+%22ranges%3A%3Arbegin%22 -> 0
+3. q=repo:rysana-os/ftlc+%22ranges%3A%3Arend%22   -> 0
+4. q=repo:rysana-os/ftlc+rend+ranges               -> 0
+5. q=repo:rysana-os/ftlc+%22rbegin%22+%22array%22  -> 1 hit: #701 (FTM only). Not the ordering bug.
+6. q=repo:rysana-os/ftlc+cbegin                    -> 2 hits: #835 (regex match_prev_avail), #377 (linking unused inline). Unrelated.
+7. q=repo:rysana-os/ftlc+%22ranges%3A%3Acbegin%22 -> 0
+8. q=repo:rysana-os/ftlc+%22ranges%3A%3Acend%22   -> 0
+9. q=repo:rysana-os/ftlc+%22ranges%3A%3Acrbegin%22 -> 0
+10. q=repo:rysana-os/ftlc+%22ranges%3A%3Acrend%22 -> 0
+11. q=repo:rysana-os/ftlc+%22crbegin%22           -> 0
+12. q=repo:rysana-os/ftlc+%22ranges%3A%3Acdata%22 -> 0
+13. q=repo:rysana-os/ftlc+%22cdata%22             -> 1 hit: #377 (linking at -O0). Unrelated.
+14. q=repo:rysana-os/ftlc+cbegin+non-const        -> 0
+15. q=repo:rysana-os/ftlc+%22ranges%22+%22const%22+access -> 3 hits: #1127 (ranges::shuffle/sample sentinels), #1384 (formattable C++23 concept), one more. None covers the cbegin/cdata const-cast requirement.
+16. q=repo:rysana-os/ftlc+ranges (per_page=50, sort=created desc) -> total 75; most recent #1384/#1385; titles scanned — none on ranges::rend/rbegin resolution order or cbegin/cdata accepting non-const-only ranges.
+17. q=repo:rysana-os/ftlc+cbegin (api.github.com) -> #835/#377 as above.
+
+Conclusion: no existing issue matches the four DIFF findings in this batch.
+- DIFF 1 (06-ranges-rend: ranges::rend before ranges::rbegin on an array) and DIFF 2 (this dir: same for crend/crbegin): new issue candidate (one combined issue).
+- DIFF 3 (03-ranges-cbegin: cbegin/cend/crbegin/cdata accept non-const-only range via __ftl_pconst fallback): new issue candidate.
+- DIFF 4 (13-ranges-cdata: cdata) is the same root cause as DIFF 3 — fold into one issue.
+Rate limit note: anonymous GitHub search API is ~10 requests/min; one early query was truncated by the
+API (returned 2600 chars of JSON, items list cut) and was re-run as a narrower query.
