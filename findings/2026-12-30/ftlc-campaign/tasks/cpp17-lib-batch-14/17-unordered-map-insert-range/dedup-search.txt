@@ -1,0 +1,5 @@
+# dedup search — 17-unordered-map-insert-range  (2026-12-30, is:issue)
+  insert_range -> 3: #1379 (string::insert_range(int,range) aborts), #1378 (string::insert non-existent overload), #1376 (basic_string *_range rejects subrange) — all string, none about unordered_map::insert_range accepted under -std=c++17
+  insert_range in:title -> 1 (#1379); insert_range C++17 -> 0; insert_range leaks -> (rate-limited at first try; re-queried as C++17 -> 0)
+  P1206R7 -> 4: #1413 (from_range deduction guides leak), #1379, #1366 (elements_of), #1376 — none about unordered_map::insert_range visible under c++17
+  conclusion: NEW candidate (C++23 unordered_map::insert_range accepted under -std=c++17; related family #1413)

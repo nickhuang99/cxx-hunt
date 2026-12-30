@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='top=2 sz=2\n' md5=32e686c1f0a3
+clang cc=0 run=0 stdout='top=2 sz=2\n' md5=32e686c1f0a3
+ftlc  cc=0 run=0 stdout='top=2 sz=2\n' md5=32e686c1f0a3
+
+## probe_format17.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/probe_format17.cpp:5:35: error: 'format' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/probe_format17.cpp:5:35: error: no member named 'format' in namespace 'std'
+ftlc  cc=0 run=0 stdout='[42]\n' md5=9f1348de403d
+
+## probe_stack_format.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/probe_stack_format.cpp:6:76: error: 'format' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/probe_stack_format.cpp:6:76: error: no member named 'format' in namespace 'std'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/probe_stack_format.cpp:6:71: error: incomplete type 'std::tuple_size<std::stack<int, std::deque<int>>>'
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/repro_min.cpp:4:35: error: 'format' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-stack-formatter/repro_min.cpp:4:35: error: no member named 'format' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-

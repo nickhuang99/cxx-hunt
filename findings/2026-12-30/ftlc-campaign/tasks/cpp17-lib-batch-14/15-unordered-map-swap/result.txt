@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=1 b=1 a2=20 b1=10 it=10\nhash=2,1\nx=1 y=1\n' md5=acb0ebd12723
+clang cc=0 run=0 stdout='a=1 b=1 a2=20 b1=10 it=10\nhash=2,1\nx=1 y=1\n' md5=acb0ebd12723
+ftlc  cc=0 run=0 stdout='a=1 b=1 a2=20 b1=10 it=10\nhash=2,1\nx=1 y=1\n' md5=acb0ebd12723
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-unordered-map-swap/neg1.cpp:4:89: error: cannot convert 'std::unordered_map<int, int, H2>' to 'std::unordered_map<int, int>&'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-unordered-map-swap/neg1.cpp:4:89: error: non-const lvalue reference to type 'unordered_map<[2 * ...], std::hash<int>, [2 * ...]>' cannot bind to a value of unrelated type 'unordered_map<[2 * ...], H2, [2 * ...]>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-unordered-map-swap/neg1.cpp:4:83: error: no member function named 'swap' in 'std::unordered_map<int, int>'

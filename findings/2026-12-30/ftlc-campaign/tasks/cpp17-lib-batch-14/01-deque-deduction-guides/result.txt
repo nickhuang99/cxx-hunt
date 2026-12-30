@@ -1,0 +1,32 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=3 3 2 2\n' md5=31f106154c59
+clang cc=0 run=0 stdout='sz=3 3 2 2\n' md5=31f106154c59
+ftlc  cc=0 run=0 stdout='sz=3 3 2 2\n' md5=31f106154c59
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_from_range.cpp:4:58: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_from_range.cpp:4:58: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## probe_size_ctor.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_size_ctor.cpp:4:28: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_size_ctor.cpp:4:25: error: no viable constructor or deduction guide for deduction of template arguments of 'std::deque'
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## probe_size_ctor_all.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_size_ctor_all.cpp:11:20: error: class template argument deduction failed:
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/probe_size_ctor_all.cpp:11:17: error: no viable constructor or deduction guide for deduction of template arguments of 'std::vector'
+ftlc  cc=0 run=0 stdout='v=1 d=1 l=1 f=1\n' md5=e3d32ccea689
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/repro_min.cpp:4:58: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-deque-deduction-guides/repro_min.cpp:4:58: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-

@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=0 ne=1 lt=1 gt=1 le=1 ge=0 cross=1 1 1 1\n' md5=6823a62400cd
+clang cc=0 run=0 stdout='eq=0 ne=1 lt=1 gt=1 le=1 ge=0 cross=1 1 1 1\n' md5=6823a62400cd
+ftlc  cc=0 run=0 stdout='eq=0 ne=1 lt=1 gt=1 le=1 ge=0 cross=1 1 1 1\n' md5=6823a62400cd
+
+## probe_spaceship.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-deque-operator-cmp/probe_spaceship.cpp:4:62: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-deque-operator-cmp/probe_spaceship.cpp:4:62: error: expected expression
+ftlc  cc=0 run=0 stdout='1 1\n' md5=4439a7a296ee
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-deque-operator-cmp/repro_min.cpp:2:45: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-deque-operator-cmp/repro_min.cpp:2:45: error: expected expression
+ftlc  cc=0 run=255 stdout='' md5=-

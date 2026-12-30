@@ -1,0 +1,6 @@
+# dedup search — 01-deque-deduction-guides  (method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>)
+  from_range -> total 3: #1413 "C++17: C++23 from_range / iterator-pair deduction guides leak into -std=c++17 (priority_queue/unordered_*/stack)" — SAME defect for the from_range guide (deque is the same guide macro family, issue lists priority_queue/unordered_*/stack) -> known #1413, no new issue for that face
+  #318 std::vector<int> w{std::from_range, r} rejected (closed, different: reject not leak); #701 FTM macros (different)
+  deque deduce -> 0; deque CTAD -> 0; CTAD size -> 4: #1351 span CTAD, #810 mdspan, #1369 set/multimap 4-arg guide, #1370 vector braced-list type (none about a single-size CTAD std::deque d(3))
+  deduction guide size -> 6: #1087, #1369, #1413, #810, #1351, #1370 (none matches the guide-less single-argument CTAD leak)
+  conclusion: from_range face = known #1413; guide-less single-size CTAD (deque/vector/list/forward_list d(3)) = NEW candidate (0 hits)

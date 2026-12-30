@@ -1,0 +1,4 @@
+# dedup search — 03-unordered-set-merge
+  merge key_type -> 1: #1415 "C++17: container merge() is unconstrained — incompatible key_type accepted and corrupts" (SAME defect; lists unordered_multiset/unordered_multimap/map) -> known #1415, add unordered_set instance
+  merge constraint -> 2 unrelated (#981, #704 asm)
+  conclusion: known #1415

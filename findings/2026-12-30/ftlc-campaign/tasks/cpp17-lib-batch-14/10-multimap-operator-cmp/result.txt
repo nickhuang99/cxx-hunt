@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 0 ne=0 1 lt=0 gt=1 le=1 ge=1\ng=1 0 0\n' md5=fb0c78763382
+clang cc=0 run=0 stdout='eq=1 0 ne=0 1 lt=0 gt=1 le=1 ge=1\ng=1 0 0\n' md5=fb0c78763382
+ftlc  cc=0 run=0 stdout='eq=1 0 ne=0 1 lt=0 gt=1 le=1 ge=1\ng=1 0 0\n' md5=fb0c78763382
+
+## probe_spaceship.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-multimap-operator-cmp/probe_spaceship.cpp:4:77: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-multimap-operator-cmp/probe_spaceship.cpp:4:77: error: expected expression
+ftlc  cc=0 run=0 stdout='1\n' md5=b026324c6904
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-multimap-operator-cmp/repro_min.cpp:2:45: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-multimap-operator-cmp/repro_min.cpp:2:45: error: expected expression
+ftlc  cc=0 run=255 stdout='' md5=-

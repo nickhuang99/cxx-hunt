@@ -1,0 +1,3 @@
+# dedup search — 04-unordered-set-deduction-guides
+  from_range -> #1413 "C++17: C++23 from_range / iterator-pair deduction guides leak into -std=c++17 (priority_queue/unordered_*/stack)" — issue body explicitly names unordered_* -> known #1413, no new issue
+  conclusion: known #1413

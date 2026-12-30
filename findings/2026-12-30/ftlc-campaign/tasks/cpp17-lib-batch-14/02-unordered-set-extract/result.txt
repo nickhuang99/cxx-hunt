@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='re=1 sz=3 has=1\nnone=1 sz=3\nnh2=0 empty=0 sz=2\na=1 b=2 b2=1\n' md5=ffb6f836a9a9
+clang cc=0 run=0 stdout='re=1 sz=3 has=1\nnone=1 sz=3\nnh2=0 empty=0 sz=2\na=1 b=2 b2=1\n' md5=ffb6f836a9a9
+ftlc  cc=0 run=0 stdout='re=1 sz=3 has=1\nnone=1 sz=3\nnh2=0 empty=0 sz=2\na=1 b=2 b2=1\n' md5=ffb6f836a9a9
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/neg1.cpp:3:62: error: no matching function for call to 'std::unordered_set<int>::extract(int, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/neg1.cpp:3:55: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/neg1.cpp:3:55: error: no overload of 'std::unordered_set<int>::extract' takes 2 arguments
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/probe_het_extract.cpp:12:79: error: no matching function for call to 'std::unordered_set<std::__cxx11::basic_string<char>, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/probe_het_extract.cpp:12:72: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/repro_min.cpp:11:79: error: no matching function for call to 'std::unordered_set<std::__cxx11::basic_string<char>, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-unordered-set-extract/repro_min.cpp:11:72: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

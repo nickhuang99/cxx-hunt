@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=2 has1=1 has2=0\n' md5=aa0bb89146b2
+clang cc=0 run=0 stdout='sz=2 has1=1 has2=0\n' md5=aa0bb89146b2
+ftlc  cc=0 run=0 stdout='sz=2 has1=1 has2=0\n' md5=aa0bb89146b2
+
+## probe_erase_if.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-unordered-set-erase-if/probe_erase_if.cpp:6:19: error: 'erase_if' is not a member of 'std'; did you mean 'enable_if'?
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-unordered-set-erase-if/probe_erase_if.cpp:6:19: error: no member named 'erase_if' in namespace 'std'
+ftlc  cc=0 run=0 stdout='n=2 sz=1\n' md5=bd668833efc1
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-unordered-set-erase-if/repro_min.cpp:2:64: error: 'erase_if' is not a member of 'std'; did you mean 'enable_if'?
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-unordered-set-erase-if/repro_min.cpp:2:64: error: no member named 'erase_if' in namespace 'std'
+ftlc  cc=0 run=1 stdout='' md5=-

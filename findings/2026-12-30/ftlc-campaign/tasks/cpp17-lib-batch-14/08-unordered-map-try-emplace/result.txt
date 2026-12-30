@@ -1,0 +1,20 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ctor=2 c1=5 c2=5 c3=2,15 sz=2\nr1=1,5 r2=0,5 sz=1 kmoved=0\nsm=1 empty=1\n' md5=ca5391e084c2
+clang cc=0 run=0 stdout='ctor=2 c1=5 c2=5 c3=2,15 sz=2\nr1=1,5 r2=0,5 sz=1 kmoved=0\nsm=1 empty=1\n' md5=ca5391e084c2
+ftlc  cc=0 run=0 stdout='ctor=2 c1=5 c2=5 c3=2,15 sz=2\nr1=1,5 r2=0,5 sz=1 kmoved=0\nsm=1 empty=1\n' md5=ca5391e084c2
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2945:9: error: expression list treated as compound expression in mem-initializer [-fpermissive]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2945:2: error: excess elements in scalar initializer
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-map-try-emplace/neg1.cpp:3:48: error: too many initializers for a new-expression of 'int'
+
+## probe_het_key.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-map-try-emplace/probe_het_key.cpp:12:73: error: no matching function for call to 'std::unordered_map<std::__cxx11::basic_string<char>, int, H, E>::try_emplace(std::string_view, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-map-try-emplace/probe_het_key.cpp:12:62: error: no matching member function for call to 'try_emplace'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-unordered-map-try-emplace/probe_het_key.cpp:12:62: error: no matching member function for call to 'try_emplace(std::string_view, int)'

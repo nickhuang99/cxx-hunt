@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=1 b=2 a3=30 b1=10 ia=10\ncmp=2,1 sz=1,1\nafter=2,1\n' md5=3a01870266a8
+clang cc=0 run=0 stdout='a=1 b=2 a3=30 b1=10 ia=10\ncmp=2,1 sz=1,1\nafter=2,1\n' md5=3a01870266a8
+ftlc  cc=0 run=0 stdout='a=1 b=2 a3=30 b1=10 ia=10\ncmp=2,1 sz=1,1\nafter=2,1\n' md5=3a01870266a8
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-multimap-swap/neg1.cpp:4:94: error: cannot convert 'std::multimap<int, int, std::greater<int> >' to 'std::multimap<int, int>&'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-multimap-swap/neg1.cpp:4:94: error: non-const lvalue reference to type 'multimap<[2 * ...], std::less<int>, [...]>' cannot bind to a value of unrelated type 'multimap<[2 * ...], std::greater<int>, [...]>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-multimap-swap/neg1.cpp:4:88: error: no member function named 'swap' in 'std::multimap<int, int>'

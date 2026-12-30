@@ -1,0 +1,3 @@
+# dedup search — 09-unordered-map-deduction-guides
+  from_range -> #1413 (issue body lists unordered_*) -> known #1413, no new issue
+  conclusion: known #1413

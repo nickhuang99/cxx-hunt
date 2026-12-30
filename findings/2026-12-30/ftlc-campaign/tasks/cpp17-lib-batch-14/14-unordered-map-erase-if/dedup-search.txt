@@ -1,0 +1,5 @@
+# dedup search — 14-unordered-map-erase-if  (2026-12-30, is:issue)
+  erase_if -> 4: #116, #33, #493, #375 — all unrelated (no erase_if issue)
+  erase_if in:title -> 0; erase_if unordered -> 0; erase_if C++17 -> 0; erase_if C++20 -> 1 (#493, unrelated)
+  P0458R2 -> 1: #1494 "C++11: unordered_set::contains (C++20) and unordered_*::extract/merge/try_emplace (C++17) are accepted under -std=c++11" — about C++11 gate for element access, not erase_if under c++17
+  conclusion: NEW candidate (C++20 homogeneous erase_if accepted under -std=c++17)

@@ -1,0 +1,5 @@
+# dedup search — 13-stack-formatter  (2026-12-30, is:issue)
+  %3Cformat%3E -> 81: #334 (formatter<T> default-constructible), #754/#729 (chrono format), #1382, #1263, #995, #735, #1400 "C++23: std::formatter/ std::formattable for the container adaptors (queue/stack/priority_queue) missing", #1383, #1380 — none about <format>/std::format being usable under -std=c++17
+  format header C++17 -> 4: #66 (-Winclude ignores unused headers incl. <format>), #79, #541, #2 — #66 is about -Winclude warnings, not acceptance
+  std::format C++17 -> 0; C++17 format leak -> 0; format in:title C++17 -> 1 (#66)
+  conclusion: NEW candidate (std::format/<format> usable under -std=c++17); the stack formatter itself is known #1400 (C++23 missing, not exercised at c++17)

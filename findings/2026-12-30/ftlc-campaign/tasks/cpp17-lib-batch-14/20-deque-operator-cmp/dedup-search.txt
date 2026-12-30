@@ -1,0 +1,5 @@
+# dedup search — 20-deque-operator-cmp
+  same queries as 10: spaceship -> 0; operator<=> C++17 -> 27 (none matches the <=> token / container operator<=> accepted under c++17; #1581 is library charconv/variant)
+  deque in:title -> 1 (#230 ADL, unrelated)
+  three-way in:title -> 5 (#1392,#1556,#1406,#1404 queue::operator<=> missing,#108)
+  conclusion: NEW candidate, same root cause as 10-multimap-operator-cmp -> one issue draft can cover both (kept in 10)

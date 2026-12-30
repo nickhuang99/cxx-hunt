@@ -1,0 +1,3 @@
+# dedup search — 02-unordered-set-extract
+  heterogeneous extract -> 2: #1414 "C++17: C++23 heterogeneous extract(K&&) (P2077R3) leaks into -std=c++17 (unordered_multiset/unordered_multimap/map)" (SAME defect, lists unordered_multiset/map), #701 FTM -> known #1414, add unordered_set as an instance
+  conclusion: known #1414

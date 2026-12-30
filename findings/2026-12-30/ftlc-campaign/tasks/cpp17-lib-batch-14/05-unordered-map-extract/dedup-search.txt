@@ -1,0 +1,3 @@
+# dedup search — 05-unordered-map-extract
+  heterogeneous extract -> #1414 (lists map/unordered_multimap/map) -> known #1414, no new issue
+  conclusion: known #1414

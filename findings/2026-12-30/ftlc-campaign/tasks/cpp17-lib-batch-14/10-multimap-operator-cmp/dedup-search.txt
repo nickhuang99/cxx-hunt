@@ -1,0 +1,7 @@
+# dedup search — 10-multimap-operator-cmp  (2026-12-30, is:issue)
+  spaceship -> 0
+  operator<=> -> 282: top hits #1284 (C++20 synthesized >/<=/>=), #747, #1226, #1372, #1090, #1355, #1467, #1194 — none about <=> itself being accepted under -std=c++17
+  operator<=> C++17 -> 27: #1414, #1372, #1581 "C++17: ftlc accepts C++20 comparison operators on to_chars_result/from_chars_result/monostate/variant", #1284, #1329, #1194, #990, #1312, #98, #1098, #1373, #1393, #1365, #1330, #1494, #1310, #1394, #1233, #1218, #1580, #1582, #1217, #1215, #1214, #1216, #1579, #1578 — #1581 is about library operator==/<=> on charconv/variant, NOT the <=> token; none covers <=> accepted at all under c++17
+  operator<=> token -> 14 unrelated (#949, #1090, #780, #347, #1178, #870, #231, #864, #1210, #202...)
+  three-way in:title -> 5: #1392, #1556, #1406, #1404 (queue::operator<=> missing), #108 — different
+  conclusion: NEW candidate (no duplicate): <=> token and container operator<=> accepted under -std=c++17

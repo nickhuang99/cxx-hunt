@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='nh=0 k=2 v=two sz=2\nins=1 pos_k=20 sz=3 has20=1\nnone=1\nnh2_k=1 sz=2\ndup=0 val=51 node_empty=0\n' md5=329851fdf051
+clang cc=0 run=0 stdout='nh=0 k=2 v=two sz=2\nins=1 pos_k=20 sz=3 has20=1\nnone=1\nnh2_k=1 sz=2\ndup=0 val=51 node_empty=0\n' md5=329851fdf051
+ftlc  cc=0 run=0 stdout='nh=0 k=2 v=two sz=2\nins=1 pos_k=20 sz=3 has20=1\nnone=1\nnh2_k=1 sz=2\ndup=0 val=51 node_empty=0\n' md5=329851fdf051
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/neg1.cpp:2:72: error: no matching function for call to 'std::unordered_map<int, int>::extract(int, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/neg1.cpp:2:65: error: no matching member function for call to 'extract'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/neg1.cpp:2:65: error: no overload of 'std::unordered_map<int, int>::extract' takes 2 arguments
+
+## probe_het_extract.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/probe_het_extract.cpp:12:89: error: no matching function for call to 'std::unordered_map<std::__cxx11::basic_string<char>, int, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/probe_het_extract.cpp:12:82: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/repro_min.cpp:11:89: error: no matching function for call to 'std::unordered_map<std::__cxx11::basic_string<char>, int, H, E>::extract(std::string_view)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-unordered-map-extract/repro_min.cpp:11:82: error: no matching member function for call to 'extract'
+ftlc  cc=0 run=0 stdout='' md5=-

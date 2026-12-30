@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=3 2 3 3 3\n' md5=18c4d5b21b22
+clang cc=0 run=0 stdout='sz=3 2 3 3 3\n' md5=18c4d5b21b22
+ftlc  cc=0 run=0 stdout='sz=3 2 3 3 3\n' md5=18c4d5b21b22
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-unordered-set-deduction-guides/probe_from_range.cpp:4:66: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-unordered-set-deduction-guides/probe_from_range.cpp:4:66: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-unordered-set-deduction-guides/repro_min.cpp:3:66: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-unordered-set-deduction-guides/repro_min.cpp:3:66: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=2 stdout='' md5=-

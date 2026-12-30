@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=3 b=1 a2=20 a3=30 b2=200\na2=3 b2=1\nself=3\nc=0 d=1 d4=40\n' md5=e9363e27e8ab
+clang cc=0 run=0 stdout='a=3 b=1 a2=20 a3=30 b2=200\na2=3 b2=1\nself=3\nc=0 d=1 d4=40\n' md5=e9363e27e8ab
+ftlc  cc=0 run=0 stdout='a=3 b=1 a2=20 a3=30 b2=200\na2=3 b2=1\nself=3\nc=0 d=1 d4=40\n' md5=e9363e27e8ab
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-unordered-map-merge/neg1.cpp:3:103: error: no matching function for call to 'std::unordered_map<int, int>::merge(std::unordered_map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-unordered-map-merge/neg1.cpp:3:98: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-unordered-map-merge/repro_min.cpp:2:103: error: no matching function for call to 'std::unordered_map<int, int>::merge(std::unordered_map<long int, int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-unordered-map-merge/repro_min.cpp:2:98: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-

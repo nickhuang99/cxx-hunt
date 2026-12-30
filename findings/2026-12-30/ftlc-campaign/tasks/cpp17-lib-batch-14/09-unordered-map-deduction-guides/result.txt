@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sz=2 2 2 2 2\n' md5=ce0671af91e7
+clang cc=0 run=0 stdout='sz=2 2 2 2 2\n' md5=ce0671af91e7
+ftlc  cc=0 run=0 stdout='sz=2 2 2 2 2\n' md5=ce0671af91e7
+
+## probe_from_range.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-map-deduction-guides/probe_from_range.cpp:5:94: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-map-deduction-guides/probe_from_range.cpp:5:94: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-map-deduction-guides/repro_min.cpp:4:94: error: 'from_range' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-unordered-map-deduction-guides/repro_min.cpp:4:94: error: no member named 'from_range' in namespace 'std'
+ftlc  cc=0 run=1 stdout='' md5=-

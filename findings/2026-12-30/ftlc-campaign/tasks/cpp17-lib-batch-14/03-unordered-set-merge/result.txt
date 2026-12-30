@@ -1,0 +1,18 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=5 b=1 has=1,1,1\na2=5 b2=1\nself=5\nc=0 d=1 d7=1\n' md5=5a4fa60e0518
+clang cc=0 run=0 stdout='a=5 b=1 has=1,1,1\na2=5 b2=1\nself=5\nc=0 d=1 d7=1\n' md5=5a4fa60e0518
+ftlc  cc=0 run=0 stdout='a=5 b=1 has=1,1,1\na2=5 b2=1\nself=5\nc=0 d=1 d7=1\n' md5=5a4fa60e0518
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-set-merge/neg1.cpp:3:83: error: no matching function for call to 'std::unordered_set<int>::merge(std::unordered_set<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-set-merge/neg1.cpp:3:78: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-set-merge/repro_min.cpp:2:83: error: no matching function for call to 'std::unordered_set<int>::merge(std::unordered_set<long int>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-unordered-set-merge/repro_min.cpp:2:78: error: no matching member function for call to 'merge'
+ftlc  cc=0 run=2 stdout='' md5=-

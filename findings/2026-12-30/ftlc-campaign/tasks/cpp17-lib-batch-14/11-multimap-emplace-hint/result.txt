@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='k=0,2,1 sz=5 v=z,b\nafter_throw=1\nmo=7\n' md5=83ca4ecb58fd
+clang cc=0 run=0 stdout='k=0,2,1 sz=5 v=z,b\nafter_throw=1\nmo=7\n' md5=83ca4ecb58fd
+ftlc  cc=0 run=0 stdout='k=0,2,1 sz=5 v=z,b\nafter_throw=1\nmo=7\n' md5=83ca4ecb58fd
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:11: error: no matching function for call to 'std::pair<const int, int>::pair(int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/new_allocator.h:203:23: error: no matching constructor for initialization of 'std::pair<const int, int>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-multimap-emplace-hint/neg1.cpp:3:43: error: no matching constructor for call to 'std::pair<const int, int>(int)'
