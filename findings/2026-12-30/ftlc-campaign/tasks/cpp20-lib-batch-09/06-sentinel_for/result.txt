@@ -1,0 +1,16 @@
+# 06-sentinel_for — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=03e43e2def33e037ae41237517319b3e out=ptr_ptr=1 ptr_long=0 ptr_snt=1 ptr_badsnt=0 viter_snt=0|
+   clang run_rc=0 md5=03e43e2def33e037ae41237517319b3e out=ptr_ptr=1 ptr_long=0 ptr_snt=1 ptr_badsnt=0 viter_snt=0|
+   ftlc run_rc=0 md5=8b230675fe517ec31cc24a5733820c2a out=ptr_ptr=1 ptr_long=0 ptr_snt=1 ptr_badsnt=0 viter_snt=1|
+-- probe_neg_veciter_is_ptr : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=7564fdb6f111da79a7c3195974d3da67 out=vi_is_intptr=0 si_is_charptr=0 traits_same_as_ptr=0 snt_vi=0 ptr_vi=0 snt_pi=1|
+   clang run_rc=0 md5=7564fdb6f111da79a7c3195974d3da67 out=vi_is_intptr=0 si_is_charptr=0 traits_same_as_ptr=0 snt_vi=0 ptr_vi=0 snt_pi=1|
+   ftlc run_rc=0 md5=ccd23915356cd3f37840f01b4dd0d7d3 out=vi_is_intptr=1 si_is_charptr=1 traits_same_as_ptr=1 snt_vi=1 ptr_vi=1 snt_pi=1|
+-- repro_min : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=d615f1742c176777b8ded259c27d2e52 out=vi_is_intptr=0 snt_vi=0|
+   clang run_rc=0 md5=d615f1742c176777b8ded259c27d2e52 out=vi_is_intptr=0 snt_vi=0|
+   ftlc run_rc=0 md5=0a1d6bd99c6852768d05d0de33c33565 out=vi_is_intptr=1 snt_vi=1|

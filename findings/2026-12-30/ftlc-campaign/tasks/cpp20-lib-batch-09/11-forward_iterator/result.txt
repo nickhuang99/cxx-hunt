@@ -1,0 +1,8 @@
+# 11-forward_iterator — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=100fba6b0b7679bbb8469c0afc3a6b95 out=ptr=1 viter=1 lister=1 flister=1 istream_it=0 backins=0|
+   clang run_rc=0 md5=100fba6b0b7679bbb8469c0afc3a6b95 out=ptr=1 viter=1 lister=1 flister=1 istream_it=0 backins=0|
+   ftlc run_rc=0 md5=100fba6b0b7679bbb8469c0afc3a6b95 out=ptr=1 viter=1 lister=1 flister=1 istream_it=0 backins=0|

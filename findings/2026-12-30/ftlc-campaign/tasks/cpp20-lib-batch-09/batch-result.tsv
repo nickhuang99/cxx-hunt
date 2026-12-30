@@ -1,0 +1,20 @@
+01-indirectly_readable	std::indirectly_readable	P0896R4	0	0	0	true	支持	int*/vector(iter,const_iter)/list/string 读迭代器均 true，非解引用类型 false，ReadProxy(值返回*) true
+02-indirectly_writable	std::indirectly_writable	P0896R4	0	0	0	true	支持	int* writable with int=true，const char*/void=false；back_insert_iterator/ostream_iterator 均 true
+03-weakly_incrementable	std::weakly_incrementable	P0896R4	0	0	0	true	支持	int*, 自定义 Inc=true；BadDiff(unsigned difference_type)=false；NoInc=false；bool=false
+04-incrementable	std::incrementable	P0896R4	0	0	0	true	支持	int*/WithEq/vector iter=true；NoEq(无 operator==)=false
+05-is-integer-like	is-integer-like / is-signed-integer-like (exposition-only)	P0896R4	0	0	0	true	支持	通过 weakly_incrementable<IncT<D>> 观测：signed int/long long/short/ptrdiff=true；unsigned/bool/float=false
+06-sentinel_for	std::sentinel_for	P0896R4	0	0	0	false	DIFF	DIFF: ptr/ptr, long/ptr, BadSnt, ptr/Snt 三方一致（1 0 0 1）；但 viter_snt — sentinel_for<Snt, vector<int>::iterator> — gcc/clang=0，ftlc=1（ftlc 把 vector::iterator 当成 int* 原始指针）
+07-sized_sentinel_for	std::sized_sentinel_for	P0896R4	0	0	0	true	支持	ptr/ptr=1、SntSub(有 operator-)=1、SntNoSub(无)=0、long/ptr=0；运行期 dist=0，三方同输出
+08-input_iterator	std::input_iterator	P0896R4	0	0	0	true	支持	int*/vector iter/InIter/istream_iterator=true；OutOnly(output_iterator_tag)=false；back_insert_iterator=false
+09-output_iterator	std::output_iterator	P0896R4	0	0	0	true	支持	int*<-int=true，int*<-const char*=false；back_insert_iterator/ostream_iterator<-int=true；back_insert_iterator<-const char*=false
+10-input_or_output_iterator	std::input_or_output_iterator	P0896R4	0	0	0	true	支持	int*/It/vector iter/back_insert_iterator=true；Bare=false；OnlyDeref(无++)=false；IncNoDeref(*会 void)=true
+11-forward_iterator	std::forward_iterator	P0896R4	0	0	0	true	支持	int*/vector/list/forward_list iter=true；istream_iterator=false；back_insert_iterator=false
+12-bidirectional_iterator	std::bidirectional_iterator	P0896R4	0	0	0	true	支持	int*/vector/list iter=true；forward_list iter=false
+13-random_access_iterator	std::random_access_iterator	P0896R4	0	0	0	true	支持	int*/vector iter=true；list/forward_list iter=false；运行期 lt=1 ge=1 v=30 d=2
+14-contiguous_iterator	std::contiguous_iterator	P0896R4	0	0	0	true	支持	int*/vector iter/const_iter=true；list/forward_list=false；to_address(it)==v.data()，to_address(it+2)-to_address(it)=2
+15-iterator-tags	input_iterator_tag / output_iterator_tag / forward_iterator_tag / bidirectional_iterator_tag / random_access_iterator_tag / contiguous_iterator_tag	P0896R4	0	0	0	true	支持	contiguous_iterator_tag 继承链 contiguous->random_access->bidirectional->forward->input 全部 true，contiguous->output false；output 与 input 互不继承；iterator_traits<int*>::iterator_category == random_access_iterator_tag
+16-iter-t-aliases	iter_value_t / iter_difference_t / iter_reference_t / iter_const_reference_t / iter_rvalue_reference_t / iter_common_reference_t	P0896R4 + P2259R1 (DR, iter_rvalue_reference_t / iter_common_reference_t)	0	0	0	true	支持	iter_value_t<int*>=int, iter_difference_t=ptrdiff_t, iter_reference_t=int&, iter_rvalue_reference_t=int&&, iter_common_reference_t=int&, iter_value_t<const int* const>=int 全 true
+17-incrementable-traits	std::incrementable_traits	P0896R4	0	0	0	true	支持	int*/const int* -> ptrdiff_t；WithDiff -> int；WithSub(long op-) -> long；WithSubDbl(double op-) 无 difference_type（非 integral 约束）；Empty 无；const WithDiff -> int
+18-indirectly-readable-traits	std::indirectly_readable_traits	P0896R4	0	0	0	true	支持	int*/const int*/int[3]/const int[3]/WithValue/WithElem 均得 value_type；WithBoth(value_type 与 element_type 冲突) 无 value_type；const WithValue -> int
+19-indirectly-unary-invocable	std::indirectly_unary_invocable / std::indirectly_regular_unary_invocable	P0896R4 + P2609R3 (DR, indirect-value-t) + P2997R1 (DR)	0	0	0	true	支持	fn/lam/reg_lam=true；ValRefDiff(invoke_result int vs long 不 common_reference)=false；NonInv=false；res=6
+20-indirect-unary-predicate	std::indirect_unary_predicate	P0896R4 + P2609R3 (DR, indirect-value-t) + P2997R1 (DR)	0	0	0	true	支持	IsEven<vector iter>=1, IsEven<int*>=1, ReturnsInt(int, 是 boolean-testable)=1, ReturnsVoid=0, ExplicitBool=0, NonCopyable=0, std::less<int>(不可调用 int)=0

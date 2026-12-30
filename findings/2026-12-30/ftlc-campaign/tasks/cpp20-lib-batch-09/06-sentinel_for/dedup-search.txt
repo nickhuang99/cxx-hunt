@@ -1,0 +1,21 @@
+# GitHub issue dedup search — 06-sentinel_for DIFF:
+#   ftlc models std::vector<int>::iterator / std::string::iterator as raw pointers
+#   (is_same_v<vector<int>::iterator,int*> == 1; iterator_traits identical to int*'s),
+#   so sentinel_for<Snt, vector<int>::iterator> is TRUE where gcc/clang say FALSE.
+# API: api.github.com/search/issues (anonymous) + local 1274-issue snapshot
+#      findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (2026-12-30)
+# date: 2026-12-30
+repo:rysana-os/ftlc "__normal_iterator"                        -> total 0
+repo:rysana-os/ftlc "iterator_traits"                          -> total 2: #1193, #1262 (unrelated)
+repo:rysana-os/ftlc "sentinel_for"                             -> total 3: #1127, #1097, #1129 (ranges algos, not sentinel_for concept itself)
+repo:rysana-os/ftlc "vector" iterator pointer                  -> total 6: #495 #91 #72 #701 #93 #381 (none: iterator type identity)
+repo:rysana-os/ftlc "iterator" "is a pointer"                  -> total 2: #701, #72 (unrelated)
+repo:rysana-os/ftlc "is_same_v" iterator                       -> total 6: #650 (span::const_iterator alias) #1369 #1056 ... (none: vector::iterator == int*)
+repo:rysana-os/ftlc "vector<int>::iterator"                    -> total 9: #805 #1369 #1258 ... (none: iterator is raw pointer)
+repo:rysana-os/ftlc "string::iterator"                         -> total 13: #1378 #833 ... (none: iterator is raw pointer)
+# local snapshot grep (title+body): vector..iterator / iterator..pointer / __normal_iterator ->
+#   #93 (perf), #293 (reverse_iterator operator*), #684 (inherited iterator types), #650 (span alias),
+#   #32, #701, #780, #805, #1056, #1078, #1127, #1226, #1258, #1271 — NONE says the container
+#   iterator is a raw pointer.
+# docs/differences.md: only `rbegin()` type noted (line 87); no note on iterator type identity.
+# Conclusion: NOT filed. New issue candidate -> issue-draft.md (HP to verify).
