@@ -1,0 +1,6 @@
+# 14-default-delete -- three-way compile+run commands (-std=c++23 -O0)
+# ftlc 0.5.5 (FTLC_NOCACHE=1)
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 /home/nick/workspace/01a2c6a1-68f2-791d-a3f0-44de312ff570/findings/2026-12-30/ftlc-campaign/tasks/lib-015/14-default-delete/case.cpp -o /tmp/ftlc-lib-lib-015-cld4jjyi/14-default-delete_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2c6a1-68f2-791d-a3f0-44de312ff570/findings/2026-12-30/ftlc-campaign/tasks/lib-015/14-default-delete/case.cpp -o /tmp/ftlc-lib-lib-015-cld4jjyi/14-default-delete_gcc.out  # rc=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2c6a1-68f2-791d-a3f0-44de312ff570/findings/2026-12-30/ftlc-campaign/tasks/lib-015/14-default-delete/case.cpp -o /tmp/ftlc-lib-lib-015-cld4jjyi/14-default-delete_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

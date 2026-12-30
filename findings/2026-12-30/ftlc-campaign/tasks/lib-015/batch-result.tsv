@@ -1,0 +1,20 @@
+1	<charconv> header	P0067R5	0	0	0	true	支持	3-way cc=0 run=0 md5 484dafc04f88 identical
+2	<ostream> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 f805cb515c59 identical
+3	<map> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 355290396313 identical
+4	<source_location> header	P1208R6	0	0	0	true	支持	3-way cc=0 run=0 md5 b8f94de6a237 identical
+5	std::floating-point types (std::float32_t / std::float64_t)	P1467R9	0	1	0	false	支持	3-way cc=0 run=0 md5 6840a074452e identical ; gcc==ftlc identical (1.5 2.5 4); clang 23.1.7 cc=1 是工具链口径所致（-dM 测得 clang 不定义 __STDCPP_FLOAT32_T__/__STDCPP_FLOAT64_T__，libstdc++ 16 <stdfloat> 按宏门空开），非 ftlc 差异；同 lib-011/11
+6	std::floating-point types (std::float32_t / std::float64_t) [dup]	P1467R9	0	1	0	false	支持	3-way cc=0 run=0 md5 6840a074452e identical ; dup of 05 (矩阵该页重复一行)；clang 23.1.7 cc=1 同 05 原因（不定义 __STDCPP_FLOAT32_T__），gcc==ftlc identical
+7	<deque> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 74b5926f5ac9 identical
+8	Standard library headers (header)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 558bf4e15805 identical
+9	<debugging> header	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1 ; <debugging> 是 C++26 内容（P2546R5），在 -std=c++23 下三方一致拒绝（同 lib-002/18）
+10	Diagnostics library (error)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 df586d628005 identical
+11	std::vector<bool>::reference	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 7a54fb81e741 identical ; 正例（flip/赋值/隐式转 bool）三方一致；附加观察：ftlc 的 std::vector<bool>::reference 实为 bool&（probe: std::is_same_v<R,bool&> ftlc=1 gcc/clang=0），= known #274，不另提
+12	std::allocator_traits::allocate_at_least	P0401R6	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; 含 allocate_at_least 结果回传 allocator_traits::deallocate 的正常路径
+13	std::allocator_traits::allocate_at_least [dup]	P0401R6	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; dup of 12 (矩阵该页重复一行)
+14	std::default_delete	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 401be239b8c9 identical
+15	std::out_ptr_t::out_ptr_t (constructor)	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+16	std::out_ptr_t::~out_ptr_t (destructor)	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+17	std::out_ptr_t::operator Pointer* / operator void**	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+18	Memory management library (memory)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 a43a2030718d identical
+19	std::allocator_traits	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+20	std::allocator<T>::allocate_at_least	P0401R6	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical

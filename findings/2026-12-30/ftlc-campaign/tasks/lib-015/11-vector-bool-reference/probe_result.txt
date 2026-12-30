@@ -1,0 +1,5 @@
+# probe_vector_bool_ref.cpp — extra observation (known #274)
+gcc 16.2.0 -std=c++23 -O0: cc=0 run out='same_boolref=0 size=16\nv0=1\n'
+clang 23.1.7 (gcc16 headers) -std=c++23 -O0: cc=0 (same as gcc)
+ftlc 0.5.5 FTLC_NOCACHE=1 -std=c++23 -O0: cc=0 run out='same_boolref=1 size=1\nv0=1\n'
+=> ftlc implements std::vector<bool>::reference as bool& (standard mandates a class, [vector.bool]); = known issue #274, no new issue filed.
