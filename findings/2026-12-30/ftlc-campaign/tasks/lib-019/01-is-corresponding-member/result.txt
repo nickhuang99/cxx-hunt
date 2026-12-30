@@ -1,0 +1,11 @@
+# 01-is-corresponding-member -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=1 ftlc_cc=0
+run gcc   rc=0 md5=4483383493ea out='1 1 1 0\n1 0\n'
+clang cc=1 err="/home/nick/workspace/01a2c6a1-696f-7d50-9465-aca82df638bb/findings/2026-12-30/ftlc-campaign/tasks/lib-019/01-is-corresponding-member/case.cpp:8:15: error: no member named 'is_corresponding_member' in namespace 'std'"
+run ftlc  rc=0 md5=4483383493ea out='1 1 1 0\n1 0\n'
+
+verdict=支持

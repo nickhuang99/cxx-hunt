@@ -1,0 +1,20 @@
+1	std::is_corresponding_member	P0466R5	0	1	0	false	支持	3-way cc=0 run=0 md5 4483383493ea identical ; gcc==ftlc cc=0 run=0 identical out '1 1 1 0\n1 0'; clang 23.1.7 cc=1 because its __has_builtin(__builtin_is_corresponding_member)=0 so gcc16 type_traits.h __has_builtin guard omits it (libstdc++16 header + clang limitation, not a ftlc difference; ftlc also reports __has_builtin=0 yet provides the trait)
+2	std::is_aggregate	P0017R1	0	0	0	true	支持	3-way cc=0 run=0 md5 355ec408506f identical
+3	std::iota	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 9a70b3905251 identical
+4	std::ranges::lexicographical_compare	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6fbaeb0c0c0a identical
+5	std::ranges::min_max_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c7999ebedc21 identical
+6	std::ranges::min_max_result (duplicate page occurrence)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c7999ebedc21 identical ; DUPLICATE of 05-ranges-min-max-result (page listed twice in batch matrix)
+7	std::ranges::in_out_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 1bf1ca885482 identical
+8	feature testing (__has_include / __has_cpp_attribute / __has_builtin)	P0098R0	0	0	0	true	支持	3-way cc=0 run=0 md5 939f283bb7c6 identical
+9	<concepts> core concepts (same_as/derived_from/convertible_to/common_reference_with/integral/assignable_from/swappable/movable/copyable/semiregular/regular/invocable/predicate/relation/strict_weak_order)	P0898R3	0	0	0	true	支持	3-way cc=0 run=0 md5 8defca78611f identical
+10	<ranges> overview (views::filter/transform/iota/take pipe syntax, ranges::distance/size/begin, subrange)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 d3b88637d9a4 identical
+11	ConstexprIterator (std::array / string_view / span iterators in constant evaluation)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 f4e20be3861c identical
+12	BasicFormatter (std::formatter user specialisation: parse + format)	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 66ed6db0db83 identical
+13	Formatter (two-argument format(arg, ctx) overload, const and non-const arg)	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 8a8512c6d2ab identical
+14	RangeAdaptorObject (calls on const/moved adaptor objects are equivalent; bound closure)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0e8eb9c96824 identical
+15	RangeAdaptorClosureObject (std::ranges::range_adaptor_closure CRTP + operator| chaining)	P2387R3	0	0	0	true	支持	3-way cc=0 run=0 md5 ddb5ec6aedca identical
+16	library feature-test macros in <version> (__cpp_lib_concepts / __cpp_lib_ranges / __cpp_lib_integer_comparison_functions)	N/A	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; KNOWN #701 (no new issue): __cpp_lib_concepts 202002 (gcc/clang 202207), __cpp_lib_ranges 201911 (gcc/clang 202302); __cpp_lib_integer_comparison_functions 202002 identical 3-way; dedup-search.txt
+17	std::is_constant_evaluated	P0595R2	0	0	0	true	支持	3-way cc=0 run=0 md5 fcd426e1202c identical
+18	std::in_range	P0586R2	0	0	0	true	支持	3-way cc=0 run=0 md5 8734f13af6ad identical
+19	std::ranges::swap (arrays, ADL swap, heterogeneous element swap, swappable concepts)	P0896R4	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0): ftlc rejects ranges::swap(IntLike[3], int[3]) ([range.swap]/4 heterogeneous array swap); single-element heterogeneous swap works; also fails at -std=c++20
+20	std::coroutine_traits (user specialisation gives the promise type of a tag return type)	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 62c8025c21d2 identical

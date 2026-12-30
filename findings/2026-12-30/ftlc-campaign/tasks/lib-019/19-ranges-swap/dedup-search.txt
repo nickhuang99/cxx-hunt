@@ -1,0 +1,12 @@
+# dedup search — lib-019/19-ranges-swap
+# Root cause: std::ranges::swap on two arrays of DIFFERENT element types (heterogeneous element swap, [range.swap]/4, P0896R4 example "IntLike g1[]{1,2,3}; int g2[]{4,5,6}; std::ranges::swap(g1, g2);") is rejected by ftlc 0.5.5:
+#   error: no matching function for call to '__ranges_swap(N::IntLike[3], int[3])' ... its requires-clause is not satisfied
+# gcc 16.2.0 / clang 23.1.7 both accept and print "4 6 1".
+# Single-element heterogeneous swap (std::ranges::swap(IntLike&, int&)) WORKS in ftlc (probe /tmp/p19/sw.cpp -> 3-way identical "4 1 / 8 1").
+#
+# Local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+#   grep for "ranges::swap" / "__ranges_swap" / "range.swap": 1 hit — #1097 "C++23: ranges::for_each, clamp and swap_ranges omit required constraints" -> NOT this root cause (constraints on other algorithms; different symptom).
+# GitHub search API (repo:rysana-os/ftlc is:issue), 2026-12-30:
+Q: repo:rysana-os/ftlc is:issue "ranges::swap heterogeneous array" -> 0 results
+Q: repo:rysana-os/ftlc is:issue "__ranges_swap"                  -> 0 results
+=> NEW candidate (HP must reproduce + re-search before filing).

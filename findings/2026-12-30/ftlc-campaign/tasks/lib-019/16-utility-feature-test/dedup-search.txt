@@ -1,0 +1,8 @@
+# dedup search — lib-019/16-utility-feature-test
+# Root cause: <version> library feature-test macros stale / missing under -std=c++23 (ftlc 0.5.5):
+#   __cpp_lib_concepts = 202002 (gcc/clang 202207), __cpp_lib_ranges = 201911 (gcc/clang 202302)
+#   (__cpp_lib_integer_comparison_functions = 202002 identical 3-way; the features themselves compile and run.)
+# Local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues)
+#   #701 "<version>: 43 feature-test macros are not defined and 15 have an older value, although the features work" (state open) -> matches, KNOWN family #701.
+# GitHub: repo:rysana-os/ftlc is:issue "<version> feature-test macros older value" -> #701
+=> KNOWN #701 — no new issue.
