@@ -1,0 +1,7 @@
+# lib-089/19-geometric-distribution-reset-reset - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='reset_replays=1 sampled=1\n' md5=4daf068f2458
+clang cc=0 run=0 stdout='reset_replays=1 sampled=1\n' md5=4daf068f2458
+ftlc  cc=0 run=0 stdout='reset_replays=1 sampled=1\n' md5=4daf068f2458
+same_out=true

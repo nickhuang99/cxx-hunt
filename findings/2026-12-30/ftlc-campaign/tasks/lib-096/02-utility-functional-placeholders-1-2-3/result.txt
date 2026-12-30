@@ -1,0 +1,7 @@
+# lib-096/02-utility-functional-placeholders-1-2-3 - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ph=21\n' md5=ae29ba21bd6e
+clang cc=0 run=0 stdout='ph=21\n' md5=ae29ba21bd6e
+ftlc  cc=0 run=0 stdout='ph=21\n' md5=ae29ba21bd6e
+same_out=true

@@ -1,0 +1,7 @@
+# lib-093/16-numeric-random-random-number-engine-adaptors - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='adaptors_ok=1\n' md5=1d4f9684ad26
+clang cc=0 run=0 stdout='adaptors_ok=1\n' md5=1d4f9684ad26
+ftlc  cc=0 run=0 stdout='adaptors_ok=1\n' md5=1d4f9684ad26
+same_out=true

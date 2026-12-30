@@ -1,0 +1,10 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue common_reference
+
+$ local-filter issues_all.json for "common_reference"
+total 3
+  #701 open `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+  #1258 open C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& instead of indirect-value-t<I
+  #1572 open C++20: assignable_from<VA&, VA> is true while is_assignable_v<VA&, VA> is false (volatile-ref operator=)
+
+# 结论: 该形状（std::common_reference 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

@@ -1,0 +1,7 @@
+# lib-090/01-geometric-distribution-p-p - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='p=0.350\n' md5=b97921666892
+clang cc=0 run=0 stdout='p=0.350\n' md5=b97921666892
+ftlc  cc=0 run=0 stdout='p=0.350\n' md5=b97921666892
+same_out=true

@@ -1,0 +1,7 @@
+# lib-092/13-normal-distribution-reset-reset - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='reset_replays=1 sampled=0\n' md5=3b044f7b46cb
+clang cc=0 run=0 stdout='reset_replays=1 sampled=0\n' md5=3b044f7b46cb
+ftlc  cc=0 run=0 stdout='reset_replays=1 sampled=0\n' md5=3b044f7b46cb
+same_out=true

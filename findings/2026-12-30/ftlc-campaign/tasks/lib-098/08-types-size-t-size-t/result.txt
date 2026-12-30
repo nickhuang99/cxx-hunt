@@ -1,0 +1,7 @@
+# lib-098/08-types-size-t-size-t - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='size=8 min=1\n' md5=aaf0288bbddc
+clang cc=0 run=0 stdout='size=8 min=1\n' md5=aaf0288bbddc
+ftlc  cc=0 run=0 stdout='size=8 min=1\n' md5=aaf0288bbddc
+same_out=true

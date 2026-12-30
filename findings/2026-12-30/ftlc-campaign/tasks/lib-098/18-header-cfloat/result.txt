@@ -1,0 +1,7 @@
+# lib-098/18-header-cfloat - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='cfloat=1\ndbl_dig=15\n' md5=3e86dfb4e4ad
+clang cc=0 run=0 stdout='cfloat=1\ndbl_dig=15\n' md5=3e86dfb4e4ad
+ftlc  cc=0 run=0 stdout='cfloat=1\ndbl_dig=15\n' md5=3e86dfb4e4ad
+same_out=true

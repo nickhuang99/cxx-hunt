@@ -1,0 +1,7 @@
+# lib-097/07-memory-miscellaneous - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='size=4 diff=8\nrebind_ip=1\n' md5=86446d7d7cdf
+clang cc=0 run=0 stdout='size=4 diff=8\nrebind_ip=1\n' md5=86446d7d7cdf
+ftlc  cc=0 run=0 stdout='size=4 diff=8\nrebind_ip=1\n' md5=86446d7d7cdf
+same_out=true

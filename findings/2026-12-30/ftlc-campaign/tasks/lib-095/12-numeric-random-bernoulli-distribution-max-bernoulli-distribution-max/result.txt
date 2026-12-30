@@ -1,0 +1,7 @@
+# lib-095/12-numeric-random-bernoulli-distribution-max-bernoulli-distribution-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_true=1 gap=1\n' md5=2a3e71454717
+clang cc=0 run=0 stdout='max_true=1 gap=1\n' md5=2a3e71454717
+ftlc  cc=0 run=0 stdout='max_true=1 gap=1\n' md5=2a3e71454717
+same_out=true

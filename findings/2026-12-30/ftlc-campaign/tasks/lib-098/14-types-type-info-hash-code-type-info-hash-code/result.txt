@@ -1,0 +1,7 @@
+# lib-098/14-types-type-info-hash-code-type-info-hash-code - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='hash_same=1\n' md5=c924c6aa97fc
+clang cc=0 run=0 stdout='hash_same=1\n' md5=c924c6aa97fc
+ftlc  cc=0 run=0 stdout='hash_same=1\n' md5=c924c6aa97fc
+same_out=true

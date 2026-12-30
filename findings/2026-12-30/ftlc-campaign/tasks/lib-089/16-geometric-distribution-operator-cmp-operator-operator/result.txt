@@ -1,0 +1,7 @@
+# lib-089/16-geometric-distribution-operator-cmp-operator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fresh_eq=1 fresh_ne=0 self_eq=1\n' md5=0cbdece767ca
+clang cc=0 run=0 stdout='fresh_eq=1 fresh_ne=0 self_eq=1\n' md5=0cbdece767ca
+ftlc  cc=0 run=0 stdout='fresh_eq=1 fresh_ne=0 self_eq=1\n' md5=0cbdece767ca
+same_out=true

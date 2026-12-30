@@ -1,0 +1,7 @@
+# lib-098/11-types-type-info-type-info - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='named=1 ne=1\n' md5=f744ede24caf
+clang cc=0 run=0 stdout='named=1 ne=1\n' md5=f744ede24caf
+ftlc  cc=0 run=0 stdout='named=1 ne=1\n' md5=f744ede24caf
+same_out=true

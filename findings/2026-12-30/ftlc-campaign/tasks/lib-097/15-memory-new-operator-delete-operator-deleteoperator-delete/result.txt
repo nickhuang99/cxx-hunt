@@ -1,0 +1,7 @@
+# lib-097/15-memory-new-operator-delete-operator-deleteoperator-delete - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ok=1\n' md5=7139ae34001f
+clang cc=0 run=0 stdout='ok=1\n' md5=7139ae34001f
+ftlc  cc=0 run=0 stdout='ok=1\n' md5=7139ae34001f
+same_out=true

@@ -1,0 +1,7 @@
+# lib-098/04-types-climits-ullong-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ullong_gt_0=1 wide=1\n' md5=6dd22ddb3d8d
+clang cc=0 run=0 stdout='ullong_gt_0=1 wide=1\n' md5=6dd22ddb3d8d
+ftlc  cc=0 run=0 stdout='ullong_gt_0=1 wide=1\n' md5=6dd22ddb3d8d
+same_out=true

@@ -1,0 +1,7 @@
+# lib-099/08-algorithm-min-min - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='min=3 pair=2\n' md5=ffd2c41b740a
+clang cc=0 run=0 stdout='min=3 pair=2\n' md5=ffd2c41b740a
+ftlc  cc=0 run=0 stdout='min=3 pair=2\n' md5=ffd2c41b740a
+same_out=true

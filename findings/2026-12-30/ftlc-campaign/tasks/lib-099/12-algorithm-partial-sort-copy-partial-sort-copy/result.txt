@@ -1,0 +1,7 @@
+# lib-099/12-algorithm-partial-sort-copy-partial-sort-copy - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='n=3 out=123\n' md5=6725baad7dd9
+clang cc=0 run=0 stdout='n=3 out=123\n' md5=6725baad7dd9
+ftlc  cc=0 run=0 stdout='n=3 out=123\n' md5=6725baad7dd9
+same_out=true

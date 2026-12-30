@@ -1,0 +1,9 @@
+# lib-098/17-types-is-invocable-is-invocableis-invocable-ris-nothrow-invocableis-nothrow-i - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/17-types-is-invocable-is-invocableis-invocable-ris-nothrow-invocableis-nothrow-i/case.cpp:5:51: error: 'is_invocable' is not a member 
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/17-types-is-invocable-is-invocableis-invocable-ris-nothrow-invocableis-nothrow-i/case.cpp:5:51: error: no template named 'is_invocable
+ftlc  cc=0 run=0 stdout='inv=1 not=1 r=1\n' md5=c967066425a9
+same_out=false

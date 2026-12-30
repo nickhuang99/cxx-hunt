@@ -1,0 +1,7 @@
+# lib-089/02-fisher-f-distribution-params-mn - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='m=2.500\nn=3.500\n' md5=17ab24fb64c0
+clang cc=0 run=0 stdout='m=2.500\nn=3.500\n' md5=17ab24fb64c0
+ftlc  cc=0 run=0 stdout='m=2.500\nn=3.500\n' md5=17ab24fb64c0
+same_out=true

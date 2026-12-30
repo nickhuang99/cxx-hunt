@@ -1,0 +1,7 @@
+# lib-095/17-numeric-ratio-compile-time-rational-arithmetic - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='num=3 den=4 eq=1\n' md5=da775f3fb5f4
+clang cc=0 run=0 stdout='num=3 den=4 eq=1\n' md5=da775f3fb5f4
+ftlc  cc=0 run=0 stdout='num=3 den=4 eq=1\n' md5=da775f3fb5f4
+same_out=true

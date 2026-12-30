@@ -1,0 +1,7 @@
+# lib-094/12-bernoulli-distribution-p-p - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='p=0.250\n' md5=c487b06abb22
+clang cc=0 run=0 stdout='p=0.250\n' md5=c487b06abb22
+ftlc  cc=0 run=0 stdout='p=0.250\n' md5=c487b06abb22
+same_out=true

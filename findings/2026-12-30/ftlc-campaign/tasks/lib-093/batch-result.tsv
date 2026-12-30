@@ -1,0 +1,20 @@
+1	(constructor)	N1933	0	0	0	true	支持	01-student-t-distribution-student-t-distribution-constructor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e3197198c682
+2	reset	N1933	0	0	0	true	支持	02-student-t-distribution-reset-reset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3b044f7b46cb
+3	operator()	N1933	0	0	0	true	支持	03-student-t-distribution-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 89792b0cf8dc
+4	param	N1933	0	0	0	true	支持	04-student-t-distribution-param-param; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4088f33bf1a4
+5	min	N1933	0	0	0	true	支持	05-student-t-distribution-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+6	max	N1933	0	0	0	true	支持	06-student-t-distribution-max-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+7	operator==operator!=	N1933	0	0	0	true	支持	07-binomial-distribution-operator-cmp-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0cbdece767ca
+8	operatoroperator>>	N1933	0	0	0	true	支持	08-binomial-distribution-operator-ltltgtgt-operatoroperator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b41af0759f13
+9	(constructor)	N1933	0	0	0	true	支持	09-binomial-distribution-binomial-distribution-constructor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e3197198c682
+10	reset	N1933	0	0	0	true	支持	10-binomial-distribution-reset-reset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3b044f7b46cb
+11	operator()	N1933	0	0	0	true	支持	11-binomial-distribution-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 89792b0cf8dc
+12	pt	N1933	0	0	0	true	支持	12-binomial-distribution-params-pt; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 05f071fe2c2a
+13	param	N1933	0	0	0	true	支持	13-binomial-distribution-param-param; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4088f33bf1a4
+14	min	N1933	0	0	0	true	支持	14-binomial-distribution-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+15	max	N1933	0	0	0	true	支持	15-binomial-distribution-max-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+16	Random number engine adaptors	N1933	0	0	0	true	支持	16-numeric-random-random-number-engine-adaptors; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1d4f9684ad26
+17	operator==operator!=	N1933	0	0	0	true	支持	17-discard-block-engine-operator-cmp-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a174a4268d7d
+18	operatoroperator>>	N1933	0	0	0	true	支持	18-discard-block-engine-operator-ltltgtgt-operatoroperator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b41af0759f13
+19	(constructor)	N1933	0	0	0	true	支持	19-discard-block-engine-discard-block-engine-constructor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5aa6a7cabb21
+20	seed	N1933	0	0	0	true	支持	20-discard-block-engine-seed-seed; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b223ab5adc42

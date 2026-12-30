@@ -1,0 +1,20 @@
+1	types/byte	byte	types/nullptr_t.html
+2	types/type identity	type_identity	types/enable_if.html
+3	types/type info/before	type_info::before	types/type_info/hash_code.html
+4	types/numeric limits/digits10	numeric_limits::digits10	types/numeric_limits/max_digits10.html
+5	types/numeric limits/min	numeric_limits::min	types/numeric_limits/lowest.html
+6	types/climits/FLT ROUNDS	FLT_ROUNDS	types/climits/FLT_EVAL_METHOD.html
+7	types/type index/name	type_index::name	types/type_index/hash.html
+8	algorithm/min	min	algorithm/minmax.html
+9	algorithm/partition	partition	algorithm/partition_copy.html
+10	algorithm/prev permutation	prev_permutation	algorithm/is_permutation.html
+11	algorithm/copy backward	copy_backward	algorithm/copy_n.html
+12	algorithm/partial sort copy	partial_sort_copy	algorithm/is_sorted.html
+13	algorithm	Copy operations	algorithm/copy.html
+14	algorithm/rotate copy	rotate_copy	algorithm/random_shuffle.html
+15	algorithm	Numeric operations	algorithm/iota.html
+16	numeric	Generic numeric operations	algorithm/iota.html
+17	algorithm/equal	equal	algorithm/find.html
+18	algorithm/stable partition	stable_partition	algorithm/is_partitioned.html
+19	algorithm/min element	min_element	algorithm/minmax_element.html
+20	algorithm/sort heap	sort_heap	algorithm/is_heap.html

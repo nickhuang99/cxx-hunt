@@ -1,0 +1,7 @@
+# lib-096/11-utility-bitset-to-ullong-to-ullong - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='v=165\n' md5=80f5b8653b63
+clang cc=0 run=0 stdout='v=165\n' md5=80f5b8653b63
+ftlc  cc=0 run=0 stdout='v=165\n' md5=80f5b8653b63
+same_out=true

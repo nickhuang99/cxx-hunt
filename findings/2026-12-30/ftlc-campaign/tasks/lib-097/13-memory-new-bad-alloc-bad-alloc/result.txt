@@ -1,0 +1,7 @@
+# lib-097/13-memory-new-bad-alloc-bad-alloc - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='what_nonempty=1\ncaught=1\n' md5=90ea24c0dfd1
+clang cc=0 run=0 stdout='what_nonempty=1\ncaught=1\n' md5=90ea24c0dfd1
+ftlc  cc=0 run=0 stdout='what_nonempty=1\ncaught=1\n' md5=90ea24c0dfd1
+same_out=true

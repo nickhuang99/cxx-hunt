@@ -1,0 +1,9 @@
+# lib-096/18-utility-functional-function-ref-function-ref - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-096/18-utility-functional-function-ref-function-ref/case.cpp:5:10: error: 'function_ref' is not a member of 'std'; did you mean 'function'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-096/18-utility-functional-function-ref-function-ref/case.cpp:5:10: error: no template named 'function_ref' in namespace 'std'; did you mea
+ftlc  cc=0 run=0 stdout='call=49 copy=9\n' md5=8dadd863c788
+same_out=false

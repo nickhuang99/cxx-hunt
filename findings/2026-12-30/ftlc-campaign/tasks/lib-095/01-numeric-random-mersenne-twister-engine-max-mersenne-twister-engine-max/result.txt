@@ -1,0 +1,7 @@
+# lib-095/01-numeric-random-mersenne-twister-engine-max-mersenne-twister-engine-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_eq_mask=1 min=0=1 v_le_max=1\n' md5=9c83eb3bf90b
+clang cc=0 run=0 stdout='max_eq_mask=1 min=0=1 v_le_max=1\n' md5=9c83eb3bf90b
+ftlc  cc=0 run=0 stdout='max_eq_mask=1 min=0=1 v_le_max=1\n' md5=9c83eb3bf90b
+same_out=true

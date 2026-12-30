@@ -1,0 +1,20 @@
+1	byte	N3337	1	1	0	false	DIFF	01-types-byte-byte; std::byte 是 C++17 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+2	type_identity	N3337	1	1	0	false	DIFF	02-types-type-identity-type-identity; std::type_identity 是 C++20 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+3	type_info::before	N3337	0	0	0	true	支持	03-types-type-info-before-type-info-before; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 dda59c5c4240
+4	numeric_limits::digits10	N3337	0	0	0	true	支持	04-types-numeric-limits-digits10-numeric-limits-digits10; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8e1cc8a7c5ba
+5	numeric_limits::min	N3337	0	0	0	true	支持	05-types-numeric-limits-min-numeric-limits-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9814f4f8a5d9
+6	FLT_ROUNDS	N3337	0	0	0	true	支持	06-types-climits-flt-rounds-flt-rounds; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bb36421d62b9
+7	type_index::name	N3337	0	0	0	true	支持	07-types-type-index-name-type-index-name; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cb9d737dbf6f
+8	min	N3337	0	0	0	true	支持	08-algorithm-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ffd2c41b740a
+9	partition	N3337	0	0	0	true	支持	09-algorithm-partition-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b6efdc0f0eae
+10	prev_permutation	N3337	0	0	0	true	支持	10-algorithm-prev-permutation-prev-permutation; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e0dd96a4c70f
+11	copy_backward	N3337	0	0	0	true	支持	11-algorithm-copy-backward-copy-backward; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6b83f9e57343
+12	partial_sort_copy	N3337	0	0	0	true	支持	12-algorithm-partial-sort-copy-partial-sort-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6725baad7dd9
+13	Copy operations	N3337	0	0	0	true	支持	13-algorithm-copy-operations; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e613f18ba178
+14	rotate_copy	N3337	0	0	0	true	支持	14-algorithm-rotate-copy-rotate-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 35f11c870c7a
+15	Numeric operations	N3337	0	0	0	true	支持	15-algorithm-numeric-operations; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8e68305cd32c
+16	Generic numeric operations	N3337	0	0	0	true	支持	16-numeric-generic-numeric-operations; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7e48444fc4ce
+17	equal	N3337	0	0	0	true	支持	17-algorithm-equal-equal; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7143bbbcbcd9
+18	stable_partition	N3337	0	0	0	true	支持	18-algorithm-stable-partition-stable-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ad8b656e0a32
+19	min_element	N3337	0	0	0	true	支持	19-algorithm-min-element-min-element; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 29c5ca7c197c
+20	sort_heap	N3337	0	0	0	true	支持	20-algorithm-sort-heap-sort-heap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 87318b7c967a

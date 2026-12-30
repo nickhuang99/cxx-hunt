@@ -1,0 +1,17 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue byte
+
+$ local-filter issues_all.json for "byte"
+total 195
+  #2 closed FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers
+  #12 closed std::visit leaks std::vector and std::string temporaries and skips element destructors
+  #50 closed Trailing return type of a function defined as `N::f` is not looked up in namespace `N`
+  #56 closed Structs of several `__m256` are copied 8 bytes at a time, producing code about 7x slower than GCC
+  #67 closed -Wperf attributes uninlined loop calls past ~397 lines to the caller's header/forward declaration instead of the call site
+  #71 closed Byte mask selecting 32-bit pixels emits a scalar branch per pixel at -O3
+  #74 closed -Wpadding prints false "(no fix-it: the default initializer of '<field>' refers to other members)" for file-scope constexpr constants
+  #75 closed --diff-opt treats .o object files after a source file as runtime argv (even before --), causing undefined-symbol link failures
+  #78 closed Add first-class Windows (x64) support
+  #79 open Add first-class Windows (x64) support
+
+# 结论: 该形状（std::byte 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

@@ -1,0 +1,10 @@
+# lib-098/10-types-is-virtual-base-of-is-virtual-base-of - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/10-types-is-virtual-base-of-is-virtual-base-of/case.cpp:5:50: error: 'is_virtual_base_of' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/10-types-is-virtual-base-of-is-virtual-base-of/case.cpp:5:50: error: no member named 'is_virtual_base_of' in namespace 'std'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/10-types-is-virtual-base-of-is-virtual-base-of/case.cpp:5:45: error: use of undeclared identifier 'is_virtual_base_of'
+same_out=false

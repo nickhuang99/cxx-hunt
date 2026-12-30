@@ -1,0 +1,7 @@
+# lib-095/07-numeric-random-student-t-distribution-max-student-t-distribution-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_inf=1 v_le_hi=1\n' md5=a1998c306f87
+clang cc=0 run=0 stdout='max_inf=1 v_le_hi=1\n' md5=a1998c306f87
+ftlc  cc=0 run=0 stdout='max_inf=1 v_le_hi=1\n' md5=a1998c306f87
+same_out=true

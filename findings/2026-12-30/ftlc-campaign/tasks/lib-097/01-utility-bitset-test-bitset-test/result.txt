@@ -1,0 +1,7 @@
+# lib-097/01-utility-bitset-test-bitset-test - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='t=1 thr=0\n' md5=a6f719a4342c
+clang cc=0 run=0 stdout='t=1 thr=0\n' md5=a6f719a4342c
+ftlc  cc=0 run=0 stdout='t=1 thr=0\n' md5=a6f719a4342c
+same_out=true

@@ -1,0 +1,7 @@
+# lib-097/19-types-numeric-limits-max-digits10-numeric-limits-max-digits10 - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_digits10_double=17 max_digits10_int=0\n' md5=5f250f03da47
+clang cc=0 run=0 stdout='max_digits10_double=17 max_digits10_int=0\n' md5=5f250f03da47
+ftlc  cc=0 run=0 stdout='max_digits10_double=17 max_digits10_int=0\n' md5=5f250f03da47
+same_out=true

@@ -1,0 +1,7 @@
+# lib-089/14-independent-bits-engine-max-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='v_le_hi=1 max_stable=1 hi_gt_0=1\n' md5=0eb8f8d3de3c
+clang cc=0 run=0 stdout='v_le_hi=1 max_stable=1 hi_gt_0=1\n' md5=0eb8f8d3de3c
+ftlc  cc=0 run=0 stdout='v_le_hi=1 max_stable=1 hi_gt_0=1\n' md5=0eb8f8d3de3c
+same_out=true

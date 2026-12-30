@@ -1,0 +1,7 @@
+# lib-089/10-independent-bits-engine-base-base - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='base_const_ref=1 base_eq_fresh=1\nctor_base_eq=1\n' md5=85dfe6cb29ba
+clang cc=0 run=0 stdout='base_const_ref=1 base_eq_fresh=1\nctor_base_eq=1\n' md5=85dfe6cb29ba
+ftlc  cc=0 run=0 stdout='base_const_ref=1 base_eq_fresh=1\nctor_base_eq=1\n' md5=85dfe6cb29ba
+same_out=true

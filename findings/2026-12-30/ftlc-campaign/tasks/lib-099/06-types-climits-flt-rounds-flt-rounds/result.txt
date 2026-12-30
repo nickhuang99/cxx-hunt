@@ -1,0 +1,7 @@
+# lib-099/06-types-climits-flt-rounds-flt-rounds - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='flt_rounds=1\n' md5=bb36421d62b9
+clang cc=0 run=0 stdout='flt_rounds=1\n' md5=bb36421d62b9
+ftlc  cc=0 run=0 stdout='flt_rounds=1\n' md5=bb36421d62b9
+same_out=true

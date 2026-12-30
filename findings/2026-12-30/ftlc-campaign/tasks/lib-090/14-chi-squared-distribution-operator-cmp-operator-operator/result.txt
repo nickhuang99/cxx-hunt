@@ -1,0 +1,7 @@
+# lib-090/14-chi-squared-distribution-operator-cmp-operator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fresh_eq=1 fresh_ne=1 self_eq=1\n' md5=04a079094c42
+clang cc=0 run=0 stdout='fresh_eq=1 fresh_ne=1 self_eq=1\n' md5=04a079094c42
+ftlc  cc=0 run=0 stdout='fresh_eq=1 fresh_ne=1 self_eq=1\n' md5=04a079094c42
+same_out=true

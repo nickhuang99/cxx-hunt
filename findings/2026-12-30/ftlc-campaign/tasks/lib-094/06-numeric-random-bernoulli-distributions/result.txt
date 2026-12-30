@@ -1,0 +1,7 @@
+# lib-094/06-numeric-random-bernoulli-distributions - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='bernoulli_group=1\n' md5=b4f7d09dd189
+clang cc=0 run=0 stdout='bernoulli_group=1\n' md5=b4f7d09dd189
+ftlc  cc=0 run=0 stdout='bernoulli_group=1\n' md5=b4f7d09dd189
+same_out=true

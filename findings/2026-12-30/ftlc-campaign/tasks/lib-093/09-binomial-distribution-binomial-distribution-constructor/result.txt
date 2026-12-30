@@ -1,0 +1,7 @@
+# lib-093/09-binomial-distribution-binomial-distribution-constructor - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-b2i5eo8s)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='copy_same=1 eq_fresh=1 param_same=1\n' md5=e3197198c682
+clang cc=0 run=0 stdout='copy_same=1 eq_fresh=1 param_same=1\n' md5=e3197198c682
+ftlc  cc=0 run=0 stdout='copy_same=1 eq_fresh=1 param_same=1\n' md5=e3197198c682
+same_out=true

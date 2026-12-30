@@ -1,0 +1,7 @@
+# lib-097/17-locale-time-get-get-do-get - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='err=1 year=0\n' md5=c7669b905957
+clang cc=0 run=0 stdout='err=1 year=0\n' md5=c7669b905957
+ftlc  cc=0 run=0 stdout='err=1 year=0\n' md5=c7669b905957
+same_out=true

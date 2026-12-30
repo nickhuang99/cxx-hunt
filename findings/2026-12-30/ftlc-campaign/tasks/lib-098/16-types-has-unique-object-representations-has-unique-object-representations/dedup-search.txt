@@ -1,0 +1,7 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue has_unique_object_representations
+
+$ local-filter issues_all.json for "has_unique_object_representations"
+total 0
+
+# 结论: 该形状（std::has_unique_object_representations 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

@@ -1,0 +1,7 @@
+# lib-096/20-utility-bitset-to-ulong-bitset-to-ulong - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='v=deadbeef\n' md5=c7c6fef6c493
+clang cc=0 run=0 stdout='v=deadbeef\n' md5=c7c6fef6c493
+ftlc  cc=0 run=0 stdout='v=deadbeef\n' md5=c7c6fef6c493
+same_out=true

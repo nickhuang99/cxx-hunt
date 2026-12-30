@@ -1,0 +1,10 @@
+# lib-096/01-types-is-within-lifetime-is-within-lifetime - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-096/01-types-is-within-lifetime-is-within-lifetime/case.cpp:6:50: error: 'is_within_lifetime' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-096/01-types-is-within-lifetime-is-within-lifetime/case.cpp:6:50: error: no member named 'is_within_lifetime' in namespace 'std'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-096/01-types-is-within-lifetime-is-within-lifetime/case.cpp:6:45: error: use of undeclared identifier 'is_within_lifetime'
+same_out=false

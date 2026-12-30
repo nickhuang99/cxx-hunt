@@ -1,0 +1,7 @@
+# lib-096/13-utility-functional-function-swap2-std-swap-std-function - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='f=10 g=6\n' md5=6a4fa8f7f769
+clang cc=0 run=0 stdout='f=10 g=6\n' md5=6a4fa8f7f769
+ftlc  cc=0 run=0 stdout='f=10 g=6\n' md5=6a4fa8f7f769
+same_out=true

@@ -1,0 +1,7 @@
+# lib-096/17-utility-functional-function-uses-allocator-std-uses-allocator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='uses_fn=0 uses_int=0\n' md5=9fb062678068
+clang cc=0 run=0 stdout='uses_fn=0 uses_int=0\n' md5=9fb062678068
+ftlc  cc=0 run=0 stdout='uses_fn=0 uses_int=0\n' md5=9fb062678068
+same_out=true

@@ -1,0 +1,12 @@
+#include <random>
+#include <cstdio>
+#include <sstream>
+#include <vector>
+int main() {
+    std::discard_block_engine<std::ranlux24_base, 5, 2> a(11);
+    std::discard_block_engine<std::ranlux24_base, 5, 2> b; b.seed(11);
+    bool same = true;
+    for (int i = 0; i < 100; ++i) if (a() != b()) same = false;
+    std::printf("seed_same=%d\n", (int)same);
+    return 0;
+}

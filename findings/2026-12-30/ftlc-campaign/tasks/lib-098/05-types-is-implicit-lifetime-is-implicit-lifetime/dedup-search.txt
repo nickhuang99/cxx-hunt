@@ -1,0 +1,9 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue is_implicit_lifetime
+
+$ local-filter issues_all.json for "is_implicit_lifetime"
+total 2
+  #701 open `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+  #1234 open ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+
+# 结论: 该形状（std::is_implicit_lifetime 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

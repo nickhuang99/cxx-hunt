@@ -1,0 +1,7 @@
+# lib-099/16-numeric-generic-numeric-operations - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='sum=10 prod=2\n' md5=7e48444fc4ce
+clang cc=0 run=0 stdout='sum=10 prod=2\n' md5=7e48444fc4ce
+ftlc  cc=0 run=0 stdout='sum=10 prod=2\n' md5=7e48444fc4ce
+same_out=true

@@ -1,0 +1,7 @@
+# lib-096/06-utility-pair-tuple-size-tuple-size - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ts=2 rhs=2\n' md5=230bc15b9ccd
+clang cc=0 run=0 stdout='ts=2 rhs=2\n' md5=230bc15b9ccd
+ftlc  cc=0 run=0 stdout='ts=2 rhs=2\n' md5=230bc15b9ccd
+same_out=true

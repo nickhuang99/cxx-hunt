@@ -1,0 +1,7 @@
+# lib-094/03-discard-block-engine-discard-discard - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='discard_matches=1\n' md5=c43feb618d67
+clang cc=0 run=0 stdout='discard_matches=1\n' md5=c43feb618d67
+ftlc  cc=0 run=0 stdout='discard_matches=1\n' md5=c43feb618d67
+same_out=true

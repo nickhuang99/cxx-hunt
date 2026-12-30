@@ -1,0 +1,9 @@
+# lib-098/06-types-negation-negation - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/06-types-negation-negation/case.cpp:4:57: error: 'negation' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/06-types-negation-negation/case.cpp:4:57: error: no member named 'negation' in namespace 'std'
+ftlc  cc=0 run=0 stdout='neg_true=0 neg_false=1\n' md5=99d4cf6443c8
+same_out=false

@@ -1,0 +1,7 @@
+# lib-095/15-numeric-math-ldexp-ldexp - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ldexp=12.0\n' md5=28337494ea63
+clang cc=0 run=0 stdout='ldexp=12.0\n' md5=28337494ea63
+ftlc  cc=0 run=0 stdout='ldexp=12.0\n' md5=28337494ea63
+same_out=true

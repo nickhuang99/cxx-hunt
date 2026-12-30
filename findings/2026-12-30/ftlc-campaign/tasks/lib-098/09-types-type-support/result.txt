@@ -1,0 +1,7 @@
+# lib-098/09-types-type-support - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='int8=1 int32=4 int64=8\n' md5=6cf6665f64c7
+clang cc=0 run=0 stdout='int8=1 int32=4 int64=8\n' md5=6cf6665f64c7
+ftlc  cc=0 run=0 stdout='int8=1 int32=4 int64=8\n' md5=6cf6665f64c7
+same_out=true

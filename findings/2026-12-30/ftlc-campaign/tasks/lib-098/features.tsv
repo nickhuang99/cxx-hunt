@@ -1,0 +1,20 @@
+1	types/numeric limits/max digits10	max_digits10	types/numeric_limits.html
+2	types/numeric limits/lowest	lowest	types/numeric_limits.html
+3	types/numeric limits/float denorm style	float_denorm_style	types/numeric_limits.html
+4	types/climits	ULLONG_MAX	types/numeric_limits.html
+5	types/is implicit lifetime	is_implicit_lifetime	types/is_trivial.html
+6	types/negation	negation	types/is_constructible.html
+7	types/is swappable	is_swappable_withis_swappableis_nothrow_swappable_withis_nothrow_swappable	types/is_same.html
+8	types/size t	size_t	types/max_align_t.html
+9	types	Type support	types/integer.html
+10	types/is virtual base of	is_virtual_base_of	types/alignment_of.html
+11	types/type info	type_info	types/type_index.html
+12	types/type index/hash	hash	types/type_index.html
+13	types/remove cvref	remove_cvref	types/result_of.html
+14	types/type info/hash code	type_info::hash_code	types/type_info.html
+15	types/type info/hash code	hash_code	types/type_info.html
+16	types/has unique object representations	has_unique_object_representations	types/integral_constant.html
+17	types/is invocable	is_invocableis_invocable_ris_nothrow_invocableis_nothrow_invocable_r	types/remove_cv.html
+18	header/cfloat		types/climits.html
+19	types/reference converts from temporary	reference_converts_from_temporary	types/is_base_of.html
+20	types/common reference	common_reference	types/underlying_type.html

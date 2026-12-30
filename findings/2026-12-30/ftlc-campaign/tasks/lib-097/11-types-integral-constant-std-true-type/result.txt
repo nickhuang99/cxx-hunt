@@ -1,0 +1,7 @@
+# lib-097/11-types-integral-constant-std-true-type - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='value=7 type=1 conv=1\n' md5=ffa02dad1d24
+clang cc=0 run=0 stdout='value=7 type=1 conv=1\n' md5=ffa02dad1d24
+ftlc  cc=0 run=0 stdout='value=7 type=1 conv=1\n' md5=ffa02dad1d24
+same_out=true

@@ -1,0 +1,20 @@
+1	Uniform distributions	N1933	0	0	0	true	支持	01-numeric-random-uniform-distributions; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 abc611737cdd
+2	Normal distributions	N1933	0	0	0	true	支持	02-numeric-random-normal-distributions; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e208b47954c9
+3	normal_distribution::normal_distribution	N1933	0	0	0	true	支持	03-normal-distribution-normal-distribution-normal-distribution-normal-distributi; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f55047705c2d
+4	normal_distribution::reset	N1933	0	0	0	true	支持	04-normal-distribution-reset-normal-distribution-reset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3b044f7b46cb
+5	normal_distribution::operator()	N1933	0	0	0	true	支持	05-normal-distribution-operator-normal-distribution-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 89792b0cf8dc
+6	normal_distribution::meannormal_distribution::stddev	N1933	0	0	0	true	支持	06-normal-distribution-params-normal-distribution-meannormal-distribution-stddev; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f55047705c2d
+7	normal_distribution::param	N1933	0	0	0	true	支持	07-normal-distribution-param-normal-distribution-param; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4088f33bf1a4
+8	normal_distribution::min	N1933	0	0	0	true	支持	08-normal-distribution-min-normal-distribution-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+9	normal_distribution::max	N1933	0	0	0	true	支持	09-normal-distribution-max-normal-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+10	operator==operator!=	N1933	0	0	0	true	支持	10-normal-distribution-operator-cmp-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 04a079094c42
+11	operatoroperator>>	N1933	0	0	0	true	支持	11-normal-distribution-operator-ltltgtgt-operatoroperator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b41af0759f13
+12	(constructor)	N1933	0	0	0	true	支持	12-normal-distribution-normal-distribution-constructor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e3197198c682
+13	reset	N1933	0	0	0	true	支持	13-normal-distribution-reset-reset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3b044f7b46cb
+14	operator()	N1933	0	0	0	true	支持	14-normal-distribution-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 89792b0cf8dc
+15	meanstddev	N1933	0	0	0	true	支持	15-normal-distribution-params-meanstddev; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f55047705c2d
+16	param	N1933	0	0	0	true	支持	16-normal-distribution-param-param; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4088f33bf1a4
+17	min	N1933	0	0	0	true	支持	17-normal-distribution-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+18	max	N1933	0	0	0	true	支持	18-normal-distribution-max-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+19	operator==operator!=	N1933	0	0	0	true	支持	19-student-t-distribution-operator-cmp-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 04a079094c42
+20	operatoroperator>>	N1933	0	0	0	true	支持	20-student-t-distribution-operator-ltltgtgt-operatoroperator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b41af0759f13

@@ -1,0 +1,7 @@
+# lib-089/13-independent-bits-engine-min-min - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='lo_le_v=1 min_stable=1\n' md5=e85f7975fa92
+clang cc=0 run=0 stdout='lo_le_v=1 min_stable=1\n' md5=e85f7975fa92
+ftlc  cc=0 run=0 stdout='lo_le_v=1 min_stable=1\n' md5=e85f7975fa92
+same_out=true

@@ -1,0 +1,7 @@
+# lib-099/10-algorithm-prev-permutation-prev-permutation - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='r=1 a=123\nr2=0\n' md5=e0dd96a4c70f
+clang cc=0 run=0 stdout='r=1 a=123\nr2=0\n' md5=e0dd96a4c70f
+ftlc  cc=0 run=0 stdout='r=1 a=123\nr2=0\n' md5=e0dd96a4c70f
+same_out=true

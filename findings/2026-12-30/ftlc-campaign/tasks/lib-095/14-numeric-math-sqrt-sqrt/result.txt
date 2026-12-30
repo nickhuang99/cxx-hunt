@@ -1,0 +1,7 @@
+# lib-095/14-numeric-math-sqrt-sqrt - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='sqrt=3.0 neg_nan=1\n' md5=d3da30a07576
+clang cc=0 run=0 stdout='sqrt=3.0 neg_nan=1\n' md5=d3da30a07576
+ftlc  cc=0 run=0 stdout='sqrt=3.0 neg_nan=1\n' md5=d3da30a07576
+same_out=true

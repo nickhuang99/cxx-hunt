@@ -1,0 +1,7 @@
+# lib-096/07-utility-piecewise-construct-piecewise-construct-t - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='first=3 second=2.5 tt=0\n' md5=69ee1e98561a
+clang cc=0 run=0 stdout='first=3 second=2.5 tt=0\n' md5=69ee1e98561a
+ftlc  cc=0 run=0 stdout='first=3 second=2.5 tt=0\n' md5=69ee1e98561a
+same_out=true

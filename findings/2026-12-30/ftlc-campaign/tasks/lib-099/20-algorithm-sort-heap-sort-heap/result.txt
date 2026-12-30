@@ -1,0 +1,7 @@
+# lib-099/20-algorithm-sort-heap-sort-heap - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='sorted=1 is_heap_before=0\n' md5=87318b7c967a
+clang cc=0 run=0 stdout='sorted=1 is_heap_before=0\n' md5=87318b7c967a
+ftlc  cc=0 run=0 stdout='sorted=1 is_heap_before=0\n' md5=87318b7c967a
+same_out=true

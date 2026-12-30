@@ -1,0 +1,9 @@
+# lib-098/13-types-remove-cvref-remove-cvref - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/13-types-remove-cvref-remove-cvref/case.cpp:4:60: error: 'remove_cvref' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/13-types-remove-cvref-remove-cvref/case.cpp:4:60: error: no template named 'remove_cvref' in namespace 'std'; did you mean 'remove_cv'
+ftlc  cc=0 run=0 stdout='rcv=1 same=1\n' md5=644a43ac7ecc
+same_out=false

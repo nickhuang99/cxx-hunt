@@ -1,0 +1,7 @@
+# lib-098/02-types-numeric-limits-lowest-lowest - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='float_lowest_neg=1 int_min_ok=1\n' md5=41f9fa21fd5e
+clang cc=0 run=0 stdout='float_lowest_neg=1 int_min_ok=1\n' md5=41f9fa21fd5e
+ftlc  cc=0 run=0 stdout='float_lowest_neg=1 int_min_ok=1\n' md5=41f9fa21fd5e
+same_out=true

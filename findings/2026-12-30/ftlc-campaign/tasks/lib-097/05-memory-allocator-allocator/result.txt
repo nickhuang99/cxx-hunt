@@ -1,0 +1,7 @@
+# lib-097/05-memory-allocator-allocator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='sum=11 t=7 eq=1\n' md5=a099cfb08e42
+clang cc=0 run=0 stdout='sum=11 t=7 eq=1\n' md5=a099cfb08e42
+ftlc  cc=0 run=0 stdout='sum=11 t=7 eq=1\n' md5=a099cfb08e42
+same_out=true

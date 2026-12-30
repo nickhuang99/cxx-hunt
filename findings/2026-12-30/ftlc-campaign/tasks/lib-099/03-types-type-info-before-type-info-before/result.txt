@@ -1,0 +1,7 @@
+# lib-099/03-types-type-info-before-type-info-before - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='exactly_one=1 self_false=0\n' md5=dda59c5c4240
+clang cc=0 run=0 stdout='exactly_one=1 self_false=0\n' md5=dda59c5c4240
+ftlc  cc=0 run=0 stdout='exactly_one=1 self_false=0\n' md5=dda59c5c4240
+same_out=true

@@ -1,0 +1,7 @@
+# lib-096/09-utility-bitset-all-any-none-bitset-allbitset-anybitset-none - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='all=0 any=1 none=0\nzero: all=0 any=0 none=1\n' md5=9186a257e9a2
+clang cc=0 run=0 stdout='all=0 any=1 none=0\nzero: all=0 any=0 none=1\n' md5=9186a257e9a2
+ftlc  cc=0 run=0 stdout='all=0 any=1 none=0\nzero: all=0 any=0 none=1\n' md5=9186a257e9a2
+same_out=true

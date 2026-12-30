@@ -1,0 +1,7 @@
+# lib-092/02-numeric-random-normal-distributions - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='normal_finite=1 lognormal_pos=1\n' md5=e208b47954c9
+clang cc=0 run=0 stdout='normal_finite=1 lognormal_pos=1\n' md5=e208b47954c9
+ftlc  cc=0 run=0 stdout='normal_finite=1 lognormal_pos=1\n' md5=e208b47954c9
+same_out=true

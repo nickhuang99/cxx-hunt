@@ -1,0 +1,7 @@
+# lib-099/09-algorithm-partition-partition - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='n=2\n2 1 \n' md5=b6efdc0f0eae
+clang cc=0 run=0 stdout='n=2\n2 1 \n' md5=b6efdc0f0eae
+ftlc  cc=0 run=0 stdout='n=2\n2 1 \n' md5=b6efdc0f0eae
+same_out=true

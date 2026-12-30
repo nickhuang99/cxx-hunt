@@ -1,0 +1,7 @@
+# lib-089/08-independent-bits-engine-independent-bits-engine-constructor - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-b2i5eo8s)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ctor_same=1\n' md5=5aa6a7cabb21
+clang cc=0 run=0 stdout='ctor_same=1\n' md5=5aa6a7cabb21
+ftlc  cc=0 run=0 stdout='ctor_same=1\n' md5=5aa6a7cabb21
+same_out=true

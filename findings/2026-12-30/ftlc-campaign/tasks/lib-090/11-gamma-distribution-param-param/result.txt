@@ -1,0 +1,7 @@
+# lib-090/11-gamma-distribution-param-param - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='param_roundtrip=1 param_eq=1\n' md5=4088f33bf1a4
+clang cc=0 run=0 stdout='param_roundtrip=1 param_eq=1\n' md5=4088f33bf1a4
+ftlc  cc=0 run=0 stdout='param_roundtrip=1 param_eq=1\n' md5=4088f33bf1a4
+same_out=true

@@ -1,0 +1,7 @@
+# lib-097/03-utility-program-exit-exit - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=3 stdout='calling_exit\n' md5=8400e003768a
+clang cc=0 run=3 stdout='calling_exit\n' md5=8400e003768a
+ftlc  cc=0 run=3 stdout='calling_exit\n' md5=8400e003768a
+same_out=true

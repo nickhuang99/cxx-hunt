@@ -1,0 +1,7 @@
+# lib-099/11-algorithm-copy-backward-copy-backward - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='b=12345\n' md5=6b83f9e57343
+clang cc=0 run=0 stdout='b=12345\n' md5=6b83f9e57343
+ftlc  cc=0 run=0 stdout='b=12345\n' md5=6b83f9e57343
+same_out=true

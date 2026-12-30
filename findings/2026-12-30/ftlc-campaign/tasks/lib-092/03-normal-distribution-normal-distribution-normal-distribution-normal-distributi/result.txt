@@ -1,0 +1,7 @@
+# lib-092/03-normal-distribution-normal-distribution-normal-distribution-normal-distributi - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='mean=1.500\nstddev=2.500\n' md5=f55047705c2d
+clang cc=0 run=0 stdout='mean=1.500\nstddev=2.500\n' md5=f55047705c2d
+ftlc  cc=0 run=0 stdout='mean=1.500\nstddev=2.500\n' md5=f55047705c2d
+same_out=true

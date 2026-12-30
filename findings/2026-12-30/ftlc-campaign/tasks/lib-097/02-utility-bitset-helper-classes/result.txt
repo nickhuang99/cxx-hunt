@@ -1,0 +1,7 @@
+# lib-097/02-utility-bitset-helper-classes - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='bit0=1 bit1=0 b=13\n' md5=6d5bed6659f5
+clang cc=0 run=0 stdout='bit0=1 bit1=0 b=13\n' md5=6d5bed6659f5
+ftlc  cc=0 run=0 stdout='bit0=1 bit1=0 b=13\n' md5=6d5bed6659f5
+same_out=true

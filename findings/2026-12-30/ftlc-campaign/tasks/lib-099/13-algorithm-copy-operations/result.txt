@@ -1,0 +1,7 @@
+# lib-099/13-algorithm-copy-operations - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='e=4 b=1234\n' md5=e613f18ba178
+clang cc=0 run=0 stdout='e=4 b=1234\n' md5=e613f18ba178
+ftlc  cc=0 run=0 stdout='e=4 b=1234\n' md5=e613f18ba178
+same_out=true

@@ -1,0 +1,7 @@
+# lib-096/16-utility-pair-operator-pair-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=7,8 c=9,10\n' md5=7598dbc4155b
+clang cc=0 run=0 stdout='a=7,8 c=9,10\n' md5=7598dbc4155b
+ftlc  cc=0 run=0 stdout='a=7,8 c=9,10\n' md5=7598dbc4155b
+same_out=true

@@ -1,0 +1,7 @@
+# lib-094/15-bernoulli-distribution-max-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='lo_le_hi=1 stable=1\n' md5=f3f55fda3f63
+clang cc=0 run=0 stdout='lo_le_hi=1 stable=1\n' md5=f3f55fda3f63
+ftlc  cc=0 run=0 stdout='lo_le_hi=1 stable=1\n' md5=f3f55fda3f63
+same_out=true

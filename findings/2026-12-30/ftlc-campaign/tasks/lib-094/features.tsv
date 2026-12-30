@@ -1,0 +1,20 @@
+1	numeric/random/discard block engine/base	base	numeric/random/discard_block_engine.html
+2	numeric/random/discard block engine/operator()	operator()	numeric/random/discard_block_engine.html
+3	numeric/random/discard block engine/discard	discard	numeric/random/discard_block_engine.html
+4	numeric/random/discard block engine/min	min	numeric/random/discard_block_engine.html
+5	numeric/random/discard block engine/max	max	numeric/random/discard_block_engine.html
+6	numeric/random	Bernoulli distributions	numeric/random/bernoulli_distribution.html
+7	numeric/random/bernoulli distribution/operator cmp	operator==operator!=	numeric/random/bernoulli_distribution.html
+8	numeric/random/bernoulli distribution/operator ltltgtgt	operatoroperator>>	numeric/random/bernoulli_distribution.html
+9	numeric/random/bernoulli distribution/bernoulli distribution	(constructor)	numeric/random/bernoulli_distribution.html
+10	numeric/random/bernoulli distribution/reset	reset	numeric/random/bernoulli_distribution.html
+11	numeric/random/bernoulli distribution/operator()	operator()	numeric/random/bernoulli_distribution.html
+12	numeric/random/bernoulli distribution/p	p	numeric/random/bernoulli_distribution.html
+13	numeric/random/bernoulli distribution/param	param	numeric/random/bernoulli_distribution.html
+14	numeric/random/bernoulli distribution/min	min	numeric/random/bernoulli_distribution.html
+15	numeric/random/bernoulli distribution/max	max	numeric/random/bernoulli_distribution.html
+16	numeric/random/discrete distribution/max	discrete_distribution::max	numeric/random/discrete_distribution/operator_cmp.html
+17	numeric/random/geometric distribution/max	geometric_distribution::max	numeric/random/geometric_distribution/operator_cmp.html
+18	numeric/random/binomial distribution/max	binomial_distribution::max	numeric/random/binomial_distribution/operator_cmp.html
+19	numeric/random/chi squared distribution/max	chi_squared_distribution::max	numeric/random/chi_squared_distribution/operator_cmp.html
+20	numeric/random/weibull distribution/max	weibull_distribution::max	numeric/random/weibull_distribution/operator_cmp.html

@@ -1,0 +1,11 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue remove_cvref
+
+$ local-filter issues_all.json for "remove_cvref"
+total 4
+  #836 closed `std::expected<T,E>::transform_error` strips cv-qualification from the value type `T`
+  #1363 open C++23: std::range_formatter accepts non-formattable / cv-qualified T (missing requires clause)
+  #1418 open C++23: ranges min/max/minmax reject valid ranges with move-only reference proxies
+  #1610 open C++17: ftlc accepts C++20 std::remove_cvref under -std=c++17 (missing version gate)
+
+# 结论: 该形状（std::remove_cvref 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 known #1610 (same defect, -std=c++17) + version-gate family #1365/#1371/#1373/#1413-1416

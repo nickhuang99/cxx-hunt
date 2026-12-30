@@ -1,0 +1,27 @@
+# 19-chi-squared-distribution-n-n — n — 支持
+
+**Feature**: n  
+**cppreference**: `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/numeric/random/chi_squared_distribution.html`  
+**Standard**: N1933  
+**flags**: `-std=c++11 -O0`（三方一律）
+
+## 为什么引入（why）
+numeric/random（geometric / gamma / chi_squared distribution 成员）；本页属于 `numeric/random/chi squared distribution/n`（n）。
+
+## 本地文档
+- cppreference 镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/numeric/random/chi_squared_distribution.html`
+- 清单 `../features.tsv`
+
+## 用例与结果（ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7）
+`case.cpp` 覆盖该成员的最小穿透性用法与边界检查（见源码与 `result.txt`）。
+
+- gcc   cc=0 run=0 stdout md5=07eabbc853db
+- clang cc=0 run=0 stdout md5=07eabbc853db
+- ftlc  cc=0 run=0 stdout md5=07eabbc853db
+- same_out=true
+
+
+## 判定
+**Verdict: 支持** — gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 07eabbc853db
+
+详见 `case.cpp` / `cmd.txt` / `result.txt`。

@@ -1,0 +1,17 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue negation
+
+$ local-filter issues_all.json for "negation"
+total 10
+  #702 open wasm: no `<wasm_simd128.h>` and no integer SIMD (patch)
+  #718 open AArch64 codegen negates INT64_MIN before checking whether a subtraction immediate fits (patch)
+  #783 open AArch64 (0.4.28): INT64_MIN negation UB, UBSan mincore() 16KB page mask, missing __ARM_* macros, and <arm_neon.h> gaps
+  #1024 open x64: masked scalar right rotate is lowered to neg+rol instead of ror (1.1–1.8x slower)
+  #1028 open x64: Ice Lake qword integer reductions retain AVX2 emulation for multiply, min/max and abs despite native AVX-512 forms
+  #1037 open a64: the step of `y[edge - i * step]` is multiplied again in every pass of the loop
+  #1038 open a64: a float loop with a comparison, such as `if (in[i] < 0) t = -t`, is not vectorized (2.6x slower)
+  #1130 open C++23: ranges::equal accepts binary predicates whose result is not boolean-testable
+  #1231 open `if (c < 0) c = -c;` before `table[c]` extends both values to 64 bits (a64: 7 instructions instead of 4, 1.4x slower)
+  #1558 open C++23: variant equality rejects a valid comparison proxy convertible to bool
+
+# 结论: 该形状（std::negation 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

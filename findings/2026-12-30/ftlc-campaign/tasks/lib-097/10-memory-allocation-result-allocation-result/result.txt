@@ -1,0 +1,9 @@
+# lib-097/10-memory-allocation-result-allocation-result - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-097/10-memory-allocation-result-allocation-result/case.cpp:4:10: error: 'allocation_result' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-097/10-memory-allocation-result-allocation-result/case.cpp:4:10: error: no member named 'allocation_result' in namespace 'std'
+ftlc  cc=0 run=0 stdout='ptr_null=1 count=0\n' md5=266934e3e34f
+same_out=false

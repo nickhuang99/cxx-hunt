@@ -1,0 +1,20 @@
+1	max_digits10	N3337	0	0	0	true	支持	01-types-numeric-limits-max-digits10-max-digits10; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 26dedfc7656f
+2	lowest	N3337	0	0	0	true	支持	02-types-numeric-limits-lowest-lowest; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 41f9fa21fd5e
+3	float_denorm_style	N3337	0	0	0	true	支持	03-types-numeric-limits-float-denorm-style-float-denorm-style; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 21a5cbff9a88
+4	ULLONG_MAX	N3337	0	0	0	true	支持	04-types-climits-ullong-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6dd22ddb3d8d
+5	is_implicit_lifetime	N3337	1	1	0	false	DIFF	05-types-is-implicit-lifetime-is-implicit-lifetime; std::is_implicit_lifetime 是 C++23 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+6	negation	N3337	1	1	0	false	DIFF	06-types-negation-negation; std::negation 是 C++17 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+7	is_swappable_withis_swappableis_nothrow_swappable_withis_nothrow_swappable	N3337	1	1	0	false	DIFF	07-types-is-swappable-is-swappable-withis-swappableis-nothrow-swappable-withis-n; std::is_swappable/is_swappable_with/is_nothrow_swappable 是 C++17 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+8	size_t	N3337	0	0	0	true	支持	08-types-size-t-size-t; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 aaf0288bbddc
+9	Type support	N3337	0	0	0	true	支持	09-types-type-support; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6cf6665f64c7
+10	is_virtual_base_of	N3337	1	1	1	false	拒绝	10-types-is-virtual-base-of-is-virtual-base-of; 三方一致拒绝（version gate / 非 C++11 实体或非法用法）gcc=1 clang=1 ftlc=1
+11	type_info	N3337	0	0	0	true	支持	11-types-type-info-type-info; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f744ede24caf
+12	hash	N3337	0	0	0	true	支持	12-types-type-index-hash-hash; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 74027628c040
+13	remove_cvref	N3337	1	1	0	false	DIFF	13-types-remove-cvref-remove-cvref; std::remove_cvref 是 C++20 @ c++11 → 版本门缺失（known #1610（-std=c++17 下同缺陷）+ version-gate family #1365/#1371/#1373/#1413-1416） [known #1610（-std=c++17 下同缺陷）+ version-gate family #1365/#1371/#1373/#1413-1416]
+14	type_info::hash_code	N3337	0	0	0	true	支持	14-types-type-info-hash-code-type-info-hash-code; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c924c6aa97fc
+15	hash_code	N3337	0	0	0	true	支持	15-types-type-info-hash-code-hash-code; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cb9d737dbf6f
+16	has_unique_object_representations	N3337	1	1	0	false	DIFF	16-types-has-unique-object-representations-has-unique-object-representations; std::has_unique_object_representations 是 C++17 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+17	is_invocableis_invocable_ris_nothrow_invocableis_nothrow_invocable_r	N3337	1	1	0	false	DIFF	17-types-is-invocable-is-invocableis-invocable-ris-nothrow-invocableis-nothrow-i; std::is_invocable/is_invocable_r/is_nothrow_invocable 是 C++17 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+18	header/cfloat	N3337	0	0	0	true	支持	18-header-cfloat; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3e86dfb4e4ad
+19	reference_converts_from_temporary	N3337	1	1	0	false	DIFF	19-types-reference-converts-from-temporary-reference-converts-from-temporary; std::reference_converts_from_temporary 是 C++23 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+20	common_reference	N3337	1	1	0	false	DIFF	20-types-common-reference-common-reference; std::common_reference 是 C++20 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]

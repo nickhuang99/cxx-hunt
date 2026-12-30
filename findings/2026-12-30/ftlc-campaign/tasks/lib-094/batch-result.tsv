@@ -1,0 +1,20 @@
+1	base	N1933	0	0	0	true	支持	01-discard-block-engine-base-base; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 85dfe6cb29ba
+2	operator()	N1933	0	0	0	true	支持	02-discard-block-engine-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 70521bf14314
+3	discard	N1933	0	0	0	true	支持	03-discard-block-engine-discard-discard; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c43feb618d67
+4	min	N1933	0	0	0	true	支持	04-discard-block-engine-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e85f7975fa92
+5	max	N1933	0	0	0	true	支持	05-discard-block-engine-max-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0eb8f8d3de3c
+6	Bernoulli distributions	N1933	0	0	0	true	支持	06-numeric-random-bernoulli-distributions; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b4f7d09dd189
+7	operator==operator!=	N1933	0	0	0	true	支持	07-bernoulli-distribution-operator-cmp-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0cbdece767ca
+8	operatoroperator>>	N1933	0	0	0	true	支持	08-bernoulli-distribution-operator-ltltgtgt-operatoroperator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b41af0759f13
+9	(constructor)	N1933	0	0	0	true	支持	09-bernoulli-distribution-bernoulli-distribution-constructor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e3197198c682
+10	reset	N1933	0	0	0	true	支持	10-bernoulli-distribution-reset-reset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4daf068f2458
+11	operator()	N1933	0	0	0	true	支持	11-bernoulli-distribution-operator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 89792b0cf8dc
+12	p	N1933	0	0	0	true	支持	12-bernoulli-distribution-p-p; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c487b06abb22
+13	param	N1933	0	0	0	true	支持	13-bernoulli-distribution-param-param; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4088f33bf1a4
+14	min	N1933	0	0	0	true	支持	14-bernoulli-distribution-min-min; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+15	max	N1933	0	0	0	true	支持	15-bernoulli-distribution-max-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+16	discrete_distribution::max	N1933	0	0	0	true	支持	16-discrete-distribution-max-discrete-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+17	geometric_distribution::max	N1933	0	0	0	true	支持	17-geometric-distribution-max-geometric-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+18	binomial_distribution::max	N1933	0	0	0	true	支持	18-binomial-distribution-max-binomial-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+19	chi_squared_distribution::max	N1933	0	0	0	true	支持	19-chi-squared-distribution-max-chi-squared-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63
+20	weibull_distribution::max	N1933	0	0	0	true	支持	20-weibull-distribution-max-weibull-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f3f55fda3f63

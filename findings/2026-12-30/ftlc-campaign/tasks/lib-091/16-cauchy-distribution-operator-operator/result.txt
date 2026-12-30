@@ -1,0 +1,7 @@
+# lib-091/16-cauchy-distribution-operator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='inrange=1 differ=1 determ=1 lo_le_hi=1\n' md5=89792b0cf8dc
+clang cc=0 run=0 stdout='inrange=1 differ=1 determ=1 lo_le_hi=1\n' md5=89792b0cf8dc
+ftlc  cc=0 run=0 stdout='inrange=1 differ=1 determ=1 lo_le_hi=1\n' md5=89792b0cf8dc
+same_out=true

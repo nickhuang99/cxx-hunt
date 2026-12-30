@@ -1,0 +1,7 @@
+# lib-099/05-types-numeric-limits-min-numeric-limits-min - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='dbl_min_pos=1 int_min=1\n' md5=9814f4f8a5d9
+clang cc=0 run=0 stdout='dbl_min_pos=1 int_min=1\n' md5=9814f4f8a5d9
+ftlc  cc=0 run=0 stdout='dbl_min_pos=1 int_min=1\n' md5=9814f4f8a5d9
+same_out=true

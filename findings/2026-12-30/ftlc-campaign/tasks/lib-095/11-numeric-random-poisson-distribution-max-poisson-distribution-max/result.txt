@@ -1,0 +1,7 @@
+# lib-095/11-numeric-random-poisson-distribution-max-poisson-distribution-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='hi_gt_0=1 v_le_hi=1\n' md5=63da9cb0d61c
+clang cc=0 run=0 stdout='hi_gt_0=1 v_le_hi=1\n' md5=63da9cb0d61c
+ftlc  cc=0 run=0 stdout='hi_gt_0=1 v_le_hi=1\n' md5=63da9cb0d61c
+same_out=true

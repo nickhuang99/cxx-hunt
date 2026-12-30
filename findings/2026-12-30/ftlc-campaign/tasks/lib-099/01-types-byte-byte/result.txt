@@ -1,0 +1,9 @@
+# lib-099/01-types-byte-byte - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-099/01-types-byte-byte/case.cpp:4:10: error: 'byte' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-099/01-types-byte-byte/case.cpp:4:10: error: no type named 'byte' in namespace 'std'
+ftlc  cc=0 run=0 stdout='val=127 shift=254\n' md5=7600a2d204ad
+same_out=false

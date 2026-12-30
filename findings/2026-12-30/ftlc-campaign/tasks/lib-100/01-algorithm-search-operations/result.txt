@@ -1,0 +1,7 @@
+# lib-100/01-algorithm-search-operations - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='all=1 any=1 none=1\n' md5=49d0b5827d91
+clang cc=0 run=0 stdout='all=1 any=1 none=1\n' md5=49d0b5827d91
+ftlc  cc=0 run=0 stdout='all=1 any=1 none=1\n' md5=49d0b5827d91
+same_out=true

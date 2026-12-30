@@ -1,0 +1,9 @@
+# lib-098/20-types-common-reference-common-reference - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/20-types-common-reference-common-reference/case.cpp:4:53: error: 'common_reference' is not a member of 'std'; did you mean 'remove_ref
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/20-types-common-reference-common-reference/case.cpp:4:53: error: no template named 'common_reference' in namespace 'std'; did you mean
+ftlc  cc=0 run=0 stdout='same=1\n' md5=5d5a2bac2daf
+same_out=false

@@ -1,0 +1,7 @@
+# lib-096/12-utility-bitset-bitset - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='count=2 bit1=1 bit0=0 any=1\n' md5=7a85ed9de96b
+clang cc=0 run=0 stdout='count=2 bit1=1 bit0=0 any=1\n' md5=7a85ed9de96b
+ftlc  cc=0 run=0 stdout='count=2 bit1=1 bit0=0 any=1\n' md5=7a85ed9de96b
+same_out=true

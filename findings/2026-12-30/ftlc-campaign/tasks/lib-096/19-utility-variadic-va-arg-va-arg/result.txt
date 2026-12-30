@@ -1,0 +1,7 @@
+# lib-096/19-utility-variadic-va-arg-va-arg - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='sum=6\n' md5=6e34e7104459
+clang cc=0 run=0 stdout='sum=6\n' md5=6e34e7104459
+ftlc  cc=0 run=0 stdout='sum=6\n' md5=6e34e7104459
+same_out=true

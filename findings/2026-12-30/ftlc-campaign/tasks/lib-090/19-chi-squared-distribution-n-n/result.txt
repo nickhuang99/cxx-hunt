@@ -1,0 +1,7 @@
+# lib-090/19-chi-squared-distribution-n-n - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='n=3.500\n' md5=07eabbc853db
+clang cc=0 run=0 stdout='n=3.500\n' md5=07eabbc853db
+ftlc  cc=0 run=0 stdout='n=3.500\n' md5=07eabbc853db
+same_out=true

@@ -1,0 +1,9 @@
+# lib-099/02-types-type-identity-type-identity - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-099/02-types-type-identity-type-identity/case.cpp:4:61: error: 'type_identity' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-099/02-types-type-identity-type-identity/case.cpp:4:61: error: no template named 'type_identity' in namespace 'std'; did you mean '__type_
+ftlc  cc=0 run=0 stdout='int=1 const=1\n' md5=2de507c24e34
+same_out=false

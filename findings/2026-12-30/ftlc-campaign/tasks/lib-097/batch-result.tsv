@@ -1,0 +1,20 @@
+1	bitset::test	N3337	0	0	0	true	支持	01-utility-bitset-test-bitset-test; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a6f719a4342c
+2	Helper classes	N3337	0	0	0	true	支持	02-utility-bitset-helper-classes; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d5bed6659f5
+3	exit	N3337	0	0	0	true	支持	03-utility-program-exit-exit; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8400e003768a
+4	atexit	N3337	0	0	0	true	支持	04-utility-program-atexit-atexit; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48f726ec6e3a
+5	allocator	N3337	0	0	0	true	支持	05-memory-allocator-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a099cfb08e42
+6	Smart pointers	N3337	0	0	0	true	支持	06-memory-smart-pointers; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 96973115e846
+7	Miscellaneous	N3337	0	0	0	true	支持	07-memory-miscellaneous; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 86446d7d7cdf
+8	auto_ptr	N3337	0	0	1	false	ftlc-unsupported	08-memory-auto-ptr-auto-ptr; gcc/clang cc=0，ftlc cc=1（lib-097/08-memory-auto-ptr-auto-ptr/case.cpp:4:5: error: use o）= ftlc 文档化差异 docs/differences.md:35「Every -std=c++ below c++26 compiles C++23: no std::auto_ptr」
+9	owner_equal	N3337	1	1	1	false	拒绝	09-memory-owner-equal-owner-equal; 三方一致拒绝（version gate / 非 C++11 实体或非法用法）gcc=1 clang=1 ftlc=1
+10	allocation_result	N3337	1	1	0	false	DIFF	10-memory-allocation-result-allocation-result; std::allocation_result 是 C++23 @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+11	std::true_type	N3337	0	0	0	true	支持	11-types-integral-constant-std-true-type; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ffa02dad1d24
+12	Garbage collection support	N3337	0	0	1	false	ftlc-unsupported	12-memory-garbage-collection-support; gcc/clang cc=0，ftlc cc=1（lib-097/12-memory-garbage-collection-support/case.cpp:5:5: err）= known #1238（GC 库支持 std::declare_reachable 缺失，不重报）
+13	bad_alloc	N3337	0	0	0	true	支持	13-memory-new-bad-alloc-bad-alloc; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 90ea24c0dfd1
+14	operator delete[]	N3337	0	0	0	true	支持	14-memory-new-operator-delete-operator-delete; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 df58556881f8
+15	operator deleteoperator delete[]	N3337	0	0	0	true	支持	15-memory-new-operator-delete-operator-deleteoperator-delete; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7139ae34001f
+16	get	N3337	0	0	0	true	支持	16-locale-time-get-get-get; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6878a484e433
+17	do_get	N3337	0	0	0	true	支持	17-locale-time-get-get-do-get; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c7669b905957
+18	isalnum	N3337	0	0	0	true	支持	18-locale-isalnum-isalnum; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e45e5d948747
+19	numeric_limits::max_digits10	N3337	0	0	0	true	支持	19-types-numeric-limits-max-digits10-numeric-limits-max-digits10; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5f250f03da47
+20	numeric_limits::lowest	N3337	0	0	0	true	支持	20-types-numeric-limits-lowest-numeric-limits-lowest; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 13d4a8b30ba2

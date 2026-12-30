@@ -1,0 +1,7 @@
+# lib-099/19-algorithm-min-element-min-element - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='min=2 idx=1\n' md5=29c5ca7c197c
+clang cc=0 run=0 stdout='min=2 idx=1\n' md5=29c5ca7c197c
+ftlc  cc=0 run=0 stdout='min=2 idx=1\n' md5=29c5ca7c197c
+same_out=true

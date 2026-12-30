@@ -1,0 +1,7 @@
+# lib-098/03-types-numeric-limits-float-denorm-style-float-denorm-style - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='enum_ok=1(0)\n' md5=21a5cbff9a88
+clang cc=0 run=0 stdout='enum_ok=1(0)\n' md5=21a5cbff9a88
+ftlc  cc=0 run=0 stdout='enum_ok=1(0)\n' md5=21a5cbff9a88
+same_out=true

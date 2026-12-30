@@ -1,0 +1,9 @@
+# lib-098/05-types-is-implicit-lifetime-is-implicit-lifetime - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/05-types-is-implicit-lifetime-is-implicit-lifetime/case.cpp:5:44: error: 'is_implicit_lifetime' is not a member of 'std'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/05-types-is-implicit-lifetime-is-implicit-lifetime/case.cpp:5:44: error: no member named 'is_implicit_lifetime' in namespace 'std'
+ftlc  cc=0 run=0 stdout='int=1 A=1\n' md5=8263757b6e1e
+same_out=false

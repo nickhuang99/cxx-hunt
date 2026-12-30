@@ -1,0 +1,7 @@
+# lib-095/20-numeric-complex-conj-conj - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='re=1.5 im=2.0\n' md5=65bb19ee4b00
+clang cc=0 run=0 stdout='re=1.5 im=2.0\n' md5=65bb19ee4b00
+ftlc  cc=0 run=0 stdout='re=1.5 im=2.0\n' md5=65bb19ee4b00
+same_out=true

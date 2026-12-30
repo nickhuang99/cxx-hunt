@@ -1,0 +1,7 @@
+# lib-092/01-numeric-random-uniform-distributions - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ui_in=1 ur_in=1\n' md5=abc611737cdd
+clang cc=0 run=0 stdout='ui_in=1 ur_in=1\n' md5=abc611737cdd
+ftlc  cc=0 run=0 stdout='ui_in=1 ur_in=1\n' md5=abc611737cdd
+same_out=true

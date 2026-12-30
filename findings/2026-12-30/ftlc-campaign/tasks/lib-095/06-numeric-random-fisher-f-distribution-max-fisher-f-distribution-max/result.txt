@@ -1,0 +1,7 @@
+# lib-095/06-numeric-random-fisher-f-distribution-max-fisher-f-distribution-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_finite_pos=0 v_le_hi=1\n' md5=0f28191bbce7
+clang cc=0 run=0 stdout='max_finite_pos=0 v_le_hi=1\n' md5=0f28191bbce7
+ftlc  cc=0 run=0 stdout='max_finite_pos=0 v_le_hi=1\n' md5=0f28191bbce7
+same_out=true

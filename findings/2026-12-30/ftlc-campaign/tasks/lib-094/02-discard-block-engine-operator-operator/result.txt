@@ -1,0 +1,7 @@
+# lib-094/02-discard-block-engine-operator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='inrange=1 differ=1 lo_le_hi=1\n' md5=70521bf14314
+clang cc=0 run=0 stdout='inrange=1 differ=1 lo_le_hi=1\n' md5=70521bf14314
+ftlc  cc=0 run=0 stdout='inrange=1 differ=1 lo_le_hi=1\n' md5=70521bf14314
+same_out=true

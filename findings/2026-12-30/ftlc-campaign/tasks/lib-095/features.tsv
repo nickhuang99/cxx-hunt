@@ -1,0 +1,20 @@
+1	numeric/random/mersenne twister engine/max	mersenne_twister_engine::max	numeric/random/mersenne_twister_engine/operator_cmp.html
+2	numeric/random/shuffle order engine/max	shuffle_order_engine::max	numeric/random/shuffle_order_engine/operator_cmp.html
+3	numeric/random/independent bits engine/max	independent_bits_engine::max	numeric/random/independent_bits_engine/operator_cmp.html
+4	numeric/random/cauchy distribution/max	cauchy_distribution::max	numeric/random/cauchy_distribution/operator_cmp.html
+5	numeric/random/exponential distribution/max	exponential_distribution::max	numeric/random/exponential_distribution/operator_cmp.html
+6	numeric/random/fisher f distribution/max	fisher_f_distribution::max	numeric/random/fisher_f_distribution/operator_cmp.html
+7	numeric/random/student t distribution/max	student_t_distribution::max	numeric/random/student_t_distribution/operator_cmp.html
+8	numeric/random/discard block engine/max	discard_block_engine::max	numeric/random/discard_block_engine/operator_cmp.html
+9	numeric/random/lognormal distribution/max	lognormal_distribution::max	numeric/random/lognormal_distribution/operator_cmp.html
+10	numeric/random/gamma distribution/max	gamma_distribution::max	numeric/random/gamma_distribution/operator_cmp.html
+11	numeric/random/poisson distribution/max	poisson_distribution::max	numeric/random/poisson_distribution/operator_cmp.html
+12	numeric/random/bernoulli distribution/max	bernoulli_distribution::max	numeric/random/bernoulli_distribution/operator_cmp.html
+13	numeric/math/tanh	tanh	numeric/math/asinh.html
+14	numeric/math/sqrt	sqrt	numeric/math/cbrt.html
+15	numeric/math/ldexp	ldexp	numeric/math/scalbn.html
+16	numeric/math/modf	modf	numeric/math/nextafter.html
+17	numeric/ratio	Compile time rational arithmetic	numeric/ratio/ratio.html
+18	numeric/complex/tanh	tanh	numeric/complex/asinh.html
+19	numeric/complex/tan	tan	numeric/complex/asin.html
+20	numeric/complex/conj	conj	numeric/complex/proj.html

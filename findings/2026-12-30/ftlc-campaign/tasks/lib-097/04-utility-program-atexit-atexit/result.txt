@@ -1,0 +1,7 @@
+# lib-097/04-utility-program-atexit-atexit - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='registered=0\natexit_ran\n' md5=48f726ec6e3a
+clang cc=0 run=0 stdout='registered=0\natexit_ran\n' md5=48f726ec6e3a
+ftlc  cc=0 run=0 stdout='registered=0\natexit_ran\n' md5=48f726ec6e3a
+same_out=true

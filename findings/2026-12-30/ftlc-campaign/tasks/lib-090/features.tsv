@@ -1,0 +1,20 @@
+1	numeric/random/geometric distribution/p	p	numeric/random/geometric_distribution.html
+2	numeric/random/geometric distribution/param	param	numeric/random/geometric_distribution.html
+3	numeric/random/geometric distribution/min	min	numeric/random/geometric_distribution.html
+4	numeric/random/geometric distribution/max	max	numeric/random/geometric_distribution.html
+5	numeric/random/gamma distribution/operator cmp	operator==operator!=	numeric/random/gamma_distribution.html
+6	numeric/random/gamma distribution/operator ltltgtgt	operatoroperator>>	numeric/random/gamma_distribution.html
+7	numeric/random/gamma distribution/gamma distribution	(constructor)	numeric/random/gamma_distribution.html
+8	numeric/random/gamma distribution/reset	reset	numeric/random/gamma_distribution.html
+9	numeric/random/gamma distribution/operator()	operator()	numeric/random/gamma_distribution.html
+10	numeric/random/gamma distribution/params	alphabeta	numeric/random/gamma_distribution.html
+11	numeric/random/gamma distribution/param	param	numeric/random/gamma_distribution.html
+12	numeric/random/gamma distribution/min	min	numeric/random/gamma_distribution.html
+13	numeric/random/gamma distribution/max	max	numeric/random/gamma_distribution.html
+14	numeric/random/chi squared distribution/operator cmp	operator==operator!=	numeric/random/chi_squared_distribution.html
+15	numeric/random/chi squared distribution/operator ltltgtgt	operatoroperator>>	numeric/random/chi_squared_distribution.html
+16	numeric/random/chi squared distribution/chi squared distribution	(constructor)	numeric/random/chi_squared_distribution.html
+17	numeric/random/chi squared distribution/reset	reset	numeric/random/chi_squared_distribution.html
+18	numeric/random/chi squared distribution/operator()	operator()	numeric/random/chi_squared_distribution.html
+19	numeric/random/chi squared distribution/n	n	numeric/random/chi_squared_distribution.html
+20	numeric/random/chi squared distribution/param	param	numeric/random/chi_squared_distribution.html

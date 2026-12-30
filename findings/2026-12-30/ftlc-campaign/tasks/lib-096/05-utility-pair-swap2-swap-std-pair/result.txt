@@ -1,0 +1,7 @@
+# lib-096/05-utility-pair-swap2-swap-std-pair - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=2,y b=1,x\n' md5=3986e51837f6
+clang cc=0 run=0 stdout='a=2,y b=1,x\n' md5=3986e51837f6
+ftlc  cc=0 run=0 stdout='a=2,y b=1,x\n' md5=3986e51837f6
+same_out=true

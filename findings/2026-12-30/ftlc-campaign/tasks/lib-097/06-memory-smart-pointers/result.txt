@@ -1,0 +1,7 @@
+# lib-097/06-memory-smart-pointers - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='moved=42 null=1\nuse=1 val=7\n' md5=96973115e846
+clang cc=0 run=0 stdout='moved=42 null=1\nuse=1 val=7\n' md5=96973115e846
+ftlc  cc=0 run=0 stdout='moved=42 null=1\nuse=1 val=7\n' md5=96973115e846
+same_out=true

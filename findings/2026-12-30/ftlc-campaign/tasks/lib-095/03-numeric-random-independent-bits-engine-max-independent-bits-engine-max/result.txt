@@ -1,0 +1,7 @@
+# lib-095/03-numeric-random-independent-bits-engine-max-independent-bits-engine-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_eq_2p32m1=1 v_le_max=1\n' md5=a3d1561c0988
+clang cc=0 run=0 stdout='max_eq_2p32m1=1 v_le_max=1\n' md5=a3d1561c0988
+ftlc  cc=0 run=0 stdout='max_eq_2p32m1=1 v_le_max=1\n' md5=a3d1561c0988
+same_out=true

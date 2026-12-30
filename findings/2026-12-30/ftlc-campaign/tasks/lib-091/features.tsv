@@ -1,0 +1,20 @@
+1	numeric/random/chi squared distribution/min	min	numeric/random/chi_squared_distribution.html
+2	numeric/random/chi squared distribution/max	max	numeric/random/chi_squared_distribution.html
+3	numeric/random/weibull distribution/operator cmp	operator==operator!=	numeric/random/weibull_distribution.html
+4	numeric/random/weibull distribution/operator ltltgtgt	operatoroperator>>	numeric/random/weibull_distribution.html
+5	numeric/random/weibull distribution/weibull distribution	(constructor)	numeric/random/weibull_distribution.html
+6	numeric/random/weibull distribution/reset	reset	numeric/random/weibull_distribution.html
+7	numeric/random/weibull distribution/operator()	operator()	numeric/random/weibull_distribution.html
+8	numeric/random/weibull distribution/params	ab	numeric/random/weibull_distribution.html
+9	numeric/random/weibull distribution/param	param	numeric/random/weibull_distribution.html
+10	numeric/random/weibull distribution/min	min	numeric/random/weibull_distribution.html
+11	numeric/random/weibull distribution/max	max	numeric/random/weibull_distribution.html
+12	numeric/random/cauchy distribution/operator cmp	operator==operator!=	numeric/random/cauchy_distribution.html
+13	numeric/random/cauchy distribution/operator ltltgtgt	operatoroperator>>	numeric/random/cauchy_distribution.html
+14	numeric/random/cauchy distribution/cauchy distribution	(constructor)	numeric/random/cauchy_distribution.html
+15	numeric/random/cauchy distribution/reset	reset	numeric/random/cauchy_distribution.html
+16	numeric/random/cauchy distribution/operator()	operator()	numeric/random/cauchy_distribution.html
+17	numeric/random/cauchy distribution/params	ab	numeric/random/cauchy_distribution.html
+18	numeric/random/cauchy distribution/param	param	numeric/random/cauchy_distribution.html
+19	numeric/random/cauchy distribution/min	min	numeric/random/cauchy_distribution.html
+20	numeric/random/cauchy distribution/max	max	numeric/random/cauchy_distribution.html

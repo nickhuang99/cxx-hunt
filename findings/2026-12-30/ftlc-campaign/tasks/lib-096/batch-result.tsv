@@ -1,0 +1,20 @@
+1	is_within_lifetime	N3337	1	1	1	false	拒绝	01-types-is-within-lifetime-is-within-lifetime; 三方一致拒绝（version gate / 非 C++11 实体或非法用法）gcc=1 clang=1 ftlc=1
+2	_1, _2, _3, ...	N3337	0	0	0	true	支持	02-utility-functional-placeholders-1-2-3; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ae29ba21bd6e
+3	pair	N3337	0	0	0	true	支持	03-utility-pair-pair; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b1f2aa85133b
+4	pair::swap	N3337	0	0	0	true	支持	04-utility-pair-swap-pair-swap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3986e51837f6
+5	swap(std::pair)	N3337	0	0	0	true	支持	05-utility-pair-swap2-swap-std-pair; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3986e51837f6
+6	tuple_size	N3337	0	0	0	true	支持	06-utility-pair-tuple-size-tuple-size; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 230bc15b9ccd
+7	piecewise_construct_t	N3337	0	0	0	true	支持	07-utility-piecewise-construct-piecewise-construct-t; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 69ee1e98561a
+8	swap	N3337	0	0	0	true	支持	08-utility-pair-swap-swap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d159cf99b164
+9	bitset::allbitset::anybitset::none	N3337	0	0	0	true	支持	09-utility-bitset-all-any-none-bitset-allbitset-anybitset-none; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9186a257e9a2
+10	bitset::to_ullong	N3337	0	0	0	true	支持	10-utility-bitset-to-ullong-bitset-to-ullong; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 377ea5f23712
+11	to_ullong	N3337	0	0	0	true	支持	11-utility-bitset-to-ullong-to-ullong; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 80f5b8653b63
+12	bitset	N3337	0	0	0	true	支持	12-utility-bitset-bitset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7a85ed9de96b
+13	std::swap(std::function)	N3337	0	0	0	true	支持	13-utility-functional-function-swap2-std-swap-std-function; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6a4fa8f7f769
+14	operator==operator!=operatoroperatoroperator>operator>=operator	N3337	0	0	0	true	支持	14-utility-pair-operator-cmp-operator-operator-operatoroperatoroperator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4eba7eb753df
+15	Helper classes	N3337	0	0	0	true	支持	15-utility-pair-helper-classes; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 78f13c36873b
+16	pair::operator=	N3337	0	0	0	true	支持	16-utility-pair-operator-pair-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7598dbc4155b
+17	std::uses_allocator	N3337	0	0	0	true	支持	17-utility-functional-function-uses-allocator-std-uses-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9fb062678068
+18	function_ref	N3337	1	1	0	false	DIFF	18-utility-functional-function-ref-function-ref; std::function_ref 是 C++26 (P0792R14) @ c++11 → 版本门缺失（version-gate family #1365/#1371/#1373/#1413-1416） [version-gate family #1365/#1371/#1373/#1413-1416]
+19	va_arg	N3337	0	0	0	true	支持	19-utility-variadic-va-arg-va-arg; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6e34e7104459
+20	bitset::to_ulong	N3337	0	0	0	true	支持	20-utility-bitset-to-ulong-bitset-to-ulong; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c7c6fef6c493

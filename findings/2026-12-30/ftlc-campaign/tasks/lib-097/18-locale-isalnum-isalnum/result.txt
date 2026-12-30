@@ -1,0 +1,7 @@
+# lib-097/18-locale-isalnum-isalnum - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-231aoaj7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=1 space=0 digit=1\n' md5=e45e5d948747
+clang cc=0 run=0 stdout='a=1 space=0 digit=1\n' md5=e45e5d948747
+ftlc  cc=0 run=0 stdout='a=1 space=0 digit=1\n' md5=e45e5d948747
+same_out=true

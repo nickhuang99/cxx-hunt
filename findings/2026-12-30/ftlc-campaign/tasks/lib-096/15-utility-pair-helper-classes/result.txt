@@ -1,0 +1,7 @@
+# lib-096/15-utility-pair-helper-classes - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='p=3,4\n' md5=78f13c36873b
+clang cc=0 run=0 stdout='p=3,4\n' md5=78f13c36873b
+ftlc  cc=0 run=0 stdout='p=3,4\n' md5=78f13c36873b
+same_out=true

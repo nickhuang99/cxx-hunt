@@ -1,0 +1,7 @@
+# lib-099/14-algorithm-rotate-copy-rotate-copy - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='b=34512\n' md5=35f11c870c7a
+clang cc=0 run=0 stdout='b=34512\n' md5=35f11c870c7a
+ftlc  cc=0 run=0 stdout='b=34512\n' md5=35f11c870c7a
+same_out=true

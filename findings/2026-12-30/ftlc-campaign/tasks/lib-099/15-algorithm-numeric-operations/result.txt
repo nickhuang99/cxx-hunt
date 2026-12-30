@@ -1,0 +1,7 @@
+# lib-099/15-algorithm-numeric-operations - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=1011121314 sum=60\n' md5=8e68305cd32c
+clang cc=0 run=0 stdout='a=1011121314 sum=60\n' md5=8e68305cd32c
+ftlc  cc=0 run=0 stdout='a=1011121314 sum=60\n' md5=8e68305cd32c
+same_out=true

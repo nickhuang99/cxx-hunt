@@ -1,0 +1,7 @@
+# lib-095/02-numeric-random-shuffle-order-engine-max-shuffle-order-engine-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_le_base=1 v_le_max=1\n' md5=79b7445495a0
+clang cc=0 run=0 stdout='max_le_base=1 v_le_max=1\n' md5=79b7445495a0
+ftlc  cc=0 run=0 stdout='max_le_base=1 v_le_max=1\n' md5=79b7445495a0
+same_out=true

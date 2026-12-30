@@ -1,0 +1,7 @@
+# lib-093/20-discard-block-engine-seed-seed - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='seed_same=1\n' md5=b223ab5adc42
+clang cc=0 run=0 stdout='seed_same=1\n' md5=b223ab5adc42
+ftlc  cc=0 run=0 stdout='seed_same=1\n' md5=b223ab5adc42
+same_out=true

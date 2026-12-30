@@ -1,0 +1,9 @@
+# lib-098/07-types-is-swappable-is-swappable-withis-swappableis-nothrow-swappable-withis-n - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/07-types-is-swappable-is-swappable-withis-swappableis-nothrow-swappable-withis-n/case.cpp:4:60: error: 'is_swappable' is not a member 
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-098/07-types-is-swappable-is-swappable-withis-swappableis-nothrow-swappable-withis-n/case.cpp:4:60: error: no template named 'is_swappable
+ftlc  cc=0 run=0 stdout='sw_int=1 sw_with=1 nth=1\n' md5=84e6473e5c7d
+same_out=false

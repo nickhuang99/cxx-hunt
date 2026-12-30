@@ -1,0 +1,7 @@
+# lib-093/12-binomial-distribution-params-pt - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='t=10\np=0.400\n' md5=05f071fe2c2a
+clang cc=0 run=0 stdout='t=10\np=0.400\n' md5=05f071fe2c2a
+ftlc  cc=0 run=0 stdout='t=10\np=0.400\n' md5=05f071fe2c2a
+same_out=true

@@ -1,0 +1,10 @@
+# lib-097/08-memory-auto-ptr-auto-ptr - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=5\na_null=1 b=5\n' md5=ca8afcaceb54
+      warnings[0]: lib-097/08-memory-auto-ptr-auto-ptr/case.cpp:4:10: warning: 'template<class> class std::auto_ptr' is d
+clang cc=0 run=0 stdout='a=5\na_null=1 b=5\n' md5=ca8afcaceb54
+      warnings[0]: lib-097/08-memory-auto-ptr-auto-ptr/case.cpp:4:10: warning: 'auto_ptr<int>' is deprecated: use 'std::u
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: lib-097/08-memory-auto-ptr-auto-ptr/case.cpp:4:5: error: use of undeclared identifier 'auto_ptr'
+same_out=false

@@ -1,0 +1,9 @@
+# GitHub 查重记录（本地全量 issues 缓存 1612 条 #1..#1612，来源 GitHub API /repos/rysana-os/ftlc/issues state=all，2026-12-30 采集）
+# 查询键: repo:rysana-os/ftlc is:issue type_identity
+
+$ local-filter issues_all.json for "type_identity"
+total 2
+  #446 closed C++: non-deduced constructor parameter makes an unrelated overload ambiguous (follow-up to #160)
+  #612 closed Valid code rejected: the type argument of `std::enable_if` is instantiated
+
+# 结论: 该形状（std::type_identity 在 -std=c++11 下被 ftlc 接受）命中已知版本门家族 version-gate family #1365/#1371/#1373/#1413-1416

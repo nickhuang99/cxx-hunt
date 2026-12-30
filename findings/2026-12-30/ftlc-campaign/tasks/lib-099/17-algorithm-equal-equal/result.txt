@@ -1,0 +1,7 @@
+# lib-099/17-algorithm-equal-equal - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=0 ne=0 pred=0\n' md5=7143bbbcbcd9
+clang cc=0 run=0 stdout='eq=0 ne=0 pred=0\n' md5=7143bbbcbcd9
+ftlc  cc=0 run=0 stdout='eq=0 ne=0 pred=0\n' md5=7143bbbcbcd9
+same_out=true

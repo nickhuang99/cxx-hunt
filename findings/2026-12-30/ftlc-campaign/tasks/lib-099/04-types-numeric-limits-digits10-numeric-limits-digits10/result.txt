@@ -1,0 +1,7 @@
+# lib-099/04-types-numeric-limits-digits10-numeric-limits-digits10 - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='double=15 float=6\n' md5=8e1cc8a7c5ba
+clang cc=0 run=0 stdout='double=15 float=6\n' md5=8e1cc8a7c5ba
+ftlc  cc=0 run=0 stdout='double=15 float=6\n' md5=8e1cc8a7c5ba
+same_out=true

@@ -1,0 +1,7 @@
+# lib-098/12-types-type-index-hash-hash - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='hash_det=1 ne=1\n' md5=74027628c040
+clang cc=0 run=0 stdout='hash_det=1 ne=1\n' md5=74027628c040
+ftlc  cc=0 run=0 stdout='hash_det=1 ne=1\n' md5=74027628c040
+same_out=true

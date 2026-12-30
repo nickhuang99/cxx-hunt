@@ -1,0 +1,20 @@
+1	types/is within lifetime	is_within_lifetime	utility/initializer_list.html
+2	utility/functional/placeholders	_1, _2, _3, ...	utility/nontype.html
+3	utility/pair	pair	utility/tuple.html
+4	utility/pair/swap	pair::swap	utility/pair.html
+5	utility/pair/swap2	swap(std::pair)	utility/pair.html
+6	utility/pair/tuple size	tuple_size	utility/pair.html
+7	utility/piecewise construct	piecewise_construct_t	utility/pair.html
+8	utility/pair/swap	swap	utility/pair.html
+9	utility/bitset/all any none	bitset::allbitset::anybitset::none	utility/bitset.html
+10	utility/bitset/to ullong	bitset::to_ullong	utility/bitset.html
+11	utility/bitset/to ullong	to_ullong	utility/bitset.html
+12	utility/bitset	bitset	utility/hash.html
+13	utility/functional/function/swap2	std::swap(std::function)	utility/swap.html
+14	utility/pair/operator cmp	operator==operator!=operatoroperatoroperator>operator>=operator	utility/pair/swap2.html
+15	utility/pair	Helper classes	utility/pair/tuple_size.html
+16	utility/pair/operator=	pair::operator=	utility/pair/swap.html
+17	utility/functional/function/uses allocator	std::uses_allocator	utility/functional/function.html
+18	utility/functional/function ref	function_ref	utility/functional/mem_fn.html
+19	utility/variadic/va arg	va_arg	utility/variadic/va_copy.html
+20	utility/bitset/to ulong	bitset::to_ulong	utility/bitset/to_ullong.html

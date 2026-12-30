@@ -1,0 +1,7 @@
+# lib-095/08-numeric-random-discard-block-engine-max-discard-block-engine-max - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='max_stable=1 lo_le_hi=1 v_le_max=1\n' md5=105db6c9970d
+clang cc=0 run=0 stdout='max_stable=1 lo_le_hi=1 v_le_max=1\n' md5=105db6c9970d
+ftlc  cc=0 run=0 stdout='max_stable=1 lo_le_hi=1 v_le_max=1\n' md5=105db6c9970d
+same_out=true

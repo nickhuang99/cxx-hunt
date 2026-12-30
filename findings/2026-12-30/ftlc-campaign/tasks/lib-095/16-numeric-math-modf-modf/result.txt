@@ -1,0 +1,7 @@
+# lib-095/16-numeric-math-modf-modf - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ip=3.0 fp=0.25\n' md5=adc855d10e64
+clang cc=0 run=0 stdout='ip=3.0 fp=0.25\n' md5=adc855d10e64
+ftlc  cc=0 run=0 stdout='ip=3.0 fp=0.25\n' md5=adc855d10e64
+same_out=true

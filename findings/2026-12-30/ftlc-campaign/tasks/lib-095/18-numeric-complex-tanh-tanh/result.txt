@@ -1,0 +1,7 @@
+# lib-095/18-numeric-complex-tanh-tanh - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='re=0.485487 im=0.198055\n' md5=387b9a3d8f59
+clang cc=0 run=0 stdout='re=0.485487 im=0.198055\n' md5=387b9a3d8f59
+ftlc  cc=0 run=0 stdout='re=0.485487 im=0.198055\n' md5=387b9a3d8f59
+same_out=true

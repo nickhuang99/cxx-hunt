@@ -1,0 +1,7 @@
+# lib-095/13-numeric-math-tanh-tanh - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='tanh=0.462117 odd=-0.462117 pos=1\n' md5=56d4e554045a
+clang cc=0 run=0 stdout='tanh=0.462117 odd=-0.462117 pos=1\n' md5=56d4e554045a
+ftlc  cc=0 run=0 stdout='tanh=0.462117 odd=-0.462117 pos=1\n' md5=56d4e554045a
+same_out=true

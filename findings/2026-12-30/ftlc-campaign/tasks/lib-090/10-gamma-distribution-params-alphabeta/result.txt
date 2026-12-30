@@ -1,0 +1,7 @@
+# lib-090/10-gamma-distribution-params-alphabeta - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='alpha=2.000\nbeta=1.500\n' md5=35ddbe14eed7
+clang cc=0 run=0 stdout='alpha=2.000\nbeta=1.500\n' md5=35ddbe14eed7
+ftlc  cc=0 run=0 stdout='alpha=2.000\nbeta=1.500\n' md5=35ddbe14eed7
+same_out=true

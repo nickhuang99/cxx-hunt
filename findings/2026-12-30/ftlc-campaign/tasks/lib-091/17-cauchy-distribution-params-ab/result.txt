@@ -1,0 +1,7 @@
+# lib-091/17-cauchy-distribution-params-ab - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=0.500\nb=2.000\n' md5=2adb287c7923
+clang cc=0 run=0 stdout='a=0.500\nb=2.000\n' md5=2adb287c7923
+ftlc  cc=0 run=0 stdout='a=0.500\nb=2.000\n' md5=2adb287c7923
+same_out=true

@@ -1,0 +1,20 @@
+1	mersenne_twister_engine::max	N3337	0	0	0	true	支持	01-numeric-random-mersenne-twister-engine-max-mersenne-twister-engine-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9c83eb3bf90b
+2	shuffle_order_engine::max	N3337	0	0	0	true	支持	02-numeric-random-shuffle-order-engine-max-shuffle-order-engine-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 79b7445495a0
+3	independent_bits_engine::max	N3337	0	0	0	true	支持	03-numeric-random-independent-bits-engine-max-independent-bits-engine-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a3d1561c0988
+4	cauchy_distribution::max	N3337	0	0	0	true	支持	04-numeric-random-cauchy-distribution-max-cauchy-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a1998c306f87
+5	exponential_distribution::max	N3337	0	0	0	true	支持	05-numeric-random-exponential-distribution-max-exponential-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a1998c306f87
+6	fisher_f_distribution::max	N3337	0	0	0	true	支持	06-numeric-random-fisher-f-distribution-max-fisher-f-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0f28191bbce7
+7	student_t_distribution::max	N3337	0	0	0	true	支持	07-numeric-random-student-t-distribution-max-student-t-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a1998c306f87
+8	discard_block_engine::max	N3337	0	0	0	true	支持	08-numeric-random-discard-block-engine-max-discard-block-engine-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 105db6c9970d
+9	lognormal_distribution::max	N3337	0	0	0	true	支持	09-numeric-random-lognormal-distribution-max-lognormal-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0f28191bbce7
+10	gamma_distribution::max	N3337	0	0	0	true	支持	10-numeric-random-gamma-distribution-max-gamma-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0f28191bbce7
+11	poisson_distribution::max	N3337	0	0	0	true	支持	11-numeric-random-poisson-distribution-max-poisson-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 63da9cb0d61c
+12	bernoulli_distribution::max	N3337	0	0	0	true	支持	12-numeric-random-bernoulli-distribution-max-bernoulli-distribution-max; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2a3e71454717
+13	tanh	N3337	0	0	0	true	支持	13-numeric-math-tanh-tanh; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 56d4e554045a
+14	sqrt	N3337	0	0	0	true	支持	14-numeric-math-sqrt-sqrt; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d3da30a07576
+15	ldexp	N3337	0	0	0	true	支持	15-numeric-math-ldexp-ldexp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 28337494ea63
+16	modf	N3337	0	0	0	true	支持	16-numeric-math-modf-modf; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 adc855d10e64
+17	Compile time rational arithmetic	N3337	0	0	0	true	支持	17-numeric-ratio-compile-time-rational-arithmetic; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 da775f3fb5f4
+18	tanh	N3337	0	0	0	true	支持	18-numeric-complex-tanh-tanh; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 387b9a3d8f59
+19	tan	N3337	0	0	0	true	支持	19-numeric-complex-tan-tan; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48c663560a79
+20	conj	N3337	0	0	0	true	支持	20-numeric-complex-conj-conj; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 65bb19ee4b00

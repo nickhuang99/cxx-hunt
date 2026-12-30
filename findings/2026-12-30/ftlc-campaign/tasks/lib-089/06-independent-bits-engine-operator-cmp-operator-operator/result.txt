@@ -1,0 +1,7 @@
+# lib-089/06-independent-bits-engine-operator-cmp-operator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 ne=1 self=1\n' md5=a174a4268d7d
+clang cc=0 run=0 stdout='eq=1 ne=1 self=1\n' md5=a174a4268d7d
+ftlc  cc=0 run=0 stdout='eq=1 ne=1 self=1\n' md5=a174a4268d7d
+same_out=true

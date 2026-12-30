@@ -1,0 +1,7 @@
+# lib-090/15-chi-squared-distribution-operator-ltltgtgt-operatoroperator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='roundtrip_same=1\n' md5=b41af0759f13
+clang cc=0 run=0 stdout='roundtrip_same=1\n' md5=b41af0759f13
+ftlc  cc=0 run=0 stdout='roundtrip_same=1\n' md5=b41af0759f13
+same_out=true

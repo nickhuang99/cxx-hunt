@@ -1,0 +1,7 @@
+# lib-096/03-utility-pair-pair - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='first=1 second=a eq=1\n' md5=b1f2aa85133b
+clang cc=0 run=0 stdout='first=1 second=a eq=1\n' md5=b1f2aa85133b
+ftlc  cc=0 run=0 stdout='first=1 second=a eq=1\n' md5=b1f2aa85133b
+same_out=true

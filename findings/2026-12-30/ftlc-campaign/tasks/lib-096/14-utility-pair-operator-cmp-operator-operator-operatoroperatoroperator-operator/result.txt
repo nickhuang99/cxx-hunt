@@ -1,0 +1,7 @@
+# lib-096/14-utility-pair-operator-cmp-operator-operator-operatoroperatoroperator-operator - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-8wx5lzcm)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=1\n' md5=4eba7eb753df
+clang cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=1\n' md5=4eba7eb753df
+ftlc  cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=1\n' md5=4eba7eb753df
+same_out=true

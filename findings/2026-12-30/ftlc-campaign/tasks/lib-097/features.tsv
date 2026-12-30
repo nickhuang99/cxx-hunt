@@ -1,0 +1,20 @@
+1	utility/bitset/test	bitset::test	utility/bitset/all_any_none.html
+2	utility/bitset	Helper classes	utility/bitset/hash.html
+3	utility/program/exit	exit	utility/program/quick_exit.html
+4	utility/program/atexit	atexit	utility/program/at_quick_exit.html
+5	memory/allocator	allocator	memory/allocator_traits.html
+6	memory	Smart pointers	memory/unique_ptr.html
+7	memory	Miscellaneous	memory/pointer_traits.html
+8	memory/auto ptr	auto_ptr	memory/owner_less.html
+9	memory/owner equal	owner_equal	memory/enable_shared_from_this.html
+10	memory/allocation result	allocation_result	memory/allocator_arg_t.html
+11	types/integral constant	std::true_type	memory/allocator.html
+12	memory	Garbage collection support	memory/gc/declare_reachable.html
+13	memory/new/bad alloc	bad_alloc	memory/new/bad_array_new_length.html
+14	memory/new/operator delete	operator delete[]	memory/new/get_new_handler.html
+15	memory/new/operator delete	operator deleteoperator delete[]	memory/new/get_new_handler.html
+16	locale/time get/get	get	locale/time_get_byname.html
+17	locale/time get/get	do_get	locale/time_get_byname.html
+18	locale/isalnum	isalnum	locale/isblank.html
+19	types/numeric limits/max digits10	numeric_limits::max_digits10	types/numeric_limits.html
+20	types/numeric limits/lowest	numeric_limits::lowest	types/numeric_limits.html
