@@ -13,3 +13,11 @@
 - 20 rows: 19 支持 / 1 拒绝 (<debugging> header C++26 P2546R5 under -std=c++23, three-way agree) / 0 DIFF → no new issue.
 - HP spot-check 4 cases (04-header-source-location, 12-allocator-traits-allocate-at-least, 15-out-ptr-t, 20-allocator-allocate-at-least) on 0.5.5/0.5.6/gcc16.2/clang23.1.7: all identical md5.
 - worker commit 7d1e7b0d.
+
+## Update 20:21 — lib-021 (01a2c6a1-69b1 [8/12]), lib-068..071 (01a2c6a0-e95b [2/3]), lib-024 (01a2c6a1-6a1e [11/12])
+- lib-021: 20 rows 20 支持 0 DIFF → 0 issue. HP 6-case spot-check incl. 20-utility-format: DIFF was HP's own harness (ran clang binary without LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 → GLIBCXX_3.4.35 missing, rc=1); with lib path gcc/clang/ftlc 0.5.5/0.5.6 all `bd14dc4381b3`. worker commit e88cffde.
+- lib-068: 18 支持 + 2 DIFF (tuple get<T> / pair get<T> C++14 overload accepted under -std=c++11) → NEW issue **#1626** (godbolt 3vrePGYM1; ftlc 0.5.5/0.5.6 rc=0 `2.5`, gcc/clang rc=1).
+- lib-069: 20 支持 0 DIFF.
+- lib-070: 18 支持 + 2 DIFF (basic_istream::operator= protected member access via base glvalue) — worker filed #1616; HP re-verified 0.5.5/0.5.6 rc=0 ok=1, gcc/clang rc=1.
+- lib-071: 19 支持 + 1 DIFF (basic_iostream::operator= same family) — added to #1516 as comment 8220522057 with both godbolt links (c4h4hdeca, GE9rdxjYT).
+- lib-024: 19 支持 + 1 DIFF (common_reference_t<A,B> unrelated classes → placeholder type, same root as closed #731) → NEW issue **#1627** (godbolt YjasrWxr8; 0.5.5/0.5.6 rc=0 sizeof=1, gcc/clang rc=1). worker commit bd3451c1.
