@@ -1,0 +1,11 @@
+C99 preprocessor	N1653	4.3	Yes	19.0 (2015)* (partial)*19.26*
+static_assert  (FTM)*	N1720	4.3	2.9	16.0*
+Right angle brackets	N1757	4.3	Yes	14.0*
+Extended friend declarations	N1791	4.7	2.9	16.0* (partial)18.0*
+long long	N1811	Yes	Yes	14.0*
+auto	N1984	4.4	Yes	16.0*
+Delegating constructors  (FTM)*	N1986	4.7	3.0	18.0*
+extern template	N1987	3.3	Yes	12.0*
+constexpr  (FTM)*	N2235	4.6	3.1	19.0 (2015)*
+char16_t and char32_t  (FTM)*	N2249	4.4	2.9	19.0 (2015)*
+Compiler support for type traits. N2255*	N2255N2984N3142	4.3*4.8*5	3.0	14.0*(partial)*19.0 (2015)*

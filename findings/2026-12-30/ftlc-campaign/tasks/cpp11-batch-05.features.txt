@@ -1,0 +1,9 @@
+Defaulted move special member functions	N3053	4.6	3.0	19.0 (2015)*
+override and final	N2928N3206N3272	4.7	2.9	14.0* (partial)17.0*
+decltype  (FTM)*	N2343N3276	4.3 (N2343)4.8.1	2.9	16.0*
+Regular expressions library	N1429	4.9	2.8	?
+Type traits. N1836*	N1836N2240N2244N2255N2342N2984N3142	4.3*4.8*5	3.0	14.0*(partial)*19.0 (2015)*
+Member functions cbegin, cend, crbegin, and crend of containers	N1913LWG1192	4.3*4.5	Yes*	16.0*
+Garbage Collection and Reachability-Based Leak Detection (library support)	N2670	6(no-op)*	3.4(no-op)*	19.0 (2015)*(no-op)*
+Money, Time, and hexfloat I/O manipulators	N2071N2072	5	3.8	19.0 (2015)*
+Disallowing COW (copy-on-write) std::basic_string	N2668	5	Yes	Yes

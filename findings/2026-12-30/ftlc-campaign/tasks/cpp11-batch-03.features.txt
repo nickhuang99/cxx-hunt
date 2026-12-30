@@ -1,0 +1,10 @@
+Inline namespaces	N2535	4.4	2.9	19.0 (2015)*
+Inheriting constructors  (FTM)*	N2540	4.8	3.3	19.0 (2015)*
+Trailing function return types	N2541	4.4	2.9	16.0*
+Unrestricted unions	N2544	4.6	3.0	19.0 (2015)*
+Variadic templates  (FTM)*	N2242N2555	4.3 (N2242)4.4	2.9	18.0*
+Expression SFINAE	N2634	4.4	2.9	19.14*
+Local and unnamed types as template parameters	N2657	4.5	2.9	16.0*
+Thread-local storage	N2659	4.4 (partial)4.8	3.3*	16.0* (partial)19.0 (2015)*
+Dynamic initialization and destruction with concurrency (magic statics)  (FTM)*	N2660	4.3	2.9	19.0 (2015)*
+Garbage Collection and Reachability-Based Leak Detection	N2670			

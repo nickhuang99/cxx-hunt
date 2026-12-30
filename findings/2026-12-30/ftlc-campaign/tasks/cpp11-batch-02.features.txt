@@ -1,0 +1,11 @@
+Template aliases  (FTM)*	N2258	4.7	3.0	18.0*
+alignas	N2341	4.8	3.0	19.0 (2015)*
+alignof	N2341	4.5	2.9	19.0 (2015)*
+Defaulted and deleted functions	N2346	4.4	3.0	18.0*
+Strongly-typed enum	N2347	4.4	2.9	17.0*
+Atomic operations	N2427	4.4	3.1	17.0*
+nullptr	N2431	4.6	2.9	16.0*
+Explicit conversion operators	N2437	4.5	3.0	18.0*
+ref-qualifiers  (FTM)*	N2439	4.8.1	2.9	19.0 (2015)*
+Unicode string literals  (FTM)*	N2442	4.4	3.0	19.0 (2015)*
+Raw string literals  (FTM)*	N2442	4.5	Yes	18.0*

@@ -1,0 +1,10 @@
+Initializer lists  (FTM)*	N2672	4.4	3.1	18.0*
+Non-static data member initializers  (FTM)*	N2756	4.7	3.0	18.0*
+Attributes, [[noreturn]]  (FTM)*	N2761	4.8	3.3	19.0 (2015)*
+[[carries_dependency]]	N2556N2643		3.3*	
+Forward (opaque) enum declarations	N2764	4.6	3.1	17.0*
+User-defined literals  (FTM)*	N2765	4.7	3.1	19.0 (2015)*
+Rvalue references  (FTM)*	N2118N2844CWG1138	4.3 (N2118)4.5	2.9	16.0* (N2844)17.0*
+Lambda expressions  (FTM)*	N2550N2658N2927	4.5	3.1	16.0* (N2658)17.0*
+Range-for loop  (FTM)*	N2930N3271	4.6	3.0	17.0*
+noexcept	N3050	4.6	3.0	19.0 (2015)*

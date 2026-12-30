@@ -1,0 +1,47 @@
+feature	papers	gcc	clang	msvc
+C99 preprocessor	N1653	4.3	Yes	19.0 (2015)* (partial)*19.26*
+static_assert  (FTM)*	N1720	4.3	2.9	16.0*
+Right angle brackets	N1757	4.3	Yes	14.0*
+Extended friend declarations	N1791	4.7	2.9	16.0* (partial)18.0*
+long long	N1811	Yes	Yes	14.0*
+auto	N1984	4.4	Yes	16.0*
+Delegating constructors  (FTM)*	N1986	4.7	3.0	18.0*
+extern template	N1987	3.3	Yes	12.0*
+constexpr  (FTM)*	N2235	4.6	3.1	19.0 (2015)*
+char16_t and char32_t  (FTM)*	N2249	4.4	2.9	19.0 (2015)*
+Compiler support for type traits. N2255*	N2255N2984N3142	4.3*4.8*5	3.0	14.0*(partial)*19.0 (2015)*
+Template aliases  (FTM)*	N2258	4.7	3.0	18.0*
+alignas	N2341	4.8	3.0	19.0 (2015)*
+alignof	N2341	4.5	2.9	19.0 (2015)*
+Defaulted and deleted functions	N2346	4.4	3.0	18.0*
+Strongly-typed enum	N2347	4.4	2.9	17.0*
+Atomic operations	N2427	4.4	3.1	17.0*
+nullptr	N2431	4.6	2.9	16.0*
+Explicit conversion operators	N2437	4.5	3.0	18.0*
+ref-qualifiers  (FTM)*	N2439	4.8.1	2.9	19.0 (2015)*
+Unicode string literals  (FTM)*	N2442	4.4	3.0	19.0 (2015)*
+Raw string literals  (FTM)*	N2442	4.5	Yes	18.0*
+Inline namespaces	N2535	4.4	2.9	19.0 (2015)*
+Inheriting constructors  (FTM)*	N2540	4.8	3.3	19.0 (2015)*
+Trailing function return types	N2541	4.4	2.9	16.0*
+Unrestricted unions	N2544	4.6	3.0	19.0 (2015)*
+Variadic templates  (FTM)*	N2242N2555	4.3 (N2242)4.4	2.9	18.0*
+Expression SFINAE	N2634	4.4	2.9	19.14*
+Local and unnamed types as template parameters	N2657	4.5	2.9	16.0*
+Thread-local storage	N2659	4.4 (partial)4.8	3.3*	16.0* (partial)19.0 (2015)*
+Dynamic initialization and destruction with concurrency (magic statics)  (FTM)*	N2660	4.3	2.9	19.0 (2015)*
+Garbage Collection and Reachability-Based Leak Detection	N2670			
+Initializer lists  (FTM)*	N2672	4.4	3.1	18.0*
+Non-static data member initializers  (FTM)*	N2756	4.7	3.0	18.0*
+Attributes, [[noreturn]]  (FTM)*	N2761	4.8	3.3	19.0 (2015)*
+[[carries_dependency]]	N2556N2643		3.3*	
+Forward (opaque) enum declarations	N2764	4.6	3.1	17.0*
+User-defined literals  (FTM)*	N2765	4.7	3.1	19.0 (2015)*
+Rvalue references  (FTM)*	N2118N2844CWG1138	4.3 (N2118)4.5	2.9	16.0* (N2844)17.0*
+Lambda expressions  (FTM)*	N2550N2658N2927	4.5	3.1	16.0* (N2658)17.0*
+Range-for loop  (FTM)*	N2930N3271	4.6	3.0	17.0*
+noexcept	N3050	4.6	3.0	19.0 (2015)*
+Defaulted move special member functions	N3053	4.6	3.0	19.0 (2015)*
+override and final	N2928N3206N3272	4.7	2.9	14.0* (partial)17.0*
+decltype  (FTM)*	N2343N3276	4.3 (N2343)4.8.1	2.9	16.0*
+C++11 feature	Paper(s)	GCC	Clang	MSVC
