@@ -11,7 +11,7 @@
 11	ConstexprIterator (std::array / string_view / span iterators in constant evaluation)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 f4e20be3861c identical
 12	BasicFormatter (std::formatter user specialisation: parse + format)	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 66ed6db0db83 identical
 13	Formatter (two-argument format(arg, ctx) overload, const and non-const arg)	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 8a8512c6d2ab identical
-14	RangeAdaptorObject (calls on const/moved adaptor objects are equivalent; bound closure)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0e8eb9c96824 identical
+14	RangeAdaptorObject (calls on const/moved adaptor objects are equivalent; bound closure)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 1df81f318604 identical
 15	RangeAdaptorClosureObject (std::ranges::range_adaptor_closure CRTP + operator| chaining)	P2387R3	0	0	0	true	支持	3-way cc=0 run=0 md5 ddb5ec6aedca identical
 16	library feature-test macros in <version> (__cpp_lib_concepts / __cpp_lib_ranges / __cpp_lib_integer_comparison_functions)	N/A	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; KNOWN #701 (no new issue): __cpp_lib_concepts 202002 (gcc/clang 202207), __cpp_lib_ranges 201911 (gcc/clang 202302); __cpp_lib_integer_comparison_functions 202002 identical 3-way; dedup-search.txt
 17	std::is_constant_evaluated	P0595R2	0	0	0	true	支持	3-way cc=0 run=0 md5 fcd426e1202c identical
