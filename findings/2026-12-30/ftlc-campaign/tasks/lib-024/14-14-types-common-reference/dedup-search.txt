@@ -1,0 +1,12 @@
+# dedup search — 14-14-types-common-reference (types/common_reference)
+# Method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+#         + local cache findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 items)
+local cache "common_reference": 2 hits — #701 (FTM macros, unrelated) and #1258 (indirectly_unary_invocable, unrelated). 0 exact.
+local cache "common_type": 2 hits — #731 closed `std::common_type_t<void, int>` compiles to a placeholder type instead of a substitution failure; #1235 (is_literal_type missing, unrelated).
+GitHub API q="common_reference": total_count 0.
+GitHub API q="common_type_t placeholder": total_count 1 → #731 closed.
+GitHub API q="failed dependent type placeholder": total_count 1 → #731 closed.
+# 实测 #731 复现于当前 ftlc 0.5.5 (04df8fc49ed8): common_type_t<void,int> 仍编译通过并打印 0 0 0 0 / 0 0 / 1 1
+# （该 issue state=closed 2026-12-28，但当前树仍复现 → 未修复或回归）。
+# 结论: 同一个缺陷面（common_reference<A,B> 缺少 type 时，using common_reference_t<A,B> 未产生替换失败而给出占位类型）
+#       = #731 家族（common_type_t placeholder）的兄弟实例 → KNOWN-family #731（closed，仍复现）；不新开 issue。

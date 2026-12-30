@@ -1,0 +1,4 @@
+# 11-11-types-is-pointer-interconvertible-with-class — 判定 DIFF 只是三方数据形态，不是 ftlc 缺陷
+# gcc 16.2.0 cc=0 (1 0) / ftlc 0.5.5 cc=0 (1 0) 完全一致；
+# clang 23.1.7 cc=1：该 clang 未实现 __builtin_is_corresponding_member（probe_clang_builtin.cpp 实测 clang=0，gcc=1，ftlc=1），
+# libstdc++16 <type_traits> 按 __has_builtin 门控 → 属 clang+libstdc++16 组合限制，非 ftlc 差异。无 issue 可提。

@@ -1,0 +1,11 @@
+# 12-12-types-is-corresponding-member — std::is_corresponding_member (P0466R5)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+clang_cc=1 err="tasks/lib-024/12-12-types-is-corresponding-member/case.cpp:6:17: error: no member named 'is_corresponding_member' in namespace 'std'"
+ftlc_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+run_same=n/a
+# verdict: 支持 (raw three-way: gcc 0 / clang 1 / ftlc 0 ; clang+libstdc++16 combination limit, gcc==ftlc identical → override per lib-011 precedent)
+# note: [page types/is_corresponding_member] type trait is_corresponding_member：同偏移同型（&A::x,&B::p）为真，异偏移（&A::x,&B::q）为假；gcc==ftlc cc=0 run=0 输出一致(1 0)；clang 23.1.7 cc=1 因该 clang 无 __builtin_is_corresponding_member（__has_builtin=0 实测，见 probe_clang_builtin.cpp），libstdc++16 按 __has_builtin 门控 → clang 组合限制，非 ftlc 差异
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

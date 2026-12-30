@@ -1,0 +1,10 @@
+-- 11-11-types-is-pointer-interconvertible-with-class/probe_clang_builtin.cpp
+gcc compile_rc=0
+layout=0 corr=1 picwc=1
+gcc run_rc=0
+clang compile_rc=0
+layout=0 corr=0 picwc=0
+clang run_rc=0
+ftlc compile_rc=0
+layout=1 corr=1 picwc=1
+ftlc run_rc=0
