@@ -134,5 +134,5 @@ Searched rysana-os/ftlc issues for GCC 14 stage0 ICE / sema_library / internal c
 
 **官方 release.yml 的 fallback 路径（第 88 行）**：`runs-on: ubuntu-24.04` + `g++-14 -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0`。
 ubuntu-24.04 的 g++-14 是 **14.2**（noble/universe 包 14-20240412-0ubuntu1，即 GCC 14.2.0）。
-对上表：**14.2 对 min 形态报 error（不是 ICE）**；对 unity.cpp 这个形态我们本机没法直接跑 14.2（noble 包要求 GLIBC 2.36，本机 2.35/2.36? 实测 sager 2.35 跑不了），但按 14.2 行为 = 拒绝，**官方 fallback 在 ubuntu-24.04 的 g++-14 上不成立**（要么 error 拒绝，要么在 14.3/14.4 上 ICE）；官方 release 靠的是 seed 缓存（`if ! test -x seed/ftlc ...` 分支）才编得出来。
+对上表：**14.2 对 min 形态报 error（不是 ICE）**；对 unity.cpp 这个形态我们本机没法直接跑 14.2（noble 包要求 GLIBC 2.36，HP 与 sager 均为 GLIBC 2.35，实测跑不起来），但按 14.2 行为 = 拒绝，**官方 fallback 在 ubuntu-24.04 的 g++-14 上不成立**（要么 error 拒绝，要么在 14.3/14.4 上 ICE）；官方 release 靠的是 seed 缓存（`if ! test -x seed/ftlc ...` 分支）才编得出来。
 → docs/build.md 应写 **GCC 16+**；release.yml 的 fallback 也应改 g++-16 或注明。
