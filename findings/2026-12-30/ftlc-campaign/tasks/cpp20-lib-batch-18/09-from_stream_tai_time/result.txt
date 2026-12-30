@@ -1,0 +1,12 @@
+# 09-from_stream_tai_time — from_stream(tai_time) — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++) ; TZ=UTC
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=1
+   gcc run_rc=0 md5=6603006cd833153730be588aa07d8850 out=ok=1,0,2088331200|ms=0,2088331200250|bad=1|nochange=1,777|parse=0,2088331200||
+   clang run_rc=0 md5=6603006cd833153730be588aa07d8850 out=ok=1,0,2088331200|ms=0,2088331200250|bad=1|nochange=1,777|parse=0,2088331200||
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c61b-0ec9-7ace-9fb2-f169a1f18a14/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-18/09-from_stream_tai_time/case.cpp:8:83: error: no matching function for call to 'from_stream(std::basic_istringstr
+-- repro_min : gcc_cc=0 clang_cc=0 ftlc_cc=1
+   gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c61b-0ec9-7ace-9fb2-f169a1f18a14/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-18/09-from_stream_tai_time/repro_min.cpp:7:3: error: no matching function for call to 'from_stream(std::basic_istrin

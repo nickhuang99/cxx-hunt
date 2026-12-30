@@ -1,0 +1,12 @@
+# 01-zoned_time — zoned_time — `-std=c++20 -O0`
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++) ; TZ=UTC
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=4916edf97eaaf837d2ccb2df5080fcce out=def=1,0|gt=100000,100000,0,0,UTC,1|name=1|lt=500|as=700|al=800|cv=100000,100000|tr=111|eq=1,0,1970-01-02 03:46:40 UTC||
+   clang run_rc=0 md5=4916edf97eaaf837d2ccb2df5080fcce out=def=1,0|gt=100000,100000,0,0,UTC,1|name=1|lt=500|as=700|al=800|cv=100000,100000|tr=111|eq=1,0,1970-01-02 03:46:40 UTC||
+   ftlc run_rc=0 md5=4916edf97eaaf837d2ccb2df5080fcce out=def=1,0|gt=100000,100000,0,0,UTC,1|name=1|lt=500|as=700|al=800|cv=100000,100000|tr=111|eq=1,0,1970-01-02 03:46:40 UTC||
+-- probe_nonutc : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=0995a573dcad9d5602b4372e63d10d1a out=ny_throw=0||
+   clang run_rc=0 md5=0995a573dcad9d5602b4372e63d10d1a out=ny_throw=0||
+   ftlc run_rc=0 md5=3476bacdd5ea3919b30be2dd87279309 out=ny_throw=1||

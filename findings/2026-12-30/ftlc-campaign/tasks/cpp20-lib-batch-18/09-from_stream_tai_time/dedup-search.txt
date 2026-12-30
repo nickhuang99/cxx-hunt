@@ -1,0 +1,10 @@
+GitHub issue dedup search — cpp20-lib-batch-18 / from_stream(utc_time)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; full issue dump 992 issues (#480..#1471, via api.github.com/repos/rysana-os/ftlc/issues, local filter)
+Queries and results (repo-wide, title+body, case-insensitive):
+- "from_stream"                -> 0 hits
+- "utc_time"                   -> 1 hit: #746 (closed; std::format %Z prints UTC on tai_time/gps_time) — unrelated to parsing
+- "tai_time" / "gps_time"      -> same #746 only
+- "file_time"                  -> #817 (filesystem last_write_time EOVERFLOW, open), #746 — unrelated
+- "chrono::parse"              -> 10 hits (#751 #752 #753 #768 #775 #776 #778 #742 #1228 #701) — all parse-manipulator semantics defects, none about missing from_stream overloads for utc/tai/gps/file
+- "utc_clock"                  -> #1401 (clock_cast ambiguity, open) — unrelated
+Conclusion: no issue reports the missing from_stream overloads for utc_time/tai_time/gps_time/file_time -> NEW issue candidate (same root cause family for 08-11).

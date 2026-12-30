@@ -1,0 +1,8 @@
+GitHub issue dedup search — cpp20-lib-batch-18 / from_stream(weekday) with %F / %Y-%j
+Date: 2026-12-30 ; repo rysana-os/ftlc ; full issue dump 992 issues (#480..#1471, local filter over title+body)
+Queries and results:
+- "from_stream"    -> 0 hits
+- "weekday"        -> 5 hits: #1342 (C++26 std::hash for chrono classes), #778 (%U/%W week flags), #768 (names with trailing letters), #741 (std::get_time %j week), #730 (format of invalid names) — none about from_stream(weekday) deriving a weekday from %F/%j
+- "chrono::parse"  -> 10 hits (#751 #752 #753 #768 #775 #776 #778 #742 #1228 #701): #776 is the opposite direction (extra flags ACCEPTED where type cannot represent them); none covers rejecting a calendar date from which the weekday is derivable
+- "%F" + weekday, "parse utc" -> 0 relevant
+Conclusion: NEW issue candidate.
