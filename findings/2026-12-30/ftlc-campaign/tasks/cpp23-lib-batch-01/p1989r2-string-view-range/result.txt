@@ -1,0 +1,11 @@
+# p1989r2-string-view-range — Range constructor for std::basic_string_view (P1989R2)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=3b40e3d48268926a7dfb8d7a77da22d8 out='[  Hello World  ] 15\nA 3'
+clang_run_rc=0 md5=3b40e3d48268926a7dfb8d7a77da22d8 out='[  Hello World  ] 15\nA 3'
+ftlc_run_rc=0 md5=3b40e3d48268926a7dfb8d7a77da22d8 out='[  Hello World  ] 15\nA 3'
+run_same=true
+# verdict: 支持
+# note: string_view from iterators / string range md5 3b40e3d4 same all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

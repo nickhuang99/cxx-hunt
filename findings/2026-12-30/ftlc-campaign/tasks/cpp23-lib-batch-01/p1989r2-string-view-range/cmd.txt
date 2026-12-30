@@ -1,0 +1,14 @@
+# p1989r2-string-view-range — Range constructor for std::basic_string_view (P1989R2)
+# 三方实测（-std=c++23 -O0），case.cpp 见本目录；另见 neg_*.cpp / repro_min.cpp（若有）
+W=/home/nick/workspace/01a2c43f-a9d0-7f24-bbc9-8d02d860f30d/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-01/p1989r2-string-view-range
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
+export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $W/case.cpp -o $S/ftlc.out
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $W/case.cpp -o $S/gcc.out -lstdc++exp
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu $W/case.cpp -o $S/clang.out \
+  -L/mnt/sda1/gccdev/install/lib64 -L/mnt/sda1/gccdev/install/lib64/../lib/gcc/x86_64-pc-linux-gnu/16.2.0 -lstdc++ -lstdc++exp
+$S/ftlc.out; $S/gcc.out; $S/clang.out
+# 说明: clang 23.1.7 本机必须用 GCC 16.2.0 的 libstdc++ 头（/usr/include/c++/11 缺 <spanstream>/<stacktrace>/out_ptr 等，会假阴性）；
+# gcc 链接 <stacktrace> 需 -lstdc++exp。run3x.sh 是本批次脚本。

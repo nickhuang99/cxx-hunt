@@ -1,0 +1,11 @@
+# p2321r2-zip — zip: views::zip, views::zip_transform, views::adjacent, and views::adjacent_transform (FTM)* (P2321R2)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=19c9ef534ac06c6e5e461da41237bc9f out='1a 2b 3c \n2 3 4 \n12 23 \n12 23 \nzip_len=1'
+clang_run_rc=0 md5=19c9ef534ac06c6e5e461da41237bc9f out='1a 2b 3c \n2 3 4 \n12 23 \n12 23 \nzip_len=1'
+ftlc_run_rc=0 md5=19c9ef534ac06c6e5e461da41237bc9f out='1a 2b 3c \n2 3 4 \n12 23 \n12 23 \nzip_len=1'
+run_same=true
+# verdict: 支持
+# note: zip/zip_transform/adjacent<2>/adjacent_transform<2> md5 19c9ef53 same all 3; zip length = shortest (1); adjacent<2> on empty range = 0 (neg_different_length_adj.cpp)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

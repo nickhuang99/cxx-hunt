@@ -1,0 +1,11 @@
+# p2212r2-time-point-clock — Relaxing requirements for time_point<>::clock (P2212R2)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=999aa5967f285a8425810da01feb260c out='5\n1'
+clang_run_rc=0 md5=999aa5967f285a8425810da01feb260c out='5\n1'
+ftlc_run_rc=0 md5=999aa5967f285a8425810da01feb260c out='5\n1'
+run_same=true
+# verdict: 支持
+# note: time_point<MyClock, seconds> (duration != Clock::duration) accepted md5 999aa596 same all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

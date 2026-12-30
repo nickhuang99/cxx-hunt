@@ -1,0 +1,11 @@
+# p1048r1-is-scoped-enum — std::is_scoped_enum (FTM)* (P1048R1)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=3b8e45aff753b23cd58b4e578ca8cc21 out='0 1 1 0 0'
+clang_run_rc=0 md5=3b8e45aff753b23cd58b4e578ca8cc21 out='0 1 1 0 0'
+ftlc_run_rc=0 md5=3b8e45aff753b23cd58b4e578ca8cc21 out='0 1 1 0 0'
+run_same=true
+# verdict: 支持
+# note: is_scoped_enum_v: Plain=0 Scoped=1 Scoped2=1 int=0; neg_unscoped_with_base (enum Fixed:int)=0 all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

@@ -1,0 +1,11 @@
+# p1659r3-starts-ends-with — ranges::starts_with() and ranges::ends_with() (FTM)* (P1659R3)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=0b1b52700d3df0d869d2e57fba44b019 out='1 0 0 0\n1 1\n1'
+clang_run_rc=0 md5=0b1b52700d3df0d869d2e57fba44b019 out='1 0 0 0\n1 1\n1'
+ftlc_run_rc=0 md5=0b1b52700d3df0d869d2e57fba44b019 out='1 0 0 0\n1 1\n1'
+run_same=true
+# verdict: 支持
+# note: ranges::starts_with/ends_with on string_view + views::iota ranges, md5 0b1b5270 same all 3 (short-circuit + empty needle)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

@@ -1,0 +1,11 @@
+# p1518r2-allocator-ctad — Non-deduction context for allocators in container deduction guides (P1518R2)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=0b65cc58c4f9d4925aa74b613079be81 out='42 42\nabc'
+clang_run_rc=0 md5=0b65cc58c4f9d4925aa74b613079be81 out='42 42\nabc'
+ftlc_run_rc=0 md5=0b65cc58c4f9d4925aa74b613079be81 out='42 42\nabc'
+run_same=true
+# verdict: 支持
+# note: vector<T>/basic_string CTAD ignores allocator (deduces vector<int,MyAlloc<int>>): md5 0b65cc58 same all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

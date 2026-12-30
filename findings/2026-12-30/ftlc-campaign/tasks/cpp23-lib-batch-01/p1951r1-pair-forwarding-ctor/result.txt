@@ -1,0 +1,11 @@
+# p1951r1-pair-forwarding-ctor — Default template arguments for std::pair's forwarding constructor (P1951R1)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=0be95edee075599a55d8781991e90a67 out='abc 42 1 2.5 7 x\ns 1.5'
+clang_run_rc=0 md5=0be95edee075599a55d8781991e90a67 out='abc 42 1 2.5 7 x\ns 1.5'
+ftlc_run_rc=0 md5=0be95edee075599a55d8781991e90a67 out='abc 42 1 2.5 7 x\ns 1.5'
+run_same=true
+# verdict: 支持
+# note: pair<string,int> from ('abc',42) implicit conv + pair<long,double> + pair<const int,string> md5 0be95ede same all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

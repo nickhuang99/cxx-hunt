@@ -1,0 +1,11 @@
+# p1425r4-stack-queue-iter-ctor — Iterator pair constructors for std::stack and std::queue (FTM)* (P1425R4)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=bd06cca92d20ba184fc8826ced049f25 out='4 4 4\n1 4 8\n5 6 2'
+clang_run_rc=0 md5=bd06cca92d20ba184fc8826ced049f25 out='4 4 4\n1 4 8\n5 6 2'
+ftlc_run_rc=0 md5=bd06cca92d20ba184fc8826ced049f25 out='4 4 4\n1 4 8\n5 6 2'
+run_same=true
+# verdict: 支持
+# note: stack/queue iterator-pair ctors (vector, deque, list) md5 bd06cca9 same all 3
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

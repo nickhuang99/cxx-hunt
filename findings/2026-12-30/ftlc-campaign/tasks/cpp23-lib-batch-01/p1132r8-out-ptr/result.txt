@@ -1,0 +1,11 @@
+# p1132r8-out-ptr — std::out_ptr(), std::inout_ptr() (FTM)* (P1132R8)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=8dadddfbe177957134511adf08ac9861 out='42\n7\n42 1\n42'
+clang_run_rc=0 md5=8dadddfbe177957134511adf08ac9861 out='42\n7\n42 1\n42'
+ftlc_run_rc=0 md5=8dadddfbe177957134511adf08ac9861 out='42\n7\n42 1\n42'
+run_same=true
+# verdict: 支持
+# note: out_ptr(unique_ptr) / inout_ptr(unique_ptr) / out_ptr(shared_ptr, deleter) / out_ptr(int*) all work: output '42 7 42 1 42' md5 8dadddfb same all 3; note: shared_ptr without explicit deleter is rejected by libstdc++ per P1132R8
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-SPA2Cl (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)
