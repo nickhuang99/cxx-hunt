@@ -1,0 +1,8 @@
+# n2071-n2072-io-manipulators — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='put_time=2021-04-15 10:30:45\nget_time fail=0 y=2021 mo=4 d=15 h=10 mi=30 s=45\nhexfloat=0x1p-1\ndefaultfloat=0x1p-1 1.5\nput_money=12345 12346\n' md5=cada5165978f
+clang cc=0 run=0 stdout='put_time=2021-04-15 10:30:45\nget_time fail=0 y=2021 mo=4 d=15 h=10 mi=30 s=45\nhexfloat=0x1p-1\ndefaultfloat=0x1p-1 1.5\nput_money=12345 12346\n' md5=cada5165978f
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2071-n2072-io-manipulators/case.cpp:28:11: error: FTLC does not support the money facets (moneypunct, money_get, money_put, ge
+

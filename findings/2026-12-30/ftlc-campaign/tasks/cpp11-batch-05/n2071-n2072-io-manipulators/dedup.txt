@@ -1,0 +1,6 @@
+# dedup — GitHub search API repo:rysana-os/ftlc (anonymous, 2026-12-30)
+| money | 1 | #728 (closed completed, 2026-12-28) `std::moneypunct`, `put_money` and `get_money` are rejected at compile time |
+| moneypunct | 1 | #728 (closed) |
+| put_money | 1 | #728 (closed) |
+# 结论：money facets 的已知拒绝（#728，2026-12-28 提、同日 closed completed；0.4.28 -> 0.5.5 仍拒：本机 0.5.5 实测 cc=1 原文 'FTLC does not support the money facets (moneypunct, money_get, money_put, get_money, put_money)'）。不重复开 issue。
+# time (put_time/get_time) 与 hexfloat/defaultfloat 部分无 issue：本机实测 probe_time_hexfloat_only.cpp 三方 cc=0 run=0 输出一致（支持）。

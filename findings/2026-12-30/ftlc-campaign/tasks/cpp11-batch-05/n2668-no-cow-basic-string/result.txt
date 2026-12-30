@@ -1,0 +1,7 @@
+# n2668-no-cow-basic-string — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a=hello b=Hello\ndistinct=1\nnullterm=1 c=abc\n' md5=85f938542626
+clang cc=0 run=0 stdout='a=hello b=Hello\ndistinct=1\nnullterm=1 c=abc\n' md5=85f938542626
+ftlc  cc=0 run=0 stdout='a=hello b=Hello\ndistinct=1\nnullterm=1 c=abc\n' md5=85f938542626
+

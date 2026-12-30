@@ -1,0 +1,23 @@
+# n2928-override-final — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='b=1 d=2 e=3 f=4\n' md5=b93812dc82af
+clang cc=0 run=0 stdout='b=1 d=2 e=3 f=4\n' md5=b93812dc82af
+ftlc  cc=0 run=0 stdout='b=1 d=2 e=3 f=4\n' md5=b93812dc82af
+
+## neg_bad_override.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_bad_override.cpp:2:20: error: 'int D::f()' marked 'override', but does not override
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_bad_override.cpp:2:24: error: non-virtual member function marked 'override' hides virtual member funct
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_bad_override.cpp:2:24: error: 'f' marked 'override' but does not override any member function of a bas
+
+## neg_derive_final.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_derive_final.cpp:2:8: error: cannot derive from 'final' base 'E' in derived type 'H'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_derive_final.cpp:2:12: error: base 'E' is marked 'final'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2928-override-final/neg_derive_final.cpp:2:12: error: cannot derive from 'final' base 'E' in derived type 'H'
+

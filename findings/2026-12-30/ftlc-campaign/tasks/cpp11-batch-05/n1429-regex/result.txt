@@ -1,0 +1,7 @@
+# n1429-regex — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='match=abc123 sub1=123 pos=0\nno-full\nrep=abc[123] def[456]\ncount=2\nregex_error code=5\nicase=1\n' md5=b626e58845ce
+clang cc=0 run=0 stdout='match=abc123 sub1=123 pos=0\nno-full\nrep=abc[123] def[456]\ncount=2\nregex_error code=5\nicase=1\n' md5=b626e58845ce
+ftlc  cc=0 run=0 stdout='match=abc123 sub1=123 pos=0\nno-full\nrep=abc[123] def[456]\ncount=2\nregex_error code=5\nicase=1\n' md5=b626e58845ce
+

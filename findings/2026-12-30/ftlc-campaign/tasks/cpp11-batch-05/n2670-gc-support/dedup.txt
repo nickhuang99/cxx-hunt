@@ -1,0 +1,6 @@
+# dedup — GitHub search API repo:rysana-os/ftlc (anonymous, 2026-12-30)
+| declare_reachable | 0 | — |
+| pointer_safety | 0 | — |
+| get_pointer_safety | 0 | — |
+| garbage collection | 0 | — |
+| N2670 | 0 | — |

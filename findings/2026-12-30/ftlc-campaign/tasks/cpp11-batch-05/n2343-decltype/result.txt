@@ -1,0 +1,7 @@
+# n2343-decltype — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='7 7\n' md5=2988f1a72d9a
+clang cc=0 run=0 stdout='7 7\n' md5=2988f1a72d9a
+ftlc  cc=0 run=0 stdout='7 7\n' md5=2988f1a72d9a
+

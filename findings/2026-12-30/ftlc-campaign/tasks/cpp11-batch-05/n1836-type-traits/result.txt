@@ -1,0 +1,7 @@
+# n1836-type-traits — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='1 2 1\n' md5=99bfba5b6880
+clang cc=0 run=0 stdout='1 2 1\n' md5=99bfba5b6880
+ftlc  cc=0 run=0 stdout='1 2 1\n' md5=99bfba5b6880
+

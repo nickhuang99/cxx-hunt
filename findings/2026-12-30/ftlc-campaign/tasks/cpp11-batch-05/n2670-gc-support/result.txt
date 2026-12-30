@@ -1,0 +1,8 @@
+# n2670-gc-support — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-b05-pr6aagal)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ptr_safety=0 ok=1 val=7\n' md5=2c6005a3e817
+clang cc=0 run=0 stdout='ptr_safety=0 ok=1 val=7\n' md5=2c6005a3e817
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c440-6e1d-7d24-a482-925238a6f1b1/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-05/n2670-gc-support/case.cpp:9:5: error: use of undeclared identifier 'declare_reachable'
+
