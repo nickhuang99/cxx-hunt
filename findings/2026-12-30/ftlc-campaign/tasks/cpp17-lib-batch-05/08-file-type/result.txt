@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='distinct=1 1 1 1\nknown=1 1\nreg=1 dir=1 sym=1 nf=1\nis_socket_false=1\n' md5=e63405c3168c
+clang cc=0 run=0 stdout='distinct=1 1 1 1\nknown=1 1\nreg=1 dir=1 sym=1 nf=1\nis_socket_false=1\n' md5=e63405c3168c
+ftlc  cc=0 run=0 stdout='distinct=1 1 1 1\nknown=1 1\nreg=1 dir=1 sym=1 nf=1\nis_socket_false=1\n' md5=e63405c3168c
+
+## probe_sizeof.cpp
+gcc   cc=0 run=0 stdout='sizeof_file_type=1\nsizeof_perms=4 sizeof_copy_options=2 sizeof_perm_options=4 sizeof_directory_options=1\n' md5=bc13ef8c5976
+clang cc=0 run=0 stdout='sizeof_file_type=1\nsizeof_perms=4 sizeof_copy_options=2 sizeof_perm_options=4 sizeof_directory_options=1\n' md5=bc13ef8c5976
+ftlc  cc=0 run=0 stdout='sizeof_file_type=4\nsizeof_perms=4 sizeof_copy_options=2 sizeof_perm_options=4 sizeof_directory_options=1\n' md5=ba53bf606c6d

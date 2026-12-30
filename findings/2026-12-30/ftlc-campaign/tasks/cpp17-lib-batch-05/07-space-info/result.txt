@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='field=100 20 10\nec=0 cap_pos=1 free_le_cap=1 avail_le_free=1\ncopy=1\nbad ec=1 cap=18446744073709551615 avail=18446744073709551615\nthrew=1\n' md5=acb148a53989
+clang cc=0 run=0 stdout='field=100 20 10\nec=0 cap_pos=1 free_le_cap=1 avail_le_free=1\ncopy=1\nbad ec=1 cap=18446744073709551615 avail=18446744073709551615\nthrew=1\n' md5=acb148a53989
+ftlc  cc=0 run=0 stdout='field=100 20 10\nec=0 cap_pos=1 free_le_cap=1 avail_le_free=1\ncopy=1\nbad ec=1 cap=18446744073709551615 avail=18446744073709551615\nthrew=1\n' md5=acb148a53989

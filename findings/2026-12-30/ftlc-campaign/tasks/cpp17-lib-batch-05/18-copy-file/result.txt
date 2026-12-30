@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='copy=1 ec=0 size=10\nthrew=1\nskip=0 ec=0\now=1 ec=0 size=10\nupd_newer=0 ec=0\nupd_older=0 ec=0\nmissing=0 ec=1\ndir=0 ec=1\n' md5=b277be0d75c7
+clang cc=0 run=0 stdout='copy=1 ec=0 size=10\nthrew=1\nskip=0 ec=0\now=1 ec=0 size=10\nupd_newer=0 ec=0\nupd_older=0 ec=0\nmissing=0 ec=1\ndir=0 ec=1\n' md5=b277be0d75c7
+ftlc  cc=0 run=0 stdout='copy=1 ec=0 size=10\nthrew=1\nskip=0 ec=0\now=1 ec=0 size=10\nupd_newer=0 ec=0\nupd_older=0 ec=0\nmissing=0 ec=1\ndir=0 ec=1\n' md5=b277be0d75c7

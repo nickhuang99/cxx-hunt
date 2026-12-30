@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a.txt\nb.txt\nc.log\nsub\ncnt=4\nempty_dir at_end=1 ec=0\nbad ec=1 at_end=1\ncopy_equal=1\nhas_sub=1\n' md5=0b59b39aa6ac
+clang cc=0 run=0 stdout='a.txt\nb.txt\nc.log\nsub\ncnt=4\nempty_dir at_end=1 ec=0\nbad ec=1 at_end=1\ncopy_equal=1\nhas_sub=1\n' md5=0b59b39aa6ac
+ftlc  cc=0 run=0 stdout='a.txt\nb.txt\nc.log\nsub\ncnt=4\nempty_dir at_end=1 ec=0\nbad ec=1 at_end=1\ncopy_equal=1\nhas_sub=1\n' md5=0b59b39aa6ac

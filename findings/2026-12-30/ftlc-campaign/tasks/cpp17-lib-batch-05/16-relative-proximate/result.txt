@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rel=b ec=0\nsame=. ec=0\nup=.. ec=0\nabs_base=y/z ec=0\nprox=../../tmp/q/r ec=0\nprox2=b ec=0\nrel_real=b/c ec=0\ndotbase=a ec=0\n' md5=4d4f20c0eb30
+clang cc=0 run=0 stdout='rel=b ec=0\nsame=. ec=0\nup=.. ec=0\nabs_base=y/z ec=0\nprox=../../tmp/q/r ec=0\nprox2=b ec=0\nrel_real=b/c ec=0\ndotbase=a ec=0\n' md5=4d4f20c0eb30
+ftlc  cc=0 run=0 stdout='rel=b ec=0\nsame=. ec=0\nup=.. ec=0\nabs_base=y/z ec=0\nprox=../../tmp/q/r ec=0\nprox2=b ec=0\nrel_real=b/c ec=0\ndotbase=a ec=0\n' md5=4d4f20c0eb30

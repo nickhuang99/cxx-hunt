@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='replace mode=3 ec=0\nadd mode=7 ec=0\nremove mode=5 ec=0\nopt_union=1\nfollowed=1 ec=0\nnofollow_target_unchanged=1 ec=95\npo=1\n' md5=883d7a4fc4ae
+clang cc=0 run=0 stdout='replace mode=3 ec=0\nadd mode=7 ec=0\nremove mode=5 ec=0\nopt_union=1\nfollowed=1 ec=0\nnofollow_target_unchanged=1 ec=95\npo=1\n' md5=883d7a4fc4ae
+ftlc  cc=0 run=0 stdout='replace mode=3 ec=0\nadd mode=7 ec=0\nremove mode=5 ec=0\nopt_union=1\nfollowed=1 ec=0\nnofollow_target_unchanged=1 ec=95\npo=1\n' md5=883d7a4fc4ae

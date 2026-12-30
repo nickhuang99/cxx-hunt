@@ -1,0 +1,14 @@
+# three-way compile+run commands (all with -std=c++17 -O0)
+# sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $FTLC_SANDBOX/home $FTLC_SANDBOX/tmp
+# ftlc 0.5.5:   FTLC_NOCACHE=1 HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -O0 <src> -o <out>
+# gcc 16.2.0:   LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 <src> -o <out>
+# clang 23.1.7: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 <src> -o <out> -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm
+# run: in a FRESH cwd per compiler (the case creates its own relative tree), LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?
+# wrapper: python3 ../run_batch.py 08-file-type
+
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -O0 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/case.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/case/ftlc/out  # cc=0 run=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/case.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/case/gcc/out  # cc=0 run=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/case.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/case/clang/out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm  # cc=0 run=0
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++17 -O0 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/probe_sizeof.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/probe_sizeof/ftlc/out  # cc=0 run=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/probe_sizeof.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/probe_sizeof/gcc/out  # cc=0 run=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++17 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 /home/nick/workspace/01a2c583-ef8f-7ee9-bcff-2078b15d4c21/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-05/08-file-type/probe_sizeof.cpp -o /tmp/ftlc-worker-3i0iw6m5/08-file-type/probe_sizeof/clang/out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm  # cc=0 run=0

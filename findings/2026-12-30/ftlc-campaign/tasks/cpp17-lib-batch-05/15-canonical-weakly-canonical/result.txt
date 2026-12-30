@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='canon ec=0 abs=1 tail=f.txt\ncanon_resolved=1\ncanon_missing_ec=1 empty=1\ncanon_empty_ec=1 empty=1\nweak ec=0 abs=1 tail=q.txt\nweak_prefix=1\nweak_exist=1 ec=0\nweak_empty=1 ec=0\n' md5=a5ca2aab09d0
+clang cc=0 run=0 stdout='canon ec=0 abs=1 tail=f.txt\ncanon_resolved=1\ncanon_missing_ec=1 empty=1\ncanon_empty_ec=1 empty=1\nweak ec=0 abs=1 tail=q.txt\nweak_prefix=1\nweak_exist=1 ec=0\nweak_empty=1 ec=0\n' md5=a5ca2aab09d0
+ftlc  cc=0 run=0 stdout='canon ec=0 abs=1 tail=f.txt\ncanon_resolved=1\ncanon_missing_ec=1 empty=1\ncanon_empty_ec=1 empty=1\nweak ec=0 abs=1 tail=q.txt\nweak_prefix=1\nweak_exist=1 ec=0\nweak_empty=1 ec=0\n' md5=a5ca2aab09d0

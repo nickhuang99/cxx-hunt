@@ -1,0 +1,11 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='period=1/1000000000\nrep_is_int=1 dur=0\nminmax=1\nec=0\narith=1 cmp=1\nset=1 ec=0\nroundtrip=1\nbad_ec=1 same_zero=0\nset_bad=1\n' md5=98e77667d859
+clang cc=0 run=0 stdout='period=1/1000000000\nrep_is_int=1 dur=0\nminmax=1\nec=0\narith=1 cmp=1\nset=1 ec=0\nroundtrip=1\nbad_ec=1 same_zero=0\nset_bad=1\n' md5=98e77667d859
+ftlc  cc=0 run=0 stdout='period=1/1000000000\nrep_is_int=1 dur=0\nminmax=1\nec=0\narith=1 cmp=1\nset=1 ec=0\nroundtrip=1\nbad_ec=1 same_zero=0\nset_bad=1\n' md5=98e77667d859
+
+## probe_is_clock.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-file-time-type/probe_is_clock.cpp:4:28: error: 'is_clock' is not a member of 'std::chrono'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-file-time-type/probe_is_clock.cpp:4:28: error: no member named 'is_clock' in namespace 'std::chrono'
+ftlc  cc=0 run=0 stdout='' md5=-

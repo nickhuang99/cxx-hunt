@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='default=0,65535\ntype=1 perm=1\nset=1 1\nstatus=1 ec=0 sym=1\ndir=1\nmissing type_nf=1 ec=2\nsym=1 target=1\nexists=1 isreg=1 isdir=0 isother=0 known=1\nisother_dir=0\n' md5=a9713d760c26
+clang cc=0 run=0 stdout='default=0,65535\ntype=1 perm=1\nset=1 1\nstatus=1 ec=0 sym=1\ndir=1\nmissing type_nf=1 ec=2\nsym=1 target=1\nexists=1 isreg=1 isdir=0 isother=0 known=1\nisother_dir=0\n' md5=a9713d760c26
+ftlc  cc=0 run=0 stdout='default=0,65535\ntype=1 perm=1\nset=1 1\nstatus=1 ec=0 sym=1\ndir=1\nmissing type_nf=1 ec=2\nsym=1 target=1\nexists=1 isreg=1 isdir=0 isother=0 known=1\nisother_dir=0\n' md5=a9713d760c26

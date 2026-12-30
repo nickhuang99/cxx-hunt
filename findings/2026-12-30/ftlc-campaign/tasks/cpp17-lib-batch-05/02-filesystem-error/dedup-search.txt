@@ -1,0 +1,8 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (API search/issues, 2026-12-30, ~10 queries/min pacing)
+filesystem_error                        total=0
+filesystem_error+noexcept               total=0
+nothrow+filesystem_error                total=0
+filesystem_error+copy                   total=0
+is_nothrow_copy_constructible           total=0
+noexcept+filesystem                     total=0
+# result: no duplicate -> new candidate (issue-draft.md)

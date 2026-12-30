@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a/b/deep.txt@2F\na/b@1D\na/mid.txt@1F\na@0D\ntop.txt@0F\nat_a depth=0 pending=0\nvisited=2\npop=1->0\nbad ec=1\n' md5=64509a744419
+clang cc=0 run=0 stdout='a/b/deep.txt@2F\na/b@1D\na/mid.txt@1F\na@0D\ntop.txt@0F\nat_a depth=0 pending=0\nvisited=2\npop=1->0\nbad ec=1\n' md5=64509a744419
+ftlc  cc=0 run=0 stdout='a/b/deep.txt@2F\na/b@1D\na/mid.txt@1F\na@0D\ntop.txt@0F\nat_a depth=0 pending=0\nvisited=2\npop=1->0\nbad ec=1\n' md5=64509a744419

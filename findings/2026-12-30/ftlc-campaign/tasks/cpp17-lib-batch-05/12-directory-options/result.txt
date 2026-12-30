@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='dot=linkdir,out,real,\nfollow_bigger=1\nbm=1 1\nctor_opt=1\n' md5=8889eaecbf54
+clang cc=0 run=0 stdout='dot=linkdir,out,real,\nfollow_bigger=1\nbm=1 1\nctor_opt=1\n' md5=8889eaecbf54
+ftlc  cc=0 run=0 stdout='dot=linkdir,out,real,\nfollow_bigger=1\nbm=1 1\nctor_opt=1\n' md5=8889eaecbf54

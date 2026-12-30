@@ -1,0 +1,10 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='c1 code=1 p1empty=1 p2empty=1 what=1\nc2 p1=only p2empty=1 code=1\nc3 p1=p1 p2=p2 code=1\nc4 equal_what=1 p1=p1\nsyserr=1\ncaught=1\nfile_size_throws=1 code_nonzero=1 p1=no_such_file_xyz_12345 p2empty=1\ncopy_throws=1 code_nonzero=1 p1=no_such_a_xyz_12345 p2=no_such_b_xyz_12345\nec_overload=1 sz=18446744073709551615\nfe5=1\n' md5=839da37e35bc
+clang cc=0 run=0 stdout='c1 code=1 p1empty=1 p2empty=1 what=1\nc2 p1=only p2empty=1 code=1\nc3 p1=p1 p2=p2 code=1\nc4 equal_what=1 p1=p1\nsyserr=1\ncaught=1\nfile_size_throws=1 code_nonzero=1 p1=no_such_file_xyz_12345 p2empty=1\ncopy_throws=1 code_nonzero=1 p1=no_such_a_xyz_12345 p2=no_such_b_xyz_12345\nec_overload=1 sz=18446744073709551615\nfe5=1\n' md5=839da37e35bc
+ftlc  cc=0 run=0 stdout='c1 code=1 p1empty=1 p2empty=1 what=1\nc2 p1=only p2empty=1 code=1\nc3 p1=p1 p2=p2 code=1\nc4 equal_what=1 p1=p1\nsyserr=1\ncaught=1\nfile_size_throws=1 code_nonzero=1 p1=no_such_file_xyz_12345 p2empty=1\ncopy_throws=1 code_nonzero=1 p1=no_such_a_xyz_12345 p2=no_such_b_xyz_12345\nec_overload=1 sz=18446744073709551615\nfe5=1\n' md5=839da37e35bc
+
+## probe_noexcept.cpp
+gcc   cc=0 run=0 stdout='nothrow_copy=1\n' md5=281c66c12b43
+clang cc=0 run=0 stdout='nothrow_copy=1\n' md5=281c66c12b43
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-filesystem-error/probe_noexcept.cpp:7:15: error: static assertion failed: filesystem_error copy ctor must be noexcept per [fs.class.filesystem.error]

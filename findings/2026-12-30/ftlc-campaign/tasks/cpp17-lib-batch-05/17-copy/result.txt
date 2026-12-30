@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rec ec=0 list=f.txt,sub/,sub/g.txt,\ncontent=5\nflat ec=0 f=1 sub=0\nexists_ec=1\nskip_ec=0\now_ec=0\nsym=1 ec=0\nself_ec=1\n' md5=80ef41efa310
+clang cc=0 run=0 stdout='rec ec=0 list=f.txt,sub/,sub/g.txt,\ncontent=5\nflat ec=0 f=1 sub=0\nexists_ec=1\nskip_ec=0\now_ec=0\nsym=1 ec=0\nself_ec=1\n' md5=80ef41efa310
+ftlc  cc=0 run=0 stdout='rec ec=0 list=f.txt,sub/,sub/g.txt,\ncontent=5\nflat ec=0 f=1 sub=0\nexists_ec=1\nskip_ec=0\now_ec=0\nsym=1 ec=0\nself_ec=1\n' md5=80ef41efa310

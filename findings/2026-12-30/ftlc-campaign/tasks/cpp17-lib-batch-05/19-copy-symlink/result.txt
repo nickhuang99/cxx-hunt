@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='create_ec=0 is_sym=1\ncopy_ec=0 is_sym=1 target=f.txt\nreadable=1\ndirsym_ec=0 is_sym=1 is_dir=1\nnonsym_ec=1 created=0\nexists_ec=1\nmissing_ec=1\nthrew=1\n' md5=6c4d0e5c1ae9
+clang cc=0 run=0 stdout='create_ec=0 is_sym=1\ncopy_ec=0 is_sym=1 target=f.txt\nreadable=1\ndirsym_ec=0 is_sym=1 is_dir=1\nnonsym_ec=1 created=0\nexists_ec=1\nmissing_ec=1\nthrew=1\n' md5=6c4d0e5c1ae9
+ftlc  cc=0 run=0 stdout='create_ec=0 is_sym=1\ncopy_ec=0 is_sym=1 target=f.txt\nreadable=1\ndirsym_ec=0 is_sym=1 is_dir=1\nnonsym_ec=1 created=0\nexists_ec=1\nmissing_ec=1\nthrew=1\n' md5=6c4d0e5c1ae9

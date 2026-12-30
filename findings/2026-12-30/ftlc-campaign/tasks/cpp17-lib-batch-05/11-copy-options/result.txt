@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=1 ec=0\nexists_ec=1 17\nskip=0-0-3\now=1-0-11\nupd=0-0\nbm=1-1-1\nnone=1\ndirs_only=0-1-0\n' md5=7d4b875e1c16
+clang cc=0 run=0 stdout='a=1 ec=0\nexists_ec=1 17\nskip=0-0-3\now=1-0-11\nupd=0-0\nbm=1-1-1\nnone=1\ndirs_only=0-1-0\n' md5=7d4b875e1c16
+ftlc  cc=0 run=0 stdout='a=1 ec=0\nexists_ec=1 17\nskip=0-0-3\now=1-0-11\nupd=0-0\nbm=1-1-1\nnone=1\ndirs_only=0-1-0\n' md5=7d4b875e1c16

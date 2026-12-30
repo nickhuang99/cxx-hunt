@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='cwd_abs=1 ec=0\nec=0 abs=1 prefix_cwd=1 tail=file.txt\nkeep=/tmp/x/y ec=0\nkeeps_dotdot=1\nnormalized=<cwd>/b\nempty_eq_cwd=0\nroot=/ ec=0\nrootdotdot=/..\n' md5=5de0ab765651
+clang cc=0 run=0 stdout='cwd_abs=1 ec=0\nec=0 abs=1 prefix_cwd=1 tail=file.txt\nkeep=/tmp/x/y ec=0\nkeeps_dotdot=1\nnormalized=<cwd>/b\nempty_eq_cwd=0\nroot=/ ec=0\nrootdotdot=/..\n' md5=5de0ab765651
+ftlc  cc=0 run=0 stdout='cwd_abs=1 ec=0\nec=0 abs=1 prefix_cwd=1 tail=file.txt\nkeep=/tmp/x/y ec=0\nkeeps_dotdot=1\nnormalized=<cwd>/b\nempty_eq_cwd=0\nroot=/ ec=0\nrootdotdot=/..\n' md5=5de0ab765651

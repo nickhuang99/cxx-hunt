@@ -1,0 +1,6 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (API search/issues, 2026-12-30, ~10 queries/min pacing)
+is_clock                                total=0
+chrono+is_clock                         total=0
+std::chrono+is_clock  (encoded)         total=0
+# related (not duplicates): #1330 (C++14 CTAD leak), #1329 (constexpr complex op+ leak), #1233 (pair<-tuple leak) — same "stdlib newer-than-mode leak" family, different symbols
+# result: no duplicate -> new candidate (issue-draft.md)
