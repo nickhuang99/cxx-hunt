@@ -1,0 +1,20 @@
+01-slide-view-sentinel	slide_view::sentinel	P2443R1	0	0	0	false	DIFF	non-common forward base (FwdRange): slide_view common_range ftlc=1 vs gcc=clang=0 (same class as #833/#1367 family; slide_view not listed there) -> draft
+02-reverse-view-views-reverse	reverse_view / views::reverse	P0896R4	0	0	0	true	支持	CTAD, size, operator[], borrowed_range, double reverse all 3-way identical
+03-stride-view-stride	stride_view::stride	P1899R3	0	0	0	true	支持	stride() member, size, random access, stride>len, base() identical
+04-stride-view-iterator	stride_view::iterator	P1899R3	0	0	0	true	支持	base, ++/--, +=, +, -, cmp, [], iter_move, iter_swap 3-way identical
+05-values-view-views-values	values_view / views::values	P0896R4	0	0	0	true	DIFF	case agrees; probe_values_view_nonview: std::ranges::values_view<std::map<int,int>> accepted by ftlc (cc=0) but rejected by gcc/clang (view<V> constraint) -> draft
+06-enumerate-view-iterator	enumerate_view::iterator	P2164R9	0	0	1	false	DIFF	ftlc cc=1: no member function named 'base' in __enumerate_it (cppreference enumerate_view/iterator/base, C++23); gcc=clang run identical
+07-enumerate-view-sentinel	enumerate_view::sentinel	P2164R9	0	0	0	false	DIFF	known #1367, no new issue: enumerate_view common_range ftlc=1 vs gcc=clang=0 on non-sized forward base; sentinel op==/op- values agree
+08-owning-view	owning_view	P0896R4	0	0	0	true	支持	views::all on rvalue vector/string/move-only non-view range; base/size/borrowed_range identical
+09-adjacent-view-iterator-cmp	adjacent_view::iterator cmp	P2321R2	0	0	0	true	支持	==,<,>,<=,>=,<=> on random access base identical
+10-adjacent-view-iterator-arith2	adjacent_view::iterator arith	P2321R2	0	0	0	true	支持	it+n, n+it, it-n, it-it, sentinel-it identical
+11-adjacent-view-iterator-iter-move	adjacent_view::iterator iter_move	P2321R2	0	0	0	true	支持	tuple<T&&,...,T&&> result and payload moved; rvalue reference tuple identical
+12-adjacent-view-iterator-iter-swap	adjacent_view::iterator iter_swap	P2321R2	0	0	0	true	支持	swaps underlying elements via tuple of refs; swappable trait identical
+13-adjacent-view-sentinel-cmp	adjacent_view::sentinel cmp	P2321R2	0	0	0	false	DIFF	non-common base NCRange: adjacent_view common_range ftlc=1 vs gcc=clang=0 (sentinel not distinct; #833/#1367 family) -> draft
+14-adjacent-view-sentinel-operator-minus	adjacent_view::sentinel operator-	P2321R2	0	0	0	false	DIFF	same common_range modeling divergence (ftlc common=1 vs 0); sentinel/iterator operator- values identical -> draft
+15-adjacent-view-iterator-operator-at	adjacent_view::iterator operator[]	P2321R2	0	0	0	true	支持	it[i] tuple<int&,int&,int&> for adjacent<3> identical
+16-adjacent-transform-view-iterator-cmp	adjacent_transform_view::iterator cmp	P2321R2	0	0	0	true	支持	==,<,>,<=,>=,<=> on random access base identical
+17-adjacent-transform-view-iterator-arith2	adjacent_transform_view::iterator arith	P2321R2	0	0	0	true	支持	it+n, n+it, it-n, it-it, sentinel-it identical
+18-adjacent-transform-view-sentinel-cmp	adjacent_transform_view::sentinel cmp	P2321R2	0	0	0	false	DIFF	non-common base: adjacent_transform_view common_range ftlc=1 vs gcc=clang=0 (#833/#1367 family) -> draft
+19-adjacent-transform-view-sentinel-operator-minus	adjacent_transform_view::sentinel operator-	P2321R2	0	0	0	false	DIFF	same common_range modeling divergence; sentinel op- values identical -> draft
+20-adjacent-transform-view-iterator-deref	adjacent_transform_view::iterator operator*	P2321R2	0	0	0	true	支持	N=2/N=3 projections, operator[], prvalue result, const-ref projection identical

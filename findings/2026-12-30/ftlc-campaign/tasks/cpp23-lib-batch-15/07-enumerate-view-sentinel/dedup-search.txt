@@ -1,0 +1,5 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30
+q1: repo:rysana-os/ftlc enumerate_view -> total 1: #1367 open "C++23: enumerate_view falsely models common_range for a non-sized forward base (same class as #833)"
+q2: repo:rysana-os/ftlc enumerate_view+common_range -> total 1: #1367 (same)
+q3: repo:rysana-os/ftlc common_range -> #1367, #1368 (chunk_view), #833, #1256, #1127
+=> EXACT duplicate of open #1367 -> known #1367, no new issue.

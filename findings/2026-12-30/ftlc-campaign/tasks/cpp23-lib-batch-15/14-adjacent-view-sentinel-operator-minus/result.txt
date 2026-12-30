@@ -1,0 +1,17 @@
+# 14-adjacent-view-sentinel-operator-minus — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[14-adjacent-view-sentinel-operator-minus/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=5e24b402a158c31b5a62ea8ca88bb311 out=distinct=1 common=0 d=5 -5|d2=3 4|5|
+  clang run_rc=0 md5=5e24b402a158c31b5a62ea8ca88bb311 out=distinct=1 common=0 d=5 -5|d2=3 4|5|
+  ftlc run_rc=0 md5=12636dac04d626e0b5437eaaa4199ae2 out=distinct=0 common=1 d=5 -5|d2=3 4|5|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)
+-- extra probe
+probe_adjacent_sentinel_minus.cpp (= min/repro_adjacent_sentinel_minus.cpp): ftlc common=1 distinct=0 ; gcc common=0 distinct=1 ; clang common=0 distinct=1
+-- extra probe (run3x.sh)
+[14-adjacent-view-sentinel-operator-minus/probe_adjacent_sentinel_minus] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=df12285e470e090b0f57bce7a18c1af1 out=common=0 distinct=1|
+  clang run_rc=0 md5=df12285e470e090b0f57bce7a18c1af1 out=common=0 distinct=1|
+  ftlc run_rc=0 md5=cc58c9da0d7520faae9cdbcaa377a1e8 out=common=1 distinct=0|

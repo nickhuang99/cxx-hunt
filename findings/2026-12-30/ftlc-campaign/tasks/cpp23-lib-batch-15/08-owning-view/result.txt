@@ -1,0 +1,10 @@
+# 08-owning-view — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[08-owning-view/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=21b872ef41b7af16e68a06752b6e085b out=n=4 first=1 base=4 empty=0|d=4|mo_sum=30 n=3|hello reversed=olleh|
+  clang run_rc=0 md5=21b872ef41b7af16e68a06752b6e085b out=n=4 first=1 base=4 empty=0|d=4|mo_sum=30 n=3|hello reversed=olleh|
+  ftlc run_rc=0 md5=21b872ef41b7af16e68a06752b6e085b out=n=4 first=1 base=4 empty=0|d=4|mo_sum=30 n=3|hello reversed=olleh|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)

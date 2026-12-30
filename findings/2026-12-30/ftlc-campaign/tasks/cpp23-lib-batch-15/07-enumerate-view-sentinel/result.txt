@@ -1,0 +1,17 @@
+# 07-enumerate-view-sentinel — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[07-enumerate-view-sentinel/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=ae48ccee057e27bf44e62dc52f3308bd out=distinct=1 common=0 dist=5 001 5 -5|at2=2 d=3 0:10 1:20 2:30 3:40 4:50 eq_end=1|
+  clang run_rc=0 md5=ae48ccee057e27bf44e62dc52f3308bd out=distinct=1 common=0 dist=5 001 5 -5|at2=2 d=3 0:10 1:20 2:30 3:40 4:50 eq_end=1|
+  ftlc run_rc=0 md5=bd7b10f43e63fe4329554453d15ec02f out=distinct=0 common=1 dist=5 001 5 -5|at2=2 d=3 0:10 1:20 2:30 3:40 4:50 eq_end=1|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)
+-- extra probe
+probe_enumerate_common_range.cpp (= min/repro_enumerate_common_range.cpp): ftlc cc=0 run=0 out=common=1 ; gcc cc=0 run=0 out=common=0 ; clang cc=0 run=0 out=common=0 (known #1367)
+-- extra probe (run3x.sh)
+[07-enumerate-view-sentinel/probe_enumerate_common_range] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=6b5f5925e0e04695dd34cea616ff8e0c out=common=0|
+  clang run_rc=0 md5=6b5f5925e0e04695dd34cea616ff8e0c out=common=0|
+  ftlc run_rc=0 md5=46cdc34b2618d7db758813940463a32e out=common=1|

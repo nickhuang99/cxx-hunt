@@ -1,0 +1,13 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc slide_view -> total 0
+q2: repo:rysana-os/ftlc slide_view+sentinel -> total 0
+q3: repo:rysana-os/ftlc common_range -> total 5: #1367 open (enumerate_view falsely models common_range), #1368 open (chunk_view common_range/sized), #833 open (split/filter/join falsely model common_range), #1256 (filter_view move-only predicate), #1127 (ranges::shuffle)
+q4: repo:rysana-os/ftlc slide -> 2 (#512 FIR loop perf, #883 a64-macos static pointer table; unrelated)
+=> Same BUG CLASS as #833/#1367 family but slide_view is not named in any of them -> new draft (references #833, #1367).
+q5: repo:rysana-os/ftlc adjacent_view -> total 0
+q6: repo:rysana-os/ftlc adjacent_view+common_range -> total 0
+q7: repo:rysana-os/ftlc adjacent+sentinel -> total None (0)
+=> adjacent_view not listed in #833/#1367 -> new draft.
+q8: repo:rysana-os/ftlc adjacent_transform_view -> total 0
+q9: repo:rysana-os/ftlc adjacent_transform_view+common_range -> total 0
+=> adjacent_transform_view not listed -> new draft.

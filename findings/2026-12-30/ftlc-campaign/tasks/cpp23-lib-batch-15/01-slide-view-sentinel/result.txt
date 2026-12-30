@@ -1,0 +1,17 @@
+# 01-slide-view-sentinel — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[01-slide-view-sentinel/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=93748f6d19c7337a363ebc77b9c939c9 out=base common=0 sized=0 slide_common=0 1;2;3;4;5; n=5 end_eq=1 1|[12][23][34][45][56]|
+  clang run_rc=0 md5=93748f6d19c7337a363ebc77b9c939c9 out=base common=0 sized=0 slide_common=0 1;2;3;4;5; n=5 end_eq=1 1|[12][23][34][45][56]|
+  ftlc run_rc=0 md5=8e460ff346c1cbaae960c2d2f9c182e8 out=base common=0 sized=0 slide_common=1 1;2;3;4;5; n=5 end_eq=1 1|[12][23][34][45][56]|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)
+-- extra probe
+probe_slide_common_range.cpp (= min/repro_slide_common_range.cpp): ftlc cc=0 run=0 out=common=1 ; gcc cc=0 run=0 out=common=0 ; clang cc=0 run=0 out=common=0
+-- extra probe (run3x.sh)
+[01-slide-view-sentinel/probe_slide_common_range] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=6b5f5925e0e04695dd34cea616ff8e0c out=common=0|
+  clang run_rc=0 md5=6b5f5925e0e04695dd34cea616ff8e0c out=common=0|
+  ftlc run_rc=0 md5=46cdc34b2618d7db758813940463a32e out=common=1|

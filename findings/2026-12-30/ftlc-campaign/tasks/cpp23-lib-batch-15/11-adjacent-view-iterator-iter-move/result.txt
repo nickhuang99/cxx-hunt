@@ -1,0 +1,10 @@
+# 11-adjacent-view-iterator-iter-move — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[11-adjacent-view-iterator-iter-move/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=787dc4a66843d7b3285f01b63f81fc3b out=aa,bb left=[aa][bb]|1,2 w=123|
+  clang run_rc=0 md5=787dc4a66843d7b3285f01b63f81fc3b out=aa,bb left=[aa][bb]|1,2 w=123|
+  ftlc run_rc=0 md5=787dc4a66843d7b3285f01b63f81fc3b out=aa,bb left=[aa][bb]|1,2 w=123|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)

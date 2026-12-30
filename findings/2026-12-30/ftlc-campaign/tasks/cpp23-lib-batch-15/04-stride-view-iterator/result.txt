@@ -1,0 +1,10 @@
+# 04-stride-view-iterator — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[04-stride-view-iterator/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=663fc9c6d2fcc697cd5e27793bfb9801 out=1 base_off=0|3 base_off=2|7 at1=9 diff=2 lt=1 ge=1 le=1 gt=1 eq=1|5 rev=5|moved=aa left=[]|swap:3,1,5|
+  clang run_rc=0 md5=663fc9c6d2fcc697cd5e27793bfb9801 out=1 base_off=0|3 base_off=2|7 at1=9 diff=2 lt=1 ge=1 le=1 gt=1 eq=1|5 rev=5|moved=aa left=[]|swap:3,1,5|
+  ftlc run_rc=0 md5=663fc9c6d2fcc697cd5e27793bfb9801 out=1 base_off=0|3 base_off=2|7 at1=9 diff=2 lt=1 ge=1 le=1 gt=1 eq=1|5 rev=5|moved=aa left=[]|swap:3,1,5|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)

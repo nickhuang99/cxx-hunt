@@ -1,0 +1,19 @@
+# 05-values-view-views-values — three-way results (cpp23-lib-batch-15)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (-isystem .../include/c++/16.2.0)
+-- case.cpp (run3x.sh matrix)
+[05-values-view-views-values/case] compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=3cd57013f667f342232a2586a1cb3a66 out=a!b!c! b! sz=3|a!|sum=4 keys0=1|named=a! n=3|empty=1|
+  clang run_rc=0 md5=3cd57013f667f342232a2586a1cb3a66 out=a!b!c! b! sz=3|a!|sum=4 keys0=1|named=a! n=3|empty=1|
+  ftlc run_rc=0 md5=3cd57013f667f342232a2586a1cb3a66 out=a!b!c! b! sz=3|a!|sum=4 keys0=1|named=a! n=3|empty=1|
+-- FTM
+__cpp_lib_ranges_slide=202202L __cpp_lib_ranges_stride=202207L __cpp_lib_ranges_enumerate=202302L __cpp_lib_ranges_zip=202110L __cpp_lib_ranges_as_const=202311L (ftlc; gcc16/clang23 same via <version>, __cpp_lib_ranges ftlc 201911L vs gcc/clang 202302L = known #701)
+-- extra probe
+probe_values_view_nonview.cpp (= min/repro_values_view_nonview.cpp): ftlc cc=0 ; gcc cc=1 (constraint failure for class template 'elements_view' [with _Vp = std::map<int,int>], ranges:4706) ; clang cc=1 (same)
+-- extra probe (run3x.sh)
+[05-values-view-views-values/probe_values_view_nonview] compile: gcc=1 clang=1 ftlc=0
+  gcc run=not_run(cc=1)
+  clang run=not_run(cc=1)
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/ranges:4706:11: error: template constraint failure for 'template<class _Vp, long unsigned int _Nm>  requires (input_range<_Vp>) && ((view<_Vp>) && (__has_tuple_element<typename std::__detail::__it
+  clang err: /mnt/sda1/gccdev/install/include/c++/16.2.0/ranges:4706:5: error: constraints not satisfied for class template 'elements_view' [with _Vp = std::map<int, int>, _Nm = 1]

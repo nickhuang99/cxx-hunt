@@ -1,0 +1,10 @@
+# feature: 16-adjacent-transform-view-iterator-cmp — adjacent_transform_view<V,F,N>::iterator comparisons
+# page: cppreference ranges/adjacent_transform_view/iterator/operator_cmp (local mirror /mnt/sda3/diabloforum/cpp-20250209/en/cpp/ranges/adjacent_transform_view/iterator/operator_cmp)
+# env: ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7 ; -std=c++23 -O0
+# harness (this batch): run3x.sh <feature-dir> case.cpp <sandbox>
+B=/home/nick/workspace/01a2c61a-dbe8-7498-9816-f781494a42d8/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-15
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $B/16-adjacent-transform-view-iterator-cmp/case.cpp -o out.ftlc; echo cc=$?; ./out.ftlc; echo run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $B/16-adjacent-transform-view-iterator-cmp/case.cpp -o out.gcc; echo cc=$?; ./out.gcc; echo run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward $B/16-adjacent-transform-view-iterator-cmp/case.cpp -o out.clang -L/mnt/sda1/gccdev/install/lib64 -lstdc++; echo cc=$?; ./out.clang; echo run=$?

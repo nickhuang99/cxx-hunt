@@ -1,0 +1,6 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30
+q1: repo:rysana-os/ftlc values_view -> total 0
+q2: repo:rysana-os/ftlc elements_view -> total 0
+q3: repo:rysana-os/ftlc elements_view+constraint -> total 0
+q4: repo:rysana-os/ftlc view+constraint -> 11 (#1421 view concept omits movable, #1422 view_interface ..., #1423/#1424/#1425 ADL-only ..., #1256 filter_view move-only predicate, #1261 split_view constraint, #1409 views::transform ADL-only, #701 FTM)
+=> No existing issue about values_view/elements_view missing the `view<V>` class-template constraint -> new draft.
