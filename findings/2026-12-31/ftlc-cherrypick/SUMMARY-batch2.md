@@ -78,3 +78,13 @@
 - #1825 LLVM 255093 嵌套 init-capture lambda（captured#0 is not captured）被接受
 - #1826 LLVM 247892 非局部 lambda 带 capture-default 被接受
 未提交（复核后留作下一轮）：GCC 125011（C++26 契约语法口径差，非缺陷）、125188（缺 #include 噪声）、124338/118667（REJECTS-VALID 待核标准）；LLVM 255937/255935/254946/251010/250698/248756（251010 语法非法噪声；其余为 clang 断言崩溃型，可再挑 1-2 条）。
+
+## #1821–#1826 补 godbolt 短链（2026-12-31 06:3x，PM 要求）
+6 条正文都追加 `### Compiler Explorer` 节（gcc 16.2.0 / clang 23.1.8 作对比，ftlc 0.5.8 x64-linux 接受）并各贴 1 条 comment；短链实测 200：
+- #1821 https://godbolt.org/z/EzonYzxn4 （comment 8236055745）
+- #1822 https://godbolt.org/z/Yxz6YPPMW （8236056385）
+- #1823 https://godbolt.org/z/1o9PKTzMj （8236056887）
+- #1824 https://godbolt.org/z/T9snqWh7b （8236057388）
+- #1825 https://godbolt.org/z/o518KMcvh （8236057831）
+- #1826 https://godbolt.org/z/fxzfxWcEx （8236058402）
+API 回读 6/6 body 含 godbolt=True。
