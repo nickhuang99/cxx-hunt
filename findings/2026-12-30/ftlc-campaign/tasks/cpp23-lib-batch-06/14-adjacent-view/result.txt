@@ -1,0 +1,12 @@
+# 14-adjacent-view — three-way results (cpp23-lib-batch-06)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++11 headers lack C++23 ranges additions -> clang_c++11hdr=1, documented control column)
+-- case.cpp (run3x.sh matrix)
+[14-adjacent-view/case] compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  gcc run_rc=0 md5=d2484c56d753d30cabb6862f0ac55429 out=3: 10+20 20+30 30+40 | a3=2 102030 203040 | empty=1 idx1=20,30|
+  clang run_rc=0 md5=d2484c56d753d30cabb6862f0ac55429 out=3: 10+20 20+30 30+40 | a3=2 102030 203040 | empty=1 idx1=20,30|
+  ftlc run_rc=0 md5=d2484c56d753d30cabb6862f0ac55429 out=3: 10+20 20+30 30+40 | a3=2 102030 203040 | empty=1 idx1=20,30|
+  clang11 run=not_run(cc=1)
+  clang11 err: /home/nick/workspace/01a2c583-f011-75ab-b239-3b1963d97e5a/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-06/14-adjacent-view/case.cpp:10:27: error: no member named 'adjacent' in namespace 'std::ranges::views'
+-- FTM
+__cpp_lib_ranges_zip: 202110L all 3

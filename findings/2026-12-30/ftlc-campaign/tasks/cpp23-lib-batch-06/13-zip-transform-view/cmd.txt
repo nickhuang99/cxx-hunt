@@ -1,0 +1,17 @@
+# three-way reproduction for 13-zip-transform-view (cpp23-lib-batch-06)
+# env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+# standard: -std=c++23 -O0 ; ftlc with FTLC_NOCACHE=1 ; all intermediates inside mktemp -d /tmp/ftlc-worker-XXXXXX
+SB=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $SB/home $SB/tmp; export HOME=$SB/home TMPDIR=$SB/tmp
+export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+F=13-zip-transform-view/case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $F -o $SB/ftlc.out
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $F -o $SB/gcc.out
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward \
+  $F -o $SB/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+# run each: $SB/ftlc.out ; echo run_rc=$? ; (capture stdout, md5sum)
+# clang-23 with /usr/include/c++/11 headers (SANDBOX.md §4) is also recorded as clang_c++11hdr (fails: libstdc++11 lacks the C++23 ranges additions) — not a compiler difference.
+# batch harness: ../../run3x.sh 13-zip-transform-view case.cpp <sandbox>
+# FTM probe: FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -dM -E -x c++ <(echo '#include <version>')  (see result.txt)

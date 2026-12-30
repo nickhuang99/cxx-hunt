@@ -1,0 +1,9 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc enumerate_view -> total 0
+q2: repo:rysana-os/ftlc enumerate common -> total 2 (#77 arm64 httplib, #2 include #else — unrelated)
+q3: repo:rysana-os/ftlc enumerate common_range -> total 0
+q4: repo:rysana-os/ftlc common_range -> total 3
+    #833 open `split_view`, `filter_view`, and `join_view` falsely model `common_range`/`bidirectional_range` for non-common bases
+    #1256 open filter_view accepts move-only predicate
+    #1127 open ranges::shuffle rejects non-common sentinels
+=> Same BUG CLASS as #833 but enumerate_view is not named there -> new draft (reference #833).

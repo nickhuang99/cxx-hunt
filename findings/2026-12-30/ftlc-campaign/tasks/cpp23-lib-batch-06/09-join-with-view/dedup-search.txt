@@ -1,0 +1,5 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc join_with view -> total 1
+    #803 open `std::views::join_with` is not a view and eagerly materializes/evaluates its source
+q2: repo:rysana-os/ftlc join_with -> total 1 (#803)
+=> DUPLICATE of known #803 (open). No new issue; only evidence attached here.

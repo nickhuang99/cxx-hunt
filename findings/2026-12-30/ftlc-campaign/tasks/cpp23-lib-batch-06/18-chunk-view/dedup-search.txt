@@ -1,0 +1,10 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc chunk_view -> total 0
+q2: repo:rysana-os/ftlc chunk_view common_range -> total 0
+q3: repo:rysana-os/ftlc chunk_view sentinel -> total 0
+q4: repo:rysana-os/ftlc sized_range chunk -> total 0
+q5: repo:rysana-os/ftlc common_range -> total 3
+    #833 open split_view/filter_view/join_view falsely model common_range/bidirectional_range (chunk_view not named)
+    #1256 open filter_view move-only predicate
+    #1127 open shuffle non-common sentinels
+=> Same BUG CLASS as #833 but chunk_view is not named there -> new draft (reference #833).

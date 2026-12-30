@@ -1,0 +1,8 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc elements_of -> total 3
+    #790 open  std::generator::promise_type::yield_value(ranges::elements_of(range, alloc)) ignores the allocator
+    #821 closed co_yield elements_of(generator_lvalue) does not move the lvalue generator into the nested awaitable
+    #701 open  <version>: 43 feature-test macros are not defined ...
+q2: repo:rysana-os/ftlc elements_of does not name -> total 1 (#701 only)
+q3: repo:rysana-os/ftlc does not name a type ranges -> total 9; #1203 (static_cast<vector>(10)), #701, #3, #205, #541, #869, #209, #218 — none is elements_of
+=> NOT a duplicate: no issue about `std::ranges::elements_of` not being a nameable type in ftlc.

@@ -1,0 +1,12 @@
+# 17-views-pairwise-transform — three-way results (cpp23-lib-batch-06)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++11 headers lack C++23 ranges additions -> clang_c++11hdr=1, documented control column)
+-- case.cpp (run3x.sh matrix)
+[17-views-pairwise-transform/case] compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  gcc run_rc=0 md5=c4912c816ff98861e8d5a527d14bd985 out=2: 10 10 | 2 6 12 | one=1|
+  clang run_rc=0 md5=c4912c816ff98861e8d5a527d14bd985 out=2: 10 10 | 2 6 12 | one=1|
+  ftlc run_rc=0 md5=c4912c816ff98861e8d5a527d14bd985 out=2: 10 10 | 2 6 12 | one=1|
+  clang11 run=not_run(cc=1)
+  clang11 err: /home/nick/workspace/01a2c583-f011-75ab-b239-3b1963d97e5a/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-06/17-views-pairwise-transform/case.cpp:9:27: error: no member named 'pairwise_transform' in namespace 'std::ranges::views'
+-- FTM
+__cpp_lib_ranges_zip: 202110L all 3

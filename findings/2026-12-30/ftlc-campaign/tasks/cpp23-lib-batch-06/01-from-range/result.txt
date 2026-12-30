@@ -1,0 +1,12 @@
+# 01-from-range — three-way results (cpp23-lib-batch-06)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++11 headers lack C++23 ranges additions -> clang_c++11hdr=1, documented control column)
+-- case.cpp (run3x.sh matrix)
+[01-from-range/case] compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  gcc run_rc=0 md5=871d6d693089bb272e4f12f04b1f62a2 out=4 2 4 abc 1 1 4 30|
+  clang run_rc=0 md5=871d6d693089bb272e4f12f04b1f62a2 out=4 2 4 abc 1 1 4 30|
+  ftlc run_rc=0 md5=871d6d693089bb272e4f12f04b1f62a2 out=4 2 4 abc 1 1 4 30|
+  clang11 run=not_run(cc=1)
+  clang11 err: /home/nick/workspace/01a2c583-f011-75ab-b239-3b1963d97e5a/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-06/01-from-range/case.cpp:8:29: error: no member named 'from_range' in namespace 'std'
+-- FTM
+__cpp_lib_containers_ranges: ftlc UNDEF | gcc 202202L | clang 202202L (known #701)
