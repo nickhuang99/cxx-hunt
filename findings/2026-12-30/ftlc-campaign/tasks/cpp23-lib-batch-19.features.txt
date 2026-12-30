@@ -1,0 +1,21 @@
+feature	page	cxx std
+operator==operator	ranges/cartesian product view/iterator/operator cmp	C++23
+iter_move	ranges/cartesian product view/iterator/iter move	C++23
+(constructor)	ranges/chunk view/inner iterator/inner iterator	C++23
+operator=	ranges/chunk view/inner iterator/operator=	C++23
+base	ranges/chunk view/inner iterator/base	C++23
+iter_move	ranges/chunk view/inner iterator/iter move	C++23
+iter_swap	ranges/chunk view/inner iterator/iter swap	C++23
+(constructor)	ranges/chunk view/outer iterator/outer iterator	C++23
+operator=	ranges/chunk view/outer iterator/operator=	C++23
+value_type	ranges/chunk view/outer iterator/value type	C++23
+operator==operatoroperator>operatoroperator>=operator	ranges/chunk view/iterator/operator cmp	C++23
+operator+operator-	ranges/chunk view/iterator/operator arith2	C++23
+operator*	ranges/chunk view/iterator/operator*	C++23
+operator[]	ranges/chunk view/iterator/operator at	C++23
+empty	ranges/view interface/empty	C++23
+operator==	ranges/chunk by view/iterator/operator cmp	C++23
+operator==	ranges/slide view/sentinel/operator cmp	C++23
+operator==operatoroperator>operatoroperator>=operator	ranges/slide view/iterator/operator cmp	C++23
+operator+operator-	ranges/slide view/iterator/operator arith2	C++23
+operator-	ranges/slide view/sentinel/operator-	C++23

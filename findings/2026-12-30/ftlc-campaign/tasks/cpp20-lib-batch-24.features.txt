@@ -1,0 +1,21 @@
+feature	page	cxx std
+operator==operator	container/forward list/operator cmp	C++20
+erase(std::forward_list)erase_if(std::forward_list)	container/forward list/erase2	C++20
+multimap::contains	container/multimap/contains	C++20
+erase_if(std::multimap)	container/multimap/erase if	C++20
+unordered_multiset::contains	container/unordered multiset/contains	C++20
+erase_if(std::unordered_multiset)	container/unordered multiset/erase if	C++20
+unordered_multimap::contains	container/unordered multimap/contains	C++20
+erase_if(std::unordered_multimap)	container/unordered multimap/erase if	C++20
+operator==operator!=operatoroperator>operatoroperator>=operator	container/stack/operator cmp	C++20
+map::contains	container/map/contains	C++20
+operator==operator	container/map/operator cmp	C++20
+erase_if(std::map)	container/map/erase if	C++20
+erase(std::deque)erase_if(std::deque)	container/deque/erase2	C++20
+as_bytesas_writable_bytes	container/span/as bytes	C++20
+dynamic_extent	container/span/dynamic extent	C++20
+unordered_set::contains	container/unordered set/contains	C++20
+unordered_map::contains	container/unordered map/contains	C++20
+Non-member functions	container/multimap	C++20
+std::swap(std::multimap)	container/multimap/swap2	C++20
+multimap::find	container/multimap/find	C++20

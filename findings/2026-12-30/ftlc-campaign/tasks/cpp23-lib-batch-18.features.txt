@@ -1,0 +1,21 @@
+feature	page	cxx std
+operator==operator	container/flat map/operator cmp	C++23
+std::swap(std::flat_map)	container/flat map/swap2	C++23
+erase_if(std::flat_map)	container/flat map/erase if	C++23
+std::uses_allocator	container/flat map/uses allocator	C++23
+unordered_multimap::insert_range	container/unordered multimap/insert range	C++23
+stack::push_range	container/stack/push range	C++23
+map::insert_range	container/map/insert range	C++23
+deque::assign_range	container/deque/assign range	C++23
+deque::insert_range	container/deque/insert range	C++23
+deque::prepend_range	container/deque/prepend range	C++23
+deque::append_range	container/deque/append range	C++23
+span::beginspan::cbegin	container/span/begin	C++23
+span::endspan::cend	container/span/end	C++23
+span::rbeginspan::crbegin	container/span/rbegin	C++23
+span::rendspan::crend	container/span/rend	C++23
+unordered_set::insert_range	container/unordered set/insert range	C++23
+uses_allocator	container/stack/uses allocator	C++23
+stack::push	container/stack/push	C++23
+unordered_map::insert	container/unordered map/insert	C++23
+unordered_set::insert	container/unordered set/insert	C++23

@@ -1,0 +1,21 @@
+feature	page	cxx std
+betabetafbetal	numeric/special functions/beta	C++17
+comp_ellint_1comp_ellint_1fcomp_ellint_1l	numeric/special functions/comp ellint 1	C++17
+comp_ellint_2comp_ellint_2fcomp_ellint_2l	numeric/special functions/comp ellint 2	C++17
+comp_ellint_3comp_ellint_3fcomp_ellint_3l	numeric/special functions/comp ellint 3	C++17
+cyl_bessel_icyl_bessel_ifcyl_bessel_il	numeric/special functions/cyl bessel i	C++17
+cyl_bessel_jcyl_bessel_jfcyl_bessel_jl	numeric/special functions/cyl bessel j	C++17
+cyl_bessel_kcyl_bessel_kfcyl_bessel_kl	numeric/special functions/cyl bessel k	C++17
+cyl_neumanncyl_neumannfcyl_neumannl	numeric/special functions/cyl neumann	C++17
+ellint_1ellint_1fellint_1l	numeric/special functions/ellint 1	C++17
+ellint_2ellint_2fellint_2l	numeric/special functions/ellint 2	C++17
+ellint_3ellint_3fellint_3l	numeric/special functions/ellint 3	C++17
+expintexpintfexpintl	numeric/special functions/expint	C++17
+hermitehermitefhermitel	numeric/special functions/hermite	C++17
+legendrelegendreflegendrel	numeric/special functions/legendre	C++17
+laguerrelaguerreflaguerrel	numeric/special functions/laguerre	C++17
+riemann_zetariemann_zetafriemann_zetal	numeric/special functions/riemann zeta	C++17
+sph_besselsph_besselfsph_bessell	numeric/special functions/sph bessel	C++17
+sph_legendresph_legendrefsph_legendrel	numeric/special functions/sph legendre	C++17
+sph_neumannsph_neumannfsph_neumannl	numeric/special functions/sph neumann	C++17
+Common mathematical functions	numeric/math	C++17

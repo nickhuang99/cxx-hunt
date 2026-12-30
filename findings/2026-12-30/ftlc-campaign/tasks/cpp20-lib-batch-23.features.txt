@@ -1,0 +1,21 @@
+feature	page	cxx std
+ranges::partition_copy	algorithm/ranges/partition copy	C++20
+ranges::stable_partition	algorithm/ranges/stable partition	C++20
+ranges::partition_point	algorithm/ranges/partition point	C++20
+ranges::stable_sort	algorithm/ranges/stable sort	C++20
+ranges::partial_sort	algorithm/ranges/partial sort	C++20
+ranges::partial_sort_copy	algorithm/ranges/partial sort copy	C++20
+ranges::is_sorted	algorithm/ranges/is sorted	C++20
+ranges::is_sorted_until	algorithm/ranges/is sorted until	C++20
+ranges::nth_element	algorithm/ranges/nth element	C++20
+ranges::lower_bound	algorithm/ranges/lower bound	C++20
+ranges::upper_bound	algorithm/ranges/upper bound	C++20
+ranges::equal_range	algorithm/ranges/equal range	C++20
+ranges::binary_search	algorithm/ranges/binary search	C++20
+ranges::includes	algorithm/ranges/includes	C++20
+ranges::set_union	algorithm/ranges/set union	C++20
+ranges::set_intersection	algorithm/ranges/set intersection	C++20
+ranges::set_difference	algorithm/ranges/set difference	C++20
+ranges::set_symmetric_difference	algorithm/ranges/set symmetric difference	C++20
+ranges::merge	algorithm/ranges/merge	C++20
+ranges::inplace_merge	algorithm/ranges/inplace merge	C++20

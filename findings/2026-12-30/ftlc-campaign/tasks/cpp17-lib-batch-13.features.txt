@@ -1,0 +1,21 @@
+feature	page	cxx std
+launder	utility/launder	C++17
+in_placein_place_typein_place_indexin_place_tin_place_type_tin_place_index_t	utility/in place	C++17
+to_chars	utility/to chars	C++17
+to_chars_result	utility/to chars result	C++17
+from_chars	utility/from chars	C++17
+from_chars_result	utility/from chars result	C++17
+chars_format	utility/chars format	C++17
+variant_alternativevariant_alternative_t	utility/variant/variant alternative	C++17
+variant_sizevariant_size_v	utility/variant/variant size	C++17
+get(std::variant)	utility/variant/get	C++17
+monostate	utility/variant/monostate	C++17
+bad_variant_access	utility/variant/bad variant access	C++17
+std::hash	utility/variant/hash	C++17
+variant_npos	utility/variant/variant npos	C++17
+visit	utility/variant/visit2	C++17
+holds_alternative	utility/variant/holds alternative	C++17
+get_if	utility/variant/get if	C++17
+operator==operator!=operatoroperatoroperator>operator>=operator	utility/variant/operator cmp	C++17
+std::swap(std::variant)	utility/variant/swap2	C++17
+bad_any_cast	utility/any/bad any cast	C++17

@@ -1,0 +1,21 @@
+feature	page	cxx std
+floor	chrono/duration/floor	C++17
+ceil	chrono/duration/ceil	C++17
+round	chrono/duration/round	C++17
+abs	chrono/duration/abs	C++17
+timespec_get	chrono/c/timespec get	C++17
+timespec	chrono/c/timespec	C++17
+floor	chrono/time point/floor	C++17
+ceil	chrono/time point/ceil	C++17
+round	chrono/time point/round	C++17
+clock	chrono/c/clock	C++17
+clock_t	chrono/c/clock t	C++17
+duration_cast	chrono/duration/duration cast	C++17
+time_point_cast	chrono/time point/time point cast	C++17
+scoped_allocator_adaptor	memory/scoped allocator adaptor	C++17
+enable_shared_from_this::weak_from_this	memory/enable shared from this/weak from this	C++17
+uninitialized_fill_n	memory/uninitialized fill n	C++17
+shared_ptr::operator[]	memory/shared ptr/operator at	C++17
+Deduction guides	memory/shared ptr/deduction guides	C++17
+Deduction guides	memory/weak ptr/deduction guides	C++17
+owner_less	memory/owner less	C++17
