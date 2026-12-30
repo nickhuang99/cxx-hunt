@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 13-hash-filesystem-path — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=01641ab13b9ede06ec2bc4a617456a32 clang_md5=01641ab13b9ede06ec2bc4a617456a32 ftlc_md5=01641ab13b9ede06ec2bc4a617456a32
+STDOUT[gcc]: eq_hash=1 diff_lex=0\nempty=0\nset=2
+STDOUT[clang]: eq_hash=1 diff_lex=0\nempty=0\nset=2
+STDOUT[ftlc]: eq_hash=1 diff_lex=0\nempty=0\nset=2
+
+VERDICT: 支持

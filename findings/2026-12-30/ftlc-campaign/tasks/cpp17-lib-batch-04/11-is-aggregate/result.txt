@@ -1,0 +1,22 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 11-is-aggregate — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=ca388f3b4e63c87e758829331eee15cf clang_md5=ca388f3b4e63c87e758829331eee15cf ftlc_md5=ca388f3b4e63c87e758829331eee15cf
+STDOUT[gcc]: agg=1 nod=0 empty=1 arr=1
+STDOUT[clang]: agg=1 nod=0 empty=1 arr=1
+STDOUT[ftlc]: agg=1 nod=0 empty=1 arr=1
+
+CASE: min_is_aggregate_defaulted_ctor.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA gcc_md5=d41d8cd98f00b204e9800998ecf8427e clang_md5=d41d8cd98f00b204e9800998ecf8427e ftlc_md5=NA
+NOTE: ftlc: /home/nick/workspace/01a2c440-0b29-71cf-bee0-57fa463b4082/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-04/11-is-aggregate/min_is_aggregate_defaulted_ctor.cpp:3:15: error: static assertion failed: defaulted-on-first-declaration ctor is not user-provided -> aggregate in C++17
+
+CASE: probe_edge.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=NA gcc_md5=eff5bc1ef8ec9d03e640fc4370f5eacd clang_md5=eff5bc1ef8ec9d03e640fc4370f5eacd ftlc_md5=NA
+STDOUT[gcc]: ok
+STDOUT[clang]: ok
+NOTE: ftlc: /home/nick/workspace/01a2c440-0b29-71cf-bee0-57fa463b4082/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-04/11-is-aggregate/probe_edge.cpp:17:15: error: static assertion failed
+
+VERDICT: DIFF

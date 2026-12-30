@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 08-filesystem — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=3b2dc785c39e396d3c8766843441c739 clang_md5=3b2dc785c39e396d3c8766843441c739 ftlc_md5=3b2dc785c39e396d3c8766843441c739
+STDOUT[gcc]: created=1 ec=0 exists=1\nsize=5 file=1 reg=1\nnorm=a/c/d.txt fn=a.txt stem=a ext=.txt\nentries=1\nrenamed ec=0 b=1\ncopied=1 ec=0\ncleaned=1
+STDOUT[clang]: created=1 ec=0 exists=1\nsize=5 file=1 reg=1\nnorm=a/c/d.txt fn=a.txt stem=a ext=.txt\nentries=1\nrenamed ec=0 b=1\ncopied=1 ec=0\ncleaned=1
+STDOUT[ftlc]: created=1 ec=0 exists=1\nsize=5 file=1 reg=1\nnorm=a/c/d.txt fn=a.txt stem=a ext=.txt\nentries=1\nrenamed ec=0 b=1\ncopied=1 ec=0\ncleaned=1
+
+VERDICT: 支持

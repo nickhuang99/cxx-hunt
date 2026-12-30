@@ -1,0 +1,24 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 10-scoped-lock — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=b99ef6cb614d77469ac4d9b01a0afedb clang_md5=b99ef6cb614d77469ac4d9b01a0afedb ftlc_md5=b99ef6cb614d77469ac4d9b01a0afedb
+STDOUT[gcc]: counter=2000\nadopt ok\nctad ok\ndone
+STDOUT[clang]: counter=2000\nadopt ok\nctad ok\ndone
+STDOUT[ftlc]: counter=2000\nadopt ok\nctad ok\ndone
+
+CASE: probe_try_and_owns.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=b2c0a45c02d244c2c6f0bc4033954050 clang_md5=b2c0a45c02d244c2c6f0bc4033954050 ftlc_md5=b2c0a45c02d244c2c6f0bc4033954050
+STDOUT[gcc]: locked\nadopt single\nadopt multi\nn=1000
+STDOUT[clang]: locked\nadopt single\nadopt multi\nn=1000
+STDOUT[ftlc]: locked\nadopt single\nadopt multi\nn=1000
+
+CASE: neg_no_members.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA gcc_md5=NA clang_md5=NA ftlc_md5=NA
+NOTE: gcc: /home/nick/workspace/01a2c440-0b29-71cf-bee0-57fa463b4082/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-04/10-scoped-lock/neg_no_members.cpp:3:59: error: 'class std::scoped_lock<std::mutex>' has no member named 'owns_lock'
+NOTE: clang: /home/nick/workspace/01a2c440-0b29-71cf-bee0-57fa463b4082/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-04/10-scoped-lock/neg_no_members.cpp:3:59: error: no member named 'owns_lock' in 'std::scoped_lock<std::mutex>'
+NOTE: ftlc: /home/nick/workspace/01a2c440-0b29-71cf-bee0-57fa463b4082/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-04/10-scoped-lock/neg_no_members.cpp:3:59: error: no member function named 'owns_lock' in 'std::scoped_lock<std::mutex>'
+
+VERDICT: 支持

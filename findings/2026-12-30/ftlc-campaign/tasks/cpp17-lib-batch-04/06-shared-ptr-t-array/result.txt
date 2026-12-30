@@ -1,0 +1,12 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 06-shared-ptr-t-array — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=577a5364f7abcb3ec22dd5c96ab3220a clang_md5=577a5364f7abcb3ec22dd5c96ab3220a ftlc_md5=577a5364f7abcb3ec22dd5c96ab3220a
+STDOUT[gcc]: arr 1 20 4\nelem_size 4\nE 11 built\nbound 8 16\nfrom_unique 5 6
+STDOUT[clang]: arr 1 20 4\nelem_size 4\nE 11 built\nbound 8 16\nfrom_unique 5 6
+STDOUT[ftlc]: arr 1 20 4\nelem_size 4\nE 11 built\nbound 8 16\nfrom_unique 5 6
+
+VERDICT: 支持

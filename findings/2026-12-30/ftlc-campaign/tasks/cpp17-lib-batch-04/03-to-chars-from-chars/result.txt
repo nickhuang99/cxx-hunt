@@ -1,0 +1,18 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-to-chars-from-chars — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=0899506c77a71ceb616122cc0910e954 clang_md5=0899506c77a71ceb616122cc0910e954 ftlc_md5=0899506c77a71ceb616122cc0910e954
+STDOUT[gcc]: hex rc=0 val=ff\ndec rc=0 val=-42\nbin rc=0 val=101\noverflow rc=75\nfrom rc=0 v=1234 rest=1234\nfromd rc=0 d=-32.50\nd2s rc=0 val=3.141592653589793\nbadd rc=0 v=12
+STDOUT[clang]: hex rc=0 val=ff\ndec rc=0 val=-42\nbin rc=0 val=101\noverflow rc=75\nfrom rc=0 v=1234 rest=1234\nfromd rc=0 d=-32.50\nd2s rc=0 val=3.141592653589793\nbadd rc=0 v=12
+STDOUT[ftlc]: hex rc=0 val=ff\ndec rc=0 val=-42\nbin rc=0 val=101\noverflow rc=75\nfrom rc=0 v=1234 rest=1234\nfromd rc=0 d=-32.50\nd2s rc=0 val=3.141592653589793\nbadd rc=0 v=12
+
+CASE: probe_float_and_edges.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=c17102d074dac2b30c34f884c8c33504 clang_md5=c17102d074dac2b30c34f884c8c33504 ftlc_md5=c17102d074dac2b30c34f884c8c33504
+STDOUT[gcc]: fixed 0 0.100\nsci 0 1.23e+04\ngen 0 0.0001\ninf 0 inf\nnan 0 nan\noutrange ec=34 d=0\nplus ec=22 v=0\nempty ec=22
+STDOUT[clang]: fixed 0 0.100\nsci 0 1.23e+04\ngen 0 0.0001\ninf 0 inf\nnan 0 nan\noutrange ec=34 d=0\nplus ec=22 v=0\nempty ec=22
+STDOUT[ftlc]: fixed 0 0.100\nsci 0 1.23e+04\ngen 0 0.0001\ninf 0 inf\nnan 0 nan\noutrange ec=34 d=0\nplus ec=22 v=0\nempty ec=22
+
+VERDICT: 支持

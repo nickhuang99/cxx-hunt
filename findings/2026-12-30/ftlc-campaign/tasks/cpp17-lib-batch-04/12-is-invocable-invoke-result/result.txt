@@ -1,0 +1,18 @@
+env: ftlc 0.5.5 (x64-linux, git 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++17 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 12-is-invocable-invoke-result — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=15a49144ce9929dcce0afa70a7fd09b9 clang_md5=15a49144ce9929dcce0afa70a7fd09b9 ftlc_md5=15a49144ce9929dcce0afa70a7fd09b9
+STDOUT[gcc]: f=4 g=ok! mult=42\ninv=12
+STDOUT[clang]: f=4 g=ok! mult=42\ninv=12
+STDOUT[ftlc]: f=4 g=ok! mult=42\ninv=12
+
+CASE: probe_edge.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 gcc_md5=1e88f314b2e545f3011c2a0a4e633034 clang_md5=1e88f314b2e545f3011c2a0a4e633034 ftlc_md5=1e88f314b2e545f3011c2a0a4e633034
+STDOUT[gcc]: m=3
+STDOUT[clang]: m=3
+STDOUT[ftlc]: m=3
+
+VERDICT: 支持

@@ -1,0 +1,12 @@
+GitHub issue search (api.github.com/search/issues, repo:rysana-os/ftlc), anonymous, 2026-12-30, same worker session
+query 1: repo:rysana-os/ftlc is_aggregate            -> total_count=3
+  #1120 open  Wrong code: `E{}` for an empty `[[no_unique_address]]` member of a second base clears the first byte
+  #205  open  x64: assembly cannot call a function pointer that C passes to it...
+  #169  closed Wrong code: initializing an empty base with `{}` overwrites the first byte...
+query 2: repo:rysana-os/ftlc aggregate defaulted constructor -> total_count=0
+query 3: repo:rysana-os/ftlc is_aggregate builtin   -> HTTP rate-limited (anonymous 10 req/min; not retried, recorded honestly)
+query 4: repo:rysana-os/ftlc is_aggregate defaulted -> total_count=0
+query 5: repo:rysana-os/ftlc is_aggregate user-provided constructor -> total_count=0
+query 6: repo:rysana-os/ftlc type_traits is_aggregate -> total_count=0
+query 7: repo:rysana-os/ftlc aggregate              -> total_count=24; top hits #344/#1120/#999/#107/#1051/#9/#567/#202/#1217/#192 none about is_aggregate trait
+conclusion: no existing issue reports std::is_aggregate rejecting a class whose default constructor is defaulted on first declaration. NOT a duplicate.
