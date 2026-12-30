@@ -1,0 +1,9 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=998a8bcdfa2f722b1f1c1df3bb8a9d3b out=a=[world] b=[bcd]
+c=[cdef]
+clang run_rc=0 out_md5=998a8bcdfa2f722b1f1c1df3bb8a9d3b out=a=[world] b=[bcd]
+c=[cdef]
+ftlc run_rc=0 out_md5=998a8bcdfa2f722b1f1c1df3bb8a9d3b out=a=[world] b=[bcd]
+c=[cdef]
+sandbox=/tmp/ftlc-worker-flKmxd/string-substr-rvalue

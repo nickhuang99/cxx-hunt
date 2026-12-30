@@ -1,0 +1,15 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=43d71b9bcfdc1d192b11a288058b96cb out=size=5 contains2=1 contains9=0
+0 1 2 3 4 
+extract_sorted=1 size=5
+ms_size=4 count5=3
+clang run_rc=0 out_md5=43d71b9bcfdc1d192b11a288058b96cb out=size=5 contains2=1 contains9=0
+0 1 2 3 4 
+extract_sorted=1 size=5
+ms_size=4 count5=3
+ftlc run_rc=0 out_md5=43d71b9bcfdc1d192b11a288058b96cb out=size=5 contains2=1 contains9=0
+0 1 2 3 4 
+extract_sorted=1 size=5
+ms_size=4 count5=3
+sandbox=/tmp/ftlc-worker-flKmxd/flat-set

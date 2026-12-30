@@ -1,0 +1,16 @@
+=== repro_invalid_range_type_q
+  ftlc cc=0 run_rc=[[1, 2]] 
+  gcc cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/formatting-ranges/repro
+  clang cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/formatting-ranges/repro
+=== repro_invalid_range_type_m
+  ftlc cc=0 run_rc=[[1, 2]] 
+  gcc cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/formatting-ranges/repro
+  clang cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/formatting-ranges/repro
+=== repro_stacktrace_format
+  ftlc cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/thread-id-stacktrace-fo
+  gcc cc=0 run_rc=214 
+  clang cc=0 run_rc=226 
+=== repro_stacktrace_format_entry
+  ftlc cc=1 /home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/thread-id-stacktrace-fo
+  gcc cc=0 run_rc= main [0x4046eb] 
+  clang cc=0 run_rc= main [0x55d12f9ae681] 

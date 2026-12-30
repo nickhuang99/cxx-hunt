@@ -1,0 +1,9 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=79be963baadd7ce1bffee9e16558d52d out=n=2 out0=alpha moved0=1
+rvalue_ref=1
+clang run_rc=0 out_md5=79be963baadd7ce1bffee9e16558d52d out=n=2 out0=alpha moved0=1
+rvalue_ref=1
+ftlc run_rc=0 out_md5=79be963baadd7ce1bffee9e16558d52d out=n=2 out0=alpha moved0=1
+rvalue_ref=1
+sandbox=/tmp/ftlc-worker-flKmxd/views-as-rvalue

@@ -1,0 +1,6 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc compile_fail rc=1 first_err=/home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/std-library-modules/case.cpp:2:1: error: 'import' does not name a type
+clang compile_fail rc=1 first_err=/home/nick/workspace/01a2c43f-aa14-79b1-91f9-92c20f3e85ee/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-03/std-library-modules/case.cpp:2:8: fatal error: module 'std' not found
+ftlc run_rc=0 out_md5=6e34e71044592bcd5ca32480890c9393 out=sum=6
+sandbox=/tmp/ftlc-worker-flKmxd/std-library-modules

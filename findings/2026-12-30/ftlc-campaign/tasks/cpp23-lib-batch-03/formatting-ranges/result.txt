@@ -1,0 +1,14 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=85eb0f5df8484625ee34d90405ebe282 out=a=[[1, 2, 3]]
+b=[1, 2, 3]
+c=[["x", "yz"]]
+clang run_rc=0 out_md5=85eb0f5df8484625ee34d90405ebe282 out=a=[[1, 2, 3]]
+b=[1, 2, 3]
+c=[["x", "yz"]]
+ftlc run_rc=0 out_md5=85eb0f5df8484625ee34d90405ebe282 out=a=[[1, 2, 3]]
+b=[1, 2, 3]
+c=[["x", "yz"]]
+sandbox=/tmp/ftlc-worker-flKmxd/formatting-ranges
+
+extra_repro: see repro-results.txt (minimal repros: gcc/clang vs ftlc)

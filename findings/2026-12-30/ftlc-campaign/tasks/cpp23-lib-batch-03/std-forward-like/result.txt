@@ -1,0 +1,6 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=03ab87f535ce3eeca2abc48ffd816ae4 out=moved=data c=data
+clang run_rc=0 out_md5=03ab87f535ce3eeca2abc48ffd816ae4 out=moved=data c=data
+ftlc run_rc=0 out_md5=03ab87f535ce3eeca2abc48ffd816ae4 out=moved=data c=data
+sandbox=/tmp/ftlc-worker-flKmxd/std-forward-like

@@ -1,0 +1,11 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, API anonymous (~10 req/min)
+q1: repo:rysana-os/ftlc format range ?
+  -> total 17; closest: #735 "Nested C++23 format specs are ignored for std::map and pair/tuple formatting"
+     (different: nested specs ignored), #995 "std::format accepts runtime format strings and invalid nested argument IDs"
+     (parse validation gap but nested arg IDs), #754 chrono literal text, #755 format_to_n negative n.
+     None is "range-type `?` without `s` / `m` on non-pair-tuple accepted".
+q2: repo:rysana-os/ftlc "format" ":? s"
+  -> total 52; #729 fractional seconds, #334 default-constructible formatter, #754, #735, #995, #1138.
+q3: repo:rysana-os/ftlc format range spec
+  -> total 2; #735, #754.
+=> NOT a duplicate: no existing issue about range_formatter range-type '?'/'m' requirement checks.

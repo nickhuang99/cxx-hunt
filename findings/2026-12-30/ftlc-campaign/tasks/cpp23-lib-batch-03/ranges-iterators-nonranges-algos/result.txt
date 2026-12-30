@@ -1,0 +1,12 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=da319359bf8300b3a049e5e12f6eedb2 out=5 1 2 3 4 
+find_at=3
+out_n=4 first=1
+clang run_rc=0 out_md5=da319359bf8300b3a049e5e12f6eedb2 out=5 1 2 3 4 
+find_at=3
+out_n=4 first=1
+ftlc run_rc=0 out_md5=da319359bf8300b3a049e5e12f6eedb2 out=5 1 2 3 4 
+find_at=3
+out_n=4 first=1
+sandbox=/tmp/ftlc-worker-flKmxd/ranges-iterators-nonranges-algos

@@ -1,0 +1,9 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=322741812b2aa586d5a9ba99324aeb76 out=t=(1,2) t==p:0 t<p:1 t2==p:1
+after_assign=1,3
+clang run_rc=0 out_md5=322741812b2aa586d5a9ba99324aeb76 out=t=(1,2) t==p:0 t<p:1 t2==p:1
+after_assign=1,3
+ftlc run_rc=0 out_md5=322741812b2aa586d5a9ba99324aeb76 out=t=(1,2) t==p:0 t<p:1 t2==p:1
+after_assign=1,3
+sandbox=/tmp/ftlc-worker-flKmxd/tuple-tuple-like

@@ -1,0 +1,10 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, API anonymous
+q1: repo:rysana-os/ftlc std::string substr overload -> total 0
+q2: repo:rysana-os/ftlc "cannot convert" lambda member -> total 3; #448, #305, #692 (all closed, unrelated)
+q3: repo:rysana-os/ftlc member pointer -> total 28; closest #908 (const member pointer template arg),
+    #1160 (local constexpr member function pointer as NTTP), #1175 (s.*p accepted outside call in SFINAE),
+    #799 a64 perf, #1229 unique_ptr, #215 closed. None is "std::string/std::vector member function
+    static_cast to pointer-to-member rejected".
+q4: repo:rysana-os/ftlc substr -> total 16; #1012 wstring::compare, #1030 s.substr("l") pointer as pos,
+    #507 filesystem path, #345 ar, #394 cache. None matches.
+=> NOT a duplicate.

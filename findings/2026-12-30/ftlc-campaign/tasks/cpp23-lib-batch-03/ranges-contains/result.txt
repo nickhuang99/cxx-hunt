@@ -1,0 +1,6 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=71f295b2750febbc5ec69c3cecd9ccd4 out=c2=1 c9=0 sub=1 sub_no=0
+clang run_rc=0 out_md5=71f295b2750febbc5ec69c3cecd9ccd4 out=c2=1 c9=0 sub=1 sub_no=0
+ftlc run_rc=0 out_md5=71f295b2750febbc5ec69c3cecd9ccd4 out=c2=1 c9=0 sub=1 sub_no=0
+sandbox=/tmp/ftlc-worker-flKmxd/ranges-contains

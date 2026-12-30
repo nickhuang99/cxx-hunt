@@ -1,0 +1,6 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=339c23e82ff236f9879a0fe8ad920f38 out=count=2 ulong=36
+clang run_rc=0 out_md5=339c23e82ff236f9879a0fe8ad920f38 out=count=2 ulong=36
+ftlc run_rc=0 out_md5=339c23e82ff236f9879a0fe8ad920f38 out=count=2 ulong=36
+sandbox=/tmp/ftlc-worker-flKmxd/constexpr-bitset

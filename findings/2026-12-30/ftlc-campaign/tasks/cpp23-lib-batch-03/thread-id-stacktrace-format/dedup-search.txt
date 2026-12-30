@@ -1,0 +1,9 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, API anonymous
+q1: repo:rysana-os/ftlc stacktrace format -> total 1; #701 (feature-test macros list, unrelated)
+q2: repo:rysana-os/ftlc stacktrace -> total 2; #1239 "ftlc <stacktrace> compiles but returns empty stub
+    (std::stacktrace::current().size()==0)" (runtime stub, NOT the compile-time formatter failure),
+    #701.
+q3: repo:rysana-os/ftlc formatter stacktrace -> total 1; only #701.
+q4: repo:rysana-os/ftlc tuple_size -> total 3; #38, #162 (closed, trailing return type tuple), #404 (closed, hash specialization).
+=> NOT a duplicate of #1239: this is compile failure `incomplete type 'std::tuple_size<std::stacktrace_entry>'`
+   instantiating formatter<stacktrace_entry> (P2693R1 formatter<basic_stacktrace>), gcc/clang compile fine.

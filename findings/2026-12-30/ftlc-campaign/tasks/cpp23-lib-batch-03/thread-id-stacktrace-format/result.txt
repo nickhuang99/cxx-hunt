@@ -1,0 +1,8 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=67ae6451c7920372d455bf0d86ea76fa out=fmt_nonempty=1 eq_ostream=1
+clang run_rc=0 out_md5=67ae6451c7920372d455bf0d86ea76fa out=fmt_nonempty=1 eq_ostream=1
+ftlc run_rc=0 out_md5=67ae6451c7920372d455bf0d86ea76fa out=fmt_nonempty=1 eq_ostream=1
+sandbox=/tmp/ftlc-worker-flKmxd/thread-id-stacktrace-format
+
+extra_repro: see repro-results.txt (minimal repros: gcc/clang vs ftlc)

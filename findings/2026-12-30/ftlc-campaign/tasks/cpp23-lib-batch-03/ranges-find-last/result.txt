@@ -1,0 +1,9 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=8e3cfd8c3ce47087674e4dc39138490a out=a=3 b=3 c=4 d_empty=1
+val=2 front=2
+clang run_rc=0 out_md5=8e3cfd8c3ce47087674e4dc39138490a out=a=3 b=3 c=4 d_empty=1
+val=2 front=2
+ftlc run_rc=0 out_md5=8e3cfd8c3ce47087674e4dc39138490a out=a=3 b=3 c=4 d_empty=1
+val=2 front=2
+sandbox=/tmp/ftlc-worker-flKmxd/ranges-find-last

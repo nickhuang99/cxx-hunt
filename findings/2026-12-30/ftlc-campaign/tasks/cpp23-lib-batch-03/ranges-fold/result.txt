@@ -1,0 +1,6 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=f54691770c260ecc3af412ebf1dfc02c out=a=1234 b=4321 c=10 d=10 in=4
+clang run_rc=0 out_md5=f54691770c260ecc3af412ebf1dfc02c out=a=1234 b=4321 c=10 d=10 in=4
+ftlc run_rc=0 out_md5=f54691770c260ecc3af412ebf1dfc02c out=a=1234 b=4321 c=10 d=10 in=4
+sandbox=/tmp/ftlc-worker-flKmxd/ranges-fold

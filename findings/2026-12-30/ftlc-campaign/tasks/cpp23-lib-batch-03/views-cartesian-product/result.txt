@@ -1,0 +1,12 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=252eeae64260fecbf6d9a4116b1eab18 out=(1,0) (1,1) (2,0) (2,1) 
+sz=4
+a7 b7 
+clang run_rc=0 out_md5=252eeae64260fecbf6d9a4116b1eab18 out=(1,0) (1,1) (2,0) (2,1) 
+sz=4
+a7 b7 
+ftlc run_rc=0 out_md5=252eeae64260fecbf6d9a4116b1eab18 out=(1,0) (1,1) (2,0) (2,1) 
+sz=4
+a7 b7 
+sandbox=/tmp/ftlc-worker-flKmxd/views-cartesian-product

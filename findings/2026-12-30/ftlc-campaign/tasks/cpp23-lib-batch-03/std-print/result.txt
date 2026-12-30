@@ -1,0 +1,12 @@
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=215d2f7510fb23f5ac37c3a3196b6ce9 out=hi 42
+abc 3.5
+plain
+clang run_rc=0 out_md5=215d2f7510fb23f5ac37c3a3196b6ce9 out=hi 42
+abc 3.5
+plain
+ftlc run_rc=0 out_md5=215d2f7510fb23f5ac37c3a3196b6ce9 out=hi 42
+abc 3.5
+plain
+sandbox=/tmp/ftlc-worker-flKmxd/std-print
