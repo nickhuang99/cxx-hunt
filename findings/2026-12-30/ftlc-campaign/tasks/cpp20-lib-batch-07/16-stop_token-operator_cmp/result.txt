@@ -1,0 +1,13 @@
+# 16-stop_token-operator_cmp — operator==(std::stop_token) (P0660R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=09bfe168a4ea270bbdc3670b9b387606 out='same=1 diff=0\nne=0 1\nstill=1\nempty=1 0\nswapped=1\n'
+clang_run_rc=0 md5=09bfe168a4ea270bbdc3670b9b387606 out='same=1 diff=0\nne=0 1\nstill=1\nempty=1 0\nswapped=1\n'
+ftlc_run_rc=0 md5=09bfe168a4ea270bbdc3670b9b387606 out='same=1 diff=0\nne=0 1\nstill=1\nempty=1 0\nswapped=1\n'
+run_same=true
+# verdict: 支持
+# neg: 反例 neg_case.cpp 三方均拒: gcc_cc=1 clang_cc=1 ftlc_cc=1；gcc: /home/nick/workspace/01a2c5a4-d273-746f-963b-7d97e0c969f7/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-07/16-stop_token-operator_cmp/neg_case.cpp:3:68: error: no match for 'operator==' (ope；clang: /home/nick/workspace/01a2c5a4-d273-746f-963b-7d97e0c969f7/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-07/16-stop_token-operator_cmp/neg_case.cpp:3:68: error: invalid operands to binary exp；ftlc: /home/nick/workspace/01a2c5a4-d273-746f-963b-7d97e0c969f7/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-07/16-stop_token-operator_cmp/neg_case.cpp:3:68: error: invalid operands 'std::stop_to。
+# FTM: __cpp_lib_jthread=201911L __cpp_lib_semaphore=201907L __cpp_lib_latch=201907L __cpp_lib_barrier=201907L (three-way identical)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-6crnbK (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

@@ -1,0 +1,14 @@
+# 09-binary_semaphore — std::binary_semaphore (P1135R6)
+# 三方实测（-std=c++20 -O0），case.cpp 见本目录
+W=/home/nick/workspace/01a2c5a4-d273-746f-963b-7d97e0c969f7/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-07/09-binary_semaphore
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
+export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 $W/case.cpp -o $S/ftlc.out; echo ftlc_cc=$?
+/mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 $W/case.cpp -o $S/gcc.out; echo gcc_cc=$?
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 \
+  -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu -isystem $C16/backward \
+  $W/case.cpp -o $S/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+echo clang_cc=$?
+$S/ftlc.out; echo ftlc_run=$?; $S/gcc.out; echo gcc_run=$?; $S/clang.out; echo clang_run=$?
+# FTM: FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -dM -E -x c++ /dev/null | grep __cpp_lib_
