@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0 42\n1 abc\nbad-variant-access\n1 1\n1 0\n3\n42\n1 1\n0 1\n1 5\nmoved\n' md5=dcb2ea251f05
+clang cc=0 run=0 stdout='0 42\n1 abc\nbad-variant-access\n1 1\n1 0\n3\n42\n1 1\n0 1\n1 5\nmoved\n' md5=dcb2ea251f05
+ftlc  cc=0 run=0 stdout='0 42\n1 abc\nbad-variant-access\n1 1\n1 0\n3\n42\n1 1\n0 1\n1 5\nmoved\n' md5=dcb2ea251f05
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='1 7\n0 1 7\n' md5=6eb812acdab6
+clang cc=0 run=0 stdout='1 7\n0 1 7\n' md5=6eb812acdab6
+ftlc  cc=0 run=0 stdout='1 7\n0 1 7\n' md5=6eb812acdab6

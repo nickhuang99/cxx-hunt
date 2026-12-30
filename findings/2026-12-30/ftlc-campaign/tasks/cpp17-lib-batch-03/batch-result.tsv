@@ -1,0 +1,14 @@
+p0033r1-weak-from-this	std::enable_shared_from_this::weak_from_this (FTM)*	P0033R1	0	0	0	1	支持	case.cpp 三方 stdout md5 3551fed6ec19 一致；空所有者/栈对象/copy 的 weak_from_this 均 expired
+p0030r1-hypot-3arg	3-argument overload of std::hypot (FTM)*	P0030R1	0	0	0	1	支持	case.cpp 三方 md5 d3fb7d28f95f 一致（13/3、混合类型提升、1e300 防溢、nan）；probe_infnan.cpp 的 hypot(inf) ftlc=+inf 而 gcc=clang=-nan（libstdc++ __hypot3 局限，ftlc 符合 IEC 60559；非 ftlc bug）
+p0298r3-std-byte	std::byte (FTM)*	P0298R3	0	0	0	1	支持	三方 md5 854a1b1977ae 一致；underlying unsigned char、非算术、无 int 隐式转换、位运算/to_integer
+n3921-string-view	std::string_view (FTM)*	N3921P0220R1P0254R2P0403R1	0	0	0	1	支持	三方 md5 7d9faff3c578 一致；remove_prefix/suffix、find/npos、constexpr substr、空 view；FTM __cpp_lib_string_view 201606 vs 201803 属 known #701
+p0220r1-any	std::any (FTM)*	P0220R1P0032R3	0	0	0	1	支持	三方 md5 df21dcfbee3f 一致；bad_any_cast、指针形式 nullptr、type()/reset/swap/in_place_type/emplace
+p0220r1-optional	std::optional (FTM)*	P0220R1	0	0	0	1	支持	三方 md5 d8a60050942c 一致；bad_optional_access、析构计数（emplace 先析构旧值）、engaged-vs-empty 比较、in_place/转换构造
+p0063r3-c11-library	Major portion of C11 standard library	P0063R3	0	0	0	1	支持	三方 md5 bdba6885046f 一致；aligned_alloc、timespec_get(TIME_UTC)、mbrtoc16/c16rtomb、quick_exit/at_quick_exit、4字节UTF-8 探针三方一致
+p0083r3-node-splice	Splicing Maps and Sets (FTM)*	P0083R3	0	0	0	1	支持	三方 md5 6b0121b97cb8 一致；extract 改 key、冲突插入返回 node、merge 冲突留源、set value() 改值、自 merge no-op、unordered_map::merge
+p0084r2-emplace-returns-ref	return type of emplace* functions of some containers changed from void to reference	P0084R2	0	0	0	1	支持	三方 md5 dcd0aaa2c85e 一致；vector/deque/list emplace 返回引用/迭代器，map/set emplace 返回 pair<iterator,bool>
+p0088r3-variant	std::variant (FTM)*	P0088R3	0	0	0	1	支持	三方 md5 dcb2ea251f05 一致；bad_variant_access、get_if、holds_alternative、visit overload、index 优先比较、monostate、in_place_index
+p0209r2-make-from-tuple	std::make_from_tuple() (FTM)*	P0209R2	0	0	0	1	支持	三方 md5 7b712e65b15d 一致；tuple/make_tuple/pair/array/空 tuple/引用 tie
+p0258r2-has-unique-object-representations	std::has_unique_object_representations (FTM)*	P0258R2	0	0	0	1	支持	三方 md5 4b17c675d3fb 一致；int/char/枚举/数组成员 true，float/double/bool/指针/padding/string/void/引用 false
+p0295r0-gcd-lcm	std::gcd() and std::lcm() (FTM)*	P0295R0	0	0	0	1	DIFF	case.cpp 三方 md5 eee3fd0d85d1 一致；repro_gcd_bool.cpp std::gcd(true,false) gcc=1 clang=1 ftlc=0（ftlc 输出 1/1，algorithm.hpp:859 无整数/bool 约束）→ known #1046 (open)，no new issue，见 verdict.md/issue-draft.md/dedup-search.txt
+p0137r1-launder	CWG issue 1776: Replacement of class objects containing reference members (std::launder) (FTM)*	P0137R1	0	0	0	1	支持	三方 md5 88529b97ad9e 一致；const 成员、引用成员（CWG 1776）、基类子对象 launder、非对象指针恒等

@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='2 2\n2\n10\n20\n0 0\n2 1\n' md5=88529b97ad9e
+clang cc=0 run=0 stdout='2 2\n2\n10\n20\n0 0\n2 1\n' md5=88529b97ad9e
+ftlc  cc=0 run=0 stdout='2 2\n2\n10\n20\n0 0\n2 1\n' md5=88529b97ad9e
+
+## neg_launder_header.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0137r1-launder/neg_launder_header.cpp:2:10: fatal error: launder: No such file or directory
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0137r1-launder/neg_launder_header.cpp:2:10: fatal error: 'launder' file not found
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: p0137r1-launder/neg_launder_header.cpp:2:2: error: 'launder' file not found
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='1 2 1 1\n' md5=c3c2e29e6775
+clang cc=0 run=0 stdout='1 2 1 1\n' md5=c3c2e29e6775
+ftlc  cc=0 run=0 stdout='1 2 1 1\n' md5=c3c2e29e6775

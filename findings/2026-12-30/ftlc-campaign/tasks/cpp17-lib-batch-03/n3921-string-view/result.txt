@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='11\nworl 4\n2 18446744073709551615\n2\n1 1 -1\na f\n1 0 1\nXyz\n1\n' md5=7d9faff3c578
+clang cc=0 run=0 stdout='11\nworl 4\n2 18446744073709551615\n2\n1 1 -1\na f\n1 0 1\nXyz\n1\n' md5=7d9faff3c578
+ftlc  cc=0 run=0 stdout='11\nworl 4\n2 18446744073709551615\n2\n1 1 -1\na f\n1 0 1\nXyz\n1\n' md5=7d9faff3c578
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='hello 1\ncd ab\n2 3\n' md5=e2c23b08d4c5
+clang cc=0 run=0 stdout='hello 1\ncd ab\n2 3\n' md5=e2c23b08d4c5
+ftlc  cc=0 run=0 stdout='hello 1\ncd ab\n2 3\n' md5=e2c23b08d4c5

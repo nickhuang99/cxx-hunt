@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1 abc 1\nxxx 1\nzero 1\n1 2 2 3\n1 0 2\n1 one 1\n2 two\n5 1 6 2\n1\n' md5=dcd0aaa2c85e
+clang cc=0 run=0 stdout='1 abc 1\nxxx 1\nzero 1\n1 2 2 3\n1 0 2\n1 one 1\n2 two\n5 1 6 2\n1\n' md5=dcd0aaa2c85e
+ftlc  cc=0 run=0 stdout='1 abc 1\nxxx 1\nzero 1\n1 2 2 3\n1 0 2\n1 one 1\n2 two\n5 1 6 2\n1\n' md5=dcd0aaa2c85e

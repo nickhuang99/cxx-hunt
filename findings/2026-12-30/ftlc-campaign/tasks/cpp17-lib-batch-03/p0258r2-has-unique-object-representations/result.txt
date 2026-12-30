@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='bool 1\nint 1\nchar 1\nfloat 0\ndouble 0\nEmpty 0\nS2 1\nPadded 0\nFloat 0\nWithNSDMI 1\nUnscoped 1\nScoped 1\nArr 1\nstring 0\nvoid 0\nint& 0\nint&& 0\n' md5=4b17c675d3fb
+clang cc=0 run=0 stdout='bool 1\nint 1\nchar 1\nfloat 0\ndouble 0\nEmpty 0\nS2 1\nPadded 0\nFloat 0\nWithNSDMI 1\nUnscoped 1\nScoped 1\nArr 1\nstring 0\nvoid 0\nint& 0\nint&& 0\n' md5=4b17c675d3fb
+ftlc  cc=0 run=0 stdout='bool 1\nint 1\nchar 1\nfloat 0\ndouble 0\nEmpty 0\nS2 1\nPadded 0\nFloat 0\nWithNSDMI 1\nUnscoped 1\nScoped 1\nArr 1\nstring 0\nvoid 0\nint& 0\nint&& 0\n' md5=4b17c675d3fb
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='int F::* 1\nvoid() 0\nconst char* 1\nbool 1\n' md5=cc1dbd5d7276
+clang cc=0 run=0 stdout='int F::* 1\nvoid() 0\nconst char* 1\nbool 1\n' md5=cc1dbd5d7276
+ftlc  cc=0 run=0 stdout='int F::* 1\nvoid() 0\nconst char* 1\nbool 1\n' md5=cc1dbd5d7276

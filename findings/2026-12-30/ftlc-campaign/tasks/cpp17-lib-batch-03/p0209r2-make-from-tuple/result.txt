@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\nD()\n9\n' md5=7b712e65b15d
+clang cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\nD()\n9\n' md5=7b712e65b15d
+ftlc  cc=0 run=0 stdout='Point(3,4)\n3 4\nPoint(5,6)\n5 6\n1 hi 2.5\nPoint(7,8)\n7 8\nD()\n9\n' md5=7b712e65b15d
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='4 5 7 8\n3 1 2\n' md5=ea167dc52aa2
+clang cc=0 run=0 stdout='4 5 7 8\n3 1 2\n' md5=ea167dc52aa2
+ftlc  cc=0 run=0 stdout='4 5 7 8\n3 1 2\n' md5=ea167dc52aa2

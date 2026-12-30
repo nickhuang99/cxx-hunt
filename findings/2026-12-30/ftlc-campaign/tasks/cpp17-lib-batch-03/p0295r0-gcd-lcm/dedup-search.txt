@@ -1,0 +1,27 @@
+# GitHub issue 查重记录（匿名 search API，2026-12-30，间隔 ~8s）
+# 查询: repo:rysana-os/ftlc <query>
+
+query: "gcd bool"
+total_count 2
+ #1046 [open] C++23: five numeric and charconv APIs accept unsupported argument types
+ #701  [open] <version>: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+query: "gcd"
+total_count 3
+ #1207 [open] a64-macos: missing <dispatch/dispatch.h> (libdispatch / GCD) header
+ #1046 [open] C++23: five numeric and charconv APIs accept unsupported argument types
+ #701  [open] <version>: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+query: "hypot"
+total_count 0
+
+query: "has_unique_object_representations"
+total_count 0
+
+#（"hypot infinity" 一次查询撞匿名 API rate limit：HTTP 返回 message 文本，未解析；hypot 无命中（total_count 0））
+#
+# 判定：#1046 (open) 的 §1–2 原文：
+#   "ftlc compiles both, printing 1 in each case. GCC and both Clang configurations reject both.
+#    C++23 N4950 [numeric.ops.gcd] / [numeric.ops.lcm], paragraph 1 of each, exclude bool ...
+#    Implementation: src/rt/prelude/algorithm.hpp:859–874"
+# 与本次 repro_gcd_bool.cpp 完全同一根因同一源码行 → **known #1046, no new issue**。

@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='42 1\n1\n1 3\nbad-any-cast\n1 1\nabc\n0 1\n1\n0 1 abc\n7.5\n1 1\n1 moved-string\n5\n' md5=df21dcfbee3f
+clang cc=0 run=0 stdout='42 1\n1\n1 3\nbad-any-cast\n1 1\nabc\n0 1\n1\n0 1 abc\n7.5\n1 1\n1 moved-string\n5\n' md5=df21dcfbee3f
+ftlc  cc=0 run=0 stdout='42 1\n1\n1 3\nbad-any-cast\n1 1\nabc\n0 1\n1\n0 1 abc\n7.5\n1 1\n1 moved-string\n5\n' md5=df21dcfbee3f
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='7 7 132\n5\n' md5=7a6d54ab3e01
+clang cc=0 run=0 stdout='7 7 132\n5\n' md5=7a6d54ab3e01
+ftlc  cc=0 run=0 stdout='7 7 132\n5\n' md5=7a6d54ab3e01

@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0 2 two\n1 20 two 3\n0 0 1\n4 1 FOUR\n1\n4 1\n15 20 30 40 \n2 1\n' md5=6b0121b97cb8
+clang cc=0 run=0 stdout='0 2 two\n1 20 two 3\n0 0 1\n4 1 FOUR\n1\n4 1\n15 20 30 40 \n2 1\n' md5=6b0121b97cb8
+ftlc  cc=0 run=0 stdout='0 2 two\n1 20 two 3\n0 0 1\n4 1 FOUR\n1\n4 1\n15 20 30 40 \n2 1\n' md5=6b0121b97cb8
+
+## probe.cpp
+gcc   cc=0 run=0 stdout='2\n3\n1\n5 0\n1 2 2\n2 1\n' md5=65ce272c08c9
+clang cc=0 run=0 stdout='2\n3\n1\n5 0\n1 2 2\n2 1\n' md5=65ce272c08c9
+ftlc  cc=0 run=0 stdout='2\n3\n1\n5 0\n1 2 2\n2 1\n' md5=65ce272c08c9

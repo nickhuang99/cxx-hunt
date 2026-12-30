@@ -1,0 +1,9 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1 1\n1\n1 1\n1 1\n1 1\n3\n' md5=bdba6885046f
+clang cc=0 run=0 stdout='1 1\n1\n1 1\n1 1\n1 1\n3\n' md5=bdba6885046f
+ftlc  cc=0 run=0 stdout='1 1\n1\n1 1\n1 1\n1 1\n3\n' md5=bdba6885046f
+
+## probe.cpp
+gcc   cc=0 run=3 stdout='before\n' md5=ab8d71b3fdce
+clang cc=0 run=3 stdout='before\n' md5=ab8d71b3fdce
+ftlc  cc=0 run=3 stdout='before\n' md5=ab8d71b3fdce
