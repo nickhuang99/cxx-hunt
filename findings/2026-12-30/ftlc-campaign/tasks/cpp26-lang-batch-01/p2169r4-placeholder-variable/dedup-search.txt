@@ -1,0 +1,7 @@
+=== QUERY: placeholder+parameter total=5
+  #1180 #1104 #726 #303 #701  (all unrelated)
+=== QUERY: placeholder+variable total=2
+  #303 #701  (unrelated)
+
+=== QUERY: placeholder+parameter+underscore total=0
+=== QUERY: duplicate+parameter+underscore total=0

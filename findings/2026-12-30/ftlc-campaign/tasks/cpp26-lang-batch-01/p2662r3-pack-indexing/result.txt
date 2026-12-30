@@ -1,0 +1,24 @@
+# p2662r3-pack-indexing
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2662r3-pack-indexing/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=39b597df59a468161fe2833d5dd299fc out=8 3|
+  gcc run_rc=0 md5=39b597df59a468161fe2833d5dd299fc out=8 3|
+  clang run_rc=0 md5=39b597df59a468161fe2833d5dd299fc out=8 3|
+p2662r3-pack-indexing/neg_out_of_range.cpp
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2662r3-pack-indexing/neg_out_of_range.cpp:1:45: error: pack index '2' is out of range for pack of len
+  clang err: p2662r3-pack-indexing/neg_out_of_range.cpp:1:38: error: invalid index 2 for pack 'Is' of size 2
+  ftlc err: p2662r3-pack-indexing/neg_out_of_range.cpp:1:40: error: pack index 2 is out of bounds for a pack of si
+p2662r3-pack-indexing/probe_static_assert_oob.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2662r3-pack-indexing/probe_static_assert_oob.cpp:1:55: error: pack index '2' is out of range for pack
+  clang err: p2662r3-pack-indexing/probe_static_assert_oob.cpp:1:48: error: invalid index 2 for pack 'Is' of size 2
+  ftlc err: p2662r3-pack-indexing/probe_static_assert_oob.cpp:2:15: warning: static assertion not checked: FTLC ca

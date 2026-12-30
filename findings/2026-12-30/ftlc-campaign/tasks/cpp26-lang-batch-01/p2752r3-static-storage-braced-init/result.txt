@@ -1,0 +1,14 @@
+# p2752r3-static-storage-braced-init
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2752r3-static-storage-braced-init/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=ea0a08139bebd7e2525c882359b570ea out=10 30 6 2 same=1 3|
+  gcc run_rc=0 md5=ea0a08139bebd7e2525c882359b570ea out=10 30 6 2 same=1 3|
+  clang run_rc=0 md5=ea0a08139bebd7e2525c882359b570ea out=10 30 6 2 same=1 3|
+p2752r3-static-storage-braced-init/neg_constexpr_begin.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  ftlc err: p2752r3-static-storage-braced-init/neg_constexpr_begin.cpp:4:15: warning: static assertion not checked

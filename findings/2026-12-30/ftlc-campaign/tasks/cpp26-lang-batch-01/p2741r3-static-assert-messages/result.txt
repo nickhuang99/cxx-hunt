@@ -1,0 +1,30 @@
+# p2741r3-static-assert-messages
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2741r3-static-assert-messages/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+  gcc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+  clang run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+p2741r3-static-assert-messages/min.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2741r3-static-assert-messages/min.cpp:3:25: error: request for member 'size' in 'm', which is of non-
+  clang err: p2741r3-static-assert-messages/min.cpp:3:23: error: the message in a static assertion must be a string
+p2741r3-static-assert-messages/neg_pointer_message.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2741r3-static-assert-messages/neg_pointer_message.cpp:2:25: error: request for member 'size' in 'm', 
+  clang err: p2741r3-static-assert-messages/neg_pointer_message.cpp:2:23: error: the message in a static assertion 
+p2741r3-static-assert-messages/probe_failing_msg.cpp
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2741r3-static-assert-messages/probe_failing_msg.cpp:6:15: error: static assertion failed: oops
+  clang err: p2741r3-static-assert-messages/probe_failing_msg.cpp:6:15: error: static assertion failed: oops
+  ftlc err: p2741r3-static-assert-messages/probe_failing_msg.cpp:6:15: error: static assertion failed: oops

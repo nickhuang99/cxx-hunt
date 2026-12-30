@@ -1,0 +1,32 @@
+# p2552r3-ignorability-of-standard-attributes
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2552r3-ignorability-of-standard-attributes/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out=3|
+  gcc run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out=3|
+  clang run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out=3|
+  gcc err: p2552r3-ignorability-of-standard-attributes/case.cpp:8:12: warning: 'void old_api()' is deprecated: ol
+  clang err: p2552r3-ignorability-of-standard-attributes/case.cpp:8:5: warning: 'old_api' is deprecated: old api [-
+  ftlc err: p2552r3-ignorability-of-standard-attributes/case.cpp:8:5: warning: 'old_api' is deprecated: old api [-
+p2552r3-ignorability-of-standard-attributes/min.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2552r3-ignorability-of-standard-attributes/min.cpp:2:13: error: expected string-literal before numeri
+  clang err: p2552r3-ignorability-of-standard-attributes/min.cpp:2:13: error: expected string literal as argument o
+p2552r3-ignorability-of-standard-attributes/neg_deprecated_arg.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2552r3-ignorability-of-standard-attributes/neg_deprecated_arg.cpp:1:14: error: expected string-litera
+  clang err: p2552r3-ignorability-of-standard-attributes/neg_deprecated_arg.cpp:1:14: error: expected string litera
+p2552r3-ignorability-of-standard-attributes/neg_nodiscard_arg.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2552r3-ignorability-of-standard-attributes/neg_nodiscard_arg.cpp:1:13: error: expected string-literal
+  clang err: p2552r3-ignorability-of-standard-attributes/neg_nodiscard_arg.cpp:1:13: error: expected string literal

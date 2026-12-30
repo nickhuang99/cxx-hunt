@@ -1,0 +1,22 @@
+# p2621r3-lexing-ucn-splice
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2621r3-lexing-ucn-splice/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=767abe6119a018446bcd7627ff8a4f2d out=65|
+  gcc run_rc=0 md5=767abe6119a018446bcd7627ff8a4f2d out=65|
+  clang run_rc=0 md5=767abe6119a018446bcd7627ff8a4f2d out=65|
+p2621r3-lexing-ucn-splice/min.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2621r3-lexing-ucn-splice/min.cpp:2:17: error: incomplete universal character name \u004
+  clang err: p2621r3-lexing-ucn-splice/min.cpp:2:18: error: incomplete universal character name
+p2621r3-lexing-ucn-splice/neg_incomplete_ucn.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2621r3-lexing-ucn-splice/neg_incomplete_ucn.cpp:1:17: error: incomplete universal character name \u00
+  clang err: p2621r3-lexing-ucn-splice/neg_incomplete_ucn.cpp:1:18: error: incomplete universal character name

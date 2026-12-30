@@ -1,0 +1,5 @@
+=== QUERY: nodiscard+attribute total=0
+=== QUERY: nodiscard+string+literal total=0
+=== QUERY: attribute+argument total=20
+  #485 #408 #1035 #462 #1015 #905 #900 #851 ... (all unrelated)
+

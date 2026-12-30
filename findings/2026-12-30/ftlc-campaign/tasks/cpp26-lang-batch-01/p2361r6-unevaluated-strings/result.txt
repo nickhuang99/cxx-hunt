@@ -1,0 +1,31 @@
+# p2361r6-unevaluated-strings
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2361r6-unevaluated-strings/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=84bc3da1b3e33a18e8d5e1bdd7a18d7a out=7|
+  gcc run_rc=0 md5=84bc3da1b3e33a18e8d5e1bdd7a18d7a out=7|
+  clang run_rc=0 md5=84bc3da1b3e33a18e8d5e1bdd7a18d7a out=7|
+  gcc err: p2361r6-unevaluated-strings/case.cpp:14:6: warning: 'void f()' is deprecated: use g() [-Wdeprecated-de
+  clang err: p2361r6-unevaluated-strings/case.cpp:14:5: warning: 'f' is deprecated: use g() [-Wdeprecated-declarati
+  ftlc err: p2361r6-unevaluated-strings/case.cpp:14:5: warning: 'f' is deprecated: use g() [-Wdeprecated-declarati
+p2361r6-unevaluated-strings/min.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2361r6-unevaluated-strings/min.cpp:2:25: error: a wide string is invalid in this context before ')' t
+  clang err: p2361r6-unevaluated-strings/min.cpp:2:21: error: an unevaluated string literal cannot have an encoding
+p2361r6-unevaluated-strings/neg_numeric_escape.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run=not_run(compile failed)
+  clang err: p2361r6-unevaluated-strings/neg_numeric_escape.cpp:1:22: error: invalid escape sequence '\x41' in an u
+p2361r6-unevaluated-strings/neg_prefix.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2361r6-unevaluated-strings/neg_prefix.cpp:1:28: error: a wide string is invalid in this context befor
+  clang err: p2361r6-unevaluated-strings/neg_prefix.cpp:1:21: error: an unevaluated string literal cannot have an e

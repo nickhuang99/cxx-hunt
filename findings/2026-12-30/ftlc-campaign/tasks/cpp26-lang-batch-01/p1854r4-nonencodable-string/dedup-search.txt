@@ -1,0 +1,7 @@
+=== QUERY: surrogate+string total=1
+  #771 [closed] Escaped debug formatting ... (unrelated)
+=== QUERY: surrogate+universal total=0
+=== QUERY: surrogate total=2
+  #1246 "C++11: char16_t character literal outside BMP (u'\U0001F600') accepted"  <- related (same family), not duplicate
+  #771  unrelated
+

@@ -1,0 +1,16 @@
+# p2795r5-indeterminate-attribute
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2795r5-indeterminate-attribute/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=dc1efb292fb7f4e1d13901b16b98a348 out=5 0|
+  gcc run_rc=0 md5=dc1efb292fb7f4e1d13901b16b98a348 out=5 0|
+  clang run_rc=0 md5=dc1efb292fb7f4e1d13901b16b98a348 out=5 0|
+  clang err: p2795r5-indeterminate-attribute/case.cpp:3:15: warning: unknown attribute 'indeterminate' ignored [-Wu
+p2795r5-indeterminate-attribute/neg_attr_arg.cpp
+  compile: gcc=1 clang=0 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc err: p2795r5-indeterminate-attribute/neg_attr_arg.cpp:1:29: error: 'indeterminate' attribute does not take 
+  clang err: p2795r5-indeterminate-attribute/neg_attr_arg.cpp:1:16: warning: unknown attribute 'indeterminate' igno

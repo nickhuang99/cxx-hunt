@@ -1,0 +1,6 @@
+=== QUERY: static_assert+message+P2741 total=1
+  #361 [closed] C++26: the text of a `static_assert` message object (P2741) is not shown  <- related (display), not duplicate
+=== QUERY: static_assert+message total=3
+  #488 #361 #1120
+
+=== QUERY: static_assert+message+pointer total=0

@@ -1,0 +1,24 @@
+# p2864r2-enum-arithmetic-conversion
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2864r2-enum-arithmetic-conversion/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=dde3a3e914b55cf3f3c3c80fb6f97347 out=2 1|
+  gcc run_rc=0 md5=dde3a3e914b55cf3f3c3c80fb6f97347 out=2 1|
+  clang run_rc=0 md5=dde3a3e914b55cf3f3c3c80fb6f97347 out=2 1|
+p2864r2-enum-arithmetic-conversion/neg_enum_enum.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run=not_run(compile failed)
+  gcc err: p2864r2-enum-arithmetic-conversion/neg_enum_enum.cpp:2:11: warning: arithmetic between different enume
+  clang err: p2864r2-enum-arithmetic-conversion/neg_enum_enum.cpp:2:11: error: invalid arithmetic between different
+  ftlc err: p2864r2-enum-arithmetic-conversion/neg_enum_enum.cpp:2:11: warning: arithmetic between enumeration typ
+p2864r2-enum-arithmetic-conversion/neg_enum_float.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run=not_run(compile failed)
+  gcc err: p2864r2-enum-arithmetic-conversion/neg_enum_float.cpp:2:14: warning: arithmetic between enumeration ty
+  clang err: p2864r2-enum-arithmetic-conversion/neg_enum_float.cpp:2:14: error: invalid arithmetic between enumerat
+  ftlc err: p2864r2-enum-arithmetic-conversion/neg_enum_float.cpp:2:14: warning: arithmetic between enumeration ty

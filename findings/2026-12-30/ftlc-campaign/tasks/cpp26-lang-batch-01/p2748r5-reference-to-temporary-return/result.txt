@@ -1,0 +1,39 @@
+# p2748r5-reference-to-temporary-return
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++26 -O0; run3x.sh)
+p2748r5-reference-to-temporary-return/case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=2f363bc9f650f674a967b54f559917ff out=7 3|
+  gcc run_rc=0 md5=2f363bc9f650f674a967b54f559917ff out=7 3|
+  clang run_rc=0 md5=2f363bc9f650f674a967b54f559917ff out=7 3|
+p2748r5-reference-to-temporary-return/min.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2748r5-reference-to-temporary-return/min.cpp:2:25: error: returning reference to temporary [-Wreturn-
+  clang err: p2748r5-reference-to-temporary-return/min.cpp:2:25: error: returning reference to local temporary obje
+  ftlc err: p2748r5-reference-to-temporary-return/min.cpp:2:25: warning: returning a reference to a temporary [-Wr
+p2748r5-reference-to-temporary-return/neg_return_member_of_temp.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2748r5-reference-to-temporary-return/neg_return_member_of_temp.cpp:2:30: error: returning reference t
+  clang err: p2748r5-reference-to-temporary-return/neg_return_member_of_temp.cpp:2:25: error: returning reference t
+p2748r5-reference-to-temporary-return/neg_return_ref.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2748r5-reference-to-temporary-return/neg_return_ref.cpp:1:25: error: returning reference to temporary
+  clang err: p2748r5-reference-to-temporary-return/neg_return_ref.cpp:1:25: error: returning reference to local tem
+  ftlc err: p2748r5-reference-to-temporary-return/neg_return_ref.cpp:1:25: warning: returning a reference to a tem
+p2748r5-reference-to-temporary-return/neg_rref.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  gcc run=not_run(compile failed)
+  clang run=not_run(compile failed)
+  gcc err: p2748r5-reference-to-temporary-return/neg_rref.cpp:1:22: error: returning reference to temporary [-Wre
+  clang err: p2748r5-reference-to-temporary-return/neg_rref.cpp:1:20: error: returning reference to local temporary
+  ftlc err: p2748r5-reference-to-temporary-return/neg_rref.cpp:1:20: warning: returning a reference to a temporary

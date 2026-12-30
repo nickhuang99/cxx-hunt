@@ -1,0 +1,9 @@
+=== QUERY: returning+reference+to+temporary total=0
+=== QUERY: return+reference total=206
+  #1132 #1116 #830 #225 #465 #1054 #1254 #1221 ...
+  #1254 [open] ftlc accepts non-const lvalue reference bound to a class-type prvalue (auto& r = make())  <- related family, not duplicate
+=== QUERY: returning+reference+to+temporary+ill-formed  (see job log)
+
+=== QUERY: return+reference+temporary+ill-formed total=1
+  #1254 [open] ftlc accepts non-const lvalue reference bound to a class-type prvalue (auto& r = make())  (related family, not duplicate)
+=== QUERY: returning+reference+to+temporary ERROR HTTP Error 403: rate limit exceeded (anonymous API)

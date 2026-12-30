@@ -1,0 +1,15 @@
+P2621R3	DR98: Removing undefined behavior from lexing	P2621R3	0	0	0	true	DIFF	positive spliced UCN same (out=65); neg min '\u004' gcc=clang=reject(cc=1) ftlc=cc0 -> issue-draft.md
+P1854R4	DR98: Making non-encodable string literals ill-formed	P1854R4	0	0	0	true	DIFF	positive same (out=195 169); neg surrogate '\uD800' gcc=clang=reject ftlc=cc0; related #1246 -> issue-draft.md
+P2361R6	Unevaluated strings	P2361R6	0	0	0	true	DIFF	positive same (out=7); neg L"wide" prefix gcc=clang=reject ftlc=cc0 -> issue-draft.md; numeric escape clang-only reject (gcc warns)
+P2558R2	Adding @, $, and ` to the basic character set	P2558R2	0	0	0	true	支持	char '@'=64 '$'=36 '`'=96 + '$' in identifier same (out='64 36 96 7'); bare '@' ident rejected by all 3
+P2738R1	constexpr cast from void* (FTM)*	P2738R1	0	0	0	true	DIFF	positive constexpr void*->const int* same (out=5); neg dissimilar void*->const char* gcc=clang=reject ftlc=cc0 -> issue-draft.md
+P2552R3	DR20: On the ignorability of standard attributes	P2552R3	0	0	0	true	DIFF	positive same (out=3); neg [[nodiscard(1)]] / [[deprecated(1,2)]] gcc=clang=reject ftlc=cc0 -> issue-draft.md
+P2752R3	DR11: Static storage for braced initializers	P2752R3	0	0	0	true	支持	static std::initializer_list + constexpr backing same (out='10 30 6 2 same=1 3'); ftlc static_assert on il.begin() only warns (#888 family)
+P2741R3	User-generated static_assert messages (FTM)*	P2741R3	0	0	0	true	DIFF	positive literal+Msg{} same (out=1), failing Msg message printed same; neg pointer message gcc=clang=reject ftlc=cc0 -> issue-draft.md; related #361; FTM 201411L (#701)
+P2169R4	Placeholder variables with no name (FTM)*	P2169R4	0	0	0	true	DIFF	positive dup '_' block/member/structured binding same (out='1 8'); neg dup '_' params gcc=clang=reject ftlc=cc0 -> issue-draft.md
+P2662R3	Pack indexing (FTM)*	P2662R3	0	0	0	true	支持	positive P...[I] same (out='8 3'); neg out-of-range rejected by all 3; probe static_assert path ftlc warns only; FTM missing (#701); #359 closed
+P2864R2	Removing deprecated arithmetic conversion on enumerations	P2864R2	0	0	0	true	支持	enum+int positive same (out='2 1'); neg enum+float/enum+enum clang=error gcc=warn ftlc=warn (gcc!=clang, not DIFF)
+P2308R1	DR11/20: Template parameter initialization	P2308R1	0	0	0	true	DIFF	class NTTP P{1,2} positive same (out=2); neg A<{3}> gcc=clang=accept(cc=0) ftlc=reject(cc=1) -> issue-draft.md (ftlc false reject)
+P2748R5	Disallow binding a returned reference to a temporary	P2748R5	0	0	0	true	DIFF	static ref positive same (out='7 3'); neg return 42 / temp member / 1+1 gcc=clang=reject ftlc=cc0 (warn) -> issue-draft.md; related #1254
+P0609R3	Attributes for structured bindings (FTM)*	P0609R3	0	0	0	true	支持	bindings [[maybe_unused]]/[[deprecated]] same (out='1 2 3 4'); neg_bad_attr_arg gcc=clang=reject ftlc=cc0 (same attr-arg laxness as P2552R3); FTM 201606L (#701)
+P2795R5	Erroneous behavior for uninitialized reads, [[indeterminate]] attribute	P2795R5	0	0	0	true	支持	block var + param [[indeterminate]] positive same (out='5 0'); clang 23.1.7 lacks attribute (warn), gcc rejects arg(cc=1) ftlc accepts -> gcc!=clang not DIFF; __has_cpp_attribute=0 all 3

@@ -1,0 +1,9 @@
+=== QUERY: braced+init+template+argument total=0
+=== QUERY: list+initialization+template+argument total=7
+  #347 #196 #187 #328 #541 #366 #701  (all unrelated)
+=== QUERY: brace+template+argument total=5
+  #1178 #521 #105 #711 #196  (all unrelated)
+
+=== QUERY: braced+init+template+parameter total=0
+=== QUERY: template+argument+braces total=2
+  #380 #372 (unrelated)
