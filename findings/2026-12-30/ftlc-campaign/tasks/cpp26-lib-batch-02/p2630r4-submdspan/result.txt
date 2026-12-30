@@ -1,0 +1,7 @@
+# p2630r4-submdspan — std::submdspan() (FTM)* (P2630R4P3355R1)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=4aaa596335d4142714c09a61463572d6 out='s1 4 2 8 14 20|s2 2 3 8 9 14 15|s3 6 12 17|'
+clang_run_rc=0 md5=4aaa596335d4142714c09a61463572d6 out='s1 4 2 8 14 20|s2 2 3 8 9 14 15|s3 6 12 17|'
+ftlc_run_rc=0 md5=4aaa596335d4142714c09a61463572d6 out='s1 4 2 8 14 20|s2 2 3 8 9 14 15|s3 6 12 17|'
+run_same=true

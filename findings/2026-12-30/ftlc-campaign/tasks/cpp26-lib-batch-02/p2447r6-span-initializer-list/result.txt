@@ -1,0 +1,7 @@
+# p2447r6-span-initializer-list — std::span over an initializer list (FTM)* (P2447R6)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=bdad2b7981171aa515aee381b67c1dfe out='3 1 2 3|2 4 5|'
+clang_run_rc=0 md5=bdad2b7981171aa515aee381b67c1dfe out='3 1 2 3|2 4 5|'
+ftlc_run_rc=0 md5=bdad2b7981171aa515aee381b67c1dfe out='3 1 2 3|2 4 5|'
+run_same=true

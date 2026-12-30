@@ -1,0 +1,7 @@
+# p2264r7-assert-macro — Making assert() macro user friendly (P2264R7)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2264r7-assert-macro/case.cpp:6:30: error: macro 'assert' passed 3 arguments, but takes just 1'
+clang_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2264r7-assert-macro/case.cpp:6:18: error: too many arguments provided to function-like macro invocation'
+ftlc_run_rc=0 md5=d8074422419cee5ddd3525974f851d32 out='passed|unreachable|'
+run_same=NA

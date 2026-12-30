@@ -1,0 +1,7 @@
+# p2821r5-span-at — std::span::at() (FTM)* (P2821R5)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e981c6fa8c8992bf634aab3d3056c0a3 out='10 40|threw|empty-threw|'
+clang_run_rc=0 md5=e981c6fa8c8992bf634aab3d3056c0a3 out='10 40|threw|empty-threw|'
+ftlc_run_rc=0 md5=e981c6fa8c8992bf634aab3d3056c0a3 out='10 40|threw|empty-threw|'
+run_same=true

@@ -1,0 +1,7 @@
+# p2833r2-freestanding-inout-expected-span — Freestanding Library: std::inout, std::expected, std::span (FTM)* (P2833R2)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=61e70cc8a322406413fca71007e05f09 out='42 2 99|'
+clang_run_rc=0 md5=61e70cc8a322406413fca71007e05f09 out='42 2 99|'
+ftlc_run_rc=0 md5=61e70cc8a322406413fca71007e05f09 out='42 2 99|'
+run_same=true

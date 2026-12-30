@@ -1,0 +1,12 @@
+# p0952r2-generate-canonical — A new specification for std::generate_canonical
+# 三方实测（-std=c++26 -O0），case.cpp 见本目录
+W=/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p0952r2-generate-canonical
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
+export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -O0 $W/case.cpp -o $S/ftlc.out
+/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 $W/case.cpp -o $S/gcc.out -lstdc++exp
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 \
+  -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu $W/case.cpp -o $S/clang.out \
+  -L/mnt/sda1/gccdev/install/lib64 -L/mnt/sda1/gccdev/install/lib64/../lib/gcc/x86_64-pc-linux-gnu/16.2.0 -lstdc++ -lstdc++exp
+$S/ftlc.out; $S/gcc.out; $S/clang.out

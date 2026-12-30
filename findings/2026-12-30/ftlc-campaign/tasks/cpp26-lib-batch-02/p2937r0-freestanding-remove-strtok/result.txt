@@ -1,0 +1,7 @@
+# p2937r0-freestanding-remove-strtok — Freestanding: removing std::strtok (FTM)* (P2937R0)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out='3|'
+clang_run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out='3|'
+ftlc_run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out='3|'
+run_same=true

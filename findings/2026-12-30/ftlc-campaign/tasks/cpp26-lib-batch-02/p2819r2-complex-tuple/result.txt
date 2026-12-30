@@ -1,0 +1,7 @@
+# p2819r2-complex-tuple — Added tuple protocol to std::complex (FTM)* (P2819R2)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=ec98c8cc889d41c15604473ce9775cd9 out='1.5 -2.5|4.0 5.0 2|7.0 8.0|'
+clang_run_rc=0 md5=ec98c8cc889d41c15604473ce9775cd9 out='1.5 -2.5|4.0 5.0 2|7.0 8.0|'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2819r2-complex-tuple/case.cpp:13:34: error: cannot convert 'c2' from 'std::complex<double>' to 'std::tuple<double, double>' in the initialization of 't''
+run_same=NA

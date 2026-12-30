@@ -1,0 +1,7 @@
+# p2338r4-freestanding-charconv — Freestanding std::char_traits, std::errc and facilities in: <charconv>, <cstdlib>, <cstring>, <cwchar> (FTM)* (P2338R4)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=3ab436aeb9ddf72a6fa432a8f9448050 out='42 42 ec=0 errc=22 len=2|'
+clang_run_rc=0 md5=3ab436aeb9ddf72a6fa432a8f9448050 out='42 42 ec=0 errc=22 len=2|'
+ftlc_run_rc=0 md5=3ab436aeb9ddf72a6fa432a8f9448050 out='42 42 ec=0 errc=22 len=2|'
+run_same=true

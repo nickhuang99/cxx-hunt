@@ -1,0 +1,7 @@
+# p2548r6-copyable-function — std::copyable_function (FTM)* (P2548R6)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=b7f0ebf4e38022935858465bba22c3e4 out='called=10 empty=1 val=40 mc=42|same_as_function=0|'
+clang_run_rc=0 md5=b7f0ebf4e38022935858465bba22c3e4 out='called=10 empty=1 val=40 mc=42|same_as_function=0|'
+ftlc_run_rc=0 md5=454bac0f977b5c654b765cceeaa8d18f out='called=10 empty=1 val=40 mc=42|same_as_function=1|'
+run_same=false

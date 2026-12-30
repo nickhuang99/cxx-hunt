@@ -1,0 +1,7 @@
+# p0952r2-generate-canonical — A new specification for std::generate_canonical (P0952R2)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d126a5aa10ad4fa554b47ed82642b771 out='0.505739 inrange=1|0.227339075|'
+clang_run_rc=0 md5=d126a5aa10ad4fa554b47ed82642b771 out='0.505739 inrange=1|0.227339075|'
+ftlc_run_rc=0 md5=d126a5aa10ad4fa554b47ed82642b771 out='0.505739 inrange=1|0.227339075|'
+run_same=true

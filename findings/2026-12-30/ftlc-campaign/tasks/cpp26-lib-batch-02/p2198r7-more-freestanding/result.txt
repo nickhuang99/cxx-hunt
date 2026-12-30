@@ -1,0 +1,7 @@
+# p2198r7-more-freestanding — More freestanding facilities (FTM)* (P2198R7)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=df81e98d0202721cba46763002b3ec2c out='5 3 4|'
+clang_run_rc=0 md5=df81e98d0202721cba46763002b3ec2c out='5 3 4|'
+ftlc_run_rc=0 md5=df81e98d0202721cba46763002b3ec2c out='5 3 4|'
+run_same=true

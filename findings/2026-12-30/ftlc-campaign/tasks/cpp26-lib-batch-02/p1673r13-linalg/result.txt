@@ -1,0 +1,7 @@
+# p1673r13-linalg — <linalg>: A free function linear algebra interface based on the BLAS (FTM)* (P1673R13P3050R2P3222R0)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p1673r13-linalg/case.cpp:1:10: fatal error: linalg: No such file or directory'
+clang_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p1673r13-linalg/case.cpp:1:10: fatal error: 'linalg' file not found'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p1673r13-linalg/case.cpp:1:2: error: 'linalg' file not found'
+run_same=NA

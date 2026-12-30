@@ -1,0 +1,7 @@
+# p2546r5-debugging — <debugging>: Debugging support (FTM)* (P2546R5P2810R4)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=aaa7a01ad3ffdd91ad93a03ad11c5f52 out='dbg=0|'
+clang_run_rc=0 md5=aaa7a01ad3ffdd91ad93a03ad11c5f52 out='dbg=0|'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2546r5-debugging/case.cpp:5:12: error: use of undeclared identifier 'is_debugger_present''
+run_same=NA

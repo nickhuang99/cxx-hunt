@@ -1,0 +1,7 @@
+# p2714r1-bind-nttp — std::bind_front, std::bind_back, and std::not_fn to NTTP callables (FTM)* (P2714R1)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=d4d122a17b1ada5abb6985f475324e32 out='15 15 1 0|'
+clang_run_rc=0 md5=d4d122a17b1ada5abb6985f475324e32 out='15 15 1 0|'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2714r1-bind-nttp/case.cpp:7:28: error: expected a type'
+run_same=NA

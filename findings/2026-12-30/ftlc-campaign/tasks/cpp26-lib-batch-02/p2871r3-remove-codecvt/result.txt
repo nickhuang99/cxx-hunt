@@ -1,0 +1,7 @@
+# p2871r3-remove-codecvt — Removing deprecated Unicode conversion facets (<codecvt>) (P2871R3)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=297d147b5370e78216f2e5825d2b498c out='2 hi|'
+clang_run_rc=0 md5=297d147b5370e78216f2e5825d2b498c out='2 hi|'
+ftlc_run_rc=0 md5=297d147b5370e78216f2e5825d2b498c out='2 hi|'
+run_same=true

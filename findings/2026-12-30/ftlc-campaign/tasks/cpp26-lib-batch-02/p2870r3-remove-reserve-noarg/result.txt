@@ -1,0 +1,7 @@
+# p2870r3-remove-reserve-noarg — Removing function overload of std::basic_string::reserve() that takes no argument (P2870R3)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=b6aea0939eafd7acc8f6ead278bc4736 out='1|cap=15|'
+clang_run_rc=0 md5=b6aea0939eafd7acc8f6ead278bc4736 out='1|cap=15|'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2870r3-remove-reserve-noarg/case.cpp:8:13: error: too few arguments to function call'
+run_same=NA

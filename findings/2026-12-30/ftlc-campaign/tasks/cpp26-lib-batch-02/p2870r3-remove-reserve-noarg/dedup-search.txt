@@ -1,0 +1,5 @@
+GitHub search (2026-12-30):
+  repo:rysana-os/ftlc reserve  -> 1 hit: #1297 "C++20: ftlc rejects the deprecated no-argument std::basic_string::reserve() overload" (already filed by us, C++20 direction)
+  repo:rysana-os/ftlc author:nickhuang99 reserve -> 1 hit: #1297
+  repo:rysana-os/ftlc P2870 -> 0 hits
+Conclusion: same root cause as known #1297 (prelude basic_string declares only reserve(size_type)); under -std=c++26 ftlc is correct (P2870R3 removed the overload) while gcc16.2/clang23.1.7 still accept it. No new issue.

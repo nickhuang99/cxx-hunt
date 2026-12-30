@@ -1,0 +1,7 @@
+# p2868r3-remove-is-always-equal — Removing deprecated typedef std::allocator::is_always_equal (P2868R3)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=efc8f37dfab904b92b74297c43d52e54 out='has_iae=0|traits_iae=1|'
+clang_run_rc=0 md5=efc8f37dfab904b92b74297c43d52e54 out='has_iae=0|traits_iae=1|'
+ftlc_run_rc=0 md5=d9a7396fe782c1aacd6266f5e560fde8 out='has_iae=1|traits_iae=1|'
+run_same=false

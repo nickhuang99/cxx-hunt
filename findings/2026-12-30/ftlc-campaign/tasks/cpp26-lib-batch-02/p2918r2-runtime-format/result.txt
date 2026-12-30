@@ -1,0 +1,7 @@
+# p2918r2-runtime-format — Runtime format strings (FTM)* (P2918R2)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2918r2-runtime-format/case.cpp:6:29: error: 'runtime_format' is not a member of 'std''
+clang_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2918r2-runtime-format/case.cpp:6:29: error: no member named 'runtime_format' in namespace 'std'; did you mean 'range_format'?'
+ftlc_compile_err='/home/nick/workspace/01a2c4f9-e97d-736d-b66f-b2bcb0d45a68/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-02/p2918r2-runtime-format/case.cpp:6:24: error: use of undeclared identifier 'runtime_format''
+run_same=NA

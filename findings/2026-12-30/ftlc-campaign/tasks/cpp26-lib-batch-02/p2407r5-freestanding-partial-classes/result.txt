@@ -1,0 +1,7 @@
+# p2407r5-freestanding-partial-classes — Freestanding Library: Partial Classes (FTM)* (P2407R5)
+cmd: see cmd.txt (three-way -std=c++26 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=2600c507fff4a9896b95f50587994910 out='3 5 x|'
+clang_run_rc=0 md5=2600c507fff4a9896b95f50587994910 out='3 5 x|'
+ftlc_run_rc=0 md5=2600c507fff4a9896b95f50587994910 out='3 5 x|'
+run_same=true
