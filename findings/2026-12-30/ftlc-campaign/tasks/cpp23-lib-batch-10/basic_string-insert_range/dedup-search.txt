@@ -1,0 +1,7 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>, anonymous)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "insert_range aborts" -> 0 hits
+q: "insert_range integer position" -> 0 hits
+q: "insert_range" -> 0 hits in GitHub search; local snapshot only #701/#381 — unrelated
+=> NOT a duplicate: no existing issue about ftlc accepting insert_range(int, range) and aborting at runtime (out_of_range from at - data()).

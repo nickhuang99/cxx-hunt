@@ -1,0 +1,26 @@
+# basic_string-assign_range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=9d24fe7ff453992c10a30b8be4b1501d out='abc|3 234|3 1\n'
+run clang rc=0 md5=9d24fe7ff453992c10a30b8be4b1501d out='abc|3 234|3 1\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): basic_string-assign_range/case.cpp:18:4: error: no matching function: the argument has no implicit conv
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=e42bb897d0afcdb1f1c46fb5e0c1ad22 out='234\n'
+run clang rc=0 md5=e42bb897d0afcdb1f1c46fb5e0c1ad22 out='234\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): basic_string-assign_range/repro_min.cpp:6:4: error: no matching function: the argument has no implicit 
+
+-- neg.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=not_run
+compile_err_first(gcc): basic_string-assign_range/neg.cpp:7:17: error: no matching function for call to 'std::__cxx11::basic_st
+compile_err_first(clang): basic_string-assign_range/neg.cpp:7:5: error: no matching member function for call to 'assign_range'
+compile_err_first(ftlc): basic_string-assign_range/neg.cpp:7:20: error: no matching function for call to 'begin(int*)'

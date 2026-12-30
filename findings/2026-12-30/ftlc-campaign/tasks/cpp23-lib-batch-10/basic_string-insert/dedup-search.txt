@@ -1,0 +1,7 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>, anonymous)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "basic_string::insert iterator" -> 0 hits
+q: "string insert iterator overload" -> 2 hits: #72 (0.4.23 rejects C++23 template/lookup cases), #93 (0.4.24 quadratic overload work for vector<T>) — unrelated
+q: "basic_string::insert" -> local snapshot: 0 hits about insert(iterator, string) accepted
+=> NOT a duplicate: no existing issue about ftlc accepting the non-existent insert(const_iterator, const basic_string&) overload (and vector::insert(int, value) segfaulting).

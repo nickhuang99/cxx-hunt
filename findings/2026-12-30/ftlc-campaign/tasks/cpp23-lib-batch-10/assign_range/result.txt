@@ -1,0 +1,17 @@
+# assign_range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=5169efe6a4a592afce78791a9d751000 out='ABDE|4 234 qr\n'
+run clang rc=0 md5=5169efe6a4a592afce78791a9d751000 out='ABDE|4 234 qr\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): assign_range/case.cpp:13:4: error: no matching function: the argument has no implicit conversion to a s
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=d9c4c301291e63e7e4b14f4f95c55c23 out='XY\n'
+run clang rc=0 md5=d9c4c301291e63e7e4b14f4f95c55c23 out='XY\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): assign_range/repro_min.cpp:7:4: error: no matching function: the argument has no implicit conversion to

@@ -1,0 +1,12 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>, anonymous)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "assign_range" -> 0 hits (total_count=0)
+q: "append_range" -> 0 hits
+q: "insert_range" -> 0 hits (local snapshot 1274 issues only #701 FTM, #381 vector::insert(pos,first,last))
+q: "replace_with_range" -> 0 hits
+q: "subrange" -> 5 hits: #1056 #1368 #1095 #1127 #1097 (all ranges iterator-customization/chunk_view/shuffle, none about basic_string::*_range rejecting subrange)
+q: "subrange basic_string" -> 0 hits
+q: "assign_range string" -> 0 hits
+q: "string range method subrange" -> 0 hits
+=> NOT a duplicate: no existing issue about basic_string::assign_range/append_range/insert_range/replace_with_range rejecting a std::ranges::subrange argument (or any range with explicit operator string_view).

@@ -1,0 +1,17 @@
+# replace_with_range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=03ed13d5e2b8b2aaf89c55ba3cd48dae out='01BC6789 abcBC6789 a9|2\n'
+run clang rc=0 md5=03ed13d5e2b8b2aaf89c55ba3cd48dae out='01BC6789 abcBC6789 a9|2\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): replace_with_range/case.cpp:9:4: error: no matching function: the argument has no implicit conversion t
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=baf65eae1bd5f1c97856348ef01083bd out='a234def\n'
+run clang rc=0 md5=baf65eae1bd5f1c97856348ef01083bd out='a234def\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): replace_with_range/repro_min.cpp:6:4: error: no matching function: the argument has no implicit convers

@@ -1,0 +1,10 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>, anonymous)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "wstring append_range" -> 0 hits
+q: "wstring insert_range" -> 0 hits
+q: "basic_string wchar_t" -> 0 hits
+q: "wide string ranges" -> 0 hits
+q: "append_range" -> 1 hit: #701 (FTM macros only)
+q: "wstring" -> local snapshot: #503/#502/#504/#511/#537/#856/#1010/#1011 (perf/stream issues, none about missing range members on basic_string<wchar_t>)
+=> NOT a duplicate: no existing issue about basic_string<wchar_t/u16char_t/u32char_t> missing assign_range/append_range/insert_range/replace_with_range.

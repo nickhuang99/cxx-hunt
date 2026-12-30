@@ -1,0 +1,25 @@
+# basic_string-insert_range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=5b3dbbdefd93fb09721dd773abfe281d out='hXYello|7|X hXYello|1 hXYello!\n'
+run clang rc=0 md5=5b3dbbdefd93fb09721dd773abfe281d out='hXYello|7|X hXYello|1 hXYello!\n'
+run ftlc  rc=0 md5=5b3dbbdefd93fb09721dd773abfe281d out='hXYello|7|X hXYello|1 hXYello!\n'
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=-6 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+compile_err_first(gcc): basic_string-insert_range/repro_min.cpp:6:17: error: no matching function for call to 'std::__cxx11::ba
+compile_err_first(clang): basic_string-insert_range/repro_min.cpp:6:5: error: no matching member function for call to 'insert_ran
+
+-- neg.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=-6 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+compile_err_first(gcc): basic_string-insert_range/neg.cpp:6:17: error: no matching function for call to 'std::__cxx11::basic_st
+compile_err_first(clang): basic_string-insert_range/neg.cpp:6:5: error: no matching member function for call to 'insert_range'

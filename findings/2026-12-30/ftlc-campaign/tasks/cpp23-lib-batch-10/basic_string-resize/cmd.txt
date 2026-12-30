@@ -1,0 +1,11 @@
+# three-way commands for basic_string-resize (all intermediate files only in a mktemp sandbox SB=/tmp/ftlc-worker-<XXXXXX>)
+# clang 23.1.7 uses libstdc++ 16.2.0 headers (/usr/include/c++/11 is GCC 11 and lacks C++23 pieces)
+# --- case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/case.cpp -o $SB/out/ftlc.out ; $SB/out/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/case.cpp -o $SB/out/gcc.out ; $SB/out/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -isystem /usr/include/x86_64-linux-gnu $SB/case.cpp -o $SB/out/clang.out -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++ ; $SB/out/clang.out
+# FTM probe
+printf '#include <string>\n#include <string_view>\n' > $SB/hdr.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -dM -E -x c++ $SB/hdr.cpp | grep __cpp_lib_
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -dM -E -x c++ $SB/hdr.cpp | grep __cpp_lib_string
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /usr/include/x86_64-linux-gnu -dM -E -x c++ $SB/hdr.cpp | grep __cpp_lib_string

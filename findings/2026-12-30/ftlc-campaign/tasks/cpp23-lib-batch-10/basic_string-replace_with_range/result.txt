@@ -1,0 +1,25 @@
+# basic_string-replace_with_range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=ca13a2b2c3ab9aecc3410641684a67c0 out='hello_|1 ello_|5 ello_!\n'
+run clang rc=0 md5=ca13a2b2c3ab9aecc3410641684a67c0 out='hello_|1 ello_|5 ello_!\n'
+run ftlc  rc=0 md5=ca13a2b2c3ab9aecc3410641684a67c0 out='hello_|1 ello_|5 ello_!\n'
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=baf65eae1bd5f1c97856348ef01083bd out='a234def\n'
+run clang rc=0 md5=baf65eae1bd5f1c97856348ef01083bd out='a234def\n'
+run ftlc  rc=not_run
+compile_err_first(ftlc): basic_string-replace_with_range/repro_min.cpp:6:4: error: no matching function: the argument has no imp
+
+-- neg.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=not_run
+compile_err_first(gcc): basic_string-replace_with_range/neg.cpp:6:23: error: no matching function for call to 'std::__cxx11::ba
+compile_err_first(clang): basic_string-replace_with_range/neg.cpp:6:5: error: no matching member function for call to 'replace_wi
+compile_err_first(ftlc): basic_string-replace_with_range/neg.cpp:6:5: error: no matching member function for call to 'replace_wi

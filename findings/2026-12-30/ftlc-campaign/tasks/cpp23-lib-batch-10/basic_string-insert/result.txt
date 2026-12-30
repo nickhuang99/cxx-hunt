@@ -1,0 +1,17 @@
+# basic_string-insert -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=aa8a52a5693df1454aa1d7d1622f21ba out='aXYbc ##aXYbc #23#aXYbc #23#aXYbczzz S#23#aXYbczzz|S|1 S#23#aXYbczzz..|1\n'
+run clang rc=0 md5=aa8a52a5693df1454aa1d7d1622f21ba out='aXYbc ##aXYbc #23#aXYbc #23#aXYbczzz S#23#aXYbczzz|S|1 S#23#aXYbczzz..|1\n'
+run ftlc  rc=0 md5=aa8a52a5693df1454aa1d7d1622f21ba out='aXYbc ##aXYbc #23#aXYbc #23#aXYbczzz S#23#aXYbczzz|S|1 S#23#aXYbczzz..|1\n'
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=0 md5=9bf0cb86b1f74803663ede296187fcee out='XYab\n'
+compile_err_first(gcc): basic_string-insert/repro_min.cpp:5:11: error: no matching function for call to 'std::__cxx11::basic_st
+compile_err_first(clang): basic_string-insert/repro_min.cpp:5:5: error: no matching member function for call to 'insert'

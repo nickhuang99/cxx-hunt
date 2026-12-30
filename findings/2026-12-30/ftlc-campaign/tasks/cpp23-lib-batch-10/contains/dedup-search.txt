@@ -1,0 +1,8 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>, anonymous)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "contains ambiguous" -> 1 hit: #225 (AArch64 C ABI linking) — unrelated
+q: ""string contains int"" -> 25 hits, top: #1031 find/compare derived-from-string, #1154 termios macros, #701 FTM — none about contains(int) accepted
+q: "string contains int" -> 25 hits, none about contains(int)/contains(0L) ambiguity
+q: "contains(0)" -> local snapshot: 0 hits
+=> NOT a duplicate: no existing issue about std::basic_string::contains(int/0/0L) accepting an ambiguous integer argument (gcc/clang: ambiguous overload).

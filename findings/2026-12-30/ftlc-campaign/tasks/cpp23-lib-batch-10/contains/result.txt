@@ -1,0 +1,17 @@
+# contains -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=02a00a3f29e4596526e3b0c8eb20e912 out='1101 101 11\n'
+run clang rc=0 md5=02a00a3f29e4596526e3b0c8eb20e912 out='1101 101 11\n'
+run ftlc  rc=0 md5=02a00a3f29e4596526e3b0c8eb20e912 out='1101 101 11\n'
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=not_run
+run clang rc=not_run
+run ftlc  rc=0 md5=897316929176464ebc9ad085f31e7284 out='0\n'
+compile_err_first(gcc): contains/repro_min.cpp:3:71: error: call of overloaded 'contains(long int)' is ambiguous
+compile_err_first(clang): contains/repro_min.cpp:3:63: error: call to member function 'contains' is ambiguous
