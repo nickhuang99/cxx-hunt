@@ -1,0 +1,1 @@
+1237 (duplicate of cpp11-batch-04/05-opaque-enum; same repro `enum E;`)
