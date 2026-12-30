@@ -1,0 +1,7 @@
+# binomial-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='range-bad=0 mean-band=1\nt-ok=1 p-ok=1\nminmax-ok=1 1\nt1-ok=1\nparam-ok=1\n' md5=04fd97b00dd5
+clang cc=0 run=0 stdout='range-bad=0 mean-band=1\nt-ok=1 p-ok=1\nminmax-ok=1 1\nt1-ok=1\nparam-ok=1\n' md5=04fd97b00dd5
+ftlc  cc=0 run=0 stdout='range-bad=0 mean-band=1\nt-ok=1 p-ok=1\nminmax-ok=1 1\nt1-ok=1\nparam-ok=1\n' md5=04fd97b00dd5
+

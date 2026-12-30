@@ -1,0 +1,14 @@
+# shuffle-order-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='k-ok=1 minmax-ok=1\ncopy-eq=1\ninrange=1\ndiffers-from-base=1\nafter-discard-ok=1\n' md5=889e7f9f0512
+clang cc=0 run=0 stdout='k-ok=1 minmax-ok=1\ncopy-eq=1\ninrange=1\ndiffers-from-base=1\nafter-discard-ok=1\n' md5=889e7f9f0512
+ftlc  cc=0 run=0 stdout='k-ok=1 minmax-ok=1\ncopy-eq=1\ninrange=1\ndiffers-from-base=1\nafter-discard-ok=1\n' md5=889e7f9f0512
+
+## probe_invalid_params.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:1802:24: error: static assertion failed: template argument substituting __k out of bound
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/random.h:1328:21: error: static assertion failed due to requirement '1U <= 0UL': template argument substituting __k out of bound
+ftlc  cc=0 run=0 stdout='' md5=-
+

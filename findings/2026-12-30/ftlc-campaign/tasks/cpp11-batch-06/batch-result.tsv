@@ -1,0 +1,20 @@
+floating-point-environment	Floating-point environment	N1933	0	0	0	true	支持	case md5 81a0db6643d1 agree (fenv get/set/round/raise/test/restore + real 1/0); probe_extra agree; -O2 FENV_ACCESS fold = known #725 closed (-O0 agree)
+discard-block-engine	discard_block_engine	N1933	0	0	0	true	DIFF	case md5 499649d5260b agree; DIFF probe_invalid_params r>p accepted by ftlc -> known #1002 item4 (open), no new issue
+independent-bits-engine	independent_bits_engine	N1933	0	0	0	true	DIFF	case md5 fc89bde1b8de agree; DIFF probe_invalid_params w>digits accepted by ftlc -> known #1002 item5 (open), no new issue
+shuffle-order-engine	shuffle_order_engine	N1933	0	0	0	true	DIFF	case md5 889e7f9f0512 agree; DIFF probe_invalid_params k=0 accepted by ftlc -> known #1002 item3 (open), no new issue
+generate-canonical	generate_canonical	N1933	0	0	0	true	支持	case md5 ddb86f46d048 agree (double/53, bits24, float/10); probe gcc==ftlc on 9 engines (clang uses c++11 libstdc++ headers -> differs from gcc, not ftlc)
+uniform-int-distribution	uniform_int_distribution	N1933	0	0	0	true	支持	case md5 0f9f591b736e agree (dice faces, long long full range, a==b); probe param_type/stream/reset agree
+uniform-real-distribution	uniform_real_distribution	N1933	0	0	0	true	支持	case md5 530d1d0921f4 agree ([0,1) half-open, negative range, float, reparam); probe stream/reset agree
+random-device	random_device	N1933	0	0	0	true	DIFF	case md5 306892c1c213 agree; DIFF copy ctor accepted by ftlc (min_repro_copy.cpp, probe_copyability static_assert) -> known #1080 item3 (open); bad token not thrown (impl-defined, noted) no new issue
+linear-congruential-engine	linear_congruential_engine	N1933	0	0	0	true	DIFF	case md5 4782dbe3b337 agree; DIFF probe_invalid_params a>=m accepted -> known #1002 item2; DIFF probe_seedseq_2p32 m=2^32 seed_seq k wrong -> known #1002 item1 (both open), no new issue
+mersenne-twister-engine	mersenne_twister_engine	N1933	0	0	0	true	DIFF	case md5 d85f02947244 agree (seed 5489, v1=3499211612, discard, 6696B stream restore); DIFF probe_narrow u16/w8 out of range -> known #1080 item1 (open), no new issue
+subtract-with-carry-engine	subtract_with_carry_engine	N1933	0	0	0	true	DIFF	case md5 7c2fe007ca34 agree (lags, stream restore, discard, ranlux48_base); DIFF min_repro_invalid_lags s>r accepted by ftlc -> known #1141 (open), no new issue
+bernoulli-distribution	bernoulli_distribution	N1933	0	0	0	true	支持	case md5 eb17fd774047 agree (p .5/1/0, param); probe stream-eq/reset agree
+binomial-distribution	binomial_distribution	N1933	0	0	0	true	支持	case md5 04fd97b00dd5 agree (mean band, t/p, param); probe p0/p1 boundary agree
+negative-binomial-distribution	negative_binomial_distribution	N1933	0	0	0	true	支持	case md5 93c08c2ad019 agree (nonneg mean band, k/p, param)
+geometric-distribution	geometric_distribution	N1933	0	0	0	true	支持	case md5 09ea665a78d4 agree (mean band, p near 1, param; p=1.0 invalid per libstdc++ assert)
+poisson-distribution	poisson_distribution	N1933	0	0	0	true	支持	case md5 9bfada20680b agree (mean band, large mean 1000, param)
+exponential-distribution	exponential_distribution	N1933	0	0	0	true	支持	case md5 0328a8ecc50f agree (mean 1/lambda band, lambda, float, param)
+gamma-distribution	gamma_distribution	N1933	0	0	0	true	支持	case md5 8cefa0188de2 agree (mean alpha*beta band, alpha<1 branch, param)
+weibull-distribution	weibull_distribution	N1933	0	0	0	true	支持	case md5 0521340ec169 agree (mean band 0.886, a/b, param)
+extreme-value-distribution	extreme_value_distribution	N1933	0	0	0	true	支持	case md5 eeb84f48cdea agree (Gumbel mean band, shifted 11.15, param)

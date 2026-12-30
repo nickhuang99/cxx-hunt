@@ -1,0 +1,19 @@
+# linear-congruential-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-codsvgeb)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='params-ok=1 16807 0 2147483647\nzero-seed-ok=1\nfirst-value=16807\neq-discard=1\nstream-restore-ok=1\nseedseq-eq=1 nondefault=1\n' md5=4782dbe3b337
+clang cc=0 run=0 stdout='params-ok=1 16807 0 2147483647\nzero-seed-ok=1\nfirst-value=16807\neq-discard=1\nstream-restore-ok=1\nseedseq-eq=1 nondefault=1\n' md5=4782dbe3b337
+ftlc  cc=0 run=0 stdout='params-ok=1 16807 0 2147483647\nzero-seed-ok=1\nfirst-value=16807\neq-discard=1\nstream-restore-ok=1\nseedseq-eq=1 nondefault=1\n' md5=4782dbe3b337
+
+## probe_invalid_params.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:707:31: error: static assertion failed: template argument substituting __m out of bounds
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/random.h:259:21: error: static assertion failed due to requirement '10U == 0U || (11U < 10U && 0U < 10U)': template argument substituting __m out of bounds
+ftlc  cc=0 run=0 stdout='lcg-invalid-accepted=1\n' md5=8e5602f8e969
+
+## probe_seedseq_2p32.cpp
+gcc   cc=0 run=0 stdout='3820020411 1920232872\n' md5=6900135df943
+clang cc=0 run=0 stdout='3820020411 1920232872\n' md5=6900135df943
+ftlc  cc=0 run=0 stdout='87908366 439541831\n' md5=613f7af97e29
+

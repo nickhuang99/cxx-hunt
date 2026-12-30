@@ -1,0 +1,7 @@
+# exponential-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='nonneg=1 mean-band=1\nlambda-ok=1 minmax-ok=1 0\nfloat-nonneg=1\nparam-ok=1\n' md5=0328a8ecc50f
+clang cc=0 run=0 stdout='nonneg=1 mean-band=1\nlambda-ok=1 minmax-ok=1 0\nfloat-nonneg=1\nparam-ok=1\n' md5=0328a8ecc50f
+ftlc  cc=0 run=0 stdout='nonneg=1 mean-band=1\nlambda-ok=1 minmax-ok=1 0\nfloat-nonneg=1\nparam-ok=1\n' md5=0328a8ecc50f
+

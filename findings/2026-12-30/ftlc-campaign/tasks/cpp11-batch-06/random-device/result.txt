@@ -1,0 +1,25 @@
+# random-device — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='entropy-ok=1\nnot-all-same=1\nminmax-ok=1\ndefault-usable=1\n' md5=306892c1c213
+clang cc=0 run=0 stdout='entropy-ok=1\nnot-all-same=1\nminmax-ok=1\ndefault-usable=1\n' md5=306892c1c213
+ftlc  cc=0 run=0 stdout='entropy-ok=1\nnot-all-same=1\nminmax-ok=1\ndefault-usable=1\n' md5=306892c1c213
+
+## min_repro_copy.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c583-f08e-7932-bf83-da1613c55fa3/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-06/random-device/min_repro_copy.cpp:5:25: error: use of deleted function 'std::random_device::random_device(const std::random_devi
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c583-f08e-7932-bf83-da1613c55fa3/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-06/random-device/min_repro_copy.cpp:5:22: error: call to deleted constructor of 'std::random_device'
+ftlc  cc=0 run=0 stdout='copied 114630415 2444945651\n' md5=eac669b36972
+
+## probe_copyability.cpp
+gcc   cc=0 run=0 stdout='' md5=-
+clang cc=0 run=0 stdout='' md5=-
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /home/nick/workspace/01a2c583-f08e-7932-bf83-da1613c55fa3/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-06/random-device/probe_copyability.cpp:4:17: error: static assertion failed: random_device must not be copy constructible
+
+## probe_token.cpp
+gcc   cc=0 run=0 stdout='bad-token-threw=1\n' md5=9c0c5aebb197
+clang cc=0 run=0 stdout='bad-token-threw=1\n' md5=9c0c5aebb197
+ftlc  cc=0 run=0 stdout='bad-token-threw=0 v_le_max=1\n' md5=35ba84acfa1f
+

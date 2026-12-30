@@ -1,0 +1,7 @@
+# uniform-int-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='all-faces-hit=1\nrange-ok=1\nminmax-ok=1\nfull-range-ok=1\ndegenerate=1\n' md5=0f9f591b736e
+clang cc=0 run=0 stdout='all-faces-hit=1\nrange-ok=1\nminmax-ok=1\nfull-range-ok=1\ndegenerate=1\n' md5=0f9f591b736e
+ftlc  cc=0 run=0 stdout='all-faces-hit=1\nrange-ok=1\nminmax-ok=1\nfull-range-ok=1\ndegenerate=1\n' md5=0f9f591b736e
+

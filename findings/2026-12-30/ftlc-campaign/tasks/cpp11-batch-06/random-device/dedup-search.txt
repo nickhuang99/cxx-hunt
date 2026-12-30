@@ -1,0 +1,24 @@
+# GitHub 查重记录（curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>"，匿名 API，间隔 >=8s）
+# 查询时间 2026-12-30（本 run）
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+random_device"
+total 3
+  #943 open std::random_device still issues a fresh getrandom syscall per call
+  #1080 open C++23: narrow mersenne_twister_engine produces out-of-range values, seed_seq and random_device are incorrectly copyable
+  #477 closed std::random_device issues a fresh getrandom syscall per call
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+random_device+token"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+random_device+throw"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+in:title+random"
+total 7
+  #1352
+  #1002
+  #830
+  #943
+  #1080
+  #986
+  #477

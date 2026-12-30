@@ -1,0 +1,14 @@
+# subtract-with-carry-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-y4nhef17)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='minmax-ok=1\nv1-nonzero=1 inrange=1\nlag-ok=1\neq-ok=1\nneg-seed-ok=1\nstream-restore-ok=1\ndiscard-ok=1\nranlux48-range-ok=1\n' md5=7c2fe007ca34
+clang cc=0 run=0 stdout='minmax-ok=1\nv1-nonzero=1 inrange=1\nlag-ok=1\neq-ok=1\nneg-seed-ok=1\nstream-restore-ok=1\ndiscard-ok=1\nranlux48-range-ok=1\n' md5=7c2fe007ca34
+ftlc  cc=0 run=0 stdout='minmax-ok=1\nv1-nonzero=1 inrange=1\nlag-ok=1\neq-ok=1\nneg-seed-ok=1\nstream-restore-ok=1\ndiscard-ok=1\nranlux48-range-ok=1\n' md5=7c2fe007ca34
+
+## min_repro_invalid_lags.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:1154:37: error: static assertion failed: 0 < s < r
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/random.h:696:33: error: static assertion failed due to requirement '10UL < 5UL': 0 < s < r
+ftlc  cc=0 run=0 stdout='' md5=-
+

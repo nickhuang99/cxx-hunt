@@ -1,0 +1,7 @@
+# generate-canonical — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='in01-bad=0 mean-in-half=1\nbits24-inrange=1\nfloat-inrange=1\n' md5=ddb86f46d048
+clang cc=0 run=0 stdout='in01-bad=0 mean-in-half=1\nbits24-inrange=1\nfloat-inrange=1\n' md5=ddb86f46d048
+ftlc  cc=0 run=0 stdout='in01-bad=0 mean-in-half=1\nbits24-inrange=1\nfloat-inrange=1\n' md5=ddb86f46d048
+

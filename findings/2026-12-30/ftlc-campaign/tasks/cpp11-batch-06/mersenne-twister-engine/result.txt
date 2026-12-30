@@ -1,0 +1,12 @@
+# mersenne-twister-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='minmax-ok=1\nseed-5489-eq-default=1\nv1=3499211612\nnstate-ok=1\nwordsize-ok=1\ndiscard-ok=1\nstream-restore-ok=1 stream-bytes->0=1\n64-inrange=1\n' md5=d85f02947244
+clang cc=0 run=0 stdout='minmax-ok=1\nseed-5489-eq-default=1\nv1=3499211612\nnstate-ok=1\nwordsize-ok=1\ndiscard-ok=1\nstream-restore-ok=1 stream-bytes->0=1\n64-inrange=1\n' md5=d85f02947244
+ftlc  cc=0 run=0 stdout='minmax-ok=1\nseed-5489-eq-default=1\nv1=3499211612\nnstate-ok=1\nwordsize-ok=1\ndiscard-ok=1\nstream-restore-ok=1 stream-bytes->0=1\n64-inrange=1\n' md5=d85f02947244
+
+## probe_narrow.cpp
+gcc   cc=0 run=0 stdout='max=255 130 108 185 3 58\n' md5=47bc309bf133
+clang cc=0 run=0 stdout='max=255 130 108 185 3 58\n' md5=47bc309bf133
+ftlc  cc=0 run=0 stdout='max=65535 63611 64862 33047 64867 33754\n' md5=2d9c0e9f24df
+

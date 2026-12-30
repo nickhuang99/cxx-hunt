@@ -1,0 +1,14 @@
+# discard-block-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='minmax-ok=1\nstatic-ok=5 3 1\neq-ok=1\nfirst3-matches-base=1\ninrange=1\nseed-ok=1\n' md5=499649d5260b
+clang cc=0 run=0 stdout='minmax-ok=1\nstatic-ok=5 3 1\neq-ok=1\nfirst3-matches-base=1\ninrange=1\nseed-ok=1\n' md5=499649d5260b
+ftlc  cc=0 run=0 stdout='minmax-ok=1\nstatic-ok=5 3 1\neq-ok=1\nfirst3-matches-base=1\ninrange=1\nseed-ok=1\n' md5=499649d5260b
+
+## probe_invalid_params.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:1349:37: error: static assertion failed: template argument substituting __r out of bounds
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/random.h:886:33: error: static assertion failed due to requirement '3UL <= 2UL': template argument substituting __r out of bounds
+ftlc  cc=0 run=0 stdout='' md5=-
+

@@ -1,0 +1,10 @@
+# GitHub 查重记录（curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>"，匿名 API，间隔 >=8s）
+# 查询时间 2026-12-30（本 run）
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+discard_block_engine"
+total 1
+  #1002 open C++23: random engine seed sequence and four invalid parameter defects
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+random+parameter"
+total 1
+  #1002 open ...

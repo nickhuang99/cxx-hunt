@@ -1,0 +1,27 @@
+# GitHub 查重记录（curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>"，匿名 API，间隔 >=8s）
+# 查询时间 2026-12-30（本 run）
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+subtract_with_carry"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+long_lag"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+short_lag"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+ranlux24_base"
+total 0
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+subtract+with+carry+lag"
+total 1
+  #1141 open C++23: subtract_with_carry_engine accepts four forbidden template-parameter relations
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc+invalid+lag"
+total 1
+  #1141 open ...
+
+$ curl -s "https://api.github.com/search/issues?q=repo:rysana-os/ftlc++in:title+subtract"
+total 2
+  #1141 open ...
+  #651 closed default_seed wrong type for unsigned short

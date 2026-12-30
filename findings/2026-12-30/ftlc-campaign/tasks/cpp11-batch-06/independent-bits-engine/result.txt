@@ -1,0 +1,14 @@
+# independent-bits-engine — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='minmax-ok=1\nout-of-range=0 nonconstant=1\n33bit-inrange=1\n1bit-sum-in01=1\ndiscard-ok=1\n' md5=fc89bde1b8de
+clang cc=0 run=0 stdout='minmax-ok=1\nout-of-range=0 nonconstant=1\n33bit-inrange=1\n1bit-sum-in01=1\ndiscard-ok=1\n' md5=fc89bde1b8de
+ftlc  cc=0 run=0 stdout='minmax-ok=1\nout-of-range=0 nonconstant=1\n33bit-inrange=1\n1bit-sum-in01=1\ndiscard-ok=1\n' md5=fc89bde1b8de
+
+## probe_invalid_params.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:1577:37: error: static assertion failed: template argument substituting __w out of bounds
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /usr/include/c++/11/bits/random.h:1109:33: error: static assertion failed due to requirement '33UL <= std::numeric_limits<unsigned int>::digits': template argument substituting __w out of bounds
+ftlc  cc=0 run=0 stdout='' md5=-
+

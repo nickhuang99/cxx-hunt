@@ -1,0 +1,7 @@
+# uniform-real-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='halfopen-bad=0 mean-band=1\nab-ok=1\nneg-inrange=1\nfloat-inrange=1\nreparam-inrange=1\n' md5=530d1d0921f4
+clang cc=0 run=0 stdout='halfopen-bad=0 mean-band=1\nab-ok=1\nneg-inrange=1\nfloat-inrange=1\nreparam-inrange=1\n' md5=530d1d0921f4
+ftlc  cc=0 run=0 stdout='halfopen-bad=0 mean-band=1\nab-ok=1\nneg-inrange=1\nfloat-inrange=1\nreparam-inrange=1\n' md5=530d1d0921f4
+

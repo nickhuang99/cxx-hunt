@@ -1,0 +1,17 @@
+# floating-point-environment — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-y4nhef17)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='round-default-ok=1\nsetround-ok=1\nflag-raised=1\nflag-cleared=1\ndivzero-flag=1 nonzero=1\nrestored-round-ok=1\n' md5=81a0db6643d1
+clang cc=0 run=0 stdout='round-default-ok=1\nsetround-ok=1\nflag-raised=1\nflag-cleared=1\ndivzero-flag=1 nonzero=1\nrestored-round-ok=1\n' md5=81a0db6643d1
+ftlc  cc=0 run=0 stdout='round-default-ok=1\nsetround-ok=1\nflag-raised=1\nflag-cleared=1\ndivzero-flag=1 nonzero=1\nrestored-round-ok=1\n' md5=81a0db6643d1
+
+## probe_extra.cpp
+gcc   cc=0 run=0 stdout='setexceptflag-ok=1\nheld-flag=1\nupdated-flag=1\nround-modes 0 1024 2048\nup=1\ndown=1\nzero=1\ndfl-clears=1\n' md5=2e323077d379
+clang cc=0 run=0 stdout='setexceptflag-ok=1\nheld-flag=1\nupdated-flag=1\nround-modes 0 1024 2048\nup=1\ndown=1\nzero=1\ndfl-clears=1\n' md5=2e323077d379
+ftlc  cc=0 run=0 stdout='setexceptflag-ok=1\nheld-flag=1\nupdated-flag=1\nround-modes 0 1024 2048\nup=1\ndown=1\nzero=1\ndfl-clears=1\n' md5=2e323077d379
+
+## probe_fenv_access_overflow.cpp
+gcc   cc=0 run=0 stdout='rt-overflow=1\nfolded-overflow=1 z>1e308=1\ndown-q=0.33333333333333331\n' md5=8e69eaf157e3
+clang cc=0 run=0 stdout='rt-overflow=1\nfolded-overflow=1 z>1e308=1\ndown-q=0.33333333333333331\n' md5=8e69eaf157e3
+ftlc  cc=0 run=0 stdout='rt-overflow=1\nfolded-overflow=1 z>1e308=1\ndown-q=0.33333333333333331\n' md5=8e69eaf157e3
+

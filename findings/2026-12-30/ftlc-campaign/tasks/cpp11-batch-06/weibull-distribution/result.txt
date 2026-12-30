@@ -1,0 +1,7 @@
+# weibull-distribution — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-cw8xg1p5)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='nonneg=1 mean-band=1\nparams-ok=1 1\nminmax-ok=1\nparam-ok=1\n' md5=0521340ec169
+clang cc=0 run=0 stdout='nonneg=1 mean-band=1\nparams-ok=1 1\nminmax-ok=1\nparam-ok=1\n' md5=0521340ec169
+ftlc  cc=0 run=0 stdout='nonneg=1 mean-band=1\nparams-ok=1 1\nminmax-ok=1\nparam-ok=1\n' md5=0521340ec169
+
