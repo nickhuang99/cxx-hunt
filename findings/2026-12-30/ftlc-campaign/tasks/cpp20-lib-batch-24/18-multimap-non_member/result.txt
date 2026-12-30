@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nsp_lt=1 sp_eq=1\nprefix_sp_lt=1\norder_eq=0 order_sp=1\nswap_noexcept=1 a_size=2 d_size=3\nerase_if=2 size=0\nstr_lt=1 str_eq=1\n' md5=d36ccf64f954
+clang cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nsp_lt=1 sp_eq=1\nprefix_sp_lt=1\norder_eq=0 order_sp=1\nswap_noexcept=1 a_size=2 d_size=3\nerase_if=2 size=0\nstr_lt=1 str_eq=1\n' md5=d36ccf64f954
+ftlc  cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nsp_lt=1 sp_eq=1\nprefix_sp_lt=1\norder_eq=0 order_sp=1\nswap_noexcept=1 a_size=2 d_size=3\nerase_if=2 size=0\nstr_lt=1 str_eq=1\n' md5=d36ccf64f954

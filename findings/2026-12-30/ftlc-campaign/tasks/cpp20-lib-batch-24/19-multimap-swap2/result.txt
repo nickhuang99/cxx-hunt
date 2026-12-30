@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='after_swap a_size=1 a_has1=0 a_has2=1 b_size=2 b_has1=2\nswap_noexcept=1 member_noexcept=1\nempty_swap e_size=1 a_empty=1\nusing_swap a_size=1 e_empty=1\nstr_swap s1=j s2=k\n' md5=316154909a12
+clang cc=0 run=0 stdout='after_swap a_size=1 a_has1=0 a_has2=1 b_size=2 b_has1=2\nswap_noexcept=1 member_noexcept=1\nempty_swap e_size=1 a_empty=1\nusing_swap a_size=1 e_empty=1\nstr_swap s1=j s2=k\n' md5=316154909a12
+ftlc  cc=0 run=0 stdout='after_swap a_size=1 a_has1=0 a_has2=1 b_size=2 b_has1=2\nswap_noexcept=1 member_noexcept=1\nempty_swap e_size=1 a_empty=1\nusing_swap a_size=1 e_empty=1\nstr_swap s1=j s2=k\n' md5=316154909a12

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='erase1=3 size=3\nafter_erase: 2 3 4\nerase99=0\nerase_if_even=2\nafter_erase_if: 3\nerase_if_all=1 empty=1\nempty_erase=0\nall_equal=3 empty=1\nnomatch=0\nsurvivors: 1 2\n' md5=1022b03ef1fa
+clang cc=0 run=0 stdout='erase1=3 size=3\nafter_erase: 2 3 4\nerase99=0\nerase_if_even=2\nafter_erase_if: 3\nerase_if_all=1 empty=1\nempty_erase=0\nall_equal=3 empty=1\nnomatch=0\nsurvivors: 1 2\n' md5=1022b03ef1fa
+ftlc  cc=0 run=0 stdout='erase1=3 size=3\nafter_erase: 2 3 4\nerase99=0\nerase_if_even=2\nafter_erase_if: 3\nerase_if_all=1 empty=1\nempty_erase=0\nall_equal=3 empty=1\nnomatch=0\nsurvivors: 1 2\n' md5=1022b03ef1fa

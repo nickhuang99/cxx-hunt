@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='bytes_size=12 size_bytes=12 same=1\nnbytes=12\nwrote lo: 0 -> 127 (endian_ok=1)\ndyn size=16 ext_dyn=1\nconst_ok=1 const_byte_size=8 writable_const=0 writable_mut=1\nempty=0\n' md5=9c56e0b6d0b0
+clang cc=0 run=0 stdout='bytes_size=12 size_bytes=12 same=1\nnbytes=12\nwrote lo: 0 -> 127 (endian_ok=1)\ndyn size=16 ext_dyn=1\nconst_ok=1 const_byte_size=8 writable_const=0 writable_mut=1\nempty=0\n' md5=9c56e0b6d0b0
+ftlc  cc=0 run=0 stdout='bytes_size=12 size_bytes=12 same=1\nnbytes=12\nwrote lo: 0 -> 127 (endian_ok=1)\ndyn size=16 ext_dyn=1\nconst_ok=1 const_byte_size=8 writable_const=0 writable_mut=1\nempty=0\n' md5=9c56e0b6d0b0

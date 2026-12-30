@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='found=1 in_range=1 val_is_one_of=1\neq_count=3 count=3\nmissing=1\nconst_find=1 val=b is_const_iter=1\nempty=1\nhetero_a=1 a_count=2 hetero_bb=1 missing=1\ner_consistent=1\n' md5=acfed2ff1c89
+clang cc=0 run=0 stdout='found=1 in_range=1 val_is_one_of=1\neq_count=3 count=3\nmissing=1\nconst_find=1 val=b is_const_iter=1\nempty=1\nhetero_a=1 a_count=2 hetero_bb=1 missing=1\ner_consistent=1\n' md5=acfed2ff1c89
+ftlc  cc=0 run=0 stdout='found=1 in_range=1 val_is_one_of=1\neq_count=3 count=3\nmissing=1\nconst_find=1 val=b is_const_iter=1\nempty=1\nhetero_a=1 a_count=2 hetero_bb=1 missing=1\ner_consistent=1\n' md5=acfed2ff1c89

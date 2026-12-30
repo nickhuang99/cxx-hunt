@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='erase_even_keys=2 size=3\n 1:a 3:c 5:e\nerase_val_c=1 size=2\nnomatch=0\nall=2 empty=1\nempty_again=0\nstr_erase=2 size=1 has_a=1\n' md5=be2d4719087b
+clang cc=0 run=0 stdout='erase_even_keys=2 size=3\n 1:a 3:c 5:e\nerase_val_c=1 size=2\nnomatch=0\nall=2 empty=1\nempty_again=0\nstr_erase=2 size=1 has_a=1\n' md5=be2d4719087b
+ftlc  cc=0 run=0 stdout='erase_even_keys=2 size=3\n 1:a 3:c 5:e\nerase_val_c=1 size=2\nnomatch=0\nall=2 empty=1\nempty_again=0\nstr_erase=2 size=1 has_a=1\n' md5=be2d4719087b

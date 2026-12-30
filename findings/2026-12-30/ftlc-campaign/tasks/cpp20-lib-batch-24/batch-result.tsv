@@ -1,0 +1,20 @@
+01-forward_list-operator_cmp	operator==,<=> (std::forward_list)	P1614R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 5b4c02c07178 一致
+02-forward_list-erase2	std::erase / std::erase_if (std::forward_list)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 1022b03ef1fa 一致
+03-multimap-contains	std::multimap::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 90347803322c 一致
+04-multimap-erase_if	std::erase_if (std::multimap)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 913a036c3211 一致
+05-unordered_multiset-contains	std::unordered_multiset::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 08518ece0c98 一致
+06-unordered_multiset-erase_if	std::erase_if (std::unordered_multiset)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 1915026c004d 一致
+07-unordered_multimap-contains	std::unordered_multimap::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 510ac0c438ae 一致
+08-unordered_multimap-erase_if	std::erase_if (std::unordered_multimap)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 302e052f7621 一致
+09-stack-operator_cmp	operator==,<=> (std::stack)	P1614R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 4994fe1aef0c 一致
+10-map-contains	std::map::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 fc4bd3e489b9 一致
+11-map-operator_cmp	operator==,<=> (std::map)	P1614R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 afa54c4d0743 一致
+12-map-erase_if	std::erase_if (std::map)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 be2d4719087b 一致
+13-deque-erase2	std::erase / std::erase_if (std::deque)	P1209R0	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 957c061182f8 一致
+14-span-as_bytes	std::as_bytes / std::as_writable_bytes	P0122R7	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 9c56e0b6d0b0 一致
+15-span-dynamic_extent	std::dynamic_extent	P0122R7	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 6838e2b6cced 一致
+16-unordered_set-contains	std::unordered_set::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 d456520f75ca 一致
+17-unordered_map-contains	std::unordered_map::contains	P0458R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 c5360bc18f70 一致
+18-multimap-non_member	multimap non-member functions	P1614R2	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 d36ccf64f954 一致
+19-multimap-swap2	std::swap (std::multimap)	—（std::swap 特化，C++20 前的 [multimap.special]）	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 316154909a12 一致
+20-multimap-find	std::multimap::find	—（C++14 异构 find；batch 按 page 表列入）	0	0	0	true	支持	case.cpp 三方 cc=0 run=0 md5 acfed2ff1c89 一致

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 ne=1\nlt=1 gt=1 le=1 ge=0\nprefix lt=1 gt=1\nspaceship=1 eq=1\nempty eq=1 lt=1\nonlylt lt=1 eq=0 ge=0\nonlylt sp=1\nstr lt=1 eq=1\n' md5=5b4c02c07178
+clang cc=0 run=0 stdout='eq=1 ne=1\nlt=1 gt=1 le=1 ge=0\nprefix lt=1 gt=1\nspaceship=1 eq=1\nempty eq=1 lt=1\nonlylt lt=1 eq=0 ge=0\nonlylt sp=1\nstr lt=1 eq=1\n' md5=5b4c02c07178
+ftlc  cc=0 run=0 stdout='eq=1 ne=1\nlt=1 gt=1 le=1 ge=0\nprefix lt=1 gt=1\nspaceship=1 eq=1\nempty eq=1 lt=1\nonlylt lt=1 eq=0 ge=0\nonlylt sp=1\nstr lt=1 eq=1\n' md5=5b4c02c07178

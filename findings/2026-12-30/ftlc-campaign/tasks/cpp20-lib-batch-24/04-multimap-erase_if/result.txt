@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='erase_key1=2 size=3\n 2:b 2:e 3:d\nerase_val_gt_c=2 size=1\n 2:b\nerase_all=1 empty=1\nempty_again=0\nnomatch=0\nerase_a=2 size=2 b:2 c:4\n' md5=913a036c3211
+clang cc=0 run=0 stdout='erase_key1=2 size=3\n 2:b 2:e 3:d\nerase_val_gt_c=2 size=1\n 2:b\nerase_all=1 empty=1\nempty_again=0\nnomatch=0\nerase_a=2 size=2 b:2 c:4\n' md5=913a036c3211
+ftlc  cc=0 run=0 stdout='erase_key1=2 size=3\n 2:b 2:e 3:d\nerase_val_gt_c=2 size=1\n 2:b\nerase_all=1 empty=1\nempty_again=0\nnomatch=0\nerase_a=2 size=2 b:2 c:4\n' md5=913a036c3211

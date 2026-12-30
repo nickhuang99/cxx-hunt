@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='dynamic_extent_is_max=1\ndefault_dyn=1 static4=1\ndyn_size=6 static_size=6 static_size_bytes=24\npart_size=3\nsub1_ext_dyn=1 sub1_size=4 sub2_ext=3 sub2_size=3\nfirst2=2 last2=2\nas_bytes_ext=24\nempty_size=' md5=6838e2b6cced
+clang cc=0 run=0 stdout='dynamic_extent_is_max=1\ndefault_dyn=1 static4=1\ndyn_size=6 static_size=6 static_size_bytes=24\npart_size=3\nsub1_ext_dyn=1 sub1_size=4 sub2_ext=3 sub2_size=3\nfirst2=2 last2=2\nas_bytes_ext=24\nempty_size=' md5=6838e2b6cced
+ftlc  cc=0 run=0 stdout='dynamic_extent_is_max=1\ndefault_dyn=1 static4=1\ndyn_size=6 static_size=6 static_size_bytes=24\npart_size=3\nsub1_ext_dyn=1 sub1_size=4 sub2_ext=3 sub2_size=3\nfirst2=2 last2=2\nas_bytes_ext=24\nempty_size=' md5=6838e2b6cced

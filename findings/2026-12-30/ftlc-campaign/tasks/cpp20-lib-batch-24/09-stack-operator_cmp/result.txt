@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nspaceship_lt=1 eq=1\nvec_lt=0 vec_sp=1\nempty_lt=1 one_gt=1\ndeque_int_has_sp=1 vec_int_has_sp=1\nnothree_lt=1 notthree_has_sp=1\n' md5=4994fe1aef0c
+clang cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nspaceship_lt=1 eq=1\nvec_lt=0 vec_sp=1\nempty_lt=1 one_gt=1\ndeque_int_has_sp=1 vec_int_has_sp=1\nnothree_lt=1 notthree_has_sp=1\n' md5=4994fe1aef0c
+ftlc  cc=0 run=0 stdout='eq=1 ne=1 lt=1 gt=1 le=1 ge=0\nspaceship_lt=1 eq=1\nvec_lt=0 vec_sp=1\nempty_lt=1 one_gt=1\ndeque_int_has_sp=1 vec_int_has_sp=1\nnothree_lt=1 notthree_has_sp=1\n' md5=4994fe1aef0c

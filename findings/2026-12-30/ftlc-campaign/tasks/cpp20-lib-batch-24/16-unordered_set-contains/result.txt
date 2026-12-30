@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='has1=1 has4=0 has5=1 size=4\nafter_erase3 has3=0\nafter_insert4 has4=1\nempty=0\nstr aa=1 cc=0\nhetero alpha=1 gamma=0\nhetero_sv=1\n' md5=d456520f75ca
+clang cc=0 run=0 stdout='has1=1 has4=0 has5=1 size=4\nafter_erase3 has3=0\nafter_insert4 has4=1\nempty=0\nstr aa=1 cc=0\nhetero alpha=1 gamma=0\nhetero_sv=1\n' md5=d456520f75ca
+ftlc  cc=0 run=0 stdout='has1=1 has4=0 has5=1 size=4\nafter_erase3 has3=0\nafter_insert4 has4=1\nempty=0\nstr aa=1 cc=0\nhetero alpha=1 gamma=0\nhetero_sv=1\n' md5=d456520f75ca
