@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 02-nsdmi — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d66dda07df553ef5e2b7458094b64693
+STDOUT (identical for all three, one line joined by ~): s0 5 6 init 2.5 s1 10 11 s2 5 20 s3 10 11 arr 1 2 3 arr a 7 9 7 9 7 9 bi 0 3 bd 0.0 3.0
+
+CASE: edge_dynamic_nsdmi.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=f0c3f6fb7d6f787da150ce6982d2995e
+STDOUT (identical for all three, one line joined by ~): nsdmi-runs~dyn 42
+
+CASE: min_aggregate_nsdmi_cpp11.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=3 same_out=NA out_md5=NA
+FTLC_OUT: 
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/02-nsdmi/min_aggregate_nsdmi_cpp11.cpp:4:25: error: could not convert '{1, 2}' from '<brace-enclosed initializer list>' to 'A'
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/02-nsdmi/min_aggregate_nsdmi_cpp11.cpp:4:16: error: no matching constructor for initialization of 'A'
+

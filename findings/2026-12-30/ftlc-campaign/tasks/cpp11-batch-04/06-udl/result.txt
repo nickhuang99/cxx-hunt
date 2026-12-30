@@ -1,0 +1,15 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 06-udl — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=c5bf5a2857fab9949c7fa6432b2202cf
+STDOUT (identical for all three, one line joined by ~): d 2500.0 bytes 2048 s abc v 42 r hi
+
+CASE: neg_no_underscore.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/06-udl/neg_no_underscore.cpp:5:26: error: unable to find numeric literal operator 'operator""foo'
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/06-udl/neg_no_underscore.cpp:4:11: error: 'long long int operator""foo(long long int)' has invalid argument list
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/06-udl/neg_no_underscore.cpp:4:26: error: invalid literal operator parameter type 'long long', did you mean 'unsigned long long'?
+

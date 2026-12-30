@@ -1,0 +1,23 @@
+GitHub issue duplicate search — 02-nsdmi (C++11 aggregate init of a class with NSDMI accepted by ftlc)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min; 15s spacing used)
+
+QUERY: "aggregate nsdmi"                 total_count=0
+QUERY: "default member initializer aggregate"  -> RATE-LIMITED (API rate limit exceeded for 120.36.178.136)
+QUERY: "aggregate initializer"           total_count=11 (top 10 scanned)
+  #567 [open]   initializer_list backing array is rebuilt each iteration and the sum loop is 18x slower
+  #344 [open]   `f({v, v})` considers an overload whose aggregate cannot be initialized from the list
+  #1120 [open]  Wrong code: `E{}` for an empty `[[no_unique_address]]` member of a second base clears ...
+  #365 [closed] Wrong code: `T{1, 2}` prefers `initializer_list<Class>` over an initializer list ...
+  #185 [closed] `S s({1, 2})` for an aggregate with one `std::vector` member: "this designated initializer ...
+  #107 [closed] Static constexpr aggregate member rejects initialization of a base subobject
+  #201 [closed] Designated initializer .v{1} rejects an explicit constructor during direct-list-initialization
+  #332 [closed] A missing field in aggregate initialization is accepted if its class only has a constructor
+  #9 [closed]   Overload resolution: braced aggregate argument incorrectly ambiguous after a class member
+  #169 [closed] Wrong code: initializing an empty base with `{}` overwrites the first byte of another base
+  -> none about NSDMI disqualifying aggregate-ness in C++11 ([dcl.init.aggr]/1).
+QUERY: "aggregate nsdmi C++11"           -> RATE-LIMITED (first run)
+QUERY: "brace-or-equal-initializer aggregate"   -> RATE-LIMITED
+
+Closest open issue: #344 (aggregate init from a list, overload set) — different construct, NOT a duplicate.
+Conclusion: no existing issue covers a class with a brace-or-equal-initializer (NSDMI) still being
+accepted as an aggregate in -std=c++11 by ftlc while gcc=clang reject the braced init.

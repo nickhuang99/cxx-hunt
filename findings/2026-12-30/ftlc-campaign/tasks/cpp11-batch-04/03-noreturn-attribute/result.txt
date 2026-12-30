@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 03-noreturn-attribute — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=1 clang_run=1 ftlc_run=1 same_out=true out_md5=33240af6df932a7492f0e319fc9e53e0
+STDOUT (identical for all three, one line joined by ~): classify 10~tail~die 1
+
+CASE: edge_noreturn_returns.cpp
+/tmp/ftlc-b04-sandbox/mx.sh: line 12: 3407127 Illegal instruction     (core dumped) "$T/g" > "$T/g.out" 2> /dev/null
+/tmp/ftlc-b04-sandbox/mx.sh: line 12: 3407217 Segmentation fault      (core dumped) "$T/c" > "$T/c.out" 2> /dev/null
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=132 clang_run=139 ftlc_run=1 same_out=false out_md5=d41d8cd98f00b204e9800998ecf8427e
+FTLC_OUT: 
+GCC_OUT: 
+CLANG_OUT: 
+
+CASE: edge_on_variable.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=0 gcc_run=1 clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+FTLC_OUT: 
+GCC_OUT: 
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/03-noreturn-attribute/edge_on_variable.cpp:6:3: error: 'noreturn' attribute only applies to functions
+

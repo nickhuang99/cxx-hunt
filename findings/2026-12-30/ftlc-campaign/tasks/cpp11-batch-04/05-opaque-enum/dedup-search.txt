@@ -1,0 +1,19 @@
+GitHub issue duplicate search — 05-opaque-enum (unscoped `enum E;` without enum-base accepted by ftlc)
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min; 8-15s spacing used)
+
+QUERY: "opaque enum"                    total_count=0
+QUERY: "enum forward declaration"       total_count=2
+  #103 [closed] An injected base name loses to a namespace forward declaration
+  #77  [closed] arm64-linux: link fails "cannot convert 'httplib::Error' to 'int'" ...
+  -> unrelated.
+QUERY: "enum without underlying type"   total_count=3
+  #199 [open]   GNU compatibility: __int128 rejected as a fixed enum underlying type
+  #646 [closed] std::to_underlying accepts int in a requires expression
+  #873 [closed] C++: Direct-list-initialization of a static enum data member is rejected
+  -> all unrelated to an opaque unscoped enum declaration without a base type.
+QUERY: "forward enum declaration"       total_count=2 (same #103/#77 as above)
+QUERY: "opaque enum" (second run)       -> RATE-LIMITED (API rate limit exceeded for 120.36.178.136)
+
+Closest open issue: #199 (enum underlying type __int128) — different construct, NOT a duplicate.
+Conclusion: no existing issue covers ftlc accepting `enum E;` (an unscoped opaque-enum-declaration
+with no enum-base) in C++11 where gcc=clang reject ([dcl.enum]/3).

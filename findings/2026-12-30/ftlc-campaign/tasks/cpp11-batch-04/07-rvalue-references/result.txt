@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 07-rvalue-references — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=9cb378f1c8aab663b46f30022a5b3bae
+STDOUT (identical for all three, one line joined by ~): move 3~c 3 0 2~rval-at 20~sink 3~sink 1~move 2~move 3~move 2~rr 0
+
+CASE: neg_lvalue_bind.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_lvalue_bind.cpp:5:15: error: cannot bind rvalue reference of type 'int&&' to an lvalue of type 'int'
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_lvalue_bind.cpp:5:15: error: cannot bind rvalue reference of type 'int&&' to lvalue of type 'int'
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_lvalue_bind.cpp:5:11: error: rvalue reference to type 'int' cannot bind to lvalue of type 'int'
+
+CASE: neg_rval_to_lref.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_rval_to_lref.cpp:5:14: error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_rval_to_lref.cpp:5:14: error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type 'int'
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/07-rvalue-references/neg_rval_to_lref.cpp:5:10: error: non-const lvalue reference to type 'int' cannot bind to a temporary of type 'int'
+

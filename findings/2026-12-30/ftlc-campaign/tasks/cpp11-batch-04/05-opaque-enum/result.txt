@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 05-opaque-enum — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=a20b478e9e34bd9f49d55d6d23faf887
+STDOUT (identical for all three, one line joined by ~): color 2 plain -1 300 scoped 0 1 sizeof 1 2 4 1 pick 255 small 97
+
+CASE: min_opaque_unscoped_no_base.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+FTLC_OUT: 
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/05-opaque-enum/min_opaque_unscoped_no_base.cpp:3:6: error: use of enum 'E' without previous declaration
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/05-opaque-enum/min_opaque_unscoped_no_base.cpp:3:6: error: ISO C++ forbids forward references to 'enum' types
+
+CASE: neg_conflicting_underlying.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/05-opaque-enum/neg_conflicting_underlying.cpp:4:12: error: enumeration 'C' redeclared with a different underlying type ('long', not 'int')
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/05-opaque-enum/neg_conflicting_underlying.cpp:4:16: error: different underlying type in enum 'enum class C'
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/05-opaque-enum/neg_conflicting_underlying.cpp:4:12: error: enumeration redeclared with different underlying type 'long' (was 'int')
+

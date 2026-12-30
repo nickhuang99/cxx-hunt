@@ -1,0 +1,25 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 01-initializer-lists — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=1dbc10af7974b7cb7ba061ae8fe020cf
+STDOUT (identical for all three, one line joined by ~): p 3 4 a 1 2 3 a2 5 6 v 10 20 30 v3 7 7 7 empty 0 bag 4 1 4 s 3 t 7 10 tot 15 mn -1.50 mx 9 acc 6
+
+CASE: edge_prefer_il.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=7b861505d54053121fc2a142d386e6b7
+STDOUT (identical for all three, one line joined by ~): z 0 null 1 which 2 1 vv 2 2 3
+
+CASE: neg_explicit_copy_list.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_explicit_copy_list.cpp:5:7: error: converting to 'E' from initializer list would use explicit constructor
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_explicit_copy_list.cpp:5:13: error: converting to 'E' from initializer list would use explicit constructor 'E::E(int)'
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_explicit_copy_list.cpp:5:7: error: chosen constructor is explicit in copy-initialization
+
+CASE: neg_narrowing.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_narrowing.cpp:4:11: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_narrowing.cpp:4:11: error: narrowing conversion of '2.5e+0' from 'double' to 'int' [-Wnarrowing]
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/01-initializer-lists/neg_narrowing.cpp:4:11: error: type 'double' cannot be narrowed to 'int' in initializer list [-Wc++11-narrowing]
+

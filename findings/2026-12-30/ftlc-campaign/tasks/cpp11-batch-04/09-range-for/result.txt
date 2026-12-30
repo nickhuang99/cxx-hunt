@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | -std=c++11 -O0 | FTLC_NOCACHE=1 | sandbox /tmp/ftlc-b04-sandbox (nested HOME/TMPDIR)
+
+# 09-range-for — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=493940ea8d1a06bb99739274f412326d
+STDOUT (identical for all three, one line joined by ~): sum 10 v 11 21 31 cs 63 rs 26 r2 6 tmp 9 nest 30 odd 4
+
+CASE: edge_2d_array.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=7bd0166518a133491c78191f29c97c39
+STDOUT (identical for all three, one line joined by ~): s 45 cs 30
+
+CASE: neg_no_begin_end.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+FTLC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/09-range-for/neg_no_begin_end.cpp:5:5: error: no member function named 'begin' in 'NoRange'
+GCC_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/09-range-for/neg_no_begin_end.cpp:5:18: error: 'begin' was not declared in this scope
+CLANG_ERR: /home/nick/workspace/01a2c440-6dff-748a-ba5d-9bccc72f3ccc/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-04/09-range-for/neg_no_begin_end.cpp:5:16: error: invalid range expression of type 'NoRange'; no viable 'begin' function available
+
