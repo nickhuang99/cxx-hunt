@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='inc=1 0\nempty=1 1\ninto_empty=0\ndesc=1 0\nsame=1\n' md5=3b30b898bd81
+clang cc=0 run=0 stdout='inc=1 0\nempty=1 1\ninto_empty=0\ndesc=1 0\nsame=1\n' md5=3b30b898bd81
+ftlc  cc=0 run=0 stdout='inc=1 0\nempty=1 1\ninto_empty=0\ndesc=1 0\nsame=1\n' md5=3b30b898bd81

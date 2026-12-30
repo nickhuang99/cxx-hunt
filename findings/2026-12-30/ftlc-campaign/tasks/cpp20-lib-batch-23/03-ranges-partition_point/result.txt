@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p=3 val=1\nproj=2\nempty=0 same=1\nall=3\nnone=0\n' md5=53d1215212ef
+clang cc=0 run=0 stdout='p=3 val=1\nproj=2\nempty=0 same=1\nall=3\nnone=0\n' md5=53d1215212ef
+ftlc  cc=0 run=0 stdout='p=3 val=1\nproj=2\nempty=0 same=1\nall=3\nnone=0\n' md5=53d1215212ef

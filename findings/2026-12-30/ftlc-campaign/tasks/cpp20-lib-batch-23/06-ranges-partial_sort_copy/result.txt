@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='o=1,2,3, n=3 in=5\ndesc=5,4,3,2,\nbig=1,2,3,4,5,0,0,0, n=5\nsrc5->out3asc? 1 2\nemptyout=0\nemptysrc=0 o2=9,9\n' md5=76a46b940ec0
+clang cc=0 run=0 stdout='o=1,2,3, n=3 in=5\ndesc=5,4,3,2,\nbig=1,2,3,4,5,0,0,0, n=5\nsrc5->out3asc? 1 2\nemptyout=0\nemptysrc=0 o2=9,9\n' md5=76a46b940ec0
+ftlc  cc=0 run=0 stdout='o=1,2,3, n=3 in=5\ndesc=5,4,3,2,\nbig=1,2,3,4,5,0,0,0, n=5\nsrc5->out3asc? 1 2\nemptyout=0\nemptysrc=0 o2=9,9\n' md5=76a46b940ec0

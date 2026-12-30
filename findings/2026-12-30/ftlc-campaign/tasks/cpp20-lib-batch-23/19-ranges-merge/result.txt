@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='m=1,2,3,3,5,6, n=6\ndesc=6,5,3,3,2,1,\nempty=3\ndup=2,2,2,2, n=4\n' md5=abf110525630
+clang cc=0 run=0 stdout='m=1,2,3,3,5,6, n=6\ndesc=6,5,3,3,2,1,\nempty=3\ndup=2,2,2,2, n=4\n' md5=abf110525630
+ftlc  cc=0 run=0 stdout='m=1,2,3,3,5,6, n=6\ndesc=6,5,3,3,2,1,\nempty=3\ndup=2,2,2,2, n=4\n' md5=abf110525630

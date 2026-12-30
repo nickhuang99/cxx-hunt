@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='i=3,5, n=2\ndesc=5,3,\ndisjoint=0\ndup=2,2, n=2\n' md5=a6ecbb20450e
+clang cc=0 run=0 stdout='i=3,5, n=2\ndesc=5,3,\ndisjoint=0\ndup=2,2, n=2\n' md5=a6ecbb20450e
+ftlc  cc=0 run=0 stdout='i=3,5, n=2\ndesc=5,3,\ndisjoint=0\ndup=2,2, n=2\n' md5=a6ecbb20450e

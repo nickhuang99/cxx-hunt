@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='s=b1,d1,a2,c2,e3,\ndesc=5,4,3,2,1,\nedge=0 one=7\n' md5=505c9d895a4a
+clang cc=0 run=0 stdout='s=b1,d1,a2,c2,e3,\ndesc=5,4,3,2,1,\nedge=0 one=7\n' md5=505c9d895a4a
+ftlc  cc=0 run=0 stdout='s=b1,d1,a2,c2,e3,\ndesc=5,4,3,2,1,\nedge=0 one=7\n' md5=505c9d895a4a

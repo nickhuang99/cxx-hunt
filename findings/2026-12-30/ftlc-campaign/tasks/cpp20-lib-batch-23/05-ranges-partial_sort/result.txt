@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='p4=1,2,3,4, tail=5,6,7,8,9, rend=1\ndesc=9,8,7,\nz=3,1,2\nempty=1\n' md5=02bde4d85384
+clang cc=0 run=0 stdout='p4=1,2,3,4, tail=5,6,7,8,9, rend=1\ndesc=9,8,7,\nz=3,1,2\nempty=1\n' md5=02bde4d85384
+ftlc  cc=0 run=0 stdout='p4=1,2,3,4, tail=5,6,7,8,9, rend=1\ndesc=9,8,7,\nz=3,1,2\nempty=1\n' md5=02bde4d85384

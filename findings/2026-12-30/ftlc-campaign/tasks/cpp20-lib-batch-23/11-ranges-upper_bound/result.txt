@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ub3=3\nub4=3\nub0=0\nub9=5 end=1\ndesc=4\nempty=0 same=1\ndup=3\n' md5=f971fd461025
+clang cc=0 run=0 stdout='ub3=3\nub4=3\nub0=0\nub9=5 end=1\ndesc=4\nempty=0 same=1\ndup=3\n' md5=f971fd461025
+ftlc  cc=0 run=0 stdout='ub3=3\nub4=3\nub0=0\nub9=5 end=1\ndesc=4\nempty=0 same=1\ndup=3\n' md5=f971fd461025

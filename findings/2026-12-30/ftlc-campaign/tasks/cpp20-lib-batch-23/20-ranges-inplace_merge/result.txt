@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='m=1,4,2,5,3,6, rend=1\ndesc=6,5,4,3,2,1,\none=7\nedge=1,2,3,\nempty=1\n' md5=3513e6845fff
+clang cc=0 run=0 stdout='m=1,4,2,5,3,6, rend=1\ndesc=6,5,4,3,2,1,\none=7\nedge=1,2,3,\nempty=1\n' md5=3513e6845fff
+ftlc  cc=0 run=0 stdout='m=1,4,2,5,3,6, rend=1\ndesc=6,5,4,3,2,1,\none=7\nedge=1,2,3,\nempty=1\n' md5=3513e6845fff

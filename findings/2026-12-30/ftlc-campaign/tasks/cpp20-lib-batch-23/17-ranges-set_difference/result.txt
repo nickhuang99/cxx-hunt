@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='d=1,7, n=2\nrev=2,8,\ndesc=7,1,\nsame=0\nempty=0\n' md5=ec69eaec8742
+clang cc=0 run=0 stdout='d=1,7, n=2\nrev=2,8,\ndesc=7,1,\nsame=0\nempty=0\n' md5=ec69eaec8742
+ftlc  cc=0 run=0 stdout='d=1,7, n=2\nrev=2,8,\ndesc=7,1,\nsame=0\nempty=0\n' md5=ec69eaec8742

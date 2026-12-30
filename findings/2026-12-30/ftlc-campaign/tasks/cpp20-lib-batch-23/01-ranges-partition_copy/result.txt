@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n=6 ev=2,4,6, od=1,3,5,\nproj lt=3,4 ge=5,8 o1=2 o2=2\nempty n=0 x=-1 y=-2\n' md5=d7acaef8883b
+clang cc=0 run=0 stdout='n=6 ev=2,4,6, od=1,3,5,\nproj lt=3,4 ge=5,8 o1=2 o2=2\nempty n=0 x=-1 y=-2\n' md5=d7acaef8883b
+ftlc  cc=0 run=0 stdout='n=6 ev=2,4,6, od=1,3,5,\nproj lt=3,4 ge=5,8 o1=2 o2=2\nempty n=0 x=-1 y=-2\n' md5=d7acaef8883b

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='a=3 val=2\nsorted=3 end=1\ndesc=2 val=4\nempty=0 same=1\nfirst=1\n' md5=38c1791ec4ce
+clang cc=0 run=0 stdout='a=3 val=2\nsorted=3 end=1\ndesc=2 val=4\nempty=0 same=1\nfirst=1\n' md5=38c1791ec4ce
+ftlc  cc=0 run=0 stdout='a=3 val=2\nsorted=3 end=1\ndesc=2 val=4\nempty=0 same=1\nfirst=1\n' md5=38c1791ec4ce
