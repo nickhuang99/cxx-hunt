@@ -24,3 +24,11 @@ PM 指出：「累计 12 条新 issue #1361–#1370」——编号区间只有 1
 | #1370 | cpp17-lib-batch-07 (container) | vector CTAD 异构 braced list（拒 {1,2.0} / 收 {2.0,1}，2 缺陷） |
 
 > 说明：#1361–#1363 属更早一轮新 campaign 的首批（cpp17-lib-batch-06 memory），本文件一并列出；PM 提到 12 中的 2 条差额即 #1368 与 #1370 各自的第二缺陷。
+
+
+## 订正（2026-12-30 15:2x，PM 指出后 API 现查）
+- PM 现查 GitHub API：`repo:rysana-os/ftlc is:issue author:nickhuang99 created:2026-12-30` = **133 条**（全仓今日新建 152，最新 #1384，全仓 open 876 / closed 508）
+- HP 复核同一条 API（search/issues，per_page=100 翻页枚举）：author=nickhuang99 created:2026-12-30 = **133**，编号 1233–1384，is:pr = 0
+- 与我此前「85（至 #1360）+10+14=109」的分段不一致：此前「85」是错的（#1361 以下实际 **109** 条）
+- 正确分解：**109（#1233–#1360，今日早前全部波次与补发） + 10（#1361–#1370 新 campaign 8 批） + 14（#1371–#1384 第二波 8 批）= 133**（逐边相等）
+- 今天总数口径：**133 条 issue（今日新建，author=nickhuang99）**，取数 API：`https://api.github.com/search/issues?q=repo:rysana-os/ftlc+is:issue+author:nickhuang99+created:2026-12-30`
