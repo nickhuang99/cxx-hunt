@@ -141,3 +141,13 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
     两条为「测试用例期望」与「0.5.6 行为变化」不一致，非编译器新缺陷，标注后不动基线。
 - 版本更新触发：`ftlc-upstream-watch.sh`（每 30 分钟 timer，已有）发现新 commit → 调 `suite/run-on-upstream-change.sh`：
   git fetch + 建 stage1 + 全量 suite → `suite/baseline/run-<ver>-<sha>.tsv`；一次性，无常驻守护（GOPI.md §4.13）。
+
+## 21. suite 期望过期处理 + 12-31 批次清单（2026-12-30 20:0x）
+
+- manifest.tsv 加 `note` 列：`cpp14-lib-batch-01/02-transparent-operator-functors` 与 `cpp23-lib-batch-06/05-range-reference-traits`
+  标 `EXPECTATION-STALE: …`；run-suite.sh 对「基线 0→现≠0 且 note=EXPECTATION-STALE」输出新类别 **EXPECTATION-STALE**（不与 REGRESSION 混报）；
+  compare-baselines.py 同步区分。新基线：0.5.5 binary → PASS 1704 / FIXED 2 / REGRESSION 0；0.5.6 stage1 → PASS 1697 / FIXED 7 / EXPECTATION-STALE 2 / REGRESSION 0。
+- TSV 加 `build` 列（binary|stage1）；文件改名 `suite/baseline/run-0.5.5-binary.tsv`、`run-0.5.6-stage1.tsv`。官方 0.5.6 二进制下载慢（1.6MB/2min），待下载完成后补 `<ver>-binary` 基线。
+- 12-31 库未测工作清单：`matrix/untested-100-batches.tsv`（100 batch × 20 页 = 1981 页：C++26 10 / C++23 9 / C++20 22 / C++17 6 / C++14 2 / C++11 51）。
+  跑批次序按优先级 C++26→23→20→17→14→11；8 worker 并行，实测每轮 8 batch 15–25 分钟 → 100 batch ≈ 4–6 小时（今晚 20:30 起跑，12-31 01:00–02:30 收口）。
+  另 fix 线并行：≥3 补丁（#1202/#1203 已 0.5.6 重打+guard；#1204 待 rebase）。
