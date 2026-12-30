@@ -1,0 +1,21 @@
+feature	page	cxx std
+basic_syncbuf	io/basic syncbuf	C++20
+basic_osyncstream	io/basic osyncstream	C++20
+flush_emit	io/manip/flush emit	C++20
+emit_on_flushnoemit_on_flush	io/manip/emit on flush	C++20
+basic_ostringstream::view	io/basic ostringstream/view	C++20
+view	io/basic ostringstream/view	C++20
+strstream	io/strstream	C++20
+basic_osyncstream::basic_osyncstream	io/basic osyncstream/basic osyncstream	C++20
+basic_osyncstream::operator=	io/basic osyncstream/operator=	C++20
+basic_osyncstream::~basic_osyncstream	io/basic osyncstream/~basic osyncstream	C++20
+basic_osyncstream::rdbuf	io/basic osyncstream/rdbuf	C++20
+basic_osyncstream::get_wrapped	io/basic osyncstream/get wrapped	C++20
+basic_osyncstream::emit	io/basic osyncstream/emit	C++20
+strstreambuf	io/strstreambuf	C++20
+basic_syncbuf::basic_syncbuf	io/basic syncbuf/basic syncbuf	C++20
+basic_syncbuf::operator=	io/basic syncbuf/operator=	C++20
+basic_syncbuf::~basic_syncbuf	io/basic syncbuf/~basic syncbuf	C++20
+basic_syncbuf::swap	io/basic syncbuf/swap	C++20
+basic_syncbuf::emit	io/basic syncbuf/emit	C++20
+basic_syncbuf::get_wrapped	io/basic syncbuf/get wrapped	C++20

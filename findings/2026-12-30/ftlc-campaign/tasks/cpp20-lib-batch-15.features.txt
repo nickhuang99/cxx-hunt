@@ -1,0 +1,21 @@
+feature	page	cxx std
+indirect_binary_predicate	iterator/indirect binary predicate	C++20
+indirect_equivalence_relation	iterator/indirect equivalence relation	C++20
+indirect_strict_weak_order	iterator/indirect strict weak order	C++20
+indirectly_movable	iterator/indirectly movable	C++20
+indirectly_movable_storable	iterator/indirectly movable storable	C++20
+indirectly_copyable	iterator/indirectly copyable	C++20
+indirectly_copyable_storable	iterator/indirectly copyable storable	C++20
+indirectly_swappable	iterator/indirectly swappable	C++20
+indirectly_comparable	iterator/indirectly comparable	C++20
+permutable	iterator/permutable	C++20
+mergeable	iterator/mergeable	C++20
+sortable	iterator/sortable	C++20
+indirect_result_t	iterator/indirect result t	C++20
+projected	iterator/projected	C++20
+default_sentinel_tdefault_sentinel	iterator/default sentinel t	C++20
+unreachable_sentinel_tunreachable_sentinel	iterator/unreachable sentinel t	C++20
+move_sentinel	iterator/move sentinel	C++20
+common_iterator	iterator/common iterator	C++20
+counted_iterator	iterator/counted iterator	C++20
+ranges::iter_move	iterator/ranges/iter move	C++20

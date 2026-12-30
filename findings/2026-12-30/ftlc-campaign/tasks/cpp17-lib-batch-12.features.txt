@@ -1,0 +1,21 @@
+feature	page	cxx std
+Deduction guides	container/priority queue/deduction guides	C++17
+unordered_multiset::extract	container/unordered multiset/extract	C++17
+unordered_multiset::merge	container/unordered multiset/merge	C++17
+Deduction guides	container/unordered multiset/deduction guides	C++17
+extract	container/unordered multiset/extract	C++17
+merge	container/unordered multiset/merge	C++17
+unordered_multimap::extract	container/unordered multimap/extract	C++17
+unordered_multimap::merge	container/unordered multimap/merge	C++17
+Deduction guides	container/unordered multimap/deduction guides	C++17
+extract	container/unordered multimap/extract	C++17
+merge	container/unordered multimap/merge	C++17
+Deduction guides	container/stack/deduction guides	C++17
+map::extract	container/map/extract	C++17
+map::merge	container/map/merge	C++17
+map::insert_or_assign	container/map/insert or assign	C++17
+map::try_emplace	container/map/try emplace	C++17
+Deduction guides	container/map/deduction guides	C++17
+insert_or_assign	container/map/insert or assign	C++17
+try_emplace	container/map/try emplace	C++17
+extract	container/map/extract	C++17

@@ -1,0 +1,21 @@
+feature	page	cxx std
+vector::append_range	container/vector/append range	C++23
+append_range	container/vector/append range	C++23
+span	container/span	C++23
+std::swap(std::mdspan)	container/mdspan/swap2	C++23
+extents	container/mdspan/extents	C++23
+dextentsdims	container/mdspan/extents	C++23
+queue::push_range	container/queue/push range	C++23
+formatter	container/queue/formatter	C++23
+push_range	container/queue/push range	C++23
+std::formatter	container/queue/formatter	C++23
+list::assign_range	container/list/assign range	C++23
+list::insert_range	container/list/insert range	C++23
+list::prepend_range	container/list/prepend range	C++23
+list::append_range	container/list/append range	C++23
+assign_range	container/list/assign range	C++23
+insert_range	container/list/insert range	C++23
+append_range	container/list/append range	C++23
+prepend_range	container/list/prepend range	C++23
+forward_list::assign_range	container/forward list/assign range	C++23
+forward_list::insert_range_after	container/forward list/insert range after	C++23

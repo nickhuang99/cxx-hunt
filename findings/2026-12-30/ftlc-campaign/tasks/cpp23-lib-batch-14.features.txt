@@ -1,0 +1,21 @@
+feature	page	cxx std
+vprint_unicode(std::ostream)	io/basic ostream/vprint unicode	C++23
+vprint_nonunicode(std::ostream)	io/basic ostream/vprint nonunicode	C++23
+basic_stringstream	io/basic stringstream	C++23
+basic_ispanstream::basic_ispanstream	io/basic ispanstream/basic ispanstream	C++23
+basic_ispanstream::operator=	io/basic ispanstream/operator=	C++23
+basic_ispanstream::swap	io/basic ispanstream/swap	C++23
+basic_ispanstream::rdbuf	io/basic ispanstream/rdbuf	C++23
+basic_ispanstream::span	io/basic ispanstream/span	C++23
+swap(std::basic_ipanstream)	io/basic ispanstream/swap2	C++23
+std::swap(std::basic_ispanstream)	io/basic ispanstream/swap2	C++23
+basic_spanstream::basic_spanstream	io/basic spanstream/basic spanstream	C++23
+basic_spanstream::operator=	io/basic spanstream/operator=	C++23
+basic_spanstream::swap	io/basic spanstream/swap	C++23
+basic_spanstream::rdbuf	io/basic spanstream/rdbuf	C++23
+basic_spanstream::span	io/basic spanstream/span	C++23
+swap(std::basic_spanstream)	io/basic spanstream/swap2	C++23
+std::swap(std::basic_spanstream)	io/basic spanstream/swap2	C++23
+basic_stringbuf	io/basic stringbuf	C++23
+basic_spanbuf::basic_spanbuf	io/basic spanbuf/basic spanbuf	C++23
+basic_spanbuf::operator=	io/basic spanbuf/operator=	C++23

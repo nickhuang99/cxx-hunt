@@ -1,0 +1,21 @@
+feature	page	cxx std
+Library feature-test macros	utility/feature test	C++20
+Program utilities	utility/program	C++20
+source_location	utility/source location	C++20
+three_way_comparablethree_way_comparable_with	utility/compare/three way comparable	C++20
+strong_ordering	utility/compare/strong ordering	C++20
+weak_ordering	utility/compare/weak ordering	C++20
+partial_ordering	utility/compare/partial ordering	C++20
+common_comparison_category	utility/compare/common comparison category	C++20
+compare_three_way_result	utility/compare/compare three way result	C++20
+compare_three_way	utility/compare/compare three way	C++20
+strong_order	utility/compare/strong order	C++20
+weak_order	utility/compare/weak order	C++20
+partial_order	utility/compare/partial order	C++20
+compare_strong_order_fallback	utility/compare/compare strong order fallback	C++20
+compare_weak_order_fallback	utility/compare/compare weak order fallback	C++20
+compare_partial_order_fallback	utility/compare/compare partial order fallback	C++20
+is_eqis_ltis_lteq	utility/compare/named comparison functions	C++20
+is_neqis_gtis_gteq	utility/compare/named comparison functions	C++20
+Bit manipulation	utility/bit	C++20
+cmp_equalcmp_lesscmp_less_than	utility/intcmp	C++20

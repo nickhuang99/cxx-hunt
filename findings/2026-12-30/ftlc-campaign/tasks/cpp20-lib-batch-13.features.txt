@@ -1,0 +1,21 @@
+feature	page	cxx std
+weekday_indexed	chrono/weekday indexed	C++20
+weekday_last	chrono/weekday last	C++20
+month_day	chrono/month day	C++20
+month_day_last	chrono/month day last	C++20
+month_weekday	chrono/month weekday	C++20
+month_weekday_last	chrono/month weekday last	C++20
+year_month	chrono/year month	C++20
+last_speclast	chrono/last spec	C++20
+tzdb	chrono/tzdb	C++20
+tzdb_list	chrono/tzdb list	C++20
+get_tzdbget_tzdb_listreload_tzdbremote_version	chrono/tzdb functions	C++20
+sys_info	chrono/sys info	C++20
+local_info	chrono/local info	C++20
+nonexistent_local_time	chrono/nonexistent local time	C++20
+ambiguous_local_time	chrono/ambiguous local time	C++20
+locate_zone	chrono/locate zone	C++20
+current_zone	chrono/current zone	C++20
+time_zone	chrono/time zone	C++20
+choose	chrono/choose	C++20
+zoned_traits	chrono/zoned traits	C++20
