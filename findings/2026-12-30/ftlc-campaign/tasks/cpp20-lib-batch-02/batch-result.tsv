@@ -1,0 +1,20 @@
+P0528R3	Atomic Compare-And-Exchange with padding bits	P0528R3	0	0	0	false	DIFF	std::atomic<Padded>::compare_exchange_strong compares padding bytes: gcc/clang cas=1 (value equal, padding differs), ftlc cas=0; min/min.cpp + issue-draft.md; related #994 (atomic_ref path, already filed)
+P0019R8	std::atomic_ref	P0019R8	0	0	0	true	支持	fetch_add/exchange/compare_exchange on int/long members same out md5 6a6ccdcd1dbc09874817777c5cc5f519; note padding-CAS on atomic_ref<X> also differs -> P0528R3 (#994 already covers atomic_ref path)
+P0458R2	contains() member function of associative containers	P0458R2	0	0	0	true	支持	map/set/unordered/multimap/transparent-lookup contains() same out md5 4667fb41f4f094d5e23f7f3a2e2a1dec
+P0475R1	DR11: Guaranteed copy elision for piecewise construction	P0475R1	0	0	0	true	支持	pair(piecewise_construct) with immovable element + scoped_allocator_adaptor::construct same out md5 66961a48dc114864383cfeadd281f04b
+P0476R2	std::bit_cast()	P0476R2	0	0	0	true	支持	constexpr static_assert 0x3f800000 + double/bytes round-trip same out md5 a254eecbf9b29057a340ba8d3aee2ce5
+P0556R3P1956R1	Integral power-of-2 operations (bit_ceil/bit_floor/bit_width/has_single_bit)	P0556R3P1956R1	0	0	0	true	支持	static_assert + runtime table over 0,1,7,8,9,2^31 same out md5 979970a7ecf4bc81f9f40bd99ec6816a
+P0646R1	Improving the return value of erase-like algorithms	P0646R1	0	0	0	true	支持	erase(remove(...)) return iterator on vector/string/list + unique same out md5 38a45d19c62b76e64219058a340b4e86
+P0722R3	std::destroying_delete_t	P0722R3	0	0	0	true	支持	destroying operator delete runs destructor once, deleted=1 destroyed=1 same out md5 7e081c10e27b11d23e2642e016b3a1c5
+P0758R1	std::is_convertible (destruction as part of the conversion)	P0758R1	0	0	0	true	支持	deleted/private-dtor target not convertible; cppreference example checks same out md5 a2ef8b0e3f7b5c95204c0fd7abd9e76f; __cpp_lib_is_nothrow_convertible 201806L all three
+P0769R2	Add std::shift_left/right to <algorithm>	P0769R2	0	0	0	true	支持	shift_left/shift_right on vector & string incl n>=size same out md5 a11c7505cb4d074f8482fb351219bf42
+P0879R0	Constexpr for std::swap() and swap related functions	P0879R0	0	0	0	true	支持	constexpr swap on arrays/std::array/int lvalues via static_assert same out md5 ba12cbb04ee42fc95f8987aa4d97332e
+P0887R1	std::type_identity	P0887R1	0	0	0	true	支持	type_identity_t + non-deduced context template same out md5 62c8025c21d216362c5ffedce6cdf113
+P0898R3	Concepts library	P0898R3	0	0	0	false	支持	same_as/integral/signed/unsigned/floating/derived_from/convertible_to/assignable/swappable/equality_comparable/totally_ordered/regular/semiregular/invocable + constrained fn: out same except __cpp_lib_concepts 202002 vs 202207 = known #701
+P1023R0	constexpr comparison operators for std::array	P1023R0	0	0	0	true	支持	constexpr array ==,!=,<,<=,>,>= via static_assert same out md5 df281dd448f1b502040654ff24a10046
+P0318R1	std::unwrap_ref_decay and std::unwrap_reference	P0318R1	0	0	0	false	支持	cppreference example (unwrap_reference_t/unwrap_ref_decay_t + reset lambda): out same except __cpp_lib_unwrap_ref missing in ftlc = known #701
+P0356R5	std::bind_front()	P0356R5	0	0	0	true	支持	free fn/member fn/lambda/std::ref bound args same out md5 a14f211274084251737dbab691dc9bf0
+P0357R3	std::reference_wrapper for incomplete types	P0357R3	0	0	0	true	支持	reference_wrapper<Incomplete> instantiation/sizeof/member before definition same out md5 401be239b8c9af28c074c6f5f6cfef10
+P0487R1	Fixing operator>>(basic_istream&, CharT*)	P0487R1	0	0	0	true	支持	buffer-filling token no failbit, empty failbit, wchar_t* overload same out md5 a2adc9cf06711d4bb464f12e1a4194a4
+P0482R6	Library support for char8_t	P0482R6	0	0	0	true	支持	char8_t/u8string/u8string_view/append/bytes + __cpp_char8_t 201811L, __cpp_lib_char8_t 201907L same out md5 cf75b81db5462cd4f67ea0e1fbfe27e9
+P0591R4	Utility functions to implement uses-allocator construction	P0591R4	0	0	0	true	支持	uses_allocator_construction_args/make_obj_using_allocator/uninitialized_construct_using_allocator same out md5 797c7b883ffba9e54078c6a7a2172903

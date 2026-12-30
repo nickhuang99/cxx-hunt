@@ -1,0 +1,16 @@
+# GitHub issue dedup search for P0528R3 DIFF: std::atomic<Padded>::compare_exchange_strong compares padding bytes
+# repo rysana-os/ftlc, date 2026-12-30, via api.github.com/search/issues (anonymous + token)
+# repo:rysana-os/ftlc compare_exchange padding -> total_count 0
+# repo:rysana-os/ftlc atomic padding compare_exchange -> total_count 0
+# repo:rysana-os/ftlc P0528R3 -> total_count 0
+# repo:rysana-os/ftlc std::atomic padding compare_exchange -> total_count 0
+# repo:rysana-os/ftlc is_always_lock_free -> total_count 0
+# repo:rysana-os/ftlc author:nickhuang99 padding -> total_count 0
+# repo:rysana-os/ftlc author:nickhuang99 atomic -> 2 hits:
+#   #1244 C++11: std::atomic<T> accepts non-trivially-copyable T (missing static_assert)  [open]
+#   #1293 C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.types.float])  [open]
+#   (neither is about padding compare_exchange)
+# repo:rysana-os/ftlc #994 -> hits #994 "C++23 library: atomic_ref compares padding and exposes invalid
+#   floating-point bitwise operations" [open] — covers the std::atomic_ref<X> CAS path (item 2, same repro
+#   min_atomicref10.cpp: ftlc "0 3 4" vs gcc/clang "1 5 6"), NOT the std::atomic<T> path this DIFF reports.
+# Conclusion: std::atomic<Padded>::compare_exchange_strong padding path = NEW (issue-draft.md); atomic_ref path = already #994.

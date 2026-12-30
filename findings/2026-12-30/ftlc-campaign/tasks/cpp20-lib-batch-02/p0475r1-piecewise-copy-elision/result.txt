@@ -1,0 +1,8 @@
+# p0475r1-piecewise-copy-elision
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0 clang_c++11hdr=0
+   gcc run_rc=0 md5=66961a48dc114864383cfeadd281f04b out=1 2|3 4|5 hi|
+   clang run_rc=0 md5=66961a48dc114864383cfeadd281f04b out=1 2|3 4|5 hi|
+   ftlc run_rc=0 md5=66961a48dc114864383cfeadd281f04b out=1 2|3 4|5 hi|
+   clang11 run_rc=0 md5=66961a48dc114864383cfeadd281f04b out=1 2|3 4|5 hi|

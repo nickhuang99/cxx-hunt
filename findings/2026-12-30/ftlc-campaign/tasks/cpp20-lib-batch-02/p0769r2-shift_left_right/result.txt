@@ -1,0 +1,8 @@
+# p0769r2-shift_left_right
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0 clang_c++11hdr=0
+   gcc run_rc=0 md5=a11c7505cb4d074f8482fb351219bf42 out=left_newsize=3 data=34545 right_off=2 data=34345 str=cdef big=00|
+   clang run_rc=0 md5=a11c7505cb4d074f8482fb351219bf42 out=left_newsize=3 data=34545 right_off=2 data=34345 str=cdef big=00|
+   ftlc run_rc=0 md5=a11c7505cb4d074f8482fb351219bf42 out=left_newsize=3 data=34545 right_off=2 data=34345 str=cdef big=00|
+   clang11 run_rc=0 md5=a11c7505cb4d074f8482fb351219bf42 out=left_newsize=3 data=34545 right_off=2 data=34345 str=cdef big=00|

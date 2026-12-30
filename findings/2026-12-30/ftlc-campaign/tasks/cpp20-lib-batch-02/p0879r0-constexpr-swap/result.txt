@@ -1,0 +1,8 @@
+# p0879r0-constexpr-swap
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0 clang_c++11hdr=0
+   gcc run_rc=0 md5=ba12cbb04ee42fc95f8987aa4d97332e out=461 10 43|
+   clang run_rc=0 md5=ba12cbb04ee42fc95f8987aa4d97332e out=461 10 43|
+   ftlc run_rc=0 md5=ba12cbb04ee42fc95f8987aa4d97332e out=461 10 43|
+   clang11 run_rc=0 md5=ba12cbb04ee42fc95f8987aa4d97332e out=461 10 43|

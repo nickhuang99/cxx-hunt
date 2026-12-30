@@ -1,0 +1,8 @@
+# p0482r6-char8_t
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0 clang_c++11hdr=0
+   gcc run_rc=0 md5=cf75b81db5462cd4f67ea0e1fbfe27e9 out=c=65 size=6 view=6 bytes=68,c3,a9,6c,6c,6f, appended=9 u16=2 u32=2 macro=202207 lib=201907|
+   clang run_rc=0 md5=cf75b81db5462cd4f67ea0e1fbfe27e9 out=c=65 size=6 view=6 bytes=68,c3,a9,6c,6c,6f, appended=9 u16=2 u32=2 macro=202207 lib=201907|
+   ftlc run_rc=0 md5=cf75b81db5462cd4f67ea0e1fbfe27e9 out=c=65 size=6 view=6 bytes=68,c3,a9,6c,6c,6f, appended=9 u16=2 u32=2 macro=202207 lib=201907|
+   clang11 run_rc=0 md5=cf75b81db5462cd4f67ea0e1fbfe27e9 out=c=65 size=6 view=6 bytes=68,c3,a9,6c,6c,6f, appended=9 u16=2 u32=2 macro=202207 lib=201907|

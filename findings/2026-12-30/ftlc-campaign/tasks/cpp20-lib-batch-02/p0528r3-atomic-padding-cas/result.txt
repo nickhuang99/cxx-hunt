@@ -1,0 +1,8 @@
+# p0528r3-atomic-padding-cas
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0 clang_c++11hdr=0
+   gcc run_rc=0 md5=ff80ae7209af98ee356a347dc60f7097 out=cas=1 a=7 b=12345678 lockfree=1|
+   clang run_rc=0 md5=ff80ae7209af98ee356a347dc60f7097 out=cas=1 a=7 b=12345678 lockfree=1|
+   ftlc run_rc=0 md5=e7551ff7733d0065d9c003267f49b5cb out=cas=0 a=7 b=12345678 lockfree=1|
+   clang11 run_rc=0 md5=e7551ff7733d0065d9c003267f49b5cb out=cas=0 a=7 b=12345678 lockfree=1|

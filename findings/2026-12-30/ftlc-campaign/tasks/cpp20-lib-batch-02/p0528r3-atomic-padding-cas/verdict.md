@@ -1,0 +1,9 @@
+# p0528r3-atomic-padding-cas — DIFF
+
+**feature**：Atomic Compare-And-Exchange with padding bits · **paper**：P0528R3
+- **规范/为什么引入**：cppreference `atomic/atomic.html` + paper P0528R3: `compare_exchange_weak/strong` must compare the VALUE representation; padding bits that do not participate in the value must be ignored. Introduced because otherwise a CAS on a struct with padding spuriously fails whenever the padding bytes differ.
+- **用例**：`case.cpp`: `struct Padded { char a; int b; }` (sizeof 8, 3 padding bytes after a); `std::atomic<Padded> at(x)` where `x.a=7,x.b=0x12345678`; `expect` same logical value but padding filled `0xCD`, `y` padding `0xAB`; `at.compare_exchange_strong(expect, y)` must SUCCEED under P0528R3 and install `y`. Prints `cas=<bool> a= b= lockfree=`.
+- **实测**：gcc 16.2.0 / clang 23.1.7: `cas=1 a=7 b=12345678 lockfree=1` (md5 ff80ae7209af98ee356a347dc60f7097), rc=0. ftlc 0.5.5: `cas=0 a=7 b=12345678 lockfree=1` (md5 e7551ff7733d0065d9c003267f49b5cb), rc=0 — the CAS compares the whole object representation including padding, so it spuriously fails.
+- **判定**：DIFF。
+- **DIFF 记录**：min repro: `min/min.cpp` (std::atomic<Padded>::compare_exchange_strong, prints cas=0 ftlc vs cas=1 gcc/clang); second repro `min_atomicref10.cpp` (`std::atomic_ref<X>` CAS on a memset-differing padded struct: ftlc `0 3 4`, gcc/clang `1 5 6`) — identical to issue #994 item 2, so the atomic_ref path is already filed. The `std::atomic<T>` path is NOT covered by #994 (title/body only mention atomic_ref) and no issue in the repo mentions std::atomic padding compare_exchange (dedup-search.txt: 4 queries total_count 0). issue-draft.md drafted for HP review.
+- **环境**：ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7；`uname -sr`: Linux 5.15.0-185-generic；三方口径 `-std=c++20 -O0`（见 cmd.txt / result.txt）。
