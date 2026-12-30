@@ -1,0 +1,18 @@
+# GitHub issue dedup search (anonymous search API) for P2418R2 DIFF: ftlc accepts formatter<T>::format(T&) WITHOUT const qualifier (gcc/clang reject; LWG3636 requires const Formatter)
+# repo rysana-os/ftlc, date 2026-12-30, queried via api.github.com/search/issues
+# repo:rysana-os/ftlc formatter non-const
+total_count 1 
+ #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+# repo:rysana-os/ftlc formatter const format
+total_count 5 
+ #770 `std::range_formatter`'s `n` option cannot be overridden by a later `set_brackets`
+ #730 `std::format` prints `?` instead of throwing `std::format_error` for invalid chrono month/weekday names
+ #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+ #258 C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view`
+ #404 Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejected if `hash` is something else
+# repo:rysana-os/ftlc formattable
+total_count 2 
+ #334 `std::formatter<T>` is default constructible for types without a formatter
+ #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+# repo:rysana-os/ftlc formatter 2418
+total_count 0 

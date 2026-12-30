@@ -1,0 +1,20 @@
+P2770R0	DR20: Stashing Stashing Iterators For Proper Flattening	P2770R0	0	0	0	True	支持	regex_iterator/regex_token_iterator input_iterator asserts + walk n=3 total=9 m=3 三方一致; clang c++/11 hdr fails (!forward assert)
+P2162R2	DR17: std::visit() for classes derived from std::variant (FTM)*	P2162R2	0	0	0	True	支持	visit on derived-from-variant (single + two-variant) s=102 r=int three-way identical; clang c++/11 hdr also 0
+P2017R1	DR20: Conditionally borrowed ranges	P2017R1	0	0	0	True	支持	borrowed_range asserts for reverse/take/drop/common over string_view + owning_view non-borrowed; it=c own=0 three-way identical
+P2259R1	DR20: Repairing input range adaptors and std::counted_iterator	P2259R1	0	0	0	True	支持	pure input iterator + views::take + views::counted s=6 k=2 three-way identical; clang c++/11 hdr also 0
+P2210R2	DR20: views::lazy_split and redesigned views::split	P2210R2	0	0	0	True	DIFF	positive split/lazy_split three-way identical (lazy=3 split=3 total=4); NEG diff: std::ranges::split_view<string_view,char> gcc=1 clang=1 ftlc=0 (char not forward_range) -> neg_split_char_pattern.cpp + issue-draft
+P2216R3	DR20: Compile-time format string checks; Reducing binary code size of std::format() family (FTM)*	P2216R3	0	0	0	True	支持	valid format + format_string<int> + vformat positional; neg format("{:d}","str") rejected by all 3; three-way identical
+P2231R1	DR20: constexpr for std::optional and std::variant (FTM)* (FTM)*	P2231R1	0	0	0	True	支持	constexpr optional/variant emplace/swap/reset static_assert(f()==58) + run f=58 three-way identical
+P2281R1	DR20: Range adaptor objects bind arguments by value	P2281R1	0	0	0	True	支持	views::filter copies predicate (mutation of source p does not affect bound copy) s=7 t=4 three-way identical
+P2325R3	DR20: view does not require default_initializable (FTM)*	P2325R3	0	0	0	True	支持	non-default-init move-only view + views::take s=1 k=4 three-way identical; clang c++/11 hdr also 0
+P2328R1	DR20: views::join should join all views of ranges	P2328R1	0	0	0	True	支持	join over transform producing string prvalue ab!cd! n=6 m=3 three-way identical
+P2372R3	DR20: Fixing locale handling in chrono formatters (FTM)*	P2372R3	0	0	0	True	支持	chrono {:%S}/{:L%S} three-way identical; L-locale difference on format(loc,"{:L}",1.5) is known #734 (not re-reported)
+P2393R1	DR20: Cleaning up integer-class types	P2393R1	0	0	0	False	DIFF	DIFF: iota_view<unsigned __int128> size_eq=0 n_hi=0 diff_sz=8 (ftlc) vs 1/1/32 (gcc=clang); same for iota_view<__int128> diff_sz; repro_min.cpp + dedup + issue-draft
+P2415R2	DR20: view with ownership (FTM)*	P2415R2	0	0	0	True	支持	views::all(rvalue vector) -> owning_view non-borrowed; lvalue -> ref_view; s=12 t=6 three-way identical
+P2418R2	DR20: Add support for non-const-formattable types to std::format	P2418R2	0	0	0	True	DIFF	positive formatter<Gen>::format(Gen&) const three-way identical ([G(0)][G(1)]); NEG format() missing const: gcc=1 clang=1 ftlc=0 runs [7] -> neg_nonconst_format.cpp + issue-draft
+P2432R1	DR20: Fix ranges::istream_view	P2432R1	0	0	0	True	支持	ranges::istream_view alias assert + views::istream CPO s=6 t=15 three-way identical
+P2508R1	DR20: std::basic_format_string	P2508R1	0	0	0	True	支持	format_string<int> + format_args + vformat [5] [5-5] three-way identical
+P2602R2	DR20: Poison Pills are Too Toxic (FTM)*	P2602R2	0	0	0	True	支持	ADL begin/end friend + range const asserts + size friend s=3 sz=7 three-way identical
+P2572R1	DR20: std::format fill character allowances	P2572R1	0	0	0	True	支持	multibyte UTF-8 fill (あ/😀/─) three-way identical; neg brace fill rejected by all 3
+P2675R1	DR20: Improving std::format's width estimation	P2675R1	0	0	0	True	支持	width estimation CJK/emoji/combining + len=100 three-way identical; neg bad spec rejected by all 3
+P2588R3	DR20: std::barrier's phase completion guarantees (FTM)*	P2588R3	0	0	0	True	支持	barrier completion-before-unblock 4 phases violations=0 + arrive_and_drop three-way identical; clang c++/11 hdr also 0

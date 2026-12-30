@@ -1,0 +1,21 @@
+# p2572r1-format-fill-char
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2572r1-format-fill-char/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  ftlc run_rc=0 md5=25826023f87fe128eb6152f90277c3b9 out=[42あああ]|[😀😀😀😀7]|[───1───]|[   ab] len=5|
+  gcc run_rc=0 md5=25826023f87fe128eb6152f90277c3b9 out=[42あああ]|[😀😀😀😀7]|[───1───]|[   ab] len=5|
+  clang run_rc=0 md5=25826023f87fe128eb6152f90277c3b9 out=[42あああ]|[😀😀😀😀7]|[───1───]|[   ab] len=5|
+  clang11 run=not_run(compile rc=1)
+  clang11 err: p2572r1-format-fill-char/case.cpp:2:10: fatal error: 'format' file not found
+p2572r1-format-fill-char/neg_brace_fill
+  compile: gcc=1 clang=1 ftlc=1 clang_c++11hdr=1
+  ftlc run=not_run(compile rc=1)
+  gcc run=not_run(compile rc=1)
+  clang run=not_run(compile rc=1)
+  clang11 run=not_run(compile rc=1)
+  gcc err: p2572r1-format-fill-char/neg_brace_fill.cpp:5:31: error: call to consteval function 'std::basic_format_
+  clang err: p2572r1-format-fill-char/neg_brace_fill.cpp:5:31: error: call to consteval function 'std::basic_format_
+  ftlc err: p2572r1-format-fill-char/neg_brace_fill.cpp:5:19: error: format: unmatched '{'
+  clang11 err: p2572r1-format-fill-char/neg_brace_fill.cpp:2:10: fatal error: 'format' file not found

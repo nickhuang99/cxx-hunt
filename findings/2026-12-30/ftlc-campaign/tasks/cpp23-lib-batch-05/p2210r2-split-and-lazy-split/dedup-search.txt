@@ -1,0 +1,8 @@
+# GitHub issue dedup search for P2210R2 DIFF: ftlc accepts std::ranges::split_view<string_view, char> (char pattern is not a forward_range; constraints not enforced)
+# repo rysana-os/ftlc, date 2026-12-30, queried via api.github.com/search/issues
+# repo:rysana-os/ftlc split_view pattern
+total_count 0 
+# repo:rysana-os/ftlc split_view constraint
+total_count 0 
+# repo:rysana-os/ftlc split_view lazy_split
+total_count 0 

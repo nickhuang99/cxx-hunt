@@ -1,0 +1,11 @@
+# p2432r1-fix-ranges-istream-view
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2432r1-fix-ranges-istream-view/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  ftlc run_rc=0 md5=81ed88ea4c341268caaa68e5fa503236 out=s=6 t=15|
+  gcc run_rc=0 md5=81ed88ea4c341268caaa68e5fa503236 out=s=6 t=15|
+  clang run_rc=0 md5=81ed88ea4c341268caaa68e5fa503236 out=s=6 t=15|
+  clang11 run=not_run(compile rc=1)
+  clang11 err: p2432r1-fix-ranges-istream-view/case.cpp:8:33: error: expected ';' after expression

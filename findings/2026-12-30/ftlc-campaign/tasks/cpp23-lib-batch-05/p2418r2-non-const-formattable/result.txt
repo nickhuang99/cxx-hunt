@@ -1,0 +1,20 @@
+# p2418r2-non-const-formattable
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2418r2-non-const-formattable/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  ftlc run_rc=0 md5=c6fca42fbc983f64c3cd0e4eb97efa14 out=[G(0)][G(1)]|
+  gcc run_rc=0 md5=c6fca42fbc983f64c3cd0e4eb97efa14 out=[G(0)][G(1)]|
+  clang run_rc=0 md5=c6fca42fbc983f64c3cd0e4eb97efa14 out=[G(0)][G(1)]|
+  clang11 run=not_run(compile rc=1)
+  clang11 err: p2418r2-non-const-formattable/case.cpp:2:10: fatal error: 'format' file not found
+p2418r2-non-const-formattable/neg_nonconst_format
+  compile: gcc=1 clang=1 ftlc=0 clang_c++11hdr=1
+  ftlc run_rc=0 md5=57c50a7440afdcd1061ac9b81013a448 out=[7]|
+  gcc run=not_run(compile rc=1)
+  clang run=not_run(compile rc=1)
+  clang11 run=not_run(compile rc=1)
+  gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/format:4840:38: error: no matching function for call to 'std::basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char> >::basic_format_arg(NV&)'
+  clang err: /mnt/sda1/gccdev/install/include/c++/16.2.0/format:4840:31: error: no matching constructor for initialization of 'basic_format_arg<std::basic_format_context<std::__format::_Sink_iter<char>, char>>'
+  clang11 err: p2418r2-non-const-formattable/neg_nonconst_format.cpp:3:10: fatal error: 'format' file not found

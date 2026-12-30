@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-kDCnNL (HOME/TMPDIR inside sandbox; FTLC_NOCACHE=1)
+
+# p2162r2-visit-derived-variant — three-way -std=c++23 -O0
+cd /home/nick/workspace/01a2c43f-aa6e-7028-a6cc-a31550101897/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-05
+bash ./run3x.sh $PWD/p2162r2-visit-derived-variant/case.cpp /tmp/ftlc-worker-kDCnNL
+
+# 等价单条命令（case.cpp）:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 p2162r2-visit-derived-variant/case.cpp -o $S/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 p2162r2-visit-derived-variant/case.cpp -o $S/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward \
+  p2162r2-visit-derived-variant/case.cpp -o $S/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+# (SANDBOX.md §4 的 clang c++/11 头口径对 <format>/C++23 库页无 <format> 头，故本批追加 c++/16.2.0 头三通道; run3x.sh 里作 clang / clang_c++11hdr 两列)

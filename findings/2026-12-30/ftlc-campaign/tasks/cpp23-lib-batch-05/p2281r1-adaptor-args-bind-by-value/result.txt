@@ -1,0 +1,10 @@
+# p2281r1-adaptor-args-bind-by-value
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2281r1-adaptor-args-bind-by-value/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=0
+  ftlc run_rc=0 md5=ce54f6a361454ab37ddd9744f199c958 out=s=7 t=4|
+  gcc run_rc=0 md5=ce54f6a361454ab37ddd9744f199c958 out=s=7 t=4|
+  clang run_rc=0 md5=ce54f6a361454ab37ddd9744f199c958 out=s=7 t=4|
+  clang11 run_rc=0 md5=ce54f6a361454ab37ddd9744f199c958 out=s=7 t=4|

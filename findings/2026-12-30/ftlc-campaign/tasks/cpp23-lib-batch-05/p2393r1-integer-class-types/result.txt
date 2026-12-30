@@ -1,0 +1,16 @@
+# p2393r1-integer-class-types
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2393r1-integer-class-types/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=0
+  ftlc run_rc=0 md5=77dffa10cae9bab2b1871c0e29aa2977 out=sz_eq=0|n_hi=0|diff_sz=8|
+  gcc run_rc=0 md5=57e7260d00a35db75dae93d17868602f out=sz_eq=1|n_hi=1|diff_sz=32|
+  clang run_rc=0 md5=57e7260d00a35db75dae93d17868602f out=sz_eq=1|n_hi=1|diff_sz=32|
+  clang11 run_rc=0 md5=5f2a918a62baba81d9756c050b2da58c out=sz_eq=1|n_hi=1|diff_sz=16|
+p2393r1-integer-class-types/repro_min
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=0
+  ftlc run_rc=0 md5=c47d6d60a40ed4887a3e9c87daf4aa34 out=size_eq_2pow100=0 diff_sz=8|
+  gcc run_rc=0 md5=6259383adb2f635846c95227d445ecea out=size_eq_2pow100=1 diff_sz=32|
+  clang run_rc=0 md5=6259383adb2f635846c95227d445ecea out=size_eq_2pow100=1 diff_sz=32|
+  clang11 run_rc=0 md5=c00e05c2b047bc62d3fceeb650c0c0de out=size_eq_2pow100=1 diff_sz=16|

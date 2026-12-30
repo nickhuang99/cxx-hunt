@@ -1,0 +1,21 @@
+# p2216r3-format-compile-time-checks
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+p2216r3-format-compile-time-checks/case
+  compile: gcc=0 clang=0 ftlc=0 clang_c++11hdr=1
+  ftlc run_rc=0 md5=b9a2ca8d352486f127c75e1630fa01b3 out=[1 2] [v=7] [9/7]|
+  gcc run_rc=0 md5=b9a2ca8d352486f127c75e1630fa01b3 out=[1 2] [v=7] [9/7]|
+  clang run_rc=0 md5=b9a2ca8d352486f127c75e1630fa01b3 out=[1 2] [v=7] [9/7]|
+  clang11 run=not_run(compile rc=1)
+  clang11 err: p2216r3-format-compile-time-checks/case.cpp:2:10: fatal error: 'format' file not found
+p2216r3-format-compile-time-checks/neg_bad_format_string
+  compile: gcc=1 clang=1 ftlc=1 clang_c++11hdr=1
+  ftlc run=not_run(compile rc=1)
+  gcc run=not_run(compile rc=1)
+  clang run=not_run(compile rc=1)
+  clang11 run=not_run(compile rc=1)
+  gcc err: p2216r3-format-compile-time-checks/neg_bad_format_string.cpp:5:31: error: call to consteval function 's
+  clang err: p2216r3-format-compile-time-checks/neg_bad_format_string.cpp:5:31: error: call to consteval function 's
+  ftlc err: p2216r3-format-compile-time-checks/neg_bad_format_string.cpp:5:31: error: format: invalid format spec '
+  clang11 err: p2216r3-format-compile-time-checks/neg_bad_format_string.cpp:2:10: fatal error: 'format' file not found

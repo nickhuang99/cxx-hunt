@@ -1,0 +1,22 @@
+# GitHub issue dedup search (anonymous search API) for P2393R1 DIFF: ftlc iota_view<unsigned __int128> range_difference_t=8 bytes / size() wrong
+# repo rysana-os/ftlc, date 2026-12-30, queried via api.github.com/search/issues
+# repo:rysana-os/ftlc iota_view __int128
+total_count 0 
+# repo:rysana-os/ftlc range_difference_t
+total_count 0 
+# repo:rysana-os/ftlc integer-class
+total_count 28 
+ #998 C++23 library: byte, variant visitation and optional value_or conformance defects
+ #199 GNU compatibility: __int128 rejected as a fixed enum underlying type
+ #1046 C++23: five numeric and charconv APIs accept unsupported argument types
+ #72 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+ #282 ClickHouse does not build with FTLC 0.4.25: overview
+ #60 0.4.23 rejects scoped enum callbacks in mixed builds and lacks Darwin thread and backtrace APIs
+ #994 C++23 library: atomic_ref compares padding and exposes invalid floating-point bitwise operations
+ #1132 C++23: ranges::size rejects a valid integer-like member returning a reference
+ #1055 C++23: valarray arithmetic mutates operands, proxy assignments invalidate references, and proxy APIs violate synopsis
+ #255 C++: a member class template defined outside its class cannot be used in an array bound: `expected '(' but found '::'`
+# repo:rysana-os/ftlc __int128 128-bit difference
+total_count 0 
+# repo:rysana-os/ftlc iota_view size
+total_count 0 
