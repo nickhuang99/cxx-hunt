@@ -1,0 +1,20 @@
+forward-list-prepend-range	forward_list::prepend_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 7fde9d38d1372b2482cd044187b72346 identical
+prepend-range-edge	prepend_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 f9b9cc665f2a78392897eec8250601c9 identical
+multimap-insert-range	multimap::insert_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 3a742002a7f9c1a048b04496a777a3a4 identical
+insert-range-multimap	insert_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 9d36bd7d9484059d9b3e60b62ee9302b identical
+sorted-unique	sorted_unique_t / sorted_unique	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c783484badba5063cab488e06f05fca1 identical
+pq-push-range	priority_queue::push_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 9a0c78291192e34b966c3c750e6fc32f identical
+pq-formatter	formatter<std::priority_queue>	P2286R8	0	0	1	false	DIFF	ftlc 缺 formatter<std::priority_queue> 特化：cc gcc/clang=0 输出 [3, 1, 2] / [ 1,  3]；ftlc cc=1 error: incomplete type 'std::tuple_size<std::priority_queue<int, std::vector<int>, std::greater<int>>>'. known #1400 no new issue (min.cpp+dedup-search.txt+issue-draft.md)
+push-range-edge	push_range	P1206R7	1	1	1	n/a	拒绝	三方 cc=1：push_range 约束拒绝 vector<string> 进 priority_queue<int>（gcc/clang: no matching function; ftlc: cannot convert std::string to int）
+formatter-std	std::formatter / std::formattable (priority_queue)	P2286R8	0	0	0	false	DIFF	std::formattable<std::priority_queue<int>,char>: gcc/clang=1 ftlc=0 同根因 known #1400; is_default_constructible formatter 三方=1 (#334 范围)
+ums-insert-range	unordered_multiset::insert_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 bd1b5083b918411f1d2dbbb7329aee28 identical
+insert-range-ums	insert_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 6ac29311bc2dc4f53704470b12122e25 identical
+priority-queue	priority_queue	N4950 [priority.queue]	0	0	0	true	支持	3-way cc=0 run=0 md5 3245b63769cb42d79b13cff13eca9daf identical
+flat-set-operator-cmp	operator==(std::flat_set)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 16c90b0b227a32316eed43d7f397db25 identical
+flat-set-swap	std::swap(std::flat_set)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b8673695a9352894d9ceea97ad17861c identical
+flat-set-erase-if	erase_if(std::flat_set)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4e8bfd40a1f7d488001faa7d9adbb1a3 identical
+flat-set-uses-allocator	std::uses_allocator<std::flat_set>	P1222R4	0	0	0	false	DIFF	uses_allocator<std::flat_set<int>, std::allocator<int>>::value gcc/clang=1 ftlc=0 (void 形态三方=0) known #1361 no new issue
+flat-multiset-operator-cmp	operator==(std::flat_multiset)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 a4994f5de1e076acca4d5a161af0f496 identical
+flat-multiset-swap	std::swap(std::flat_multiset)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4e601814671e2dfa0c0b14c9693b7446 identical
+flat-multiset-erase-if	erase_if(std::flat_multiset)	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 2eea53b08effaa14f8538a7a94e55981 identical
+flat-multiset-uses-allocator	std::uses_allocator<std::flat_multiset>	P1222R4	0	0	0	false	DIFF	uses_allocator<std::flat_multiset<int>, std::allocator<int>>::value gcc/clang=1 ftlc=0 known #1361 no new issue

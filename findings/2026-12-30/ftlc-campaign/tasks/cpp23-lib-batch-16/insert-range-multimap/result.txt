@@ -1,0 +1,11 @@
+# insert-range-multimap -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=9d36bd7d9484059d9b3e60b62ee9302b out='1:a 5:e 5:f | n5=2~'
+run clang rc=0 md5=9d36bd7d9484059d9b3e60b62ee9302b out='1:a 5:e 5:f | n5=2~'
+run ftlc  rc=0 md5=9d36bd7d9484059d9b3e60b62ee9302b out='1:a 5:e 5:f | n5=2~'
+
+verdict=支持

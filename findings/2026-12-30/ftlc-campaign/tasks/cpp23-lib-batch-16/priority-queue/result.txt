@@ -1,0 +1,11 @@
+# priority-queue -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=3245b63769cb42d79b13cff13eca9daf out='top=3 sz=3 live=3~c_top=5 c_sz=2~swapped top=5 sz=2~after_scope_live=0~p_top=3 p_sz=3~ua=1~'
+run clang rc=0 md5=3245b63769cb42d79b13cff13eca9daf out='top=3 sz=3 live=3~c_top=5 c_sz=2~swapped top=5 sz=2~after_scope_live=0~p_top=3 p_sz=3~ua=1~'
+run ftlc  rc=0 md5=3245b63769cb42d79b13cff13eca9daf out='top=3 sz=3 live=3~c_top=5 c_sz=2~swapped top=5 sz=2~after_scope_live=0~p_top=3 p_sz=3~ua=1~'
+
+verdict=支持

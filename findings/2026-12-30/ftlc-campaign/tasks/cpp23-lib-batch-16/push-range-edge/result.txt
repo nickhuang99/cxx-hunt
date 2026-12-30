@@ -1,0 +1,14 @@
+# push-range-edge -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+run gcc   rc=NR md5=none out=''
+run clang rc=NR md5=none out=''
+run ftlc  rc=NR md5=none out=''
+gcc_err=case.cpp:4:53: error: no matching function for call to 'std::priority_queue<int>::push_range(std::vector<std::__cxx11::basic_string<char> >)'
+clang_err=case.cpp:4:43: error: no matching member function for call to 'push_range'
+ftlc_err=case.cpp:4:43: error: cannot convert 'std::string' to 'int'
+
+verdict=拒绝

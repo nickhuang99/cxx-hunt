@@ -1,0 +1,11 @@
+# insert-range-ums -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=6ac29311bc2dc4f53704470b12122e25 out='sz=5 a=2 bb=2 c=1~'
+run clang rc=0 md5=6ac29311bc2dc4f53704470b12122e25 out='sz=5 a=2 bb=2 c=1~'
+run ftlc  rc=0 md5=6ac29311bc2dc4f53704470b12122e25 out='sz=5 a=2 bb=2 c=1~'
+
+verdict=支持

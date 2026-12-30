@@ -1,0 +1,8 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+
+q: "priority_queue+formatter" -> 1 hit: #1400 "C++23: std::formatter / std::formattable for the container adaptors (std::queue/stack/priority_queue) missing (P2286R8)" [open, created 2026-12-30T08:05:33Z] -> MATCH (same root cause: no formatter specialization for container adaptors)
+q: "formatter+priority_queue" -> 1 hit: #1400 -> MATCH
+q: "formatter+adaptor" -> 2 hits: #1400, #701 (FTM macros) -> #1400 MATCH
+q: "formattable+priority_queue" -> 0 hits in the 1274-issue snapshot -> same #1400 root cause
+=> KNOWN #1400, no new issue.

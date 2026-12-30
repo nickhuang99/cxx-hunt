@@ -1,0 +1,11 @@
+# pq-push-range -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=9a0c78291192e34b966c3c750e6fc32f out='sz=5 top=9: 9 4 2 1 0~g_top=1 g_sz=3~'
+run clang rc=0 md5=9a0c78291192e34b966c3c750e6fc32f out='sz=5 top=9: 9 4 2 1 0~g_top=1 g_sz=3~'
+run ftlc  rc=0 md5=9a0c78291192e34b966c3c750e6fc32f out='sz=5 top=9: 9 4 2 1 0~g_top=1 g_sz=3~'
+
+verdict=支持

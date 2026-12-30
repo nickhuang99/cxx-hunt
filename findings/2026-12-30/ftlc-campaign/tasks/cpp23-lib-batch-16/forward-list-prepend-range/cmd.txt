@@ -1,0 +1,9 @@
+# forward-list-prepend-range — 三方复现命令（-std=c++23 -O0；沙盒内运行）
+# env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+# ftlc 0.5.5 (FTLC_NOCACHE=1)
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 case.cpp -o out_ftlc
+# gcc 16.2.0 (LD_LIBRARY_PATH for libstdc++ 16)
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 case.cpp -o out_gcc
+# clang 23.1.7 (libstdc++ 16.2.0 headers, -nostdinc++)
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -isystem /usr/include/x86_64-linux-gnu case.cpp -o out_clang -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm
+# run: ./out_<compiler>
