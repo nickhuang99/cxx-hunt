@@ -1,0 +1,15 @@
+Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+Flags: -std=c++26 -O0 for all builds. FTLC_NOCACHE=1; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc  GCC=/mnt/sda1/gccdev/install/bin/g++  CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+CLANG_FLAGS=-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+CTL(control, NOT matrix)=clang-23 + gcc16 libstdc++ headers: -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /usr/include/x86_64-linux-gnu -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++
+Sandbox: /tmp/ftlc-worker-XXXXXX (HOME/TMPDIR inside)
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=1 gcc_run=0 clang_run=None ftlc_run=None
+STDOUT(gcc): size=2 has=1~h=1~ md5=c89eadc1371be64f14869e1a84f880cf
+STDOUT(clang): (none)
+STDOUT(ftlc): (none)
+ERR1(clang): /home/nick/workspace/01a2c583-f0bb-73a8-bb40-51f465b08eca/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-05/02-stdhash-day/case.cpp:8:40: error: call to implicitly-deleted default constructor of 'std::unordered_set<std::chrono::day>'
+ERR1(ftlc): /home/nick/workspace/01a2c583-f0bb-73a8-bb40-51f465b08eca/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-05/02-stdhash-day/case.cpp:11:60: error: std::hash has no specialization for 'std::chrono::day'
+CTL for case.cpp: clang_cc=0 run_rc=0 out=[size=2 has=1~h=1~] md5=c89eadc1371be64f14869e1a84f880cf
+FTM: __cpp_lib_chrono ftlc=201907L gcc=202306L clang23+libstdc++11=201611 (cppreference value for P2592R3 hashing = 202306L; ftlc/gcc value diff is known #701)

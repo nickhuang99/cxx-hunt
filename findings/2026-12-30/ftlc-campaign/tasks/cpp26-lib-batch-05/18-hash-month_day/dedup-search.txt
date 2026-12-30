@@ -1,0 +1,11 @@
+# dedup search — 18-hash-month_day (std::hash<std::chrono::month_day>)
+# 1) LOCAL LEDGER (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues, 2026-12-30):
+#    regex /chrono.{0,40}hash|hash.{0,40}chrono/ -> #701 (FTM umbrella) ; /P2592|calendar/ -> no chrono-hash issue in the snapshot
+# 2) GITHUB search API (live 2026-12-30):
+Q: repo:rysana-os/ftlc+chrono+hash
+   total_count=2
+   #1342 [open] C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)  user=nickhuang99 created 2026-12-30T05:08:23Z
+   #701  [open] <version>: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc+chrono+hash+author:nickhuang99 -> total_count=1 (#1342)
+# conclusion: this finding is exactly issue #1342 (same P2592R3 root cause: ftlc std::hash has no chrono specializations).
+#   known #1342, no new issue. This directory's case is a per-type confirmation of #1342.

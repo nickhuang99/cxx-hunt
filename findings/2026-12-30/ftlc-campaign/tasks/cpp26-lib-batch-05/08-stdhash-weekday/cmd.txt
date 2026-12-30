@@ -1,0 +1,20 @@
+env: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp (all intermediates inside the sandbox)
+
+three-way command (-std=c++26 -O0):
+  FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -O0 case.cpp -o $SB/ftlc.out
+  /mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 case.cpp -o $SB/gcc.out
+  /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 \
+     -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 case.cpp -o $SB/clang.out \
+     -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+  ./<out> ; echo run_rc=$?
+
+control (NOT part of the three-way matrix; separates a clang-header limitation from a real three-way difference):
+  clang-23 -std=c++26 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 \
+     -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /usr/include/x86_64-linux-gnu \
+     case.cpp -o $SB/ctl.out -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++
+
+FTM probe: FTLC_NOCACHE=1 ftlc -std=c++26 -dM -E -x c++ f.cpp | grep __cpp_lib_chrono  (f.cpp = '#include <chrono>');
+gcc 16.2.0 -> 202306L ; ftlc 0.5.5 -> 201907L ; clang23+libstdc++11 -> 201611 ; cppreference P2592R3 value 202306L.
+batch invocation: bash /tmp/ftlc-worker-XXXXXX/runall.sh <batch dir>  (or runone.sh <feature dir>)
