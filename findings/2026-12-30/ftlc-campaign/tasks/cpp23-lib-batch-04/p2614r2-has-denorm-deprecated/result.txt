@@ -1,0 +1,25 @@
+# p2614r2-has-denorm-deprecated — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1|'
+clang: run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1|'
+ftlc: run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1|'
+
+-- diff_global_float_denorm_style.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1|'
+gcc_err: p2614r2-has-denorm-deprecated/diff_global_float_denorm_style.cpp:4:38: error: 'float_denorm_style' has
+clang_err: p2614r2-has-denorm-deprecated/diff_global_float_denorm_style.cpp:4:38: error: use of undeclared identif
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2614r2-has-denorm-deprecated/repro_min.cpp:3:25: error: 'float_denorm_style' has not been declared
+clang_err: p2614r2-has-denorm-deprecated/repro_min.cpp:3:25: error: use of undeclared identifier 'float_denorm_sty

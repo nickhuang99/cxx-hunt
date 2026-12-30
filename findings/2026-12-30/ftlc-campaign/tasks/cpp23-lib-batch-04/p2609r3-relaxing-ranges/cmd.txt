@@ -1,0 +1,13 @@
+# per-file three-way commands (also in run3x.sh in the batch dir: ./run3x.sh <file.cpp> <sb> run)
+sandbox: mktemp -d /tmp/ftlc-lib04-XXXXXX (ALL intermediate files only there; HOME/TMPDIR set inside sandbox)
+clang: INC=/mnt/sda1/gccdev/install/include/c++/16.2.0 (only C++23-capable libstdc++ on host; /usr/include/c++/11 lacks <expected>/<generator>)
+# --- case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/case.cpp -o $SB/out/ftlc.out ; $SB/out/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/case.cpp -o $SB/out/gcc.out ; $SB/out/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /usr/include/x86_64-linux-gnu $SB/case.cpp -o $SB/out/clang.out -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++ ; $SB/out/clang.out
+# --- repro_min.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $SB/repro_min.cpp -o $SB/out/ftlc.out ; $SB/out/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $SB/repro_min.cpp -o $SB/out/gcc.out ; $SB/out/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /usr/include/x86_64-linux-gnu $SB/repro_min.cpp -o $SB/out/clang.out -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++ ; $SB/out/clang.out
+# FTM probe:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -dM -E -x c++ /dev/null | grep __cpp_

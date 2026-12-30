@@ -1,0 +1,9 @@
+# p2674r1-is-implicit-lifetime — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=073df99059a214e288ee3e89390a6624 out='1111110|'
+clang: run_rc=0 md5=073df99059a214e288ee3e89390a6624 out='1111110|'
+ftlc: run_rc=0 md5=073df99059a214e288ee3e89390a6624 out='1111110|'

@@ -1,0 +1,9 @@
+# p2517r1-apply-conditional-noexcept — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=cf18b4c34de244b4ef5db80b5e81b974 out='1 0 1|'
+clang: run_rc=0 md5=cf18b4c34de244b4ef5db80b5e81b974 out='1 0 1|'
+ftlc: run_rc=0 md5=cf18b4c34de244b4ef5db80b5e81b974 out='1 0 1|'

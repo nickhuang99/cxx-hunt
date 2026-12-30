@@ -1,0 +1,34 @@
+# p2520r0-move-iterator-concept — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- boundary_traits.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2520r0-move-iterator-concept/boundary_traits.cpp:4:56: error: 'iterator_concept' is not a member of 's
+clang_err: p2520r0-move-iterator-concept/boundary_traits.cpp:4:56: error: no member named 'iterator_concept' in 's
+
+-- boundary_traits_eval.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2520r0-move-iterator-concept/boundary_traits_eval.cpp:7:79: error: 'iterator_concept' is not a member
+clang_err: p2520r0-move-iterator-concept/boundary_traits_eval.cpp:7:79: error: no member named 'iterator_concept'
+ftlc_err: p2520r0-move-iterator-concept/boundary_traits_eval.cpp:7:79: error: no type named 'iterator_concept' in
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1|'
+clang: run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1|'
+ftlc: run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1|'
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc_err: p2520r0-move-iterator-concept/repro_min.cpp:4:56: error: 'iterator_concept' is not a member of 'std::it
+clang_err: p2520r0-move-iterator-concept/repro_min.cpp:4:56: error: no member named 'iterator_concept' in 'std::it

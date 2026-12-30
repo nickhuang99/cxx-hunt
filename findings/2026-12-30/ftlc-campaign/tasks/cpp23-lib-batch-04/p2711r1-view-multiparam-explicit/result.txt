@@ -1,0 +1,18 @@
+# p2711r1-view-multiparam-explicit — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+
+-- neg_copy_init.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: p2711r1-view-multiparam-explicit/neg_copy_init.cpp:3:114: error: converting to 'std::ranges::take_view<
+clang_err: p2711r1-view-multiparam-explicit/neg_copy_init.cpp:3:104: error: chosen constructor is explicit in copy
+ftlc_err: p2711r1-view-multiparam-explicit/neg_copy_init.cpp:3:104: error: converting to '__ranges_take_view<__ra

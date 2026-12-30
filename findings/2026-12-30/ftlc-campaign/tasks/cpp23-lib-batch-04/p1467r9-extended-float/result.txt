@@ -1,0 +1,10 @@
+# p1467r9-extended-float — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=1 ftlc_cc=0
+gcc: run_rc=0 md5=f300a352a2759e258fab0e2996a36ca9 out='1 1 1.5 2.5|'
+clang: run=not_run
+ftlc: run_rc=0 md5=f300a352a2759e258fab0e2996a36ca9 out='1 1 1.5 2.5|'
+clang_err: p1467r9-extended-float/case.cpp:4:18: error: no type named 'float32_t' in namespace 'std'

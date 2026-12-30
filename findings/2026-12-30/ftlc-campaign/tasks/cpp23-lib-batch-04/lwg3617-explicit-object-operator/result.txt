@@ -1,0 +1,18 @@
+# lwg3617-explicit-object-operator — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=8c9eb686bf3eb5bd83d9373eadf6504b out='15|'
+clang: run_rc=0 md5=8c9eb686bf3eb5bd83d9373eadf6504b out='15|'
+ftlc: run_rc=0 md5=8c9eb686bf3eb5bd83d9373eadf6504b out='15|'
+
+-- neg_const_qual.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc_err: lwg3617-explicit-object-operator/neg_const_qual.cpp:3:55: error: explicit object member function 'int S
+clang_err: lwg3617-explicit-object-operator/neg_const_qual.cpp:3:55: error: explicit object member function cannot
+ftlc_err: lwg3617-explicit-object-operator/neg_const_qual.cpp:3:61: error: static member function 'operator()' ca
