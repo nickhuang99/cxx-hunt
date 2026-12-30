@@ -15,8 +15,9 @@
 # Output: counts + seconds, and a TSV with one row per case (written to --out or /tmp/run-suite-<ver>.tsv).
 set -u
 cd "$(dirname "$0")"
+SUITE_DIR="$PWD"
 FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
-OUT=""; JOBS=$(nproc 2>/dev/null || echo 4); LIMIT=0; KIND=""
+OUT=""; JOBS=$(nproc 2>/dev/null || echo 4); LIMIT=0; KIND=""; MANIFEST="manifest.tsv"
 while [ $# -gt 0 ]; do
   case "$1" in
     --ftlc) FTLC="$2"; shift 2;;
@@ -24,6 +25,7 @@ while [ $# -gt 0 ]; do
     --jobs) JOBS="$2"; shift 2;;
     --limit) LIMIT="$2"; shift 2;;
     --kind) KIND="$2"; shift 2;;
+    --manifest) MANIFEST="$2"; shift 2;;
     *) echo "unknown arg $1" >&2; exit 2;;
   esac
 done
@@ -34,7 +36,7 @@ TMP=$(mktemp -d /tmp/ftlc-suite-XXXXXX)
 start=$(date +%s)
 one() {
   cid="$1" kind="$2" std="$3" src="$4" flags="$5" bv="$6" brc="$7" extra="$8" stale="$9"
-  src="../$src"
+  case "$src" in /*) ;; *) if [ -n "${CASEROOT:-}" ]; then src="$CASEROOT/$src"; else src="../$src"; fi;; esac
   if [ ! -f "$src" ]; then echo -e "$cid\t$kind\t$std\tSKIP\tNA\t$brc\t$bv\tsrc missing\t$BUILD"; return; fi
   srcdir=$(dirname "$src")
   allsrc="$src"
@@ -49,7 +51,10 @@ one() {
   echo -e "$cid\t$kind\t$std\t$st\t$rc\t$brc\t$bv\t\t$BUILD"
 }
 export -f one; export FTLC TMP BUILD
-awk -F'\t' -v kind="$KIND" -v lim="$LIMIT" 'NR>1 && (kind=="" || $2==kind){ if(lim>0 && n>=lim) exit; n++; note=$13; st=(note ~ /^EXPECTATION-STALE/)?"1":"0"; print $1"\x1f"$2"\x1f"$3"\x1f"$6"\x1f"$7"\x1f"$8"\x1f"$9"\x1f"$12"\x1f"st}' manifest.tsv \
+# external manifest: src paths are resolved relative to $CASEROOT (default: parent of manifest dir) if set
+if [ -z "${CASEROOT:-}" ]; then CASEROOT="$(cd "$(dirname "$MANIFEST")" && pwd)/.."; fi
+export CASEROOT
+awk -F'\t' -v kind="$KIND" -v lim="$LIMIT" 'NR>1 && (kind=="" || $2==kind){ if(lim>0 && n>=lim) exit; n++; note=$13; st=(note ~ /^EXPECTATION-STALE/)?"1":"0"; print $1"\x1f"$2"\x1f"$3"\x1f"$6"\x1f"$7"\x1f"$8"\x1f"$9"\x1f"$12"\x1f"st}' "$MANIFEST" \
   | xargs -P "$JOBS" -d '\n' -I{} bash -c 'IFS=$'"'"'\x1f'"'"' read -r a b c d e f g h i <<< "$1"; one "$a" "$b" "$c" "$d" "$e" "$f" "$g" "$h" "$i"' _ {} \
   > "$TMP/out.tsv"
 { printf 'case_id\tkind\tstd\tstatus\tftlc_rc\tbaseline_rc\tbaseline_verdict\tnote\tbuild\n'; cat "$TMP/out.tsv"; } > "$OUT"
