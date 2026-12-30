@@ -1,0 +1,18 @@
+# 10-std-formatter-queue — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=68849a28918e3baf6a3911f15fc2ce35 out=out=v=[5, 6] padded=[*******[5, 6]*******]|
+  clang run_rc=0 md5=68849a28918e3baf6a3911f15fc2ce35 out=out=v=[5, 6] padded=[*******[5, 6]*******]|
+  ftlc compile_failed: 10-std-formatter-queue/case.cpp:16:19: error: static assertion failed
+  compile: gcc=0 clang=0 ftlc=1
+-- repro_min.cpp (repro)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=0c1f5b6f5e68adfebe30cb541b175a37 out=f=1|fstr=1|
+  clang run_rc=0 md5=0c1f5b6f5e68adfebe30cb541b175a37 out=f=1|fstr=1|
+  ftlc run_rc=0 md5=488d9a8a017be791429d10bce4458d7f out=f=0|fstr=0|
+-- repro_stack_pq_formattable.cpp (repro)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=fe0303865170df2e93abb310838c4c06 out=stack=1 pq=1 queue=1|
+  clang run_rc=0 md5=fe0303865170df2e93abb310838c4c06 out=stack=1 pq=1 queue=1|
+  ftlc run_rc=0 md5=7aba71897aa0f2ba0219d5970b53a1d4 out=stack=0 pq=0 queue=0|

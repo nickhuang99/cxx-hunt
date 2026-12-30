@@ -1,0 +1,15 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc formatter+queue -> total 1
+    #701 open  <version>: 43 feature-test macros are not defined ... (unrelated FTM report)
+q2: repo:rysana-os/ftlc formatter+stack -> total 1 (#701 only)
+q3: repo:rysana-os/ftlc queue+formatter -> total 1 (#701 only)
+q4: repo:rysana-os/ftlc formatter%3Cqueue -> total 1 (#701 only)
+q5: repo:rysana-os/ftlc range-default-formatter -> total 2
+    #770 closed  std::range_formatter's n option cannot be overridden by a later set_brackets (different object)
+    #701 open
+q6: repo:rysana-os/ftlc queue+formattable -> total 1 (#701 only)
+q7: repo:rysana-os/ftlc adapter+formatter -> total 0
+q8: repo:rysana-os/ftlc queue+push_range -> total 0
+q9: repo:rysana-os/ftlc container+formatter, formattable, priority_queue, std::queue, queue+stack -> API rate limit hit (not retried)
+=> NOT a duplicate: no issue reports missing std::formatter<std::queue/std::stack/std::priority_queue> adapter specializations in ftlc;
+   nearest neighbour #701 (FTM macros, unrelated).

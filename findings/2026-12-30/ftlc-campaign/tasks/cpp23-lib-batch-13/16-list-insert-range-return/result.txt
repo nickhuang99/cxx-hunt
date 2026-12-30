@@ -1,0 +1,8 @@
+# 16-list-insert-range-return — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=a835675ac23b07ec0031a49a3f10a7b0 out=ret_ok=1 stable=1 b_ok=1 e_ok=1 empty_ret_pos=1 size=7|seq: 0 10 1 2 20 30 40|
+  clang run_rc=0 md5=a835675ac23b07ec0031a49a3f10a7b0 out=ret_ok=1 stable=1 b_ok=1 e_ok=1 empty_ret_pos=1 size=7|seq: 0 10 1 2 20 30 40|
+  ftlc run_rc=0 md5=a835675ac23b07ec0031a49a3f10a7b0 out=ret_ok=1 stable=1 b_ok=1 e_ok=1 empty_ret_pos=1 size=7|seq: 0 10 1 2 20 30 40|
+  compile: gcc=0 clang=0 ftlc=0

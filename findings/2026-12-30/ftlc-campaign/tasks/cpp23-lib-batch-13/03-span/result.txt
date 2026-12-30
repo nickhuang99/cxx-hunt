@@ -1,0 +1,13 @@
+# 03-span — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=72a312cd7656345a3222e0a5d9742860 out=sum=114 rsum=114 cfirst=2 clast=4 bytes=12 ctad=5 empty=1|
+  clang run_rc=0 md5=72a312cd7656345a3222e0a5d9742860 out=sum=114 rsum=114 cfirst=2 clast=4 bytes=12 ctad=5 empty=1|
+  ftlc compile_failed: 03-span/case.cpp:19:5: error: static assertion failed
+  compile: gcc=0 clang=0 ftlc=1
+-- repro_min.cpp (repro)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=0eb9f42493b9e93236dac867b4e8b1af out=has_cbegin=1|same_ci=1|same_cri=1|
+  clang run_rc=0 md5=0eb9f42493b9e93236dac867b4e8b1af out=has_cbegin=1|same_ci=1|same_cri=1|
+  ftlc run_rc=0 md5=48d3292c3d844815745f38952db35421 out=has_cbegin=1|same_ci=0|same_cri=0|

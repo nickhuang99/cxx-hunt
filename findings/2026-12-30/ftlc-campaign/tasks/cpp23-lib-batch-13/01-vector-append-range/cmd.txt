@@ -1,0 +1,15 @@
+# three-way reproduction for 01-vector-append-range (cpp23-lib-batch-13)
+# env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+# standard: -std=c++23 -O0 ; ftlc with FTLC_NOCACHE=1 ; all intermediates inside mktemp -d /tmp/ftlc-worker-XXXXXX
+SB=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $SB/home $SB/tmp; export HOME=$SB/home TMPDIR=$SB/tmp
+export LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+F=01-vector-append-range/case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 $F -o $SB/ftlc.out; echo ftlc_cc=$?; $SB/ftlc.out; echo ftlc_run=$?
+/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 $F -o $SB/gcc.out; echo gcc_cc=$?; $SB/gcc.out; echo gcc_run=$?
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward \
+  $F -o $SB/clang.out -L/mnt/sda1/gccdev/install/lib64 -Wl,-rpath,/mnt/sda1/gccdev/install/lib64 -lstdc++
+echo clang_cc=$?; $SB/clang.out; echo clang_run=$?
+# FTM probe: printf '#include <vector>\n#include <version>\n' > $SB/hdr.cpp ; FTLC_NOCACHE=1 ftlc -std=c++23 -dM -E $SB/hdr.cpp | grep __cpp_lib_

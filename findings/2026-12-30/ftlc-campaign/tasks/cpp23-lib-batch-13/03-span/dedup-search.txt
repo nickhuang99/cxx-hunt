@@ -1,0 +1,13 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc span+const_iterator -> total 2
+    #650 open  std::span<int>::const_iterator differs from the C++23 const_iterator alias   <-- EXACT MATCH
+    #1385 open C++20: std::vector/std::string iterators are raw pointers ... (different)
+q2: repo:rysana-os/ftlc const_iterator+span -> total 2 (#650, #1385)
+#650 body (fetched via /repos/rysana-os/ftlc/issues/650):
+    title: "std::span<int>::const_iterator differs from the C++23 const_iterator alias"
+    state: open; reported on FTLC 0.4.28; body static_assert(std::is_same_v<S::const_iterator, std::const_iterator<S::iterator>>)
+    ftlc diagnostic: span.cpp:5:15: error: static assertion failed
+=> KNOWN #650, no new issue. 03-span's verdict is DIFF solely because of #650 (root cause: format.hpp:1028
+   `using const_iterator = const T*;` and :1030 `using const_reverse_iterator = __ftl_rev<const T>;`, whereas C++23
+   requires std::const_iterator<iterator> / std::const_iterator<reverse_iterator>).
+   cbegin/cend/crbegin/crend themselves WORK (same_ci=0 but has_cbegin=1, 3-way same output for the cbegin loops).

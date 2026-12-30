@@ -1,0 +1,13 @@
+# 08-queue-formatter — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=ef3069c83b5922bc1d90a140c5fc9625 out=q=[[1, 3, 2, 4]]|empty=[[]]|qs=[["a", "bb"]]|pad=[   [1, 3, 2, 4]]|
+  clang run_rc=0 md5=ef3069c83b5922bc1d90a140c5fc9625 out=q=[[1, 3, 2, 4]]|empty=[[]]|qs=[["a", "bb"]]|pad=[   [1, 3, 2, 4]]|
+  ftlc compile_failed: 08-queue-formatter/case.cpp:23:30: error: incomplete type 'std::tuple_size<std::queue<std::string, std::deque<std::string>>>'
+  compile: gcc=0 clang=0 ftlc=1
+-- repro_min.cpp (repro)
+  compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=0 md5=e21ed3cb2aaa3e52b7567463e055d414 out=int=[[1, 2]]|
+  clang run_rc=0 md5=e21ed3cb2aaa3e52b7567463e055d414 out=int=[[1, 2]]|
+  ftlc compile_failed: 08-queue-formatter/repro_min.cpp:8:21: error: incomplete type 'std::tuple_size<std::queue<int, std::deque<int>>>'

@@ -1,0 +1,8 @@
+# 19-flist-assign-range — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=092fd77b3bd82fd217e650f8f8339ae0 out=ok=1 empty=1|n=4: 10 11 12 13|
+  clang run_rc=0 md5=092fd77b3bd82fd217e650f8f8339ae0 out=ok=1 empty=1|n=4: 10 11 12 13|
+  ftlc run_rc=0 md5=092fd77b3bd82fd217e650f8f8339ae0 out=ok=1 empty=1|n=4: 10 11 12 13|
+  compile: gcc=0 clang=0 ftlc=0

@@ -1,0 +1,8 @@
+# 13-list-prepend-range — three-way results (cpp23-lib-batch-13)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers; HOME/TMPDIR pointed into mktemp -d /tmp/ftlc-worker-XXXXXX
+-- case.cpp (run3x matrix)
+  gcc run_rc=0 md5=c9159a26bd2ffdfd08e9f81a11ba413f out=ok1=1 ok2=1 size=7 front=-3|
+  clang run_rc=0 md5=c9159a26bd2ffdfd08e9f81a11ba413f out=ok1=1 ok2=1 size=7 front=-3|
+  ftlc run_rc=0 md5=c9159a26bd2ffdfd08e9f81a11ba413f out=ok1=1 ok2=1 size=7 front=-3|
+  compile: gcc=0 clang=0 ftlc=0
