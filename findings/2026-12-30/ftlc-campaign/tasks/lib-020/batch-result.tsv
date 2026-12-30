@@ -1,0 +1,20 @@
+1	std::coroutine_handle	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 eecbf2228aa3 identical
+2	std::noop_coroutine_promise	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 4d88cdf0c518 identical
+3	std::noop_coroutine	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 75d04f0309e8 identical
+4	std::suspend_never	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 0c125a45b069 identical
+5	std::suspend_always	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 55b90abe6892 identical
+6	std::coroutine_handle<void> + hash / operator== / operator<=>	P0912R5	0	0	0	true	支持	3-way cc=0 run=0 md5 729a1827ca95 identical
+7	import (identifier with special meaning, usable as identifier)	P1103R3	0	0	0	true	支持	3-way cc=0 run=0 md5 6914be585560 identical
+8	module (identifier with special meaning, usable as identifier)	P1103R3	0	0	0	true	支持	3-way cc=0 run=0 md5 68d0c85b29df identical
+9	feature-testing (__has_cpp_attribute, feature-test macros in C++20)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 67fca6113a06 identical
+10	std::ranges::input_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3837950762bf identical
+11	std::ranges::output_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 62770763b868 identical
+12	std::ranges::forward_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e2132f56fa2a identical
+13	std::ranges::bidirectional_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 e8720e4835e6 identical
+14	std::ranges::random_access_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 79ffe7289c5a identical
+15	std::ranges::common_range	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 386dde9a6b91 identical
+16	std::ranges::viewable_range	P0896R4	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #1421 (C++23: view concept omits movable, enable_view accepts a private view_base) — same root cause at -std=c++20: ftlc view=1/viewable=1 for a view_base type with movable=false
+17	std::ranges::view_interface	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 81423f23a9fd identical
+18	std::ranges::subrange	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 17e7e7c33ad9 identical
+19	std::ranges::empty_view / std::views::empty	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4f74b5287e93 identical
+20	std::ranges::single_view / std::views::single	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 112f081d45e5 identical

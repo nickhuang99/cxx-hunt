@@ -1,0 +1,10 @@
+# dedup search — lib-020/16-ranges-viewable-range (DIFF)
+# Date: 2026-12-30. GitHub search API repo:rysana-os/ftlc is:issue + local snapshot findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues)
+Q: repo:rysana-os/ftlc+viewable_range+in:title,body -> matched #701 (<version> FTM macros, unrelated to this root cause)
+Q: repo:rysana-os/ftlc+movable+view -> matched #1421 "C++23: view concept omits movable, enable_view accepts a private view_base" (open, opened 2026-12-30)
+Q: repo:rysana-os/ftlc+move_constructible+view -> 0 hits
+# #1421 body verified (web_fetch https://github.com/rysana-os/ftlc/issues/1421):
+#   the movable=false reproducer has a view_base-derived struct with V(V&&)=default; V& operator=(V&&)=delete;
+#   FTLC 0.5.5: std::movable<V>=0, std::ranges::view<V>=1 ; gcc/clang: 0 0  -- same output as this case's "half" probe
+#   (this run measured at -std=c++20, #1421 reported at -std=c++23; ftlc source ranges.hpp:2233-2236 __ranges_view uses move_constructible<T> instead of movable<T>).
+=> KNOWN #1421 (same root cause), no new issue.

@@ -1,0 +1,11 @@
+# 18-ranges-subrange -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=17e7e7c33ad9 out='s1=2 20 30 | s2=2 10 | s3=4 | b=20 e-b=2 get=20,30\nadv=1 front=30\n'
+run clang rc=0 md5=17e7e7c33ad9 out='s1=2 20 30 | s2=2 10 | s3=4 | b=20 e-b=2 get=20,30\nadv=1 front=30\n'
+run ftlc  rc=0 md5=17e7e7c33ad9 out='s1=2 20 30 | s2=2 10 | s3=4 | b=20 e-b=2 get=20,30\nadv=1 front=30\n'
+
+verdict=支持
