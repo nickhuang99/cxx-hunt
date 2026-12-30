@@ -1,4 +1,4 @@
-# HP 验收 · cpp14-lib-batch-03（task 01a2c644-6623-7e26-8340-2b3f...，C++14 utility 20 成员）
+# HP 验收 · cpp14-lib-batch-03（task 01a2c644-6623-7e26-8340-2b5b3f0ecd6e（task id 全量），C++14 utility 20 成员）
 
 - 20 成员：2 支持（exchange、integer_sequence）+ 18 DIFF（同一根因）→ **1 条新 issue #1569**
 - HP 亲测（-std=c++14 -O0，0.5.5 / 0.5.6 / gcc 16.2）：
