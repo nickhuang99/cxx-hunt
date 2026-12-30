@@ -1,0 +1,1 @@
+HP repro 2026-12-30: n2541 ftlc=0 gcc=1 clang=1; n2544 ftlc=0 gcc=1 clang=1; n2670 = dup #1238
