@@ -1,0 +1,5 @@
+# 15-ambiguous_local_time — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=1527fbf2614606cc148b99903c1ef32b clang=1527fbf2614606cc148b99903c1ef32b ftlc=1527fbf2614606cc148b99903c1ef32b
+   out(gcc): what=1970-01-01 00:25:00 is ambiguous.  It could be~1970-01-01 00:25:00 ABC == 1969-12-31 23:25:00 UTC or~1970-01-01 00:25:00 AB0 == 1970-01-01 00:25:00 UTC~is_runtime_error=1~caught=1~

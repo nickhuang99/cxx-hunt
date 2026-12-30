@@ -1,0 +1,8 @@
+# 17-current_zone — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=0089d444a96252564dad7286077a8f83 clang=0089d444a96252564dad7286077a8f83 ftlc=0089d444a96252564dad7286077a8f83
+   out(gcc): nonnull=1~inrange=1~offset_consistent=1~roundtrip=1~li.result=0~
+-- probe_name.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=568a9fa05c78040e8a4e8b7aa4d1a616 clang=568a9fa05c78040e8a4e8b7aa4d1a616 ftlc=26d86c8e20717c2c2db8b1c6d0458708
+   out(gcc): name=Asia/Shanghai~

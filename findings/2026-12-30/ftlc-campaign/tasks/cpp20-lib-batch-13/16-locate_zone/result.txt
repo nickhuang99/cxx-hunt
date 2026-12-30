@@ -1,0 +1,8 @@
+# 16-locate_zone — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=acc86a4d34141c8e1d3546b1eb9e1657 clang=acc86a4d34141c8e1d3546b1eb9e1657 ftlc=acc86a4d34141c8e1d3546b1eb9e1657
+   out(gcc): z_nonnull=1~e_nonnull=1 eq=1~c_nonnull=1~bad_throws=1~
+-- probe_name.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=e232bacaaecfc965bbcfbdc322c95e7f clang=e232bacaaecfc965bbcfbdc322c95e7f ftlc=1162f8d6eb8bbce92afff2b5c6d0ac5b
+   out(gcc): name=Etc/UTC~exc=std::chrono::tzdb: cannot locate zone: Not/A_Zone~

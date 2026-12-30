@@ -1,0 +1,9 @@
+# 04-month_day_last — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=143ddec78dc1d7df6f762b8956d20cff clang=143ddec78dc1d7df6f762b8956d20cff ftlc=143ddec78dc1d7df6f762b8956d20cff
+   out(gcc): m=2 ok=1~lt=1 eq=1~fmt=Feb/last|0 is not a valid month/last~
+-- n01neg.cpp : gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=nr clang_run=nr ftlc_run=nr
+   gcc_err_first: 04-month_day_last/n01neg.cpp:3:58: error: conversion from 'std::chrono::month' to n
+   clang_err_first: 04-month_day_last/n01neg.cpp:3:41: error: no viable conversion from 'std::chrono::m
+   ftlc_err_first: 04-month_day_last/n01neg.cpp:3:45: error: cannot convert 'std::chrono::month{2}' fr

@@ -1,0 +1,5 @@
+# 06-month_weekday_last — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=1670de8f53126a695eecb06cc0599c8d clang=1670de8f53126a695eecb06cc0599c8d ftlc=1670de8f53126a695eecb06cc0599c8d
+   out(gcc): m=3 wd=2 ok=1~eq=1~fmt=Mar/Tue[last]~

@@ -1,0 +1,5 @@
+# 20-zoned_traits — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=8fc74df1fd84248cd2ded9e9387c7160 clang=8fc74df1fd84248cd2ded9e9387c7160 ftlc=8fc74df1fd84248cd2ded9e9387c7160
+   out(gcc): d_nonnull=1 l_nonnull=1 same=1~my=X 1~zt_nonnull=1~

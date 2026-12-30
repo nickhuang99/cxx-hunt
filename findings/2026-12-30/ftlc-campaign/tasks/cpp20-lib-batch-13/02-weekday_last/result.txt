@@ -1,0 +1,9 @@
+# 02-weekday_last — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=49dcd72bac829e34bd2a6d3038681823 clang=49dcd72bac829e34bd2a6d3038681823 ftlc=49dcd72bac829e34bd2a6d3038681823
+   out(gcc): wd=5 iso=5 ok=1~eq=1~fmt=Fri[last]~
+-- n01neg.cpp : gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=nr clang_run=nr ftlc_run=nr
+   gcc_err_first: 02-weekday_last/n01neg.cpp:3:57: error: conversion from 'std::chrono::weekday' to n
+   clang_err_first: 02-weekday_last/n01neg.cpp:3:39: error: no viable conversion from 'std::chrono::wee
+   ftlc_err_first: 02-weekday_last/n01neg.cpp:3:44: error: cannot convert 'std::chrono::weekday{5}' fr

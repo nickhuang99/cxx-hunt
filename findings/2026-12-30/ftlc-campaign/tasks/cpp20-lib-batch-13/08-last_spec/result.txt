@@ -1,0 +1,16 @@
+# 08-last_spec — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=4013db86fdd50380f3557369dc7353fe clang=4013db86fdd50380f3557369dc7353fe ftlc=4013db86fdd50380f3557369dc7353fe
+   out(gcc): mdl.m=2 wl.wd=5~
+-- n01neg.cpp : gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=nr clang_run=nr ftlc_run=0
+   md5: gcc=NA clang=NA ftlc=d41d8cd98f00b204e9800998ecf8427e
+   gcc_err_first: 08-last_spec/n01neg.cpp:4:41: error: converting to 'std::chrono::last_spec' from in
+   clang_err_first: 08-last_spec/n01neg.cpp:4:36: error: chosen constructor is explicit in copy-initial
+-- probe_aggr.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=nr
+   md5: gcc=d41d8cd98f00b204e9800998ecf8427e clang=d41d8cd98f00b204e9800998ecf8427e ftlc=NA
+   ftlc_err_first: 08-last_spec/probe_aggr.cpp:4:15: error: static assertion failed: last_spec must no
+-- repro_min.cpp : gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=nr clang_run=nr ftlc_run=0
+   md5: gcc=NA clang=NA ftlc=d41d8cd98f00b204e9800998ecf8427e
+   gcc_err_first: 08-last_spec/repro_min.cpp:5:41: error: converting to 'std::chrono::last_spec' from
+   clang_err_first: 08-last_spec/repro_min.cpp:5:36: error: chosen constructor is explicit in copy-init

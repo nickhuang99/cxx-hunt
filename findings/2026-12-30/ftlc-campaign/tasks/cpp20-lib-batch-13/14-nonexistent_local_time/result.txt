@@ -1,0 +1,5 @@
+# 14-nonexistent_local_time — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=d0c12b7efb39c37545ee845ef961502a clang=d0c12b7efb39c37545ee845ef961502a ftlc=d0c12b7efb39c37545ee845ef961502a
+   out(gcc): what=1970-01-01 00:25:00 is in a gap between~1970-01-01 01:33:20 ABC and~1970-01-01 00:50:00 AB0 which are both equivalent to~1970-01-01 00:33:20 UTC~is_runtime_error=1~caught=1~

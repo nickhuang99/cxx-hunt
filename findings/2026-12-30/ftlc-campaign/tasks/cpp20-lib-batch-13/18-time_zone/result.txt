@@ -1,0 +1,8 @@
+# 18-time_zone — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=86c8da09fe7e0151afbd778988b491d4 clang=86c8da09fe7e0151afbd778988b491d4 ftlc=86c8da09fe7e0151afbd778988b491d4
+   out(gcc): off=0 save=0 abbrev=UTC~inrange=1~to_sys=86400~to_local=86400~li.result=0~eq=1~
+-- probe_nonutc.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=fc4cc56c4115c7e244f618d755fc6903 clang=fc4cc56c4115c7e244f618d755fc6903 ftlc=826f137e37ed5eb3074b104ed5e6dad1
+   out(gcc): name=America/New_York off=-14400 abbrev=EDT~

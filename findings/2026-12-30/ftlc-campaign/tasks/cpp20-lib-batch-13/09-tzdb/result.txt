@@ -1,0 +1,6 @@
+# 09-tzdb — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=1 gcc_run=0 clang_run=0 ftlc_run=nr
+   md5: gcc=ed4b330110da4a73bb75735208f2821a clang=ed4b330110da4a73bb75735208f2821a ftlc=NA
+   out(gcc): version_nonempty=1 zones_nonempty=1 links_nonempty=1~z=Etc/UTC~cz_nonnull=1~bad=throws~
+   ftlc_err_first: 09-tzdb/case.cpp:7:9: error: FTLC does not support a time-zone database (time zones

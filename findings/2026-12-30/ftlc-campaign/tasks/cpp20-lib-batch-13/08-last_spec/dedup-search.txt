@@ -1,0 +1,10 @@
+GitHub issue dedup search — cpp20-lib-batch-13 / 08-last_spec (DIFF: last_spec explicit default ctor missing -> copy-init accepted)
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+
+Queries and results (total_count ; relevant hits):
+1. q=repo:rysana-os/ftlc+last_spec                 -> 0
+2. q=repo:rysana-os/ftlc+%22last_spec%22           -> 0
+3. q=repo:rysana-os/ftlc+chrono+explicit+constructor -> 1 hit: #701 (FTM macros, open) — unrelated
+4. q=repo:rysana-os/ftlc+is_aggregate              -> 5 hits: #1234 (is_aggregate false for class with `= default` ctor on first declaration — OPPOSITE direction, front-end is_aggregate handling, not chrono::last_spec), #1120, #205, #169 (no_unique_address / aggregate init) — none is about std::chrono::last_spec's explicit default ctor
+5. q=repo:rysana-os/ftlc+explicit+default+constructor -> checked via 3 (only #701)
+Conclusion: no existing issue covers std::chrono::last_spec missing `explicit last_spec() = default;` (ISO [time.cal.last]). New issue candidate; related but distinct: #1234 (same trait family, opposite symptom), #701 (FTM only).

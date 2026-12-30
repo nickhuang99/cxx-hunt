@@ -1,0 +1,5 @@
+# 07-year_month — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=0057b9fbede06cace24d372aaf949b47 clang=0057b9fbede06cace24d372aaf949b47 ftlc=0057b9fbede06cace24d372aaf949b47
+   out(gcc): y=2024 m=6 ok=1~ym2=2025-1~ym3=2022-1~ym4=2023-5~diff=14~m0.ok=0 ymax.ok=1 ymin.ok=1~lt=1 eq=1~fmt=2024/Jun|2024/0 is not a valid month~

@@ -1,0 +1,5 @@
+# 01-weekday_indexed — three-way -std=c++20 -O0 ; ftlc 0.5.5 (x64-linux) FTLC_NOCACHE=1 / gcc (GCC) 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers, -nostdinc++ -isystem C16) ; -std=c++20 -O0 ; TZ=UTC ; Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case.cpp : gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0
+   md5: gcc=c0057a1683bcc979f016ebaafb397d04 clang=c0057a1683bcc979f016ebaafb397d04 ftlc=c0057a1683bcc979f016ebaafb397d04
+   out(gcc): c=3 iso=3 idx=2 ok=1~w0.ok=0 idx=0~w5.ok=1 idx=5~eq=1~
