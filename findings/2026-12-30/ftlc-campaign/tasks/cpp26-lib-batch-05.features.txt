@@ -1,0 +1,21 @@
+feature	page	cxx std
+hash	chrono/day/hash	C++26
+std::hash	chrono/day/hash	C++26
+hash	chrono/month weekday/hash	C++26
+std::hash	chrono/month weekday/hash	C++26
+hash	chrono/year/hash	C++26
+std::hash	chrono/year/hash	C++26
+formatter	chrono/weekday/hash	C++26
+std::hash	chrono/weekday/hash	C++26
+hash	chrono/weekday indexed/hash	C++26
+std::hash	chrono/weekday indexed/hash	C++26
+hash	chrono/year month/hash	C++26
+std::hash	chrono/year month/hash	C++26
+hash	chrono/month/hash	C++26
+std::hash	chrono/month/hash	C++26
+hash	chrono/duration/hash	C++26
+hash	chrono/weekday last/hash	C++26
+std::hash	chrono/weekday last/hash	C++26
+hash	chrono/month day/hash	C++26
+std::hash	chrono/month day/hash	C++26
+hash	chrono/year month weekday/hash	C++26

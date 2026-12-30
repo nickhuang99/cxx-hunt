@@ -1,0 +1,21 @@
+feature	page	cxx std
+Floating-point environment	numeric/fenv	C++11
+discard_block_engine	numeric/random/discard block engine	C++11
+independent_bits_engine	numeric/random/independent bits engine	C++11
+shuffle_order_engine	numeric/random/shuffle order engine	C++11
+generate_canonical	numeric/random/generate canonical	C++11
+uniform_int_distribution	numeric/random/uniform int distribution	C++11
+uniform_real_distribution	numeric/random/uniform real distribution	C++11
+random_device	numeric/random/random device	C++11
+linear_congruential_engine	numeric/random/linear congruential engine	C++11
+mersenne_twister_engine	numeric/random/mersenne twister engine	C++11
+subtract_with_carry_engine	numeric/random/subtract with carry engine	C++11
+bernoulli_distribution	numeric/random/bernoulli distribution	C++11
+binomial_distribution	numeric/random/binomial distribution	C++11
+negative_binomial_distribution	numeric/random/negative binomial distribution	C++11
+geometric_distribution	numeric/random/geometric distribution	C++11
+poisson_distribution	numeric/random/poisson distribution	C++11
+exponential_distribution	numeric/random/exponential distribution	C++11
+gamma_distribution	numeric/random/gamma distribution	C++11
+weibull_distribution	numeric/random/weibull distribution	C++11
+extreme_value_distribution	numeric/random/extreme value distribution	C++11
