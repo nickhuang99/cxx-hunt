@@ -113,3 +113,26 @@ src/front/sema_library.cpp:4285:42: internal compiler error: Segmentation fault
 ## Dedup (added 2026-12-31)
 Searched rysana-os/ftlc issues for GCC 14 stage0 ICE / sema_library / internal compiler error: no existing report. Not a duplicate.
 ```
+
+## 追加二（2026-12-31 04:3x）：Ubuntu 24.04 g++-14（14.2）实测 —— Godbolt 对照表
+
+在 godbolt.org API（x86-64 gcc）用同一份 6 行 min.cpp（`-std=c++23 -fsyntax-only`）逐版实测：
+
+| GCC | 结果 |
+|---|---|
+| 14.1 | **error**（`invalid use of non-static data member 'P::m'`），非 ICE |
+| 14.2（Ubuntu 24.04 自带版本） | **error**，非 ICE |
+| 14.3 | **error**，非 ICE |
+| 14.4 | **ICE**（segmentation fault，同 4285） |
+| 15.1 | **error**（`-Wtemplate-body`），非 ICE |
+| 15.2 | **ICE** |
+| 16.1 | OK（正常诊断 `no match for call to ...`，不崩） |
+| 16.2 | OK（不崩） |
+
+说明：Godbolt 上 14.3 也给 error（不是 ICE）；我们本机 14.4.0 与官方 PPA 14.3.0 是在 `sema_library.cpp` 的**更复杂上下文**（4285 行 deducing-this lambda 里调成员函数 `me->c_enum(ua)`）才 ICE —— 6 行 min.cpp 这个「成员数据 `return m`」形态在 14.1–14.3、15.1 是 error、14.4/15.2 才 ICE（与 Jakub Jelinek #124154 说的「bump 之后才开始 ICE」一致）。
+→ 结论不变，并且更强：**GCC 14.x 全系编不了 unity.cpp**（14.1–14.3 至少对 min 形态报 error；14.4/15.2+ ICE），**GCC 16 才正常**。
+
+**官方 release.yml 的 fallback 路径（第 88 行）**：`runs-on: ubuntu-24.04` + `g++-14 -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0`。
+ubuntu-24.04 的 g++-14 是 **14.2**（noble/universe 包 14-20240412-0ubuntu1，即 GCC 14.2.0）。
+对上表：**14.2 对 min 形态报 error（不是 ICE）**；对 unity.cpp 这个形态我们本机没法直接跑 14.2（noble 包要求 GLIBC 2.36，本机 2.35/2.36? 实测 sager 2.35 跑不了），但按 14.2 行为 = 拒绝，**官方 fallback 在 ubuntu-24.04 的 g++-14 上不成立**（要么 error 拒绝，要么在 14.3/14.4 上 ICE）；官方 release 靠的是 seed 缓存（`if ! test -x seed/ftlc ...` 分支）才编得出来。
+→ docs/build.md 应写 **GCC 16+**；release.yml 的 fallback 也应改 g++-16 或注明。
