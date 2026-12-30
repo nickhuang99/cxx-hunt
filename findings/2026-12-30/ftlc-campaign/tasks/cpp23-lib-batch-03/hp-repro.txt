@@ -1,0 +1,1 @@
+HP repro 2026-12-30: formatting-ranges 2 repros ftlc=0 gcc=1 clang=1; stacktrace format ftlc=1 gcc -c=0 clang -c=0 (link needs -lstdc++exp)
