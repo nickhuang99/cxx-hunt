@@ -1,0 +1,8 @@
+# GitHub dedup search for a DIFF candidate: string_view::string_view
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc string_view c++14             -> total 5 hits (#1136 #1145 #1475 #1146 #443), none about a C++14 leak
+  repo:rysana-os/ftlc leak newer standard            -> 4 hits (#1365 #1373 #1494 #1383)
+  same family (newer-standard library leak), distinct entity; no individual issue found
+  conclusion: candidate — family #1365/#1373/#1383/#1494; exact entity std::string_view ctor

@@ -1,0 +1,20 @@
+01-is-polymorphic	is_polymorphic	C++14	0	0	0	true	支持	is_polymorphic 多态类/非多态类
+02-meta	metaprogramming library	C++14	0	0	0	true	支持	元编程库页：conditional/declval
+03-move-constructible	MoveConstructible	C++14	0	0	0	true	支持	MoveConstructible 具名要求：unique_ptr 满足
+04-move-assignable	MoveAssignable	C++14	0	0	0	true	支持	MoveAssignable：unique_ptr 移动赋值
+05-trivially-copyable	TriviallyCopyable	C++14	0	0	0	true	支持	TriviallyCopyable：memcpy 往返
+06-trivial-type	TrivialType	C++14	0	0	0	true	支持	TrivialType：is_trivial
+07-standard-layout	StandardLayoutType	C++14	0	0	0	true	支持	StandardLayoutType：is_standard_layout + offsetof
+08-value-swappable	ValueSwappable	C++14	0	0	0	true	支持	ValueSwappable 具名要求：iter_swap 可用
+09-nullable-pointer	NullablePointer	C++14	0	0	0	true	支持	NullablePointer 具名要求：unique_ptr 满足
+10-hash-req	Hash	C++14	0	0	0	true	支持	Hash 具名要求：std::hash<int> 满足
+11-unordered-assoc-container	UnorderedAssociativeContainer	C++14	0	0	0	true	支持	UnorderedAssociativeContainer：unordered_map 基本操作
+12-default-insertable	DefaultInsertable	C++14	0	0	0	true	支持	DefaultInsertable：vector::resize
+13-copy-insertable	CopyInsertable	C++14	0	0	0	true	支持	CopyInsertable：vector::push_back 拷贝构造
+14-move-insertable	MoveInsertable	C++14	0	0	0	true	支持	MoveInsertable：vector 移动构造
+15-emplace-constructible	EmplaceConstructible	C++14	0	0	0	true	支持	EmplaceConstructible：emplace_back 多参数
+16-erasable	Erasable	C++14	0	0	0	true	支持	Erasable：vector::erase
+17-seed-sequence	SeedSequence	C++14	0	0	0	true	支持	SeedSequence 具名要求：mt19937 接受 seed_seq
+18-random-number-engine	RandomNumberEngine	C++14	0	0	0	true	支持	RandomNumberEngine 具名要求：min/max/seed
+19-random-number-distribution	RandomNumberDistribution	C++14	0	0	0	true	支持	RandomNumberDistribution：uniform_int_distribution
+20-uniform-random-bit-generator	UniformRandomBitGenerator	C++14	0	0	0	true	支持	UniformRandomBitGenerator：mt19937 满足 min/max/result_type

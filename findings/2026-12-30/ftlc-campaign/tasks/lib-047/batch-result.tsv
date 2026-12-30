@@ -1,0 +1,20 @@
+01-path-hash-value	filesystem::path::hash_value	C++17	0	0	0	true	支持	path 哈希一致（hash_value 为 libstdc++ 扩展；用 std::hash）
+02-path-cmp	filesystem::path operator cmp	C++17	0	0	0	true	支持	path 比较 < / ==
+03-path-slash	filesystem::path operator /	C++17	0	0	0	true	支持	path operator/ 追加分隔
+04-path-ltltgtgt	filesystem::path operator<<>>	C++17	0	0	0	true	支持	path 流输出/输入（带引号）
+05-filesystem-overview	filesystem library	C++17	0	0	0	true	支持	filesystem 库页：path/absolute/lexically_normal
+06-extent	extent	C++17	0	0	0	true	支持	extent 类型特性
+07-is-abstract	is_abstract	C++17	0	0	0	true	支持	is_abstract 类类型
+08-is-scoped-enum	is_scoped_enum	C++17	1	1	0	n/a	DIFF	is_scoped_enum（C++23 特性，-std=c++17 下三方实测）
+09-remove-cvref	remove_cvref	C++17	1	1	0	n/a	DIFF	remove_cvref_t（C++20 特性）
+10-enable-if	enable_if	C++17	0	0	0	true	支持	enable_if SFINAE
+11-has-virtual-destructor	has_virtual_destructor	C++17	0	0	0	true	支持	has_virtual_destructor 特性
+12-accumulate	accumulate	C++17	0	0	0	true	支持	accumulate 求和与自定义运算
+13-partial-sum	partial_sum	C++17	0	0	0	true	支持	partial_sum 前缀和
+14-algorithm-overview	algorithms library	C++17	0	0	0	true	支持	算法库页：transform/copy_if
+15-minmax	minmax	C++17	0	0	0	true	支持	minmax 返回 pair
+16-for-each	for_each	C++17	0	0	0	true	支持	for_each 返回函数对象（C++17 起返回 std::for_each_result）
+17-algorithm-overview-2	algorithms library	C++17	0	0	0	true	支持	算法库页：remove_if/unique
+18-clock-req	Clock	C++17	0	0	0	true	支持	Clock 具名要求：steady_clock 满足
+19-recursive-timed-mutex	recursive_timed_mutex	C++17	0	0	0	true	支持	recursive_timed_mutex try_lock_for 递归
+20-unique-lock	unique_lock	C++17	0	0	0	true	支持	unique_lock 延迟加锁/释放/重新加锁

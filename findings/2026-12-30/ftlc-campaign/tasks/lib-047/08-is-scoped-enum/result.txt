@@ -1,0 +1,11 @@
+# 08-is-scoped-enum — is_scoped_enum (C++17)
+# 三方实测：-std=c++17 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="tasks/lib-047/08-is-scoped-enum/case.cpp:5:41: error: 'is_scoped_enum' is not a member of 'std'"
+clang_cc=1 err="tasks/lib-047/08-is-scoped-enum/case.cpp:5:41: error: no member named 'is_scoped_enum' in namespace 'std'"
+ftlc_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+run_same=n/a
+# verdict: DIFF
+# note: is_scoped_enum（C++23 特性，-std=c++17 下三方实测）
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

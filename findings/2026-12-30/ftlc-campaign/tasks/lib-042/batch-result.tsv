@@ -1,0 +1,20 @@
+01-header-filesystem	header <filesystem>	C++17	0	0	0	true	支持	<filesystem> 头可用：path 基本
+02-header-execution	header <execution>	C++17	0	0	0	true	支持	<execution> 头可用：seq 策略 + is_execution_policy
+03-io	io library	C++17	0	0	0	true	支持	I/O 库页：iostream 输出与流状态
+04-is-fifo	is_fifo	C++17	0	0	0	true	支持	filesystem::is_fifo 对不存在路径返回 false
+05-is-other	is_other	C++17	0	0	0	true	支持	filesystem::is_other 对不存在路径返回 false
+06-is-regular-file	is_regular_file	C++17	0	0	0	true	支持	filesystem::is_regular_file 对 /etc/hostname 或 / 判定
+07-is-socket	is_socket	C++17	0	0	0	true	支持	filesystem::is_socket 对不存在路径 false
+08-is-symlink	is_symlink	C++17	0	0	0	true	支持	filesystem::is_symlink 对不存在路径 false
+09-status-known	status_known	C++17	0	0	0	true	支持	filesystem::status_known(file_status)
+10-byte	byte	C++17	0	0	0	true	支持	std::byte 位运算与转整数
+11-iterator-empty	empty	C++17	0	0	0	true	支持	std::empty 容器/数组
+12-iterator-data	data	C++17	0	0	0	true	支持	std::data 容器/数组
+13-is-aggregate	is_aggregate	C++17	0	0	0	true	支持	is_aggregate 聚合/非聚合
+14-huor	has_unique_object_representations	C++17	0	0	0	true	支持	has_unique_object_representations 基本类型
+15-integral-constant	integral_constant	C++17	0	0	0	true	支持	integral_constant 值与类型
+16-conjunction	conjunction	C++17	0	0	0	true	支持	conjunction 短路求值
+17-disjunction	disjunction	C++17	0	0	0	true	支持	disjunction 短路求值
+18-negation	negation	C++17	0	0	0	true	支持	negation 取反
+19-is-swappable	is_swappable	C++17	0	0	0	true	支持	is_swappable / is_nothrow_swappable
+20-is-invocable	is_invocable	C++17	0	0	0	true	支持	is_invocable / is_invocable_r

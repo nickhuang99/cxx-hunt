@@ -1,0 +1,8 @@
+# GitHub dedup search for a DIFF candidate: tuple_size_v
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc tuple_size_v                  -> total 2 hits (#1250 #769), both about format ranges, not a version gate
+  repo:rysana-os/ftlc leak newer standard            -> 4 hits (#1365 #1373 #1494 #1383)
+  same family (newer-standard library leak), distinct entity; no individual issue found
+  conclusion: candidate — family #1365/#1373/#1383/#1494; exact entity std::tuple_size_v under -std=c++11

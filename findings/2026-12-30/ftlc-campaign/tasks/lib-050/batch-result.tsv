@@ -1,0 +1,20 @@
+01-engine-adaptor	RandomNumberEngineAdaptor	C++11	0	0	0	true	支持	RandomNumberEngineAdaptor 具名要求：discard_block_engine
+02-basic-lockable	BasicLockable	C++11	0	0	0	true	支持	BasicLockable 具名要求：mutex lock/unlock
+03-lockable	Lockable	C++11	0	0	0	true	支持	Lockable 具名要求：try_lock
+04-mutex-req	Mutex	C++11	0	0	0	true	支持	Mutex 具名要求：同一线程重复 lock 不可（try_lock 返回 false）
+05-timed-mutex-req	TimedMutex	C++11	0	0	0	true	支持	TimedMutex 具名要求：try_lock_until
+06-regex-traits	RegexTraits	C++11	0	0	0	true	支持	RegexTraits 具名要求：regex_traits 大小写转换
+07-literal-type	LiteralType	C++11	0	0	0	true	支持	LiteralType 具名要求：constexpr 构造的类型
+08-unary-type-trait	UnaryTypeTrait	C++11	0	0	0	true	支持	UnaryTypeTrait 具名要求：integral_constant 派生
+09-binary-type-trait	BinaryTypeTrait	C++11	0	0	0	true	支持	BinaryTypeTrait 具名要求：is_same 是 BinaryTypeTrait
+10-transformation-trait	TransformationTrait	C++11	0	0	0	true	支持	TransformationTrait 具名要求：remove_const 有 type
+11-clock-req	Clock	C++11	0	0	0	true	支持	Clock 具名要求：system_clock::now/duration
+12-trivial-clock	TrivialClock	C++11	0	0	0	true	支持	TrivialClock 具名要求：steady_clock is_steady/noexcept now（不测 C++20 is_clock）
+13-allocator-aware-container	AllocatorAwareContainer	C++11	0	0	0	true	支持	AllocatorAwareContainer：vector get_allocator
+14-async	std::async	C++11	0	0	0	true	支持	std::async 返回 future 取值
+15-initializer-list	initializer_list	C++11	0	0	0	true	支持	initializer_list 大小/迭代与接收函数
+16-hash	std::hash	C++11	0	0	0	true	支持	std::hash<int> 与自定义特化
+17-move	std::move	C++11	0	0	0	true	支持	std::move 转右值引用
+18-move-if-noexcept	std::move_if_noexcept	C++11	0	0	0	true	支持	std::move_if_noexcept 返回类型选择
+19-tuple-size	std::tuple_size	C++11	1	1	0	n/a	DIFF	tuple_size / tuple_size_v
+20-tuple-element	std::tuple_element	C++11	0	0	0	true	支持	tuple_element 与 get<i> 类型

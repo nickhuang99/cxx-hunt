@@ -1,0 +1,20 @@
+01-packaged-task-deduction	packaged_task deduction guides	C++17	0	0	0	true	支持	packaged_task CTAD（C++17）：F 推导返回类型
+02-recursive-mutex	recursive_mutex	C++17	0	0	0	true	支持	recursive_mutex 递归加锁
+03-packaged-task-uses-allocator	uses_allocator<packaged_task>	C++17	0	0	0	true	支持	uses_allocator_v<packaged_task> 为 false
+04-exception	std::exception	C++17	0	0	0	true	支持	std::exception what() 与派生
+05-error-condition-hash	hash<error_condition>	C++17	0	0	0	true	支持	hash<error_condition> 存在并等于 error_code hash 同值异
+06-header-string-view	header <string_view>	C++17	0	0	0	true	支持	<string_view> 头可用
+07-header-cstddef	header <cstddef>	C++17	0	0	0	true	支持	<cstddef> 头：size_t/nullptr_t
+08-header-memory	header <memory>	C++17	0	0	0	true	支持	<memory> 头可用
+09-header-utility	header <utility>	C++17	0	0	0	true	支持	<utility> 头可用
+10-header-climits	header <climits>	C++17	0	0	0	true	支持	标准库头页：<climits> INT_MAX
+11-any-swap2	swap(std::any)	C++17	0	0	0	true	支持	非成员 swap(std::any)
+12-make-any	make_any	C++17	0	0	0	true	支持	std::make_any 类型推导
+13-any-cast	any_cast	C++17	0	0	0	true	支持	any_cast 指针形式/失败抛 bad_any_cast
+14-header-bit	header <bit>	C++17	0	0	0	true	支持	<bit> 头在 -std=c++17 下的可用性（C++20 头，标准列要求 C++20；此处记录三方实测）
+15-max-digits10	numeric_limits::max_digits10	C++17	0	0	0	true	支持	max_digits10 取值
+16-flt-eval-method	FLT_EVAL_METHOD	C++17	0	0	0	true	支持	FLT_EVAL_METHOD 宏
+17-header-cwctype	header <cwctype>	C++17	0	0	0	true	支持	<cwctype> 头：iswspace/towupper
+18-byte	byte	C++17	0	0	0	true	支持	std::byte 类型存在
+19-header-cstdio	header <cstdio>	C++17	0	0	0	true	支持	<cstdio> 头可用
+20-path-hash	hash<filesystem::path>	C++17	0	0	0	true	支持	hash<filesystem::path> 相等路径同哈希

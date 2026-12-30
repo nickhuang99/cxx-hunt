@@ -1,0 +1,20 @@
+01-tuple-element	tuple_element	C++17	0	0	0	true	支持	tuple_element_t 与 tuple_element<i,T>::type
+02-tuple-deduction	tuple deduction guides	C++17	0	0	0	true	支持	tuple CTAD
+03-pair-deduction	pair deduction guides	C++17	0	0	0	true	支持	pair CTAD
+04-text	text library	C++17	0	0	0	true	支持	文本库页：to_string/stoi
+05-move-if-noexcept	move_if_noexcept	C++17	0	0	0	true	支持	move_if_noexcept 对可拷贝不可移动类型返回 const&
+06-path-swap2	swap(filesystem::path)	C++17	0	0	0	true	支持	非成员 swap(filesystem::path)
+07-piecewise-construct	piecewise_construct	C++17	0	0	0	true	支持	piecewise_construct 构造 pair
+08-function-deduction	function deduction guides	C++17	0	0	0	true	支持	std::function CTAD
+09-function-uses-allocator	uses_allocator<function>	C++17	0	0	0	true	支持	uses_allocator_v<std::function>
+10-reference-wrapper-cmp	reference_wrapper::operator cmp	C++17	0	0	0	true	支持	reference_wrapper 没有比较运算符（C++17）→ 用 get() 比较
+11-tuple-ignore	ignore	C++17	0	0	0	true	支持	std::ignore 与 tie 解构
+12-memory	memory library	C++17	0	0	1	n/a	ftlc-unsupported	内存库页：allocator/addressof；ftlc 缺 allocator<T>::construct/destroy（known #1310，不重报）
+13-c-realloc	realloc	C++17	0	0	0	true	支持	std::realloc 增大块保内容
+14-enable-shared-from-this	enable_shared_from_this	C++17	0	0	0	true	支持	shared_from_this 返回同控制块
+15-nothrow-t	nothrow_t	C++17	0	0	0	true	支持	std::nothrow 与 nothrow_t
+16-bad-array-new-length	bad_array_new_length	C++17	0	0	0	true	支持	bad_array_new_length 是 bad_alloc 派生
+17-raw-storage-iterator-deref	raw_storage_iterator::operator*	C++17	0	0	1	n/a	ftlc-unsupported	raw_storage_iterator 写入与解引用；ftlc 未实现 std::raw_storage_iterator（ftlc-unsupported）
+18-shared-ptr-hash	hash<shared_ptr>	C++17	0	0	0	true	支持	hash<shared_ptr<T>> 存在
+19-shared-ptr-deref	shared_ptr::operator*	C++17	0	0	0	true	支持	shared_ptr operator*/->
+20-scoped-allocator-cmp	scoped_allocator_adaptor::operator cmp	C++17	0	0	0	true	支持	scoped_allocator_adaptor 相等比较

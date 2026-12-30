@@ -1,0 +1,11 @@
+# 03-string-view-ctor — string_view::string_view (C++14)
+# 三方实测：-std=c++14 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="tasks/lib-048/03-string-view-ctor/case.cpp:4:18: error: 'string_view' is not a member of 'std'"
+clang_cc=1 err="tasks/lib-048/03-string-view-ctor/case.cpp:4:18: error: no member named 'string_view' in namespace 'std'"
+ftlc_run_rc=0 md5=6d7fce9fee471194aa8b5b6e47267f03 out='3\n'
+run_same=n/a
+# verdict: DIFF
+# note: string_view 构造（C++17 特性，-std=c++14 下三方实测）
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

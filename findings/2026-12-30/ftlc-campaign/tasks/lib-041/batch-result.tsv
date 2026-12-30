@@ -1,0 +1,20 @@
+01-type-index-cmp	type_index::operator cmp	C++20	0	0	0	true	支持	type_index 比较与 std::type_index::hash
+02-is-unsigned	is_unsigned	C++20	0	0	0	true	支持	is_unsigned_v 有符号/无符号
+03-variadic	variadic functions	C++20	0	0	0	true	支持	variadic 函数 va_list/va_start/va_arg 基础
+04-type-index-ctor	type_index::type_index	C++20	0	0	0	true	支持	type_index 从 type_info 构造与 hash_value
+05-algorithm	algorithms library	C++20	0	0	0	true	支持	算法库页：sort/find/count
+06-random-shuffle	shuffle	C++20	0	0	0	true	支持	std::shuffle 置换正确性与同种子可复现性（序列本身由实现定义，不比较具体值）
+07-lexicographical-compare	lexicographical_compare	C++20	0	0	0	true	支持	字典序比较 与 三参版本
+08-filesystem	filesystem library	C++20	0	0	0	true	支持	filesystem 库页：path 构造/文件名/扩展名
+09-contiguous-container	ContiguousContainer	C++20	0	0	0	true	支持	ContiguousContainer 具名要求：vector/string 满足
+10-contiguous-iterator	ContiguousIterator	C++20	0	0	0	true	支持	ContiguousIterator 具名要求：contiguous_iterator_tag
+11-feature-test	feature-test macro	C++20	0	0	0	true	支持	feature test 页：<version> 中 __cpp_lib_* FTM 是否有定义（取值差属 known #701，不比数值）
+12-hdis	hardware_destructive_interference_size	C++20	0	0	0	true	支持	hardware_destructive_interference_size 值
+13-shared-mutex	shared_mutex	C++20	0	0	0	true	支持	shared_mutex shared_lock 读写
+14-scoped-lock	scoped_lock	C++20	0	0	0	true	支持	scoped_lock 多互斥锁
+15-memory-resource-hdr	header <memory_resource>	C++20	0	0	1	n/a	ftlc-unsupported	memory_resource 头可用（FTM）；ftlc cc=1 内部错误 use of undeclared identifier __ftl_flat_v（pmr::vector 实例化，ftlc-unsupported）
+16-any-hdr	header <any>	C++20	0	0	0	true	支持	any 头可用
+17-charconv-hdr	header <charconv>	C++20	0	0	0	true	支持	charconv 头可用：to_chars/from_chars
+18-optional-hdr	header <optional>	C++20	0	0	0	true	支持	optional 头可用
+19-variant-hdr	header <variant>	C++20	0	0	0	true	支持	variant 头可用
+20-string-view-hdr	header <string_view>	C++20	0	0	0	true	支持	string_view 头可用

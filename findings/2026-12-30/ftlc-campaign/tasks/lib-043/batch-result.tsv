@@ -1,0 +1,20 @@
+01-result-of	result_of / invoke_result	C++17	0	0	0	true	支持	result_of_t 与 invoke_result_t（函数对象，-std=c++17 下 result_of 仍可用，deprecated）
+02-void-t	void_t	C++17	0	0	0	true	支持	void_t SFINAE 探测
+03-integral-constant	integral_constant	C++17	0	0	0	true	支持	integral_constant 类型字面量
+04-uncaught-exception	uncaught_exception	C++17	0	0	0	true	支持	uncaught_exceptions（C++17 新 API）与 uncaught_exception
+05-sequence-container	SequenceContainer	C++17	0	0	0	true	支持	SequenceContainer 具名要求：vector 满足
+06-random-access-iterator	RandomAccessIterator	C++17	0	0	0	true	支持	LegacyRandomAccessIterator：vector 迭代器随机访问
+07-timed-mutex	TimedMutex	C++17	0	0	0	true	支持	TimedMutex：timed_mutex try_lock_for
+08-unordered-multimap-cmp	unordered_multimap::operator==	C++17	0	0	0	true	支持	unordered_multimap 相等比较
+09-unordered-multimap-swap	unordered_multimap::swap	C++17	0	0	0	true	支持	unordered_multimap 成员 swap（只比 count/size，不比较无序迭代次序）
+10-multiset-swap	multiset::swap	C++17	0	0	0	true	支持	multiset 成员 swap
+11-set-swap	set::swap	C++17	0	0	0	true	支持	set 成员 swap
+12-map-swap	map::swap	C++17	0	0	0	true	支持	map 成员 swap
+13-map-emplace-hint	map::emplace_hint	C++17	0	0	0	true	支持	map emplace_hint 返回迭代器
+14-unordered-multiset-swap	unordered_multiset::swap	C++17	0	0	0	true	支持	unordered_multiset 成员 swap
+15-directory-iterator-begin	directory_iterator::begin	C++17	0	0	0	true	支持	directory_iterator begin/end 遍历空目录
+16-fpos-t	fpos_t	C++17	0	0	0	true	支持	fpos_t 类型与 fgetpos/fsetpos
+17-c-file	FILE	C++17	0	0	0	true	支持	std::FILE fopen/fwrite/fread/fclose
+18-atomic-is-always-lock-free-1	atomic::is_always_lock_free (false)	C++17	0	0	0	true	支持	atomic<long long>::is_always_lock_free / is_lock_free 实例化
+19-atomic-is-always-lock-free-2	atomic::is_always_lock_free (struct)	C++17	0	0	0	true	支持	atomic<T> 对可平凡复制结构体的 is_always_lock_free
+20-lock-guard	lock_guard	C++17	0	0	0	true	支持	lock_guard 构造/析构加解锁

@@ -1,0 +1,8 @@
+# GitHub dedup search for a DIFF candidate: remove_cvref_t
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc remove_cvref                 -> total 0
+  repo:rysana-os/ftlc leak newer standard            -> 4 hits (#1365 #1373 #1494 #1383)
+  same family (newer-standard library leak), distinct entity; no individual issue found
+  conclusion: candidate — family #1365/#1373/#1383/#1494; exact entity std::remove_cvref_t

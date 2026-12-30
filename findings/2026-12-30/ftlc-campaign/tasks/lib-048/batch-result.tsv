@@ -1,0 +1,20 @@
+01-shared-lock-swap2	swap(shared_lock)	C++14	0	0	0	true	支持	非成员 swap(std::shared_lock)（C++14，用 shared_timed_mutex）
+02-to-wstring	to_wstring	C++14	0	0	0	true	支持	std::to_wstring
+03-string-view-ctor	string_view::string_view	C++14	1	1	0	n/a	DIFF	string_view 构造（C++17 特性，-std=c++14 下三方实测）
+04-complex	complex library	C++14	0	0	0	true	支持	complex 库页：加减/abs/real
+05-complex-atanh	atanh(complex)	C++14	0	0	0	true	支持	std::atanh(complex)
+06-iterator-data	std::data	C++14	1	1	0	n/a	DIFF	std::data 容器/数组（C++17 特性，-std=c++14 下三方实测）
+07-header-semaphore	header <semaphore>	C++14	0	0	0	true	支持	<semaphore>（C++20 头）在 -std=c++14 下的可用性
+08-complex-polar	polar(complex)	C++14	0	0	0	true	支持	std::polar(complex)
+09-complex-proj	proj(complex)	C++14	0	0	0	true	支持	std::proj(complex)
+10-complex-ctor	complex<T>::complex	C++14	0	0	0	true	支持	complex 构造函数形式
+11-complex-assign	complex<T>::operator=	C++14	0	0	0	true	支持	complex 赋值
+12-logical-or-void	logical_or<void>	C++14	0	0	0	true	支持	std::logical_or<void> 透明函数对象
+13-logical-not-void	logical_not<void>	C++14	0	0	0	true	支持	std::logical_not<void>
+14-ratio	std::ratio	C++14	0	0	0	true	支持	ratio 运算与 ratio_add
+15-ranges-swap	ranges::swap	C++14	1	1	0	n/a	DIFF	std::ranges::swap（C++20 特性，-std=c++14 下三方实测）
+16-logical-or-void-2	logical_or<void> (2)	C++14	0	0	0	true	支持	std::logical_or<void> 与指针/成员
+17-logical-not-void-2	logical_not<void> (2)	C++14	0	0	0	true	支持	std::logical_not<void> 与指针
+18-bind	std::bind	C++14	0	0	0	true	支持	std::bind 占位符与嵌套
+19-bit-or	std::bit_or	C++14	0	0	0	true	支持	std::bit_or 函数对象
+20-simd-mask	simd_mask	C++14	1	1	1	n/a	拒绝	std::experimental::simd_mask（TS 头 <experimental/simd>）

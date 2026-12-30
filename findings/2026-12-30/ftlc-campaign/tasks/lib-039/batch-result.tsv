@@ -1,0 +1,20 @@
+01-utility	utility	C++20	0	0	0	true	支持	utility 库页：pair/make_pair/exchange/move 组合穿透
+02-tuple-cat	tuple_cat	C++20	0	0	0	true	支持	tuple_cat 拼接 tuple<int>+tuple<char,double>
+03-swap	swap	C++20	0	0	0	true	支持	std::swap 基础类型/容器/数组
+04-memory	memory	C++20	0	0	0	true	支持	memory 库页：unique_ptr/shared_ptr/make_unique 基础
+05-path-cmp	path::operator cmp	C++20	0	0	0	true	支持	filesystem::path 比较运算符 ==/!=/<
+06-file-status-eq	file_status::operator==	C++20	0	0	0	true	支持	file_status 相等比较
+07-dir-entry-cmp-a	directory_entry::operator cmp (==)	C++20	0	0	0	true	支持	directory_entry 相等比较（由 path 构造）
+08-dir-entry-cmp-b	directory_entry::operator cmp (<)	C++20	0	0	0	true	支持	directory_entry 序比较 < / <=
+09-file-status-permissions	file_status::permissions	C++20	0	0	0	true	支持	file_status::permissions getter/setter
+10-dir-entry-status	directory_entry::status	C++20	0	0	0	true	支持	directory_entry::status 对不存在路径 → not_found
+11-take-view-sentinel	take_view::sentinel	C++20	0	0	0	true	支持	take_view sentinel 与迭代器比较
+12-standard-library	standard library	C++20	0	0	0	true	支持	标准库页：<version> 与 std::size/std::ssize
+13-elements-view-iter-cmp	elements_view::iterator operator cmp	C++20	0	0	0	true	支持	elements_view 迭代器比较 ==/< 
+14-elements-view-iter-arith	elements_view::iterator operator arith	C++20	0	0	0	true	支持	elements_view 迭代器 + - 与 +=
+15-transform-view-iter	transform_view::iterator	C++20	0	0	0	true	支持	transform_view 迭代器 解引用/++/[]
+16-elements-view-sentinel-cmp	elements_view::sentinel operator cmp	C++20	0	0	0	true	支持	elements_view sentinel 与迭代器 ==
+17-elements-view-sentinel-diff	elements_view::sentinel operator-	C++20	0	0	0	true	支持	sentinel - iterator 得距离
+18-elements-view-iter-deref	elements_view::iterator operator*	C++20	0	0	0	true	支持	elements_view 解引用/->/operator[]
+19-elements-view-iter-index	elements_view::iterator operator[]	C++20	0	0	0	true	支持	elements_view iterator operator[] (at)
+20-join-view-iter-cmp	join_view::iterator operator cmp	C++20	0	0	0	true	支持	join_view 迭代器之间 ==

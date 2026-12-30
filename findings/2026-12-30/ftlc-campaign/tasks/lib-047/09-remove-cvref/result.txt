@@ -1,0 +1,11 @@
+# 09-remove-cvref — remove_cvref (C++17)
+# 三方实测：-std=c++17 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="tasks/lib-047/09-remove-cvref/case.cpp:4:51: error: 'remove_cvref_t' is not a member of 'std'"
+clang_cc=1 err="tasks/lib-047/09-remove-cvref/case.cpp:4:51: error: no template named 'remove_cvref_t' in namespace 'std'; did you mean '__remove_cvref_t'?"
+ftlc_run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+run_same=n/a
+# verdict: DIFF
+# note: remove_cvref_t（C++20 特性）
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

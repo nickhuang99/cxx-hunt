@@ -1,0 +1,8 @@
+# GitHub dedup search for a DIFF candidate: is_scoped_enum
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc is_scoped_enum                -> total 0
+  repo:rysana-os/ftlc leak newer standard            -> 4 hits: #1365 (C++17: std::chrono::is_clock), #1373 (C++17: <ranges>/ranges::sort), #1494 (C++11: unordered_set::contains), #1383 (C++20: format_kind)
+  same family (newer-standard library leak), distinct entity; no individual issue found
+  conclusion: candidate — family #1365/#1373/#1383/#1494; file as family member with exact entity std::is_scoped_enum

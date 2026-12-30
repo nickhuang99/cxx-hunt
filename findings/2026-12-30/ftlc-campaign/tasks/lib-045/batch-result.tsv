@@ -1,0 +1,20 @@
+01-path-u8path	filesystem::u8path	C++17	0	0	0	true	支持	u8path 构造（UTF-8 → path）
+02-not-fn	not_fn	C++17	0	0	0	true	支持	std::not_fn 否定谓词
+03-default-searcher	default_searcher	C++17	0	0	0	true	支持	default_searcher + search
+04-boyer-moore-searcher	boyer_moore_searcher	C++17	0	0	0	true	支持	boyer_moore_searcher + search
+05-boyer-moore-horspool-searcher	boyer_moore_horspool_searcher	C++17	0	0	0	true	支持	boyer_moore_horspool_searcher + search
+06-header-functional	header <functional>	C++17	0	0	0	true	支持	<functional> 头可用：function/bind/plus
+07-bad-optional-access	bad_optional_access	C++17	0	0	0	true	支持	bad_optional_access 异常类型
+08-optional-hash	hash<optional>	C++17	0	0	0	true	支持	hash<optional<T>> 存在
+09-nullopt-t	nullopt_t	C++17	0	0	0	true	支持	nullopt_t / nullopt 常量
+10-nullopt	nullopt	C++17	0	0	0	true	支持	std::nullopt 用于 reset/赋值
+11-optional-cmp	optional::operator cmp	C++17	0	0	0	true	支持	optional 比较（含与 nullopt 比较）
+12-optional-swap2	swap(std::optional)	C++17	0	0	0	true	支持	非成员 swap(optional)
+13-make-optional	make_optional	C++17	0	0	0	true	支持	std::make_optional 从多个参数构造
+14-basic-regex-deduction	basic_regex deduction guides	C++17	0	0	0	true	支持	basic_regex CTAD
+15-regex-mark-count	basic_regex::mark_count	C++17	0	0	0	true	支持	basic_regex mark_count
+16-regex-match	regex_match	C++17	0	0	0	true	支持	std::regex_match 全串匹配
+17-basic-regex-swap2	swap(std::basic_regex)	C++17	0	0	0	true	支持	非成员 swap(basic_regex)
+18-numeric	numerics library	C++17	0	0	0	true	支持	numeric 库页：gcd/lcm/accumulate
+19-valarray-deduction	valarray deduction guides	C++17	0	0	0	true	支持	valarray 构造（CTAD 探测）
+20-mask-array	mask_array	C++17	0	0	0	true	支持	valarray 掩码子集赋值

@@ -1,0 +1,8 @@
+# GitHub dedup search for a DIFF candidate: ranges::swap
+# API: api.github.com/search/issues (anonymous, repo:rysana-os/ftlc); date 2026-12-30
+# ftlc version: 0.5.5 (x64-linux), source HEAD 04df8fc49ed8
+queries:
+  repo:rysana-os/ftlc ranges::swap c++14            -> total 0
+  repo:rysana-os/ftlc leak newer standard            -> 4 hits (#1365 #1373 #1494 #1383)
+  #1373 is the closest (C++17: <ranges> visible), ours is the same family one standard down
+  conclusion: candidate — family #1365/#1373/#1383/#1494; exact entity ranges::swap under -std=c++14
