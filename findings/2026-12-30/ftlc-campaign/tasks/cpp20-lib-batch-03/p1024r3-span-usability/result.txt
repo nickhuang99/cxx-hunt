@@ -1,0 +1,9 @@
+# p1024r3-span-usability
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=cb709b49ff35acf6b83a425bef8cd227 out='ext=5 s2=5 s3=4 first=2 last=5 sub=2,3 sc=5\n'
+  gcc run_rc=0 md5=cb709b49ff35acf6b83a425bef8cd227 out='ext=5 s2=5 s3=4 first=2 last=5 sub=2,3 sc=5\n'
+  clang run_rc=0 md5=cb709b49ff35acf6b83a425bef8cd227 out='ext=5 s2=5 s3=4 first=2 last=5 sub=2,3 sc=5\n'

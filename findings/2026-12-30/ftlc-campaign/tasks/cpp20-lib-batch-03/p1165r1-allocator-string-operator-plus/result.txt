@@ -1,0 +1,9 @@
+# p1165r1-allocator-string-operator-plus
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=43a2e04a5fba4e87e9e29e089f051fcd out='r=helloworld alloc_id=101 so_plus=1 so_copy=2 c=hello c_alloc=101\n'
+  gcc run_rc=0 md5=43a2e04a5fba4e87e9e29e089f051fcd out='r=helloworld alloc_id=101 so_plus=1 so_copy=2 c=hello c_alloc=101\n'
+  clang run_rc=0 md5=43a2e04a5fba4e87e9e29e089f051fcd out='r=helloworld alloc_id=101 so_plus=1 so_copy=2 c=hello c_alloc=101\n'

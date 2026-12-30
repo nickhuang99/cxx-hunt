@@ -1,0 +1,6 @@
+# dedup-search · p1032r1-misc-constexpr (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+# GitHub anonymous search API; rate limit ~10/min, rate-limited queries recorded as RATE/NONJSON.
+q=constexpr+unique_ptr              total_count=1 -> #701 (43 FTM macros not defined — FTM only; its test uses constexpr make_unique under -std=c++23, a *supported* feature there, not the C++20 leak)
+q=P2273+OR+%22constexpr+unique_ptr%22  total_count=1 -> #701 only
+own tracker (SUMMARY.md): #1233 is P2321R2 pair-from-tuple leak into C++17 (different feature, same class); no constexpr-unique_ptr-in-C++20 issue exists.
+conclusion: no duplicate open issue found; new candidate (related family to #1233 / #701).

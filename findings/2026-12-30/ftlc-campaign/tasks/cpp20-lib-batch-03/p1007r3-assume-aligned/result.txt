@@ -1,0 +1,17 @@
+# p1007r3-assume-aligned
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=0d4ccda3a9fd03b8253494a4cd86bc33 out='same=1 aligned=1\n'
+  gcc run_rc=0 md5=0d4ccda3a9fd03b8253494a4cd86bc33 out='same=1 aligned=1\n'
+  clang run_rc=0 md5=0d4ccda3a9fd03b8253494a4cd86bc33 out='same=1 aligned=1\n'
+
+## negative probe neg_align3.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  gcc run=not_run(cc=1)
+  gcc err: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/align.h:92:40: error: static assertion failed
+  clang run=not_run(cc=1)
+  clang err: /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/align.h:92:21: error: static assertion failed due to requirement 'std::has_single_bit(3UL)'

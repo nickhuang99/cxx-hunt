@@ -1,0 +1,17 @@
+# p1032r1-misc-constexpr
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=98fc450dacdbc3ab108c93f6d7191919 out='sum=9 swap=24 abe=10\n'
+  gcc run_rc=0 md5=98fc450dacdbc3ab108c93f6d7191919 out='sum=9 swap=24 abe=10\n'
+  clang run_rc=0 md5=98fc450dacdbc3ab108c93f6d7191919 out='sum=9 swap=24 abe=10\n'
+
+## negative probe neg_constexpr_unique_ptr.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42\n'
+  gcc run=not_run(cc=1)
+  gcc err: /home/nick/workspace/01a2c4f9-d444-7a37-8c55-6a9a0f6563bd/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-03/p1032r1-misc-constexpr/neg_constexpr_unique_ptr.cpp:4:25: error: variable 'p' of non-literal type 'std::unique_ptr<int, std
+  clang run=not_run(cc=1)
+  clang err: /home/nick/workspace/01a2c4f9-d444-7a37-8c55-6a9a0f6563bd/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-03/p1032r1-misc-constexpr/neg_constexpr_unique_ptr.cpp:4:25: error: variable of non-literal type '__detail::__unique_ptr_t<int

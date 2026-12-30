@@ -1,0 +1,6 @@
+# dedup-search · p0811r3-lerp-midpoint (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+q=midpoint                          total_count=3 -> #1046 (gcd/lcm accept bool; midpoint accepts void/function pointers in requires — related area, different defect: requires-expression constraint, not static_assert skip), #563 (closed: midpoint perf), #1046 only
+q=%22static+assertion+not+checked%22 total_count=4 -> #410 (open: "Some errors in a static_assert condition are ignored, so a false static_assert can pass" — MATCH, root family), #926 (constexpr std::pow static_assert unchecked), 2 more in same family
+q=static_assert+constexpr+function   total_count=11 -> #410, #1223 (ours), #888/#925 family
+own tracker: #1223, #888, #925 — same static_assert-unchecked family.
+conclusion: DUPLICATE of #410 (open). Do not file a new issue; record as dup #410.

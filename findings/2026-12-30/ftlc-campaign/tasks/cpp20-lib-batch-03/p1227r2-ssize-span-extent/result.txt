@@ -1,0 +1,9 @@
+# p1227r2-ssize-span-extent
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=bb465bb15282770dabb994923756c2d1 out='n1=4 n2=3 size=3 ext=18446744073709551615 nonneg=1\n'
+  gcc run_rc=0 md5=bb465bb15282770dabb994923756c2d1 out='n1=4 n2=3 size=3 ext=18446744073709551615 nonneg=1\n'
+  clang run_rc=0 md5=bb465bb15282770dabb994923756c2d1 out='n1=4 n2=3 size=3 ext=18446744073709551615 nonneg=1\n'

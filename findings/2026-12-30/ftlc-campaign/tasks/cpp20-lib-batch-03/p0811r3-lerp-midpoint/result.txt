@@ -1,0 +1,17 @@
+# p0811r3-lerp-midpoint
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++20 -O0; run3x.sh)
+clang header note: clang 23.1.7 driven with gcc16 libstdc++ headers -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++ (identical to batch-02 recipe)
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=77a6ad753680c197d824b04505a69cb5 out='m1=3 m2=3 big=9223372036854775805 pidx=5 l0=0.2500 l1=3.0000 l2=2.0 l3=4.0\n'
+  gcc run_rc=0 md5=77a6ad753680c197d824b04505a69cb5 out='m1=3 m2=3 big=9223372036854775805 pidx=5 l0=0.2500 l1=3.0000 l2=2.0 l3=4.0\n'
+  clang run_rc=0 md5=77a6ad753680c197d824b04505a69cb5 out='m1=3 m2=3 big=9223372036854775805 pidx=5 l0=0.2500 l1=3.0000 l2=2.0 l3=4.0\n'
+
+## negative probe neg_midpoint_mixed.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  gcc run=not_run(cc=1)
+  gcc err: /home/nick/workspace/01a2c4f9-d444-7a37-8c55-6a9a0f6563bd/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-03/p0811r3-lerp-midpoint/neg_midpoint_mixed.cpp:3:52: error: no matching function for call to 'midpoint(int, double)'
+  clang run=not_run(cc=1)
+  clang err: /home/nick/workspace/01a2c4f9-d444-7a37-8c55-6a9a0f6563bd/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-03/p0811r3-lerp-midpoint/neg_midpoint_mixed.cpp:3:39: error: no matching function for call to 'midpoint'

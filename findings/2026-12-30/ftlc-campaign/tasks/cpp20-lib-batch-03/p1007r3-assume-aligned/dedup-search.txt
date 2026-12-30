@@ -1,0 +1,7 @@
+# dedup-search · p1007r3-assume-aligned (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+# GitHub anonymous search API; rate limit ~10/min, rate-limited queries recorded as RATE/NONJSON, never as "0 hits".
+q=assume_aligned                    total_count=0 -> no duplicate
+q=%22assume_aligned%22+OR+%22power+of+two%22  total_count=2 -> #930 (_mm512_stream_* non-temporal stores, unrelated) and #602 (SoA-to-AoS store address, unrelated)
+q=%22power+of+two%22+assume         total_count=0 -> no duplicate
+own tracker (SUMMARY.md / issue list #1211-#1263): no assume_aligned issue exists; #701 is FTM-only.
+conclusion: no duplicate open issue found; new candidate.
