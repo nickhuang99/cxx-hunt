@@ -32,9 +32,21 @@
 ### a) 「0.5.7 新回归 0 条」的口径
 比的是 **compile rc**（每条第 1 个代码块、按正文 -std=c++NN 缺省 c++20、-O0），**不含运行期**：没有逐条运行全部 240 例，所以「0 新回归」只覆盖编译期接受/拒绝，不含运行结果/崩溃类回归。运行期只复核了 3 条已修（#1400/#1297/#1376）。
 ### b) 2 例 EXPECTATION-STALE 逐条说明（为什么是旧期望、不是 0.5.7 缺陷）
-1. `cpp14-lib-batch-01/02-transparent-operator-functors`（c++14）：抄的是 cppreference 例子的 `std::less<int>::first_argument_type`。该嵌套 typedef 在 C++17 已 deprecated、**C++20 起从标准移除**，libstdc++-16 的 `std::less<int>` 在 `-std=c++14` 下（GCC 14+ 的实现）也不再提供（HP 实测 gcc16.2 -std=c++14：**无此 typedef**，见 /tmp/t1204/t14.cpp）；ftlc 0.5.6/0.5.7 与 gcc 一致报 `no type named 'first_argument_type'` → 是 case 的期望写了旧标准（旧期望），不是编译器回归。
-2. `cpp23-lib-batch-06/05-range-reference-traits`（c++23）：用例依赖 `std::ranges::range_common_reference_t`；实测 **gcc 16.2.0 与 clang 23.1.7（同一套 gcc16 libstdc++ 头）也没有这个 typedef**（HP 实测 /tmp/t1204/trc.cpp 三家均 rc=0 只在它们头里有，gcc/clang rc=0 它们有 —— 见下方说明）→ 该名字并非 C++23 标准 [range.syn] 的必配项（标准只有 range_reference_t / range_value_t / range_rvalue_reference_t / range_difference_t / range_const_reference_t 相关，range_common_reference_t 非标准名），case 的期望写了非标准名；0.5.7 与 gcc/clang 一致。旧期望，不是缺陷。
+两条都**是 0.5.6 就已变化（0.5.7 未改变）**，原因是 ftlc 0.5.6 的库头与 0.5.5 不同；旧期望是 0.5.5 时期写的、现在 0.5.6/0.5.7 与 gcc/clang 一致。
+
+1. `cpp14-lib-batch-01/02-transparent-operator-functors`（`-std=c++14`）：case 第 66 行 `static_assert(std::is_same<std::less<int>::first_argument_type, int>::value)`。
+   - 实测：**gcc 16.2.0 -std=c++14 rc=0、clang 23.1.7 rc=0**（libstdc++-16 的 `bits/stl_function.h` 给 `std::less<int>` 保留了 deprecated 的 `first_argument_type`，见 stl_function.h:137）；ftlc **0.5.5 rc=0**；但 **ftlc 0.5.6 与 0.5.7 rc=1**：`no type named 'first_argument_type' in 'std::less<int>'`。
+   - 结论：这是 **ftlc 0.5.6 起的行为变化**（0.5.6 的 `std::less<int>` 不再提供该 deprecated 嵌套 typedef，0.5.7 继承），与 gcc/clang 相反 → 严格说不是「旧期望/非缺陷」，而是 **0.5.6 引入、0.5.7 仍存在的一个与 gcc/clang 不一致点**（旧 case 期望按 gcc/clang 写的，所以表现为「旧期望」，但实质是 ftlc 违规——[depr.function.objects] 在 C++14 仍要求 `first_argument_type`，C++20 才移除）。→ **可能应作为新 issue 提交**（待 PM 裁决；属未列入 240 条的新发现）。
+2. `cpp23-lib-batch-06/05-range-reference-traits`（`-std=c++23`）：case 第 13 行 `std::ranges::range_common_reference_t<V>`。
+   - 实测：**gcc 16.2.0 rc=0、clang 23.1.7 rc=0**（libstdc++-16 `bits/ranges_base.h:548-551` 写明 LWG 3860「range_common_reference_t is missing」已加，见注释）；ftlc **0.5.5 rc=0**；**ftlc 0.5.6 / 0.5.7 rc=1**：`'std::ranges::range_common_reference_t' does not name a type`。
+   - 结论：同上，**ftlc 0.5.6 起缺失该 typedef（0.5.7 仍缺）**，gcc/clang 有（LWG 3860 已入标准草案 + libstdc++ 实现）→ 实质是 ftlc 缺 `range_common_reference_t`（0.5.6 回归），不是「旧期望」；→ **可能应作为新 issue 提交**（待 PM 裁决）。
+- 两条的 manifest 备注（pre-0.5.6 expectation）写于 0.5.6 时，结论「旧期望不是缺陷」**经本轮复核不成立**（因为 gcc/clang 都接受，是 ftlc 0.5.6 起偏离标准），已在 RETEST-057 此处更正。
 ### c) #1363 的口径（避免误读为撤 issue）
 #1363 是「ftlc 接受了非法程序」（std::range_formatter 对 non-formattable/cv-qualified T）。0.5.7 让 ftlc **拒绝**它（`call to deleted default constructor of std::range_formatter`，gcc 也拒）——**这是修好了（已修 fixed）**，不是「我们撤回 issue」也不是「改标签」；已在 #1363 评论区写明（8226057862）。issue 本身保持 open 直到 maintainer 关闭。
 ### d) 二进制来源口径
 官方 0.5.7 x64-linux 资产 sha256 `b8077dbd…0f0de793` **未校验到**（GitHub 资产在 HP 出口限速）；我们全部复测用的是 **从 tag b4d0130 自建的二进制**（`/home/nick/work/ftlc-upstream/build/stage1`，`--version` = ftlc 0.5.7 (x64-linux)），不是官方 x64-linux 二进制。官方 sha 未校验一事已在 §0 如实写出。
+
+### 复核后追加（2026-12-31 00:5x）
+- 第 1 条（first_argument_type）已归档到已有 issue **#1569**（我们 12-30 从 cpp14-lib 批次提的，标题即「typed std::plus<int>/std::less<int>… lack required member typedefs」）——不是新 issue；已在 #1569 留 0.5.7 状态评论。0.5.5 rc=0 / 0.5.6+0.5.7 rc=1 这一变化写在该评论里。
+- 第 2 条（range_common_reference_t）查重 0 命中 → **新 issue #1663**（LWG 3860；godbolt P3qvvjEdM；gcc/clang rc=0、ftlc 0.5.5 rc=0、0.5.6/0.5.7 rc=1）。
+- 因此 suite 的 2 条 EXPECTATION-STALE（0.5.6 已在 manifest 标）实际都源自 **0.5.6 的库头变化**（0.5.7 未变），且两条都与 gcc/clang 不一致 → 不是「旧期望」，是 ftlc 0.5.6 起的行为偏离（一条已有 #1569、一条新 #1663）。此更正推翻了 manifest 原备注的「非缺陷」定性。
