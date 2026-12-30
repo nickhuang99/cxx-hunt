@@ -104,3 +104,20 @@ PM 每 2 小时核实、晚上全量核实（含 CI 落实）。
 - 01a2c421-b1c0 / 01a2c421-bb13 / 01a2c421-cc75 / 01a2c421-d6d3（43 features，independent，pending）。
 - 队列：pending 4（C++23）+ in_progress 3（C++17 01/03/04）+ completed 1（C++17 02）。
 - next：C++23 lib 104 条、C++17 lib 56 条、C++11。
+
+## 19. fix 规范（nick 2026-12-30 指示：每个 fix 必带回归用例 / guard）
+
+1. 每个补丁必带回归用例：`regression/cases/<issue>-<slug>.cpp`（即 issue 的最小复现），登记在
+   `regression/registry.tsv`（列：case_id / issue / path / flags / before_ftlc / after_ftlc / gcc / clang / note）。
+2. 每个补丁交付时必附四条实跑记录：修前 ftlc rc（before_ftlc）、修后 ftlc rc=0（after_ftlc）、gcc/clang 同 rc、
+   自举（stage1 → stage2 字节相同）与 51-train `diffs=0`。
+3. 跑 guard：`regression/run-regression.sh [FTLC_BIN]`（默认 /tmp/ftlc-0.5.6/build/stage1-fix）必须全 PASS。
+4. 上游无 tests/ 目录（实测 0.5.6 树只有 src/tools/train 51 个运行时记录程序），所以 guard 集由我们维护在
+   cxx-hunt；每新 issue 可再加一行（row 的 before/after 实跑后填）。
+5. 上游 fix 基线：0.5.6（commit 825858951bcc5445ef3fbf75196cb153b28b83dc，2026-12-30T07:46:41Z），
+   本地源码树 /home/nick/work/ftlc-upstream（git clone，branch fixes-0.5.6 上已打 #1202+#1203 两补丁）。
+   0.5.5 树 /tmp/rysana-os-ftlc-04df8fc 并存不改。上游 commit 每 30 分钟检查（ftlc-upstream-watch.timer，
+   状态文件 upstream-head.txt）。
+6. PR 通道：实测 rysana-os/ftlc `has_pull_requests=false`、`POST /repos/.../pulls` → 404、
+   网页 pulls 页 "Pull request creation is restricted"、token 权限 push=false/pull=true → **开不了 PR**。
+   补丁只走 issue comment 贴出（附最小复现 + before/after 记录 + godbolt 链接）。
