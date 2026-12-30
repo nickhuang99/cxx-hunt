@@ -1,0 +1,20 @@
+1	std::ranges::less	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 57b64312c71a identical
+2	std::ranges::greater_equal	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3ca38348b7d7 identical
+3	std::ranges::less_equal	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3ca38348b7d7 identical
+4	std::identity	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 feef5dc43e5e identical
+5	<...> C++ library headers (header index page)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 bc3a6e37fad3 identical
+6	<strstream> header (deprecated)	N/A	0	0	1	false	ftlc-unsupported	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; documented ftlc-unsupported (docs/differences.md: No C++98 binders or <strstream>; preprocess.cpp:2740 excludes strstream); gcc/clang cc=0 via libstdc++ backward header - same as cpp20-lib-batch-16/07-strstream - not a bug
+7	std::optional operator== / < / <=>	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 e0c68585cfe4 identical
+8	<rcu> header (std::rcu_domain)	P2545R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	<linalg> header (std::linalg)	P1673R13	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+10	<expected> header (std::expected)	P0323R12	1	1	0	false	DIFF	three-way gcc=1 clang=1 ftlc=0 ; known family #1383 (newer-standard leak; no new issue); repro_min.cpp + dedup-search.txt
+11	std::sub_match::swap	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 796e5178b801 identical
+12	<numeric> library overview (accumulate / inner_product)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 f74550cd7e20 identical
+13	<random> library overview (mt19937 / uniform_int_distribution)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 253bbef03037 identical
+14	<numeric> library overview (iota / reduce / midpoint)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b9167461f8fd identical
+15	std::initializer_list	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 58e3492bb50c identical
+16	<utility> library overview (move / forward / exchange)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 6f5a20d891c1 identical
+17	<type_traits> / RTTI overview (size_t, ptrdiff_t, typeid)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 1e81fc05accf identical
+18	<regex> library overview (regex_match / regex_search)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+19	std::make_pair	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 9a09a415c157 identical
+20	std::ref / std::cref / std::reference_wrapper	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 887dfdb8a1e1 identical

@@ -1,0 +1,20 @@
+1	std::tuple operator== / <=>	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 1830c4e23634 identical
+2	std::type_index operator== / <	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 3ac942db7404 identical
+3	std::sub_match operator== / compare	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 863d5c57b0c1 identical
+4	std::decay_t / decay-copy (exposition-only)	P0896R4	0	0	0	true	支持	3-way cc=0 run=-11 md5 - identical
+5	<bitset> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4ac8a85b03b0 identical
+6	std::endian	P0466R5	0	0	0	true	支持	3-way cc=0 run=0 md5 126f05feb572 identical
+7	std::has_single_bit	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 462bdaad625b identical
+8	std::bit_ceil	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 91916b35e209 identical
+9	std::bit_floor	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 5e56731b58ad identical
+10	std::bit_width	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 b94ea9d480cb identical
+11	std::rotl	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 7805a58bc9b1 identical
+12	std::rotr	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 092e0eb7c908 identical
+13	std::countl_zero	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 92dfb7ceb5a0 identical
+14	std::countl_one	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 57b64312c71a identical
+15	std::countr_zero	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 95b63f80ef35 identical
+16	std::countr_one	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 0d1334ba4364 identical
+17	std::popcount	P0556R3	0	0	0	true	支持	3-way cc=0 run=0 md5 062e4df2beb2 identical
+18	std::hash<std::coroutine_handle<>>	P0664R8	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+19	std::coroutine_handle operator==	P0664R8	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+20	<atomic> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 9b5904250bd2 identical

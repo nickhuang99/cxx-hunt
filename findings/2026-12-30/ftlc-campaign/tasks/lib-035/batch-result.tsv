@@ -1,0 +1,20 @@
+1	std::error_code::operator bool	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 803c967d214c identical
+2	std::mbrtoc8	P0482R6	1	1	0	false	支持	3-way cc=0 run=None md5 - identical ; ftlc conforms to C++20 P0482R6; gcc16/clang23 reject because libstdc++ 16 gates std::mbrtoc8/std::c8rtomb on glibc (_GLIBCXX_USE_UCHAR_C8RTOMB_MBRTOC8_CXX20 undefined; glibc 2.35) - env limit, not an ftlc defect
+3	std::c8rtomb	P0482R6	1	1	0	false	支持	3-way cc=0 run=None md5 - identical ; ftlc conforms to C++20 P0482R6; gcc16/clang23 reject because libstdc++ 16 gates std::mbrtoc8/std::c8rtomb on glibc (_GLIBCXX_USE_UCHAR_C8RTOMB_MBRTOC8_CXX20 undefined; glibc 2.35) - env limit, not an ftlc defect
+4	<string> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 efac9d5720b3 identical
+5	std::basic_string::starts_with (string)	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 0008fc87bc93 identical
+6	std::erase / std::erase_if (basic_string)	P1115R3	0	0	0	true	支持	3-way cc=0 run=0 md5 7b058e817a0d identical
+7	std::basic_string operator== / <=>	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 1830c4e23634 identical
+8	std::basic_string::starts_with (char)	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 8049242881f1 identical
+9	std::basic_string_view::starts_with	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+10	std::basic_string_view::ends_with	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+11	std::basic_string_view deduction guides	P1052R1	0	0	0	true	支持	3-way cc=0 run=0 md5 297d147b5370 identical
+12	<string_view> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 6a9d7126380c identical
+13	std::basic_string_view::starts_with (boundary)	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+14	std::basic_string_view::ends_with (boundary)	P0457R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+15	std::wcsrtombs	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 297d147b5370 identical
+16	std::mbrtoc32	P0482R6	0	0	0	true	支持	3-way cc=0 run=0 md5 0a028597d975 identical
+17	std::basic_string::compare	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+18	std::swap(std::basic_string)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 671cd574a43a identical
+19	std::basic_string_view::compare	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 803c967d214c identical
+20	std::pair operator== / <=>	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 1830c4e23634 identical

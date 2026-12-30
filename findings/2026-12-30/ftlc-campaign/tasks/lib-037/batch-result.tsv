@@ -1,0 +1,20 @@
+1	<generator> header (std::generator)	P2502R2	1	1	0	false	DIFF	three-way gcc=1 clang=1 ftlc=0 ; known family #1391 (newer-standard leak; no new issue); repro_min.cpp + dedup-search.txt
+2	std::ranges::subrange_kind	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6d70e5096ba6 identical
+3	std::tuple_element for std::ranges::subrange	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+4	<typeinfo> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+5	std::ranges::in_fun_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 897316929176 identical
+6	std::ranges::in_in_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 f303b7d2f2b8 identical
+7	std::ranges::in_out_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 fdb1192d5447 identical
+8	std::ranges::in_in_out_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 253bbef03037 identical
+9	std::ranges::in_out_out_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 93fe97679551 identical
+10	std::ranges::min_max_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b32ef5c43d43 identical
+11	std::ranges::in_found_result	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+12	<climits> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+13	<hazard_pointer> header	P2530R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+14	<stdatomic.h> header	N/A	1	0	0	false	支持	3-way cc=0 run=None md5 - identical ; clang23 (own builtin <stdatomic.h>) + ftlc both cc=0 run=0 out=3; gcc16/libstdc++ 16 gates <stdatomic.h> on __cpp_lib_stdatomic_h (C++23 P0943R6) so it is empty under -std=c++20 - no ftlc defect (env/libstdc++ gate)
+15	<new> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 5b6b41ed9b34 identical
+16	<set> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b046aa8a6b3f identical
+17	std::unwrap_reference / unwrap_ref_decay	P0318R1	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+18	std::ranges::equal_to	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 57b64312c71a identical
+19	std::ranges::not_equal_to	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 9206393a9e48 identical
+20	std::ranges::greater	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical

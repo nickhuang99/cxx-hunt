@@ -1,0 +1,9 @@
+# dedup search — lib-037/01-header-generator
+# known family: #1391 — C++20: ranges::shift_left/shift_right (C++23) accepted under -std=c++20 — newer-standard leak family (#1365/#1373/#1383/#1384/#1391/#1494/#1596-1599); same root cause: C++23 <generator>/std::generator accepted under -std=c++20
+# live GitHub search API (repo:rysana-os/ftlc is:issue generator under -std=c++20) -> total_count=0
+# local 1274-issue snapshot: 4 related title(s)
+  snap #786 [closed] Distribution `operator==` ignores cached generator state and reports equal objects with different future sequences
+  snap #790 [open] `std::generator::promise_type::yield_value(ranges::elements_of(range, alloc))` ignores the allocator
+  snap #821 [closed] `co_yield elements_of(generator_lvalue)` does not move the lvalue generator into the nested awaitable
+  snap #1127 [open] C++23: ranges::shuffle rejects non-common sentinels and ranges::sample omits generator and input iterator constraints
+=> KNOWN family #1391 (newer-standard leak); no new issue.

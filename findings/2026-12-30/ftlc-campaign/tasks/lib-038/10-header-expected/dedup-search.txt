@@ -1,0 +1,16 @@
+# dedup search — lib-038/10-header-expected
+# known family: #1383 — C++20: std::format_kind / std::range_format are C++23 (P2286R8) but visible under -std=c++20 — newer-standard leak family (#1365/#1373/#1383/#1384/#1391); same root cause: C++23 <expected>/std::expected accepted under -std=c++20
+# live GitHub search API (repo:rysana-os/ftlc is:issue expected under -std=c++20) -> total_count=40
+  live #1384 [open] C++20: std::formattable is a C++23 concept (P2286R8) but visible under -std=c++20
+  live #1383 [open] C++20: std::format_kind / std::range_format are C++23 (P2286R8) but visible under -std=c++20
+  live #1597 [open] C++17: <format> / std::format (C++20) is usable under -std=c++17
+  live #1301 [open] C++20: ftlc accepts constexpr std::unique_ptr under -std=c++20 (C++23 P2273R3 leaks into C++20 mode)
+  live #1619 [open] C++11: __cplusplus is 202302L under -std=c++11/-std=c++14/-std=c++17/-std=c++20 (should be 201103L/201402L/201703L/202002L, [cpp.predefined])
+# local 1274-issue snapshot: 6 related title(s)
+  snap #66 [open] -Winclude silently ignores unused C++17/20/23 standard headers (<bit>, <charconv>, <expected>, <filesystem>, <format>, <
+  snap #255 [closed] C++: a member class template defined outside its class cannot be used in an array bound: `expected '(' but found '::'`
+  snap #275 [closed] Linking: a header with `typedef int(CB)(int);` fails in the second file: `expected a declarator name`
+  snap #837 [closed] `std::expected` equality operators use `&&`/`||` on comparison proxies instead of converting results to `bool`
+  snap #836 [closed] `std::expected<T,E>::transform_error` strips cv-qualification from the value type `T`
+  snap #992 [open] C++ library: four correctness bugs in search_n, expected, priority_queue::swap and istream::readsome
+=> KNOWN family #1383 (newer-standard leak); no new issue.
