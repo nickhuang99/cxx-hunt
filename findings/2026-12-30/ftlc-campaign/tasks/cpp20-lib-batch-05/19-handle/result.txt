@@ -1,0 +1,12 @@
+# 19-handle — handle (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=c319848ef9b576adea4fdfe622582390 out='size=16 ptrs=1\nfmt=[Val(%d)]\nfwd=\ngo=\n'
+clang_run_rc=0 md5=c319848ef9b576adea4fdfe622582390 out='size=16 ptrs=1\nfmt=[Val(%d)]\nfwd=\ngo=\n'
+ftlc_run_rc=0 md5=c319848ef9b576adea4fdfe622582390 out='size=16 ptrs=1\nfmt=[Val(%d)]\nfwd=\ngo=\n'
+run_same=true
+# verdict: 支持
+# note: case.cpp: basic_format_arg<format_context>::handle 是 TriviallyCopyable 且 sizeof=16（2 个指针，与 cppreference Data members 一致）、经 make_format_args 走 handle 路径并在 formatter 里调用 handle::format(parse_ctx, format_ctx) 转发输出（含自定义说明符）、非模板用户类型正常格式化；三方 cc=0 run=0 同输出。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

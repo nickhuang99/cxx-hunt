@@ -1,0 +1,8 @@
+# GitHub dedup search — 12-vformat: vformat accepts overflowing argument index "{18446744073709551616}"
+# API: api.github.com/search/issues + full issue dump (500 issues #871..#1370); 2026-12-30
+issue-dump scan:
+  #1043 (OPEN) "C++23: vformat accepts overflowing argument indices and malformed multiple dynamic widths"
+       table: "{18446744073709551616}" | FTLC [7] | GCC format_error — EXACTLY our probe.
+  #995  (OPEN) "std::format accepts runtime format strings and invalid nested argument IDs"
+conclusion: SAME DEFECT as OPEN #1043 (reproduces identically under -std=c++20 as well, which is
+            what this batch measured) → do NOT file a new issue; add as a -std=c++20 repro note on #1043.

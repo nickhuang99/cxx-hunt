@@ -1,0 +1,18 @@
+# 05-basic_format_context — basic_format_context/format_context/wformat_context (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=5ece73a062693010a9f8117b6d0e1a24 out='%s!7\n%s!ab\ntype=1 fmt=1 w=1\n'
+clang_run_rc=0 md5=5ece73a062693010a9f8117b6d0e1a24 out='%s!7\n%s!ab\ntype=1 fmt=1 w=1\n'
+ftlc_run_rc=0 md5=5ece73a062693010a9f8117b6d0e1a24 out='%s!7\n%s!ab\ntype=1 fmt=1 w=1\n'
+run_same=true
+# negative probe n05locale.cpp (-std=c++20)
+neg_gcc_cc=0 neg_clang_cc=0 neg_ftlc_cc=1
+neg_gcc_run_rc=0 md5=418a4977b50722371c5116878968a22d out='L(%d)\n'
+neg_clang_run_rc=0 md5=418a4977b50722371c5116878968a22d out='L(%d)\n'
+neg_ftlc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/05-basic_format_context/n05locale.cpp:9:27: error: no member function named 'locale' in 'std::basic_format_context<__ftl_fm'
+neg_run_same=n/a
+# verdict: DIFF
+# note: 正例 case.cpp（ctx.out()/advance_to() 链式输出、ctx.arg(id)+visit_format_arg 读兄弟实参、类型别名、wformat_context）三方 cc=0 同输出。反例 n05locale.cpp：在 formatter::format 内调用 ctx.locale()（[format.context] 要求 basic_format_context 提供 locale()），gcc/clang cc=0 run=0，ftlc cc=1：error: no member function named 'locale' in 'std::basic_format_context<__ftl_fmt_iter, char>' → DIFF（rejects-valid）。另测 std::is_copy_constructible_v<std::format_context>：gcc/clang=0（复制构造被 delete，[format.context]），ftlc=1。repro_min.cpp、dedup-search.txt、issue-draft.md。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

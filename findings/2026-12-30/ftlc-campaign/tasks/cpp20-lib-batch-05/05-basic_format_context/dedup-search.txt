@@ -1,0 +1,7 @@
+# GitHub dedup search — 05-basic_format_context: basic_format_context::locale() missing in ftlc
+# API: api.github.com/search/issues (anonymous) + full issue dump (500 issues #871..#1370); 2026-12-30
+queries:
+  repo:rysana-os/ftlc basic_format_context locale              -> total 0
+  (issue dump scan: no issue mentions "basic_format_context" + "locale")
+related in dump: #1341 C++26 basic_format_parse_context missing check_dynamic_spec* (different member, different class)
+conclusion: no existing issue; new issue-draft.md prepared (HP to verify before filing).

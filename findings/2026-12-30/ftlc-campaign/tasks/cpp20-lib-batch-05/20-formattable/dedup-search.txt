@@ -1,0 +1,13 @@
+# GitHub dedup search — 20-formattable: std::formattable (C++23) concept leaks into -std=c++20
+# API: api.github.com/search/issues + full issue dump (500 issues #871..#1370); 2026-12-30
+queries:
+  repo:rysana-os/ftlc std::formattable concept missing C++23 leak C++20 -> total 0
+  repo:rysana-os/ftlc formattable C++23 concept                         -> total 2 (#1263, #701)
+issue-dump scan (same FAMILY, different entity):
+  #1365 (OPEN) C++17: ftlc accepts C++20 std::chrono::is_clock (newer-standard library leak)
+  #1301 (OPEN) C++20: ftlc accepts constexpr std::unique_ptr under -std=c++20 (C++23 leak)
+  #1233 (OPEN) C++17: ftlc accepts std::pair construction from std::tuple (C++23 leak)
+  #1363 (OPEN) C++23: std::range_formatter accepts non-formattable / cv-qualified T (missing requires clause)
+  #1263 (OPEN) ftlc accepts a formatter whose format() member is not const
+conclusion: no existing issue for std::formattable being nameable in -std=c++20; same version-gate
+            family (#1365/#1301/#1233). issue-draft.md prepared; HP to decide standalone vs family merge.

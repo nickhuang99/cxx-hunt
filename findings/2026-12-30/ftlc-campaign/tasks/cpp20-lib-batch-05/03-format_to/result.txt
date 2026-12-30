@@ -1,0 +1,18 @@
+# 03-format_to — format_to (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e5c103e0f096ed158e1dee4b50547529 out='[007]!\n3+4 len=3\n[   7|x]\nchain=pre:9\n'
+clang_run_rc=0 md5=e5c103e0f096ed158e1dee4b50547529 out='[007]!\n3+4 len=3\n[   7|x]\nchain=pre:9\n'
+ftlc_run_rc=0 md5=e5c103e0f096ed158e1dee4b50547529 out='[007]!\n3+4 len=3\n[   7|x]\nchain=pre:9\n'
+run_same=true
+# negative probe n03notiter.cpp (-std=c++20)
+neg_gcc_cc=1 neg_clang_cc=1 neg_ftlc_cc=1
+neg_gcc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/03-format_to/n03notiter.cpp:6:43: error: no matching function for call to 'format_to(std::string&, const char [3], int)''
+neg_clang_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/03-format_to/n03notiter.cpp:6:29: error: no matching function for call to 'format_to''
+neg_ftlc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/03-format_to/n03notiter.cpp:6:29: error: indirection requires a pointer operand ('std::string' invalid)'
+neg_run_same=n/a
+# verdict: 支持
+# note: case.cpp: format_to 写 back_insert_iterator<string>/raw char*（返回尾指针）/vector<char>/续接输出；三方 cc=0 run=0 同输出。反例 n03notiter.cpp（输出实参为 std::string 非迭代器）三方均 cc=1。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

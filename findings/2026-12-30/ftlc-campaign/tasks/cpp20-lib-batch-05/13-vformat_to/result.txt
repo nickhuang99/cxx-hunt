@@ -1,0 +1,12 @@
+# 13-vformat_to — vformat_to (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d9b507f2b09fa4a58d2bb6b4624d99d2 out='[pre:7-1.5]\n[7-1.5] len=5\n[7]\nthrew\n'
+clang_run_rc=0 md5=d9b507f2b09fa4a58d2bb6b4624d99d2 out='[pre:7-1.5]\n[7-1.5] len=5\n[7]\nthrew\n'
+ftlc_run_rc=0 md5=d9b507f2b09fa4a58d2bb6b4624d99d2 out='[pre:7-1.5]\n[7-1.5] len=5\n[7]\nthrew\n'
+run_same=true
+# verdict: 支持
+# note: case.cpp: vformat_to 写 back_insert_iterator<string>（续接已有内容）、raw char*（返回尾指针）、locale 重载、非法格式串抛 format_error；三方 cc=0 run=0 同输出。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

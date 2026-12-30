@@ -1,0 +1,12 @@
+# 04-basic_format_parse_context — basic_format_parse_context/format_parse_context/wformat_parse_context (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=f10158ce29a59a1589149448b102f0c6 out='begin=a len=5\nids=0,1 adv=b\nptr_len=3\nmixed_threw=1\nwsize=1\n'
+clang_run_rc=0 md5=f10158ce29a59a1589149448b102f0c6 out='begin=a len=5\nids=0,1 adv=b\nptr_len=3\nmixed_threw=1\nwsize=1\n'
+ftlc_run_rc=0 md5=f10158ce29a59a1589149448b102f0c6 out='begin=a len=5\nids=0,1 adv=b\nptr_len=3\nmixed_threw=1\nwsize=1\n'
+run_same=true
+# verdict: 支持
+# note: case.cpp: basic_format_parse_context 的 begin/end/advance_to、next_arg_id 递增、check_arg_id 与混用风格抛 format_error、指针/string_view 构造、wformat_parse_context 别名；三方 cc=0 run=0 同输出。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

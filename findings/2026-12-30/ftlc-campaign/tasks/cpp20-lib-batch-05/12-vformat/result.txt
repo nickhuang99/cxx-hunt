@@ -1,0 +1,18 @@
+# 12-vformat — vformat (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=0d61845eb9cb5f3af080679406245370 out='[7-1.5-7]\n[7]\nerrerrerrerrerrerr\n'
+clang_run_rc=0 md5=0d61845eb9cb5f3af080679406245370 out='[7-1.5-7]\n[7]\nerrerrerrerrerrerr\n'
+ftlc_run_rc=0 md5=0d61845eb9cb5f3af080679406245370 out='[7-1.5-7]\n[7]\nerrerrerrerrerrerr\n'
+run_same=true
+# negative probe n12overflow.cpp (-std=c++20)
+neg_gcc_cc=0 neg_clang_cc=0 neg_ftlc_cc=0
+neg_gcc_run_rc=0 md5=ff879509d73125853577fb69f08d87b5 out='rejected\n'
+neg_clang_run_rc=0 md5=ff879509d73125853577fb69f08d87b5 out='rejected\n'
+neg_ftlc_run_rc=0 md5=4e273f546a685c95357d3eed33ac4711 out='accepted [7]\n'
+neg_run_same=false
+# verdict: DIFF
+# note: 正例 case.cpp（运行时格式串位置索引、locale 重载、6 种错误格式串均抛 format_error）三方 cc=0 run=0 同输出。反例 n12overflow.cpp：`std::vformat("{18446744073709551616}", std::make_format_args(v))` —— 参数索引溢出，[format.string.general]/2 + [format.err.report] 要求 format_error；gcc/clang 抛 format_error（输出 rejected），ftlc 接受并输出 [7] → DIFF。与已报 #1043（vformat accepts overflowing argument indices）同一缺陷，issue-draft.md 建议作为 #1043 的复现补充而非新 issue。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

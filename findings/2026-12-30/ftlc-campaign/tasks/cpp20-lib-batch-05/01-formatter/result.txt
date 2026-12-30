@@ -1,0 +1,18 @@
+# 01-formatter — formatter (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=444f675b3e1e5c3394a0e9a75aa6b1ba out='[0(1,2)]\n[5(3,4)]\n[42] [ff] [s]\n'
+clang_run_rc=0 md5=444f675b3e1e5c3394a0e9a75aa6b1ba out='[0(1,2)]\n[5(3,4)]\n[42] [ff] [s]\n'
+ftlc_run_rc=0 md5=444f675b3e1e5c3394a0e9a75aa6b1ba out='[0(1,2)]\n[5(3,4)]\n[42] [ff] [s]\n'
+run_same=true
+# negative probe n01disabled.cpp (-std=c++20)
+neg_gcc_cc=0 neg_clang_cc=0 neg_ftlc_cc=0
+neg_gcc_run_rc=0 md5=33e9def36e3505af3d439df428c5c60f out='dc=0 cc=0 mc=0 ca=0 ma=0\n'
+neg_clang_run_rc=0 md5=33e9def36e3505af3d439df428c5c60f out='dc=0 cc=0 mc=0 ca=0 ma=0\n'
+neg_ftlc_run_rc=0 md5=b030ac43de4e0101823791776918ccef out='dc=1 cc=1 mc=1 ca=1 ma=1\n'
+neg_run_same=false
+# verdict: DIFF
+# note: 正例 case.cpp 三方 cc=0 run=0 同输出（md5 见 result.txt）；反例 n01disabled.cpp：未启用任何 std::formatter 特化的类型，其主模板必须是「disabled specialization」，is_default_constructible/copy_constructible/move_constructible/copy_assignable/move_assignable 全为 false（gcc/clang 输出 dc=0 cc=0 mc=0 ca=0 ma=0）；ftlc 全部为 1（dc=1 cc=1 mc=1 ca=1 ma=1）→ DIFF。repro_min.cpp、dedup-search.txt、issue-draft.md。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

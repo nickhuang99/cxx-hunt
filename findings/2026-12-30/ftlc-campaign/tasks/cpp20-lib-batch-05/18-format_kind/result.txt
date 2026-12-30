@@ -1,0 +1,18 @@
+# 18-format_kind — format_kind (P2286R8 (C++23))
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc_fail: ["/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/18-format_kind/case.cpp:10:27: error: 'format_kind' is not a member of 'std'"]
+clang_cc_fail: ["/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/18-format_kind/case.cpp:10:27: error: no member named 'format_kind' in namespace 'std'"]
+ftlc_run_rc=0 md5=04cb98ee78989522a1d9755668451fc9 out='kind=3\n'
+run_same=n/a
+# negative probe n18c23.cpp (-std=c++23)
+neg_gcc_cc=0 neg_clang_cc=0 neg_ftlc_cc=0
+neg_gcc_run_rc=0 md5=7cc482c3999416a8df125b29090a7f21 out='3 1 2\n'
+neg_clang_run_rc=0 md5=7cc482c3999416a8df125b29090a7f21 out='3 1 2\n'
+neg_ftlc_run_rc=0 md5=7cc482c3999416a8df125b29090a7f21 out='3 1 2\n'
+neg_run_same=true
+# verdict: DIFF
+# note: 标准=c++20：std::format_kind / std::range_format 是 C++23 实体（P2286R8 [format.range.fmtkind]，cppreference 页标 since C++23）。case.cpp 在 -std=c++20 下：gcc cc=1（'format_kind' is not a member of 'std'）、clang cc=1（no member named 'format_kind'），ftlc cc=0 run=0 输出 kind=3 → DIFF（C++23 库实体泄漏进 -std=c++20，accepts-ill-formed）。对照 n18c23.cpp -std=c++23 三方 cc=0 同输出 3 1 2。repro_min.cpp、dedup-search.txt、issue-draft.md。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

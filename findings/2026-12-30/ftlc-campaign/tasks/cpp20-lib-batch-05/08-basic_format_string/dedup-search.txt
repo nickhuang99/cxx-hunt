@@ -1,0 +1,13 @@
+# GitHub dedup search — 08-basic_format_string: format_string<int> accepts an invalid spec "{:s}" (consteval check missing)
+# API: api.github.com/search/issues (anonymous) + full issue dump (500 issues #871..#1370); 2026-12-30
+queries:
+  repo:rysana-os/ftlc format_string consteval                              -> see dump
+  repo:rysana-os/ftlc std::format accepts runtime format strings          -> HIT #995 (OPEN)
+issue-dump scan:
+  #995 (OPEN) "C++23 library: std::format accepts runtime format strings and invalid nested argument IDs"
+       item 2 of #995: "std::format accepts a non-constant runtime format string in C++23" —
+       same root cause: basic_format_string's converting ctor is constexpr, not consteval, and does
+       not validate the format string against Args. Our probe `std::format_string<int> fs("{:s}");`
+       is the direct-construction instance of the same missing consteval validation.
+conclusion: SAME ROOT CAUSE as OPEN #995 → do NOT file a new issue; add as a comment/repro on #995
+            (HP to decide).

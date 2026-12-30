@@ -1,0 +1,13 @@
+# GitHub dedup search — 18-format_kind: std::format_kind (C++23) leaks into -std=c++20
+# API: api.github.com/search/issues + full issue dump (500 issues #871..#1370); 2026-12-30
+queries:
+  repo:rysana-os/ftlc format_kind std=c++20                       -> total 0
+  repo:rysana-os/ftlc C++23 leaks into C++20 std=c++20 library    -> total 0
+issue-dump scan (same FAMILY, different entity):
+  #1365 C++17: ftlc accepts C++20 std::chrono::is_clock (newer-standard library leak)
+  #1301 C++20: ftlc accepts constexpr std::unique_ptr under -std=c++20 (C++23 P2273R3 leaks into C++20 mode)
+  #1233 C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 leaks into C++17)
+  #1321? none else for format_kind; no issue mentions format_kind at all.
+conclusion: no existing issue for format_kind specifically; family already reported (#1365/#1301/#1233,
+            "no std-version gate on library entities") → issue-draft.md prepared as a new item;
+            HP to decide whether to file standalone or merge into the version-gate family.

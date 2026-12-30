@@ -1,0 +1,15 @@
+# GitHub dedup search — 01-formatter: disabled std::formatter<T> specialization is default/copy/move constructible
+# API: api.github.com/search/issues (anonymous), plus full issue dump (pages 1-5, 500 issues #871-#1370)
+# date: 2026-12-30 (same session as cpp20-lib-batch-05)
+queries:
+  repo:rysana-os/ftlc formatter disabled default constructible       -> total 0
+  repo:rysana-os/ftlc std::formatter non-formattable default_constructible -> total 0
+  repo:rysana-os/ftlc formatter disabled specialization trait        -> total 0
+issue-dump scan (500 issues, #871..#1370): related-but-not-the-same:
+  #1263 C++23 P2418R2/LWG3636: ftlc accepts a formatter whose format() member is not const
+        (same family: formatter requirements; different symptom: non-const format() accepted,
+         ours: disabled primary template exposes all 5 traits as true)
+  #1363 C++23: std::range_formatter accepts non-formattable / cv-qualified T (missing requires clause)
+  #1250 C++23 P2286R8: ftlc accepts ill-formed range-type specs {:?} / {:m} on std::vector
+conclusion: no existing issue for "disabled formatter specialization not default/copy/move constructible";
+            new issue-draft.md prepared (HP to verify before filing).

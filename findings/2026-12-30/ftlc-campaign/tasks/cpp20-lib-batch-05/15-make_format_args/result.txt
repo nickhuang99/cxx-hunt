@@ -1,0 +1,18 @@
+# 15-make_format_args — make_format_args/make_wformat_args (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=eeb906932f8e9fec23a4bba78c50cf60 out='int uint sv dbl cstr mono \nw=1|  2\n'
+clang_run_rc=0 md5=eeb906932f8e9fec23a4bba78c50cf60 out='int uint sv dbl cstr mono \nw=1|  2\n'
+ftlc_run_rc=0 md5=eeb906932f8e9fec23a4bba78c50cf60 out='int uint sv dbl cstr mono \nw=1|  2\n'
+run_same=true
+# negative probe n15rvalue.cpp (-std=c++20)
+neg_gcc_cc=1 neg_clang_cc=1 neg_ftlc_cc=1
+neg_gcc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/15-make_format_args/n15rvalue.cpp:4:45: error: cannot bind non-const lvalue reference of type 'int&' to an rvalue of type ''
+neg_clang_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/15-make_format_args/n15rvalue.cpp:4:23: error: no matching function for call to 'make_format_args''
+neg_ftlc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/15-make_format_args/n15rvalue.cpp:4:23: error: no matching function for call to 'make_format_args(int)''
+neg_run_same=n/a
+# verdict: 支持
+# note: case.cpp: make_format_args 由左值实参构造 store 并经 get() 逐项核对 alternative、转 format_args、vformat 用该 store、make_wformat_args + wformat_args；三方 cc=0 run=0 同输出。反例 n15rvalue.cpp（右值实参 `std::make_format_args(42)` —— C++20 要求 Args&... 左值引用）三方均 cc=1。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

@@ -1,0 +1,18 @@
+# 08-basic_format_string — basic_format_string/format_string/wformat_string (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=1678639ef2e5638b134e7ef5c8a575f7 out='[x={:>4}]\nws=4\nx=   7\n'
+clang_run_rc=0 md5=1678639ef2e5638b134e7ef5c8a575f7 out='[x={:>4}]\nws=4\nx=   7\n'
+ftlc_run_rc=0 md5=1678639ef2e5638b134e7ef5c8a575f7 out='[x={:>4}]\nws=4\nx=   7\n'
+run_same=true
+# negative probe n08badspec.cpp (-std=c++20)
+neg_gcc_cc=1 neg_clang_cc=1 neg_ftlc_cc=0
+neg_gcc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/08-basic_format_string/n08badspec.cpp:5:47: error: call to consteval function 'fs.std::basic_format_string<char, int>::basi'
+neg_clang_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/08-basic_format_string/n08badspec.cpp:5:38: error: call to consteval function 'std::basic_format_string<char, int>::basic_f'
+neg_ftlc_run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+neg_run_same=n/a
+# verdict: DIFF
+# note: 正例 case.cpp（format_string<int> 由合法字面量构造并 get()、wformat_string、std::format(fs,7)）三方 cc=0 run=0 同输出。反例 n08badspec.cpp：`std::format_string<int> fs("{:s}");` —— [format.fmt.string] 要求 consteval 构造函数校验格式串，gcc/clang cc=1，ftlc cc=0 run=0（构造函数是普通 constexpr、不校验）→ DIFF。与已报 #995 第 2 项（basic_format_string 构造函数非 consteval / 接受运行时格式串）同根因，issue-draft.md 建议作为 #995 补充而非新 issue。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

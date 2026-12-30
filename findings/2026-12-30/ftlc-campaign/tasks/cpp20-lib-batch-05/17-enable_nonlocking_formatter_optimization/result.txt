@@ -1,0 +1,18 @@
+# 17-enable_nonlocking_formatter_optimization — enable_nonlocking_formatter_optimization (C++23 ([format.formatter.locking]))
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc_fail: ["/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/17-enable_nonlocking_formatter_optimization/case.cpp:9:27: error: 'enable_nonlocking_formatter_optimization' is not a member of 'std'"]
+clang_cc_fail: ["/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/17-enable_nonlocking_formatter_optimization/case.cpp:9:27: error: no member named 'enable_nonlocking_formatter_optimization' in namespace 'std'"]
+ftlc_cc_fail: ["/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/17-enable_nonlocking_formatter_optimization/case.cpp:9:22: error: use of undeclared identifier 'enable_nonlocking_formatter_optimization'"]
+run_same=n/a
+# negative probe n17c23.cpp (-std=c++23)
+neg_gcc_cc=0 neg_clang_cc=0 neg_ftlc_cc=1
+neg_gcc_run_rc=0 md5=ac608f56415bd7e347cc305b509f8343 out='nl=1\n'
+neg_clang_run_rc=0 md5=ac608f56415bd7e347cc305b509f8343 out='nl=1\n'
+neg_ftlc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/17-enable_nonlocking_formatter_optimization/n17c23.cpp:5:22: error: use of undeclared identifier 'enable_nonlocking_formatt'
+neg_run_same=n/a
+# verdict: 拒绝
+# note: 标准=c++20：该变量模板是 C++23 实体（[format.formatter.locking]，cppreference 页标 since C++23），case.cpp 在 -std=c++20 下三方一致拒绝（gcc: 'enable_nonlocking_formatter_optimization' is not a member of 'std'；clang 同；ftlc: use of undeclared identifier）。附 n17c23.cpp 用 -std=c++23 复测：gcc/clang cc=0 输出 nl=1，ftlc 仍 cc=1 use of undeclared identifier → 记为 note（C++23 覆盖缺口，不属本批 -std=c++20 判定的 DIFF）。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

@@ -1,0 +1,18 @@
+# 02-format — format (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=c804575edbdbc8315c11bd83bf1baaf2 out='42 str 3.5\n[    7] [7    ] [  7  ] [00007]\nff FF 10 101 0xff\n+3.142 1.234560e+04 0.0001\n{literal}   x\n9-9-8\n1 1\n'
+clang_run_rc=0 md5=c804575edbdbc8315c11bd83bf1baaf2 out='42 str 3.5\n[    7] [7    ] [  7  ] [00007]\nff FF 10 101 0xff\n+3.142 1.234560e+04 0.0001\n{literal}   x\n9-9-8\n1 1\n'
+ftlc_run_rc=0 md5=c804575edbdbc8315c11bd83bf1baaf2 out='42 str 3.5\n[    7] [7    ] [  7  ] [00007]\nff FF 10 101 0xff\n+3.142 1.234560e+04 0.0001\n{literal}   x\n9-9-8\n1 1\n'
+run_same=true
+# negative probe n02badspec.cpp (-std=c++20)
+neg_gcc_cc=1 neg_clang_cc=1 neg_ftlc_cc=1
+neg_gcc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/02-format/n02badspec.cpp:4:41: error: call to consteval function 'std::basic_format_string<char, int>("{:s}")' is not a con'
+neg_clang_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/02-format/n02badspec.cpp:4:41: error: call to consteval function 'std::basic_format_string<char, int>::basic_format_string<'
+neg_ftlc_cc=1 err='/home/nick/workspace/01a2c5a4-c7be-7d32-84fc-e35a677ac255/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-05/02-format/n02badspec.cpp:4:41: error: format: invalid format spec '{:s}' for argument 1'
+neg_run_same=n/a
+# verdict: 支持
+# note: case.cpp: std::format 基本替换/对齐填充宽度零填充/x X o b #x/+ 精度 e g/字面量 {{}}/位置索引/宽符字符/多余实参忽略；三方 cc=0 run=0 同输出。反例 n02badspec.cpp（std::format("{:s}", 1)）三方均 cc=1。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

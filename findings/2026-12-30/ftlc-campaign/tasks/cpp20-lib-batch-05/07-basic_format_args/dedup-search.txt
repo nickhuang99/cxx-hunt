@@ -1,0 +1,8 @@
+# GitHub dedup search — 07-basic_format_args: std::format_args is default-constructible in ftlc
+# API: api.github.com/search/issues (anonymous) + full issue dump (500 issues #871..#1370); 2026-12-30
+queries:
+  repo:rysana-os/ftlc basic_format_args default constructor            -> total 0
+  repo:rysana-os/ftlc basic_format_args constructor                    -> total 0
+issue-dump scan (#871..#1370): no issue mentions basic_format_args default-constructible.
+related (different class): #995 / #1043 vformat runtime format-string issues.
+conclusion: no existing issue; new issue-draft.md prepared (HP to verify before filing).

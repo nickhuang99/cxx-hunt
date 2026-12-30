@@ -1,0 +1,12 @@
+# 16-basic_format_arg-handle — basic_format_arg::handle (P0645R10)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=42fbc138548e3b6b9722af7e296fc5f6 out='relay=did=%d\ncall=did=%d\ndirect=Box[%0*d]\nkinds=handle,int,mono\n'
+clang_run_rc=0 md5=42fbc138548e3b6b9722af7e296fc5f6 out='relay=did=%d\ncall=did=%d\ndirect=Box[%0*d]\nkinds=handle,int,mono\n'
+ftlc_run_rc=0 md5=42fbc138548e3b6b9722af7e296fc5f6 out='relay=did=%d\ncall=did=%d\ndirect=Box[%0*d]\nkinds=handle,int,mono\n'
+run_same=true
+# verdict: 支持
+# note: case.cpp: make_format_args 对用户可格式化类型产生 handle alternative，在 formatter 内经 visit_format_arg 识别出 handle 并调用 handle::format(parse_ctx, format_ctx) 把用户 formatter 输出接力写入当前 context（带自定义说明符 ":3"）；越界索引为 monostate、内建 int 为 int；三方 cc=0 run=0 同输出。
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-0CbERu (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)
