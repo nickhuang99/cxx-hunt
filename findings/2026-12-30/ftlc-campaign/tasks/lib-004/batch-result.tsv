@@ -1,0 +1,20 @@
+1	std::swap(std::inplace_vector)	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 64660ead1827 identical
+2	std::erase, std::erase_if(std::inplace_vector)	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 234c7c9affe6 identical
+3	operator==,<=>(std::inplace_vector)	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+4	std::span::at (const)	P2821R5	0	0	0	true	支持	3-way cc=0 run=0 md5 6b505a3f79d4 identical
+5	std::span::at (mutable)	P2821R5	0	0	0	true	支持	3-way cc=0 run=0 md5 50a2fabfdd27 identical
+6	std::span::back	P2821R5	0	0	0	true	支持	3-way cc=0 run=0 md5 94875d84e6c5 identical
+7	std::get(std::complex)	P2819R2	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	std::basic_filebuf::native_handle	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+9	std::basic_filebuf::native_handle (const)	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+10	std::basic_ofstream::native_handle	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+11	std::basic_ofstream::native_handle (const)	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+12	std::basic_fstream::native_handle	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+13	std::basic_fstream::native_handle (const)	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+14	std::basic_ifstream::native_handle	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+15	std::basic_ifstream::native_handle (const)	P1759R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1345 (no new issue)
+16	std::basic_fstream::rdbuf	P1759R6	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+17	std::basic_ofstream::rdbuf	P1759R6	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+18	std::basic_ifstream::rdbuf	P1759R6	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+19	std::atomic_ref::address	P1960R0	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1358 (no new issue)
+20	std::atomic_ref::fetch_max	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)

@@ -1,0 +1,20 @@
+1	std::ranges::concat_view	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 746ae1316051 identical
+2	std::ranges::cache_latest_view (views::cache_latest)	P3138R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; 本地镜像无 ranges/cache_latest_view.html ; known #1354 (no new issue)
+3	std::linalg (BLAS-LAPACK algorithms)	P1673R13	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+4	std::simd (data-parallel types)	P1928R15	0	1	1	false	ftlc-unsupported	3-way gcc_cc=0 clang_cc=1 ftlc_cc=1 ; ftlc 无 <simd> 头（'simd' file not found）= known #937 (open)；gcc 16.2/clang23(gcc16头) cc=0 实测
+5	std::add_sat	P0543R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+6	std::sub_sat	P0543R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+7	std::saturate_cast	P0543R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	std::mul_sat	P0543R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	std::div_sat	P0543R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+10	std::owner_hash	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+11	std::owner_equal	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+12	std::is_sufficiently_aligned	P2897R0	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1357 (no new issue)
+13	std::nontype, std::nontype_t	P2781R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+14	std::atomic_fetch_max / atomic_fetch_max_explicit	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+15	std::atomic_fetch_min / atomic_fetch_min_explicit	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+16	std::text_encoding	P1885R12 P2862R1	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1339 (no new issue)
+17	std::ranges::generate_random	P1068R11	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+18	<debugging> header	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+19	<inplace_vector> header	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 1ffdb804b03d identical
+20	<text_encoding> header	P1885R12	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1339 (no new issue)

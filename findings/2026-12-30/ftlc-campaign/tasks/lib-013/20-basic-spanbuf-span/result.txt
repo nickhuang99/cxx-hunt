@@ -1,0 +1,11 @@
+# 20-basic-spanbuf-span -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc   cc=1 err="/home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-013/20-basic-spanbuf-span/case.cpp:4:5: error: no match for 'operator<<' (operand types are 'std::spanbuf' {aka 'std::basic_spanbuf<char>'"
+clang cc=1 err="/home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-013/20-basic-spanbuf-span/case.cpp:4:5: error: invalid operands to binary expression ('std::spanbuf' (aka 'basic_spanbuf<char>') and 'int'"
+ftlc  cc=1 err="/home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-013/20-basic-spanbuf-span/case.cpp:4:5: error: invalid operands 'std::basic_spanbuf<char>' and 'int' to binary 'operator<<'"
+
+verdict=拒绝

@@ -1,0 +1,4 @@
+# dedup search — lib-001/02-execution-scheduler
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local 1274-issue snapshot
+Q: constraint concept undeclared placeholder constrained auto -> 0 matching issues for this root cause
+=> NEW candidate (HP must reproduce + re-search before filing).

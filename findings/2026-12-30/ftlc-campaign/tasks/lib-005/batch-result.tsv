@@ -1,0 +1,20 @@
+1	std::atomic_ref<T>::fetch_min	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+2	std::atomic_ref<T>::address	P1960R0	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+3	std::atomic_ref<T>::fetch_max	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+4	std::atomic_ref<T>::fetch_min (second overload)	P0493R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+5	std::atomic<T>::fetch_max	P0493R5	0	0	0	true	支持	3-way cc=0 run=0 md5 47c8e7d68a23 identical
+6	std::atomic<T>::fetch_min	P0493R5	0	0	0	true	支持	3-way cc=0 run=0 md5 4c236c1ce90b identical
+7	std::atomic<T>::fetch_max (explicit order)	P0493R5	0	0	0	true	支持	3-way cc=0 run=0 md5 1788f01b6c85 identical
+8	std::atomic<T>::fetch_min (explicit order)	P0493R5	0	0	0	true	支持	3-way cc=0 run=0 md5 2f363bc9f650 identical
+9	std::atomic_fetch_xor / _explicit	C++11 [atomics.types.operations]	0	0	0	true	支持	3-way cc=0 run=0 md5 f2b6c39bd7f9 identical
+10	std::atomic_ref<T>::notify_all	P1960R0	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+11	std::hash<std::chrono::year_month_day_last>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+12	std::hash<std::chrono::year_month_day_last> (enabled)	P2592R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+13	std::hash<std::chrono::year_month_day>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+14	std::hash<std::chrono::year_month_day> (unequal dates)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+15	std::hash<std::chrono::month_weekday_last>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+16	std::hash<std::chrono::month_weekday_last> (in set)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+17	std::hash<std::chrono::leap_second>	P2592R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+18	std::hash<std::chrono::leap_second> (in set)	P2592R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+19	std::hash<std::chrono::month_day_last>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+20	std::hash<std::chrono::month_day_last> (in set)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)

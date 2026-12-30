@@ -1,0 +1,3 @@
+#include <expected>
+#include <cstdio>
+int main(){ std::expected<int, int> e = 5; printf("%d\n", *e); }

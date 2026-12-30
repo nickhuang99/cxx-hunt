@@ -1,0 +1,5 @@
+# dedup search — lib-003/13-philox-engine
+# known issue: #1352 — C++26: std::philox_engine / philox4x32 missing from <random> (P2075R6)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+philox -> matched #1352 [open]
+=> KNOWN #1352, no new issue.

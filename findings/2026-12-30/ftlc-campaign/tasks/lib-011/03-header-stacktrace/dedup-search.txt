@@ -1,0 +1,5 @@
+# dedup search — lib-011/03-header-stacktrace
+# known issue: #1239 — ftlc <stacktrace> compiles but returns empty stub (std::stacktrace::current().size()==0)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+stacktrace -> matched #1239 [open]
+=> KNOWN #1239, no new issue.

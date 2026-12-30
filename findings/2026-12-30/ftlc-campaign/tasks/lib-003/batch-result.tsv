@@ -1,0 +1,20 @@
+1	<linalg> header	P1673R13	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+2	<simd> header	P1928R15	0	0	1	false	ftlc-unsupported	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #937 (no new issue)
+3	<hazard_pointer> header	P2530R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+4	<rcu> header	P2545R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+5	std::inplace_vector	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 e198ae88d826 identical
+6	std::projected_value_t	P2538R1	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+7	std::is_virtual_base_of	P2985R0	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1353 (no new issue)
+8	std::is_debugger_present	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	std::breakpoint_if_debugging	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+10	std::breakpoint	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+11	std::layout_left_padded	P2642R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1350 (no new issue)
+12	std::layout_right_padded	P2642R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1350 (no new issue)
+13	std::philox_engine / philox4x32	P2075R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1352 (no new issue)
+14	std::copyable_function	P2548R6	0	0	0	true	支持	3-way cc=0 run=0 md5 c857bdde7911 identical
+15	std::function_ref	P2548R6	0	0	0	true	支持	3-way cc=0 run=0 md5 1596177c4f69 identical
+16	std::full_extent, std::full_extent_t	P2630R4	0	0	0	true	支持	3-way cc=0 run=0 md5 eff5bc1ef8ec identical
+17	std::strided_slice	P2630R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+18	std::submdspan_mapping_result	P2630R4	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+19	std::submdspan with full_extent	P2630R4	0	0	0	true	支持	3-way cc=0 run=0 md5 3e49d46d6c57 identical
+20	std::vector<bool>	N/A (C++98, page tested for C++26 proxy)	0	0	0	true	支持	3-way cc=0 run=0 md5 ff158cff1fc8 identical

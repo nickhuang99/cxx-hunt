@@ -1,0 +1,5 @@
+# dedup search — lib-003/07-is-virtual-base-of
+# known issue: #1353 — C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+is_virtual_base_of -> matched #1353 [open]
+=> KNOWN #1353, no new issue.

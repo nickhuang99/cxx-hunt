@@ -1,0 +1,20 @@
+1	std::ranges::concat_view::iterator operator-- / operator++ (arith2)	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+2	std::ranges::concat_view::iterator iter_move	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 37d5dbd61703 identical
+3	std::ranges::concat_view::iterator iter_swap	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 dde3a3e914b5 identical
+4	std::ranges::concat_view::iterator operator*	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 2dffa3806087 identical
+5	std::ranges::concat_view::iterator operator[]	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 b75cbbdbf799 identical
+6	std::is_constant_evaluated	P0595R2	0	0	0	true	支持	3-way cc=0 run=0 md5 5928dd99059f identical
+7	std::is_base_of	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+8	std::ranges::generate_random	P1068R11	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	LayoutMapping named requirement (mdspan)	P2642R6	0	0	0	true	支持	3-way cc=0 run=0 md5 847cf70929d6 identical
+10	LayoutMappingPolicy named requirement	P2642R6	0	0	0	true	支持	3-way cc=0 run=0 md5 eff5bc1ef8ec identical
+11	AccessorPolicy named requirement	P2642R6	0	0	0	true	支持	3-way cc=0 run=0 md5 9ae0ea9e3c9c identical
+12	std::generator (yield)	P2502R2	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+13	std::generator (lambda)	P2502R2	0	0	0	true	支持	3-way cc=0 run=0 md5 d5b4c7d9b06b identical
+14	std::allocation_result	P2650R1	0	0	0	true	支持	3-way cc=0 run=0 md5 3e49d46d6c57 identical
+15	std::start_lifetime_as	P2590R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+16	std::out_ptr_t	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 1dcca2335527 identical
+17	std::inout_ptr_t	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+18	std::out_ptr_t::out_ptr (construct)	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 c68b24bd2501 identical ; positive form 三方 支持；附加观察（accepts-ill-formed, NEW candidate）：ftlc 接受 `std::out_ptr_t<int*&, int*>(raw)`（int* 无 release()）gcc/clang 报 static assertion → 见 repro_min.cpp 与 issue-draft.md
+19	std::inout_ptr_t::inout_ptr (construct)	P1132R8	0	0	0	true	支持	3-way cc=0 run=0 md5 56ddc5039592 identical
+20	Input/output library (C++26 additions)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 eff5bc1ef8ec identical

@@ -1,0 +1,5 @@
+# dedup search — lib-004/10-ofstream-native-handle
+# known issue: #1345 — C++26: file streams missing native_handle() (P1759R6)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+native_handle -> matched #1345 [open]
+=> KNOWN #1345, no new issue.

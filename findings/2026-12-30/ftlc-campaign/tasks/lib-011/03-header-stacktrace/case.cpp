@@ -1,0 +1,4 @@
+#include <stacktrace>
+#include <cstdio>
+int main(){ auto st = std::stacktrace::current();
+  printf("%d\n", (int)st.empty()); }

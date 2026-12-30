@@ -1,0 +1,20 @@
+1	<spanstream> header	P0448R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7ffee897d35f identical
+2	<stdfloat> header	P1467R9	0	1	0	false	支持	3-way cc=0 run=0 md5 7ad313437b6f identical ; gcc==ftlc cc=0 run=0 identical (4 1.5); clang 23.1.7 cc=1 因 libstdc++16 头 <stdfloat> 依赖编译器预定义 __STDCPP_FLOAT32_T__（clang 未定义，-dM 实测），属 clang+libstdc++16 组合限制，非 ftlc 差异
+3	<stacktrace> header	P0881R7	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #1239 (no new issue)
+4	<expected> header	P0323R12	0	0	0	true	支持	3-way cc=0 run=0 md5 1dcca2335527 identical
+5	<flat_map> header	P0429R9	0	0	0	true	支持	3-way cc=0 run=0 md5 c0011310e8ab identical
+6	<flat_set> header	P1222R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b046aa8a6b3f identical
+7	<mdspan> header	P0009R18	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	<generator> header	P2502R2	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+9	<print> header	P2093R14	0	0	0	true	支持	3-way cc=0 run=0 md5 f5df7e8eb918 identical
+10	<stdatomic.h> header	N/A (C23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+11	std::floating-point types (std::float32_t etc.)	P1467R9	0	1	0	false	支持	3-way cc=0 run=0 md5 f42ca986bf8c identical ; gcc==ftlc identical (2.5); clang 23.1.7 cc=1 因 <stdfloat> 依赖 __STDCPP_FLOAT64_T__（clang 未定义）
+12	std::basic_const_iterator	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+13	std::basic_const_iterator::base	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+14	std::basic_const_iterator::operator*	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c8e345e195b1 identical
+15	std::basic_const_iterator::operator->	P2278R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+16	std::basic_const_iterator::operator++	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+17	std::const_iterator	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7c5aba41f532 identical
+18	std::const_sentinel	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+19	std::make_const_iterator	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 9ae0ea9e3c9c identical
+20	std::make_const_sentinel	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical

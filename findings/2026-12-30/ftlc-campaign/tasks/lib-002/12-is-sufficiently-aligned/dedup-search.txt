@@ -1,0 +1,5 @@
+# dedup search — lib-002/12-is-sufficiently-aligned
+# known issue: #1357 — C++26: std::is_sufficiently_aligned missing from <memory> (P2897R7)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+is_sufficiently_aligned -> matched #1357 [open]
+=> KNOWN #1357, no new issue.

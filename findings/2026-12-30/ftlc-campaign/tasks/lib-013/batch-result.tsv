@@ -1,0 +1,20 @@
+1	std::list::assign	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 c6d1fbefc378 identical
+2	std::list::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 19bd110323cc identical
+3	std::extents::operator==	P0009R18	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+4	std::extents deduction guides	P0009R18	0	0	0	true	支持	3-way cc=0 run=0 md5 847cf70929d6 identical
+5	std::unordered_multiset::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ee36598f880a identical
+6	std::vector::assign	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 571de327fe96 identical
+7	std::vector::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 65cbd5052a24 identical
+8	std::basic_const_iterator operator< / <=> (cmp2)	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+9	std::basic_const_iterator operator+= / -= (arith2)	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+10	std::basic_const_iterator operator-	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+11	std::basic_const_iterator iter_move	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 1dcca2335527 identical
+12	std::basic_const_iterator common_type	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+13	std::basic_const_iterator operator<=> (cmp2)	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+14	std::basic_const_iterator n + it	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+15	std::iter_move(std::basic_const_iterator)	P2278R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+16	std::basic_const_iterator common_type (iterator/sentinel)	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+17	std::basic_const_iterator constructor	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+18	std::basic_const_iterator assignment	P2278R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7c5aba41f532 identical
+19	std::basic_spanbuf::swap	P0448R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+20	std::basic_spanbuf::span	P0448R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1

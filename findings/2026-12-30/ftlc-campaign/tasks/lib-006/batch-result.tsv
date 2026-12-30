@@ -1,0 +1,20 @@
+1	std::hash<std::chrono::time_point>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+2	std::hash<std::chrono::time_point> (enabled)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+3	std::hash<std::chrono::year_month_weekday_last>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+4	std::hash<std::chrono::year_month_weekday_last> (in set)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+5	std::hash<std::chrono::zoned_time>	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+6	std::hash<std::chrono::zoned_time> (in set)	P2592R3	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1342 (no new issue)
+7	std::formatter<std::chrono::year_month_weekday_last>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 db7d65809eba identical
+8	std::formatter<std::chrono::month_weekday>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 059c3746cadc identical
+9	std::formatter<std::chrono::year_month_day>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 d155b2a2b191 identical
+10	std::formatter<std::chrono::zoned_time>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 acd8a3a1332f identical
+11	std::formatter<std::chrono::duration>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 9fcd0319c263 identical
+12	std::formatter<std::chrono::weekday_indexed>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 16d80c5df779 identical
+13	std::formatter<std::chrono::month_day>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 14ac9cec1149 identical
+14	std::formatter<std::chrono::year_month>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 415e3dcaf10f identical
+15	std::formatter<std::chrono::month_weekday_last>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 21f2aaaf95ac identical
+16	std::formatter<std::chrono::year_month_day_last>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 bdbba5972fee identical
+17	std::formatter<std::chrono::weekday>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 bfa4097e7d39 identical
+18	std::formatter<std::chrono::year_month_weekday>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 7fceebde88e4 identical
+19	std::chrono::time_point (common_type)	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+20	std::formatter<std::chrono::weekday_last>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 545552cfa6d7 identical

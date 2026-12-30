@@ -1,0 +1,11 @@
+# 16-locale-encoding-2 -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc   cc=1 err='collect2: error: ld returned 1 exit status'
+clang cc=1 err='clang-23: error: linker command failed with exit code 1 (use -v to see invocation)'
+ftlc  cc=1 err="/home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-009/16-locale-encoding-2/case.cpp:3:44: error: no member function named 'encoding' in 'std::locale'"
+
+verdict=拒绝

@@ -1,0 +1,20 @@
+1	<execution> header (senders)	P2300R10/P3396R0	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0 ; NEW candidate -> issue-draft.md (dedup 0)
+2	std::execution::scheduler concept	P2300R10	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0 ; NEW candidate -> issue-draft.md (dedup 0)
+3	std::execution::just	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+4	std::execution::just_error	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+5	std::execution::read_env	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+6	std::execution::schedule	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+7	std::execution::on	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	std::execution::then	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	std::execution::upon_error	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+10	std::execution::upon_stopped	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+11	std::execution::let_value	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+12	std::execution::let_error	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+13	std::execution::let_stopped	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+14	std::execution::when_all	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+15	std::execution::into_variant	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+16	std::execution::stopped_as_optional	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+17	std::execution::stopped_as_error	P2300R10	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+18	std::is_within_lifetime	P2641R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+19	std::ranges::concat_view	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 991618317de9 identical
+20	std::ranges::cache_latest_view (views::cache_latest)	P3138R5	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; 本地 cppreference 镜像无 ranges/cache_latest_view.html（页面不存在）；按 P3138R5 views::cache_latest 用例实测 ; known #1354 (no new issue)

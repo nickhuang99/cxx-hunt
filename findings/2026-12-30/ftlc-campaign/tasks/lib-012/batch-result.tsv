@@ -1,0 +1,20 @@
+1	std::is_implicit_lifetime	P2674R1	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+2	std::is_scoped_enum	P2098R1	0	0	0	true	支持	3-way cc=0 run=0 md5 9206393a9e48 identical
+3	std::reference_constructs_from_temporary	P2255R2	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+4	std::reference_converts_from_temporary	P2255R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+5	Named requirements index (C++23)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+6	std::deque::emplace_back	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 48f5df9177ba identical
+7	std::deque::emplace_front	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+8	std::deque::assign	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 e08e326ff42d identical
+9	std::deque::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 113cb2a9a402 identical
+10	std::uses_allocator<std::priority_queue>	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+11	std::priority_queue::push_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 7805a58bc9b1 identical
+12	std::uses_allocator<std::queue>	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+13	std::queue::push_range	P1206R7	0	0	0	true	支持	3-way cc=0 run=0 md5 d1293ec09553 identical
+14	std::forward_list::erase_after	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+15	std::forward_list::assign	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 66a7c1d5cb75 identical
+16	std::unordered_multimap::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ee36598f880a identical
+17	std::multiset::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 b046aa8a6b3f identical
+18	std::set::insert	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+19	std::list::emplace_back	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 48a24b70a0b3 identical
+20	std::list::emplace_front	N/A (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 48a24b70a0b3 identical

@@ -1,0 +1,20 @@
+1	std::copyable_function::operator==	P2548R6	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+2	std::reference_wrapper::operator() (C++26)	P2944R3	0	0	0	true	支持	3-way cc=0 run=0 md5 1dcca2335527 identical
+3	std::formatter<std::filesystem::path>	P2845R8	0	0	0	true	支持	3-way cc=0 run=0 md5 04ac3f38c708 identical
+4	std::owner_hash (shared_ptr)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+5	std::owner_hash (weak_ptr)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+6	std::owner_hash (shared_ptr, 2nd form)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+7	std::owner_equal (shared_ptr)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+8	std::owner_equal (distinct owners)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+9	std::owner_hash (weak_ptr, expired)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+10	std::owner_equal (weak_ptr)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+11	std::owner_equal (weak_ptr vs empty)	P1901R2	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -> issue-draft.md (dedup 0)
+12	std::owner_before (weak_ptr)	P1901R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+13	std::owner_before (shared_ptr)	P1901R2	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+14	std::formatter<std::filesystem::path> (spec)	P2845R8	0	0	0	true	支持	3-way cc=0 run=0 md5 a56d46d6038f identical
+15	std::hash<std::filesystem::path>	N/A (C++17)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+16	std::locale::encoding (2nd)	P1885R12	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+17	std::locale::name	N/A (C++98)	0	0	0	true	支持	3-way cc=0 run=0 md5 7730dbfb1326 identical
+18	std::ranges::take_while_view	P2415R2	0	0	0	true	支持	3-way cc=0 run=0 md5 9ae0ea9e3c9c identical
+19	std::inplace_vector constructor	P0843R14	0	0	0	true	支持	3-way cc=0 run=0 md5 7a26ddc06d26 identical
+20	std::ranges::concat_view::iterator operator==/<=>	P2542R8	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical

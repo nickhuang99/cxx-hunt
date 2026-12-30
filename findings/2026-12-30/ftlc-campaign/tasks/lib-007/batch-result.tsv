@@ -1,0 +1,20 @@
+1	std::formatter<std::chrono::month>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 a9793210110d identical
+2	std::formatter<std::chrono::month_day_last>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 5e0277b04225 identical
+3	std::formatter<std::chrono::year>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 8335e88a758d identical
+4	std::chrono::leap_second comparison operators	P2592R3	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+5	std::formatter<std::chrono::day>	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 814420e8281f identical
+6	<random> header (C++26 additions)	P2075R6 etc.	0	0	0	true	支持	3-way cc=0 run=0 md5 9f94f756379f identical
+7	std::simd::basic_simd	P1928R15	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	std::simd::basic_simd (operators)	P1928R15	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+9	<forward_list> header	N/A (C++11 header)	0	0	0	true	支持	3-way cc=0 run=0 md5 a69b01f17a6a identical
+10	<cerrno> header	N/A (C header)	0	0	0	true	支持	3-way cc=0 run=0 md5 897316929176 identical
+11	<future> header	N/A (C++11 header)	0	0	0	true	支持	3-way cc=0 run=0 md5 84bc3da1b3e3 identical
+12	std::ratio_greater_equal	N/A (C++11 <ratio>)	0	0	0	true	支持	3-way cc=0 run=0 md5 3ca38348b7d7 identical
+13	<regex> header	N/A (C++11 header)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+14	std::hash<std::text_encoding>	P1705R1	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1339 (no new issue)
+15	<mutex> header	N/A (C++11 header)	0	0	0	true	支持	3-way cc=0 run=0 md5 eff5bc1ef8ec identical
+16	<complex> header	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 2219b669f6ac identical
+17	std::runtime_format	P2911R1	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+18	Text processing library (C++26 additions)	P1885R12	0	0	0	true	支持	3-way cc=0 run=0 md5 eff5bc1ef8ec identical
+19	std::text_encoding::operator==	P1885R12	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1339 (no new issue)
+20	std::locale::encoding	P1885R12 P2862R1	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1

@@ -1,0 +1,6 @@
+# 14-allocation-result -- three-way compile+run commands (-std=c++26 -O0)
+# ftlc 0.5.5 (FTLC_NOCACHE=1)
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -O0 /home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-010/14-allocation-result/case.cpp -o /tmp/ftlc-lib-lib-010-e0m1z7mh/14-allocation-result_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-010/14-allocation-result/case.cpp -o /tmp/ftlc-lib-lib-010-e0m1z7mh/14-allocation-result_gcc.out  # rc=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2c69f-8b12-795f-99a6-4662e4412a3c/findings/2026-12-30/ftlc-campaign/tasks/lib-010/14-allocation-result/case.cpp -o /tmp/ftlc-lib-lib-010-e0m1z7mh/14-allocation-result_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

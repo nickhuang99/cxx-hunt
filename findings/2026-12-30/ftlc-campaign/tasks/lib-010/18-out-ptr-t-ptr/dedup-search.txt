@@ -1,0 +1,4 @@
+# dedup search — lib-010/18-out-ptr-t-ptr extra observation
+# GitHub search API (live 2026-12-30) repo:rysana-os/ftlc is:issue out_ptr -> 1 hit (#701 FTM umbrella)
+# local 1274-issue snapshot: out_ptr -> only #701
+=> NEW candidate: ftlc accepts std::out_ptr_t<int*&, int*> where the adapted smart pointer has no release() (gcc 16.2/clang23: static assertion failed)

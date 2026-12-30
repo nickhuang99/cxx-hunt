@@ -1,0 +1,5 @@
+# dedup search — lib-003/12-layout-right-padded
+# known issue: #1350 — C++26: std::layout_left_padded / layout_right_padded missing from <mdspan>
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+layout_right_padded -> matched #1350 [open]
+=> KNOWN #1350, no new issue.

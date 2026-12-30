@@ -1,0 +1,20 @@
+1	<numeric> header (C++26 additions)	P0543R3	0	0	0	true	支持	3-way cc=0 run=0 md5 9ae0ea9e3c9c identical
+2	std::tuple_size<std::complex>	P2819R2	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+3	std::tuple_element<std::complex>	P2819R2	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+4	std::tuple_size<std::complex> (const form)	P2819R2	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+5	std::tuple_element<std::complex> (const form)	P2819R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+6	std::numeric_constants / <numbers> (C++26)	P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 59dd9b229386 identical
+7	std::philox_engine operator==/<=>	P2075R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1352 (no new issue)
+8	std::philox_engine operator<< / >>	P2075R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1352 (no new issue)
+9	std::philox_engine::max	P2075R6	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; known #1352 (no new issue)
+10	operator<< / >> for std::complex	N/A (C++98)	0	0	0	true	支持	3-way cc=0 run=0 md5 487fc9181af6 identical
+11	std::complex (C++26 range/get support)	P2819R2	0	0	0	true	支持	3-way cc=0 run=0 md5 2542b79651fa identical
+12	std::visit (C++26 overload)	P2637R3	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+13	std::visit (rvalue overload, C++26)	P2637R3	0	0	0	true	支持	3-way cc=0 run=0 md5 f303b7d2f2b8 identical
+14	<error> header	P2546R5	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+15	std::optional::begin	P3168R2	0	0	0	true	支持	3-way cc=0 run=0 md5 1dcca2335527 identical
+16	std::optional::end	P3168R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+17	std::optional as range (begin)	P3168R2	0	0	0	true	支持	3-way cc=0 run=0 md5 6d7fce9fee47 identical
+18	std::optional::end (engaged/empty)	P3168R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+19	std::reference_wrapper::operator()	P2944R3	0	0	0	true	支持	3-way cc=0 run=0 md5 8c9eb686bf3e identical
+20	std::swap(std::copyable_function)	P2548R6	0	0	0	true	支持	3-way cc=0 run=0 md5 dde3a3e914b5 identical

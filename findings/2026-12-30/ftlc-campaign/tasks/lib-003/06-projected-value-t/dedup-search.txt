@@ -1,0 +1,4 @@
+# dedup search — lib-003/06-projected-value-t
+# GitHub search API (live 2026-12-30, repo:rysana-os/ftlc is:issue) + local 1274-issue snapshot
+Q: projected_value_t P2538R1 -> 0 matching issues for this root cause
+=> NEW candidate (HP must reproduce + re-search before filing).

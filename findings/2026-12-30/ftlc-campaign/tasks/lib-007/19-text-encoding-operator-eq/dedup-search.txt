@@ -1,0 +1,5 @@
+# dedup search — lib-007/19-text-encoding-operator-eq
+# known issue: #1339 — C++26: <text_encoding> / std::text_encoding missing (P1885R12)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+text_encoding -> matched #1339 [open]
+=> KNOWN #1339, no new issue.

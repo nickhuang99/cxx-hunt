@@ -1,0 +1,5 @@
+# dedup search — lib-001/20-ranges-cache-latest-view
+# known issue: #1354 — C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+cache_latest -> matched #1354 [open]
+=> KNOWN #1354, no new issue.

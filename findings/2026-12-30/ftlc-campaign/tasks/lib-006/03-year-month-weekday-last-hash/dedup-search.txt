@@ -1,0 +1,5 @@
+# dedup search — lib-006/03-year-month-weekday-last-hash
+# known issue: #1342 — C++26: std::hash has no specialization for std::chrono value classes (P2592R3)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+chrono+hash -> matched #1342 [open]
+=> KNOWN #1342, no new issue.

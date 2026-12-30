@@ -1,0 +1,5 @@
+# dedup search — lib-004/19-atomic-ref-address
+# known issue: #1358 — C++26: std::atomic_ref::address() missing (P2835R7)
+# GitHub search API (live, repo:rysana-os/ftlc is:issue) + local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+Q: repo:rysana-os/ftlc+atomic_ref+address -> matched #1358 [open]
+=> KNOWN #1358, no new issue.
