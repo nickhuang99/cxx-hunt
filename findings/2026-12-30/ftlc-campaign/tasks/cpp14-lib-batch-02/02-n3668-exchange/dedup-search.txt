@@ -1,0 +1,6 @@
+# GitHub search API (repo:rysana-os/ftlc), run 2026-12-30 (anonymous, rate-limited; retried after sleeps)
+q="exchange const reference"        -> total 8, none about const T& (hits: #1081 streambuf::swap, #1056 ranges, #1088, #1051, #992, #1125, #206, #2)
+q="exchange constexpr"              -> total 2: #464 is_default_constructible_v nested class, #206 asm .init -> unrelated
+q="get_type"                        -> total 0
+q="exchange"  (issue #1271 body)    -> #1271 std::copy/std::exchange call base class virtual operator -> unrelated
+q="exchange const" (listing)        -> #1271 appears; body read via web_fetch -> virtual operator bug, unrelated

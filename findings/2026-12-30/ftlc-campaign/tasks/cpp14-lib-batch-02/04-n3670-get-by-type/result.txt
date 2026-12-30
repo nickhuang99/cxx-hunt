@@ -1,0 +1,22 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3670-get-by-type            gcc   cc=0   run=0   md5=963df75aae0d1b3701b48fceca57e26f out=t0=7 t_byT=7 tdbl=2.5 tstr=hi p=abc!,7 d=4.5 y=1,2 pulled=moved-payload mvempty=1|
+n3670-get-by-type            clang cc=0   run=0   md5=963df75aae0d1b3701b48fceca57e26f out=t0=7 t_byT=7 tdbl=2.5 tstr=hi p=abc!,7 d=4.5 y=1,2 pulled=moved-payload mvempty=1|
+n3670-get-by-type            ftlc  cc=0   run=0   md5=963df75aae0d1b3701b48fceca57e26f out=t0=7 t_byT=7 tdbl=2.5 tstr=hi p=abc!,7 d=4.5 y=1,2 pulled=moved-payload mvempty=1|
+-- probes (min repro, -std=c++14 -O0):
+min_get_sfinae               gcc   cc=0   run=0   md5=2093ca097163971b78acd9f0a1c76ace out=one=1 dup=1 none=1|
+min_get_sfinae               clang cc=0   run=0   md5=2093ca097163971b78acd9f0a1c76ace out=one=1 dup=1 none=1|
+min_get_sfinae               ftlc  cc=0   run=0   md5=22b2562d968968b2bf82dbca8997a7d9 out=one=1 dup=0 none=0|
+probe_const_lvalue_get       gcc   cc=0   run=0   md5=1dcca23355272056f04fe8bf20edfce0 out=5|
+probe_const_lvalue_get       clang cc=0   run=0   md5=1dcca23355272056f04fe8bf20edfce0 out=5|
+probe_const_lvalue_get       ftlc  cc=0   run=0   md5=1dcca23355272056f04fe8bf20edfce0 out=5|
+probe_constexpr_get          gcc   cc=0   run=0   md5=f8679fea846a465bbc4894804818db0b out=1 2.5|
+probe_constexpr_get          clang cc=0   run=0   md5=f8679fea846a465bbc4894804818db0b out=1 2.5|
+probe_constexpr_get          ftlc  cc=0   run=0   md5=f8679fea846a465bbc4894804818db0b out=1 2.5|
+neg_dup_int_get              gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2542:27: error: static assertion failed: the type T in std::get<T> must occur exactly once
+neg_dup_int_get              clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/tuple:1452:21: error: static assertion failed due to requirement '__idx < sizeof...(_Types)': the type T in std::get<T> 
+neg_dup_int_get              ftlc  cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/ab.cpp:6:11: error: no matching function for call to 'get(std::tuple<int, int>)'
+neg_missing_double_get       gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/tuple:2542:27: error: static assertion failed: the type T in std::get<T> must occur exactly once
+neg_missing_double_get       clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/tuple:1452:21: error: static assertion failed due to requirement '__idx < sizeof...(_Types)': the type T in std::get<T> 
+neg_missing_double_get       ftlc  cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/p4e.cpp:6:16: error: no matching function for call to 'get(std::tuple<int, std::string>)'

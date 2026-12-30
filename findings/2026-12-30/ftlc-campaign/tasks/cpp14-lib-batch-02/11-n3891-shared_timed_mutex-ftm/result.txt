@@ -1,0 +1,6 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3891-shared_timed_mutex     gcc   cc=0   run=0   md5=dfad608c11c9627eb5ae4a690048ca06 out=ok=1111|ftm=201402L|
+n3891-shared_timed_mutex     clang cc=0   run=0   md5=dfad608c11c9627eb5ae4a690048ca06 out=ok=1111|ftm=201402L|
+n3891-shared_timed_mutex     ftlc  cc=0   run=0   md5=552b857c3e53ff986765a9adb25afe71 out=ok=1111|ftm=absent|

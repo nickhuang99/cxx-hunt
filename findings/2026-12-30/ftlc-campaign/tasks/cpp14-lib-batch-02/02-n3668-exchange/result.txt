@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3668-exchange               gcc   cc=0   run=0   md5=6cd7a4830a08641987c59b253eb7160d out=old_a=5 a=10 w=3:1,2 v=2 prev=7 p=-1 oldq=11 q=nonnull old_b=3 b=3 was=1 flag=0 r=1:one|
+n3668-exchange               clang cc=0   run=0   md5=6cd7a4830a08641987c59b253eb7160d out=old_a=5 a=10 w=3:1,2 v=2 prev=7 p=-1 oldq=11 q=nonnull old_b=3 b=3 was=1 flag=0 r=1:one|
+n3668-exchange               ftlc  cc=0   run=0   md5=6cd7a4830a08641987c59b253eb7160d out=old_a=5 a=10 w=3:1,2 v=2 prev=7 p=-1 oldq=11 q=nonnull old_b=3 b=3 was=1 flag=0 r=1:one|
+-- probes (min repro, -std=c++14 -O0):
+min_exchange_const           gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/move.h:191:13: error: assignment of read-only reference '__obj'
+min_exchange_const           clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/bits/move.h:160:13: error: cannot assign to variable '__obj' with const-qualified type 'const int &'
+min_exchange_const           ftlc  cc=0   run=0   md5=1ffe50440e898cfb1d5240efc5896f55 out=r=5 a=5|
+constexpr_exchange_cxx14     gcc   cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/q1.cpp:6:24: error: non-constant condition for static assertion
+constexpr_exchange_cxx14     clang cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/q1.cpp:6:19: error: static assertion expression is not an integral constant expression
+constexpr_exchange_cxx14     ftlc  cc=0   run=0   md5=7397a86d2a98b6470f962dce00bd9ffa out=r=1 a=2 cv=4|
+-- note: case.cpp three-way identical (see above); DIFF lives in the negative probe

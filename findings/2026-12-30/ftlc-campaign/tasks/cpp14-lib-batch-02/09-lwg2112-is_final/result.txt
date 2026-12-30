@@ -1,0 +1,6 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+lwg2112-is_final             gcc   cc=0   run=0   md5=bb3f28cad73ea63a1ac649baece9ada6 out=open=0 fin=1 base=0 int=0 u=0 ufin=1 FinalCls=1 finptr=0|ftm=201402L|
+lwg2112-is_final             clang cc=0   run=0   md5=bb3f28cad73ea63a1ac649baece9ada6 out=open=0 fin=1 base=0 int=0 u=0 ufin=1 FinalCls=1 finptr=0|ftm=201402L|
+lwg2112-is_final             ftlc  cc=0   run=0   md5=bb3f28cad73ea63a1ac649baece9ada6 out=open=0 fin=1 base=0 int=0 u=0 ufin=1 FinalCls=1 finptr=0|ftm=201402L|

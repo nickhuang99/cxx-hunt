@@ -1,0 +1,13 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3659-shared_timed_mutex     gcc   cc=0   run=0   md5=ad3e7dfaeceac9e13dda2a8dbf97f3ac out=counter=111 s1=1 rs=1 ws=1 ts=1|
+n3659-shared_timed_mutex     clang cc=0   run=0   md5=ad3e7dfaeceac9e13dda2a8dbf97f3ac out=counter=111 s1=1 rs=1 ws=1 ts=1|
+n3659-shared_timed_mutex     ftlc  cc=0   run=0   md5=ad3e7dfaeceac9e13dda2a8dbf97f3ac out=counter=111 s1=1 rs=1 ws=1 ts=1|
+-- probes (negative, -std=c++14 -O0):
+neg_shared_timed_mutex_copy  gcc   cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/s3.cpp:2:67: error: use of deleted function 'std::shared_timed_mutex::shared_timed_mutex(const std::shared_tim
+neg_shared_timed_mutex_copy  clang cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/s3.cpp:2:64: error: call to deleted constructor of 'std::shared_timed_mutex'
+neg_shared_timed_mutex_copy  ftlc  cc=1   run=NA  md5=NA out= err=/tmp/ftlc-worker-CExMt3/probe/s3.cpp:2:64: error: call to deleted copy constructor of 'std::shared_timed_mutex'
+probe_try_semantics          gcc   cc=0   run=134 md5=d41d8cd98f00b204e9800998ecf8427e out=
+probe_try_semantics          clang cc=0   run=0   md5=53261a80df2492bfd34c7a5b84053e0c out=tryw=0 trys=1 twf=0 tsf=1 w=1 rs2=0 tsfu=0|
+probe_try_semantics          ftlc  cc=0   run=0   md5=53261a80df2492bfd34c7a5b84053e0c out=tryw=0 trys=1 twf=0 tsf=1 w=1 rs2=0 tsfu=0|

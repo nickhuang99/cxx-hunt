@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3887-tuple_element_t        gcc   cc=0   run=0   md5=0090bf78dc4c4f653cd24659c4339387 out=te=i d=2.5|ftm=201402L|
+n3887-tuple_element_t        clang cc=0   run=0   md5=0090bf78dc4c4f653cd24659c4339387 out=te=i d=2.5|ftm=201402L|
+n3887-tuple_element_t        ftlc  cc=0   run=0   md5=0090bf78dc4c4f653cd24659c4339387 out=te=i d=2.5|ftm=201402L|
+-- probes (min repro, -std=c++14 -O0):
+min_tuple_element_string     gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/utility.h:140:11: error: invalid use of incomplete type 'struct std::tuple_element<0, std::
+min_tuple_element_string     clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/utility:145:5: error: implicit instantiation of undefined template 'std::tuple_element<0, std::basic_string<char>>'
+min_tuple_element_string     ftlc  cc=0   run=0   md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+min_tuple_element_int        gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/utility.h:140:11: error: invalid use of incomplete type 'struct std::tuple_element<0, int>'
+min_tuple_element_int        clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/utility:145:5: error: implicit instantiation of undefined template 'std::tuple_element<0, int>'
+min_tuple_element_int        ftlc  cc=0   run=0   md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+-- probes (-std=c++14 -O0):
+probe_aliases                gcc   cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|
+probe_aliases                clang cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|
+probe_aliases                ftlc  cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|
+probe_const_tuple            gcc   cc=0   run=0   md5=7ae1c18e0b473e1ecda0d149abcbd13c out=ct1=8 ct0=4|
+probe_const_tuple            clang cc=0   run=0   md5=7ae1c18e0b473e1ecda0d149abcbd13c out=ct1=8 ct0=4|
+probe_const_tuple            ftlc  cc=0   run=0   md5=7ae1c18e0b473e1ecda0d149abcbd13c out=ct1=8 ct0=4|
+probe_pair                   gcc   cc=0   run=0   md5=287be6be0b9a9f67006ae767f78e52a5 out=4 8|
+probe_pair                   clang cc=0   run=0   md5=287be6be0b9a9f67006ae767f78e52a5 out=4 8|
+probe_pair                   ftlc  cc=0   run=0   md5=287be6be0b9a9f67006ae767f78e52a5 out=4 8|

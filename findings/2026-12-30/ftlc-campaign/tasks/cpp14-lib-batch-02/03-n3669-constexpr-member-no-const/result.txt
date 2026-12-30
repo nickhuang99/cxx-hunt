@@ -1,0 +1,6 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3669-constexpr-member-no-const gcc   cc=0   run=0   md5=a823a04a5e8c053ea90eb2c4f433f1ef out=f=3 via_ptr=1 bump=2 c.x=2|cc.cref=1|
+n3669-constexpr-member-no-const clang cc=0   run=0   md5=a823a04a5e8c053ea90eb2c4f433f1ef out=f=3 via_ptr=1 bump=2 c.x=2|cc.cref=1|
+n3669-constexpr-member-no-const ftlc  cc=0   run=0   md5=a823a04a5e8c053ea90eb2c4f433f1ef out=f=3 via_ptr=1 bump=2 c.x=2|cc.cref=1|

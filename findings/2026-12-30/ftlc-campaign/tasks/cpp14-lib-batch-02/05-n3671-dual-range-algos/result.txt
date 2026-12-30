@@ -1,0 +1,13 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3671-dual-range-algos       gcc   cc=0   run=0   md5=17c57d86d88a53feb3429d76c5307007 out=e=1000 p=1100 m1=2:3,9 m2=3 ep=1 mp=0 pp=0|
+n3671-dual-range-algos       clang cc=0   run=0   md5=17c57d86d88a53feb3429d76c5307007 out=e=1000 p=1100 m1=2:3,9 m2=3 ep=1 mp=0 pp=0|
+n3671-dual-range-algos       ftlc  cc=0   run=0   md5=17c57d86d88a53feb3429d76c5307007 out=e=1000 p=1100 m1=2:3,9 m2=3 ep=1 mp=0 pp=0|
+-- probes (-std=c++14 -O0):
+probe_unequal_len            gcc   cc=0   run=0   md5=49c7538c6eeeee064ae9bf317e3cb764 out=d1=0 d2=0 mm=3:ne|
+probe_unequal_len            clang cc=0   run=0   md5=49c7538c6eeeee064ae9bf317e3cb764 out=d1=0 d2=0 mm=3:ne|
+probe_unequal_len            ftlc  cc=0   run=0   md5=49c7538c6eeeee064ae9bf317e3cb764 out=d1=0 d2=0 mm=3:ne|
+probe_is_null_pointer_edges  gcc   cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|
+probe_is_null_pointer_edges  clang cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|
+probe_is_null_pointer_edges  ftlc  cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|

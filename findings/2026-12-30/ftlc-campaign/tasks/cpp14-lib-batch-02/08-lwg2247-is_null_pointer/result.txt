@@ -1,0 +1,10 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+lwg2247-is_null_pointer      gcc   cc=0   run=0   md5=86fc170419797da6d7e52921790622ce out=nullptr=1 const_nullptr=1 cv=1 ptr=0 int0=1 int=0 0 arr=0 fn=0 member=0 void_t=0 func=0 conv=0|ftm=201309L|
+lwg2247-is_null_pointer      clang cc=0   run=0   md5=86fc170419797da6d7e52921790622ce out=nullptr=1 const_nullptr=1 cv=1 ptr=0 int0=1 int=0 0 arr=0 fn=0 member=0 void_t=0 func=0 conv=0|ftm=201309L|
+lwg2247-is_null_pointer      ftlc  cc=0   run=0   md5=86fc170419797da6d7e52921790622ce out=nullptr=1 const_nullptr=1 cv=1 ptr=0 int0=1 int=0 0 arr=0 fn=0 member=0 void_t=0 func=0 conv=0|ftm=201309L|
+-- probes (-std=c++14 -O0):
+probe_is_null_pointer_edges  gcc   cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|
+probe_is_null_pointer_edges  clang cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|
+probe_is_null_pointer_edges  ftlc  cc=0   run=0   md5=82541292b1812250a1d31f32bba9885c out=ptr_nullptr=0 ptr_voidstar=1 isnp_voidstar=0 isnp_nullptr=1 isnp_0=0|

@@ -1,0 +1,17 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+n3655-transformation-alias-templates gcc   cc=0   run=0   md5=05f6db151f49dfc7ce4ed030bb5b816a out=rc=1 rv=1 rcv=1 ac=1 av=1 acv=1 rr=1 rrc=1 alr=1 arr=1 ms=1 mu=1 re=1 rae=1 alr_void=1 |
+n3655-transformation-alias-templates clang cc=0   run=0   md5=05f6db151f49dfc7ce4ed030bb5b816a out=rc=1 rv=1 rcv=1 ac=1 av=1 acv=1 rr=1 rrc=1 alr=1 arr=1 ms=1 mu=1 re=1 rae=1 alr_void=1 |
+n3655-transformation-alias-templates ftlc  cc=0   run=0   md5=05f6db151f49dfc7ce4ed030bb5b816a out=rc=1 rv=1 rcv=1 ac=1 av=1 acv=1 rr=1 rrc=1 alr=1 arr=1 ms=1 mu=1 re=1 rae=1 alr_void=1 |
+-- probes (min repro, -std=c++14 -O0):
+min_make_unsigned_float      gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:2099:13: error: invalid use of incomplete type 'class std::__make_unsigned_selector<
+min_make_unsigned_float      clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/type_traits:1833:24: error: implicit instantiation of undefined template 'std::__make_unsigned_selector<float>'
+min_make_unsigned_float      ftlc  cc=0   run=0   md5=48a24b70a0b376535542b996af517398 out=4|
+min_make_signed_bool         gcc   cc=1   run=NA  md5=NA out= err=/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:2248:11: error: invalid use of incomplete type 'struct std::make_signed<bool>'
+min_make_signed_bool         clang cc=1   run=NA  md5=NA out= err=/usr/include/c++/11/type_traits:1970:5: error: incomplete type 'std::make_signed<bool>' named in nested name specifier
+min_make_signed_bool         ftlc  cc=0   run=0   md5=897316929176464ebc9ad085f31e7284 out=0|
+-- probes (-std=c++14 -O0):
+probe_thirteen_aliases       gcc   cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|
+probe_thirteen_aliases       clang cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|
+probe_thirteen_aliases       ftlc  cc=0   run=0   md5=d9e1b989f235ebe382950bad8b568bf3 out=as=16 au=8 decl=1 en=1 cond=1 ac=1 enif=1 rof=1|

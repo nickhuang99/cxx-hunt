@@ -1,0 +1,5 @@
+# GitHub search API (repo:rysana-os/ftlc), run 2026-12-30 (anonymous)
+q="tuple_element_t string"          -> total 0
+q="tuple_element"                   -> total 1: #1036 (dependent decltype variable template redeclaration) -> unrelated
+q="tuples_by_type"                  -> total 0
+q="transformation_trait_aliases"    -> total 0

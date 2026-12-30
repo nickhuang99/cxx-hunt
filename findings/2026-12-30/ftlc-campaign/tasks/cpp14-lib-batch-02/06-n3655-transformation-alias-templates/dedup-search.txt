@@ -1,0 +1,7 @@
+# GitHub search API (repo:rysana-os/ftlc), run 2026-12-30 (anonymous)
+q="make_unsigned float"             -> total 0
+q="make_signed bool"                -> total 0
+q="make_unsigned"                   -> total 0
+q="make_signed"                     -> total 0
+q="transformation_trait_aliases"    -> total 0
+q="is_final"                        -> total 3: #1235 is_literal_type missing (already filed), #205 asm, #377 link -> unrelated

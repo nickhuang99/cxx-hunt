@@ -1,0 +1,7 @@
+# GitHub search API (repo:rysana-os/ftlc), run 2026-12-30 (anonymous)
+q="get_type"                        -> total 0
+q="get<double> sfinae"              -> total 0
+q="tuples_by_type"                  -> total 0
+q="get<T>"                          -> total 101, top hits unrelated (put_time, variant typed access #1003, virtual members #1074 ...)
+q="tuple_element"                   -> total 1: #1036 dependent decltype variable template redeclaration -> unrelated
+issue #701 body check (web_fetch)   -> lists __cpp_lib_tuples_by_type? not listed; FTM 201304L is defined by ftlc anyway
