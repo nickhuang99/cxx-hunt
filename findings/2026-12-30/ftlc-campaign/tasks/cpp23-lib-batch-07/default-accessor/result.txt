@@ -1,0 +1,16 @@
+# default-accessor — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh default-accessor/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=cebe1462f83bb43f21177c836de4fed6 out=access=9 offset=8 elem=1
+ref=1 ptr=1 policy=1
+caccess=7
+clang run_rc=0 out_md5=cebe1462f83bb43f21177c836de4fed6 out=access=9 offset=8 elem=1
+ref=1 ptr=1 policy=1
+caccess=7
+ftlc run_rc=0 out_md5=cebe1462f83bb43f21177c836de4fed6 out=access=9 offset=8 elem=1
+ref=1 ptr=1 policy=1
+caccess=7
+sandbox=/tmp/ftlc-worker-7yRRBs/default-accessor

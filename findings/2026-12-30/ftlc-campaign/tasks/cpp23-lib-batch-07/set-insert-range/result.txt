@@ -1,0 +1,13 @@
+# set-insert-range — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh set-insert-range/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=538e044b87c456fb6f10dfa9c13a8d48 out=size=5 order: 1 2 3 4 5
+after_list=7 front=-1
+clang run_rc=0 out_md5=538e044b87c456fb6f10dfa9c13a8d48 out=size=5 order: 1 2 3 4 5
+after_list=7 front=-1
+ftlc run_rc=0 out_md5=538e044b87c456fb6f10dfa9c13a8d48 out=size=5 order: 1 2 3 4 5
+after_list=7 front=-1
+sandbox=/tmp/ftlc-worker-7yRRBs/set-insert-range

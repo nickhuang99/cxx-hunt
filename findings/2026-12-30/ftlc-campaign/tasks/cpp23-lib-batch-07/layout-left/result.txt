@@ -1,0 +1,16 @@
+# layout-left — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh layout-left/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=305d919ebecbc14bed3b7ade4bf1afef out=idx(1,2)=5 idx(0,1)=2 stride0=1 stride1=2
+req=6 uniq=1 exh=1 strided=1 contiguous=1
+span(1,2)=6 (6)
+clang run_rc=0 out_md5=305d919ebecbc14bed3b7ade4bf1afef out=idx(1,2)=5 idx(0,1)=2 stride0=1 stride1=2
+req=6 uniq=1 exh=1 strided=1 contiguous=1
+span(1,2)=6 (6)
+ftlc run_rc=0 out_md5=305d919ebecbc14bed3b7ade4bf1afef out=idx(1,2)=5 idx(0,1)=2 stride0=1 stride1=2
+req=6 uniq=1 exh=1 strided=1 contiguous=1
+span(1,2)=6 (6)
+sandbox=/tmp/ftlc-worker-7yRRBs/layout-left

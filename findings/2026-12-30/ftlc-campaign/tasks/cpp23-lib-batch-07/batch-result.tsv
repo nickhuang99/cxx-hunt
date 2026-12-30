@@ -1,0 +1,20 @@
+flat-set	flat_set	P1222R4	0	0	0	true	支持	__cpp_lib_flat_set undefined in ftlc vs 202511L in gcc16 (known #701, not re-reported). lvalue extract() is not in the standard (only &&) — not tested.
+flat-multiset	flat_multiset	P1222R4	0	0	0	true	支持	__cpp_lib_flat_set undefined in ftlc (known #701).
+flat-map	flat_map	P0429R9	0	0	0	true	支持	__cpp_lib_flat_map undefined in ftlc (known #701). Note: range-for must use const auto& (ftlc iterator reference is pair<const int&, int&> prvalue) — same as gcc/clang, no DIFF.
+flat-multimap	flat_multimap	P0429R9	0	0	0	true	支持	__cpp_lib_flat_map undefined in ftlc (known #701).
+mdspan	mdspan	P0009R18/P2599R2/P2604R0/P2613R1	0	0	0	true	支持	same as cpp23-lib-batch-02 p0009r18-mdspan (positive case); probe md2/md5 confirm mdspan has NO operator() and NO data() member in C++23 (gcc16 rejects both too) — so those are NOT diffs. __cpp_lib_mdspan undefined in ftlc (known #701).
+layout-left	layout_left	P0009R18	0	0	0	true	支持	three-way identical; md5 305d919ebecbc14bed3b7ade4bf1afef
+layout-right	layout_right	P0009R18	0	0	0	true	支持	three-way identical; md5 410c37f013d9821e14b982fb058d7502
+layout-stride	layout_stride	P2604R0	0	0	0	true	支持	known #808/#809/#850 (layout_stride is_exhaustive / default-ctor stride bugs) not re-checked here; positive case agrees.
+default-accessor	default_accessor	P0009R18	0	0	0	true	支持	three-way identical; md5 cebe1462f83bb43f21177c836de4fed6
+set-insert-range	set::insert_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc vs 202202L in gcc16 (known #701) — so code guarded by the macro takes the fallback path.
+insert-range-set	insert_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc (known #701).
+multiset-insert-range	multiset::insert_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc (known #701).
+insert-range-multiset	insert_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc (known #701).
+flat-multimap-operator-cmp	operator==operator	P0429R9	0	0	0	true	支持	three-way identical; md5 81cf7c629189cf5d1efbcd3907fa160a
+flat-multimap-swap	std::swap(std::flat_multimap)	P0429R9	0	0	0	true	支持	known #822 (flat swap unconditional noexcept) not re-tested here.
+flat-multimap-erase-if	erase_if(std::flat_multimap)	P0429R9	0	0	0	true	支持	three-way identical; md5 3814fdfdf58643129f726c566d63cfaa
+flat-multimap-uses-allocator	std::uses_allocator	P0429R9	0	0	0	false	DIFF	DIFF: gcc/clang print 1, ftlc prints 0 (cc=0 all three, run_rc ftlc=1 because main returns the trait value). ftlc has no `uses_allocator` partial specialization for any flat_* type (alloc_containers.hpp only specializes tuple/stack/queue/priority_queue/promise; flat containers have no allocator_type member -> __ftl_uses_alloc=false). issue-draft.md + dedup-search.txt + min/min.cpp.
+sorted-equivalent	sorted_equivalentsorted_equivalent_t	P0429R9/P1222R4	0	0	0	true	支持	three-way identical; md5 f2cd50833e73d9af5547ea8331f59e10
+vector-assign-range	vector::assign_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc (known #701).
+vector-insert-range	vector::insert_range	P1206R7	0	0	0	true	支持	__cpp_lib_containers_ranges undefined in ftlc (known #701).

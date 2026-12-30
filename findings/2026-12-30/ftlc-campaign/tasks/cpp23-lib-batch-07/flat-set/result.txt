@@ -1,0 +1,16 @@
+# flat-set — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-set/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=1686624abe623f12229ef833780920ce out=size=6 sorted=1 inserted=1 has4=1
+lt=0 first=1 last=5
+extracted=2 empty=1
+clang run_rc=0 out_md5=1686624abe623f12229ef833780920ce out=size=6 sorted=1 inserted=1 has4=1
+lt=0 first=1 last=5
+extracted=2 empty=1
+ftlc run_rc=0 out_md5=1686624abe623f12229ef833780920ce out=size=6 sorted=1 inserted=1 has4=1
+lt=0 first=1 last=5
+extracted=2 empty=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-set

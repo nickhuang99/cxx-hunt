@@ -1,0 +1,13 @@
+# flat-multimap-swap — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-multimap-swap/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=d63afcf7fb08b5f863ffe1d4b1bc4d62 out=after_member a=1 a0=9 b=2 b0=1
+after_std a=2 a0=1 b=1
+clang run_rc=0 out_md5=d63afcf7fb08b5f863ffe1d4b1bc4d62 out=after_member a=1 a0=9 b=2 b0=1
+after_std a=2 a0=1 b=1
+ftlc run_rc=0 out_md5=d63afcf7fb08b5f863ffe1d4b1bc4d62 out=after_member a=1 a0=9 b=2 b0=1
+after_std a=2 a0=1 b=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-multimap-swap

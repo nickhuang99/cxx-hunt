@@ -1,0 +1,16 @@
+# flat-multimap-operator-cmp — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-multimap-operator-cmp/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=81cf7c629189cf5d1efbcd3907fa160a out=eq=1 ne=1
+lt=1 gt=0 le=1 ge=1
+spaceship_eq=1
+clang run_rc=0 out_md5=81cf7c629189cf5d1efbcd3907fa160a out=eq=1 ne=1
+lt=1 gt=0 le=1 ge=1
+spaceship_eq=1
+ftlc run_rc=0 out_md5=81cf7c629189cf5d1efbcd3907fa160a out=eq=1 ne=1
+lt=1 gt=0 le=1 ge=1
+spaceship_eq=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-multimap-operator-cmp

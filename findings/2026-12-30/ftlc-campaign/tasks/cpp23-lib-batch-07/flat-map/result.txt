@@ -1,0 +1,16 @@
+# flat-map — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-map/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=9ee1af2566d3a354905da0a99d5a0e2e out=size=4 inserted=0 at1=ONE at4=four
+order: 1=ONE 2=two 3=three 4=four
+keys_sorted=1
+clang run_rc=0 out_md5=9ee1af2566d3a354905da0a99d5a0e2e out=size=4 inserted=0 at1=ONE at4=four
+order: 1=ONE 2=two 3=three 4=four
+keys_sorted=1
+ftlc run_rc=0 out_md5=9ee1af2566d3a354905da0a99d5a0e2e out=size=4 inserted=0 at1=ONE at4=four
+order: 1=ONE 2=two 3=three 4=four
+keys_sorted=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-map

@@ -1,0 +1,19 @@
+# flat-multimap-uses-allocator — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-multimap-uses-allocator/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=36fe97644469d3a3e9ffb21bf17b90d0 out=with_alloc=1 without=0
+vector_ref=1
+clang run_rc=0 out_md5=36fe97644469d3a3e9ffb21bf17b90d0 out=with_alloc=1 without=0
+vector_ref=1
+ftlc run_rc=0 out_md5=b58f4d9aa401d2223d3642a3ac89aa71 out=with_alloc=0 without=0
+vector_ref=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-multimap-uses-allocator
+
+# min.cpp (minimal repro) three-way:
+min.cpp: ftlc cc=0 run=1 out=flat_multimap=0 flat_map=0 flat_set=0 flat_multiset=0 md5=9dfafc23b586416971b299875a311b19
+min.cpp: gcc cc=0 run=0 out=flat_multimap=1 flat_map=1 flat_set=1 flat_multiset=1 md5=3cba962f4f7076dea8cdd5a3dbb6a54a
+min.cpp: clang cc=0 run=0 out=flat_multimap=1 flat_map=1 flat_set=1 flat_multiset=1 md5=3cba962f4f7076dea8cdd5a3dbb6a54a
+sandbox=/tmp/ftlc-worker-zSFIEJ

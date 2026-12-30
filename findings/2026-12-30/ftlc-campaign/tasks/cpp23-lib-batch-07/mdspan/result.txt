@@ -1,0 +1,16 @@
+# mdspan — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh mdspan/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=9badfeab92b30da292329521a158432d out=sum=21 d12=6 rank=2 ext=2,3 size=6
+arr_idx=4 static0=2 dyn=2
+is_unique=1 is_strided=1 empty=0
+clang run_rc=0 out_md5=9badfeab92b30da292329521a158432d out=sum=21 d12=6 rank=2 ext=2,3 size=6
+arr_idx=4 static0=2 dyn=2
+is_unique=1 is_strided=1 empty=0
+ftlc run_rc=0 out_md5=9badfeab92b30da292329521a158432d out=sum=21 d12=6 rank=2 ext=2,3 size=6
+arr_idx=4 static0=2 dyn=2
+is_unique=1 is_strided=1 empty=0
+sandbox=/tmp/ftlc-worker-7yRRBs/mdspan

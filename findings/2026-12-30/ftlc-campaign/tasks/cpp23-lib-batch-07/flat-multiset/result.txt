@@ -1,0 +1,13 @@
+# flat-multiset — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-multiset/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=3b793e65f45b019e45bd91668080581a out=size=6 count1=3 count2=2 sorted=1
+equal_range2=2 front=1 back=3
+clang run_rc=0 out_md5=3b793e65f45b019e45bd91668080581a out=size=6 count1=3 count2=2 sorted=1
+equal_range2=2 front=1 back=3
+ftlc run_rc=0 out_md5=3b793e65f45b019e45bd91668080581a out=size=6 count1=3 count2=2 sorted=1
+equal_range2=2 front=1 back=3
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-multiset

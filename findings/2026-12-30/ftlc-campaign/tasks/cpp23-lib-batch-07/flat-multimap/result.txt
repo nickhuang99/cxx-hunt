@@ -1,0 +1,16 @@
+# flat-multimap — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh flat-multimap/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=2f9eae8c70501911535f25e7f4a01baf out=size=5 count1=3 count2=2
+equal1: 10 11 12
+sorted=1
+clang run_rc=0 out_md5=2f9eae8c70501911535f25e7f4a01baf out=size=5 count1=3 count2=2
+equal1: 10 11 12
+sorted=1
+ftlc run_rc=0 out_md5=2f9eae8c70501911535f25e7f4a01baf out=size=5 count1=3 count2=2
+equal1: 10 11 12
+sorted=1
+sandbox=/tmp/ftlc-worker-7yRRBs/flat-multimap

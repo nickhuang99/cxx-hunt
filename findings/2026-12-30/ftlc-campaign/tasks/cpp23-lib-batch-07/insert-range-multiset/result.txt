@@ -1,0 +1,13 @@
+# insert-range-multiset — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh insert-range-multiset/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=5603f09de3e4c33ad14ae1ae5f79a000 out=size=8 order: -2 -1 1 2 3 3 3 4
+zeros=2
+clang run_rc=0 out_md5=5603f09de3e4c33ad14ae1ae5f79a000 out=size=8 order: -2 -1 1 2 3 3 3 4
+zeros=2
+ftlc run_rc=0 out_md5=5603f09de3e4c33ad14ae1ae5f79a000 out=size=8 order: -2 -1 1 2 3 3 3 4
+zeros=2
+sandbox=/tmp/ftlc-worker-7yRRBs/insert-range-multiset

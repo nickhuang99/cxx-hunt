@@ -1,0 +1,16 @@
+# layout-stride — three-way results
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers
+cmd: see cmd.txt (also ./run3x.sh layout-stride/case.cpp <sandbox>)
+
+file=case.cpp gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc run_rc=0 out_md5=f7def41002fbb2c0d69e3ac36d0c85d2 out=idx(1,2)=5 stride=1,2 req=6
+uniq=1 exh=1 strided=1 always_exh=0
+span(1,1)=40 span(0,2)=50
+clang run_rc=0 out_md5=f7def41002fbb2c0d69e3ac36d0c85d2 out=idx(1,2)=5 stride=1,2 req=6
+uniq=1 exh=1 strided=1 always_exh=0
+span(1,1)=40 span(0,2)=50
+ftlc run_rc=0 out_md5=f7def41002fbb2c0d69e3ac36d0c85d2 out=idx(1,2)=5 stride=1,2 req=6
+uniq=1 exh=1 strided=1 always_exh=0
+span(1,1)=40 span(0,2)=50
+sandbox=/tmp/ftlc-worker-7yRRBs/layout-stride
