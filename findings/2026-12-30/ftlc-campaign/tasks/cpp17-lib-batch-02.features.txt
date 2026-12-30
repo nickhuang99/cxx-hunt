@@ -1,0 +1,14 @@
+Rounding functions for std::chrono::duration and std::chrono::time_point (FTM)*	P0092R1	7.1	3.8	19.0 (Update 2)*
+Transparent std::owner_less (std::owner_less<void>) (FTM)*	P0074R0	7.1	3.8	19.0 (Update 2)*
+std::not_fn (FTM)*	P0005R4P0358R1	7.1	3.9	19.12*
+Parallel algorithms and execution policies (FTM)* (FTM)*	P0024R2	9*	17(partial)*	19.14*
+std::clamp() (FTM)*	P0025R1	7	3.9	19.0 (Update 3)*
+(nothrow-)swappable traits (FTM)*	P0185R1	7.1*	3.9	19.0 (Update 3)*
+Polymorphic memory resources (FTM)*	P0220R1	9.1	16	19.13*
+std::apply (FTM)*	P0220R1	7.1	16	19.13*
+Searchers (FTM)*	P0220R1	7.1	16	19.13*
+std::sample (FTM)*	P0220R1	7.1	16	19.13*
+Mathematical special functions (FTM)*	P0226R1	7		19.14*
+constexpr std::addressof (FTM)*	LWG2296	7.1	Yes	
+constexpr for std::reverse_iterator, std::move_iterator, std::array and range access (FTM)*	P0031R0	7.1	4	19.11*
+constexpr std::atomic<T>::is_always_lock_free (FTM)*	P0152R1	7.1	3.9	19.11*

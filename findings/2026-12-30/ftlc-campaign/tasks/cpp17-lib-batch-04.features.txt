@@ -1,0 +1,13 @@
+Extending memory management tools (FTM)*	P0040R3	7.1	4	19.11*
+shared_ptr::weak_type (FTM)*	P0163R0	7.1	3.9	19.10*
+Elementary string conversions: std::to_chars / std::from_chars (FTM)*	P0067R5	8*11	7*14*20*	19.14**19.24*
+std::shared_ptr and std::weak_ptr with array support	P0414R2	7	11	19.12*
+Constexpr for all the member functions of std::chrono::duration and std::chrono::time_point (FTM)*	P0505R0	7.1	4	19.11*
+std::shared_ptr<T[]> (FTM)*	P0497R0	7.1	11	19.12*
+constexpr std::char_traits (FTM)*	P0426R1	8.1	4	19.14*
+File system library (std::filesystem) (FTM)*	P0218R1P0219R1	8	7	19.14*
+Hardware interference size (FTM)*	P0154R1	12.1	15 (partial)*19	19.11*
+std::scoped_lock (FTM)*	P0156R2	7	5	19.11*
+std::is_aggregate (FTM)*	LWG2911	7	5	19.15*
+std::is_invocable, std::invoke_result (FTM)*	P0604R0	7.1	Yes	19.11*
+DR17: std::hash<std::filesystem::path>	LWG3657	11.4	17	19.32*

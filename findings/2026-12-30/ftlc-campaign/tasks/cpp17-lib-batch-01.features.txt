@@ -1,0 +1,14 @@
+std::void_t (FTM)*	N3911	6.1	3.6	19.0 (2015)*
+std::uncaught_exceptions() (FTM)*	N4259	6.1	3.7	19.0 (2015)*
+std::size(), std::empty() and std::data() (FTM)*	N4280	6	3.6	19.0 (2015)*
+std::allocator_traits::is_always_equal, noexcept cleanups (FTM)*	N4258	6.1	3.7	19.0 (2015)*
+std::invoke (FTM)*	N4169	6.1	3.7	19.0 (2015)*
+std::map::try_emplace, std::map::insert_or_assign (FTM)*	N4279	6.1	3.7	19.0 (2015)*
+std::unordered_map::try_emplace, std::unordered_map::insert_or_assign (FTM)*	N4279	6.1	3.7	19.0 (2015)*
+Improving std::pair and std::tuple	N4387	6.1	4	19.0 (Update 2)*
+std::bool_constant (FTM)*	N4389	6.1	3.7	19.0 (2015)*
+std::shared_mutex (untimed) (FTM)*	N4508	6	3.7	19.0 (Update 2)*
+Minimal incomplete type support for std::forward_list, std::list, and std::vector (FTM)*	N4510	3.0	3.6	18.0*
+Type traits variable templates (FTM)*	P0006R0	7.1	3.8	19.0 (Update 2)*
+Logical operator type traits (FTM)*	P0013R1	6.1	3.8	19.0 (Update 2)*
+std::as_const (FTM)*	P0007R1	7.1	3.8	19.0 (Update 2)*
