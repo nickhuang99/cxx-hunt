@@ -1,0 +1,19 @@
+# dedup search (LOCAL LEDGER FIRST) — 09-projected-adl-proof
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /projected/ -> 4 hits
+   #573 [open] ranges::min_element with a custom comparator or projection uses a scalar iterator-carrying loop and is 5-15x s
+   #1097 [open] C++23: ranges::for_each, clamp and swap_ranges omit required constraints
+   #1130 [open] C++23: ranges::equal accepts binary predicates whose result is not boolean-testable
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>&
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+author:nickhuang99+projected+constraint
+   total None
+Q: repo:rysana-os/ftlc projected constraint
+   total 3
+   #1097 [open] C++23: ranges::for_each, clamp and swap_ranges omit required constraints
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& ...)
+   #1130 [open] C++23: ranges::equal accepts binary predicates whose result is not boolean-testable
+Q: repo:rysana-os/ftlc projected indirectly_regular_unary_invocable
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

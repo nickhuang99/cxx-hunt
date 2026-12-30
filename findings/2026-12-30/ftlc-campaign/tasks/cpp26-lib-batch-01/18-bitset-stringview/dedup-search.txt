@@ -1,0 +1,11 @@
+# dedup search (LOCAL LEDGER FIRST) — 18-bitset-stringview
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /bitset.{0,30}string_view|string_view.{0,30}bitset/ -> 0 hits
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+bitset+string_view
+   total 1
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc+author:nickhuang99+bitset+string_view
+   total None
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

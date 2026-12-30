@@ -1,0 +1,13 @@
+# dedup search (LOCAL LEDGER FIRST) — 03-to-string-format
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /to_string.{0,40}(format|double|float)|__cpp_lib_to_string/ -> 0 hits
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+to_string+double
+   total 3
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS
+   #206 [closed] x64: code in `.section .init` of an assembly file is rejected
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc+author:nickhuang99+to_string+double
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

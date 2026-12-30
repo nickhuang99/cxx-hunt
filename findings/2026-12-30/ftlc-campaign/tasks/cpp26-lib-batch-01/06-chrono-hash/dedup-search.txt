@@ -1,0 +1,17 @@
+# dedup search (LOCAL LEDGER FIRST) — 06-chrono-hash
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /chrono.{0,30}hash|hash.{0,30}chrono|std::hash/ -> 6 hits
+   #262 [closed] C++: a partial specialization of `std::hash` is not found if an alias names the container before it
+   #404 [closed] Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejec
+   #461 [closed] std::unordered_map::find(const K&) instantiates K's forwarding constructor with const U for a non-const lvalue
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #1050 [open] C++23: container move assignment copies the propagating allocator instead of moving it
+   #1146 [open] C++23: custom-traits basic_string and basic_string_view incorrectly enable incompatible std::hash specializati
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+chrono+hash
+   total 1
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+Q: repo:rysana-os/ftlc+author:nickhuang99+chrono+hash
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

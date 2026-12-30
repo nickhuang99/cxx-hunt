@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp (all intermediates inside the sandbox only)
+
+three-way command (-std=c++26 -O0) for every .cpp in this dir:
+  FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -O0 <f.cpp> -o $FTLC_SANDBOX/ftlc.out
+  /mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 <f.cpp> -o $FTLC_SANDBOX/gcc.out
+  /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++26 -O0 \
+    -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 <f.cpp> -o $FTLC_SANDBOX/clang.out \
+    -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+  ./<out> ; echo run_rc=$?
+
+control (NOT part of the three-way matrix; shows clang-header limitation):
+  clang-23 -std=c++26 -O0 -isystem <gcc16 include/c++/16.2.0> -isystem <.../x86_64-pc-linux-gnu> \
+    -isystem <.../backward> <f.cpp> -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+
+FTM probe: FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++26 -dM -E -x c++ - <<< '#include <version>'
+           (gcc / clang: -std=c++26 -dM -E -x c++ ; clang adds the two -isystem libstdc++ 11 paths)
+batch invocation: see ../run3x.sh (walks every <feature-slug>/*.cpp, writes the CASE blocks of result.txt)

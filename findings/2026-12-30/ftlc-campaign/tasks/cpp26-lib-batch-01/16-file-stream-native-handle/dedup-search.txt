@@ -1,0 +1,10 @@
+# dedup search (LOCAL LEDGER FIRST) — 16-file-stream-native-handle
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /native_handle/ -> 0 hits
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+native_handle
+   total 0
+Q: repo:rysana-os/ftlc+author:nickhuang99+native_handle
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

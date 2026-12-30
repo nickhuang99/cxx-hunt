@@ -1,0 +1,26 @@
+Environment: ftlc 0.5.5 (x64-linux, rev 04df8fc49ed8) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+Flags: -std=c++26 -O0 for all three compilers.
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc  (FTLC_NOCACHE=1)
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+CLANG_FLAGS="-isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++"
+Sandbox: export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX); HOME/TMPDIR inside it; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true
+STDOUT(gcc): found=3~ md5=0ca5331b4a3c8caa5d3523b4c3c0836f
+STDOUT(clang): found=3~ md5=0ca5331b4a3c8caa5d3523b4c3c0836f
+STDOUT(ftlc): found=3~ md5=0ca5331b4a3c8caa5d3523b4c3c0836f
+
+CTL for case.cpp: CTL(control: clang23 + gcc16 libstdc++ headers): clang_cc=0 run=[found=3~]
+
+CASE: min_projected_constraint.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=0 same_out=false
+STDOUT(gcc): (none)
+STDOUT(clang): (none)
+STDOUT(ftlc): accepted~ md5=b31d8967ca350c78b48576fc560f00d3
+ERR1(gcc): /home/nick/workspace/01a2c4f9-e2d9-7976-bfce-69a7d393bdaf/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-01/09-projected-adl-proof/min_projected_constraint.cpp:4:27: error: template constrain
+ERR1(clang): /home/nick/workspace/01a2c4f9-e2d9-7976-bfce-69a7d393bdaf/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-01/09-projected-adl-proof/min_projected_constraint.cpp:4:8: error: constraints not sat
+
+CTL for min_projected_constraint.cpp: CTL(control: clang23 + gcc16 libstdc++ headers): clang_cc=1 err=/home/nick/workspace/01a2c4f9-e2d9-7976-bfce-69a7d393bdaf/findings/2026-12-30/ftlc-campaign/tasks/cpp26-lib-batch-01/09-projected-adl-proof/
+

@@ -1,0 +1,7 @@
+# dedup search (LOCAL LEDGER FIRST) — 17-stringstream-stringview
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /stringbuf.{0,30}string_view|stringstream.{0,30}string_view|sstream_from_string_view/ -> 0 hits
+
+# --- GitHub search API (live) ---
+# (no live GitHub query for this keyword in this run; local snapshot is the primary dedup record)
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

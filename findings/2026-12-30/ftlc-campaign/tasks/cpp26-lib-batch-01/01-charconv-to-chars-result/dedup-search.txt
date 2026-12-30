@@ -1,0 +1,10 @@
+# dedup search (LOCAL LEDGER FIRST) — 01-charconv-to-chars-result
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /to_chars_result|from_chars_result|operator bool.{0,20}charconv/ -> 0 hits
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+to_chars_result
+   total 0
+Q: repo:rysana-os/ftlc+author:nickhuang99+to_chars_result
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

@@ -1,0 +1,11 @@
+# dedup search (LOCAL LEDGER FIRST) — 04-format-check-dynamic-spec
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /check_dynamic_spec|dynamic_spec|basic_format_parse_context/ -> 1 hits
+   #1218 [open] ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003R5)
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+check_dynamic_spec
+   total 0
+Q: repo:rysana-os/ftlc+author:nickhuang99+check_dynamic_spec
+   total 0
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.

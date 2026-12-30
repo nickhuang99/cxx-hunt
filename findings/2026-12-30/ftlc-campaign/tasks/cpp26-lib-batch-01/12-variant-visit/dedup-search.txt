@@ -1,0 +1,12 @@
+# dedup search (LOCAL LEDGER FIRST) — 12-variant-visit
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /variant.{0,30}visit|visit.{0,30}variant|same return type/ -> 4 hits
+   #12 [closed] std::visit leaks std::vector and std::string temporaries and skips element destructors
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant:
+   #998 [open] C++23 library: byte, variant visitation and optional value_or conformance defects
+   #1158 [open] C++: __remove_reference(T) works in a type alias but fails in a pointer declaration
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+author:nickhuang99+variant+visit+return
+   total None
+# conclusion: related open issue exists (see LOCAL hits / note); issue-draft.md records the overlap for HP.

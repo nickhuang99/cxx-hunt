@@ -1,0 +1,13 @@
+# dedup search (LOCAL LEDGER FIRST) — 14-assoc-hetero-overloads
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+LOCAL Q: /try_emplace.{0,30}(hetero|transparent|string_view)|insert_or_assign.{0,30}(hetero|transparent)|heterogeneous/ -> 3 hits
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+   #849 [closed] Mixed-type `std::tuple` `<=`/`>=` treat `partial_ordering::unordered` as equal
+   #998 [open] C++23 library: byte, variant visitation and optional value_or conformance defects
+
+# --- GitHub search API (live) ---
+Q: repo:rysana-os/ftlc+try_emplace+string_view
+   total 0
+Q: repo:rysana-os/ftlc+author:nickhuang99+try_emplace+string_view
+   total None
+# conclusion: no existing issue matches this finding exactly; related hits above are different directions/areas.
