@@ -1,0 +1,11 @@
+# p0961r1-structured-binding-get
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out=42|
+   clang run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out=42|
+   ftlc run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out=42|
+-- neg_member_get_only : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=p0961r1-structured-binding-get/neg_member_get_only.cpp:14:25: error: 'get' was not declared in this sc
+   clang run=not_run cc=1 err_first=p0961r1-structured-binding-get/neg_member_get_only.cpp:14:25: error: use of undeclared identifier 'get
+   ftlc run=not_run cc=1 err_first=p0961r1-structured-binding-get/neg_member_get_only.cpp:14:30: error: no matching function for call to 

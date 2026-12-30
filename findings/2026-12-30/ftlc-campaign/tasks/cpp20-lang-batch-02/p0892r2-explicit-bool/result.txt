@@ -1,0 +1,11 @@
+# p0892r2-explicit-bool
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=43aa8c507ebd7f90bf22085d008be9de out=1 1 0 1 1 7 1 1|201806|
+   clang run_rc=0 md5=43aa8c507ebd7f90bf22085d008be9de out=1 1 0 1 1 7 1 1|201806|
+   ftlc run_rc=0 md5=43aa8c507ebd7f90bf22085d008be9de out=1 1 0 1 1 7 1 1|201806|
+-- neg_nonconst : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=p0892r2-explicit-bool/neg_nonconst.cpp:4:21: error: the value of 'n' is not usable in a constant expre
+   clang run=not_run cc=1 err_first=p0892r2-explicit-bool/neg_nonconst.cpp:4:21: error: explicit specifier argument is not a constant expr
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=

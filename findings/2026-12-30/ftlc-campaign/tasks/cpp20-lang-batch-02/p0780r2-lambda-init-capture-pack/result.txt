@@ -1,0 +1,7 @@
+# p0780r2-lambda-init-capture-pack
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=1edd595409d62f419934545fcfb63989 out=6 6 3 24|
+   clang run_rc=0 md5=1edd595409d62f419934545fcfb63989 out=6 6 3 24|
+   ftlc run_rc=0 md5=1edd595409d62f419934545fcfb63989 out=6 6 3 24|

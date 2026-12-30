@@ -1,0 +1,11 @@
+# p0634r3-typename-more-optional
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=af6448b88cc787cd47eeeac27e5edd91 out=9 41 5 6 8 9 9 4 11 3|
+   clang run_rc=0 md5=af6448b88cc787cd47eeeac27e5edd91 out=9 41 5 6 8 9 9 4 11 3|
+   ftlc run_rc=0 md5=af6448b88cc787cd47eeeac27e5edd91 out=9 41 5 6 8 9 9 4 11 3|
+-- neg_needs_typename : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=p0634r3-typename-more-optional/neg_needs_typename.cpp:8:11: error: need 'typename' before 'S<T>::type'
+   clang run=not_run cc=1 err_first=p0634r3-typename-more-optional/neg_needs_typename.cpp:8:21: error: expected ';' after expression
+   ftlc run_rc=3 md5=d41d8cd98f00b204e9800998ecf8427e out=

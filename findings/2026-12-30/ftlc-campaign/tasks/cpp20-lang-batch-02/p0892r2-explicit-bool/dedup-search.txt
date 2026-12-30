@@ -1,0 +1,8 @@
+GitHub issue dedup (repo:rysana-os/ftlc, anonymous search API) — 2026-12-30
+query "explicit specifier constant expression": total=1 -> #701 open (FTM macros, unrelated)
+query "explicit bool": total=47 -> titles checked, none about non-constant explicit(...) argument
+query "explicit specifier": (rate-limited at query time; re-check)
+query "explicit non-constant": rate-limited at query time
+query "constant expression explicit": total=2 -> #541 (technical report), #701 (FTM)
+own issues (#1211-#1263): none
+conclusion: no duplicate found; candidate new issue -> issue-draft.md

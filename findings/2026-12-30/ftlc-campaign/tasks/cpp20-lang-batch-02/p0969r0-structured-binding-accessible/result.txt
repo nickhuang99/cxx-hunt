@@ -1,0 +1,11 @@
+# p0969r0-structured-binding-accessible
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=a9d9ee60c2c5a19da2a6e592f531ebc9 out=56 11|
+   clang run_rc=0 md5=a9d9ee60c2c5a19da2a6e592f531ebc9 out=56 11|
+   ftlc run_rc=0 md5=a9d9ee60c2c5a19da2a6e592f531ebc9 out=56 11|
+-- neg_private_from_outside : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=p0969r0-structured-binding-accessible/neg_private_from_outside.cpp:5:25: error: cannot decompose inacc
+   clang run=not_run cc=1 err_first=p0969r0-structured-binding-accessible/neg_private_from_outside.cpp:5:25: error: cannot bind private me
+   ftlc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=

@@ -1,0 +1,11 @@
+# p0482r6-char8_t
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=875f5a8e821f75cc587bae4a78852ed9 out=0 1 1 1 7 3 104 98|202207|
+   clang run_rc=0 md5=875f5a8e821f75cc587bae4a78852ed9 out=0 1 1 1 7 3 104 98|202207|
+   ftlc run_rc=0 md5=875f5a8e821f75cc587bae4a78852ed9 out=0 1 1 1 7 3 104 98|202207|
+-- neg_u8_to_char_ptr : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=p0482r6-char8_t/neg_u8_to_char_ptr.cpp:4:21: error: invalid conversion from 'const char8_t*' to 'const
+   clang run=not_run cc=1 err_first=p0482r6-char8_t/neg_u8_to_char_ptr.cpp:4:17: error: cannot initialize a variable of type 'const char *
+   ftlc run=not_run cc=1 err_first=p0482r6-char8_t/neg_u8_to_char_ptr.cpp:4:21: error: cannot convert 'u8' from 'const char8_t[4]' to 'co

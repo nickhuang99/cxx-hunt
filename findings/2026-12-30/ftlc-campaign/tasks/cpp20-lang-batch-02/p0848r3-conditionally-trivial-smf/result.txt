@@ -1,0 +1,11 @@
+# p0848r3-conditionally-trivial-smf
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=08dc9797320a8b378aedb6cce844fd0e out=1 1 1 1 1 1 0 0 1|5 7|
+   clang run_rc=0 md5=08dc9797320a8b378aedb6cce844fd0e out=1 1 1 1 1 1 0 0 1|5 7|
+   ftlc run_rc=0 md5=08dc9797320a8b378aedb6cce844fd0e out=1 1 1 1 1 1 0 0 1|5 7|
+-- neg_false_constraint : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=p0848r3-conditionally-trivial-smf/neg_false_constraint.cpp:4:12: error: constraints on a non-templated
+   clang run=not_run cc=1 err_first=p0848r3-conditionally-trivial-smf/neg_false_constraint.cpp:4:25: error: non-templated function cannot 
+   ftlc run=not_run cc=1 err_first=p0848r3-conditionally-trivial-smf/neg_false_constraint.cpp:4:16: error: constraints on a non-templated

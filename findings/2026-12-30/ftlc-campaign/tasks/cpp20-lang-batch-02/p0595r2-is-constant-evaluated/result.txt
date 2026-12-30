@@ -1,0 +1,11 @@
+# p0595r2-is-constant-evaluated
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=caafc289d6753ef872ad3141d117d268 out=10 105 1 0 1|1|201811|
+   clang run_rc=0 md5=caafc289d6753ef872ad3141d117d268 out=10 105 1 0 1|1|201811|
+   ftlc run_rc=0 md5=caafc289d6753ef872ad3141d117d268 out=10 105 1 0 1|1|201811|
+-- neg_runtime_as_constexpr : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=p0595r2-is-constant-evaluated/neg_runtime_as_constexpr.cpp:6:19: error: static assertion failed: must 
+   clang run=not_run cc=1 err_first=p0595r2-is-constant-evaluated/neg_runtime_as_constexpr.cpp:6:15: error: static assertion failed due to
+   ftlc run=not_run cc=1 err_first=p0595r2-is-constant-evaluated/neg_runtime_as_constexpr.cpp:6:15: error: static assertion failed: must 

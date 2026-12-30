@@ -1,0 +1,11 @@
+# p0732r2-class-nttp
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=8007d17072c1504dbf95e9f15c73be0e out=34 11 3|
+   clang run_rc=0 md5=8007d17072c1504dbf95e9f15c73be0e out=34 11 3|
+   ftlc run_rc=0 md5=8007d17072c1504dbf95e9f15c73be0e out=34 11 3|
+-- neg_no_equality : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   clang run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=
+   ftlc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=

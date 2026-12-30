@@ -1,0 +1,7 @@
+# p0840r2-no-unique-address
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=2ab62430fb51c8df7b25a493e5e0b975 out=4 8 4 16 1 1|
+   clang run_rc=0 md5=2ab62430fb51c8df7b25a493e5e0b975 out=4 8 4 16 1 1|
+   ftlc run_rc=0 md5=2ab62430fb51c8df7b25a493e5e0b975 out=4 8 4 16 1 1|

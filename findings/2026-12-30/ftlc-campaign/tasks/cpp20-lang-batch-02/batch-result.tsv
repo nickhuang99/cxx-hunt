@@ -1,0 +1,17 @@
+P0634R3	Make typename more optional	P0634R3	0	0	0	true	DIFF	case same out md5 af6448b88cc787cd47eeeac27e5edd91; neg_needs_typename (template-body S<T>::type x=3 without typename) accepted by ftlc cc=0, rejected gcc/clang cc=1; issue-draft.md
+P0780R2	Pack-expansions in lambda init-captures (FTM)*	P0780R2	0	0	0	true	支持	case same out md5 1edd595409d62f419934545fcfb63989; __cpp_init_captures 201304 vs 201803 = known #701
+P0840R2	Attribute [[no_unique_address]]	P0840R2	0	0	0	true	支持	case same out md5 2ab62430fb51c8df7b25a493e5e0b975; sizeof(Holder)=4 < sizeof(Plain)=8 all 3
+P0848R3	Conditionally trivial special member functions (FTM)*	P0848R3	0	0	0	true	支持	case same out md5 08dc9797320a8b378aedb6cce844fd0e; neg_false_constraint rejected by all 3
+P0961R1	DR17: Relaxing the structured bindings customization point finding rules	P0961R1	0	0	0	true	支持	case same out md5 50a2fabfdd276f573ff97ace8b11c5f4; neg_member_get_only rejected by all 3
+P0962R1	DR11: Relaxing the range-for loop customization point finding rules	P0962R1	0	0	0	true	支持	case same out md5 84bc3da1b3e33a18e8d5e1bdd7a18d7a; neg_member_end_only rejected by all 3
+P0969R0	DR17: Allow structured bindings to accessible members	P0969R0	0	0	0	true	DIFF	case same out md5 a9d9ee60c2c5a19da2a6e592f531ebc9; neg_private_from_outside accepted by ftlc cc=0, rejected gcc/clang cc=1; issue-draft.md
+P0722R3	Destroying operator delete (FTM)*	P0722R3	0	0	0	true	支持	case same out md5 60100290370b969c4a5e39bca126df96; destroying delete hook called, __cpp_impl_destroying_delete=201806L all 3
+P0732R2	Class types in Non-type template parameters	P0732R2	0	0	0	true	支持	case same out md5 8007d17072c1504dbf95e9f15c73be0e; neg_no_equality accepted+runs rc=1 by all 3 (same behavior)
+P0806R2	Deprecate implicit capture of this via [=]	P0806R2	0	0	0	true	支持	case same out md5 49818037d98f66085bae9477453f760f; [=] / [=, this] / [=, *this] all 21
+P0892R2	explicit(bool) (FTM)*	P0892R2	0	0	0	true	DIFF	case same out md5 43aa8c507ebd7f90bf22085d008be9de; neg_nonconst explicit(n) with non-const n accepted by ftlc cc=0, rejected gcc/clang cc=1; issue-draft.md
+P0941R2	Integrating feature-test macros	P0941R2	0	0	0	false	DIFF	__cpp_constexpr=201304 vs 202002 output differs; known #701, no new issue (issue-draft.md)
+P1008R1	Prohibit aggregates with user-declared constructors	P1008R1	0	0	0	true	支持	case same out md5 def10667b261de7cd382daf33fc6a54f; neg_not_aggregate rejected by all 3
+P1064R0	constexpr virtual function (FTM)*	P1064R0	0	0	0	true	支持	case same out md5 b968b22632286f726149ee7c027a69de; constexpr virtual dispatch 2 1 and runtime 2
+P1120R0	Consistency improvements for comparisons	P1120R0	0	0	0	true	支持	case same out md5 cf18b4c34de244b4ef5db80b5e81b974; clang 23 rejects enum<=>int probe (clang P1120R0 partial) while gcc/ftlc accept = not ftlc DIFF
+P0482R6	char8_t (FTM)*	P0482R6	0	0	0	true	支持	case same out md5 875f5a8e821f75cc587bae4a78852ed9; neg_u8_to_char_ptr rejected by all 3; __cpp_char8_t=202207L all 3
+P0595R2	std::is_constant_evaluated() (FTM)*	P0595R2	0	0	0	true	支持	case same out md5 caafc289d6753ef872ad3141d117d268; neg_runtime_as_constexpr rejected by all 3

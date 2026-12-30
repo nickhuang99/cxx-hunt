@@ -1,0 +1,8 @@
+GitHub issue dedup (repo:rysana-os/ftlc, anonymous search API) — 2026-12-30
+query "structured binding private": total=0
+query "structured binding access": total=0
+query "structured binding" in:title: total=1 -> #327 closed (P1061 structured binding packs, unrelated)
+query "decomposition private": (rate-limited at query time)
+query "structured binding accessibility": rate-limited at query time
+own issues (#1211-#1263): none
+conclusion: no duplicate found; candidate new issue -> issue-draft.md

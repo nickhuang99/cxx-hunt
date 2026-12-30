@@ -1,0 +1,11 @@
+# p1008r1-no-aggregate-user-ctor
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=def10667b261de7cd382daf33fc6a54f out=1 0 0 0 1 2|
+   clang run_rc=0 md5=def10667b261de7cd382daf33fc6a54f out=1 0 0 0 1 2|
+   ftlc run_rc=0 md5=def10667b261de7cd382daf33fc6a54f out=1 0 0 0 1 2|
+-- neg_not_aggregate : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=p1008r1-no-aggregate-user-ctor/neg_not_aggregate.cpp:8:16: error: no matching function for call to 'Ct
+   clang run=not_run cc=1 err_first=p1008r1-no-aggregate-user-ctor/neg_not_aggregate.cpp:8:10: error: no matching constructor for initiali
+   ftlc run=not_run cc=1 err_first=p1008r1-no-aggregate-user-ctor/neg_not_aggregate.cpp:8:10: error: no matching constructor for initiali

@@ -1,0 +1,7 @@
+GitHub issue dedup (repo:rysana-os/ftlc, anonymous search API) — 2026-12-30
+query "typename dependent scope": total=1 -> #1111 open "C++: instantiating a template reinterprets T::type * p as a declaration without typename" (opposite direction, not this repro)
+query "typename without": total=11 -> none matches (titles: #1111, #447, #88, #997, #1040, #91, #92, #349, #77, #412)
+query "missing typename": total=0
+query "typename used without typename dependent": total=0
+own issues (#1211-#1263): none
+conclusion: no duplicate; candidate new issue -> issue-draft.md

@@ -1,0 +1,7 @@
+# p0806r2-deprecate-implicit-this-capture
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++20 -O0 three-way (see cmd.txt)
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=49818037d98f66085bae9477453f760f out=21 21 21|
+   clang run_rc=0 md5=49818037d98f66085bae9477453f760f out=21 21 21|
+   ftlc run_rc=0 md5=49818037d98f66085bae9477453f760f out=21 21 21|
