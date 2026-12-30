@@ -1,0 +1,16 @@
+# 05-strong_ordering — std::strong_ordering (P0768R1) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=f793e9944f941853a6c61324464e695b out=eq=1 ord=111|vs0=111|conv=11|named=111111|
+   clang run_rc=0 md5=f793e9944f941853a6c61324464e695b out=eq=1 ord=111|vs0=111|conv=11|named=111111|
+   ftlc run_rc=0 md5=f793e9944f941853a6c61324464e695b out=eq=1 ord=111|vs0=111|conv=11|named=111111|
+-- neg_weak_to_strong : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/05-strong_ordering/neg_weak_to_strong.cpp:3:59: error: conversion from 'const std::weak_ordering' to no
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/05-strong_ordering/neg_weak_to_strong.cpp:3:35: error: no viable conversion from 'const weak_ordering' 
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- repro_min : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/05-strong_ordering/repro_min.cpp:5:11: error: cannot convert 'std::strong_ordering' to 'int' in initial
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/05-strong_ordering/repro_min.cpp:5:7: error: no viable conversion from 'std::strong_ordering' to 'int'
+   ftlc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=

@@ -1,0 +1,12 @@
+# 15-compare_weak_order_fallback — std::compare_weak_order_fallback (P0768R1) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=95b79302affe56feac69030cf727d4c3 out=int=111|old=111|dbl=1|
+   clang run_rc=0 md5=95b79302affe56feac69030cf727d4c3 out=int=111|old=111|dbl=1|
+   ftlc run_rc=0 md5=95b79302affe56feac69030cf727d4c3 out=int=111|old=111|dbl=1|
+-- neg_no_eq : gcc_cc=1 clang_cc=1 ftlc_cc=1
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/15-compare_weak_order_fallback/neg_no_eq.cpp:4:55: error: no match for call to '(const std::__compare::
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/15-compare_weak_order_fallback/neg_no_eq.cpp:4:23: error: no matching function for call to object of ty
+   ftlc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/15-compare_weak_order_fallback/neg_no_eq.cpp:4:23: error: no matching function for call to 'compare_wea

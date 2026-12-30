@@ -1,0 +1,7 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / compare_three_way
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+sort+compare_three_way -> 0
+2. q=repo:rysana-os/ftlc+compare_three_way      -> 0
+3. q=repo:rysana-os/ftlc+strong_ordering        -> 5 (#1295 partial->weak conversion, #1117, #46, #335, #874)
+4. q=repo:rysana-os/ftlc+ordering+to+bool       -> 4 (#72, #1146, #849, #1095) none relevant
+Conclusion: no duplicate; same root cause as 05-strong_ordering's issue-draft (ordering -> bool implicit conversion). Cross-reference, single issue.

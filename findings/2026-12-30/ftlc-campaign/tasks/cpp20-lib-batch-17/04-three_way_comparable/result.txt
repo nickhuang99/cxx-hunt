@@ -1,0 +1,12 @@
+# 04-three_way_comparable — std::three_way_comparable / three_way_comparable_with (P0768R1) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=a0963c0a3ac90e37fed9b753ff4e8921 out=good=1 weak=1 eqonly=0 nosp=0 mixed_int=1 good_only=0|cmp=1 1 1|mixed=111|
+   clang run_rc=0 md5=a0963c0a3ac90e37fed9b753ff4e8921 out=good=1 weak=1 eqonly=0 nosp=0 mixed_int=1 good_only=0|cmp=1 1 1|mixed=111|
+   ftlc run_rc=0 md5=a0963c0a3ac90e37fed9b753ff4e8921 out=good=1 weak=1 eqonly=0 nosp=0 mixed_int=1 good_only=0|cmp=1 1 1|mixed=111|
+-- neg_less_only : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=897316929176464ebc9ad085f31e7284 out=0|
+   clang run_rc=0 md5=897316929176464ebc9ad085f31e7284 out=0|
+   ftlc run_rc=0 md5=897316929176464ebc9ad085f31e7284 out=0|

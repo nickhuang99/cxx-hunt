@@ -1,0 +1,8 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / compare_three_way_result
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+compare_three_way_result   -> 0
+2. q=repo:rysana-os/ftlc+std%3A%3Acompare_three_way_result_t -> 0
+3. q=repo:rysana-os/ftlc+alias+template+no+type     -> 23 hits; relevant: #1306 (C++14: std::tuple_element_t yields a type for non-tuple-like types, open — same alias-SFINAE family), #1334, #1220, #1176 - none on compare_three_way_result.
+4. q=repo:rysana-os/ftlc+void_t+alias               -> 1 (#653 detection, unrelated)
+5. q=repo:rysana-os/ftlc+no+type+named+type         -> 51; top hits #1306, #1334, #1300s — only #1306 same family.
+Conclusion: no duplicate for compare_three_way_result_t; same root cause as open #1306 (alias template yields a type when the primary template has no ::type) -> new issue or comment on #1306.

@@ -1,0 +1,6 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / intcmp
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+cmp_equal+double        -> 0 in this run (rate-limit); issue #1121 fetched directly: "C++23: Integer comparison accepts floating-point types despite C++23 mandate" (cmp_equal(1.0,1.0)).
+2. q=repo:rysana-os/ftlc+intcmp+non-integer      -> 0
+3. Prior batch cpp20-lib-batch-04 feature 19-p0586r2-safe-integral-comparisons already reported the bool case as a follow-up comment candidate for #1121 (its issue-draft.md says "NOT a new issue ... comment on #1121").
+Conclusion: known #1121, no new issue; this run's neg case is the same root cause (double argument).

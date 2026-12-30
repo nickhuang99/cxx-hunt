@@ -1,0 +1,13 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / ordering<->int/bool conversions
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+Queries and results (total_count ; relevant hits):
+1. q=repo:rysana-os/ftlc+strong_ordering            -> 5 hits: #1295 (partial->weak implicit conversion, open), #1117, #46, #335, #874. Only #1295 is the categories conversion family (weaker->stronger); none covers int/bool conversions.
+2. q=repo:rysana-os/ftlc+partial_ordering           -> 5 hits: same set (#1295 ...).
+3. q=repo:rysana-os/ftlc+ordering+to+bool           -> 4 hits: #72, #1146, #849 (tuple <=> unordered), #1095. None.
+4. q=repo:rysana-os/ftlc+ordering+implicit+conversion -> 0 (rate-limited spot check, retried later -> still only #1295 via strong_ordering query)
+5. q=repo:rysana-os/ftlc+is_eq                      -> 0
+6. q=repo:rysana-os/ftlc+%22is_eq%22                -> 0
+7. q=repo:rysana-os/ftlc+compare_three_way_result   -> 0
+8. q=repo:rysana-os/ftlc+sort+compare_three_way     -> 0
+Note: api.github.com anonymous search is limited (10 req/min); some queries returned "rate limit exceeded" and were re-run after sleep.
+Conclusion: #1295 covers partial_ordering -> weak_ordering (weaker-to-stronger) acceptance. The int<->ordering and ordering->bool implicit conversions are NOT covered by any open issue -> new issue.

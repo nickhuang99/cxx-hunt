@@ -1,0 +1,5 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / is_neq/is_gt/is_gteq
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+is_eq       -> 0 (same family; is_gt/is_neq no separate hits)
+2. q=repo:rysana-os/ftlc+is_lt+int   -> 0
+Conclusion: no duplicate; same root cause as 05 and 17 (int -> partial_ordering conversion).

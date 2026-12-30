@@ -1,0 +1,12 @@
+# 03-source_location — std::source_location (P1208R6) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=db429b919c28761d835405d3fa84ffa8 out=line=17 col>0=1|file_nonempty=1 file_has_dotcpp=1|a|line=22|col>0=1|func_nonempty=1|fn_suffix=int main()|b|line=23|col>0=1|func_nonempty=1|fn_suffix=int main()|consteval_line=1|template_line=1 func_no
+   clang run_rc=0 md5=db429b919c28761d835405d3fa84ffa8 out=line=17 col>0=1|file_nonempty=1 file_has_dotcpp=1|a|line=22|col>0=1|func_nonempty=1|fn_suffix=int main()|b|line=23|col>0=1|func_nonempty=1|fn_suffix=int main()|consteval_line=1|template_line=1 func_no
+   ftlc run_rc=0 md5=db429b919c28761d835405d3fa84ffa8 out=line=17 col>0=1|file_nonempty=1 file_has_dotcpp=1|a|line=22|col>0=1|func_nonempty=1|fn_suffix=int main()|b|line=23|col>0=1|func_nonempty=1|fn_suffix=int main()|consteval_line=1|template_line=1 func_no
+-- neg_default_arg_non_return : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+   clang run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|
+   ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|

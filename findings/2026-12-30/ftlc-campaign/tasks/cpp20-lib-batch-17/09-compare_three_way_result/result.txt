@@ -1,0 +1,16 @@
+# 09-compare_three_way_result — std::compare_three_way_result / compare_three_way_result_t (P0768R1) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=007ceec46f28cf79f373ba197e503836 out=int=1 str=1 W=1 P=1 no=1|
+   clang run_rc=0 md5=007ceec46f28cf79f373ba197e503836 out=int=1 str=1 W=1 P=1 no=1|
+   ftlc run_rc=0 md5=007ceec46f28cf79f373ba197e503836 out=int=1 str=1 W=1 P=1 no=1|
+-- neg_no_spaceship : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/compare:548:11: error: no type named 'type' in 'struct std::__detail::__cmp3way_res_impl<main()::NoSuchStruct, main()::NoSuchStruct>'
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/compare:548:5: error: no type named 'type' in 'std::__detail::__cmp3way_res_impl<NoSuchStruct, NoSuchStruct>'
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- repro_min : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/compare:548:11: error: no type named 'type' in 'struct std::__detail::__cmp3way_res_impl<NoSuch, NoSuch>'
+   clang run=not_run cc=1 err_first=/mnt/sda1/gccdev/install/include/c++/16.2.0/compare:548:5: error: no type named 'type' in 'std::__detail::__cmp3way_res_impl<NoSuch, NoSuch>'
+   ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out=1|

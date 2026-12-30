@@ -1,0 +1,16 @@
+# 06-weak_ordering — std::weak_ordering (P0768R1) — -std=c++20
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -latomic)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=4018b8d6b9f7c10cb1efe9d5fe5cc433 out=eq=1 ord=111|conv=1|ci=111|named=1101|
+   clang run_rc=0 md5=4018b8d6b9f7c10cb1efe9d5fe5cc433 out=eq=1 ord=111|conv=1|ci=111|named=1101|
+   ftlc run_rc=0 md5=4018b8d6b9f7c10cb1efe9d5fe5cc433 out=eq=1 ord=111|conv=1|ci=111|named=1101|
+-- neg_partial_to_weak : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/06-weak_ordering/neg_partial_to_weak.cpp:3:60: error: conversion from 'const std::partial_ordering' to 
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/06-weak_ordering/neg_partial_to_weak.cpp:3:33: error: no viable conversion from 'const partial_ordering
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- repro_min : gcc_cc=1 clang_cc=1 ftlc_cc=0
+   gcc run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/06-weak_ordering/repro_min.cpp:4:49: error: conversion from 'const std::partial_ordering' to non-scalar
+   clang run=not_run cc=1 err_first=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/06-weak_ordering/repro_min.cpp:4:22: error: no viable conversion from 'const partial_ordering' to 'std:
+   ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=

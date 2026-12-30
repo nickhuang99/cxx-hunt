@@ -1,0 +1,5 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / partial_ordering
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+partial_ordering -> 5 hits: #1295 (OPEN, partial->weak accepted), #46, #335, #1117, #849. None mentions partial->strong or partial_ordering::unordered -> strong_ordering.
+2. q=repo:rysana-os/ftlc+strong_ordering -> same 5.
+Conclusion: partial->strong is the same family as #1295 but not the same pair; reported together in 05 issue-draft as new (or add to #1295).

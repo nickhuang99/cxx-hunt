@@ -1,0 +1,6 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / weak_ordering
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+partial_ordering  -> 5 hits: #1295 (C++20 partial_ordering -> weak_ordering implicit conversion, OPEN — exactly the neg_partial_to_weak.cpp case), #46, #335, #1117, #849.
+2. q=repo:rysana-os/ftlc+ordering+to+bool  -> 4 unrelated.
+3. q=repo:rysana-os/ftlc+strong_ordering   -> same 5.
+Conclusion: neg_partial_to_weak = known #1295 (no new issue). int<->ordering / ordering->bool = new, covered by 05 issue-draft.

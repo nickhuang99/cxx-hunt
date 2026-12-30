@@ -1,0 +1,18 @@
+# 07-partial_ordering — three-way compile/run, -std=c++20 -O0
+# ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers + -latomic)
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp; export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+W=/home/nick/workspace/01a2c5e9-e9d7-78ce-b4cb-aa7e06062f27/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-17/07-partial_ordering
+C16=/mnt/sda1/gccdev/install/include/c++/16.2.0
+FT=/mnt/sda2/clangdev/ftlc/bin/ftlc; G=/mnt/sda1/gccdev/install/bin/g++; CL=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+# --- case.cpp
+FTLC_NOCACHE=1 $FT -std=c++20 -O0 $W/case.cpp -o $S/ftlc-case.out; echo ftlc_cc=$?
+$G -std=c++20 -O0 $W/case.cpp -o $S/gcc-case.out -pthread; echo gcc_cc=$?
+$CL -std=c++20 -O0 -nostdinc++ -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu -isystem $C16/backward $W/case.cpp -o $S/clang-case.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -latomic; echo clang_cc=$?
+$S/ftlc-case.out; echo ftlc_run=$?; $S/gcc-case.out; echo gcc_run=$?; $S/clang-case.out; echo clang_run=$?
+# --- neg_unordered_in_strong.cpp
+FTLC_NOCACHE=1 $FT -std=c++20 -O0 $W/neg_unordered_in_strong.cpp -o $S/ftlc-neg_unordered_in_strong.out; echo ftlc_cc=$?
+$G -std=c++20 -O0 $W/neg_unordered_in_strong.cpp -o $S/gcc-neg_unordered_in_strong.out -pthread; echo gcc_cc=$?
+$CL -std=c++20 -O0 -nostdinc++ -isystem $C16 -isystem $C16/x86_64-pc-linux-gnu -isystem $C16/backward $W/neg_unordered_in_strong.cpp -o $S/clang-neg_unordered_in_strong.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -latomic; echo clang_cc=$?
+$S/ftlc-neg_unordered_in_strong.out; echo ftlc_run=$?; $S/gcc-neg_unordered_in_strong.out; echo gcc_run=$?; $S/clang-neg_unordered_in_strong.out; echo clang_run=$?
+# FTM: FTLC_NOCACHE=1 $FT -std=c++20 -dM -E -x c++ /dev/null | grep __cpp_lib_
+# batch runner: bash /tmp/ftlc-worker-XXXXXX/gen.sh $S <feature-dir> regenerates result.txt

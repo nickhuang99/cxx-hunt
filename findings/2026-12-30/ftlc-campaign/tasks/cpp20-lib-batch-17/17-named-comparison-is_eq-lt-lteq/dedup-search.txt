@@ -1,0 +1,7 @@
+GitHub issue dedup search — cpp20-lib-batch-17 / is_eq/is_lt/is_lteq
+Date: 2026-12-30 ; repo rysana-os/ftlc ; via api.github.com/search/issues (anonymous)
+1. q=repo:rysana-os/ftlc+is_eq        -> 0
+2. q=repo:rysana-os/ftlc+%22is_eq%22  -> 0
+3. q=repo:rysana-os/ftlc+is_eq+int+conversion -> 0
+4. q=repo:rysana-os/ftlc+is_eq+partial_ordering -> 0
+Conclusion: no duplicate; same root cause as 05-strong_ordering/issue-draft (int -> partial_ordering conversion).
