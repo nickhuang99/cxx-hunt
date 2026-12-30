@@ -1,0 +1,19 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='144 64 576 256 0\n' md5=6deeff248e4a
+clang cc=0 run=0 stdout='144 64 576 256 0\n' md5=6deeff248e4a
+ftlc  cc=0 run=0 stdout='144 64 576 256 0\n' md5=6deeff248e4a
+
+## neg_nonconstexpr.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n2235-constexpr/neg_nonconstexpr.cpp:3:21: error: the value of 'g' is not usable in a constant expression
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n2235-constexpr/neg_nonconstexpr.cpp:3:15: error: constexpr variable 'bad' must be initialized by a constant expression
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n2235-constexpr/neg_nonconstexpr.cpp:3:15: error: constexpr variable 'bad' must be initialized by a constant expression
+
+## neg_nonconstexpr_fn.cpp
+gcc   cc=0 run=3 stdout='' md5=-
+      warnings[0]: n2235-constexpr/neg_nonconstexpr_fn.cpp:4:29: warning: the value of 'g' is not usable in a constant expression [-Winvalid-constexpr]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n2235-constexpr/neg_nonconstexpr_fn.cpp:4:15: error: constexpr function never produces a constant expression [-Winvalid-constexpr]
+ftlc  cc=0 run=3 stdout='' md5=-

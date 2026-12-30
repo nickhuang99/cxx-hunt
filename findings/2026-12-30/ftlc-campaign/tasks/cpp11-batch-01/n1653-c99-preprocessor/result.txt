@@ -1,0 +1,5 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='42 va 2.5\nstr=a, b, c len=7\ncat=7 n=9\ncnt=a, b, c, d\n' md5=a8352a08ee81
+clang cc=0 run=0 stdout='42 va 2.5\nstr=a, b, c len=7\ncat=7 n=9\ncnt=a, b, c, d\n' md5=a8352a08ee81
+      warnings[0]: n1653-c99-preprocessor/case.cpp:17:39: warning: format specifies type 'int' but the argument has type '__size_t' (aka 'unsigned long') [-Wformat]
+ftlc  cc=0 run=0 stdout='42 va 2.5\nstr=a, b, c len=7\ncat=7 n=9\ncnt=a, b, c, d\n' md5=a8352a08ee81

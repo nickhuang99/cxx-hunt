@@ -1,0 +1,10 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1 x 2 | 7 y 3 | 4 zz 9 | 11\n' md5=a00439502736
+clang cc=0 run=0 stdout='1 x 2 | 7 y 3 | 4 zz 9 | 11\n' md5=a00439502736
+ftlc  cc=0 run=0 stdout='1 x 2 | 7 y 3 | 4 zz 9 | 11\n' md5=a00439502736
+
+## neg_cycle.cpp
+gcc   cc=0 run=-11 stdout='' md5=-
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n1986-delegating-constructors/neg_cycle.cpp:2:35: error: constructor for 'C' creates a delegation cycle [-Wdelegating-ctor-cycles]
+ftlc  cc=0 run=-11 stdout='' md5=-

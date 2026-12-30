@@ -1,0 +1,10 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='3 4.5 1 16\n' md5=a726731988df
+clang cc=0 run=0 stdout='3 4.5 1 16\n' md5=a726731988df
+ftlc  cc=0 run=0 stdout='3 4.5 1 16\n' md5=a726731988df
+
+## min.cpp
+gcc   cc=0 run=0 stdout='1 1\n' md5=4439a7a296ee
+clang cc=0 run=0 stdout='1 1\n' md5=4439a7a296ee
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: n2255-type-traits/min.cpp:6:41: error: use of undeclared identifier 'is_literal_type'
