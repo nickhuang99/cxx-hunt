@@ -1,0 +1,18 @@
+# stacktrace_entry -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 md5=a7cd95d81d6c3f4b6d574dfe11267a27 out='nonempty=1 has_line=0 name_len=0 file_len=4|'
+run clang: rc=0 md5=a7cd95d81d6c3f4b6d574dfe11267a27 out='nonempty=1 has_line=0 name_len=0 file_len=4|'
+run ftlc:  rc=0 md5=84b40460f8374ccbde4c353cc301f5fc out='empty|'
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 out='nonempty=1 has_line=0 name_len=0 file_len=4|'
+run clang: rc=0 out='nonempty=1 has_line=0 name_len=0 file_len=4|'
+run ftlc:  rc=0 out='empty|'
+repro_gcc_err_first: 
+repro_clang_err_first: 
+repro_ftlc_err_first: 

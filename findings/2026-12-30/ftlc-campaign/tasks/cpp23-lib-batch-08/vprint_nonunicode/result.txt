@@ -1,0 +1,19 @@
+# vprint_nonunicode -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc:   rc=0 md5=73e8083f39c8c1afc06bffbdf512e0e0 out='n 7 2.5|nb 7|nb2 s|'
+run clang: rc=0 md5=73e8083f39c8c1afc06bffbdf512e0e0 out='n 7 2.5|nb 7|nb2 s|'
+run ftlc:  rc=-1 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+compile_err_first(ftlc): case.cpp:10:3: error: use of undeclared identifier 'vprint_nonunicode_buffered'  10 │   std::vprint_nonunicode_buffered(stdout, "nb {}\n", a2); 
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc:   rc=0 out='7|'
+run clang: rc=0 out='7|'
+run ftlc:  rc=-1 out=''
+repro_gcc_err_first: 
+repro_clang_err_first: 
+repro_ftlc_err_first: repro.cpp:6:3: error: use of undeclared identifier 'vprint_nonunicode_buffered'   6 │   std::vprint_nonunicode_buffered(stdout, "{}\n", a); 

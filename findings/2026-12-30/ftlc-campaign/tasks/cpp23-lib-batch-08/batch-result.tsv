@@ -1,0 +1,20 @@
+to_underlying	to_underlying	P1682R3	0	0	0	true	支持	case same out md5 4f948c40d3a831f09f4306d022ff0a34; __cpp_lib_to_underlying 202102L all 3
+forward_like	forward_like	P2445R1	0	0	0	true	支持	case same out md5 d827d11f597418bf6cdafc6f3e43f3f3; __cpp_lib_forward_like 202207L all 3
+expected	expected	P0323R12P2549R1	0	0	0	true	支持	case same out md5 d569f59f2d729058a9ebf3f812bd3cbd; __cpp_lib_expected 202202L(ftlc) vs 202211L -> known #701
+basic_spanbuf	basic_spanbuf	P0448R4	0	0	0	true	支持	case same out md5 8a2189ba321ec787b2ccabda6e81590c; __cpp_lib_spanstream 202106L all 3
+basic_ispanstream	basic_ispanstream	P0448R4	0	0	0	true	支持	case same out md5 3d99fc954e2ae75998cbe00dec4e8621
+basic_ospanstream	basic_ospanstream	P0448R4	0	0	0	true	支持	case same out md5 8a3060f319fdb52e32a4e6bc79c430eb
+basic_spanstream	basic_spanstream	P0448R4	0	0	0	true	支持	case same out md5 0fcafe72343ec9c9fa0ca172fcc1a56a
+print	print	P2093R14	0	0	0	true	支持	case same out md5 c5426bd5bc7ed6d23d11b7a811745c0c; __cpp_lib_print 202207L(ftlc) vs 202406L -> known #701
+println	println	P2093R14	0	0	0	true	支持	case same out md5 ae153a47b3bdda23fe54a5cb2e367e87
+vprint_unicode	vprint_unicode	P2093R14	0	0	1	false	DIFF	DIFF: ftlc cc=1 undeclared vprint_unicode_buffered (gcc=clang cc=0 md5 32eea3ef9dd7d5d919ee68802bd3ae87); repro_min + issue-draft.md; dedup 0 hits
+vprint_nonunicode	vprint_nonunicode	P2093R14	0	0	1	false	DIFF	DIFF: ftlc cc=1 undeclared vprint_nonunicode_buffered (gcc=clang cc=0 md5 73e8083f39c8c1afc06bffbdf512e0e0); repro_min + issue-draft.md; dedup 0 hits
+print_ostream	print_ostream	P2093R14	0	0	0	true	支持	case same out md5 90edffc389f16d5352218171acfa812e
+println_ostream	println_ostream	P2093R14	0	0	0	true	支持	case same out md5 d464e8fac70f441c4a9c1acb3f90abc1
+stacktrace_entry	stacktrace_entry	P0881R7P2301R1	0	0	0	false	DIFF	DIFF: gcc=clang out md5 a7cd95d81d6c3f4b6d574dfe11267a27 nonempty=1; ftlc out empty (current() size 0); known #1239 no new issue
+basic_stacktrace	basic_stacktrace	P0881R7P2301R1	0	0	0	false	DIFF	DIFF: gcc=clang size>=1=1 md5 00029641e53275a222daea6d9b551bb4; ftlc size>=1=0 begin==end md5 c767c055be8d30175ca2c115fd981816; known #1239 no new issue
+move_only_function	move_only_function	P0288R9	0	0	0	true	支持	case same out md5 34f144966611b8fcbb2355b203388e3d; __cpp_lib_move_only_function 202110L all 3
+bind_front	bind_front	P0356R5/P2387R3	0	0	0	true	支持	case same out md5 6a021bf907478f33d672e907c4e2ed9b; __cpp_lib_bind_front 201907L all 3
+invoke_r	invoke_r	P2136R3	0	0	0	true	支持	case same out md5 9481c7f5c3353236dd36e3e29d8e477b; __cpp_lib_invoke_r 202106L all 3
+range_formatter	range_formatter	P2286R8	0	0	0	false	DIFF	DIFF: ftlc accepts std::range_formatter<NotFmt> and <const int> cc=0 run=0; gcc=clang cc=1 (requires same_as<remove_cvref_t<T>,T> && formattable<T,charT>); positive case 3-way md5 9febefc68f783921a2516bdc084ff47d; repro_min + issue-draft.md; __cpp_lib_format 201907L vs 202304L + format_ranges undef -> #701
+noreplace	noreplace	P2467R1	0	0	0	true	支持	case same out md5 dba9d53a6b26d5a2b93492ffd15863b8; __cpp_lib_ios_noreplace 202207L all 3

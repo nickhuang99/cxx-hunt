@@ -1,0 +1,18 @@
+# basic_stacktrace -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 md5=00029641e53275a222daea6d9b551bb4 out='size>=1=1 nonzero=1 begin_eq_end=0|fmt_len>0=1|'
+run clang: rc=0 md5=00029641e53275a222daea6d9b551bb4 out='size>=1=1 nonzero=1 begin_eq_end=0|fmt_len>0=1|'
+run ftlc:  rc=0 md5=c767c055be8d30175ca2c115fd981816 out='size>=1=0 nonzero=0 begin_eq_end=1|fmt_len>0=1|'
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 out='size>=1=1 nonzero=1 begin_eq_end=0|fmt_len>0=1|'
+run clang: rc=0 out='size>=1=1 nonzero=1 begin_eq_end=0|fmt_len>0=1|'
+run ftlc:  rc=0 out='size>=1=0 nonzero=0 begin_eq_end=1|fmt_len>0=1|'
+repro_gcc_err_first: 
+repro_clang_err_first: 
+repro_ftlc_err_first: 

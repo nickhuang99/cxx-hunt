@@ -1,0 +1,18 @@
+# range_formatter -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 md5=9febefc68f783921a2516bdc084ff47d out='A=[1, 2, 3]|B=[1, 2, 3]|C=1, 2, 3|D=[01, 02, 03]|H=[9, 10]|I=9, 10|J=_1__, _2__, _3__|K=["a", "b"]|N="xy"|Q=1|'
+run clang: rc=0 md5=9febefc68f783921a2516bdc084ff47d out='A=[1, 2, 3]|B=[1, 2, 3]|C=1, 2, 3|D=[01, 02, 03]|H=[9, 10]|I=9, 10|J=_1__, _2__, _3__|K=["a", "b"]|N="xy"|Q=1|'
+run ftlc:  rc=0 md5=9febefc68f783921a2516bdc084ff47d out='A=[1, 2, 3]|B=[1, 2, 3]|C=1, 2, 3|D=[01, 02, 03]|H=[9, 10]|I=9, 10|J=_1__, _2__, _3__|K=["a", "b"]|N="xy"|Q=1|'
+
+-- repro_min.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc:   rc=-1 out=''
+run clang: rc=-1 out=''
+run ftlc:  rc=0 out='begin|accepted|'
+repro_gcc_err_first: repro.cpp: In function 'int main()': repro.cpp:6:30: error: template constraint failure for 'template<class _Tp, class _CharT>  requires (__char<_CharT>) && ((same_as<typename std::remove_cvref<_Tp>::type, _Tp>) && (formattable<_Tp, _CharT>)) class s
+repro_clang_err_first: repro.cpp:6:8: error: constraints not satisfied for class template 'range_formatter' [with _Tp = NotFmt, _CharT = char]     6 |   std::range_formatter<NotFmt> rf;          // ill-formed: NotFmt not formattable 
+repro_ftlc_err_first: 

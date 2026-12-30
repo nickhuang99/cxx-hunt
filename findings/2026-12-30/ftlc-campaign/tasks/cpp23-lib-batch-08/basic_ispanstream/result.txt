@@ -1,0 +1,9 @@
+# basic_ispanstream -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 md5=3d99fc954e2ae75998cbe00dec4e8621 out='42 3.5 word 1|ab 3|'
+run clang: rc=0 md5=3d99fc954e2ae75998cbe00dec4e8621 out='42 3.5 word 1|ab 3|'
+run ftlc:  rc=0 md5=3d99fc954e2ae75998cbe00dec4e8621 out='42 3.5 word 1|ab 3|'

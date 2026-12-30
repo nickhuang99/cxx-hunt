@@ -1,0 +1,12 @@
+# to_underlying -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 ... -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lstdc++exp)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc:   rc=0 md5=4f948c40d3a831f09f4306d022ff0a34 out='-3 7 1099511627776 -3|'
+run clang: rc=0 md5=4f948c40d3a831f09f4306d022ff0a34 out='-3 7 1099511627776 -3|'
+run ftlc:  rc=0 md5=4f948c40d3a831f09f4306d022ff0a34 out='-3 7 1099511627776 -3|'
+compile_err_first(gcc): case.cpp: In function 'int main()': case.cpp:11:23: warning: ignoring return value of 'constexpr std::underlying_type_t<_Tp> std::to_underlying(_Tp) [with _Tp = E; underlying_type_t<_Tp> = signed char]', declared with attribute 'nodiscard' [-Wunused-result] 
+compile_err_first(clang): case.cpp:11:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]    11 |     std::to_underlying(E::a); // constexpr-usable 
+compile_err_first(ftlc): case.cpp:11:5: warning: ignoring return value of 'std::to_underlying(E::a)', declared with attribute 'nodiscard' [-Wunused-result]  11 │     std::to_underlying(E::a); // constexpr-usable 
