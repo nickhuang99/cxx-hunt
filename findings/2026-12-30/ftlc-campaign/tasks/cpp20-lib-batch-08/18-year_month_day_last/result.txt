@@ -1,0 +1,8 @@
+# 18-year_month_day_last — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=cb0f8a87a4cd03697849a037103c539c out=l-400-1 d=31 ok=1 sd=-865595|l-400-2 d=29 ok=1 sd=-865566|l-400-3 d=31 ok=1 sd=-865535|l-400-4 d=30 ok=1 sd=-865505|l-400-5 d=31 ok=1 sd=-865474|l-400-6 d=30 ok=1 sd=-865444|l-400-7 d=31 ok=1 sd=-8654
+   clang run_rc=0 md5=cb0f8a87a4cd03697849a037103c539c out=l-400-1 d=31 ok=1 sd=-865595|l-400-2 d=29 ok=1 sd=-865566|l-400-3 d=31 ok=1 sd=-865535|l-400-4 d=30 ok=1 sd=-865505|l-400-5 d=31 ok=1 sd=-865474|l-400-6 d=30 ok=1 sd=-865444|l-400-7 d=31 ok=1 sd=-8654
+   ftlc run_rc=0 md5=cb0f8a87a4cd03697849a037103c539c out=l-400-1 d=31 ok=1 sd=-865595|l-400-2 d=29 ok=1 sd=-865566|l-400-3 d=31 ok=1 sd=-865535|l-400-4 d=30 ok=1 sd=-865505|l-400-5 d=31 ok=1 sd=-865474|l-400-6 d=30 ok=1 sd=-865444|l-400-7 d=31 ok=1 sd=-8654

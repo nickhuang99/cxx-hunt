@@ -1,0 +1,8 @@
+# 01-clock_time_conversion — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=5fa2c303be1e8dcbb6c59f51943a20b3 out=u=1577836827 b=1577836800|id=1577836827|sys_tai=0 sys_utc=1 utc_sys=1 utc_tai=1|empty=1 1|
+   clang run_rc=0 md5=5fa2c303be1e8dcbb6c59f51943a20b3 out=u=1577836827 b=1577836800|id=1577836827|sys_tai=0 sys_utc=1 utc_sys=1 utc_tai=1|empty=1 1|
+   ftlc run_rc=0 md5=5fa2c303be1e8dcbb6c59f51943a20b3 out=u=1577836827 b=1577836800|id=1577836827|sys_tai=0 sys_utc=1 utc_sys=1 utc_tai=1|empty=1 1|

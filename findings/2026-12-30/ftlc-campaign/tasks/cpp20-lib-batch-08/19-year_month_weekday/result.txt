@@ -1,0 +1,8 @@
+# 19-year_month_weekday — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=506158a7e37b5db62a1dd51ab913b01a out=2023-1 w0 i1 ok=1 sd=19358|2023-1 w0 i2 ok=1 sd=19365|2023-1 w0 i3 ok=1 sd=19372|2023-1 w0 i4 ok=1 sd=19379|2023-1 w0 i5 ok=1 sd=19386|2023-1 w1 i1 ok=1 sd=19359|2023-1 w1 i2 ok=1 sd=19366|2023-1 w1 i
+   clang run_rc=0 md5=506158a7e37b5db62a1dd51ab913b01a out=2023-1 w0 i1 ok=1 sd=19358|2023-1 w0 i2 ok=1 sd=19365|2023-1 w0 i3 ok=1 sd=19372|2023-1 w0 i4 ok=1 sd=19379|2023-1 w0 i5 ok=1 sd=19386|2023-1 w1 i1 ok=1 sd=19359|2023-1 w1 i2 ok=1 sd=19366|2023-1 w1 i
+   ftlc run_rc=0 md5=506158a7e37b5db62a1dd51ab913b01a out=2023-1 w0 i1 ok=1 sd=19358|2023-1 w0 i2 ok=1 sd=19365|2023-1 w0 i3 ok=1 sd=19372|2023-1 w0 i4 ok=1 sd=19379|2023-1 w0 i5 ok=1 sd=19386|2023-1 w1 i1 ok=1 sd=19359|2023-1 w1 i2 ok=1 sd=19366|2023-1 w1 i

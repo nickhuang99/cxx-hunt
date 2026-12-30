@@ -1,0 +1,8 @@
+# 11-hh_mm_ss — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=d6975afd793962352f3f9146b0d9bd3e out=w=0 0 0 3 6 9 1 6 2 4|prec=1 0 0|a=1 1 1 0|b neg=1 1 8 3 7|c=0 15 30|d neg=1 2 45 0 0|e neg=1 1 1 1 0.5 to=-3661.5|zero=0 0|explicit=90|
+   clang run_rc=0 md5=d6975afd793962352f3f9146b0d9bd3e out=w=0 0 0 3 6 9 1 6 2 4|prec=1 0 0|a=1 1 1 0|b neg=1 1 8 3 7|c=0 15 30|d neg=1 2 45 0 0|e neg=1 1 1 1 0.5 to=-3661.5|zero=0 0|explicit=90|
+   ftlc run_rc=0 md5=d6975afd793962352f3f9146b0d9bd3e out=w=0 0 0 3 6 9 1 6 2 4|prec=1 0 0|a=1 1 1 0|b neg=1 1 8 3 7|c=0 15 30|d neg=1 2 45 0 0|e neg=1 1 1 1 0.5 to=-3661.5|zero=0 0|explicit=90|

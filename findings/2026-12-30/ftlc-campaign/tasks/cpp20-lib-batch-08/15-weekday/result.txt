@@ -1,0 +1,8 @@
+# 15-weekday — 
+# three-way: -std=c++20 -O0 ; ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (gcc16 libstdc++ headers + -lstdc++)
+# env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) / Linux 5.15.0-185-generic
+# cmd: see cmd.txt
+-- case : gcc_cc=0 clang_cc=0 ftlc_cc=0
+   gcc run_rc=0 md5=a31831e91a5bc10f52ce6d1324bbab11 out=w0 c=0 iso=7 ok=1|w1 c=1 iso=1 ok=1|w2 c=2 iso=2 ok=1|w3 c=3 iso=3 ok=1|w4 c=4 iso=4 ok=1|w5 c=5 iso=5 ok=1|w6 c=6 iso=6 ok=1|w7 c=0 iso=7 ok=1|sd -1000000 -> 3|sd -719528 -> 6|sd -100000 -> 6|sd -7 -
+   clang run_rc=0 md5=a31831e91a5bc10f52ce6d1324bbab11 out=w0 c=0 iso=7 ok=1|w1 c=1 iso=1 ok=1|w2 c=2 iso=2 ok=1|w3 c=3 iso=3 ok=1|w4 c=4 iso=4 ok=1|w5 c=5 iso=5 ok=1|w6 c=6 iso=6 ok=1|w7 c=0 iso=7 ok=1|sd -1000000 -> 3|sd -719528 -> 6|sd -100000 -> 6|sd -7 -
+   ftlc run_rc=0 md5=a31831e91a5bc10f52ce6d1324bbab11 out=w0 c=0 iso=7 ok=1|w1 c=1 iso=1 ok=1|w2 c=2 iso=2 ok=1|w3 c=3 iso=3 ok=1|w4 c=4 iso=4 ok=1|w5 c=5 iso=5 ok=1|w6 c=6 iso=6 ok=1|w7 c=0 iso=7 ok=1|sd -1000000 -> 3|sd -719528 -> 6|sd -100000 -> 6|sd -7 -

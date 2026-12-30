@@ -1,0 +1,13 @@
+# GitHub issue dedup search — 02-clock_cast DIFF: clock_cast accepts ambiguous conversion (two well-formed paths)
+# API: api.github.com/search/issues (anonymous), repo rysana-os/ftlc, 2026-12-30
+repo:rysana-os/ftlc clock_cast                          -> total 0
+repo:rysana-os/ftlc clock_cast+ambiguous                -> total 0
+repo:rysana-os/ftlc clock_cast unique                   -> total 0 (1 irrelevant hit: #210 OSX build patch)
+repo:rysana-os/ftlc clock_time_conversion               -> total 0
+repo:rysana-os/ftlc is_clock+spec                       -> total 0
+repo:rysana-os/ftlc clock_cast+file_clock               -> total 0
+# Local 1274-issue snapshot (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json):
+#   no issue mentions clock_cast / clock_time_conversion / clock_cast ambiguity.
+# Related (general static_assert laxness, not this): #410 Some errors in a static_assert condition are ignored;
+#   #888 / #925 false static_assert passes with a warning; #1223 constexpr non-literal accepted.
+# Conclusion: clock_cast ambiguous conversion is NOT filed. NEW issue candidate → issue-draft.md (HP to verify).
