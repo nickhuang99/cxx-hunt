@@ -40,3 +40,8 @@
 - GitHub 现查：jrysana 21:15–21:17Z 又 closed 一批旧 issue（durjay #1045、blagodus #1035、traversaro #1006、Pretty-box #990、yaito3014 #983 等）。
 - 我回帖的 10 条（#1790/#1776/#1769/#1770/#1780/#1787/#1791/#1792/#1793/#1789）均 open、c=1；bedair81 #1771–1788 多数仍 c=0 未回帖。
 - cxx-hunt HEAD 30bca111 干净。
+
+## 06:5x 巡检
+- inbox pending=0（唤醒=上轮已处理的 nick 邮件 a34777b0，已回信 gopi-163-hp-ba31168645d8@163.com）。
+- 研究报告任务 01a2c8e4-fae8-7d7d-97c0-f3e1c8abaa4d 仍为 pending（[next]），本机 0 个 gopi worker 在跑（gopi-worker-up.sh 为 OPERATOR-ONLY，未自行启动）；已请 PM 起 worker。
+- cxx-hunt HEAD a732a7c7 干净。
