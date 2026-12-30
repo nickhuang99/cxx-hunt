@@ -1,0 +1,21 @@
+feature	page	cxx std
+assume_aligned	memory/assume aligned	C++20
+no-throw-input-iteratorno-throw-forward-iteratorno-throw-sentinel-forno-throw-input-rangeno-throw-forward-range	memory/ranges/nothrow concepts	C++20
+std::atomic	memory/shared ptr/atomic2	C++20
+std::atomic	memory/weak ptr/atomic2	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	memory/unique ptr/operator cmp	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	memory/shared ptr/operator cmp	C++20
+make_uniquemake_unique_for_overwrite	memory/unique ptr/make unique	C++20
+make_sharedmake_shared_for_overwrite	memory/shared ptr/make shared	C++20
+allocate_sharedallocate_shared_for_overwrite	memory/shared ptr/allocate shared	C++20
+operator(std::unique_ptr)	memory/unique ptr/operator ltlt	C++20
+destroying_deletedestroying_delete_t	memory/new/destroying delete	C++20
+align	memory/align	C++20
+pointer_traits::to_address	memory/pointer traits/to address	C++20
+polymorphic_allocator::allocate_bytes	memory/polymorphic allocator/allocate bytes	C++20
+polymorphic_allocator::deallocate_bytes	memory/polymorphic allocator/deallocate bytes	C++20
+polymorphic_allocator::allocate_object	memory/polymorphic allocator/allocate object	C++20
+polymorphic_allocator::new_object	memory/polymorphic allocator/new object	C++20
+polymorphic_allocator::delete_object	memory/polymorphic allocator/delete object	C++20
+pointer_traits	memory/pointer traits	C++20
+uses_allocator	memory/uses allocator	C++20

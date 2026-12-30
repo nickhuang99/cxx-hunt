@@ -1,0 +1,21 @@
+feature	page	cxx std
+ranges::swap_ranges	algorithm/ranges/swap ranges	C++20
+ranges::transform	algorithm/ranges/transform	C++20
+ranges::replaceranges::replace_if	algorithm/ranges/replace	C++20
+ranges::replace_copyranges::replace_copy_if	algorithm/ranges/replace copy	C++20
+ranges::fill	algorithm/ranges/fill	C++20
+ranges::fill_n	algorithm/ranges/fill n	C++20
+ranges::generate	algorithm/ranges/generate	C++20
+ranges::generate_n	algorithm/ranges/generate n	C++20
+ranges::removeranges::remove_if	algorithm/ranges/remove	C++20
+ranges::remove_copyranges::remove_copy_if	algorithm/ranges/remove copy	C++20
+ranges::unique	algorithm/ranges/unique	C++20
+ranges::unique_copy	algorithm/ranges/unique copy	C++20
+ranges::reverse	algorithm/ranges/reverse	C++20
+ranges::reverse_copy	algorithm/ranges/reverse copy	C++20
+ranges::rotate	algorithm/ranges/rotate	C++20
+ranges::rotate_copy	algorithm/ranges/rotate copy	C++20
+ranges::shuffle	algorithm/ranges/shuffle	C++20
+ranges::sample	algorithm/ranges/sample	C++20
+ranges::is_partitioned	algorithm/ranges/is partitioned	C++20
+ranges::partition	algorithm/ranges/partition	C++20

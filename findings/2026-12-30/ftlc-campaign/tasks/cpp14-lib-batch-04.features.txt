@@ -1,0 +1,21 @@
+feature	page	cxx std
+SharedLockable	named req/SharedLockable	C++14
+SharedTimedLockable	named req/SharedTimedLockable	C++14
+SharedTimedMutex	named req/SharedTimedMutex	C++14
+Variable template	language/variable template	C++14
+shared_timed_mutex	thread/shared timed mutex	C++14
+shared_lock	thread/shared lock	C++14
+	header/shared mutex	C++14
+std::chrono::duration	chrono/duration	C++14
+make_reverse_iterator	iterator/make reverse iterator	C++14
+begincbegin	iterator/begin	C++14
+rbegincrbegin	iterator/rbegin	C++14
+endcend	iterator/end	C++14
+rendcrend	iterator/rend	C++14
+is_final	types/is final	C++14
+std::literals	symbol index/literals	C++14
+201309L	compiler support/14	C++14
+SharedMutex	named req/SharedMutex	C++14
+TimedLockable	named req/TimedLockable	C++14
+reverse_iterator	iterator/reverse iterator	C++14
+quoted	io/manip/quoted	C++14

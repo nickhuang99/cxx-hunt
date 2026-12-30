@@ -1,0 +1,21 @@
+feature	page	cxx std
+exchange	utility/exchange	C++14
+integer_sequence	utility/integer sequence	C++14
+bit_not	utility/functional/bit not	C++14
+plus<>	utility/functional/plus void	C++14
+minus<>	utility/functional/minus void	C++14
+negate<>	utility/functional/negate void	C++14
+multiplies<>	utility/functional/multiplies void	C++14
+divides<>	utility/functional/divides void	C++14
+modulus<>	utility/functional/modulus void	C++14
+bit_and<>	utility/functional/bit and void	C++14
+bit_or<>	utility/functional/bit or void	C++14
+bit_not<>	utility/functional/bit not void	C++14
+bit_xor<>	utility/functional/bit xor void	C++14
+equal_to<>	utility/functional/equal to void	C++14
+not_equal_to<>	utility/functional/not equal to void	C++14
+greater<>	utility/functional/greater void	C++14
+less<>	utility/functional/less void	C++14
+greater_equal<>	utility/functional/greater equal void	C++14
+less_equal<>	utility/functional/less equal void	C++14
+logical_and<>	utility/functional/logical and void	C++14

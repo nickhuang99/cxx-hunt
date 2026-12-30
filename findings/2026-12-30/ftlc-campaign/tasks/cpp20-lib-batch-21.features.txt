@@ -1,0 +1,21 @@
+feature	page	cxx std
+same_as	concepts/same as	C++20
+derived_from	concepts/derived from	C++20
+convertible_to	concepts/convertible to	C++20
+common_reference_with	concepts/common reference with	C++20
+common_with	concepts/common with	C++20
+integral	concepts/integral	C++20
+signed_integral	concepts/signed integral	C++20
+unsigned_integral	concepts/unsigned integral	C++20
+floating_point	concepts/floating point	C++20
+swappableswappable_with	concepts/swappable	C++20
+destructible	concepts/destructible	C++20
+constructible_from	concepts/constructible from	C++20
+default_initializable	concepts/default initializable	C++20
+move_constructible	concepts/move constructible	C++20
+copy_constructible	concepts/copy constructible	C++20
+assignable_from	concepts/assignable from	C++20
+equality_comparableequality_comparable_with	concepts/equality comparable	C++20
+totally_orderedtotally_ordered_with	concepts/totally ordered	C++20
+movable	concepts/movable	C++20
+copyable	concepts/copyable	C++20

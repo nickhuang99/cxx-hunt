@@ -1,0 +1,21 @@
+feature	page	cxx std
+Non-member functions	memory/unique ptr	C++20
+polymorphic_allocator::destroy	memory/polymorphic allocator/destroy	C++20
+pointer_traits::pointer_to	memory/pointer traits/pointer to	C++20
+nothrow	memory/new/nothrow	C++20
+swap(std::weak_ptr)	memory/weak ptr/swap2	C++20
+get_deleter	memory/shared ptr/get deleter	C++20
+atomic_xxx	memory/shared ptr/atomic	C++20
+swap(std::shared_ptr)	memory/shared ptr/swap2	C++20
+ranges::iter_swap	iterator/ranges/iter swap	C++20
+ranges::advance	iterator/ranges/advance	C++20
+ranges::distance	iterator/ranges/distance	C++20
+ranges::prev	iterator/ranges/prev	C++20
+ranges::next	iterator/ranges/next	C++20
+sizessize	iterator/size	C++20
+iterator_traits	iterator/iterator traits	C++20
+operator==operator!=operatoroperatoroperator>operator>=operator	iterator/move iterator/operator cmp	C++20
+operator==(move_sentinel)	iterator/move iterator/operator cmp2	C++20
+operator-(move_sentinel)	iterator/move iterator/operator-2	C++20
+iter_move	iterator/move iterator/iter move	C++20
+iter_swap	iterator/move iterator/iter swap	C++20

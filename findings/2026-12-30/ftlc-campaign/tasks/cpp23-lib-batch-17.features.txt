@@ -1,0 +1,21 @@
+feature	page	cxx std
+declval	utility/declval	C++23
+basic_common_reference	utility/pair/basic common reference	C++23
+common_type	utility/pair/common type	C++23
+operator==operator	utility/basic stacktrace/operator cmp	C++23
+std::formatter	utility/basic stacktrace/formatter	C++23
+operator==operator	utility/stacktrace entry/operator cmp	C++23
+std::formatter	utility/stacktrace entry/formatter	C++23
+optional::and_then	utility/optional/and then	C++23
+optional::transform	utility/optional/transform	C++23
+optional::or_else	utility/optional/or else	C++23
+swap(std::move_only_function)	utility/functional/move only function/swap2	C++23
+tuple_element	utility/pair/tuple element	C++23
+basic_common_reference	utility/functional/reference wrapper/basic common reference	C++23
+function	utility/functional/function	C++23
+operator==	utility/functional/move only function/operator==	C++23
+Partial function application	utility/functional	C++23
+Deduction guides	utility/functional/reference wrapper/deduction guides	C++23
+range-default-formatter	utility/format/ranges formatter/range default formatter sequence	C++23
+uses_allocator	utility/tuple/uses allocator	C++23
+Helper concepts	utility/tuple	C++23

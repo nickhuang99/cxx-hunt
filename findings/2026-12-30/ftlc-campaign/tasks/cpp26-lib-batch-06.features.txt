@@ -1,0 +1,21 @@
+feature	page	cxx std
+this_thread::sync_wait	thread/this thread/sync wait	C++26
+inplace_stop_token	thread/inplace stop token（页面不存在）	C++26
+inplace_stop_source	thread/inplace stop source（页面不存在）	C++26
+inplace_stop_callback	thread/inplace stop callback（页面不存在）	C++26
+stop_callback_for_t	thread/stop callback for t	C++26
+stoppable_token	thread/stoppable token	C++26
+unstoppable_token	thread/unstoppable token	C++26
+stoppable-source	thread/stoppable source（页面不存在）	C++26
+stoppable-callback-for	thread/stoppable callback for（页面不存在）	C++26
+rcu_obj_base	thread/rcu obj base（页面不存在）	C++26
+rcu_domain	thread/rcu domain（页面不存在）	C++26
+rcu_default_domain	thread/rcu default domain（页面不存在）	C++26
+rcu_synchronize	thread/rcu synchronize（页面不存在）	C++26
+rcu_barrier	thread/rcu barrier（页面不存在）	C++26
+rcu_retire	thread/rcu retire（页面不存在）	C++26
+hazard_pointer_obj_base	thread/hazard pointer obj base（页面不存在）	C++26
+hazard_pointer	thread/hazard pointer（页面不存在）	C++26
+make_hazard_pointer	thread/make hazard pointer（页面不存在）	C++26
+stoppable-source	thread/stoppable-source（页面不存在）	C++26
+stoppable-callback-for	thread/stoppable-callback-for（页面不存在）	C++26
