@@ -1,0 +1,25 @@
+# 11-ctad-aggregates — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=f0bd0db350d961a9172f8bb96c5b399c out='1 2.5 42 3 3|4 4|'
+clang: run_rc=0 md5=f0bd0db350d961a9172f8bb96c5b399c out='1 2.5 42 3 3|4 4|'
+ftlc: run_rc=0 md5=f0bd0db350d961a9172f8bb96c5b399c out='1 2.5 42 3 3|4 4|'
+
+-- neg_aggregate_narrowing.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_aggregate_narrowing.cpp:3:29: error: narrowing conversion of '2.5e+0' from 'dou
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_aggregate_narrowing.cpp:3:29: error: type 'double' cannot be narrowed to 'int' 
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_aggregate_narrowing.cpp:3:29: error: narrowing conversion of a constant from 'd
+
+-- neg_too_many_init.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_too_many_init.cpp:2:21: error: class template argument deduction failed:
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_too_many_init.cpp:2:15: error: no viable constructor or deduction guide for ded
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/11-ctad-aggregates/neg_too_many_init.cpp:2:15: error: cannot deduce template arguments for 'W'
+

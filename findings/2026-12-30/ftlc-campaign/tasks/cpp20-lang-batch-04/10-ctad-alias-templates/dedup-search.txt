@@ -1,0 +1,9 @@
+# Dedup search — 2026-12-30 (repo:rysana-os/ftlc, GitHub Search API anonymous)
+# 快照对照: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues)
+
+1) repo:rysana-os/ftlc alias deduction guide          -> total 0
+2) repo:rysana-os/ftlc "alias" "deduction"            -> total 3 (#446 closed, #701 open FTM macros, #997 open valarray) — unrelated
+3) repo:rysana-os/ftlc deduction guide                -> total 4 (#243 closed, #810 open mdspan, #1087 open guide disappears 2nd TU, #1256 open filter_view) — none about deduction guide declared for alias template
+4) snapshot grep: ("alias","deduction guide") 0 hits; ("alias template","ctad") 0 hits
+
+CONCLUSION: no duplicate -> new candidate bug (issue-draft.md).

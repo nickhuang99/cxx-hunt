@@ -1,0 +1,11 @@
+# 01-volatile-deprecations — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=82d81c7c92871f42b02dc4ef155ce1a6 out='1 1 7 7|'
+clang: run_rc=0 md5=82d81c7c92871f42b02dc4ef155ce1a6 out='1 1 7 7|'
+ftlc: run_rc=0 md5=82d81c7c92871f42b02dc4ef155ce1a6 out='1 1 7 7|'
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/01-volatile-deprecations/case.cpp:6:21: warning: 'volatile'-qualified parameter is deprecated [-Wvolat
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/01-volatile-deprecations/case.cpp:6:21: warning: volatile-qualified parameter type 'volatile int' is d
+

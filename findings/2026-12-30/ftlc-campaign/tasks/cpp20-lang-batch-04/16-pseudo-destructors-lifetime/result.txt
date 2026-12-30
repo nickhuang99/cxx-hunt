@@ -1,0 +1,9 @@
+# 16-pseudo-destructors-lifetime — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=bcdecf127dc7931d49ff78aa5a723e99 out='x=7|dtor 7|q=5|'
+clang: run_rc=0 md5=bcdecf127dc7931d49ff78aa5a723e99 out='x=7|dtor 7|q=5|'
+ftlc: run_rc=0 md5=bcdecf127dc7931d49ff78aa5a723e99 out='x=7|dtor 7|q=5|'
+

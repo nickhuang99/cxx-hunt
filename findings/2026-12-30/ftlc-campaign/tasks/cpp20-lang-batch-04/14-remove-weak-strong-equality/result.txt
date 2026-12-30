@@ -1,0 +1,17 @@
+# 14-remove-weak-strong-equality — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=ca2b5716c136493d670c362a7a2b3c2c out='1 1 1|'
+clang: run_rc=0 md5=ca2b5716c136493d670c362a7a2b3c2c out='1 1 1|'
+ftlc: run_rc=0 md5=ca2b5716c136493d670c362a7a2b3c2c out='1 1 1|'
+
+-- neg_weak_equality.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/14-remove-weak-strong-equality/neg_weak_equality.cpp:2:18: error: 'weak_equality' is not a member of '
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/14-remove-weak-strong-equality/neg_weak_equality.cpp:2:18: error: no type named 'weak_equality' in nam
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/14-remove-weak-strong-equality/neg_weak_equality.cpp:2:13: error: use of undeclared identifier 'weak_e
+

@@ -1,0 +1,23 @@
+# 10-ctad-alias-templates — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=661dbd2ec8d3f54210b713dd74d7e660 out='42 7 2 1.5 3|'
+clang: run_rc=0 md5=661dbd2ec8d3f54210b713dd74d7e660 out='42 7 2 1.5 3|'
+ftlc: run_rc=0 md5=661dbd2ec8d3f54210b713dd74d7e660 out='42 7 2 1.5 3|'
+
+-- neg_deduction_guide_on_alias.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/10-ctad-alias-templates/neg_deduction_guide_on_alias.cpp:4:25: error: expected initializer before '->'
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/10-ctad-alias-templates/neg_deduction_guide_on_alias.cpp:4:19: error: cannot specify deduction guide f
+
+-- repro_min.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/10-ctad-alias-templates/repro_min.cpp:3:25: error: expected initializer before '->' token
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/10-ctad-alias-templates/repro_min.cpp:3:19: error: cannot specify deduction guide for alias template '
+

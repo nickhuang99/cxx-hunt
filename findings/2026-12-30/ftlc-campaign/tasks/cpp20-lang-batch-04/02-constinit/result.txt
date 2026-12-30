@@ -1,0 +1,17 @@
+# 02-constinit — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=9085bace71d0eba396821e663bf440dc out='ftm=201907 a=42 b=0 s=7 ext=9|'
+clang: run_rc=0 md5=9085bace71d0eba396821e663bf440dc out='ftm=201907 a=42 b=0 s=7 ext=9|'
+ftlc: run_rc=0 md5=9085bace71d0eba396821e663bf440dc out='ftm=201907 a=42 b=0 s=7 ext=9|'
+
+-- neg_constinit_dynamic.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/02-constinit/neg_constinit_dynamic.cpp:2:15: error: 'constinit' variable 'bad' does not have a constan
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/02-constinit/neg_constinit_dynamic.cpp:2:15: error: variable does not have a constant initializer
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/02-constinit/neg_constinit_dynamic.cpp:2:15: error: 'constinit' variable 'bad' does not have a constan
+

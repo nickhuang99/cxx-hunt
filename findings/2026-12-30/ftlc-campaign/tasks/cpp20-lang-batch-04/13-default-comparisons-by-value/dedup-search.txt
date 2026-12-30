@@ -1,0 +1,10 @@
+# Dedup search — 2026-12-30 (repo:rysana-os/ftlc, GitHub Search API anonymous)
+# 快照对照: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues)
+
+1) repo:rysana-os/ftlc "defaulted" "operator==" by value -> total 1 (#1185 open, unrelated)
+2) repo:rysana-os/ftlc defaulted "operator==" value      -> total 1 (#1185) — unrelated
+3) repo:rysana-os/ftlc defaulted comparison by value     -> total 0
+4) repo:rysana-os/ftlc "operator==" implicit object parameter -> rate-limited on first attempt; retried in snapshot grep
+5) snapshot grep: ("defaulted","operator==") 2 hits (#317 closed, #481 open — both about operator== lookup/conversion, not parameter type); ("defaulted comparison") 1 (#317); ("by value","comparison operator") 0
+
+CONCLUSION: no duplicate -> new candidate bug (issue-draft.md).

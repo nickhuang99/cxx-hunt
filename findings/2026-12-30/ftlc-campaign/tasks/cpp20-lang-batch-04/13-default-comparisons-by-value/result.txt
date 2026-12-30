@@ -1,0 +1,23 @@
+# 13-default-comparisons-by-value — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0|'
+clang: run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0|'
+ftlc: run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0|'
+
+-- neg_defaulted_member_by_value.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1|'
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/13-default-comparisons-by-value/neg_defaulted_member_by_value.cpp:6:24: error: defaulted member 'bool 
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/13-default-comparisons-by-value/neg_defaulted_member_by_value.cpp:6:24: error: invalid parameter type 
+
+-- repro_min.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc: run=not_run
+clang: run=not_run
+ftlc: run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/13-default-comparisons-by-value/repro_min.cpp:1:24: error: defaulted member 'bool S::operator==(S) con
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/13-default-comparisons-by-value/repro_min.cpp:1:24: error: invalid parameter type for defaulted equali
+

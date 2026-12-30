@@ -1,0 +1,17 @@
+# 12-implicit-move-dr11 — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=9a04e923ece7855fd28f351d0407e17d out='copy|move|5 1 1 moved=1|'
+clang: run_rc=0 md5=9a04e923ece7855fd28f351d0407e17d out='copy|move|5 1 1 moved=1|'
+ftlc: run_rc=0 md5=9a04e923ece7855fd28f351d0407e17d out='copy|move|5 1 1 moved=1|'
+
+-- neg_implicit_move_deleted.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/12-implicit-move-dr11/neg_implicit_move_deleted.cpp:2:18: error: use of deleted function 'T::T(T&&)'
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/12-implicit-move-dr11/neg_implicit_move_deleted.cpp:2:18: error: call to deleted constructor of 'T'
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/12-implicit-move-dr11/neg_implicit_move_deleted.cpp:2:11: error: call to deleted move constructor of '
+

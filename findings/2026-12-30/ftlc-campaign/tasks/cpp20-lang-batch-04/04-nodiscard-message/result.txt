@@ -1,0 +1,12 @@
+# 04-nodiscard-message — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42|'
+clang: run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42|'
+ftlc: run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42|'
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/04-nodiscard-message/case.cpp:11:12: warning: ignoring return value of 'int compute(int)', declared wi
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/04-nodiscard-message/case.cpp:11:5: warning: ignoring return value of function declared with 'nodiscar
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/04-nodiscard-message/case.cpp:11:5: warning: ignoring return value of 'compute', declared with attribu
+

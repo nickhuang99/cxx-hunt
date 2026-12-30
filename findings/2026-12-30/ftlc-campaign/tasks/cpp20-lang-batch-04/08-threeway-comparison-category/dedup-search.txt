@@ -1,0 +1,14 @@
+# Dedup search — 2026-12-30 (repo:rysana-os/ftlc, GitHub Search API anonymous, 10 req/min)
+# 快照对照: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues)
+
+1) repo:rysana-os/ftlc operator> rewritten           -> total 4
+   #1226 [open] C++23 P2468R2 rewritten operator!= with converting operator accepted (unrelated: != binding)
+   #44   [open] LLVM 19.1.7 LLVMSupport frontend failures (unrelated)
+   #849/#12 closed (std::tuple comparison / visit) — unrelated
+2) repo:rysana-os/ftlc operator< synthesize           -> total 1 (#784 closed, piecewise_constant_distribution) — unrelated
+3) repo:rysana-os/ftlc relational operator synthesized -> total 0
+4) repo:rysana-os/ftlc rewritten candidate            -> total 3 (#1226, #44, #849) — none is relational > from <
+5) repo:rysana-os/ftlc "operator>" operator< accept   -> total 85 (top 10 checked, none matches)
+6) snapshot grep: "P1186" 0 hits; ("operator<","operator>") 2 hits (#830, #838 — unrelated); ("operator<=>","rewritten") 1 hit (#849 closed — unrelated)
+
+CONCLUSION: no duplicate -> new candidate bug (issue-draft.md).

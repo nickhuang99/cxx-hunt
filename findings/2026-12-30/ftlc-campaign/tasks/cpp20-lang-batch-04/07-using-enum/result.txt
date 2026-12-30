@@ -1,0 +1,17 @@
+# 07-using-enum — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=2ef3c6c0d689f871b48d098df8538924 out='1 2 10|green|'
+clang: run_rc=0 md5=2ef3c6c0d689f871b48d098df8538924 out='1 2 10|green|'
+ftlc: run_rc=0 md5=2ef3c6c0d689f871b48d098df8538924 out='1 2 10|green|'
+
+-- neg_using_enum_non_enum.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/07-using-enum/neg_using_enum_non_enum.cpp:2:12: error: 'using enum' of non-enumeration type 'struct X'
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/07-using-enum/neg_using_enum_non_enum.cpp:2:12: error: 'X' is not an enumerated type
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/07-using-enum/neg_using_enum_non_enum.cpp:2:12: error: 'using enum' of non-enumeration type 'X'
+

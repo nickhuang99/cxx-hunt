@@ -1,0 +1,18 @@
+# 05-constexpr-trivial-default-init — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=31d30eea8d0968d6458e0ad0027c9f80 out='10|'
+clang: run_rc=0 md5=31d30eea8d0968d6458e0ad0027c9f80 out='10|'
+ftlc: run_rc=0 md5=31d30eea8d0968d6458e0ad0027c9f80 out='10|'
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/05-constexpr-trivial-default-init/case.cpp:12:12: warning: 'a' is read before it is ever assigned [-Wu
+
+-- neg_constexpr_uninit.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/05-constexpr-trivial-default-init/neg_constexpr_uninit.cpp:1:34: error: the value of 'a' is not usable
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/05-constexpr-trivial-default-init/neg_constexpr_uninit.cpp:2:15: error: constexpr variable 'v' must be
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/05-constexpr-trivial-default-init/neg_constexpr_uninit.cpp:1:34: warning: 'a' is read before it is eve
+

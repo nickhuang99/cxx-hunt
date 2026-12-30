@@ -1,0 +1,17 @@
+# 15-nttp-class-types — three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; sandbox HOME/TMPDIR isolated
+
+-- case.cpp compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc: run_rc=0 md5=cbf0d75b7674d040a7ca0c28e19c1f39 out='a 42|'
+clang: run_rc=0 md5=cbf0d75b7674d040a7ca0c28e19c1f39 out='a 42|'
+ftlc: run_rc=0 md5=cbf0d75b7674d040a7ca0c28e19c1f39 out='a 42|'
+
+-- neg_nttp_nonstructural.cpp compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc: run=not_run
+clang: run=not_run
+ftlc: run=not_run
+gcc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/15-nttp-class-types/neg_nttp_nonstructural.cpp:3:12: error: 'P' is not a valid type for a template non
+clang err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/15-nttp-class-types/neg_nttp_nonstructural.cpp:3:12: error: type 'P' of non-type template parameter is
+ftlc err: /home/nick/workspace/01a2c4f9-ce1d-71ab-9e89-29373b48df61/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lang-batch-04/15-nttp-class-types/neg_nttp_nonstructural.cpp:4:15: error: 'P' cannot be a template argument: it is n
+
