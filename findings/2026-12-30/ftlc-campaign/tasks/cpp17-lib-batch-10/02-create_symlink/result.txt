@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='sym ec=0 is_symlink=1 is_reg=1\nread=t.txt target=t.txt size=2\ndirsym ec=0 target=d is_dir=1\ndangling ec=0 status_exists=0 is_symlink=1\ndup ec=1\nbadparent_threw=1\n' md5=5c477ef1b2e6
+clang cc=0 run=0 stdout='sym ec=0 is_symlink=1 is_reg=1\nread=t.txt target=t.txt size=2\ndirsym ec=0 target=d is_dir=1\ndangling ec=0 status_exists=0 is_symlink=1\ndup ec=1\nbadparent_threw=1\n' md5=5c477ef1b2e6
+ftlc  cc=0 run=0 stdout='sym ec=0 is_symlink=1 is_reg=1\nread=t.txt target=t.txt size=2\ndirsym ec=0 target=d is_dir=1\ndangling ec=0 status_exists=0 is_symlink=1\ndup ec=1\nbadparent_threw=1\n' md5=5c477ef1b2e6

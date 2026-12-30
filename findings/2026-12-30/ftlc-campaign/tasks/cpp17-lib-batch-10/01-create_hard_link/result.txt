@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='link ec=0 same_ino=1 nlink=2\nsize_b=10\nmissing=0 ec=2\nexists_overwrite ec=17\nbadparent=1\nthrow_code=2\nthrew=1\n' md5=0e83bed40c92
+clang cc=0 run=0 stdout='link ec=0 same_ino=1 nlink=2\nsize_b=10\nmissing=0 ec=2\nexists_overwrite ec=17\nbadparent=1\nthrow_code=2\nthrew=1\n' md5=0e83bed40c92
+ftlc  cc=0 run=0 stdout='link ec=0 same_ino=1 nlink=2\nsize_b=10\nmissing=0 ec=2\nexists_overwrite ec=17\nbadparent=1\nthrow_code=2\nthrew=1\n' md5=0e83bed40c92

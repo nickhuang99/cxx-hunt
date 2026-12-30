@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='shrink=3 ec=0\ncontent=abc n=3\ngrow=8 ec=0\nzero=0\nmissing_ec=1\nthrew=1\ndir_ec=1\n' md5=338826bc037a
+clang cc=0 run=0 stdout='shrink=3 ec=0\ncontent=abc n=3\ngrow=8 ec=0\nzero=0\nmissing_ec=1\nthrew=1\ndir_ec=1\n' md5=338826bc037a
+ftlc  cc=0 run=0 stdout='shrink=3 ec=0\ncontent=abc n=3\ngrow=8 ec=0\nzero=0\nmissing_ec=1\nthrew=1\ndir_ec=1\n' md5=338826bc037a

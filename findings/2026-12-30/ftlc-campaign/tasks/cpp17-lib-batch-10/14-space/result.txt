@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ec=0 cap_pos=1 free_pos=1 avail_pos=1\nle=1 cap_ge_free=1 free_ge_avail=1\nroot_cap_pos=1 root_ec=0\nmissing_ec=1 all_neg=1\nthrew=1\n' md5=777e7e326294
+clang cc=0 run=0 stdout='ec=0 cap_pos=1 free_pos=1 avail_pos=1\nle=1 cap_ge_free=1 free_ge_avail=1\nroot_cap_pos=1 root_ec=0\nmissing_ec=1 all_neg=1\nthrew=1\n' md5=777e7e326294
+ftlc  cc=0 run=0 stdout='ec=0 cap_pos=1 free_pos=1 avail_pos=1\nle=1 cap_ge_free=1 free_ge_avail=1\nroot_cap_pos=1 root_ec=0\nmissing_ec=1 all_neg=1\nthrew=1\n' md5=777e7e326294

@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='abs=1\nchdir_ok=1\nmissing_ec=1 unchanged=1\nmissing_threw=1\nfile_ec=1\nrestore=1\n' md5=e7ea89262c2d
+clang cc=0 run=0 stdout='abs=1\nchdir_ok=1\nmissing_ec=1 unchanged=1\nmissing_threw=1\nfile_ec=1\nrestore=1\n' md5=e7ea89262c2d
+ftlc  cc=0 run=0 stdout='abs=1\nchdir_ok=1\nmissing_ec=1 unchanged=1\nmissing_threw=1\nfile_ec=1\nrestore=1\n' md5=e7ea89262c2d

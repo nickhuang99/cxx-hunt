@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='readable=1\nreplace_ec=0\nis_0600=1\nposix_mode_600=1\nadd_exec=1 ec=0\nrm_exec=1\nmissing_ec=1\nthrew=1\n' md5=a33697ab1742
+clang cc=0 run=0 stdout='readable=1\nreplace_ec=0\nis_0600=1\nposix_mode_600=1\nadd_exec=1 ec=0\nrm_exec=1\nmissing_ec=1\nthrew=1\n' md5=a33697ab1742
+ftlc  cc=0 run=0 stdout='readable=1\nreplace_ec=0\nis_0600=1\nposix_mode_600=1\nadd_exec=1 ec=0\nrm_exec=1\nmissing_ec=1\nthrew=1\n' md5=a33697ab1742

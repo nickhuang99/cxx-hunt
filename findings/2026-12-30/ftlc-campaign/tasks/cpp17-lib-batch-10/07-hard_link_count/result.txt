@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='init=1\nafter2=3 ec=0\nafter_rm=2\nmissing_ec=1\nthrew=1\n' md5=64959c4ac504
+clang cc=0 run=0 stdout='init=1\nafter2=3 ec=0\nafter_rm=2\nmissing_ec=1\nthrew=1\n' md5=64959c4ac504
+ftlc  cc=0 run=0 stdout='init=1\nafter2=3 ec=0\nafter_rm=2\nmissing_ec=1\nthrew=1\n' md5=64959c4ac504

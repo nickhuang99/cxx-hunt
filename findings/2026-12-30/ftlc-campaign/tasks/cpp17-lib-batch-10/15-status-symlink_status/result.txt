@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='f=regular d=directory\ns_status=regular s_symstat=symlink\ndangling_status=not_found dangling_symstat=symlink\nmissing=not_found ec=2 known=1\nis_dir=1 is_reg=1 is_sym=1\nperms_not_unknown=1\n' md5=145feda5a947
+clang cc=0 run=0 stdout='f=regular d=directory\ns_status=regular s_symstat=symlink\ndangling_status=not_found dangling_symstat=symlink\nmissing=not_found ec=2 known=1\nis_dir=1 is_reg=1 is_sym=1\nperms_not_unknown=1\n' md5=145feda5a947
+ftlc  cc=0 run=0 stdout='f=regular d=directory\ns_status=regular s_symstat=symlink\ndangling_status=not_found dangling_symstat=symlink\nmissing=not_found ec=2 known=1\nis_dir=1 is_reg=1 is_sym=1\nperms_not_unknown=1\n' md5=145feda5a947

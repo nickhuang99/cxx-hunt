@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='dir=1 sub=1\nfile=0\nsym_to_dir=1 symstatus_is_dir=0\ndangling=0 missing=0\nec_ok=1 status_agree=1\n' md5=878a43077444
+clang cc=0 run=0 stdout='dir=1 sub=1\nfile=0\nsym_to_dir=1 symstatus_is_dir=0\ndangling=0 missing=0\nec_ok=1 status_agree=1\n' md5=878a43077444
+ftlc  cc=0 run=0 stdout='dir=1 sub=1\nfile=0\nsym_to_dir=1 symstatus_is_dir=0\ndangling=0 missing=0\nec_ok=1 status_agree=1\n' md5=878a43077444

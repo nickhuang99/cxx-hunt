@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=123\nsym_size=123\ndir=18446744073709551615 ec_ok=1\nmissing=18446744073709551615 ec_ok=1\nthrew=1\n' md5=af517f0f1902
+clang cc=0 run=0 stdout='size=123\nsym_size=123\ndir=18446744073709551615 ec_ok=1\nmissing=18446744073709551615 ec_ok=1\nthrew=1\n' md5=af517f0f1902
+ftlc  cc=0 run=0 stdout='size=123\nsym_size=123\ndir=18446744073709551615 ec_ok=1\nmissing=18446744073709551615 ec_ok=1\nthrew=1\n' md5=af517f0f1902

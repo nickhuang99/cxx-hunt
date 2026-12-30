@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='hardlink=1\nsymlink_target=1\ndiff_files=0\nself=1\nmissing=0 ec=1\nmissing_threw=1\n' md5=fae16594bd86
+clang cc=0 run=0 stdout='hardlink=1\nsymlink_target=1\ndiff_files=0\nself=1\nmissing=0 ec=1\nmissing_threw=1\n' md5=fae16594bd86
+ftlc  cc=0 run=0 stdout='hardlink=1\nsymlink_target=1\ndiff_files=0\nself=1\nmissing=0 ec=1\nmissing_threw=1\n' md5=fae16594bd86

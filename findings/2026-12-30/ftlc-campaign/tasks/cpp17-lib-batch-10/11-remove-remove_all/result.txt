@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='remove=1 gone=1\nremove_again=0 ec=0\nrm_nonempty_dir=0 ec_ok=1\nremove_all=5 gone=1 ec=0\nremove_all_missing=0\nrm_empty_dir=1 gone=1\nthrew=0\nsym_gone=1 target_alive=1\n' md5=724783035005
+clang cc=0 run=0 stdout='remove=1 gone=1\nremove_again=0 ec=0\nrm_nonempty_dir=0 ec_ok=1\nremove_all=5 gone=1 ec=0\nremove_all_missing=0\nrm_empty_dir=1 gone=1\nthrew=0\nsym_gone=1 target_alive=1\n' md5=724783035005
+ftlc  cc=0 run=0 stdout='remove=1 gone=1\nremove_again=0 ec=0\nrm_nonempty_dir=0 ec_ok=1\nremove_all=5 gone=1 ec=0\nremove_all_missing=0\nrm_empty_dir=1 gone=1\nthrew=0\nsym_gone=1 target_alive=1\n' md5=724783035005

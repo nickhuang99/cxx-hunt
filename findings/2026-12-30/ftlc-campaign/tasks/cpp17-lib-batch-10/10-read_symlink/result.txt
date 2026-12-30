@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='rel=t\nabs=/nowhere/abs_target\nnested=sub/rel ec=0\nnot_sym=1 empty=1\nmissing_empty=1 ec_ok=1\nthrew=1\n' md5=7ecba9defff5
+clang cc=0 run=0 stdout='rel=t\nabs=/nowhere/abs_target\nnested=sub/rel ec=0\nnot_sym=1 empty=1\nmissing_empty=1 ec_ok=1\nthrew=1\n' md5=7ecba9defff5
+ftlc  cc=0 run=0 stdout='rel=t\nabs=/nowhere/abs_target\nnested=sub/rel ec=0\nnot_sym=1 empty=1\nmissing_empty=1 ec_ok=1\nthrew=1\n' md5=7ecba9defff5

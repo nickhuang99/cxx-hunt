@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='empty_file=1 full_file=0\nempty_dir=1 nonempty_dir=0\nsym_to_empty=1 sym_to_full=0\nmissing=0 ec_ok=1\nthrew=1\n' md5=c31cf891ff81
+clang cc=0 run=0 stdout='empty_file=1 full_file=0\nempty_dir=1 nonempty_dir=0\nsym_to_empty=1 sym_to_full=0\nmissing=0 ec_ok=1\nthrew=1\n' md5=c31cf891ff81
+ftlc  cc=0 run=0 stdout='empty_file=1 full_file=0\nempty_dir=1 nonempty_dir=0\nsym_to_empty=1 sym_to_full=0\nmissing=0 ec_ok=1\nthrew=1\n' md5=c31cf891ff81

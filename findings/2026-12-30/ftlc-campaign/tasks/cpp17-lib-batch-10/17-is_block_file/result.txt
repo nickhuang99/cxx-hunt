@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='block_dev=1 char_dev=0 reg=0 dir=0\nstatus_agree=1\nmissing=0 missing_ec=1\nd=0 d_ec=0\n' md5=9dd61ec38619
+clang cc=0 run=0 stdout='block_dev=1 char_dev=0 reg=0 dir=0\nstatus_agree=1\nmissing=0 missing_ec=1\nd=0 d_ec=0\n' md5=9dd61ec38619
+ftlc  cc=0 run=0 stdout='block_dev=1 char_dev=0 reg=0 dir=0\nstatus_agree=1\nmissing=0 missing_ec=1\nd=0 d_ec=0\n' md5=9dd61ec38619

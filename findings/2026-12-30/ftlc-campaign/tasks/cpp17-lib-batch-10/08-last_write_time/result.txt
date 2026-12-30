@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='readable=1 above_epoch=1\nset_ec=0\ndelta_sec=0\nsame_t=1\nmissing_is_min=1 ec_ok=1\nthrew=1\n' md5=06e6845d82f8
+clang cc=0 run=0 stdout='readable=1 above_epoch=1\nset_ec=0\ndelta_sec=0\nsame_t=1\nmissing_is_min=1 ec_ok=1\nthrew=1\n' md5=06e6845d82f8
+ftlc  cc=0 run=0 stdout='readable=1 above_epoch=1\nset_ec=0\ndelta_sec=0\nsame_t=1\nmissing_is_min=1 ec_ok=1\nthrew=1\n' md5=06e6845d82f8

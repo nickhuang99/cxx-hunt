@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='file=1 dir=1\nsym_ok=1 sym_dangling=0 status_dangling=0\nmissing=0 empty=0\nec_clear=0 ec=0\nstatus_overload=1 not_found=0\nsymstat_overload=1\n' md5=2dfe6da69688
+clang cc=0 run=0 stdout='file=1 dir=1\nsym_ok=1 sym_dangling=0 status_dangling=0\nmissing=0 empty=0\nec_clear=0 ec=0\nstatus_overload=1 not_found=0\nsymstat_overload=1\n' md5=2dfe6da69688
+ftlc  cc=0 run=0 stdout='file=1 dir=1\nsym_ok=1 sym_dangling=0 status_dangling=0\nmissing=0 empty=0\nec_clear=0 ec=0\nstatus_overload=1 not_found=0\nsymstat_overload=1\n' md5=2dfe6da69688

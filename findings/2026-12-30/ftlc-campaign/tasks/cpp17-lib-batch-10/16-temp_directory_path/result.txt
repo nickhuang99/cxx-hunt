@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ec=0 nonexistent=0\nmatches_env=1 is_dir=1 abs=1\nsame_twice=1\nwritable=1\n' md5=cd1351c40dba
+clang cc=0 run=0 stdout='ec=0 nonexistent=0\nmatches_env=1 is_dir=1 abs=1\nsame_twice=1\nwritable=1\n' md5=cd1351c40dba
+ftlc  cc=0 run=0 stdout='ec=0 nonexistent=0\nmatches_env=1 is_dir=1 abs=1\nsame_twice=1\nwritable=1\n' md5=cd1351c40dba
