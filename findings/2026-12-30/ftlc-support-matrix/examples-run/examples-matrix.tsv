@@ -1,4 +1,4 @@
-file	gcc16	clang23	ftlc
+file	gcc16	clang23	ftlc	err
 findings/2026-12-26/study-2026-12-26/examples/ex01_atomic_fetch_xor.cpp	0	1	0	
 findings/2026-12-26/study-2026-12-26/examples/ex02_atomic_notify_all.cpp	0	1	0	
 findings/2026-12-26/study-2026-12-26/examples/ex03_atomic_notify_one.cpp	0	1	0	
@@ -18,3 +18,55 @@ findings/2026-12-27/examples/ex16_year_month_day_formatter.cpp	0	1	0
 findings/2026-12-27/examples/ex17_year_month_day_last_formatter.cpp	0	1	0	
 findings/2026-12-27/examples/ex18_year_month_weekday_formatter.cpp	0	1	0	
 findings/2026-12-27/examples/ex19_year_month_day_operator_ltlt.cpp	0	1	0	
+findings/2026-12-27/examples/ex20_weekday_last_operator_ltlt.cpp	0	1	0	
+findings/2026-12-27/examples/ex21_month_weekday_last_operator_ltlt.cpp	0	1	0	
+findings/2026-12-27/examples/ex22_year_month_weekday_operator_ltlt.cpp	0	1	0	
+findings/2026-12-27/examples/ex23_hh_mm_ss_duration.cpp	0	1	0	
+findings/2026-12-27/examples/ex24_clock_cast.cpp	0	1	0	
+findings/2026-12-27/examples/ex25_month_day_last_operator_ltlt.cpp	0	1	0	
+findings/2026-12-27/examples/ex26_zoned_time_formatter.cpp	0	1	0	
+findings/2026-12-27/examples/ex27_atomic_fetch_max.cpp	1	1	0	
+findings/2026-12-28/examples/ex28_named_comparison_functions.cpp	0	1	0	
+findings/2026-12-28/examples/ex29_partial_ordering.cpp	0	1	0	
+findings/2026-12-28/examples/ex30_iter_swap.cpp	0	1	0	
+findings/2026-12-28/examples/ex31_lcg_engine.cpp	0	1	0	
+findings/2026-12-28/examples/ex32_weak_order.cpp	0	1	0	
+findings/2026-12-28/examples/ex33_partial_order.cpp	0	1	0	
+findings/2026-12-28/examples/ex34_common_comparison_category.cpp	0	1	0	
+findings/2026-12-28/examples/ex35_mersenne_twister.cpp	0	1	0	
+findings/2026-12-28/examples/ex36_shuffle_order_engine.cpp	0	1	0	
+findings/2026-12-28/examples/ex37_weak_ordering.cpp	0	1	0	findings/2026-12-28/examples/ex37_weak_ordering.cpp:11:77: warning: comparison between 'en
+findings/2026-12-28/examples/ex39_atomic_ref_fetch_max.cpp	1	1	0	
+findings/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp	1	1	1	findings/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp:15:26: error: no member functio
+findings/2026-12-28/examples/three_way_comparable.cpp	0	1	0	
+findings/2026-12-28/compare-family-rewrite/ex28_named_comparison_functions.cpp	0	1	0	
+findings/2026-12-28/compare-family-rewrite/ex29_partial_ordering.cpp	0	1	0	
+findings/2026-12-28/compare-family-rewrite/ex32_weak_order.cpp	0	1	0	
+findings/2026-12-28/compare-family-rewrite/ex33_partial_order.cpp	0	1	0	
+findings/2026-12-28/compare-family-rewrite/ex34_common_comparison_category.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e10_store_buffering.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e11_atomic_ref_require.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e12_relaxed_visibility_spin.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e13_nonatomic_volatile.cpp	1	1	1	findings/2026-12-28/memory-order-bigint/e13_nonatomic_volatile.cpp:11:13: error: no viable
+findings/2026-12-28/memory-order-bigint/e14_dekker_storeload.cpp	0	1	0	findings/2026-12-28/memory-order-bigint/e14_dekker_storeload.cpp:47:14: warning: unused va
+findings/2026-12-28/memory-order-bigint/e15_dekker_litmus.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e16_atomic_ref_align_const.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e17_atomic_max_lost_update.cpp	1	1	0	
+findings/2026-12-28/memory-order-bigint/e1_lockfree.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e2_nonatomic_torn.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e3_two_atomics_torn.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e4_atomic_big.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e5_relaxed_no_hb.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e6_seqcst_vs_relaxed.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e7_seqlock.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e8_atomic_ref_big.cpp	0	1	0	
+findings/2026-12-28/memory-order-bigint/e9_atomic_ref_128.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e1_arithmetic_narrow.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e2_hierarchy_decay.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e3_cpo_decay_rule.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e4_sort_nan.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e4b_sort_nan_vs_partial.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e5_decay_array.cpp	0	1	0	findings/2026-12-28/partial-order-core/e5_decay_array.cpp:20:8: warning: unused variable '
+findings/2026-12-28/partial-order-core/e6_fp_vs_double.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/e_decay_narrow.cpp	0	1	0	
+findings/2026-12-28/partial-order-core/ex_partial_order_new.cpp	0	1	0	

@@ -9,10 +9,10 @@ file	gcc16	clang23	ftlc	err
 /home/nick/diabloforum/study/2026-12-12/examples/alignof-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/array-10.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/array-3.cpp	0	1	0	
-/home/nick/diabloforum/study/2026-12-12/examples/ascii-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/as_if-1.cpp	0	0	0	
-/home/nick/diabloforum/study/2026-12-12/examples/asm-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/as_operator-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ascii-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/asm-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/attributes-2.cpp	0	0	0	
 /home/nick/diabloforum/study/2026-12-12/examples/auto-3.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/bit_field-0.cpp	0	1	0	
@@ -27,7 +27,419 @@ file	gcc16	clang23	ftlc	err
 /home/nick/diabloforum/study/2026-12-12/examples/catch-4.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/character_literal-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/class-13.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/const_cast-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/constant_expression-3.cpp	1	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/constant_initialization-0.cpp	0	1	0	
-/home/nick/diabloforum/study/2026-12-12/examples/const_cast-0.cpp	0	1	0	
 /home/nick/diabloforum/study/2026-12-12/examples/consteval-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constexpr-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constraints-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constructor-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/constructor-5.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/constructor-5.cpp:30:9: warning: 'x' is i
+/home/nick/diabloforum/study/2026-12-12/examples/continue-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/converting_constructor-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/copy_constructor-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/copy_elision-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/copy_initialization-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/coroutines-8.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/crtp-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/cv-2.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/data_members-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/declarations-0.cpp	0	0	1	/home/nick/diabloforum/study/2026-12-12/examples/declarations-0.cpp:57:19: error: static a
+/home/nick/diabloforum/study/2026-12-12/examples/decltype-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/default_comparisons-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/default_comparisons-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/default_constructor-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/default_initialization-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-11.cpp	1	1	0	/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-11.cpp:10:45: warning: unu
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-13.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/dependent_name-4.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/derived_class-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/destructor-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/direct_initialization-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/direct_initialization-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/do-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/dynamic_cast-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ebo-2.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-0.cpp:12:7: err
+/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-2.cpp	1	1	0	/home/nick/diabloforum/study/2026-12-12/examples/elaborated_type_specifier-2.cpp:13:12: wa
+/home/nick/diabloforum/study/2026-12-12/examples/enum-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/enum-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/escape-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/eval_order-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/except_spec-1.cpp	1	1	0	/home/nick/diabloforum/study/2026-12-12/examples/except_spec-1.cpp:6:25: warning: unused v
+/home/nick/diabloforum/study/2026-12-12/examples/except_spec-4.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/except_spec-4.cpp:30:5: error: use of und
+/home/nick/diabloforum/study/2026-12-12/examples/explicit-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/explicit_cast-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/extending_std-2.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/extending_std-2.cpp:7:10: warning: unused
+/home/nick/diabloforum/study/2026-12-12/examples/final-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/floating_literal-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/fold-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/for-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-10.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-3.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/friend-8.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function-20.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function-35.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function-37.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-17.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/function_template-17.cpp:7:9: error: 'B<A
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-34.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-36.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-38.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-40.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-42.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-44.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-46.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/function_template-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/functions-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/functions-1.cpp:4:14: error: use of undec
+/home/nick/diabloforum/study/2026-12-12/examples/goto-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/if-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/if-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-4.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/implicit_cast-4.cpp:17:62: error: expecte
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-4.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/implicit_conversion-4.cpp:17:62: error: e
+/home/nick/diabloforum/study/2026-12-12/examples/initialization-2.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/initialization-2.cpp:4:2: error: 'a.h' fi
+/home/nick/diabloforum/study/2026-12-12/examples/initializer_list-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/initializer_list-5.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/initializer_list-5.cpp:29:9: warning: 'x'
+/home/nick/diabloforum/study/2026-12-12/examples/integer_literal-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-11.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-18.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/lambda-20.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/language_linkage-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/language_linkage-0.cpp:8:9: warning: unus
+/home/nick/diabloforum/study/2026-12-12/examples/list_initialization-2.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/list_initialization-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/main_function-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-10.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-2.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/member_functions-2.cpp:3:16: error: 'S::n
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-3.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/member_functions-3.cpp:26:7: error: expre
+/home/nick/diabloforum/study/2026-12-12/examples/member_functions-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-5.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/member_template-5.cpp:4:10: error: 'A<cha
+/home/nick/diabloforum/study/2026-12-12/examples/member_template-7.cpp	0	0	0	/home/nick/diabloforum/study/2026-12-12/examples/member_template-7.cpp:21:8: warning: unus
+/home/nick/diabloforum/study/2026-12-12/examples/modules-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/modules-1.cpp:2:1: error: FTLC does not s
+/home/nick/diabloforum/study/2026-12-12/examples/modules-13.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/modules-13.cpp:2:1: error: FTLC does not 
+/home/nick/diabloforum/study/2026-12-12/examples/modules-4.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/modules-4.cpp:2:1: error: FTLC does not s
+/home/nick/diabloforum/study/2026-12-12/examples/modules-5.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/modules-5.cpp:2:1: error: FTLC does not s
+/home/nick/diabloforum/study/2026-12-12/examples/modules-6.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/modules-6.cpp:2:1: error: FTLC does not s
+/home/nick/diabloforum/study/2026-12-12/examples/move_assignment-1.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/move_assignment-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/move_constructor-1.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/move_constructor-1.cpp:56:55: warning: 'a
+/home/nick/diabloforum/study/2026-12-12/examples/move_operator-1.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/move_operator-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace-13.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace-4.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/namespace_alias-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/nested_classes-3.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/nested_types-3.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept_spec-5.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/noexcept_spec-5.cpp:6:25: warning: unused
+/home/nick/diabloforum/study/2026-12-12/examples/noexcept_spec-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/nullptr-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/object-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/object-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/objects-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/objects-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_alternative-0.cpp	0	1	1	/home/nick/diabloforum/study/2026-12-12/examples/operator_alternative-0.cpp:21:9: error: u
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-12.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-15.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_arithmetic-8.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_assignment-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-8.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/operator_comparison-8.cpp:3:11: error: in
+/home/nick/diabloforum/study/2026-12-12/examples/operator_incdec-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_logical-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-3.cpp	1	1	0	/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-3.cpp:11:8: warnin
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_member_access-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operator_other-9.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operators-17.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operators-19.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/operators-5.cpp	0	0	0	/home/nick/diabloforum/study/2026-12-12/examples/operators-5.cpp:18:12: warning: unused va
+/home/nick/diabloforum/study/2026-12-12/examples/operators-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/overloaded_address-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/override-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/parameter_pack-21.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-7.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-7.cpp:24:10: error
+/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-8.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/partial_specialization-8.cpp:14:10: error
+/home/nick/diabloforum/study/2026-12-12/examples/pimpl-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/pimpl-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-11.cpp	0	0	0	/home/nick/diabloforum/study/2026-12-12/examples/pointer-11.cpp:8:9: warning: unused varia
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-12.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-12.cpp:7:10: error: use of undecl
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-13.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-13.cpp:10:10: error: use of undec
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-14.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-14.cpp:11:10: error: use of undec
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-15.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-15.cpp:14:10: error: use of undec
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-16.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-16.cpp:3:26: error: use of undecl
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-17.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-17.cpp:3:26: error: use of undecl
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-18.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-18.cpp:4:26: error: use of undecl
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-19.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/pointer-9.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/pointer-9.cpp:3:10: error: use of undecla
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-0.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-1.cpp:10:7: error: expec
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-3.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-3.cpp:5:12: error: 'p' i
+/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-5.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/qualified_lookup-5.cpp:1:25: error: 'B::f
+/home/nick/diabloforum/study/2026-12-12/examples/range-for-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reference-9.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/reference-9.cpp:4:12: error: use of undec
+/home/nick/diabloforum/study/2026-12-12/examples/reference_initialization-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/reinterpret_cast-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/return-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/rule_of_three-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/sfinae-3.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/sfinae-3.cpp:31:5: error: no matching fun
+/home/nick/diabloforum/study/2026-12-12/examples/sfinae-9.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/sizeof-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/sizeof...-0.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/sizeof...-0.cpp:9:59: warning: narrowing 
+/home/nick/diabloforum/study/2026-12-12/examples/statements-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/statements-0.cpp:5:10: error: use of unde
+/home/nick/diabloforum/study/2026-12-12/examples/statements-3.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/statements-3.cpp:4:23: error: variable ha
+/home/nick/diabloforum/study/2026-12-12/examples/static_assert-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/static_assert-0.cpp:22:19: error: static 
+/home/nick/diabloforum/study/2026-12-12/examples/static_cast-3.cpp	0	1	1	/home/nick/diabloforum/study/2026-12-12/examples/static_cast-3.cpp:41:56: error: cannot co
+/home/nick/diabloforum/study/2026-12-12/examples/storage_duration-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/string_literal-5.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-8.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/structured_binding-9.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/switch-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-36.cpp	1	1	0	/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-36.cpp:30:10:
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-38.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-38.cpp:8:1: e
+/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-8.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/template_argument_deduction-8.cpp:10:9: w
+/home/nick/diabloforum/study/2026-12-12/examples/template_parameters-20.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/template_parameters-31.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/template_specialization-0.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/throw-2.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/throw-2.cpp:10:14: error: use of undeclar
+/home/nick/diabloforum/study/2026-12-12/examples/throw-3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/transactional_memory-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/transactional_memory-0.cpp:8:5: error: us
+/home/nick/diabloforum/study/2026-12-12/examples/try_catch-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/tu_local-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/tu_local-1.cpp:2:1: error: FTLC does not 
+/home/nick/diabloforum/study/2026-12-12/examples/type_alias-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/typeid-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ub-13.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ub-15.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/ub-17.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-12/examples/ub-17.cpp:16:6: warning: narrowing conver
+/home/nick/diabloforum/study/2026-12-12/examples/ub-7.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/union-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/union-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/union-5.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/union-6.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/union-8.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-0.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/user_literal-0.cpp:10:5: error: no matchi
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/user_literal-1.cpp:3:5: error: unable to 
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-4.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/user_literal-7.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-13.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/using_declaration-13.cpp:13:45: error: us
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-12.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/value_category-3.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-12/examples/value_initialization-1.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-1.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/virtual-1.cpp:3:18: error: 'B::do_f()' is
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-2.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/virtual-2.cpp:1:25: error: 'A::f()' is de
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-4.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/virtual-4.cpp:33:12: error: no overload o
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-8.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-12/examples/virtual-8.cpp:39:6: warning: unused varia
+/home/nick/diabloforum/study/2026-12-12/examples/virtual-9.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/while-2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-12/examples/zero_initialization-0.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-13/ctor-specialization/a-plain-member-template.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/ctor-specialization/b-explicit-spec-ctor.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-13/ctor-specialization/b-explicit-spec-ctor.cpp:5:5: 
+/home/nick/diabloforum/study/2026-12-13/ctor-specialization/c-explicit-template-arg-at-call.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-13/ctor-specialization/c-explicit-template-arg-at-cal
+/home/nick/diabloforum/study/2026-12-13/ctor-specialization/d-spec-before-primary.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/ctor-specialization/e-member-func-template-spec.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-13/examples/case-121267.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/examples/case-122738.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/examples/case-123030.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-13/examples/case-123305.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/examples/case-128317.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/examples/case-128321.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-13/examples/case-128323.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-14/examples/case-116967.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-14/examples/case-119247.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-14/examples/case-119247.cpp:5:34: error: expression i
+/home/nick/diabloforum/study/2026-12-14/examples/case-124600.cpp	1	0	1	/home/nick/diabloforum/study/2026-12-14/examples/case-124600.cpp:5:19: error: variable has
+/home/nick/diabloforum/study/2026-12-14/examples/case-129335.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-14/gcc-129335-fix/minimal-repro.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-14/gcc-129335-fix/operator-sM7njsvK4-noICE.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-14/gcc-129335-fix/reporter-vqKhr13Mx-ICEs.cpp	1	0	0	
+/home/nick/diabloforum/study/2026-12-14/i139387-fix/control-member-specialization.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-14/i139387-fix/control-valid-specialization.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-14/i139387-fix/issue-original-ctor.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-14/i139387-fix/repro-a.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-15/gcc-129335-fix/minimal-repro.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/bad_expected_access_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/forward_list_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/m1.cpp	1	1	1	ftlc: error: no definition of 'main'
+/home/nick/diabloforum/study/2026-12-18/evidence/multimap_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/multiset_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/stack_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/t19_alias_lambda_tmpl_param_default.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/unordered_multiset_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-18/evidence/z5.cpp	1	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/arrive_and_wait_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/b1.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/b3.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/bad_expected_access_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/c1.cpp	1	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/common_type_tuple_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/d1.cpp	1	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/d5.cpp	1	0	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/d6.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/forward_list_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/is_swappable_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/multimap_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/multiset_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/request_stop_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/stof_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/strong_order_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-19/evidence/unordered_multiset_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/assume_aligned_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/atomic_flag_test_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/atomic_wait_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/get_terminate_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/is_other_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/make_exception_ptr_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/move_sentinel_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/suspend_always_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/suspend_never_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-20/evidence/terminate_handler_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/atomic_init_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/atomic_signal_fence_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/copy_symlink_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/directory_options_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/incrementable_traits_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/inout_ptr_clang_assert_min.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-21/evidence/inout_ptr_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-23/evidence/compare_exchange.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-23/evidence/fetch_add.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-23/evidence/fetch_and.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-23/evidence/fetch_min.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-23/evidence/fetch_min.cpp:8:19: error: no member func
+/home/nick/diabloforum/study/2026-12-23/evidence/is_lock_free.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-23/evidence/test_flag.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/06-例子-read_symlink-100环循环.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/08-更正-用visited集合检测环.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/atomic_notify_all.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-24/evidence/atomic_notify_all.cpp:10:13: warning: unu
+/home/nick/diabloforum/study/2026-12-24/evidence/atomic_ref_is_lock_free_example_192726.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/atomic_s16_cost_bench.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/atomic_three_cost_bench.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/common_type.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/dir_options_new.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/dolex2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/fetch_sub.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/is_lock_free_38types.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/is_lock_free_example.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/operator_arith.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/operator_inc_dec.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/read_symlink_cycle_100.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/read_symlink_cycle_visited_set.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/symfollow.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/symlink_tool.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/symloop.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-24/evidence/symorder.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex01_hh_mm_ss_accessors.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex02_hh_mm_ss_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex03_weekday_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex04_month_day_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex05_atomic_ref_operator_arith2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex06_atomic_ref_operator_arith3.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex07_year_month_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex08_weak_from_this.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex09_hard_link_count.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex10_iter_move.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex11_is_sufficiently_aligned.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-25/ex11_is_sufficiently_aligned.cpp:8:18: error: use 
+/home/nick/diabloforum/study/2026-12-25/ex12_month_weekday_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex13_path_cmp.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex14_move_iterator_plus.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex15_forward_list.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-25/ex16_year_month_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex01_atomic_fetch_xor.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex02_atomic_notify_all.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex03_atomic_notify_one.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex04_atomic_flag_notify_all.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex05_day_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex06_weekday_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex07_month_weekday_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex08_ranges_less.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex09_ranges_greater.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex10_bit_and_void.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex11_reference_wrapper.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-26/examples/ex12_copyable_function.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex13_weekday_indexed_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex14_month_day_last_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex15_month_weekday_last_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex16_year_month_day_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex17_year_month_day_last_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex18_year_month_weekday_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex19_year_month_day_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex20_weekday_last_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex21_month_weekday_last_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex22_year_month_weekday_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex23_hh_mm_ss_duration.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex24_clock_cast.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex25_month_day_last_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex26_zoned_time_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-27/examples/ex27_atomic_fetch_max.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/06-named-comparison-meaning.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/07-ex39-fetch-max-rewritten.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/08-ex40-fetch-min-rewritten.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-28/08-ex40-fetch-min-rewritten.cpp:15:26: error: no m
+/home/nick/diabloforum/study/2026-12-28/09-fallback-four-types.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/10-clause-recon-cmp-three_way_comparable.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/day_ce.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/day_specs.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/ex05_day_formatter.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/ex20_weekday_last_operator_ltlt.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/ex27_atomic_fetch_max.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/ex33_partial_order.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/fetch_max_new.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/max_det.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/max_race.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/wl.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/wl_locale.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/wl_locale2.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/wl_new.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/5w1h-evidence/wl_ok.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/clause-recon-atomics/e_rmw_count.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/ex39_atomic_ref_fetch_max.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/ex40_atomic_ref_fetch_min.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-28/ex40_atomic_ref_fetch_min.cpp:15:26: error: no mem
+/home/nick/diabloforum/study/2026-12-28/examples/ex28_named_comparison_functions.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex29_partial_ordering.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex30_iter_swap.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex31_lcg_engine.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex32_weak_order.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex33_partial_order.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex34_common_comparison_category.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex35_mersenne_twister.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex36_shuffle_order_engine.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex37_weak_ordering.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-28/examples/ex37_weak_ordering.cpp:11:77: warning: co
+/home/nick/diabloforum/study/2026-12-28/examples/ex39_atomic_ref_fetch_max.cpp	1	1	0	
+/home/nick/diabloforum/study/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-28/examples/ex40_atomic_ref_fetch_min.cpp:15:26: erro
+/home/nick/diabloforum/study/2026-12-28/examples/three_way_comparable.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/iso646_compl_binary_bad.cpp	1	1	1	/home/nick/diabloforum/study/2026-12-28/iso646_compl_binary_bad.cpp:2:45: error: expected 
+/home/nick/diabloforum/study/2026-12-28/iso646_list.cpp	0	0	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e1_arithmetic_narrow.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e2_hierarchy_decay.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e3_cpo_decay_rule.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e4_sort_nan.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e4b_sort_nan_vs_partial.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e5_decay_array.cpp	0	1	0	/home/nick/diabloforum/study/2026-12-28/partial-order-core/e5_decay_array.cpp:20:8: warnin
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e6_fp_vs_double.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/e_decay_narrow.cpp	0	1	0	
+/home/nick/diabloforum/study/2026-12-28/partial-order-core/ex_partial_order_new.cpp	0	1	0	
