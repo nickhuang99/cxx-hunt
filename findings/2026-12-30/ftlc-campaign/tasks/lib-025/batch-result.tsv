@@ -1,0 +1,20 @@
+1	named requirements: LegacyIterator / iterator_traits	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+2	containers library: vector/list/map basics	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 312b7f885dfb identical
+3	std::swap(std::stack)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 032e24dae0bb identical
+4	std::swap(std::unordered_map)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 d734ab179aaf identical
+5	std::unordered_map::find	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 e9a914f07a88 identical
+6	std::span::size	P0122R7	0	0	0	true	支持	3-way cc=0 run=0 md5 a71c10c4a527 identical
+7	std::ranges::get(std::ranges::subrange)	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 27ab228eeae7 identical
+8	std::tuple_size<std::ranges::subrange>	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 ee36598f880a identical
+9	std::swap(std::array)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 f6863cecb869 identical
+10	std::swap(std::unordered_set)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 15c35fab6d05 identical
+11	std::unordered_set::find	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 2b5aa27d53cc identical
+12	std::deque basics	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 0abff38419ae identical
+13	std::swap(std::deque)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 7f614c432df4 identical
+14	std::swap(std::queue)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 7acac25a835b identical
+15	std::swap(std::forward_list)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 d14605530210 identical
+16	std::swap(std::unordered_multimap)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 99bfba5b6880 identical
+17	std::unordered_multimap::find	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+18	std::swap(std::multiset)	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 867fab1db222 identical
+19	std::multiset::find	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 99bfba5b6880 identical
+20	std::set basics	N/A	0	0	0	true	支持	3-way cc=0 run=0 md5 1626dcf94b81 identical
