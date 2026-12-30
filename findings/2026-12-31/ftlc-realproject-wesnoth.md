@@ -258,3 +258,9 @@ int main(){ return preprocessor_data::token_desc::token_type::start == 'x'; }
   - `r1.cpp`（类内 friend operator== 对嵌套 enum class）→ ftlc rc=1 `no match for 'operator=='`；gcc/clang rc=0 ✔
 - 已据其提两条 ftlc issue（正文含 godbolt 短链 + Dedup 节 + comment）：**#1843**（https://godbolt.org/z/5TPq3hxaE）、**#1844**（https://godbolt.org/z/4qd3Gq3oG）。
 - 关键数字接受：623 个 src/*.cpp → stage C 135 过（21.7%）；缺头 463（SDL3 427）、boost 探针 20、ftlc 真 bug 5；g++16 对照 116 个全过，ftlc 快 17.5×、RSS 低 3.1×。
+
+## 10. 追加：Wesnoth 第 5 条真 bug（lower_bound 比较器）最小化并提 issue #1854（HP 07:4x）
+- 报告 §5 的 `src/server/wesnothd/metrics.cpp:83` 错误复现为 12 行 `cv2.cpp`：`std::vector<sample> v(2); std::lower_bound(v.begin(), v.end(), n, cmp())`，`sample` 有 **非 const** 转换函数 `operator const span&()`；ftlc rc=1 `no matching member function for call to 'operator()(const sample, const span)'`，g++16.2 与 clang22.1.8 均 rc=0。
+- 根因实测：ftlc 把元素当 `const sample` 传给 comparator（`operator()` 参数 `(const sample, const span)`），而 vector<T>::iterator 解引用是 `T&`（非 const），非 const 转换函数可用。对照 `const sample cs; const span& b=cs;` 三家都正确拒绝（cv1/cv3.cpp）。
+- 已提 **#1854** https://godbolt.org/z/Wqafj1c8q（正文含 godbolt 短链+Dedup，comment 8237442833）。
+- 至此 Wesnoth 报告的 4 条真 bug（views 用 using、friend operator==、&std::operator<<、lower_bound 比较器）全部提为 issue：#1843、#1844、#1848、#1854。
