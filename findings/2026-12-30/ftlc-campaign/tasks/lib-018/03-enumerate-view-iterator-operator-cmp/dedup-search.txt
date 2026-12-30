@@ -1,0 +1,7 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30
+q1: repo:rysana-os/ftlc enumerate_view -> 3: #1521 open (enumerate_view::iterator has no base()), #1367 open (enumerate_view falsely models common_range), #1522 open (slide/adjacent common_range) — none about nested typedefs
+q2: repo:rysana-os/ftlc enumerate_view+iterator_concept -> 0
+q3: repo:rysana-os/ftlc enumerate_view+iterator_category -> 0
+q4: repo:rysana-os/ftlc iterator_concept+enumerate -> 0
+q5: repo:rysana-os/ftlc enumerate_view+nested -> 0
+=> no duplicate of "enumerate_view::iterator lacks iterator_concept / iterator_category" -> new draft.

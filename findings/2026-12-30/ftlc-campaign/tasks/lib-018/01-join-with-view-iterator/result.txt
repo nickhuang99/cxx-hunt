@@ -1,0 +1,11 @@
+# 01-join-with-view-iterator -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=7d7d56defd6b out='deref=ab-c back=- | bidi=1 fwd=1 dflt=1 valsize=1\nscan=8 eq_begin_end=0\nconst_deref=a\n'
+run clang rc=0 md5=7d7d56defd6b out='deref=ab-c back=- | bidi=1 fwd=1 dflt=1 valsize=1\nscan=8 eq_begin_end=0\nconst_deref=a\n'
+ftlc  cc=1 err="/home/nick/workspace/01a2c6a1-6952-7905-9679-b552ac8a1b9c/findings/2026-12-30/ftlc-campaign/tasks/lib-018/01-join-with-view-iterator/case.cpp:28:47: error: cannot convert '__join_with_it<std::string*, __ranges_single_view<char>>' to '__join"
+
+verdict=DIFF

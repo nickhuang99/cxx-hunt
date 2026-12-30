@@ -1,0 +1,11 @@
+# 03-enumerate-view-iterator-operator-cmp -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=0247c88c9580 out='eq0=1 ne0=0 eq1=0 ne1=1\nlt=1 le=1 gt=0 ge=0 cmp=1 cmp2=1\nadv_cmp=1 eq_self=1\niterator_concept=1 iterator_category=1\n'
+run clang rc=0 md5=0247c88c9580 out='eq0=1 ne0=0 eq1=0 ne1=1\nlt=1 le=1 gt=0 ge=0 cmp=1 cmp2=1\nadv_cmp=1 eq_self=1\niterator_concept=1 iterator_category=1\n'
+run ftlc  rc=0 md5=cd7320bc32fc out='eq0=1 ne0=0 eq1=0 ne1=1\nlt=1 le=1 gt=0 ge=0 cmp=1 cmp2=1\nadv_cmp=1 eq_self=1\niterator_concept=0 iterator_category=0\n'
+
+verdict=DIFF

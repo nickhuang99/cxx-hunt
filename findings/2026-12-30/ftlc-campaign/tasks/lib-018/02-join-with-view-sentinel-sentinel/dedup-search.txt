@@ -1,0 +1,5 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30
+q1: repo:rysana-os/ftlc join_with_view -> 1: #803 open (adaptor eagerly materializes; unrelated to sentinel/iterator const-conversion)
+q2: repo:rysana-os/ftlc join_with_view+sentinel -> 0
+q3: repo:rysana-os/ftlc join_with_view+const_sentinel -> 0
+=> same root cause as 01-join-with-view-iterator (no const-variant converting ctor on __join_with_it / sentinel), new draft lives in 01.

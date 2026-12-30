@@ -1,0 +1,11 @@
+# 02-join-with-view-sentinel-sentinel -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=89874946dc3d out='S_dflt=1 CS_dflt=1 same_type=1\nbegin_eq_constsent=0\nscan=5 at_end=0\nconst_scan=5\ncs2_eq=0\n'
+run clang rc=0 md5=89874946dc3d out='S_dflt=1 CS_dflt=1 same_type=1\nbegin_eq_constsent=0\nscan=5 at_end=0\nconst_scan=5\ncs2_eq=0\n'
+ftlc  cc=1 err="/home/nick/workspace/01a2c6a1-6952-7905-9679-b552ac8a1b9c/findings/2026-12-30/ftlc-campaign/tasks/lib-018/02-join-with-view-sentinel-sentinel/case.cpp:33:47: error: cannot convert '__join_with_it<std::string*, __ranges_single_view<char>>' t"
+
+verdict=DIFF
