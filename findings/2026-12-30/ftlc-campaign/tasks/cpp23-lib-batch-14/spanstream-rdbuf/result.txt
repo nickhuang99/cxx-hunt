@@ -1,0 +1,21 @@
+# spanstream-rdbuf -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=65209aa20bd5baff1e1bc03ad4eb3f6b out='A:1|3|3\nB:abc\nC:3\nD:const=1\n'
+run clang rc=0 md5=65209aa20bd5baff1e1bc03ad4eb3f6b out='A:1|3|3\nB:abc\nC:3\nD:const=1\n'
+run ftlc  rc=0 md5=65209aa20bd5baff1e1bc03ad4eb3f6b out='A:1|3|3\nB:abc\nC:3\nD:const=1\n'
+
+-- repro_min.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+run clang rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+compile_err_first(ftlc): repro_min.cpp:5:15: error: static assertion failed: rdbuf() must be noexcept
+
+FTM probe (-dM -E after #include <spanstream> <ostream> <sstream>):
+  __cpp_lib_spanstream 202106L: ftlc/gcc/clang  (same)
+  __cpp_lib_print: ftlc 202207L vs gcc/clang 202406L -> known #701 (FTM value drift, not re-reported)
+  __cpp_lib_syncbuf 201803L: same 3
+  __cpp_lib_ispanstream: none of 3 define it

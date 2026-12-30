@@ -1,0 +1,11 @@
+# GitHub issue dedup — 2026-12-30
+# (a) GitHub anonymous search API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>
+# (b) local snapshot of 1274 issues: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (grep of title+body)
+q: "spanbuf" -> 2 hits: #826 (spanbuf::seekoff which bits), #825 (ispanstream::span() ignores rdbuf()->span()) — unrelated to copy ctor/assignment deletion or noexcept
+q: "ispanstream" -> 1 hit: #825 — unrelated
+q: "spanstream" -> 2 hits: #825, #826 — unrelated
+q: "rdbuf+noexcept" -> 0 hits
+local snapshot grep for "rdbuf"/"noexcept"/"spanbuf"/"ispanstream":
+  #1253 (noexcept plus<int>), #1172/#1272 (is_copy_assignable requires expression), #825/#826 — none about spanstream family special members / rdbuf noexcept
+=> NOT a duplicate: no existing issue about basic_spanbuf copy ctor/copy assignment not being deleted, or ispanstream/spanstream::rdbuf missing noexcept.
+(API rate limit hit after 6 anonymous queries: "API rate limit exceeded" on the 6th — the remaining checks used the local 1274-issue snapshot.)
