@@ -1,0 +1,13 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 12-p0614r1-init-statements-range-for — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=864cdc71e42dd650a90f69f887c24c08
+STDOUT(ftlc): sum=63\n10 20 30 dtor 1\n\ni=0 x=10\n
+CASE: min_redeclaration.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: redeclaration of 'int x'
+clang23_ERR: error: redefinition of 'x'

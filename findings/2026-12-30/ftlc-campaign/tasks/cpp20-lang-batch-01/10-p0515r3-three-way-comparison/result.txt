@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 10-p0515r3-three-way-comparison — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=f76257e7602f66738687c4d665e210ad
+STDOUT(ftlc): c1<c2=1 c1==c2=0 c1!=c2=1 c2>c1=1\nx<y=1 x<=y=1 x>y=0 x!=y=1\nint_lt=1 eq=1\nstr_lt=1\ndbl_lt=1 unord=1\n
+CASE: neg_no_eq.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: use of deleted function 'constexpr auto Bad::operator<=>(const Bad&) const'
+clang23_ERR: error: object of type 'Bad' cannot be compared because its 'operator<=>' is implicitly deleted
+ftlc_ERR: 10-p0515r3-three-way-comparison/neg_no_eq.cpp:5:37: error: call to deleted function 'Bad::operator<=>(const Bad&)'

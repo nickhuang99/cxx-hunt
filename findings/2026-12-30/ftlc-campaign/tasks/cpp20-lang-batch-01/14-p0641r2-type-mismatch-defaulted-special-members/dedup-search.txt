@@ -1,0 +1,12 @@
+GitHub issue duplicate search — 14-p0641r2-type-mismatch-defaulted-special-members (ftlc accepts explicitly-defaulted copy assignment operator taking the class by value (ill-formed per [dcl.fct.def.default]))
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+Also scanned our own 41 filed issues #1211-#1263 (titles fetched via /repos/rysana-os/ftlc/issues/<n>): none matches this case.
+
+QUERY: "defaulted copy assignment operator value" total=1 (#1185) — unrelated
+QUERY: "explicitly defaulted operator= by value" total=1 (#1185) — unrelated
+QUERY: "defaulted operator= by value" total=0
+QUERY: "P0641R2" total=0
+QUERY: "P0641" total=0
+QUERY: "defaulted copy assignment operator parameter" total=3 (#1185, #193, #480) — none about by-value parameter
+
+Conclusion: no existing issue covers it; not a duplicate.

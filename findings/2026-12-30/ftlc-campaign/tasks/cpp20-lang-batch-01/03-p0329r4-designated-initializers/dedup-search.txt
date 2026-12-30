@@ -1,0 +1,11 @@
+GitHub issue duplicate search — 03-p0329r4-designated-initializers (ftlc accepts designated initializers for a non-aggregate class (ill-formed per [dcl.init.aggr]))
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+Also scanned our own 41 filed issues #1211-#1263 (titles fetched via /repos/rysana-os/ftlc/issues/<n>): none matches this case.
+
+QUERY: "designated initializer" total=5 (#315, #45, #201, #185, #256) — none about non-aggregate designated init
+QUERY: "designated initializer non-aggregate" total=0
+QUERY: "non-aggregate" total=4 (#1236, #1234, #384, #701) — unrelated
+QUERY: "designated initializers non-aggregate" total=0
+QUERY: "P0329R4" total=0
+
+Conclusion: no existing issue covers it; not a duplicate.

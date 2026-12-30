@@ -1,0 +1,26 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 03-p0329r4-designated-initializers — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=b3fa6a6d354bd43e3ec7e5eebd7087f7
+STDOUT(ftlc): p1=1,2 p2=0,5 p3=3,0 o=0,9,4 w=1,20,3\n
+CASE: min_designated_non_aggregate.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: designated initializers cannot be used with a non-aggregate type 'NA'
+clang23_ERR: error: initialization of non-aggregate type 'NA' with a designated initializer list
+CASE: neg_duplicate.cpp
+MATRIX: gcc_cc=1 clang_cc=0 ftlc_cc=0 gcc_run=NA clang_run=2 ftlc_run=2 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: '.x' designator used multiple times in the same initializer list
+CASE: neg_mix.cpp
+MATRIX: gcc_cc=1 clang_cc=0 ftlc_cc=1 gcc_run=NA clang_run=1 ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: either all initializer clauses should be designated or none of them should be
+ftlc_ERR: 03-p0329r4-designated-initializers/neg_mix.cpp:3:27: error: either all initializer clauses should be designated or none of them should be
+CASE: neg_order.cpp
+MATRIX: gcc_cc=1 clang_cc=0 ftlc_cc=0 gcc_run=NA clang_run=2 ftlc_run=2 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: designator order for field 'P::x' does not match declaration order in 'P'

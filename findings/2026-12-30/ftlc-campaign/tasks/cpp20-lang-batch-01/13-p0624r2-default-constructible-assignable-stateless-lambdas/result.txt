@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 13-p0624r2-default-constructible-assignable-stateless-lambdas — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=8fb7df4ce095678702a7a354c4c3ede8
+STDOUT(ftlc): l2=42\nt=7\nv=321\ncap=1\n
+CASE: neg_default_ctor_capture.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: use of deleted function 'main()::<lambda()>::<lambda>()'
+clang23_ERR: error: no matching constructor for initialization of 'decltype(l)' (aka '(lambda at 13-p0624r2-default-constructible-assignable-stateless-lambdas/neg_default_ctor_capture.cpp:2:34)')
+ftlc_ERR: 13-p0624r2-default-constructible-assignable-stateless-lambdas/neg_default_ctor_capture.cpp:2:65: error: call to deleted default constructor of '(lambda)'

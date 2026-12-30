@@ -1,0 +1,10 @@
+GitHub issue duplicate search — 12-p0614r1-init-statements-range-for (ftlc accepts redeclaration of the range-for init-statement variable (ill-formed per [stmt.ranged]))
+repo:rysana-os/ftlc, GitHub Search API, run 2026-12-30 (anonymous, unauthenticated; rate limit 10 req/min)
+Also scanned our own 41 filed issues #1211-#1263 (titles fetched via /repos/rysana-os/ftlc/issues/<n>): none matches this case.
+
+QUERY: "range-for init-statement redeclaration" total=0
+QUERY: "redeclaration range-for" total=0
+QUERY: "P0614R1" total=0
+QUERY: "redeclaration" total=3 (#1036, #72, #444) — unrelated
+
+Conclusion: no existing issue covers it; not a duplicate.

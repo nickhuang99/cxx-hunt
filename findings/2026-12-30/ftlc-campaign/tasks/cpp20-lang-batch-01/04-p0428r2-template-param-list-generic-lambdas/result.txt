@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 04-p0428r2-template-param-list-generic-lambdas — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=a9199c37308b138e0619df7f3bb3e72b
+STDOUT(ftlc): l_int=4 l_dbl=3.5\nn=42\npick=8\nnested=42\n
+CASE: neg_unused_param.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: expected primary-expression before 'int'
+clang23_ERR: error: 'operator()' does not name a template but is followed by template arguments
+ftlc_ERR: 04-p0428r2-template-param-list-generic-lambdas/neg_unused_param.cpp:2:55: error: this lambda cannot take template arguments

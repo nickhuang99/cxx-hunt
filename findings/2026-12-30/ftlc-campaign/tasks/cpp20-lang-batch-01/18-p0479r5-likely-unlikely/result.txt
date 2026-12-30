@@ -1,0 +1,16 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 18-p0479r5-likely-unlikely — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=2dbb5588c1261c3d4f7ab8975ff1c71e
+STDOUT(ftlc): s=92\n
+CASE: neg_both.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=0 gcc_run=1 clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+clang23_ERR: error: 'unlikely' and 'likely' attributes are not compatible
+CASE: neg_likely_on_declaration.cpp
+MATRIX: gcc_cc=0 clang_cc=1 ftlc_cc=0 gcc_run=1 clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+clang23_ERR: error: 'likely' attribute cannot be applied to a declaration

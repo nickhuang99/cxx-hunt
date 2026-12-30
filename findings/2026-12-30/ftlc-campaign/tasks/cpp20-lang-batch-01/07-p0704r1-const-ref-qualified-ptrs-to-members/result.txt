@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 07-p0704r1-const-ref-qualified-ptrs-to-members — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=0d2c1682d52fc67fc60c322afb429620
+STDOUT(ftlc): p1=5 p2=10 p3=15\n
+CASE: neg_nonconst_ref_qualified.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: pointer-to-member-function type 'int (S::*)() &&' requires an rvalue
+clang23_ERR: error: pointer-to-member function type 'int (S::*)() &&' can only be called on an rvalue
+ftlc_ERR: 07-p0704r1-const-ref-qualified-ptrs-to-members/neg_nonconst_ref_qualified.cpp:3:54: error: pointer to &&-qualified member function called on an lvalue

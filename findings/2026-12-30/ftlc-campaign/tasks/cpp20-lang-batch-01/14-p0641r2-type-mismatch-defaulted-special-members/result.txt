@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 14-p0641r2-type-mismatch-defaulted-special-members — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=48bde776daa7ddf46d8200a48621fb17
+STDOUT(ftlc): b2.x=100 b2.y=2\nb3.x=200\nw2=3\n
+CASE: min_defaulted_assign_by_value.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=0 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: defaulted declaration 'X& X::operator=(X)' does not match the expected signature
+clang23_ERR: error: the parameter for an explicitly-defaulted copy assignment operator must be an lvalue reference type
+CASE: neg_deleted_move.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: use of deleted function 'W::W(W&&)'
+clang23_ERR: error: call to implicitly-deleted copy constructor of 'W'
+ftlc_ERR: 14-p0641r2-type-mismatch-defaulted-special-members/neg_deleted_move.cpp:4:21: error: call to deleted copy constructor of 'W'

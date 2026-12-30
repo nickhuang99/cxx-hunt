@@ -1,0 +1,19 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 02-p0306r4p1042r1-va-opt — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=dd2da6b62b3b5ebf82fa7aa5b8f9680a
+STDOUT(ftlc): r1=123 400\nr2=0 10\nstr=[][x]\nnum=0 1\n
+CASE: min_nested_va_opt.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=NA clang_run=NA ftlc_run=1 same_out=NA out_md5=NA
+STDOUT(ftlc): 
+gcc16_ERR: error: '__VA_OPT__' may not appear in a '__VA_OPT__'
+clang23_ERR: error: __VA_OPT__ cannot be nested within its own replacement tokens
+CASE: neg_va_opt_outside.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=NA clang_run=NA ftlc_run=NA same_out=NA out_md5=NA
+STDOUT(ftlc): NA (compile failed)
+gcc16_ERR: error: expected ';' before '__VA_OPT__'
+clang23_ERR: error: expected ';' after return statement
+ftlc_ERR: 02-p0306r4p1042r1-va-opt/neg_va_opt_outside.cpp:2:23: error: expected ';' but found 'identifier'
