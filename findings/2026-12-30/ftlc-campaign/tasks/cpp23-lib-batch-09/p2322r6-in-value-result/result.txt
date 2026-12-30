@@ -1,0 +1,12 @@
+# p2322r6-in-value-result — ranges::in_value_result (P2322R6)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d8a26a5276fa2d1a3d6dedf4a70ecc49 out=in=1 value=2|sb=1,2|conv=1,2|ctad=3,4.5|size=8|
+clang_run_rc=0 md5=d8a26a5276fa2d1a3d6dedf4a70ecc49 out=in=1 value=2|sb=1,2|conv=1,2|ctad=3,4.5|size=8|
+ftlc_run_rc=0 md5=d8a26a5276fa2d1a3d6dedf4a70ecc49 out=in=1 value=2|sb=1,2|conv=1,2|ctad=3,4.5|size=8|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 d8a26a5276fa2d1a3d6dedf4a70ecc49; aggregate, CTAD, conversion op, trivially copyable, sizeof=8
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

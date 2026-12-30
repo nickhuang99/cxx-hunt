@@ -1,0 +1,12 @@
+# p2440r1-out-value-result — ranges::out_value_result (P2322R6)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=16130c48cc1b57cf9d7f429c7606ae3d out=out=5 value=6|sb=5,6|conv=5,6|iota_ret out_off=3 value=8 buf=5,6,7|alias_ok=1|
+clang_run_rc=0 md5=16130c48cc1b57cf9d7f429c7606ae3d out=out=5 value=6|sb=5,6|conv=5,6|iota_ret out_off=3 value=8 buf=5,6,7|alias_ok=1|
+ftlc_run_rc=0 md5=16130c48cc1b57cf9d7f429c7606ae3d out=out=5 value=6|sb=5,6|conv=5,6|iota_ret out_off=3 value=8 buf=5,6,7|alias_ok=1|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 16130c48cc1b57cf9d7f429c7606ae3d; aggregate/CTAD/conversion/sizeof; iota_result alias is_same_v + iota returns it
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

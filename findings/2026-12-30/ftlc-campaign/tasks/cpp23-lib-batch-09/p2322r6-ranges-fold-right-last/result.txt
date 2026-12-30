@@ -1,0 +1,12 @@
+# p2322r6-ranges-fold-right-last — ranges::fold_right_last (P2322R6)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=5c5f9a2ac85f75d100252cacfe9fed19 out=has=1 val=33|empty_has=0|one=7|
+clang_run_rc=0 md5=5c5f9a2ac85f75d100252cacfe9fed19 out=has=1 val=33|empty_has=0|one=7|
+ftlc_run_rc=0 md5=5c5f9a2ac85f75d100252cacfe9fed19 out=has=1 val=33|empty_has=0|one=7|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 5c5f9a2ac85f75d100252cacfe9fed19; empty->nullopt, single->element
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

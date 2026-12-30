@@ -1,0 +1,12 @@
+# p1659r3-ranges-ends-with — ranges::ends_with (P1659R3)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=595629d36be7509d6d81769c3dbc18ec out=ew=1 ew2=0 empty=1 long=0|ints=1|pred=1|constexpr=1|
+clang_run_rc=0 md5=595629d36be7509d6d81769c3dbc18ec out=ew=1 ew2=0 empty=1 long=0|ints=1|pred=1|constexpr=1|
+ftlc_run_rc=0 md5=595629d36be7509d6d81769c3dbc18ec out=ew=1 ew2=0 empty=1 long=0|ints=1|pred=1|constexpr=1|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 595629d36be7509d6d81769c3dbc18ec; string_view + int vector + custom predicate + constexpr std::array all same
+# ftm: __cpp_lib_ranges_starts_ends_with=202106L gcc/clang, UNDEF ftlc (known #701 class)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

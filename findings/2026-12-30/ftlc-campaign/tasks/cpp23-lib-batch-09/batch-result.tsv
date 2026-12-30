@@ -1,0 +1,20 @@
+p0476r2-bit-cast	std::bit_cast()	P0476R2	0	0	0	true	支持	constexpr static_assert 0x3f800000 + double/bytes round-trip identical all 3 (md5 5140b43569e120ac10696523fd4f28b6); neg sizeof mismatch bit_cast<uint64_t>(float) rejected by all 3
+p1223r5-find-last-nonranges	find_last / find_last_if / find_last_if_not（非 ranges 的 std:: 名）	—	1	1	1	n/a	拒绝	非 ranges std::find_last 三方都不存在：gcc 'find_last is not a member of std', clang 'no member named find_last', ftlc 'use of undeclared identifier find_last' → 三方一致拒绝（负例确认无误）。ranges 版见 p1223r5-ranges-find-last
+p1223r5-ranges-find-last	ranges::find_last / find_last_if / find_last_if_not	P1223R5	0	0	0	true	支持	3-way cc=0 run md5 e63ab276c68247013060c2fd26ab4267; empty range -> empty subrange begin==end; iterator form + constexpr OK
+p1272r4-byteswap	std::byteswap	P1272R4	0	0	0	true	支持	3-way cc=0 run md5 e29e191666d01adba42b17da004ffd91; 8/16/32/64-bit signed+unsigned + constexpr static_assert; neg float arg rejected by all 3
+p1659r3-ends-with-nonranges	string/string_view::ends_with	P0457R2	0	0	0	true	支持	member string_view/string ends_with identical all 3 (md5 1f984e9395b12ba3fa4fa88b335ec692)
+p1659r3-ranges-ends-with	ranges::ends_with	P1659R3	0	0	0	true	支持	3-way cc=0 run md5 595629d36be7509d6d81769c3dbc18ec; string_view + int vector + custom predicate + constexpr std::array all same
+p1659r3-ranges-starts-with	ranges::starts_with	P1659R3	0	0	0	true	支持	3-way cc=0 run md5 7d89b3ed99fad058f94b312d64862266; empty needle, longer needle, int vector, predicate, constexpr all same
+p1659r3-starts-with-nonranges	string_view::starts_with	P0457R2	0	0	0	true	支持	member string_view starts_with identical all 3 (md5 3d16bb3fffda10e3810b0bacea645a5e)
+p1679r3-contains	string/string_view::contains	P1679R3	0	0	0	true	支持	string/string_view contains (char*, char, empty view) identical all 3 (md5 fdfad2e5cda34d3090fa6f43d66dc2d7)
+p2302r4-ranges-contains	ranges::contains / contains_subrange	P2302R4	0	0	0	true	支持	3-way cc=0 run md5 6a93d379f60b36d4fc375278a154033a; empty needle=1, longer needle=0, projection, constexpr all same
+p2322r6-in-value-result	ranges::in_value_result	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 d8a26a5276fa2d1a3d6dedf4a70ecc49; aggregate, CTAD, conversion op, trivially copyable, sizeof=8
+p2322r6-ranges-fold-left	ranges::fold_left	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 4aa46b9508d5c951e523f2623dfcb0ab; sum/lambda/non-commutative order/empty/iter/different init type/constexpr
+p2322r6-ranges-fold-left-first	ranges::fold_left_first	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 2e4a0c8c3a31857c265a0eb67d341fb2; empty->nullopt, single->element, non-commutative order
+p2322r6-ranges-fold-left-first-with-iter	ranges::fold_left_first_with_iter	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 6d53c18d749f7724e29803fa37e7bc71; static_assert exact return type; empty -> value=nullopt, in==begin
+p2322r6-ranges-fold-left-with-iter	ranges::fold_left_with_iter	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 81e688fb1dc1a850a0c40e5f7924b86b; static_assert return type, structured binding, empty range
+p2322r6-ranges-fold-right	ranges::fold_right	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 e3289a9dbf015a4871299e256aa7c79b; order check (1-(2-(3-0))=2), string order, concat, empty, iter, constexpr
+p2322r6-ranges-fold-right-last	ranges::fold_right_last	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 5c5f9a2ac85f75d100252cacfe9fed19; empty->nullopt, single->element
+p2440r1-out-value-result	ranges::out_value_result	P2322R6	0	0	0	true	支持	3-way cc=0 run md5 16130c48cc1b57cf9d7f429c7606ae3d; aggregate/CTAD/conversion/sizeof; iota_result alias is_same_v + iota returns it
+p2440r1-ranges-iota	ranges::iota	P2440R1	0	0	0	true	支持	3-way cc=0 run md5 d37cf69ea607aa973fa2f20232e4dbd0; full range/subrange/empty/constexpr
+p2440r1-ranges-shift	ranges::shift_left / shift_right	P2440R1	0	0	0	true	支持	3-way cc=0 run md5 7c64ef8d48ceb8ce3cc3d6489947a9f1; n=0,2,5,9 and iterator form for both; subrange returned; n<0 is UB (gcc/clang abort rc=134, ftlc rc=0 — UB, not a DIFF)

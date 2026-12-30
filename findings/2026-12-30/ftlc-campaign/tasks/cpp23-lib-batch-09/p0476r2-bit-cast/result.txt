@@ -1,0 +1,12 @@
+# p0476r2-bit-cast — std::bit_cast() (P0476R2)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=5140b43569e120ac10696523fd4f28b6 out=ftm=201806|f=1.0|back=3f800000|d=3.141593|arr=11223344|constexpr_ok=1|
+clang_run_rc=0 md5=5140b43569e120ac10696523fd4f28b6 out=ftm=201806|f=1.0|back=3f800000|d=3.141593|arr=11223344|constexpr_ok=1|
+ftlc_run_rc=0 md5=5140b43569e120ac10696523fd4f28b6 out=ftm=201806|f=1.0|back=3f800000|d=3.141593|arr=11223344|constexpr_ok=1|
+run_same=true
+# verdict: 支持
+# note: constexpr static_assert 0x3f800000 + double/bytes round-trip identical all 3 (md5 5140b43569e120ac10696523fd4f28b6); neg sizeof mismatch bit_cast<uint64_t>(float) rejected by all 3
+# ftm: __cpp_lib_bit_cast=201806L (all 3 same)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

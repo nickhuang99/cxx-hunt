@@ -1,0 +1,12 @@
+# p2440r1-ranges-shift — ranges::shift_left / shift_right (P2440R1)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=7c64ef8d48ceb8ce3cc3d6489947a9f1 out=-- shift_left --|L n=2 sub=[0,3) vals=3,4,5,4,5,|size=3|L n=0 sub=[0,5) vals=1,2,3,4,5,|L n=5 sub=[0,0) vals=1,2,3,4,5,|L n=9 sub=[0,0) vals=1,2,3,4,5,|L iter sub=[0,2) vals=2,3,3,|-- shift_right --|R
+clang_run_rc=0 md5=7c64ef8d48ceb8ce3cc3d6489947a9f1 out=-- shift_left --|L n=2 sub=[0,3) vals=3,4,5,4,5,|size=3|L n=0 sub=[0,5) vals=1,2,3,4,5,|L n=5 sub=[0,0) vals=1,2,3,4,5,|L n=9 sub=[0,0) vals=1,2,3,4,5,|L iter sub=[0,2) vals=2,3,3,|-- shift_right --|R
+ftlc_run_rc=0 md5=7c64ef8d48ceb8ce3cc3d6489947a9f1 out=-- shift_left --|L n=2 sub=[0,3) vals=3,4,5,4,5,|size=3|L n=0 sub=[0,5) vals=1,2,3,4,5,|L n=5 sub=[0,0) vals=1,2,3,4,5,|L n=9 sub=[0,0) vals=1,2,3,4,5,|L iter sub=[0,2) vals=2,3,3,|-- shift_right --|R
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 7c64ef8d48ceb8ce3cc3d6489947a9f1; n=0,2,5,9 and iterator form for both; subrange returned; n<0 is UB (gcc/clang abort rc=134, ftlc rc=0 — UB, not a DIFF)
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

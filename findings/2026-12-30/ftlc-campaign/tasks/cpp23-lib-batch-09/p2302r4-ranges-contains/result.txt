@@ -1,0 +1,12 @@
+# p2302r4-ranges-contains — ranges::contains / contains_subrange (P2302R4)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=6a93d379f60b36d4fc375278a154033a out=ftm=202207|c3=1 c9=0 c0=0|sub23=1 sub32=0 emptysub=1|sub_whole=1 sub_longer=0|sv_l=1 sv_z=0|proj=1|constexpr=1|
+clang_run_rc=0 md5=6a93d379f60b36d4fc375278a154033a out=ftm=202207|c3=1 c9=0 c0=0|sub23=1 sub32=0 emptysub=1|sub_whole=1 sub_longer=0|sv_l=1 sv_z=0|proj=1|constexpr=1|
+ftlc_run_rc=0 md5=6a93d379f60b36d4fc375278a154033a out=ftm=202207|c3=1 c9=0 c0=0|sub23=1 sub32=0 emptysub=1|sub_whole=1 sub_longer=0|sv_l=1 sv_z=0|proj=1|constexpr=1|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 6a93d379f60b36d4fc375278a154033a; empty needle=1, longer needle=0, projection, constexpr all same
+# ftm: __cpp_lib_ranges_contains=202207L (all 3 same)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

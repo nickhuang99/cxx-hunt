@@ -1,0 +1,12 @@
+# p1272r4-byteswap — std::byteswap (P1272R4)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e29e191666d01adba42b17da004ffd91 out=ftm=202110|u16=3412 u32=44332211|u64=0807060504030201|i16=3412 i32=04030201|char=ab|constexpr_ok=1|roundtrip=1|
+clang_run_rc=0 md5=e29e191666d01adba42b17da004ffd91 out=ftm=202110|u16=3412 u32=44332211|u64=0807060504030201|i16=3412 i32=04030201|char=ab|constexpr_ok=1|roundtrip=1|
+ftlc_run_rc=0 md5=e29e191666d01adba42b17da004ffd91 out=ftm=202110|u16=3412 u32=44332211|u64=0807060504030201|i16=3412 i32=04030201|char=ab|constexpr_ok=1|roundtrip=1|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 e29e191666d01adba42b17da004ffd91; 8/16/32/64-bit signed+unsigned + constexpr static_assert; neg float arg rejected by all 3
+# ftm: __cpp_lib_byteswap=202110L (all 3 same)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

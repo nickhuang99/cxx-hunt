@@ -1,0 +1,12 @@
+# p1679r3-contains — string/string_view::contains (P1679R3)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=fdfad2e5cda34d3090fa6f43d66dc2d7 out=s_c=1 s_c0=0 sv_c=1 sv_empty=1 sv_null=1|char_c=1|
+clang_run_rc=0 md5=fdfad2e5cda34d3090fa6f43d66dc2d7 out=s_c=1 s_c0=0 sv_c=1 sv_empty=1 sv_null=1|char_c=1|
+ftlc_run_rc=0 md5=fdfad2e5cda34d3090fa6f43d66dc2d7 out=s_c=1 s_c0=0 sv_c=1 sv_empty=1 sv_null=1|char_c=1|
+run_same=true
+# verdict: 支持
+# note: string/string_view contains (char*, char, empty view) identical all 3 (md5 fdfad2e5cda34d3090fa6f43d66dc2d7)
+# ftm: __cpp_lib_string_contains=202011L (all 3 same)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

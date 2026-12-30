@@ -1,0 +1,12 @@
+# p2322r6-ranges-fold-left-first — ranges::fold_left_first (P2322R6)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=2e4a0c8c3a31857c265a0eb67d341fb2 out=has=1 val=18|sub=-8|empty_has=0|one=42|
+clang_run_rc=0 md5=2e4a0c8c3a31857c265a0eb67d341fb2 out=has=1 val=18|sub=-8|empty_has=0|one=42|
+ftlc_run_rc=0 md5=2e4a0c8c3a31857c265a0eb67d341fb2 out=has=1 val=18|sub=-8|empty_has=0|one=42|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 2e4a0c8c3a31857c265a0eb67d341fb2; empty->nullopt, single->element, non-commutative order
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

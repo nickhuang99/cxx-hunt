@@ -1,0 +1,12 @@
+# p1223r5-ranges-find-last — ranges::find_last / find_last_if / find_last_if_not (P1223R5)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e63ab276c68247013060c2fd26ab4267 out=ftm=202207|last2=3 last_even=3 last_not1=3|a_empty=0 a_begin_is_end=0|empty=1 begin_eq_end=1|iter_form=4|constexpr=1|
+clang_run_rc=0 md5=e63ab276c68247013060c2fd26ab4267 out=ftm=202207|last2=3 last_even=3 last_not1=3|a_empty=0 a_begin_is_end=0|empty=1 begin_eq_end=1|iter_form=4|constexpr=1|
+ftlc_run_rc=0 md5=e63ab276c68247013060c2fd26ab4267 out=ftm=202207|last2=3 last_even=3 last_not1=3|a_empty=0 a_begin_is_end=0|empty=1 begin_eq_end=1|iter_form=4|constexpr=1|
+run_same=true
+# verdict: 支持
+# note: 3-way cc=0 run md5 e63ab276c68247013060c2fd26ab4267; empty range -> empty subrange begin==end; iterator form + constexpr OK
+# ftm: __cpp_lib_ranges_find_last=202207L (all 3 same)
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

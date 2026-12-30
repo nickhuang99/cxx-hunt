@@ -1,0 +1,13 @@
+# p1223r5-find-last-nonranges — find_last / find_last_if / find_last_if_not（非 ranges 的 std:: 名） (—)
+cmd: see cmd.txt (three-way -std=c++23 -O0)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+all three compile-rejected (expected for this negative case):
+gcc: /home/nick/workspace/01a2c5a4-d73a-7494-b940-33a668c453d0/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-09/p1223r5-find-last-nonranges//case.cpp:6:18: error: 'find_last' is not a member of '
+clang: /home/nick/workspace/01a2c5a4-d73a-7494-b940-33a668c453d0/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-09/p1223r5-find-last-nonranges//case.cpp:6:13: error: no member named 'find_last' in n
+ftlc: /home/nick/workspace/01a2c5a4-d73a-7494-b940-33a668c453d0/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-09/p1223r5-find-last-nonranges//case.cpp:6:13: error: use of undeclared identifier 'fi
+run_same=n/a (no binary)
+# verdict: 拒绝
+# note: 非 ranges std::find_last 三方都不存在：gcc 'find_last is not a member of std', clang 'no member named find_last', ftlc 'use of undeclared identifier find_last' → 三方一致拒绝（负例确认无误）。ranges 版见 p1223r5-ranges-find-last
+# ftm: —
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-worker-JZFtgT (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)
