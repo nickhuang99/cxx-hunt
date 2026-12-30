@@ -1,0 +1,54 @@
+From 71a57897b506351e77d414993adebe9b5c3a42fd Mon Sep 17 00:00:00 2001
+From: nickhuang99 <nickhuang99@hotmail.com>
+Date: Wed, 30 Dec 2026 18:42:43 +0800
+Subject: [PATCH] fix #1202 digraph prescan + fix #1203 static_cast<vector>;
+ regenerated against 0.5.6 (8258589); guard cases in cxx-hunt regression/
+
+---
+ src/driver/main.cpp       | 11 +++++++----
+ src/front/parse_exprs.cpp |  2 +-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/src/driver/main.cpp b/src/driver/main.cpp
+index 563ed1f..f5e5d2a 100644
+--- a/src/driver/main.cpp
++++ b/src/driver/main.cpp
+@@ -1415,15 +1415,18 @@ TextScan scan_text(StringView src, bool plugins = true) {
+     auto scan = [&](usize from, usize to, Part& r) {
+         if (plugins) r.spelled.resize(nc);
+         for (const char* q = b + from;
+-             (q = plugins ? Ftl::find_byte(q, b + to, '#', ':', '`') : Ftl::find_byte(q, b + to, '#')) < b + to; ++q) {
+-            if (*q == '#') {
+-                const char* d = q + 1;
++             (q = plugins ? min(Ftl::find_byte(q, b + to, '#', ':', '`'), Ftl::find_byte(q, b + to, '%'))
++                          : Ftl::find_byte(q, b + to, '#', '%', '`')) < b + to; ++q) {
++            bool dg = *q == '%' && q + 1 < b + to && q[1] == ':';
++            if (*q == '#' || (dg && usize(b + to - q) >= 9 && std::memcmp(q + 2, "include", 7) == 0)) {
++                const char* d = q + 1 + (dg ? 1 : 0);
+                 while (d < e && (*d == ' ' || *d == '\t')) ++d;
+                 if (usize(e - d) >= 7 && std::memcmp(d, "include", 7) == 0)
+                     r.includes.push_back(usize(d - 1 - b));
+-                else if (StringView(q, usize(e - q)).starts_with("#pragma GCC ")) r.pragmas.push_back(usize(q - b));
++                else if (*q == '#' && StringView(q, usize(e - q)).starts_with("#pragma GCC ")) r.pragmas.push_back(usize(q - b));
+                 continue;
+             }
++            if (dg) continue;
+             bool tick = *q == '`';
+             if (!tick && (q + 1 == e || q[1] != ':')) continue;
+             const char* end = q;
+diff --git a/src/front/parse_exprs.cpp b/src/front/parse_exprs.cpp
+index e129014..0df4844 100644
+--- a/src/front/parse_exprs.cpp
++++ b/src/front/parse_exprs.cpp
+@@ -5308,7 +5308,7 @@ Expr* Parser::finish_named_cast(StringView name, Type* ty, Expr* v, SrcLoc loc)
+             }
+         }
+     }
+-    if (name == "static_cast" && cxx() && ty->is_vector() && v->ty->is_class()) {
++    if (name == "static_cast" && cxx() && ty->is_vector()) {
+         Var* tmp = owned_temp(ty, loc);
+         Vec<Expr*> args{v};
+         Expr* init = vector_init(tmp, args, nullptr, loc);
+-- 
+2.34.1
+
