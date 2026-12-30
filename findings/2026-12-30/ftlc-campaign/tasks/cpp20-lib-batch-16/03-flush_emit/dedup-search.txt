@@ -1,0 +1,16 @@
+# dedup search — 03-flush_emit (flush_emit ignores sentry / stream state)
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+
+LOCAL Q: /flush_emit|syncstream|syncbuf|osyncstream|sentry/ -> #
+  #827 [open] `emit_on_flush`/`noemit_on_flush`/`flush_emit` silently ignore `basic_osyncstream` with a custom allocator  (root cause: dynamic_cast missing Allocator)
+  #828 [open] Failed `std::osyncstream::emit()` sets `failbit` instead of the specified `badbit`
+  #549/#763/#767/#847/#857/#859 sentry-related (bitset/put_time/skipws) — unrelated to flush_emit
+  => NO issue about flush_emit missing the sentry / calling emit() when os is in a failed state. NOT a duplicate.
+
+# --- GitHub search API (live, 2026-12-30, anonymous ~10 req/min) ---
+Q: repo:rysana-os/ftlc flush_emit | total 1 -> #827
+Q: repo:rysana-os/ftlc sentry | total 8 -> #767 #549 #828 #847 #763 #762 #859 #857 (none about flush_emit)
+Q: repo:rysana-os/ftlc flush_emit+badbit | total 0
+Q: repo:rysana-os/ftlc osyncstream | total 2 -> #828 #827
+Q: repo:rysana-os/ftlc "sentry+output" (rate-limited, covered by local snapshot grep #828; no other hit)
+Full issues dump via API (1000 issues, #400..#1399) + local 1274-issue snapshot checked for 'flush_emit'.

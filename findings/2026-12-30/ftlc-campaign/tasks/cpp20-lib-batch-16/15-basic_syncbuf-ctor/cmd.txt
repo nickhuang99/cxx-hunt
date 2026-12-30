@@ -1,0 +1,17 @@
+Environment: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+Sandbox (all intermediates live only here): export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX)
+  export HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp FTLC_NOCACHE=1 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+Flags: -std=c++20 -O0 for all three compilers.
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+CLANG_FLAGS="-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++"
+
+# 15-basic_syncbuf-ctor — reproduce the files in this folder
+
+# --- case.cpp
+FTLC_NOCACHE=1 $FTLC -std=c++20 -O0 case.cpp -o $FTLC_SANDBOX/x_ftlc; echo "ftlc_cc=$?"
+$GCC -std=c++20 -O0 case.cpp -o $FTLC_SANDBOX/x_gcc; echo "gcc_cc=$?"
+$CLANG -std=c++20 -O0 $CLANG_FLAGS case.cpp -o $FTLC_SANDBOX/x_clang; echo "clang_cc=$?"
+$FTLC_SANDBOX/x_ftlc; echo "ftlc_run=$?"; $FTLC_SANDBOX/x_gcc; echo "gcc_run=$?"; $FTLC_SANDBOX/x_clang; echo "clang_run=$?"
+

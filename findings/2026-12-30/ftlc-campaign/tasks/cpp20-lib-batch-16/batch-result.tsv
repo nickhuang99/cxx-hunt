@@ -1,0 +1,20 @@
+01	basic_syncbuf (std::basic_syncbuf)	P0053R7	0	0	0	true	支持	case.cpp all 3 identical md5 93d7fa4d8e08; sputn/emit/dtor-emit/default-null/set_emit_on_sync/get_allocator; copy ctor neg: all 3 reject
+02	basic_osyncstream (std::basic_osyncstream)	P0053R7	0	0	0	true	支持	all 3 md5 8197a7889369; buffered-until-dtor, temporary form, ISO nested get_wrapped Example 3 ordering; default ctor neg all 3 reject
+03	flush_emit (std::flush_emit)	P0053R7	0	0	0	true	DIFF	case.cpp md5 9846b9f52400 all 3; DIFF min_flush_emit_sentry.cpp: stream in badbit, `os << std::flush_emit` still emits in ftlc (out=[abc]) vs gcc/clang out=[] (missing sentry, [ostream.manip]/12) -> issue-draft.md
+04	emit_on_flush (std::emit_on_flush / noemit_on_flush)	P0053R7	0	0	0	true	支持	all 3 md5 f38edd361205; emit_on_flush+flush emits, noemit_on_flush suppresses; probe note_custom_alloc_manips.cpp reproduces OPEN #827 (known, no new issue)
+05	basic_ostringstream::view	P0408R7	0	0	0	true	支持	all 3 md5 3fce1c9a4806; cppreference example + live view / const view / ate append / rdbuf()->view() equality
+06	view (std::basic_stringbuf::view)	P0408R7	0	0	0	true	支持	all 3 md5 5e792f628743; string_view type static_assert noexcept; istringstream, wstringbuf view
+07	strstream (std::strstream)	P2867R2	0	0	1	false	ftlc-unsupported	ftlc cc=1 "use of undeclared identifier 'strstream'" (docs/differences.md: No <strstream>; __has_include(<strstream>)=0); gcc/clang cc=0 via libstdc++ backward header — documented not-supported, not a bug
+08	basic_osyncstream::basic_osyncstream	P0053R7	0	0	0	true	支持	all 3 md5 2c95ed1a4213; ctor from ostream& / streambuf*, move ctor leaves source get_wrapped()==nullptr
+09	basic_osyncstream::operator=	P0053R7	0	0	0	true	支持	all 3 md5 5fffc2747a32; move assign: rhs disassociated, lhs continues on its wrapped
+10	basic_osyncstream::~basic_osyncstream	P0053R7	0	0	0	true	支持	all 3 md5 2c95ed1a4213; buffered text emitted on destruction
+11	basic_osyncstream::rdbuf	P0053R7	0	0	0	true	支持	all 3 md5 2c95ed1a4213; returns internal syncbuf* == base streambuf, rdbuf()->get_wrapped()==out.rdbuf()
+12	basic_osyncstream::get_wrapped	P0053R7	0	0	0	true	支持	all 3 md5 2c95ed1a4213; == out.rdbuf(), nullptr after move
+13	basic_osyncstream::emit	P0053R7	0	0	0	true	支持	all 3 md5 2dd9bdd8c0b7 rdstate=4 failbit=1 (ISO says badbit; all 3 incl. libstdc++ use failbit; ftlc same as gcc/clang and OPEN #828 already filed) — three-way identical => 支持
+14	strstreambuf (std::strstreambuf)	P2867R2	0	0	1	false	ftlc-unsupported	ftlc cc=1 "use of undeclared identifier 'strstreambuf'" (docs/differences.md: No <strstream>); gcc/clang cc=0 via libstdc++ backward header — documented
+15	basic_syncbuf::basic_syncbuf	P0053R7	0	0	0	true	支持	all 3 md5 dbe55130036c; custom allocator ctor, move ctor/assign leave source wrapped null
+16	basic_syncbuf::operator=	P0053R7	0	0	0	true	支持	all 3 md5 b68f91ba50e6; emits lhs buffer first, then move-assigns, rhs disassociated
+17	basic_syncbuf::~basic_syncbuf	P0053R7	0	0	0	true	支持	all 3 md5 dbe55130036c; destructor emits
+18	basic_syncbuf::swap	P0053R7	0	0	0	true	支持	all 3 md5 2da104bfd03d; member swap + std::swap swap wrapped/buffer/emit-on-sync
+19	basic_syncbuf::emit	P0053R7	0	0	0	false	DIFF	case.cpp DIFF (gcc/clang got=[hellozY], ftlc got=[helloz]); min_emit_loses_buffer.cpp: after failed emit (xsputn returns 0) then retry, gcc/clang got=[abc] ftlc got=[] — ftlc clears buffer on failure despite [syncstream.syncbuf.members]/3 "On success" -> issue-draft.md
+20	basic_syncbuf::get_wrapped	P0053R7	0	0	0	true	支持	all 3 md5 93d7fa4d8e08; == ctor arg, nullptr by default

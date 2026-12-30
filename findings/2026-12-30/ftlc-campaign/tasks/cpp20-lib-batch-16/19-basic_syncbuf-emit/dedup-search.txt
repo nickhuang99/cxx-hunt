@@ -1,0 +1,17 @@
+# dedup search — 19-basic_syncbuf-emit (emit() clears the buffer when the transfer failed and returns false)
+# local snapshot: findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json (1274 issues, 2026-12-30)
+
+LOCAL Q: /syncbuf|syncstream|osyncstream|emit\(\)/ -> #
+  #827 [open] emit_on_flush/noemit_on_flush/flush_emit ignore basic_osyncstream with custom allocator
+  #828 [open] Failed std::osyncstream::emit() sets failbit instead of badbit
+  #541 [open] incremental compilation report (false positive on "emit"/"buffer")
+  => NO issue about basic_syncbuf::emit() discarding buffered characters on failure. NOT a duplicate.
+
+# --- GitHub search API (live, 2026-12-30, anonymous ~10 req/min) ---
+Q: repo:rysana-os/ftlc syncbuf | total 1 -> #827
+Q: repo:rysana-os/ftlc syncbuf+emit | (rate limited at first try; repeated later inside issue dump scan)
+Q: repo:rysana-os/ftlc osyncstream | total 2 -> #828 #827
+Q: repo:rysana-os/ftlc flush_emit | total 1 -> #827
+Q: repo:rysana-os/ftlc emit+drops | total 4 -> #729 #969 #1183 #541 (none syncbuf)
+Q: repo:rysana-os/ftlc buffer+lost | total 1 -> #541 (unrelated)
+Full issues dump via API (1000 issues, #400..#1399) + local 1274-issue snapshot grep for 'syncbuf'/'syncstream'. No duplicate.

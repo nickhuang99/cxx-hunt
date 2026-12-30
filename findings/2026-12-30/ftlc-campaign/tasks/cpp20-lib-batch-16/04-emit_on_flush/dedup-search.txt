@@ -1,0 +1,4 @@
+# dedup search — 04-emit_on_flush note (custom-allocator osyncstream manipulators)
+# local snapshot 1274 issues: #827 [open] `emit_on_flush`/`noemit_on_flush`/`flush_emit` silently ignore `basic_osyncstream` with a custom allocator.
+# Reproduced here in note_custom_alloc_manips.cpp (case.cpp itself is 支持, three-way identical).
+# Known #827 -> no new issue.

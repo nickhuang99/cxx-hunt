@@ -1,0 +1,24 @@
+# Environment: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic
+Sandbox (all intermediates live only here): export FTLC_SANDBOX=$(mktemp -d /tmp/ftlc-worker-XXXXXX)
+  export HOME=$FTLC_SANDBOX/home TMPDIR=$FTLC_SANDBOX/tmp FTLC_NOCACHE=1 LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+Flags: -std=c++20 -O0 for all three compilers.
+FTLC=/mnt/sda2/clangdev/ftlc/bin/ftlc
+GCC=/mnt/sda1/gccdev/install/bin/g++
+CLANG=/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23
+CLANG_FLAGS="-isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++"
+
+# 03-flush_emit — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5_gcc=9846b9f52400 out_md5_clang=9846b9f52400 out_md5_ftlc=9846b9f52400
+STDOUT(gcc): after_flush_emit=[part1]\nend=[part1part2]\nplain=[xy] good=1\nnullbuf_bad=1\n  [md5=9846b9f524000878642ee854a63d646c bytes=74]
+STDOUT(clang): after_flush_emit=[part1]\nend=[part1part2]\nplain=[xy] good=1\nnullbuf_bad=1\n  [md5=9846b9f524000878642ee854a63d646c bytes=74]
+STDOUT(ftlc): after_flush_emit=[part1]\nend=[part1part2]\nplain=[xy] good=1\nnullbuf_bad=1\n  [md5=9846b9f524000878642ee854a63d646c bytes=74]
+
+CASE: min_flush_emit_sentry.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=false out_md5_gcc=3220c40d122c out_md5_clang=3220c40d122c out_md5_ftlc=874e775f1baa
+STDOUT(gcc): out=[] rdstate=5\n  [md5=3220c40d122c30cb83f6592591e3937d bytes=17]
+STDOUT(clang): out=[] rdstate=5\n  [md5=3220c40d122c30cb83f6592591e3937d bytes=17]
+STDOUT(ftlc): out=[abc] rdstate=5\n  [md5=874e775f1baaa151c0600a16e935eee3 bytes=20]
