@@ -1,0 +1,9 @@
+# 20-slide-iterator — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=629dd30240ae5009eab696a92f380a25 out=size=3: [123] [234] [345] it[1][2]=4 dist=3 bidi=1 n=3~
+  clang run_rc=0 md5=629dd30240ae5009eab696a92f380a25 out=size=3: [123] [234] [345] it[1][2]=4 dist=3 bidi=1 n=3~
+  ftlc run_rc=0 md5=629dd30240ae5009eab696a92f380a25 out=size=3: [123] [234] [345] it[1][2]=4 dist=3 bidi=1 n=3~
+-- verdict: 支持

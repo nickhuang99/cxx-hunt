@@ -1,0 +1,7 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc stride_view -> total 0
+q2: repo:rysana-os/ftlc stride_view+nameable -> total 0
+q3: repo:rysana-os/ftlc stride_view+ranges -> total 0
+q4: repo:rysana-os/ftlc ranges+namespace+undeclared -> total 2 (#114 closed: using std::ranges::all_of; #370 closed)
+q5: repo:rysana-os/ftlc nameable -> total 1 (#1366 open: std::ranges::elements_of is not nameable — same theme, different type)
+=> NOT a duplicate: no issue reporting `std::ranges::stride_view` (or chunk_view/slide_view/cartesian_product_view) not being a nameable type.

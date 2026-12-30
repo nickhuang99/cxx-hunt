@@ -1,0 +1,17 @@
+# 04-ranges-range-adaptor-closure — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=0 md5=f185efb49363e6181538392e7e98c44e out=ok 1 0 0 n=1~
+  clang run_rc=0 md5=f185efb49363e6181538392e7e98c44e out=ok 1 0 0 n=1~
+  ftlc run=not_run(cc=1)
+  ftlc_err: 04-ranges-range-adaptor-closure/case.cpp:15:19: error: static assertion failed
+-- repro_min.cpp
+compile: gcc=1 clang=1 ftlc=0
+  gcc run=not_run(cc=1)
+  gcc_err: 04-ranges-range-adaptor-closure/repro_min.cpp:5:57: error: template constraint fail
+  clang run=not_run(cc=1)
+  clang_err: 04-ranges-range-adaptor-closure/repro_min.cpp:5:27: error: constraints not satisfie
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+-- verdict: DIFF

@@ -1,0 +1,7 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc inner_iterator -> total 4 (#833, #72, #701, #32 — none about chunk inner-iterator sentinel)
+q2: repo:rysana-os/ftlc chunk_view+default_sentinel -> total 0
+q3: repo:rysana-os/ftlc chunk_view -> #1368 (common_range / inner sized_range — different defects)
+q4: repo:rysana-os/ftlc outer_iterator+sentinel -> #833 (unrelated)
+=> NOT a duplicate: no issue about chunk_view::inner-iterator (input-only base) lacking operator== with default_sentinel
+   (same root cause as the outer-iterator report; one issue for both).

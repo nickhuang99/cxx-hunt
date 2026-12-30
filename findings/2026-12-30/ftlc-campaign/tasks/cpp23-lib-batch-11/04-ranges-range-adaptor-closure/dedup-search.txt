@@ -1,0 +1,8 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc range_adaptor_closure -> total 1
+    #701 open  <version>: 43 feature-test macros are not defined (unrelated FTM report)
+q2: repo:rysana-os/ftlc range_adaptor_closure+constraint -> total 0
+q3: repo:rysana-os/ftlc range_adaptor_closure+const -> total 1 (#701 only)
+q4: repo:rysana-os/ftlc "does not name a type" ranges -> #1366 (elements_of not nameable) — different entity, same theme
+=> NOT a duplicate: no issue about std::ranges::range_adaptor_closure<D> missing its `requires is_class_v<D> && same_as<D, remove_cv_t<D>>` constraint;
+   nearest neighbours: #1366 (elements_of not nameable, same batch campaign) and #701 (FTM, unrelated).

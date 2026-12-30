@@ -1,0 +1,9 @@
+# 17-join-with-iter-move — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=584276676a9cfdeb56f0605ae3ef546a out=mv0=a mv_type_trivial=1 mv1=b str=abc-de n=6~
+  clang run_rc=0 md5=584276676a9cfdeb56f0605ae3ef546a out=mv0=a mv_type_trivial=1 mv1=b str=abc-de n=6~
+  ftlc run_rc=0 md5=584276676a9cfdeb56f0605ae3ef546a out=mv0=a mv_type_trivial=1 mv1=b str=abc-de n=6~
+-- verdict: 支持

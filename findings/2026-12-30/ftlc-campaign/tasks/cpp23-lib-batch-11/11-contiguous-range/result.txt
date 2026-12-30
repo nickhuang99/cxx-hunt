@@ -1,0 +1,16 @@
+# 11-contiguous-range — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=0 md5=5cf9a8b67bd5d95600f0996b1610680d out=ok 1 1 0~
+  clang run_rc=0 md5=5cf9a8b67bd5d95600f0996b1610680d out=ok 1 1 0~
+  ftlc run=not_run(cc=1)
+  ftlc_err: 11-contiguous-range/case.cpp:17:19: error: static assertion failed
+-- repro_min.cpp
+compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  ftlc run=not_run(cc=1)
+  ftlc_err: 11-contiguous-range/repro_min.cpp:4:15: error: static assertion failed
+-- verdict: DIFF

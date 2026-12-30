@@ -1,0 +1,7 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc contiguous_range+vector -> total 0
+q2: repo:rysana-os/ftlc contiguous_range -> total 2: #914 span conversion, #1084 span/string_view range-constructor (unrelated)
+q3: repo:rysana-os/ftlc contiguous_iterator -> total 0
+q4: repo:rysana-os/ftlc contiguous_range+vector<bool> -> total 0
+q5: repo:rysana-os/ftlc vector<bool> -> total 40; relevant: #274 open `vector<bool>::reference` is `bool &` (same root cause: ftlc vector<bool> is not a bit-packed specialization; docs/differences.md:85 "stores one byte per element"), #1385 vector iterators are raw pointers
+=> NOT a duplicate of a contiguous_range report, but ROOT CAUSE IS KNOWN #274 (+ docs/differences.md:85): vector<bool> is a plain byte vector in ftlc, so contiguous_range<vector<bool>> is true. Consider folding into #274 instead of filing a new issue.

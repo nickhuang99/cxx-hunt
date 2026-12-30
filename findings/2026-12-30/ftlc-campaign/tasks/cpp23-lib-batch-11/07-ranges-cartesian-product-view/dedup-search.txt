@@ -1,0 +1,6 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc cartesian_product_view -> total 1
+    #804 open  views::cartesian_product consumes an input-only first range twice and skips elements (runtime semantics, unrelated to type naming)
+q2: repo:rysana-os/ftlc cartesian_product_view+class -> total 0
+q3: repo:rysana-os/ftlc nameable -> #1366 (elements_of not nameable)
+=> NOT a duplicate: #804 is about consumption of an input-only range; no issue about `std::ranges::cartesian_product_view` being unnameable.

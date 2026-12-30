@@ -1,0 +1,7 @@
+# GitHub issue dedup search (rysana-os/ftlc) — 2026-12-30, anonymous api.github.com/search/issues
+q1: repo:rysana-os/ftlc outer_iterator -> total 1: #833 open split_view/filter_view/join_view common_range (unrelated)
+q2: repo:rysana-os/ftlc chunk_view+default_sentinel -> total 0
+q3: repo:rysana-os/ftlc chunk+sentinel -> total 1: #1020 wcscpy (unrelated)
+q4: repo:rysana-os/ftlc chunk_view -> total 1: #1368 open chunk_view common_range snd inner sized_range (different defects, same view)
+q5: repo:rysana-os/ftlc default_sentinel -> total 1: #1127 shuffle/sample sentinels (unrelated)
+=> NOT a duplicate: no issue about chunk_view::outer-iterator over an input-only base lacking operator== with default_sentinel.

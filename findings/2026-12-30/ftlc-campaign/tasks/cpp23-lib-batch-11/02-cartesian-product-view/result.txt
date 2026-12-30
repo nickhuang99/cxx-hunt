@@ -1,0 +1,9 @@
+# 02-cartesian-product-view — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=79e298e804be1533add23eb3cb6ee4a1 out=n=6: (1,10) (1,20) (1,30) (2,10) (2,20) (2,30) | it[3]=(2,10) last=(2,30) dist=6 | 3way=12 one=3 empty=0 rev: (1,30) (1,20) (1,10) (2,30) (2,20) (2,10)~
+  clang run_rc=0 md5=79e298e804be1533add23eb3cb6ee4a1 out=n=6: (1,10) (1,20) (1,30) (2,10) (2,20) (2,30) | it[3]=(2,10) last=(2,30) dist=6 | 3way=12 one=3 empty=0 rev: (1,30) (1,20) (1,10) (2,30) (2,20) (2,10)~
+  ftlc run_rc=0 md5=79e298e804be1533add23eb3cb6ee4a1 out=n=6: (1,10) (1,20) (1,30) (2,10) (2,20) (2,30) | it[3]=(2,10) last=(2,30) dist=6 | 3way=12 one=3 empty=0 rev: (1,30) (1,20) (1,10) (2,30) (2,20) (2,10)~
+-- verdict: 支持

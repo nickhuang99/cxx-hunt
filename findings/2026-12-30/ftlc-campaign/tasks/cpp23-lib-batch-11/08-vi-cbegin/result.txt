@@ -1,0 +1,16 @@
+# 08-vi-cbegin — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=0 md5=cf9206147b58de983b618a0135c31a4a out=cbegin=1 type_ok=1 const_cbegin=1 subrange=5 n=3~
+  clang run_rc=0 md5=cf9206147b58de983b618a0135c31a4a out=cbegin=1 type_ok=1 const_cbegin=1 subrange=5 n=3~
+  ftlc run=not_run(cc=1)
+  ftlc_err: 08-vi-cbegin/case.cpp:17:18: error: no member function named 'cbegin' in 'MyView'
+-- repro_min.cpp
+compile: gcc=0 clang=0 ftlc=1
+  gcc run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  clang run_rc=1 md5=d41d8cd98f00b204e9800998ecf8427e out=
+  ftlc run=not_run(cc=1)
+  ftlc_err: 08-vi-cbegin/repro_min.cpp:9:29: error: no member function named 'cbegin' in 'V'
+-- verdict: DIFF

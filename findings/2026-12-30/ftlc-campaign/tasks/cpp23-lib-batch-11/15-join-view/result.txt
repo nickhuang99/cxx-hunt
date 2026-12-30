@@ -1,0 +1,9 @@
+# 15-join-view — three-way results (cpp23-lib-batch-11)
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang23 uses gcc 16.2.0 libstdc++ headers (libstdc++ 11 headers lack the C++23 ranges additions)
+-- case.cpp (run3x.sh matrix)
+  compile: gcc=0 clang=0 ftlc=0
+  gcc run_rc=0 md5=f5b3599b5cb3fb84bbf6c323d522718f out=join: 1 2 3 4 5 fwd=1 str=abcdef list: 1 2 3 size=5 empty=1 pr=12345~
+  clang run_rc=0 md5=f5b3599b5cb3fb84bbf6c323d522718f out=join: 1 2 3 4 5 fwd=1 str=abcdef list: 1 2 3 size=5 empty=1 pr=12345~
+  ftlc run_rc=0 md5=f5b3599b5cb3fb84bbf6c323d522718f out=join: 1 2 3 4 5 fwd=1 str=abcdef list: 1 2 3 size=5 empty=1 pr=12345~
+-- verdict: 支持
