@@ -1,0 +1,6 @@
+# 14-get-time - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ok fail=0 y=2021 mo=4 d=15 h=10 mi=30 s=45\nbad fail=1\ntime fail=0 h=15 mi=4 s=5\n' md5=cc5a933f2463
+clang cc=0 run=0 stdout='ok fail=0 y=2021 mo=4 d=15 h=10 mi=30 s=45\nbad fail=1\ntime fail=0 h=15 mi=4 s=5\n' md5=cc5a933f2463
+ftlc  cc=0 run=0 stdout='ok fail=0 y=2021 mo=4 d=15 h=10 mi=30 s=45\nbad fail=1\ntime fail=0 h=15 mi=4 s=5\n' md5=cc5a933f2463

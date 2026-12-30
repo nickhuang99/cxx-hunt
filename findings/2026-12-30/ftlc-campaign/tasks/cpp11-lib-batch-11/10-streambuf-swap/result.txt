@@ -1,0 +1,20 @@
+# 10-streambuf-swap - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a_in_b=1 b_in_a=1\navail a=4 b=4\nsame_loc=1\n' md5=8e332ed55db0
+clang cc=0 run=0 stdout='a_in_b=1 b_in_a=1\navail a=4 b=4\nsame_loc=1\n' md5=8e332ed55db0
+ftlc  cc=0 run=0 stdout='a_in_b=1 b_in_a=1\navail a=4 b=4\nsame_loc=1\n' md5=8e332ed55db0
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-streambuf-swap/neg1.cpp:4:47: error: 'void std::basic_streambuf<_CharT, _Traits>::swap(std::basic_streambuf<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<char>]' is protected within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-streambuf-swap/neg1.cpp:4:43: error: 'swap' is a protected member of 'std::basic_streambuf<char>'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-streambuf-swap/repro_min.cpp:3:40: error: 'void std::basic_streambuf<_CharT, _Traits>::swap(std::basic_streambuf<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<char>]' is protected within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-streambuf-swap/repro_min.cpp:3:36: error: 'swap' is a protected member of 'std::basic_streambuf<char>'
+ftlc  cc=0 run=0 stdout='' md5=-

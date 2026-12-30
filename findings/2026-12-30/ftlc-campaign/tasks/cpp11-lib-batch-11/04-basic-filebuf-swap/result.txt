@@ -1,0 +1,6 @@
+# 04-basic-filebuf-swap - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='before a=1 b=0\nafter a=0 b=1\nread from b n=5 data=[hello]\nclosed b=0 a=0\n' md5=3e31d6f98c55
+clang cc=0 run=0 stdout='before a=1 b=0\nafter a=0 b=1\nread from b n=5 data=[hello]\nclosed b=0 a=0\n' md5=3e31d6f98c55
+ftlc  cc=0 run=0 stdout='before a=1 b=0\nafter a=0 b=1\nread from b n=5 data=[hello]\nclosed b=0 a=0\n' md5=3e31d6f98c55

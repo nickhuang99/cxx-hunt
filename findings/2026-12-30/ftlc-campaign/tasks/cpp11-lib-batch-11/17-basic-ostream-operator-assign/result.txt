@@ -1,0 +1,6 @@
+# 17-basic-ostream-operator-assign - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='s=[42]\na_after_move=[second]\n' md5=5453d85dfd38
+clang cc=0 run=0 stdout='s=[42]\na_after_move=[second]\n' md5=5453d85dfd38
+ftlc  cc=0 run=0 stdout='s=[42]\na_after_move=[second]\n' md5=5453d85dfd38

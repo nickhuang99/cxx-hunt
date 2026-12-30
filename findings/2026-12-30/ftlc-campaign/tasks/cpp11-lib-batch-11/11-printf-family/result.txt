@@ -1,0 +1,6 @@
+# 11-printf-family - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='printf:42-hi-3.14\nprintf_ret=18\nsnprintf=[-7|abc|0xff|+9|Z] ret=16 strlen=16\ntrunc=[abc] ret=8\nsprintf=[0002.500] ret=8\nfprintf_ret=8 read_n=8 data=[file:123]\n' md5=33a3d03c5881
+clang cc=0 run=0 stdout='printf:42-hi-3.14\nprintf_ret=18\nsnprintf=[-7|abc|0xff|+9|Z] ret=16 strlen=16\ntrunc=[abc] ret=8\nsprintf=[0002.500] ret=8\nfprintf_ret=8 read_n=8 data=[file:123]\n' md5=33a3d03c5881
+ftlc  cc=0 run=0 stdout='printf:42-hi-3.14\nprintf_ret=18\nsnprintf=[-7|abc|0xff|+9|Z] ret=16 strlen=16\ntrunc=[abc] ret=8\nsprintf=[0002.500] ret=8\nfprintf_ret=8 read_n=8 data=[file:123]\n' md5=33a3d03c5881

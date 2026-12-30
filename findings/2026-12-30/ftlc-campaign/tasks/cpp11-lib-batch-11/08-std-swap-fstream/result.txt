@@ -1,0 +1,6 @@
+# 08-std-swap-fstream - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='a_open=0 b_open=1\nb_read=[stream] gcount=6\n' md5=7961abd941f3
+clang cc=0 run=0 stdout='a_open=0 b_open=1\nb_read=[stream] gcount=6\n' md5=7961abd941f3
+ftlc  cc=0 run=0 stdout='a_open=0 b_open=1\nb_read=[stream] gcount=6\n' md5=7961abd941f3

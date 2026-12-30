@@ -1,0 +1,23 @@
+# dedup search — protected access control skipped for members of FTLC's embedded library classes (std::basic_streambuf, std::basic_ostream)
+method: GitHub search API anonymous (api.github.com/search/issues?q=repo:rysana-os/ftlc+...), 2026-12-30 (IPv6/HTTP 200)
+  q=protected+access+control -> total 0
+  q=protected+access+library+class -> total 0
+  q=access+checks+runtime+prelude -> total 0
+  q=std+customization+access+ignored -> total 0
+  q=protected+member+std -> total 5: #54 (protected member alias template in template parameter list of derived class — different), #1234/#1236/#1289/#1309 (aggregate init / designated init — unrelated)
+  q=ostream+swap+protected -> total 0
+  q=protected+member+libstdc%2B%2B -> total 0
+  q=protected+access+not+checked -> total 0
+  q=user_class+access -> total 0
+  q=protected+std+ostream -> total 0
+  q=access+specifier+ignored -> total 0
+  q=access+violation -> total 0
+  q=protected+member -> (rate limited at times) / moneypunct unrelated
+  q=is:issue "access specifier" -> total 2: #1322 (friend class list), #701 (FTM macros) — unrelated
+  q=access+check+library -> total 6 (atomoc_ref, span, bounds-check flag, Qt build) — unrelated
+related existing issues (documented, different scope):
+  #1277 C++: structured binding to private data members outside the class is accepted (P0969R0 accessibility) — structured binding on DATA members of user classes, not member-function access on library classes
+  #1289 designated initializers for non-aggregate (C++20); #1309 brace-init of non-aggregate (C++14) — init forms, not access
+  #1236 aggregate init with NSDMI accepted (C++11) — init, not access
+conclusion: no duplicate found for "access control is not enforced for members of the embedded library classes (runtime prelude, user_class=false)" under -std=c++11 -> candidate NEW issue.
+Note: control probe 09/probe_user_class.cpp shows a protected member of a USER-DEFINED class IS rejected by ftlc (cc=1) — the gap is specific to library classes.

@@ -1,0 +1,6 @@
+# 16-put-time - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='put_time=[2021-04-15 10:30:45\n10:30\n105 4\n100%]\n' md5=13f8fd1cb610
+clang cc=0 run=0 stdout='put_time=[2021-04-15 10:30:45\n10:30\n105 4\n100%]\n' md5=13f8fd1cb610
+ftlc  cc=0 run=0 stdout='put_time=[2021-04-15 10:30:45\n10:30\n105 4\n100%]\n' md5=13f8fd1cb610

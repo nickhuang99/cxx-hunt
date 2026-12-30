@@ -1,0 +1,20 @@
+01-iostream-category	std::iostream_category	N3337 §27.5.6 [iostream.category]	0	0	0	true	支持	case 三方一致 md5 ca10f741a12c（cc=0 run=0 stdout 逐字节一致）
+02-io-errc	std::io_errc	N3337 §27.5.6.4 [ios.errc]	0	0	0	true	支持	case 三方一致 md5 7427560df9ad（cc=0 run=0 stdout 逐字节一致）
+03-basic-filebuf-operator-assign	std::basic_filebuf::operator=(basic_filebuf&&)	N3337 §27.9.1.2 [filebuf]	0	0	0	true	支持	case 三方一致 md5 c93c8bac3dce（cc=0 run=0 stdout 逐字节一致）
+04-basic-filebuf-swap	std::basic_filebuf::swap	N3337 §27.9.1.3 [filebuf.members]	0	0	0	true	支持	case 三方一致 md5 3e31d6f98c55（cc=0 run=0 stdout 逐字节一致）
+05-swap-basic-filebuf	swap(std::basic_filebuf&, std::basic_filebuf&) 非成员	N3337 §27.9.1 [fstreams] swap2	0	0	0	true	支持	case 三方一致 md5 ea0c21a876ce（cc=0 run=0 stdout 逐字节一致）
+06-filebuf-operator-assign-deleted	basic_filebuf::operator= (deleted copy)	N3337 §27.9.1.2 [filebuf]	0	0	0	true	支持	case 三方一致 md5 3524e1aa3a1a（cc=0 run=0 stdout 逐字节一致）
+07-filebuf-swap-open-buffers	basic_filebuf::swap 深探（两个已打开输出缓冲）	N3337 §27.9.1.3 [filebuf.members]	0	0	0	true	支持	case 三方一致 md5 a0d3f39acbfc（cc=0 run=0 stdout 逐字节一致）
+08-std-swap-fstream	std::swap(std::basic_fstream) 等流类	N3337 §27.9.1 [fstreams]	0	0	0	true	支持	case 三方一致 md5 7961abd941f3（cc=0 run=0 stdout 逐字节一致）
+09-streambuf-operator-assign	std::basic_streambuf::operator= (protected)	N3337 §27.6.3.3 [streambuf.cons] / [streambuf.protected]	1	1	0	false	DIFF	case 三方一致 md5 60a3d18e3b8b; neg1/repro_min(setg protected)/repro_min2(operator= protected) 类外调用 gcc=clang=1 拒, ftlc cc=0 run=0 接受 -> 新 issue-draft.md; 对照 probe_user_class 三方拒(ftlc cc=1) -> 根因: ftlc 对内嵌库类(!user_class)跳过访问控制
+10-streambuf-swap	std::basic_streambuf::swap (protected)	N3337 §27.6.3.4 [streambuf.protected]	1	1	0	false	DIFF	case 三方一致 md5 8e332ed55db0; neg1/repro_min(protected swap 类外调用) gcc=clang=1 拒, ftlc cc=0 接受 -> 同根因 09 (合并 issue-draft in 09)
+11-printf-family	printf / fprintf / sprintf / snprintf	N3337 §27.9.2 [c.files]	0	0	0	true	支持	case 三方一致 md5 33a3d03c5881（cc=0 run=0 stdout 逐字节一致）
+12-float-manipulators	fixed / scientific / hexfloat / defaultfloat	N3337 §27.5.6.4 [std.ios.manip]	0	0	0	true	支持	case 三方一致 md5 7dc997bc561c（cc=0 run=0 stdout 逐字节一致）
+13-get-money	std::get_money	N2071 进入 N3337 §27.7 [std.manip]	0	0	1	true	ftlc-unsupported	case gcc=clang cc=0 run=0 md5 25d12ce67edf; ftlc cc=1 'FTLC does not support the money facets' = known #728 (closed completed), 不重报
+14-get-time	std::get_time	N2071 进入 N3337 §27.7 [std.manip]	0	0	0	true	支持	case 三方一致 md5 cc5a933f2463（cc=0 run=0 stdout 逐字节一致）
+15-put-money	std::put_money	N2071 进入 N3337 §27.7 [std.manip]	0	0	1	true	ftlc-unsupported	case gcc=clang cc=0 run=0 md5 b9f133de9812; ftlc cc=1 money facets 不支持 = known #728, 不重报
+16-put-time	std::put_time	N2071 进入 N3337 §27.7 [std.manip]	0	0	0	true	支持	case 三方一致 md5 13f8fd1cb610（cc=0 run=0 stdout 逐字节一致）
+17-basic-ostream-operator-assign	std::basic_ostream::operator=(basic_ostream&&) (protected)	N3337 §27.7.3.3 [ostream.cons]	0	0	0	true	支持	case 三方一致 md5 5453d85dfd38（cc=0 run=0 stdout 逐字节一致）
+18-basic-ostream-swap	std::basic_ostream::swap (经 ostringstream 公有 swap)	N3337 §27.7.3.5 [ostream.members]	0	0	0	true	支持	case 三方一致 md5 904b03affdf4（cc=0 run=0 stdout 逐字节一致）
+19-ostream-operator-assign-deleted	basic_ostream::operator= (protected + deleted copy)	N3337 §27.7.3.3 [ostream.cons] / [ostream]	1	1	0	false	DIFF	case 三方一致 md5 a1426aefae86; neg1/repro_min(std::cout = std::move(s), protected operator=) gcc=clang=1 拒, ftlc cc=0 接受 -> 同根因 09 (合并 issue-draft in 09)
+20-ostream-swap-protected	basic_ostream::swap (protected)	N3337 §27.7.3.5 [ostream.members]	1	1	0	false	DIFF	case 三方一致 md5 8e8c171bf3cb; neg1/repro_min(std::cout.swap(s), protected swap) gcc=clang=1 拒, ftlc cc=0 接受 -> 同根因 09 (合并 issue-draft in 09)

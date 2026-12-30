@@ -1,0 +1,7 @@
+# 13-get-money - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='get_money_ld=12345 fail=0\nget_money_str=[123] fail=0\n' md5=25d12ce67edf
+clang cc=0 run=0 stdout='get_money_ld=12345 fail=0\nget_money_str=[123] fail=0\n' md5=25d12ce67edf
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-get-money/case.cpp:10:11: error: FTLC does not support the money facets (moneypunct, money_get, money_put, get_money, put_money)

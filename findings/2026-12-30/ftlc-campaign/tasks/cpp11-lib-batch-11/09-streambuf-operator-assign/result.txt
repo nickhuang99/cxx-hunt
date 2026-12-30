@@ -1,0 +1,35 @@
+# 09-streambuf-operator-assign - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-0dqif_u8)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='b_offsets gb=0 gp=2 ge=10 pb=0 pp=0 pe=1\nsame_offsets=0\n' md5=60a3d18e3b8b
+clang cc=0 run=0 stdout='b_offsets gb=0 gp=2 ge=10 pb=0 pp=0 pe=1\nsame_offsets=0\n' md5=60a3d18e3b8b
+ftlc  cc=0 run=0 stdout='b_offsets gb=0 gp=2 ge=10 pb=0 pp=0 pe=1\nsame_offsets=0\n' md5=60a3d18e3b8b
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/neg1.cpp:5:20: error: 'void std::basic_streambuf<_CharT, _Traits>::setg(char_type*, char_type*, char_type*) [with _CharT = char; _Traits = std::char_traits<char>; char_type = char]' is protected within this cont
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/neg1.cpp:5:16: error: 'setg' is a protected member of 'std::basic_streambuf<char>'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## probe_user_class.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/probe_user_class.cpp:3:22: error: 'void A::f()' is protected within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/probe_user_class.cpp:3:21: error: 'f' is a protected member of 'A'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/probe_user_class.cpp:3:20: error: 'f' is a protected member of 'A'
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/repro_min.cpp:2:50: error: 'void std::basic_streambuf<_CharT, _Traits>::setg(char_type*, char_type*, char_type*) [with _CharT = char; _Traits = std::char_traits<char>; char_type = char]' is protected within this
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/repro_min.cpp:2:46: error: 'setg' is a protected member of 'std::basic_streambuf<char>'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min2.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/repro_min2.cpp:3:55: error: 'std::basic_streambuf<_CharT, _Traits>& std::basic_streambuf<_CharT, _Traits>::operator=(const std::basic_streambuf<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-streambuf-operator-assign/repro_min2.cpp:3:53: error: 'operator=' is a protected member of 'std::basic_streambuf<char>'
+ftlc  cc=0 run=0 stdout='' md5=-

@@ -1,0 +1,6 @@
+# 01-iostream-category - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='name=iostream same_obj=1\nec_val=1 ec_cat_is_iostream=1\nneq_generic=1\ncaught code_val=1 code_cat=iostream eq_stream=1\n' md5=ca10f741a12c
+clang cc=0 run=0 stdout='name=iostream same_obj=1\nec_val=1 ec_cat_is_iostream=1\nneq_generic=1\ncaught code_val=1 code_cat=iostream eq_stream=1\n' md5=ca10f741a12c
+ftlc  cc=0 run=0 stdout='name=iostream same_obj=1\nec_val=1 ec_cat_is_iostream=1\nneq_generic=1\ncaught code_val=1 code_cat=iostream eq_stream=1\n' md5=ca10f741a12c

@@ -1,0 +1,6 @@
+# 07-filebuf-swap-open-buffers - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ftlc_l11_p1.txt=[AAdd]\nftlc_l11_p2.txt=[BBcc]\n' md5=a0d3f39acbfc
+clang cc=0 run=0 stdout='ftlc_l11_p1.txt=[AAdd]\nftlc_l11_p2.txt=[BBcc]\n' md5=a0d3f39acbfc
+ftlc  cc=0 run=0 stdout='ftlc_l11_p1.txt=[AAdd]\nftlc_l11_p2.txt=[BBcc]\n' md5=a0d3f39acbfc

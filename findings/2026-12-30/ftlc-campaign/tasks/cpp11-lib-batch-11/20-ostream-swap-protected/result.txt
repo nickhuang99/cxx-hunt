@@ -1,0 +1,20 @@
+# 20-ostream-swap-protected - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='after swap fill1=B fill2=A\ntie1_null=1 tie2_is_o1=0\nrdbuf_kept=1 1\n' md5=8e8c171bf3cb
+clang cc=0 run=0 stdout='after swap fill1=B fill2=A\ntie1_null=1 tie2_is_o1=0\nrdbuf_kept=1 1\n' md5=8e8c171bf3cb
+ftlc  cc=0 run=0 stdout='after swap fill1=B fill2=A\ntie1_null=1 tie2_is_o1=0\nrdbuf_kept=1 1\n' md5=8e8c171bf3cb
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-ostream-swap-protected/neg1.cpp:5:19: error: 'void std::basic_ostream<_CharT, _Traits>::swap(std::basic_ostream<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<char>]' is protected within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-ostream-swap-protected/neg1.cpp:5:15: error: 'swap' is a protected member of 'std::basic_ostream<char>'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-ostream-swap-protected/repro_min.cpp:3:49: error: 'void std::basic_ostream<_CharT, _Traits>::swap(std::basic_ostream<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<char>]' is protected within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-ostream-swap-protected/repro_min.cpp:3:45: error: 'swap' is a protected member of 'std::basic_ostream<char>'
+ftlc  cc=0 run=0 stdout='' md5=-

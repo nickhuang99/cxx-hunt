@@ -1,0 +1,20 @@
+# 19-ostream-operator-assign-deleted - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='ostream_copy_assignable=0 oss_copy_assignable=0 oss_move_assignable=1\n' md5=a1426aefae86
+clang cc=0 run=0 stdout='ostream_copy_assignable=0 oss_copy_assignable=0 oss_move_assignable=1\n' md5=a1426aefae86
+ftlc  cc=0 run=0 stdout='ostream_copy_assignable=0 oss_copy_assignable=0 oss_move_assignable=1\n' md5=a1426aefae86
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-ostream-operator-assign-deleted/neg1.cpp:6:28: error: 'std::basic_ostream<_CharT, _Traits>& std::basic_ostream<_CharT, _Traits>::operator=(std::basic_ostream<_CharT, _Traits>&&) [with _CharT = char; _Traits = std::char_traits<char>]' is 
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-ostream-operator-assign-deleted/neg1.cpp:6:15: error: 'operator=' is a protected member of 'std::basic_ostream<char>'
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-ostream-operator-assign-deleted/repro_min.cpp:4:58: error: 'std::basic_ostream<_CharT, _Traits>& std::basic_ostream<_CharT, _Traits>::operator=(std::basic_ostream<_CharT, _Traits>&&) [with _CharT = char; _Traits = std::char_traits<char>]
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-ostream-operator-assign-deleted/repro_min.cpp:4:45: error: 'operator=' is a protected member of 'std::basic_ostream<char>'
+ftlc  cc=0 run=0 stdout='' md5=-

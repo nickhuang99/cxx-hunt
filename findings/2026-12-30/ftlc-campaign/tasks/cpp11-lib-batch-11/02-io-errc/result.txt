@@ -1,0 +1,6 @@
+# 02-io-errc - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='v=1 ec_val=1 m_val=1 eq=1 cat=iostream\ncat_is_iostream=1 cond_name=iostream\n' md5=7427560df9ad
+clang cc=0 run=0 stdout='v=1 ec_val=1 m_val=1 eq=1 cat=iostream\ncat_is_iostream=1 cond_name=iostream\n' md5=7427560df9ad
+ftlc  cc=0 run=0 stdout='v=1 ec_val=1 m_val=1 eq=1 cat=iostream\ncat_is_iostream=1 cond_name=iostream\n' md5=7427560df9ad

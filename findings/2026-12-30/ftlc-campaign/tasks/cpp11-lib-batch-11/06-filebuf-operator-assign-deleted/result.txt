@@ -1,0 +1,14 @@
+# 06-filebuf-operator-assign-deleted - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='filebuf_copy_assignable=0 move_assignable=1 copy_constructible=0\n' md5=3524e1aa3a1a
+clang cc=0 run=0 stdout='filebuf_copy_assignable=0 move_assignable=1 copy_constructible=0\n' md5=3524e1aa3a1a
+ftlc  cc=0 run=0 stdout='filebuf_copy_assignable=0 move_assignable=1 copy_constructible=0\n' md5=3524e1aa3a1a
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-filebuf-operator-assign-deleted/neg1.cpp:2:37: error: use of deleted function 'std::basic_filebuf<_CharT, _Traits>& std::basic_filebuf<_CharT, _Traits>::operator=(const std::basic_filebuf<_CharT, _Traits>&) [with _CharT = char; _Traits =
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-filebuf-operator-assign-deleted/neg1.cpp:2:35: error: overload resolution selected deleted operator '='
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-filebuf-operator-assign-deleted/neg1.cpp:2:33: error: call to deleted copy assignment operator of 'std::filebuf'

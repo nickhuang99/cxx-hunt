@@ -1,0 +1,6 @@
+# 18-basic-ostream-swap - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='after swap s1=[bye] s2=[hello]\nafter std::swap s1=[hello]\n' md5=904b03affdf4
+clang cc=0 run=0 stdout='after swap s1=[bye] s2=[hello]\nafter std::swap s1=[hello]\n' md5=904b03affdf4
+ftlc  cc=0 run=0 stdout='after swap s1=[bye] s2=[hello]\nafter std::swap s1=[hello]\n' md5=904b03affdf4

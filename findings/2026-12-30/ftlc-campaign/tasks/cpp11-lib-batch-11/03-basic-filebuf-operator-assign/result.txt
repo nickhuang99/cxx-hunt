@@ -1,0 +1,6 @@
+# 03-basic-filebuf-operator-assign - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='s1=[test] fin_open=1 fout_open=1\nafter fout_open=0 fin_open=1\ns2=[] fail=1\n' md5=c93c8bac3dce
+clang cc=0 run=0 stdout='s1=[test] fin_open=1 fout_open=1\nafter fout_open=0 fin_open=1\ns2=[] fail=1\n' md5=c93c8bac3dce
+ftlc  cc=0 run=0 stdout='s1=[test] fin_open=1 fout_open=1\nafter fout_open=0 fin_open=1\ns2=[] fail=1\n' md5=c93c8bac3dce

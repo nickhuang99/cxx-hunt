@@ -1,0 +1,6 @@
+# 12-float-manipulators - three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-84xs4kzy)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fixed=[2.500 0.125]\nscientific=[1.50e+03]\nhexfloat=[0x1p-1 0x1.8p+0 0x1.fep+7]\ndefaultfloat=[0x1p-1 1.5 3]\nflags_hexfloat=[0x1p+1]\nfmtflags fixed=4 sci=256 floatfield_mask=260\n' md5=7dc997bc561c
+clang cc=0 run=0 stdout='fixed=[2.500 0.125]\nscientific=[1.50e+03]\nhexfloat=[0x1p-1 0x1.8p+0 0x1.fep+7]\ndefaultfloat=[0x1p-1 1.5 3]\nflags_hexfloat=[0x1p+1]\nfmtflags fixed=4 sci=256 floatfield_mask=260\n' md5=7dc997bc561c
+ftlc  cc=0 run=0 stdout='fixed=[2.500 0.125]\nscientific=[1.50e+03]\nhexfloat=[0x1p-1 0x1.8p+0 0x1.fep+7]\ndefaultfloat=[0x1p-1 1.5 3]\nflags_hexfloat=[0x1p+1]\nfmtflags fixed=4 sci=256 floatfield_mask=260\n' md5=7dc997bc561c
