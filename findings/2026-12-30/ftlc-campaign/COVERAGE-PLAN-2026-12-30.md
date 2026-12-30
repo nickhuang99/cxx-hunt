@@ -36,3 +36,6 @@
 1. 库 member-level 100 batch 全部跑完并逐条 HP 验收（目标：未测 1981 → 0，新 issue 归档）。
 2. fix 线：对 root-cause 明确的 issue 至少交 3 个补丁（自举 + 51-train diffs=0），其中 ≥1 个以 PR 形式提交（PM 放行后）。
 3. 复测线：新 release（若出）全量 148 issue 重测，写修复/回归表。
+
+## 附：对账
+- #1580 是第三方 Raimo33（2026-12-30T10:17:34Z）提的，不计我方；我方今日（nickhuang99 created:2026-12-30）API 现数 182（最新 #1581/#1582）。
