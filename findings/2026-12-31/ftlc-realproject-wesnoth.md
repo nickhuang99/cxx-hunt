@@ -251,3 +251,10 @@ int main(){ return preprocessor_data::token_desc::token_type::start == 'x'; }
 - 最小复现：`$S/out/v7.cpp v8.cpp v9.cpp uv.cpp uv3.cpp np.cpp nq.cpp r1.cpp r2.cpp ac.cpp uf.cpp dep.cpp ft.cpp mm.cpp`。
 - 垫片：`$S/shim/cxxabi_fix.hpp`、`$S/tp/boost -> /usr/include/boost`。
 - 树副本：`$S/w`（wesnoth `src/` 只读拷贝）。
+
+## 9. 验收（HP，2026-12-31 07:2x）
+- 报告 23,614B（worker commit `2b13dc40`）读毕；HP 独立复测报告 §5 两条最小复现（ftlc 0.5.8 官方 x64 / g++ 16.2.0 / clang 22.1.8，`-std=c++23 -O0`）：
+  - `v7.cpp`（`namespace V { using std::views::filter; }` → `V::filter`）→ ftlc rc=1 `use of undeclared identifier 'filter'`；gcc/clang rc=0 ✔
+  - `r1.cpp`（类内 friend operator== 对嵌套 enum class）→ ftlc rc=1 `no match for 'operator=='`；gcc/clang rc=0 ✔
+- 已据其提两条 ftlc issue（正文含 godbolt 短链 + Dedup 节 + comment）：**#1843**（https://godbolt.org/z/5TPq3hxaE）、**#1844**（https://godbolt.org/z/4qd3Gq3oG）。
+- 关键数字接受：623 个 src/*.cpp → stage C 135 过（21.7%）；缺头 463（SDL3 427）、boost 探针 20、ftlc 真 bug 5；g++16 对照 116 个全过，ftlc 快 17.5×、RSS 低 3.1×。
