@@ -1,0 +1,21 @@
+feature	page	cxx std
+set::extract	container/set/extract	C++17
+set::merge	container/set/merge	C++17
+Deduction guides	container/set/deduction guides	C++17
+extract	container/set/extract	C++17
+merge	container/set/merge	C++17
+multiset::extract	container/multiset/extract	C++17
+multiset::merge	container/multiset/merge	C++17
+Deduction guides	container/multiset/deduction guides	C++17
+extract	container/multiset/extract	C++17
+merge	container/multiset/merge	C++17
+Deduction guides	container/array/deduction guides	C++17
+Deduction guides	container/vector/deduction guides	C++17
+Deduction guides	container/queue/deduction guides	C++17
+Deduction guides	container/list/deduction guides	C++17
+Deduction guides	container/forward list/deduction guides	C++17
+multimap::merge	container/multimap/merge	C++17
+multimap::extract	container/multimap/extract	C++17
+Deduction guides	container/multimap/deduction guides	C++17
+extract	container/multimap/extract	C++17
+merge	container/multimap/merge	C++17

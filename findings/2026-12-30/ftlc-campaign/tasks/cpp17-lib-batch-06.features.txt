@@ -1,0 +1,21 @@
+feature	page	cxx std
+as_const	utility/as const	C++17
+optional	utility/optional	C++17
+any	utility/any	C++17
+variant	utility/variant	C++17
+apply	utility/apply	C++17
+make_from_tuple	utility/make from tuple	C++17
+uninitialized_move	memory/uninitialized move	C++17
+uninitialized_default_construct	memory/uninitialized default construct	C++17
+uninitialized_value_construct	memory/uninitialized value construct	C++17
+destroy	memory/destroy	C++17
+destroy_at	memory/destroy at	C++17
+uninitialized_move_n	memory/uninitialized move n	C++17
+uninitialized_default_construct_n	memory/uninitialized default construct n	C++17
+uninitialized_value_construct_n	memory/uninitialized value construct n	C++17
+destroy_n	memory/destroy n	C++17
+aligned_alloc	memory/c/aligned alloc	C++17
+pmr::polymorphic_allocator	memory/polymorphic allocator	C++17
+pmr::memory_resource	memory/memory resource	C++17
+pmr::get_default_resource	memory/get default resource	C++17
+pmr::set_default_resource	memory/set default resource	C++17

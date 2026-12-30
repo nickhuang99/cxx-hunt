@@ -1,0 +1,21 @@
+feature	page	cxx std
+path	filesystem/path	C++17
+filesystem_error	filesystem/filesystem error	C++17
+directory_entry	filesystem/directory entry	C++17
+directory_iterator	filesystem/directory iterator	C++17
+recursive_directory_iterator	filesystem/recursive directory iterator	C++17
+file_status	filesystem/file status	C++17
+space_info	filesystem/space info	C++17
+file_type	filesystem/file type	C++17
+perms	filesystem/perms	C++17
+perm_options	filesystem/perm options	C++17
+copy_options	filesystem/copy options	C++17
+directory_options	filesystem/directory options	C++17
+file_time_type	filesystem/file time type	C++17
+absolute	filesystem/absolute	C++17
+canonicalweakly_canonical	filesystem/canonical	C++17
+relativeproximate	filesystem/relative	C++17
+copy	filesystem/copy	C++17
+copy_file	filesystem/copy file	C++17
+copy_symlink	filesystem/copy symlink	C++17
+create_directorycreate_directories	filesystem/create directory	C++17
