@@ -1,0 +1,6 @@
+# GitHub dedup search (repo:rysana-os/ftlc), 2026-12-30, api.github.com/search/issues
+# see issue-draft.md table
+kw=stacktrace_entry total=None
+kw=std::hash+stacktrace_entry total=None
+kw=stacktrace+hash total=None
+kw=hash+specialization total=None

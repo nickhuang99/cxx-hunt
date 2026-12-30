@@ -1,0 +1,13 @@
+# 09-to_string-basic_stacktrace — to_string(basic_stacktrace) (P0881R7)
+# 三方实测：-std=c++23 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+g_run_rc=0 md5=ddc4bd46768f661b31f15badb1a4d404 out=len0_ok=1 cur_len_ok=1 empty_ok=1 
+c_run_rc=0 md5=ddc4bd46768f661b31f15badb1a4d404 out=len0_ok=1 cur_len_ok=1 empty_ok=1 
+f_run_rc=0 md5=ddc4bd46768f661b31f15badb1a4d404 out=len0_ok=1 cur_len_ok=1 empty_ok=1 
+run_same=true
+# verdict: 支持
+# note: case.cpp: 空 stacktrace 与 current() 的 to_string 返回 std::string；三方 cc=0 run=0 同输出 md5 ddc4bd46768f661b31f15badb1a4d404（ftlc stacktrace 空壳属 batch-01 已知 DIFF）
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+ftm: __cpp_lib_expected ftlc=202202L gcc/clang=202211L ; __cpp_lib_unreachable ftlc=202202L gcc/clang=202202L ; __cpp_lib_stacktrace ftlc=<undefined> gcc/clang=202011L ; __cpp_lib_format_ranges ftlc=<undefined> gcc/clang=202207L ; __cpp_lib_ranges ftlc=201911L gcc/clang=202202L (CTAD 差异属 known #701，不重复报)
+sandbox: /tmp/ftlc-worker-aGFGV5 (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

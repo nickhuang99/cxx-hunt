@@ -1,0 +1,7 @@
+# GitHub dedup search (repo:rysana-os/ftlc), 2026-12-30, api.github.com/search/issues
+# see issue-draft.md table
+kw=std::forward total=None
+kw=forward%3CT total=None
+kw=forward_like+reference total=None
+kw=std::forward<const+int%26> total=None
+kw=forward+const+int%26 total=None

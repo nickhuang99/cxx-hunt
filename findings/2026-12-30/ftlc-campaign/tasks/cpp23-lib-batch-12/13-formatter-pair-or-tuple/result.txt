@@ -1,0 +1,13 @@
+# 13-formatter-pair-or-tuple — formatter<pair-or-tuple> (P2286R8)
+# 三方实测：-std=c++23 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+g_run_rc=0 md5=bd541a0a054c70246121df61eceea6df out=p=(1, 2) t=(1, 2, 3) pm=1: 2 tn=1, 2, 3 ps=(7, "x") te=() 
+c_run_rc=0 md5=bd541a0a054c70246121df61eceea6df out=p=(1, 2) t=(1, 2, 3) pm=1: 2 tn=1, 2, 3 ps=(7, "x") te=() 
+f_run_rc=0 md5=bd541a0a054c70246121df61eceea6df out=p=(1, 2) t=(1, 2, 3) pm=1: 2 tn=1, 2, 3 ps=(7, "x") te=() 
+run_same=true
+# verdict: 支持
+# note: case.cpp: pair/tuple 默认 () 格式、:m (无括号 ": " 分隔)、:n (无括号无分隔)、含 string 元素、空 tuple；三方 cc=0 run=0 同输出 md5 bd541a0a054c70246121df61eceea6df
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+ftm: __cpp_lib_expected ftlc=202202L gcc/clang=202211L ; __cpp_lib_unreachable ftlc=202202L gcc/clang=202202L ; __cpp_lib_stacktrace ftlc=<undefined> gcc/clang=202011L ; __cpp_lib_format_ranges ftlc=<undefined> gcc/clang=202207L ; __cpp_lib_ranges ftlc=201911L gcc/clang=202202L (CTAD 差异属 known #701，不重复报)
+sandbox: /tmp/ftlc-worker-aGFGV5 (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)
