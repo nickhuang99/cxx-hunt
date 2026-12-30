@@ -51,3 +51,65 @@ struct P {
   2. 不向 ftlc 提 issue（不是 ftlc 缺陷）；不需要改 ftlc 源码。
   3. 上游 #124154 已有（不必重复报）；可以到该 bug 评论追加「ftlc 在 sema_library.cpp:4285 触发同一 ICE」作为第三方证据（可选，不代答）。
 - 证据文件：`min.cpp` / `n2.cpp`（本目录，最小复现）、`ftlc-build-repro.md` 版本表。
+
+---
+
+## 追加（2026-12-31 04:4x）：参数绕过 + Clang 路径 + 给 ftlc 的报告草稿
+
+### A. 参数绕过（g++ 14.4.0，同一文件 `src/front/sema_library.cpp -c`）
+试 12 组，**全部 ICE，没有可用组合**：
+- `-O0` / `-O1` / `-O2` / `-O3` → 全 ICE（4285:42）
+- `-O0 -fno-exceptions`、`-O0 -fno-rtti`、`-O0 -fno-rtti -fno-exceptions -fno-threadsafe-statics` → ICE
+- `-O0 -fpermissive`、`-O0 -fno-elide-constructors`、`-O0 -fno-operator-names` → ICE
+- `-std=c++20` → 先被 `sanity.h:7` 拦（ftlc requires C++23），非绕过
+- `-fno-deduce-this` → g++ 不认识该选项；GCC 无关闭 deducing-this 的开关
+→ **结论：GCC 14 无法用编译参数绕过**（bug 在解析期 lambda_expr_this_capture，与优化/异常/RTTI 无关）。
+
+### B. Clang 做第一推动（stage0）
+- `src/support/sanity.h:13`：`__clang_major__ < 18` 即 `#error "ftlc builds with GCC 14+ or Clang 18+ only"` —— **源码即要求 Clang ≥ 18**。
+- 实测本机 clang（HP 有 13/14/15/16/17 + 20.1.8/21.1.8/22.1.8/23.1.7）：
+  | clang | `sema_library.cpp -c`（配 libstdc++-16 头） |
+  |---|---|
+  | 17.0.6 | rc=1（先被 sanity.h 拦；强行 `-D__clang_major__=18` 后在 `ast.h:101` 报 `expected parameter declarator` —— clang 17 不认 deducing-this `this auto` 参数语法） |
+  | 20.1.8 | rc=0 |
+  | 21.1.8 | rc=0 |
+  | 22.1.8 | rc=0 |
+  | 23.1.7 | rc=0 |
+- **完整流程实测（clang 22.1.8 做 stage0）**：
+  `clang++-22.1.8 -std=c++23 -O0 -w -isystem <libstdc++-16 headers> -L<matching lib64> -Isrc -Ibuild/gen src/unity.cpp -static -o stage0` → 64,933,448B，约 3 分钟（未加 -O0 编译时间记 04:21:44→04:24）。
+  然后 `tools/bootstrap-ftlc.sh --version 0.5.8 --seed /tmp/t1204/stage0_clang22 --check` →
+  **stage2 sha = `7a42053f…09efe13`，check=OK，cmp identical，165s**。
+- 需要 libstdc++ 头（用 GCC 16.2 的 libstdc++ 头 + lib64），不需 libc++。
+- 结论：**Clang 18+ 可做第一推动**（sanity.h 下限 18；本机实测 20/21/22/23 均可编 ICE 文件，22.1.8 全流程产出官方 stage2 sha），clang 17 不行（无 deducing-this 语法）。
+
+### C. 给 rysana-os/ftlc 的 issue 正文（草稿，供 PM 审）
+标题：`docs/build.md says GCC 14+, but GCC 14/15 ICE on src/unity.cpp (deducing-this lambda)`
+```markdown
+**Version**: ftlc 0.5.8 source (tag 0.5.8); building stage0 per docs/build.md ("GCC 14 or later").
+
+**Conclusion**: GCC 14 and 15 ICE compiling `src/unity.cpp`; GCC 16 works. Docs should say GCC 16+.
+
+**Minimal repro** (6 lines; any GCC 14/15 ICEs, g++ 16.2.0 compiles):
+```cpp
+struct P {
+  int m;
+  int f() { return [&](this auto& self) { return m; }(); }
+};
+```
+`g++ -std=c++23 -O0 -w -c min.cpp` → `min.cpp:4:42: internal compiler error: Segmentation fault` (g++ 14.4.0, g++-14 14.3.0 from Ubuntu 22.04 PPA, g++ 15.3.0); g++ 16.2.0 compiles (ordinary diagnostic, no crash).
+
+**Stage0 command and error**:
+```
+g++-14 -std=c++23 -O0 -w -Isrc -Ibuild/gen src/unity.cpp -static -o build/stage0
+src/front/sema_library.cpp:4285:42: internal compiler error: Segmentation fault
+ 4285 |   return (!top || same_type(a, b)) && (ua == ub || !me->c_enum(ua) || !me->c_enum(ub));
+```
+(identical on g++ 14.4.0 and official Ubuntu PPA g++-14 14.3.0; g++ 15.3.0 ICEs too; g++ 16.2.0 builds stage0 fine)
+
+**Upstream**: GCC Bugzilla #124154 — "[14/15 Regression] [this auto] ICE when handling lambda with `this auto`" (NEW, target 14.5) — root cause is GCC 14/15's deducing-this lambda implicit this capture.
+
+**Request**: change docs/build.md "GCC 14 or later" to GCC 16+, or note that GCC 14/15 ICE (Clang path: 18+, unchanged).
+
+## Dedup (added 2026-12-31)
+Searched rysana-os/ftlc issues for GCC 14 stage0 ICE / sema_library / internal compiler error: no existing report. Not a duplicate.
+```
