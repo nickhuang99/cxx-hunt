@@ -1,7 +1,20 @@
 env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
 mode: -std=c++20 -O0 ; FTLC_NOCACHE=1 for ftlc ; sandbox HOME/TMPDIR isolated
-SB=$(mktemp -d /tmp/ftlc-worker-XXXXXX)
-FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 case.cpp -o $SB/case.ftlc.out && $SB/case.ftlc.out
-LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 case.cpp -o $SB/case.gcc.out && $SB/case.gcc.out
-LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 case.cpp -o $SB/case.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ && $SB/case.clang.out
-# one-shot: ./run3p.sh <abs>/case.cpp $SB
+files: case.cpp neg_deduction_guide_on_alias.cpp repro_min.cpp 
+
+# --- case.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 case.cpp -o $SB/case.ftlc.out; echo ftlc_cc=$?; [ -x $SB/case.ftlc.out ] && $SB/case.ftlc.out; echo ftlc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 case.cpp -o $SB/case.gcc.out; echo gcc_cc=$?; [ -x $SB/case.gcc.out ] && $SB/case.gcc.out; echo gcc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 case.cpp -o $SB/case.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++; echo clang_cc=$?; [ -x $SB/case.clang.out ] && $SB/case.clang.out; echo clang_run=$?
+
+# --- neg_deduction_guide_on_alias.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 neg_deduction_guide_on_alias.cpp -o $SB/neg_deduction_guide_on_alias.ftlc.out; echo ftlc_cc=$?; [ -x $SB/neg_deduction_guide_on_alias.ftlc.out ] && $SB/neg_deduction_guide_on_alias.ftlc.out; echo ftlc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 neg_deduction_guide_on_alias.cpp -o $SB/neg_deduction_guide_on_alias.gcc.out; echo gcc_cc=$?; [ -x $SB/neg_deduction_guide_on_alias.gcc.out ] && $SB/neg_deduction_guide_on_alias.gcc.out; echo gcc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 neg_deduction_guide_on_alias.cpp -o $SB/neg_deduction_guide_on_alias.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++; echo clang_cc=$?; [ -x $SB/neg_deduction_guide_on_alias.clang.out ] && $SB/neg_deduction_guide_on_alias.clang.out; echo clang_run=$?
+
+# --- repro_min.cpp
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++20 -O0 repro_min.cpp -o $SB/repro_min.ftlc.out; echo ftlc_cc=$?; [ -x $SB/repro_min.ftlc.out ] && $SB/repro_min.ftlc.out; echo ftlc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 repro_min.cpp -o $SB/repro_min.gcc.out; echo gcc_cc=$?; [ -x $SB/repro_min.gcc.out ] && $SB/repro_min.gcc.out; echo gcc_run=$?
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++20 -O0 -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 repro_min.cpp -o $SB/repro_min.clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++; echo clang_cc=$?; [ -x $SB/repro_min.clang.out ] && $SB/repro_min.clang.out; echo clang_run=$?
+
+# one-shot harness: ../../tasks/cpp20-lang-batch-04/run3p.sh <abs>/<file.cpp> $SB
