@@ -1,0 +1,13 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 11-modules — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/11/case.cpp:2:8: error: 'module' does not name a type
+  clang err=clang-23: error: linker command failed with exit code 1 (use -v to see invocation)
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/11/case.cpp:2:1: error: FTLC does not support C++ modules other than `import std;`
+
+VERDICT: ftlc-unsupported
+RATIONALE: P1103R3 modules：gcc -std=c++20 拒（提示 -fmodules）cc=1、clang 因无 main 链接错 cc=1；ftlc 报 `error: FTLC does not support C++ modules other than \`import std;\`` cc=1。按四态判 ftlc-unsupported。

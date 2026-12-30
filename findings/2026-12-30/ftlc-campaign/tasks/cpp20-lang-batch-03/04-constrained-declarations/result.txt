@@ -1,0 +1,41 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 04-constrained-declarations — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=6032f306c66984d6c6c29a1352901115
+STDOUT (identical for all three): big 7\nintegral\nsmall\nf4 3\nfx 99\n
+
+CASE: neg_dup_signature.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_dup_signature.cpp:3:10: error: constraints on a non-templated function
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_dup_signature.cpp:3:23: error: non-templated function cannot have a requires clause
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_dup_signature.cpp:3:14: error: constraints on a non-templated function
+
+CASE: neg_false_member.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_false_member.cpp:2:17: error: constraints on a non-templated function
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_false_member.cpp:2:30: error: non-templated function cannot have a requires clause
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_false_member.cpp:2:21: error: constraints on a non-templated function
+
+CASE: neg_false_nontemplate.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=0 same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_false_nontemplate.cpp:2:6: error: constraints on a non-templated function
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_false_nontemplate.cpp:2:24: error: non-templated function cannot have a requires clause
+  ftlc err=
+
+CASE: neg_nontemplate_member_false.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_nontemplate_member_false.cpp:2:17: error: constraints on a non-templated function
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_nontemplate_member_false.cpp:2:30: error: non-templated function cannot have a requires clause
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/04/neg_nontemplate_member_false.cpp:2:21: error: constraints on a non-templated function
+
+CASE: min_nontemplate_requires.cpp (minimal repro)
+== /tmp/ftlc-b03-b61Cx5/diff/min_nontemplate_requires.cpp
+  gcc      cc=1 run=None err=['/tmp/ftlc-b03-b61Cx5/diff/min_nontemplate_requires.cpp:4:6: error: constraints on a non-templated function']
+  clang    cc=1 run=None err=['/tmp/ftlc-b03-b61Cx5/diff/min_nontemplate_requires.cpp:4:24: error: non-templated function cannot have a requires clause']
+  ftlc     cc=0 run=0 err=[]
+
+VERDICT: DIFF
+RATIONALE: C++20 [dcl.decl]/5 明确规定 requires-clause 只能出现在 templated function 上；gcc/clang 对任何 non-templated function 的 requires-clause 都是 error。ftlc 对成员函数 (probe_member_true) 报同错，但**对自由函数 non-templated requires-clause 接受**（04/neg_false_nontemplate.cpp: gcc/clang cc=1 ftlc cc=0 → min: diff/min_nontemplate_requires.cpp）；模板成员约束正例三方一致 md5 6032f30…。

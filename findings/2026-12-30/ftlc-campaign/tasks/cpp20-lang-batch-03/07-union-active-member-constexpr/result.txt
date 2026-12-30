@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 07-union-active-member-constexpr — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=7efd8e828c42580d6b3a36336533b453
+STDOUT (identical for all three): 52\n
+
+CASE: neg_read_inactive.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=65 same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/07/neg_read_inactive.cpp:3:45: error: accessing 'U::i' member instead of active 'U::c' member in constant expression
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/07/neg_read_inactive.cpp:4:28: error: constexpr variable 'x' must be initialized by a constant expression
+  ftlc err=
+
+CASE: min_union_inactive_constexpr.cpp (minimal repro)
+== /tmp/ftlc-b03-b61Cx5/diff/min_union_inactive_constexpr.cpp
+  gcc      cc=1 run=None err=["/tmp/ftlc-b03-b61Cx5/diff/min_union_inactive_constexpr.cpp:5:45: error: accessing 'U::i' member instead of active 'U::c' member in constant expression"]
+  clang    cc=1 run=None err=["/tmp/ftlc-b03-b61Cx5/diff/min_union_inactive_constexpr.cpp:6:28: error: constexpr variable 'x' must be initialized by a constant expression"]
+  ftlc     cc=0 run=65 err=[]
+
+VERDICT: DIFF
+RATIONALE: P1330R0 正例（constexpr union 内切换 active member：trivial 赋值）三方 cc=0 同输出 md5 7efd8e8…；负例 neg_read_inactive.cpp（在常量表达式里读 inactive member u.i while active=u.c）gcc/clang 拒 cc=1，**ftlc 收 cc=0（运行 rc=65）** → DIFF（min: diff/min_union_inactive_constexpr.cpp）。

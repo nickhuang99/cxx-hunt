@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 14-defaulted-fn-exception-spec — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=411602d24c0051a0f1479383cb0f8d4d
+STDOUT (identical for all three): E_ok=1 F=1\n
+
+CASE: neg_differs.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=d41d8cd98f00b204e9800998ecf8427e
+STDOUT (identical for all three): 
+
+CASE: neg_use_deleted.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/14/neg_use_deleted.cpp:3:16: error: looser exception specification on overriding virtual function 'virtual D::~D() noexcept (false)'
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/14/neg_use_deleted.cpp:3:16: error: exception specification of overriding function is more lax than base version
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/14/neg_use_deleted.cpp:3:37: error: looser exception specification on overriding virtual function 'D::~D()'
+
+VERDICT: 支持
+RATIONALE: P1286R2 DR11：显式 defaulted 函数异常规格与隐式不同「定义为 deleted（非 ill-formed）」。case（同规格 defaulted dtor/copy-assign）三方 cc=0 同输出 md5 411602d…；负例 neg_use_deleted（基类虚析构 noexcept 覆写更松的 defaulted 析构）三方同拒 cc=1；另 14/neg_differs 三方同收。（用 std::is_constructible 探测 deleted 的 probe 三方都没按 DR11 判 deleted，gcc/clang/ftlc 一致，不算 DIFF，此处未计入交付。）

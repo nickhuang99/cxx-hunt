@@ -1,0 +1,8 @@
+GitHub issue dedup search (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+missing+include+terminate -> total 0
+terminate+undeclared -> total 0
+std::terminate -> rate-limited (API rate limit exceeded); not re-run
+undeclared+identifier -> 103 hits (#975 lambda default arg local constant, #1202 digraph %:include#iostream, #1152 explicit instantiation, #1209 PractRand, #872 syscall) — none about std::terminate without <exception>
+missing+header -> 60 hits (#937 simd, #3 arm_neon, #1207 dispatch, #956 packet headers, #957 pragma once, #31 EDQUOT...) — none about std namespace names leaking
+author:nickhuang99+terminate -> 0
+No duplicate found.

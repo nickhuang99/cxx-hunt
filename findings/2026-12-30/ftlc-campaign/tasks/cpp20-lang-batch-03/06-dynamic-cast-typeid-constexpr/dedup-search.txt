@@ -1,0 +1,2 @@
+GitHub issue dedup search (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+GitHub search repo:rysana-os/ftlc (2026-12-30): `P1327` 0; `typeid` 4 hits (#239 closed typeid of polymorphic ref member, #1175 s.*p pointer-to-member, #91 library namespace, #284 abi demangle) — none about constexpr typeid; `bad_typeid` 0. author:nickhuang99 none about typeid. No duplicate found.

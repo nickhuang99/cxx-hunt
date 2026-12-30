@@ -1,0 +1,2 @@
+GitHub issue dedup search (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+GitHub search repo:rysana-os/ftlc (2026-12-30): `non-templated+requires` 0; `P1141` 0; `requires-clause` 9 hits (#1171 deleted member requires unsatisfied, #677 constrained variable template — all different); author:nickhuang99+requires 7 hits (none about non-template requires-clause). No duplicate found.

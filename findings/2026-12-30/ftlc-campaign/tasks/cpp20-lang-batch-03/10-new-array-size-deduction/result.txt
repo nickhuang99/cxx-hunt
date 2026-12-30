@@ -1,0 +1,11 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 10-new-array-size-deduction — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=fe21b63879e80604474f812fdf14d6af
+STDOUT (identical for all three): 3 2 105 3 4 0\n7 8\n
+
+VERDICT: 支持
+RATIONALE: P1009R2 array size deduction in new-expressions：new int[]{…}、new char[]{"hi"}、嵌套聚合数组等三方 cc=0 同输出 md5 fe21b63…。

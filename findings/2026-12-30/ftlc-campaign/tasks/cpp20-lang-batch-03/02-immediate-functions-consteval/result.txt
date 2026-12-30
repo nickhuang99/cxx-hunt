@@ -1,0 +1,31 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 02-immediate-functions-consteval — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=false out_md5=NA
+  gcc stdout='25 9 21 2 11 7\n__cpp_consteval=202211\n' md5=ba4437aca90a7dceecb5bc7c5653d139
+  clang stdout='25 9 21 2 11 7\n__cpp_consteval=202211\n' md5=ba4437aca90a7dceecb5bc7c5653d139
+  ftlc stdout='25 9 21 2 11 7\n__cpp_consteval=201811\n' md5=e5eb6a553bbe66d0d26077dfb818dbf8
+
+CASE: neg_addr.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=0 same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/02/neg_addr.cpp:3:23: error: taking address of an immediate function 'consteval int sq(int)'
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/02/neg_addr.cpp:3:24: error: cannot take address of consteval function 'sq' outside of an immediate invocation
+  ftlc err=
+
+CASE: neg_runtime.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/02/neg_runtime.cpp:3:34: error: call to consteval function 'sq(x)' is not a constant expression
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/02/neg_runtime.cpp:3:32: error: call to consteval function 'sq' is not a constant expression
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/02/neg_runtime.cpp:3:34: error: call to consteval function 'sq' is not a constant expression
+
+CASE: min_consteval_addr.cpp (minimal repro)
+== /tmp/ftlc-b03-b61Cx5/diff/min_consteval_addr.cpp
+  gcc      cc=1 run=None err=["/tmp/ftlc-b03-b61Cx5/diff/min_consteval_addr.cpp:5:23: error: taking address of an immediate function 'consteval int sq(int)'"]
+  clang    cc=1 run=None err=["/tmp/ftlc-b03-b61Cx5/diff/min_consteval_addr.cpp:5:24: error: cannot take address of consteval function 'sq' outside of an immediate invocation"]
+  ftlc     cc=0 run=0 err=[]
+
+VERDICT: DIFF
+RATIONALE: 正例 consteval (sq/默认参数/consteval ctor/成员函数/lambda consteval/数组长度) 三方 cc=0 同 stdout（md5 ba4437…），但 FTM __cpp_consteval ftlc=201811L vs gcc/clang=202211L（known #701，不另报）；负例 neg_runtime 三方同拒；**neg_addr: 对 immediate 函数取地址 gcc/clang 拒 cc=1，ftlc 收 cc=0** → DIFF（min: diff/min_consteval_addr.cpp）。

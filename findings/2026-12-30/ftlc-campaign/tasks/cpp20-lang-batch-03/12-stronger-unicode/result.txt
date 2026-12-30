@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 12-stronger-unicode — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=72962d24747890d243c2e2548c7b22e0
+STDOUT (identical for all three): 4 5 3\n
+
+CASE: neg_combining.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_combining.cpp:2:5: error: universal character \u0301 is not valid at the start of an identifier
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_combining.cpp:2:5: error: expected unqualified-id
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_combining.cpp:2:5: error: universal character \u0301 is not valid at the start of an identifier
+
+CASE: neg_ucn_bad.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=1 gcc_run=None clang_run=None ftlc_run=None same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_ucn_bad.cpp:2:5: error: universal character \u00A0 is not valid in an identifier
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_ucn_bad.cpp:2:6: error: expected ';' after top level declarator
+  ftlc err=/tmp/ftlc-b03-b61Cx5/cases/12/neg_ucn_bad.cpp:2:6: error: universal character \u00A0 is not valid in an identifier
+
+VERDICT: 支持
+RATIONALE: P1041R4/P1139R2 stronger Unicode：UCN 标识符（é/Cyrillic）三方 cc=0 同输出 md5 72962d2…；neg_combining（U+0301 起头）、neg_ucn_bad（U+00A0）三方同拒 cc=1。

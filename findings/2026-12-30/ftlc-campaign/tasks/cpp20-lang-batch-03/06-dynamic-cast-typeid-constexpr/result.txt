@@ -1,0 +1,23 @@
+env: ftlc 0.5.5 (x64-linux) | g++ (GCC) 16.2.0 | clang 23.1.7 | Linux 5.15.0-185-generic | -std=c++20 -O0 | FTLC_NOCACHE=1 nested HOME/TMPDIR inside $FTLC_SANDBOX
+
+# 06-dynamic-cast-typeid-constexpr — result
+# columns: gcc_cc clang_cc ftlc_cc gcc_run clang_run ftlc_run same_out
+
+CASE: case.cpp
+MATRIX: gcc_cc=0 clang_cc=0 ftlc_cc=0 gcc_run=0 clang_run=0 ftlc_run=0 same_out=true out_md5=32fa9d6624649387939bf57e6b2750f8
+STDOUT (identical for all three): check=22 20 B\ntypeid_name_nonempty=1\n
+
+CASE: neg_typeid_constexpr.cpp
+MATRIX: gcc_cc=1 clang_cc=1 ftlc_cc=0 gcc_run=None clang_run=None ftlc_run=-6 same_out=NA out_md5=NA
+  gcc err=/tmp/ftlc-b03-b61Cx5/cases/06/neg_typeid_constexpr.cpp:5:33: error: 'constexpr int f()' called in a constant expression
+  clang err=/tmp/ftlc-b03-b61Cx5/cases/06/neg_typeid_constexpr.cpp:4:15: error: constexpr function never produces a constant expression [-Winvalid-constexpr]
+  ftlc err=
+
+CASE: probe_typeid.cpp (minimal repro)
+== /tmp/ftlc-b03-b61Cx5/diff/probe_typeid.cpp
+  gcc      cc=1 run=None err=["/tmp/ftlc-b03-b61Cx5/diff/probe_typeid.cpp:4:33: error: 'constexpr int f()' called in a constant expression"]
+  clang    cc=1 run=None err=['/tmp/ftlc-b03-b61Cx5/diff/probe_typeid.cpp:3:15: error: constexpr function never produces a constant expression [-Winvalid-constexpr]']
+  ftlc     cc=0 run=-6 err=[]
+
+VERDICT: DIFF
+RATIONALE: 正例 case.cpp（constexpr dynamic_cast + 运行时 typeid）三方 cc=0 同输出 md5 32fa9d6…；FTM 没有 __cpp 宏（P1327R1 无 FTM）。负例 neg_typeid_constexpr.cpp（typeid(*nullptr) 多态左值在常量表达式里）gcc/clang 拒 cc=1，**ftlc 收 cc=0 且运行 SIGABRT（-6）** → DIFF（min: diff/probe_typeid.cpp）。另 FTM 无。

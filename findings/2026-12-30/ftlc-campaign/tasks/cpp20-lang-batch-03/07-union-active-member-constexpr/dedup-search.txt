@@ -1,0 +1,2 @@
+GitHub issue dedup search (2026-12-30, api.github.com/search/issues?q=repo:rysana-os/ftlc+<kw>)
+GitHub search repo:rysana-os/ftlc (2026-12-30): `inactive+union` 0; `union+constexpr` 1 (#701 FTM, unrelated); `accessing+inactive` 0; `constant+expression+union` 2 (#541 Apple silicon, #701); `P1330` 0; author:nickhuang99+union 1 (#1249 defaulted dtor union, unrelated). No duplicate found.
