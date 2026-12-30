@@ -33,3 +33,7 @@
 - lib-022 (01a2c6a1-69d6 [9/12]): 19 支持 + 1 DIFF (01-cpo iter_move/iter_swap ADL const overload) → known #1056, no new issue.
 - lib-023 (01a2c6a1-69f9 [10/12]): 19 支持 + 1 DIFF (15-feature-test __cplusplus=202302L under -std=c++20) → known #1619 (documented C++23 alias), no new issue.
 - lib-026..lib-029 (01a2c6a1-6469 [1/3], commit 06aca425): lib-026 20 支持, lib-028 20 支持, lib-029 20 支持, lib-027 19 支持 + 1 DIFF (11 counted_iterator operator- default_sentinel not constexpr) → NEW **#1635** (godbolt PnddP9s56; ftlc 0.5.5/0.5.6 rc=1, gcc/clang rc=0 `d1=-4 d2=4`).
+
+## Update 20:58 — lib-014 (01a2c6a1-68cf [1/12])
+- lib-014: 20 rows 15 支持 + 5 DIFF (commit 8ca339ee). known: 2 basic_spanbuf::seekoff, 3 seekpos → #826; 9 basic_ospanstream::rdbuf → #825; 19 operator new → #1057. NEW: 15-thread-id-formatter → **#1636** (std::formatter<std::thread::id> accepts ill-formed specs {:d}/{:s}/{:x}, P2693R1; HP 4-compiler: ftlc 0.5.5/0.5.6 rc=0 `eq_lt=1 w20=36 d=36`, gcc/clang rc=1 consteval __throw_format_error, same at -std=c++26; godbolt ohMeebs9G; dedup: only #1251 stacktrace, different).
+- inbox: PM heartbeat said 5 pending, actual pending=0 (all events already taken); queue 14 completed / 4 in_progress / 0 pending.
