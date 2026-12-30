@@ -1,0 +1,7 @@
+# nan-fn — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='isnan=1 ne-self=1\npayload-lo=7ff8000000001234\nnanf-isnan=1 payload=7fc00007\nnanl-isnan=1\nstrform-isnan=1\nsignbit-pos=0\n' md5=2c70ba82419c
+clang cc=0 run=0 stdout='isnan=1 ne-self=1\npayload-lo=7ff8000000001234\nnanf-isnan=1 payload=7fc00007\nnanl-isnan=1\nstrform-isnan=1\nsignbit-pos=0\n' md5=2c70ba82419c
+ftlc  cc=0 run=0 stdout='isnan=1 ne-self=1\npayload-lo=7ff8000000001234\nnanf-isnan=1 payload=7fc00007\nnanl-isnan=1\nstrform-isnan=1\nsignbit-pos=0\n' md5=2c70ba82419c
+

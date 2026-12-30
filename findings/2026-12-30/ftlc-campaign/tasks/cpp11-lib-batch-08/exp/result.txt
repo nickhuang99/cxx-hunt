@@ -1,0 +1,7 @@
+# exp — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-qw2704qx)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='exp0=1 exp1=1\nexpf=1 expl=1\nexp-neg=1 exp-small-close=1\nexp-inf0=1 exp-neg-inf0=1 exp-nan=1\noverflow-inf=1\n' md5=87337198546b
+clang cc=0 run=0 stdout='exp0=1 exp1=1\nexpf=1 expl=1\nexp-neg=1 exp-small-close=1\nexp-inf0=1 exp-neg-inf0=1 exp-nan=1\noverflow-inf=1\n' md5=87337198546b
+ftlc  cc=0 run=0 stdout='exp0=1 exp1=1\nexpf=1 expl=1\nexp-neg=1 exp-small-close=1\nexp-inf0=1 exp-neg-inf0=1 exp-nan=1\noverflow-inf=1\n' md5=87337198546b
+

@@ -1,0 +1,10 @@
+# three-way commands: -std=c++11 -O0
+# ftlc 0.5.5:   FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 <src> -o <out>
+# gcc 16.2.0:   LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 <src> -o <out> -lm
+# clang 23.1.7: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 -nostdinc++ -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -isystem /usr/include -isystem /usr/include/x86_64-linux-gnu <src> -o <out> -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?
+# wrapper: python3 ../run_batch.py fmin  (sandbox: /tmp/ftlc-worker-4pas64q7)
+
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 /home/nick/workspace/01a2c61a-c2bc-7d94-ac10-2c2487e5765f/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-08/fmin/case.cpp -o /tmp/ftlc-worker-4pas64q7/fmin_case_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2c61a-c2bc-7d94-ac10-2c2487e5765f/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-08/fmin/case.cpp -o /tmp/ftlc-worker-4pas64q7/fmin_case_gcc.out -lm  # rc=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 -nostdinc++ -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 -isystem /usr/include -isystem /usr/include/x86_64-linux-gnu /home/nick/workspace/01a2c61a-c2bc-7d94-ac10-2c2487e5765f/findings/2026-12-30/ftlc-campaign/tasks/cpp11-lib-batch-08/fmin/case.cpp -o /tmp/ftlc-worker-4pas64q7/fmin_case_clang.out -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++ -lm  # rc=0

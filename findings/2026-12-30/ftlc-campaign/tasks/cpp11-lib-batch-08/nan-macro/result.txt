@@ -1,0 +1,7 @@
+# nan-macro — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='float-nan=1\ndbl-isnan=1\nisnan-f=1\nne-self=1\nquiet-bit-set=1\nsignbit=0\nsizeof-float=4\nfinite-notnan=1\n' md5=5e66a0e005c6
+clang cc=0 run=0 stdout='float-nan=1\ndbl-isnan=1\nisnan-f=1\nne-self=1\nquiet-bit-set=1\nsignbit=0\nsizeof-float=4\nfinite-notnan=1\n' md5=5e66a0e005c6
+ftlc  cc=0 run=0 stdout='float-nan=1\ndbl-isnan=1\nisnan-f=1\nne-self=1\nquiet-bit-set=1\nsignbit=0\nsizeof-float=4\nfinite-notnan=1\n' md5=5e66a0e005c6
+

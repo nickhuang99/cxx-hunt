@@ -1,0 +1,20 @@
+1	nan-macro	macro NAN of <cmath>	0	0	0	true	支持	three-way identical (md5 5e66a0e005c6)
+2	math-errhandling	C++11 math_error handling macros	0	0	0	false	DIFF	DIFF: ftlc math_errhandling=2 (MATH_ERREXCEPT only) vs gcc=clang 3; ftlc sets FE_* correctly but errno stays 0 for log/exp/pow (documented limitation docs/differences.md:57 'A few also set errno: ... log10 ...'; std::log/log10(0) differs: log(0) errno not set, log10(0) errno IS set). NEW, dedup 0 hits -> issue-draft.md
+3	fp-categories	C11/C++11 FP classification	0	0	0	true	支持	three-way identical (md5 369f6d23f185)
+4	fabs	C++11 [math.h]	0	0	0	true	支持	three-way identical (md5 e1fc8d772734)
+5	fmod	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 2dcc8800c354)
+6	remainder	IEC 60559 remainder	0	0	0	true	支持	three-way identical (md5 7b648aa7d826)
+7	remquo	IEC 60559 remquo	0	0	0	true	支持	three-way identical (md5 4bb6bfdd4daa)
+8	fma	IEC 60559 fused multiply-add (C99/C++11)	0	0	0	true	支持	three-way identical (md5 17564bb350e6)
+9	fmax	C++11 [c.math]	0	0	0	false	DIFF	DIFF: fmax(+0,-0) ftlc returns -0 (sign=1) gcc=clang return +0; fmax(-0,+0) ftlc +0, gcc/clang -0 — ftlc returns its FIRST argument on equal values (template impl `a > b || b != b ? a : b`; cmath.hpp:116-118). cppreference: sign-of-zero behaviour is implementation-defined ('not required to be sensitive to the sign of zero') -> NOT a bug, recorded as documented divergence; dedup 0 hits
+10	fmin	C++11 [c.math]	0	0	0	false	DIFF	DIFF: fmin(+0,-0) ftlc returns -0 vs gcc=clang +0 (mirror of fmax; ftlc template returns first arg on equal). cppreference: sign-of-zero implementation-defined -> documented divergence, not a bug; dedup 0 hits
+11	fdim	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 d15464f7ea3b)
+12	nan-fn	C99/C++11 NaN with payload	0	0	0	true	支持	three-way identical (md5 2c70ba82419c)
+13	exp	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 87337198546b)
+14	exp2	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 19f49356e893)
+15	expm1	C99/C++11 accurate exp(x)-1	0	0	0	true	支持	three-way identical (md5 c34459af7b78)
+16	log	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 c4d054f1dee1)
+17	log10	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 2f8e3b61e632)
+18	log2	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 a944a2dbe97a)
+19	log1p	C99/C++11 accurate log(1+x)	0	0	0	true	支持	three-way identical (md5 53e910255df9)
+20	pow	C++11 [c.math]	0	0	0	true	支持	three-way identical (md5 afd86d5e1c77)

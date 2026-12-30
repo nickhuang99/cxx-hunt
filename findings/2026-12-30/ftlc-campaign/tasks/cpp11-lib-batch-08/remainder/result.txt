@@ -1,0 +1,7 @@
+# remainder — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='rem(5,2)=1.0\nrem(2,5)=2.0\ntie-even: (1,2)=1.0 (3,2)=-1.0\nneg=1\nremf=1 reml=1\ninf-nan=1 y0-nan=1\nx-inf=1\n' md5=7b648aa7d826
+clang cc=0 run=0 stdout='rem(5,2)=1.0\nrem(2,5)=2.0\ntie-even: (1,2)=1.0 (3,2)=-1.0\nneg=1\nremf=1 reml=1\ninf-nan=1 y0-nan=1\nx-inf=1\n' md5=7b648aa7d826
+ftlc  cc=0 run=0 stdout='rem(5,2)=1.0\nrem(2,5)=2.0\ntie-even: (1,2)=1.0 (3,2)=-1.0\nneg=1\nremf=1 reml=1\ninf-nan=1 y0-nan=1\nx-inf=1\n' md5=7b648aa7d826
+

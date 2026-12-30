@@ -1,0 +1,7 @@
+# fp-categories — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='vals=0/1/2/3/4\ncls: nan=1 inf=1 zero=1 nzero=1 sub=1 normal=1\ndistinct=1\nfinite: nrm=1 den=1 inf=0 nan=0\nnormal: nrm=1 den=0 zero=0\nfloat-sub=1 longdbl-inf=1\n' md5=369f6d23f185
+clang cc=0 run=0 stdout='vals=0/1/2/3/4\ncls: nan=1 inf=1 zero=1 nzero=1 sub=1 normal=1\ndistinct=1\nfinite: nrm=1 den=1 inf=0 nan=0\nnormal: nrm=1 den=0 zero=0\nfloat-sub=1 longdbl-inf=1\n' md5=369f6d23f185
+ftlc  cc=0 run=0 stdout='vals=0/1/2/3/4\ncls: nan=1 inf=1 zero=1 nzero=1 sub=1 normal=1\ndistinct=1\nfinite: nrm=1 den=1 inf=0 nan=0\nnormal: nrm=1 den=0 zero=0\nfloat-sub=1 longdbl-inf=1\n' md5=369f6d23f185
+

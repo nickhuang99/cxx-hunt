@@ -1,0 +1,7 @@
+# remquo — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='rem-5-2=1.0 q-masked=2\nrem-29-4=1.0 q-parity1=1\nsign-rem=1 sign-q-odd=0\nremquof=1.0 q-ok=1\nremquol=1.0\nzero=1 qzero=1\n' md5=4bb6bfdd4daa
+clang cc=0 run=0 stdout='rem-5-2=1.0 q-masked=2\nrem-29-4=1.0 q-parity1=1\nsign-rem=1 sign-q-odd=0\nremquof=1.0 q-ok=1\nremquol=1.0\nzero=1 qzero=1\n' md5=4bb6bfdd4daa
+ftlc  cc=0 run=0 stdout='rem-5-2=1.0 q-masked=2\nrem-29-4=1.0 q-parity1=1\nsign-rem=1 sign-q-odd=0\nremquof=1.0 q-ok=1\nremquol=1.0\nzero=1 qzero=1\n' md5=4bb6bfdd4daa
+

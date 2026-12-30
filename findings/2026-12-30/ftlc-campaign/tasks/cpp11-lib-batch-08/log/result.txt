@@ -1,0 +1,7 @@
+# log — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-qw2704qx)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='log1=1 loge=1\nlogf=1 logl=1\nlog(8,2)=1\nlog0-neg-inf=1 log-neg-nan=1\nlog-inf=1 log-nan=1\n' md5=c4d054f1dee1
+clang cc=0 run=0 stdout='log1=1 loge=1\nlogf=1 logl=1\nlog(8,2)=1\nlog0-neg-inf=1 log-neg-nan=1\nlog-inf=1 log-nan=1\n' md5=c4d054f1dee1
+ftlc  cc=0 run=0 stdout='log1=1 loge=1\nlogf=1 logl=1\nlog(8,2)=1\nlog0-neg-inf=1 log-neg-nan=1\nlog-inf=1 log-nan=1\n' md5=c4d054f1dee1
+

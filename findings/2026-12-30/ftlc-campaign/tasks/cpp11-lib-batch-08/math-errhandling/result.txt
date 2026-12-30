@@ -1,0 +1,7 @@
+# math-errhandling — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-qw2704qx)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='mh=3\nerrno-bit=1\nexcept-bit=1\nconsts=1/2\nlog(-1): nan=1 errno-edom=1 fe-invalid=1\nlog(0): inf=1 errno-erange=1 fe-div0=1\nlog10(0): inf=1 errno-erange=1\nexp(1000): inf=1 errno-erange=1\npow(-1,.5): nan=1 errno-edom=1\ndom-check=1\n' md5=9427d8cfc0d1
+clang cc=0 run=0 stdout='mh=3\nerrno-bit=1\nexcept-bit=1\nconsts=1/2\nlog(-1): nan=1 errno-edom=1 fe-invalid=1\nlog(0): inf=1 errno-erange=1 fe-div0=1\nlog10(0): inf=1 errno-erange=1\nexp(1000): inf=1 errno-erange=1\npow(-1,.5): nan=1 errno-edom=1\ndom-check=1\n' md5=9427d8cfc0d1
+ftlc  cc=0 run=0 stdout='mh=2\nerrno-bit=0\nexcept-bit=1\nconsts=1/2\nlog(-1): nan=1 errno-edom=0 fe-invalid=1\nlog(0): inf=1 errno-erange=0 fe-div0=1\nlog10(0): inf=1 errno-erange=1\nexp(1000): inf=1 errno-erange=0\npow(-1,.5): nan=1 errno-edom=0\ndom-check=1\n' md5=c801f9a93dcb
+

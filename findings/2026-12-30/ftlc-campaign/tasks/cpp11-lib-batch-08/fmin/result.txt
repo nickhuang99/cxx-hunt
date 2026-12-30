@@ -1,0 +1,7 @@
+# fmin — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fmin(1,2)=1.0 fmin(2,1)=1.0\nfmin(nan,1)=1.0 fmin(1,nan)=1.0\nfmin(nan,nan)=nan:1\nfmin(-0,0) sign=1\nfminf=1 fminl=1\nneg-below=1\n' md5=9cf99e2a1787
+clang cc=0 run=0 stdout='fmin(1,2)=1.0 fmin(2,1)=1.0\nfmin(nan,1)=1.0 fmin(1,nan)=1.0\nfmin(nan,nan)=nan:1\nfmin(-0,0) sign=1\nfminf=1 fminl=1\nneg-below=1\n' md5=9cf99e2a1787
+ftlc  cc=0 run=0 stdout='fmin(1,2)=1.0 fmin(2,1)=1.0\nfmin(nan,1)=1.0 fmin(1,nan)=1.0\nfmin(nan,nan)=nan:1\nfmin(-0,0) sign=0\nfminf=1 fminl=1\nneg-below=1\n' md5=58e7eca6594f
+

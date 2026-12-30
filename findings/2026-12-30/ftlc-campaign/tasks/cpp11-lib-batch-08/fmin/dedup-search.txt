@@ -1,0 +1,10 @@
+GitHub issue dedup (anonymous search API, 2026-12-30, repo:rysana-os/ftlc)
+query  repo:rysana-os/ftlc+math_errhandling            -> total_count=0 (no hits)
+query  repo:rysana-os/ftlc+fmax+fmin+zero              -> total_count=0 (no hits)
+query  repo:rysana-os/ftlc+errno+math                  -> total_count=3, none related
+  893 a64: a loop of choices between floats keeps its branches and stays scalar, 2.5x to 4.8x slower than Clang
+  895 a64: counting by joined comparisons of doubles does one item at a time, 1.4x slower than Clang
+  894 a64: loops over records of three floats (cross, dot, normalise, add) stay scalar, 1.5x to 2.1x slower than Clang
+Conclusion: no existing issue matches math_errhandling value / errno-not-set, nor fmax/fmin sign-of-zero.
+Related documentation (not an issue): ftlc source docs/differences.md:57 documents that math reports errors
+through floating-point flags and only a few functions set errno.

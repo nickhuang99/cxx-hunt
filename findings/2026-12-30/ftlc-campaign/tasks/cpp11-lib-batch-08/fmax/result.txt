@@ -1,0 +1,7 @@
+# fmax — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fmax(1,2)=2.0 fmax(2,1)=2.0\nfmax(nan,1)=1.0 fmax(1,nan)=1.0\nfmax(nan,nan)=nan:1\nfmax(-0,0) sign=1\nfmaxf=1 fmaxl=1\nmixed-fmax=1\n' md5=450a9cf22b3a
+clang cc=0 run=0 stdout='fmax(1,2)=2.0 fmax(2,1)=2.0\nfmax(nan,1)=1.0 fmax(1,nan)=1.0\nfmax(nan,nan)=nan:1\nfmax(-0,0) sign=1\nfmaxf=1 fmaxl=1\nmixed-fmax=1\n' md5=450a9cf22b3a
+ftlc  cc=0 run=0 stdout='fmax(1,2)=2.0 fmax(2,1)=2.0\nfmax(nan,1)=1.0 fmax(1,nan)=1.0\nfmax(nan,nan)=nan:1\nfmax(-0,0) sign=0\nfmaxf=1 fmaxl=1\nmixed-fmax=1\n' md5=1a061b31e91a
+

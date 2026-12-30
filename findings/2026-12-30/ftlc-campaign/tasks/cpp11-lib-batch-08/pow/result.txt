@@ -1,0 +1,7 @@
+# pow — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-qw2704qx)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='pow(2,10)=1 pow(2,-1)=1\npow(-2,3)=1 pow(-2,.5)=nan:1\npow(0,0)=1:1 pow(x,0)=1:1 pow(0,-1)=inf:1\npow(1,nan)=1:1 pow(nan,0)=1:1\npow(-0,-3)=-inf:1 pow(-1,inf)=1:1\npow(2,.5)=1 powf=1 powl=1\noverflow=1\n' md5=afd86d5e1c77
+clang cc=0 run=0 stdout='pow(2,10)=1 pow(2,-1)=1\npow(-2,3)=1 pow(-2,.5)=nan:1\npow(0,0)=1:1 pow(x,0)=1:1 pow(0,-1)=inf:1\npow(1,nan)=1:1 pow(nan,0)=1:1\npow(-0,-3)=-inf:1 pow(-1,inf)=1:1\npow(2,.5)=1 powf=1 powl=1\noverflow=1\n' md5=afd86d5e1c77
+ftlc  cc=0 run=0 stdout='pow(2,10)=1 pow(2,-1)=1\npow(-2,3)=1 pow(-2,.5)=nan:1\npow(0,0)=1:1 pow(x,0)=1:1 pow(0,-1)=inf:1\npow(1,nan)=1:1 pow(nan,0)=1:1\npow(-0,-3)=-inf:1 pow(-1,inf)=1:1\npow(2,.5)=1 powf=1 powl=1\noverflow=1\n' md5=afd86d5e1c77
+

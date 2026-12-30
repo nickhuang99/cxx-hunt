@@ -1,0 +1,7 @@
+# exp2 — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='exp2(10)=1 exp2(3)=1 exp2(0)=1\nexp2(-1)=1 exp2(.5)=1\nexp2f=1 exp2l=1\nminsub=1\nexp2-inf=1 exp2-neg-inf0=1 exp2-nan=1\noverflow=1\n' md5=19f49356e893
+clang cc=0 run=0 stdout='exp2(10)=1 exp2(3)=1 exp2(0)=1\nexp2(-1)=1 exp2(.5)=1\nexp2f=1 exp2l=1\nminsub=1\nexp2-inf=1 exp2-neg-inf0=1 exp2-nan=1\noverflow=1\n' md5=19f49356e893
+ftlc  cc=0 run=0 stdout='exp2(10)=1 exp2(3)=1 exp2(0)=1\nexp2(-1)=1 exp2(.5)=1\nexp2f=1 exp2l=1\nminsub=1\nexp2-inf=1 exp2-neg-inf0=1 exp2-nan=1\noverflow=1\n' md5=19f49356e893
+

@@ -1,0 +1,7 @@
+# fabs — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-175lf929)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fabs-3.5=1\nabs-float=1\nabs-double=1\nabs-longdouble=1\nfabs-f=1 fabs-l=1\nneg-zero-cleared=1\ninf=1 nan=1\nint-abs=5 ll-abs=6\n' md5=e1fc8d772734
+clang cc=0 run=0 stdout='fabs-3.5=1\nabs-float=1\nabs-double=1\nabs-longdouble=1\nfabs-f=1 fabs-l=1\nneg-zero-cleared=1\ninf=1 nan=1\nint-abs=5 ll-abs=6\n' md5=e1fc8d772734
+ftlc  cc=0 run=0 stdout='fabs-3.5=1\nabs-float=1\nabs-double=1\nabs-longdouble=1\nfabs-f=1 fabs-l=1\nneg-zero-cleared=1\ninf=1 nan=1\nint-abs=5 ll-abs=6\n' md5=e1fc8d772734
+

@@ -1,0 +1,7 @@
+# log1p — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='log1p-1e-10-nonzero=1\nacc=1 naive-loses=0\nlog1p(0)=0:1 log1p(-0)-sign=1\nlog1p(1)=1\nlog1pf=1 log1pl=1\nlog1p(-1)=-inf:1 log1p(-2)=nan:1 log1p(inf)=inf:1\n' md5=53e910255df9
+clang cc=0 run=0 stdout='log1p-1e-10-nonzero=1\nacc=1 naive-loses=0\nlog1p(0)=0:1 log1p(-0)-sign=1\nlog1p(1)=1\nlog1pf=1 log1pl=1\nlog1p(-1)=-inf:1 log1p(-2)=nan:1 log1p(inf)=inf:1\n' md5=53e910255df9
+ftlc  cc=0 run=0 stdout='log1p-1e-10-nonzero=1\nacc=1 naive-loses=0\nlog1p(0)=0:1 log1p(-0)-sign=1\nlog1p(1)=1\nlog1pf=1 log1pl=1\nlog1p(-1)=-inf:1 log1p(-2)=nan:1 log1p(inf)=inf:1\n' md5=53e910255df9
+

@@ -1,0 +1,7 @@
+# fma — three-way -std=c++11 -O0 (sandbox /tmp/ftlc-worker-4pas64q7)
+
+## case.cpp
+gcc   cc=0 run=0 stdout='fused-nonzero=1 unfused-nonzero=1 differ=1\nfma(2,3,4)=10.0\nfmaf=1 fmal=1\ninf*0+1=nan:1\nnan-in:1\ninf+-inf=nan:1\nexact-round=1\n' md5=17564bb350e6
+clang cc=0 run=0 stdout='fused-nonzero=1 unfused-nonzero=1 differ=1\nfma(2,3,4)=10.0\nfmaf=1 fmal=1\ninf*0+1=nan:1\nnan-in:1\ninf+-inf=nan:1\nexact-round=1\n' md5=17564bb350e6
+ftlc  cc=0 run=0 stdout='fused-nonzero=1 unfused-nonzero=1 differ=1\nfma(2,3,4)=10.0\nfmaf=1 fmal=1\ninf*0+1=nan:1\nnan-in:1\ninf+-inf=nan:1\nexact-round=1\n' md5=17564bb350e6
+
