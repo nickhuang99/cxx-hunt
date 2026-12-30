@@ -49,7 +49,7 @@
 | 0.5.8 | g++ 16.2 stage0 | 同 7a42053f… | 同上 | **OK** | identical | ~8m |
 | 0.5.7 | 官方 0.5.6（download:0.5.6 → 校验 91c97fe1…） | `b8077dbda8b938508c9f225ef264512b1f9ce184f72baf5b6abd67557f0de793` | b8077dbd…0de793 | **OK** | identical | 84s |
 | 0.5.6 | 官方 0.5.5（download:0.5.5 → 校验 2d10f303…） | `91c97fe194d2c23e0bd867b0983c1918a4f867c1cc067c904f2a988d5a6b2004` | 91c97fe1…b2004 | **OK** | identical | 59s |
-| 0.5.5 | g++ 16.2 stage0（无上一版） | 见下 | 2d10f303…e6ab7 | 见下 | 见下 | 见下 |
+| 0.5.5 | g++ 16.2 stage0（无上一版，gxx 支线） | `2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7` | 2d10f303…e6ab7 | **OK** | identical | 456s |
 
 官方 x64-linux sha 表（从各版本 checksums.txt 取，2026-12-31 实测）：
 0.5.5 `2d10f303ee3d57c4d565b02c313d2d585c59ec1602b83d92bd54fc32983e6ab7`（29,341,088B）、
