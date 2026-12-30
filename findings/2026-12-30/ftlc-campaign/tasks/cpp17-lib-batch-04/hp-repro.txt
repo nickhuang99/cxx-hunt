@@ -1,0 +1,1 @@
+HP 亲自复现 2026-12-30: DIFF 成立 (ftlc/gcc/clang rc 见 hp3)
