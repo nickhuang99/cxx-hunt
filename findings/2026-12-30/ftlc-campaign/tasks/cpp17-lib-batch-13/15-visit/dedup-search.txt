@@ -1,0 +1,12 @@
+# dedup search — variant::visit member (C++26, P2637R3) and std::visit<R> (C++20, P0655R1) leaked under -std=c++17
+# group G2: 15-visit
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+  "variant visit" -> total 4: #998 (C++23 visit mixed return types accepted — different defect), #12 (visit leaks temporaries — different), #328, #238
+  "visit member" -> total 4: #998, #238, #328, #93
+  "visit<R>" -> total 3: #998, #328, #2
+  "P0655R1" -> total 0
+  "P2637" -> total 1: #328 (C++26 span/atomic — unrelated)
+  "member visit" -> total 4 (same as above)
+  "P2637R3" -> total 1: #998 (mentions the paper in its C++23 context; the defects it lists are byte/variant heterogeneous return type/optional tag types, NOT the version gate of variant::visit)
+  "variant::visit" -> API rate limit hit (GitHub anonymous 10/min); covered by the "variant visit" / "visit member" queries above
+conclusion: no duplicate for the version gate. Same family as #1365/#1371/#1373 (newer-standard library leak).

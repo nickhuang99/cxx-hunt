@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='idx=0 mono=1\neq=1 lt=0\norder=1\n' md5=b3df1c843acd
+clang cc=0 run=0 stdout='idx=0 mono=1\neq=1 lt=0\norder=1\n' md5=b3df1c843acd
+ftlc  cc=0 run=0 stdout='idx=0 mono=1\neq=1 lt=0\norder=1\n' md5=b3df1c843acd
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/neg1.cpp:3:31: error: no matching function for call to 'std::monostate::monostate(int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/neg1.cpp:3:28: error: no matching constructor for initialization of 'std::monostate'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/neg1.cpp:3:30: error: too many initializers
+
+## probe_mono_spaceship.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/probe_mono_spaceship.cpp:3:46: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/probe_mono_spaceship.cpp:3:46: error: expected expression
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/repro_min.cpp:3:46: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-monostate/repro_min.cpp:3:46: error: expected expression
+ftlc  cc=0 run=0 stdout='' md5=-

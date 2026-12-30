@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='i10=255 ec=0\ni16=ff\ni2=-10000000\nsmall ec=75 ptr_at_end=1\nd=1.5 ec=0\nf=1.500\ns=1.00e-01\nh=1p+0\n' md5=7a9b1cb22669
+clang cc=0 run=0 stdout='i10=255 ec=0\ni16=ff\ni2=-10000000\nsmall ec=75 ptr_at_end=1\nd=1.5 ec=0\nf=1.500\ns=1.00e-01\nh=1p+0\n' md5=7a9b1cb22669
+ftlc  cc=0 run=0 stdout='i10=255 ec=0\ni16=ff\ni2=-10000000\nsmall ec=75 ptr_at_end=1\nd=1.5 ec=0\nf=1.500\ns=1.00e-01\nh=1p+0\n' md5=7a9b1cb22669
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-to-chars/neg1.cpp:3:46: error: use of deleted function 'std::to_chars_result std::to_chars(char*, char*, bool, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-to-chars/neg1.cpp:3:33: error: call to deleted function 'to_chars'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 03-to-chars/neg1.cpp:3:33: error: call to 'to_chars' is ambiguous

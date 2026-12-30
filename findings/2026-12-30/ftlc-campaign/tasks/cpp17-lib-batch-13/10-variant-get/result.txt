@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='i=42 s=1\nnow=1 hello!\nmoved=hello!\ncaught=1\n' md5=e9f6a9bad0b4
+clang cc=0 run=0 stdout='i=42 s=1\nnow=1 hello!\nmoved=hello!\ncaught=1\n' md5=e9f6a9bad0b4
+ftlc  cc=0 run=0 stdout='i=42 s=1\nnow=1 hello!\nmoved=hello!\ncaught=1\n' md5=e9f6a9bad0b4
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-variant-get/neg1.cpp:3:37: error: conversion from 'int' to non-scalar type 'std::variant<int, int>' requested
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-variant-get/neg1.cpp:3:35: error: no viable conversion from 'int' to 'std::variant<int, int>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 10-variant-get/neg1.cpp:3:37: error: cannot convert '1' from 'int' to 'std::variant<int, int>' in the initialization of 'v'

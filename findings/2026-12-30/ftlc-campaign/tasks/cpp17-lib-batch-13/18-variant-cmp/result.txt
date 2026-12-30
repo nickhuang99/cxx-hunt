@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='eq=1 neq=1 lt=1 gt=1 le=1 ge=1\nidx_lt=1 idx_gt=1\ncross_idx=1\n' md5=f3dad00a22e5
+clang cc=0 run=0 stdout='eq=1 neq=1 lt=1 gt=1 le=1 ge=1\nidx_lt=1 idx_gt=1\ncross_idx=1\n' md5=f3dad00a22e5
+ftlc  cc=0 run=0 stdout='eq=1 neq=1 lt=1 gt=1 le=1 ge=1\nidx_lt=1 idx_gt=1\ncross_idx=1\n' md5=f3dad00a22e5
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1287:48: error: no match for 'operator==' (operand types are 'const NoCmp' and 'const NoCmp')
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1287:20: error: invalid operands to binary expression ('const NoCmp' and 'const NoCmp')
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-variant-cmp/neg1.cpp:4:61: error: invalid operands 'std::variant<int, NoCmp>' and 'std::variant<int, NoCmp>' to binary 'operator=='
+
+## probe_var_spaceship.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-variant-cmp/probe_var_spaceship.cpp:3:64: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-variant-cmp/probe_var_spaceship.cpp:3:64: error: expected expression
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-variant-cmp/repro_min.cpp:3:64: error: expected primary-expression before '>' token
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-variant-cmp/repro_min.cpp:3:64: error: expected expression
+ftlc  cc=0 run=0 stdout='' md5=-

@@ -1,0 +1,1 @@
+# issue-draft — NOT a new issue: known #1003 (variant typed access accepts duplicate alternatives)\n\nrepro_min.cpp = `std::variant<int,int> v; std::holds_alternative<int>(v)` accepted under -std=c++17 (gcc/clang reject: static assertion "T must occur exactly once"). #1003 lists holds_alternative/get/get_if on variant<int,int> as accepted by ftlc. No new issue.\n

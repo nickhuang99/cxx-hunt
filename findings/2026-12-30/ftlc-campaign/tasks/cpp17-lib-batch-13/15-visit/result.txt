@@ -1,0 +1,33 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='v1=5\nv2=20\nv3=5\nsum=5\n' md5=69369e381103
+clang cc=0 run=0 stdout='v1=5\nv2=20\nv3=5\nsum=5\n' md5=69369e381103
+ftlc  cc=0 run=0 stdout='v1=5\nv2=20\nv3=5\nsum=5\n' md5=69369e381103
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1145:14: error: no type named 'type' in 'struct std::invoke_result<OnlyInt, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3413:5: error: no type named 'type' in 'std::invoke_result<OnlyInt, std::basic_string<char> &>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/neg1.cpp:5:54: error: no matching member function for call to 'operator()(std::string)'
+
+## probe_var_member_visit.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/probe_var_member_visit.cpp:3:54: error: 'class std::variant<int, double>' has no member named 'visit'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/probe_var_member_visit.cpp:3:54: error: no member named 'visit' in 'std::variant<int, double>'
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## probe_visit_r.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/probe_visit_r.cpp:3:67: error: no matching function for call to 'visit<int>(main()::<lambda(auto:29)>, std::variant<int, double>&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/probe_visit_r.cpp:3:52: error: no matching function for call to 'visit'
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/repro_min.cpp:3:54: error: 'class std::variant<int, double>' has no member named 'visit'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-visit/repro_min.cpp:3:54: error: no member named 'visit' in 'std::variant<int, double>'
+ftlc  cc=0 run=1 stdout='' md5=-

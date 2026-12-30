@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='same=2 1\ncross=1 hi 0 5\nback=0 5 1 hi\nnoexcept=1\n' md5=8ac84fbeb364
+clang cc=0 run=0 stdout='same=2 1\ncross=1 hi 0 5\nback=0 5 1 hi\nnoexcept=1\n' md5=8ac84fbeb364
+ftlc  cc=0 run=0 stdout='same=2 1\ncross=1 hi 0 5\nback=0 5 1 hi\nnoexcept=1\n' md5=8ac84fbeb364
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-variant-swap/neg1.cpp:4:60: error: use of deleted function 'std::enable_if_t<((bool)(!((is_move_constructible_v<_Types> && ...) && (is_swappable_v<_Types> && ...))))> std::swap(variant<_Types ...>&, variant<_Types ...>&) [with _Types = {
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 19-variant-swap/neg1.cpp:4:51: error: call to deleted function 'swap'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: ftlc: error: no matching function for call to 'swap'

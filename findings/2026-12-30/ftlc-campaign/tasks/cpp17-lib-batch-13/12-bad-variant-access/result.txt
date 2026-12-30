@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='what=std::get: wrong index for variant\nvalueless=0 caught=2\nvisit_threw=0\n' md5=f17d62ad40a2
+clang cc=0 run=0 stdout='what=std::get: wrong index for variant\nvalueless=0 caught=2\nvisit_threw=0\n' md5=f17d62ad40a2
+ftlc  cc=0 run=0 stdout='what=std::get: wrong index for variant\nvalueless=0 caught=2\nvisit_threw=0\n' md5=f17d62ad40a2
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-bad-variant-access/neg1.cpp:3:40: error: 'std::bad_variant_access::bad_variant_access(const char*)' is private within this context
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-bad-variant-access/neg1.cpp:3:37: error: no matching constructor for initialization of 'std::bad_variant_access'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-bad-variant-access/neg1.cpp:3:37: error: no matching constructor for call to 'std::bad_variant_access(int)'

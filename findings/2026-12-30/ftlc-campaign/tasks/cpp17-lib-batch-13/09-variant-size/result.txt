@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='size=3\n' md5=6436e14eb260
+clang cc=0 run=0 stdout='size=3\n' md5=6436e14eb260
+ftlc  cc=0 run=0 stdout='size=3\n' md5=6436e14eb260
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:88:70: error: incomplete type 'std::variant_size<int>' used in nested name specifier
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:88:46: error: implicit instantiation of undefined template 'std::variant_size<int>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 09-variant-size/neg1.cpp:3:49: error: expected '(' but found '::'

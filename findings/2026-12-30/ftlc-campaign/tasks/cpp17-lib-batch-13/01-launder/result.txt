@@ -1,0 +1,27 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='n=2 a=20 same=1\ny=7\n' md5=9d4dea659f9e
+clang cc=0 run=0 stdout='n=2 a=20 same=1\ny=7\n' md5=9d4dea659f9e
+ftlc  cc=0 run=0 stdout='n=2 a=20 same=1\ny=7\n' md5=9d4dea659f9e
+      warnings[0]: /home/nick/workspace/01a2c666-5a99-76bc-a32f-7b5f632eb797/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-13/01-launder/case.cpp:8:6: warning: unused variable 'p' [-Wunused-variable]
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-launder/neg1.cpp:3:32: error: no matching function for call to 'launder(int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-launder/neg1.cpp:3:20: error: no matching function for call to 'launder'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 01-launder/neg1.cpp:3:20: error: no matching function for call to 'launder(int)'
+
+## probe_launder_void.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/new:198:23: error: static assertion failed: std::launder argument must not be a void pointer
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/new:198:16: error: static assertion failed due to requirement '!__is_same(const volatile void, const volatile void)': std::launder argument must not be a void pointer
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/new:198:23: error: static assertion failed: std::launder argument must not be a void pointer
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/new:198:16: error: static assertion failed due to requirement '!__is_same(const volatile void, const volatile void)': std::launder argument must not be a void pointer
+ftlc  cc=0 run=0 stdout='' md5=-

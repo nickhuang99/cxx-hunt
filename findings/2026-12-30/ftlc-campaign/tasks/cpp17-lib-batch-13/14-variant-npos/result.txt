@@ -1,0 +1,13 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='npos=1 is_max=1\nvalueless=0 idx_is_npos=0\n' md5=ecf64e750f9e
+clang cc=0 run=0 stdout='npos=1 is_max=1\nvalueless=0 idx_is_npos=0\n' md5=ecf64e750f9e
+      warnings[0]: /home/nick/workspace/01a2c666-5a99-76bc-a32f-7b5f632eb797/findings/2026-12-30/ftlc-campaign/tasks/cpp17-lib-batch-13/14-variant-npos/case.cpp:7:59: warning: self-comparison always evaluates to true [-
+ftlc  cc=0 run=0 stdout='npos=1 is_max=1\nvalueless=0 idx_is_npos=0\n' md5=ecf64e750f9e
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-variant-npos/neg1.cpp:3:31: error: assignment of read-only variable 'std::variant_npos'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-variant-npos/neg1.cpp:3:31: error: cannot assign to variable 'variant_npos' with const-qualified type 'const size_t' (aka 'const unsigned long')
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-variant-npos/neg1.cpp:3:13: error: assignment of read-only variable 'variant_npos'

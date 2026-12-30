@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='v=42 off=2 ec=0\ninv at_first=1 ec=22\n' md5=27074adcc753
+clang cc=0 run=0 stdout='v=42 off=2 ec=0\ninv at_first=1 ec=22\n' md5=27074adcc753
+ftlc  cc=0 run=0 stdout='v=42 off=2 ec=0\ninv at_first=1 ec=22\n' md5=27074adcc753
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/neg1.cpp:4:65: error: no matching function for call to 'from_chars(std::string&, int&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/neg1.cpp:4:50: error: no matching function for call to 'from_chars'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/neg1.cpp:4:50: error: no overload of 'from_chars' takes 2 arguments
+
+## probe_fcr_eq.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/probe_fcr_eq.cpp:3:85: error: no match for 'operator==' (operand types are 'std::from_chars_result' and 'std::from_chars_result')
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/probe_fcr_eq.cpp:3:85: error: invalid operands to binary expression ('std::from_chars_result' and 'std::from_chars_result')
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/repro_min.cpp:3:85: error: no match for 'operator==' (operand types are 'std::from_chars_result' and 'std::from_chars_result')
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 06-from-chars-result/repro_min.cpp:3:85: error: invalid operands to binary expression ('std::from_chars_result' and 'std::from_chars_result')
+ftlc  cc=0 run=1 stdout='' md5=-

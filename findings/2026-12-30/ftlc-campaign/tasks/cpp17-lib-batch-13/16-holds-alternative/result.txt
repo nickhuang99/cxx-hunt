@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='int=1 str=0\nint=0 str=1\nvalueless_holds=1\n' md5=c66de50c4426
+clang cc=0 run=0 stdout='int=1 str=0\nint=0 str=1\nvalueless_holds=1\n' md5=c66de50c4426
+ftlc  cc=0 run=0 stdout='int=1 str=0\nint=0 str=1\nvalueless_holds=1\n' md5=c66de50c4426
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:42: error: static assertion failed: T must occur exactly once in alternatives
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:21: error: static assertion failed due to requirement '__detail::__variant::__exactly_once<float, int, double>': T must occur exactly once in alternatives
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-holds-alternative/neg1.cpp:3:53: error: type is not an alternative of the variant
+
+## probe_dup_holds.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:42: error: static assertion failed: T must occur exactly once in alternatives
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:21: error: static assertion failed due to requirement '__detail::__variant::__exactly_once<int, int, int>': T must occur exactly once in alternatives
+ftlc  cc=0 run=0 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:42: error: static assertion failed: T must occur exactly once in alternatives
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:1157:21: error: static assertion failed due to requirement '__detail::__variant::__exactly_once<int, int, int>': T must occur exactly once in alternatives
+ftlc  cc=0 run=0 stdout='' md5=-

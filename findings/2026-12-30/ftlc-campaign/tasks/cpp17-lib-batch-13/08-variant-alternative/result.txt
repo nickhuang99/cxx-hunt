@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec
+clang cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec
+ftlc  cc=0 run=0 stdout='ok\n' md5=eff5bc1ef8ec
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:104:25: error: static assertion failed
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: /mnt/sda1/gccdev/install/include/c++/16.2.0/variant:104:21: error: static assertion failed due to requirement '5UL < sizeof...(_Types)'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 08-variant-alternative/neg1.cpp:3:78: error: too few template arguments for '__ftl_nth'

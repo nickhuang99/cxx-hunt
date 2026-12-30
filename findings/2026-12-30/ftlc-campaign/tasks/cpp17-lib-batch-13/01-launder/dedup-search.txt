@@ -1,0 +1,6 @@
+# dedup search — known issues that already cover the defect
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>; then issue body read via /repos/rysana-os/ftlc/issues/<n>
+  01-launder:  "launder void" -> total 1: #1552 "C++23: std::launder accepts prohibited void and function types" — SAME defect (std::launder(void*) accepted), verified in body: "Void is forbidden as T." -> known #1552, no new issue
+  07-chars-format: "enum class implicit conversion" -> total 1: #1292 "C++20: ftlc accepts std::endian (scoped enum) implicitly converting to int ([dcl.enum])" — SAME root cause (scoped-enum implicit conversion); the chars_format/errc instances belong to that family -> known #1292, no new issue (add instance comment if HP agrees)
+  16-holds-alternative: "holds_alternative duplicate" -> total 1: #1003 "C++23: variant typed access accepts duplicate alternatives and optional accepts prohibited tag types" — SAME defect (holds_alternative<T> with duplicated alternative accepted); verified in body (holds_alternative<int> on variant<int,int> compiles per ftlc) -> known #1003, no new issue
+  "bad_variant_access" -> total 0; "variant_npos" -> total 1: #860 (variant::swap valueless handling — different, not our case: swap neg1 rejected consistently)

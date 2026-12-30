@@ -1,0 +1,1 @@
+# issue-draft — NOT a new issue: known #1552 (std::launder accepts prohibited void and function types)\n\nrepro_min.cpp = `void* p=nullptr; std::launder(p);` accepted under -std=c++17 (gcc/clang reject: static assertion "std::launder argument ..."). #1552 body states "Void is forbidden as T" with the same shape. No new issue.\n

@@ -1,0 +1,26 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='len=5 ec_ok=1\nfail ec=1 at_end=1\n' md5=e953fbf84842
+clang cc=0 run=0 stdout='len=5 ec_ok=1\nfail ec=1 at_end=1\n' md5=e953fbf84842
+ftlc  cc=0 run=0 stdout='len=5 ec_ok=1\nfail ec=1 at_end=1\n' md5=e953fbf84842
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/neg1.cpp:3:46: error: use of deleted function 'std::to_chars_result std::to_chars(char*, char*, bool, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/neg1.cpp:3:33: error: call to deleted function 'to_chars'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/neg1.cpp:3:33: error: call to 'to_chars' is ambiguous
+
+## probe_tcr_eq.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/probe_tcr_eq.cpp:3:68: error: no match for 'operator==' (operand types are 'std::to_chars_result' and 'std::to_chars_result')
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/probe_tcr_eq.cpp:3:68: error: invalid operands to binary expression ('to_chars_result' and 'to_chars_result')
+ftlc  cc=0 run=1 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/repro_min.cpp:3:68: error: no match for 'operator==' (operand types are 'std::to_chars_result' and 'std::to_chars_result')
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 04-to-chars-result/repro_min.cpp:3:68: error: invalid operands to binary expression ('to_chars_result' and 'to_chars_result')
+ftlc  cc=0 run=1 stdout='' md5=-

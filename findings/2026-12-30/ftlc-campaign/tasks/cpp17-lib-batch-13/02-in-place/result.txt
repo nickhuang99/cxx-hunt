@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='3 1 2 2.5 3.5 1\n' md5=edc64484d229
+clang cc=0 run=0 stdout='3 1 2 2.5 3.5 1\n' md5=edc64484d229
+ftlc  cc=0 run=0 stdout='3 1 2 2.5 3.5 1\n' md5=edc64484d229
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-in-place/neg1.cpp:3:59: error: no matching function for call to 'std::optional<int>::optional(const std::in_place_index_t<0>&, int)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-in-place/neg1.cpp:3:32: error: no matching constructor for initialization of 'std::optional<int>'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 02-in-place/neg1.cpp:3:32: error: no matching constructor for call to 'std::optional<int>(std::in_place_index_t<0>, int)'

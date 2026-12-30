@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='what=bad any_cast\ncaught=1 by_base=1 ptr_null=1\nnow=4.5\n' md5=9f0fd6ec84c5
+clang cc=0 run=0 stdout='what=bad any_cast\ncaught=1 by_base=1 ptr_null=1\nnow=4.5\n' md5=9f0fd6ec84c5
+ftlc  cc=0 run=0 stdout='what=bad any_cast\ncaught=1 by_base=1 ptr_null=1\nnow=4.5\n' md5=9f0fd6ec84c5
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-bad-any-cast/neg1.cpp:3:47: error: lvalue required as left operand of assignment
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-bad-any-cast/neg1.cpp:3:51: error: expression is not assignable
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 20-bad-any-cast/neg1.cpp:3:29: error: expression is not assignable

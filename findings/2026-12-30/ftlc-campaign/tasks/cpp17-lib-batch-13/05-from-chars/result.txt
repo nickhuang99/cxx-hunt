@@ -1,0 +1,12 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='int=123 consumed=4 ec=0\ninv ec=22 ptr_first=1\noor ec=1\nhex=255 ec=0\nd=2.50 consumed=3 ec=0\n' md5=cb1f6cd96ae7
+clang cc=0 run=0 stdout='int=123 consumed=4 ec=0\ninv ec=22 ptr_first=1\noor ec=1\nhex=255 ec=0\nd=2.50 consumed=3 ec=0\n' md5=cb1f6cd96ae7
+ftlc  cc=0 run=0 stdout='int=123 consumed=4 ec=0\ninv ec=22 ptr_first=1\noor ec=1\nhex=255 ec=0\nd=2.50 consumed=3 ec=0\n' md5=cb1f6cd96ae7
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-from-chars/neg1.cpp:4:63: error: no matching function for call to 'from_chars(std::string&, int&)'
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-from-chars/neg1.cpp:4:48: error: no matching function for call to 'from_chars'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 05-from-chars/neg1.cpp:4:48: error: no overload of 'from_chars' takes 2 arguments

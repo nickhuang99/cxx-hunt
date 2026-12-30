@@ -1,0 +1,33 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='gen_eq=1 sci=1 fix=1 hex=1\nbitand=1\nfixed1=1234.5\ngen4=1234\n' md5=19b8b50f97ff
+clang cc=0 run=0 stdout='gen_eq=1 sci=1 fix=1 hex=1\nbitand=1\nfixed1=1234.5\ngen4=1234\n' md5=19b8b50f97ff
+ftlc  cc=0 run=0 stdout='gen_eq=1 sci=1 fix=1 hex=1\nbitand=1\nfixed1=1234.5\ngen4=1234\n' md5=19b8b50f97ff
+
+## neg1.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/neg1.cpp:3:35: error: cannot convert 'int' to 'std::chars_format' in initialization
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/neg1.cpp:3:31: error: cannot initialize a variable of type 'std::chars_format' with an rvalue of type 'int'
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/neg1.cpp:3:35: error: cannot convert 'int' to 'std::chars_format'
+
+## probe_enum_errc.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/probe_enum_errc.cpp:4:32: error: cannot convert 'std::errc' to 'int' in initialization
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/probe_enum_errc.cpp:4:17: error: cannot initialize a variable of type 'int' with an rvalue of type 'std::errc'
+ftlc  cc=0 run=0 stdout='22\n' md5=2fc57d6f63a9
+
+## probe_enum_scoped.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/probe_enum_scoped.cpp:3:40: error: cannot convert 'std::chars_format' to 'int' in initialization
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/probe_enum_scoped.cpp:3:17: error: cannot initialize a variable of type 'int' with an rvalue of type 'std::chars_format'
+ftlc  cc=0 run=2 stdout='' md5=-
+
+## repro_min.cpp
+gcc   cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/repro_min.cpp:3:40: error: cannot convert 'std::chars_format' to 'int' in initialization
+clang cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 07-chars-format/repro_min.cpp:3:17: error: cannot initialize a variable of type 'int' with an rvalue of type 'std::chars_format'
+ftlc  cc=0 run=2 stdout='' md5=-

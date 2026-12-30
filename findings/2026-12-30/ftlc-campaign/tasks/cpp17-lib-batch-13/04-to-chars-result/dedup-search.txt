@@ -1,0 +1,12 @@
+# dedup search — C++20 comparison operators (operator== on *_chars_result, operator<=> on variant/monostate) leaked under -std=c++17
+# group G1: 04-to-chars-result, 06-from-chars-result, 11-monostate, 18-variant-cmp
+method: GitHub search API anonymous, 2026-12-30, q=repo:rysana-os/ftlc is:issue <kw>
+  "operator<=> variant C++17" -> total 1: #1219 (using-declaration pack expansion — unrelated)
+  "spaceship variant" -> total 0
+  "P1614R2 C++17" -> total 0
+  "monostate spaceship" -> total 0
+  "to_chars_result operator==" -> total 1: #1338 (C++26 to_chars_result/from_chars_result missing operator bool(), P2497R0 — different defect, rejects-valid)
+  "from_chars_result operator== C++17" -> total 0
+  "charconv operator==" -> total 1: #1338
+  "C++20 library in C++17" -> total 8: #1365 (is_clock leak), #1373 (ranges leak), #1371 (string_view ctor leak), #1394 (raw_storage_iterator missing), #1310, #3, ...
+conclusion: no duplicate. Same version-gate family as #1365/#1371/#1373 (C++20 library accepted under -std=c++17).
