@@ -1,0 +1,9 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q=char8_t                       -> total 4: #1215 open (u8'a' char8_t under -std=c++17), #1136 open (filesystem::path char8_t), #16 closed (u8 literal char8_t; maintainer: by design), #701 open (feature-test macros)
+q="u8 literal type"             -> #1215, #16, #701
+q="u8 string literal const char*" -> #1154, #701, #131, #33 — unrelated
+q="char16_t character"          -> total 1: #1053 (filesystem::path UTF-16) — unrelated
+q="char16_t literal"            -> total 0
+q="character too large"         -> total 2: #541, #67 — unrelated
+结论：DIFF-1 (u8"..." typed char8_t in -std=c++11) = known #16 (+open #1215), not re-opened;
+      DIFF-2 (char16_t char literal beyond one UTF-16 code unit accepted) = no duplicate -> new draft (issue-draft.md).

@@ -1,0 +1,21 @@
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+optional ld: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+sandbox: mktemp -d /tmp/ftlc-worker-XXXXXX ; HOME/TMPDIR 指向沙盒 ; 每条 ftlc 带 FTLC_NOCACHE=1
+std: -std=c++11 -O0 (三方一律)
+
+# n2442-raw-string-literals
+D=/home/nick/workspace/01a2c440-6da0-7bd0-8646-2294fb6132da/findings/2026-12-30/ftlc-campaign/tasks/cpp11-batch-02
+F=$D/n2442-raw-string-literals/case.cpp
+
+# 三方（等价于同目录 run3x.sh $F $SANDBOX）
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -O0 $F -o $SANDBOX/n2442-raw-string-literals/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 $F -o $SANDBOX/n2442-raw-string-literals/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -O0 \
+  -isystem /usr/include/c++/11 -isystem /usr/include/x86_64-linux-gnu/c++/11 $F -o $SANDBOX/n2442-raw-string-literals/clang.out \
+  -L/usr/lib/gcc/x86_64-linux-gnu/11 -lstdc++
+
+# 反例/边界探针（本目录 ext_*.cpp, repro_*.cpp）同三条命令、同 -std=c++11 -O0
+# FTM 探针：
+/mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++11 -dM -E -x c++ /dev/null | grep __cpp
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++11 -dM -E -x c++ /dev/null | grep __cpp
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++11 -dM -E -x c++ /dev/null | grep __cpp

@@ -1,0 +1,5 @@
+# n2439-ref-qualifiers — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'
+clang_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'
+ftlc_run_rc=0 md5=28625731083593a4907a45f53637c863 out='l&=3 r&=50 cl&=104\counts=1,1,1\after_move_l=1 r=2\T=-7,-7\member_lvalue=3\'

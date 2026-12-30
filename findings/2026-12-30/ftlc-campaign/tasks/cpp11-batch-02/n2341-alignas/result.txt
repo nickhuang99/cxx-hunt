@@ -1,0 +1,5 @@
+# n2341-alignas — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'
+clang_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'
+ftlc_run_rc=0 md5=a7f57ac8e7733094bdcfffde28f591b0 out='sizeof=64,32,8,64 alignof=64,16,8,64\addr_mod=0,0,0,0,0\offsetof(Pair,b)=16 offsetof(CacheLine,c)=0\s=1 p=1,2,3 d=y ds=4\'

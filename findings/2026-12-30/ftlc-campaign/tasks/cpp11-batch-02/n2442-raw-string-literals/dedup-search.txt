@@ -1,0 +1,5 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q="u8R raw string"              -> total 0
+q="u8 string literal char8_t"   -> total 1: #701
+q=char8_t                       -> #1215, #1136, #16 (closed), #701
+结论：唯一 DIFF（u8R"(...)" 为 char8_t）= known #16，不重开、无新 issue。

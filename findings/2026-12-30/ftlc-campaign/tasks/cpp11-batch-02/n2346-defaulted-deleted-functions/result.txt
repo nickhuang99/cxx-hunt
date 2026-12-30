@@ -1,0 +1,5 @@
+# n2346-defaulted-deleted-functions — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=aae3ea843e7dae0a95a1d549179fe0f7 out='a.v=-1 b.v=5\d=9 d2=9 triv_copyable=1,1 trivial=1,1\only_int(int)\kind=1\'
+clang_run_rc=0 md5=aae3ea843e7dae0a95a1d549179fe0f7 out='a.v=-1 b.v=5\d=9 d2=9 triv_copyable=1,1 trivial=1,1\only_int(int)\kind=1\'
+ftlc_run_rc=0 md5=aae3ea843e7dae0a95a1d549179fe0f7 out='a.v=-1 b.v=5\d=9 d2=9 triv_copyable=1,1 trivial=1,1\only_int(int)\kind=1\'

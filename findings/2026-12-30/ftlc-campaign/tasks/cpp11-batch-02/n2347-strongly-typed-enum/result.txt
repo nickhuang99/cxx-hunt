@@ -1,0 +1,5 @@
+# n2347-strongly-typed-enum — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'
+clang_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'
+ftlc_run_rc=0 md5=fbeff85086ff7261a14b6607b7dfb8d1 out='c=2 s=1 l=300 size=1,4,2\underlying_is_uchar=1,1,1\compare=1,1 equal=1\switch=2 legacy=1099511627776 sz_legacy=8\'

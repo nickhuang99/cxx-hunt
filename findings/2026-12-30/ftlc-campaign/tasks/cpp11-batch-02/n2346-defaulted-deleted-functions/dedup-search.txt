@@ -1,0 +1,4 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q="= delete redefinition"       -> total 1: #1092 (using-declaration redefinition, open) — unrelated
+q=deleted function              -> total 15: #1171 (requires+deleted), #493 (compile time), #1167/#1192/#1229 (move-only/unique_ptr) — none about repeating an out-of-line = delete declaration
+结论：无重复 issue。

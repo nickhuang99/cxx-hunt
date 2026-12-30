@@ -1,0 +1,5 @@
+# n2431-nullptr — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'
+clang_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'
+ftlc_run_rc=0 md5=b3b1c58974c04fd001e47d4d446e788f out='f(int)\f(char*=(null))\f(char*=(null))\bool=0 size=8 same=1\tmpl_type_is_nt=1\eq=1,1 nt=0\'

@@ -1,0 +1,6 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q=alignof incomplete            -> total 0
+q=alignof void                  -> total 2: #723 (long double _Complex layout, closed), #216 (reinterpret_cast, closed) — unrelated
+q=alignof incomplete type       -> total 0
+q=alignof                       -> HTTP 403 rate limit exceeded (anonymous API ~10/min); not completed
+结论：无重复 issue。

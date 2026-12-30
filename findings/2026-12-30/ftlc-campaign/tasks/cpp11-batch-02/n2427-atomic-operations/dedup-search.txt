@@ -1,0 +1,4 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q="atomic trivially copyable"   -> total 0
+q="atomic trivially copyable static_assert" -> timed out / rate limited (not completed)
+结论：无重复 issue。

@@ -1,0 +1,5 @@
+# n2427-atomic-operations — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'
+clang_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'
+ftlc_run_rc=0 md5=e3332a3f29ceced33df7a8d5a9a85fa8 out='cas=1 exp=10 old=20 oldx=25 inc=7,9 now=9\flag=0,1,0\ap=3\relaxed=123 old=123 now=100\weak_ok_atomic_effect=1 val=60\ab=1,0\lockfree_int=1 size=4\'

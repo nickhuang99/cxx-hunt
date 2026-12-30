@@ -1,0 +1,5 @@
+# n2442-raw-string-literals — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'
+clang_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'
+ftlc_run_rc=0 md5=165ca39d4c4e332790ff2fc80875a8ec out='r1=[a\nb\t"quoted"\\] len=16\r2=[line with )" inside] len=19\r3=[first\second\third] len=18 nl=1\r4=[\] len=1\r5_len=0 r6=[utf8 é raw-escaped] len=19\joined=[abcdefghi] len=9\'

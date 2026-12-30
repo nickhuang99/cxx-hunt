@@ -1,0 +1,5 @@
+# n2437-explicit-conversion-operators — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'
+clang_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'
+ftlc_run_rc=0 md5=8beed88337216b16b982831de068ecd3 out='if_eb=1\if_eb_false=1\bool_ctx=1\cond=1,1\static_cast=42\val=43\ternary=7\direct_bool=1\'

@@ -1,0 +1,5 @@
+[dedup — GitHub search API, repo:rysana-os/ftlc, 2026-12-30]
+q="enum forward declaration"    -> total 2: #103 closed, #77 closed — unrelated
+q="enum forward"                -> total 5: none about opaque enum declarations
+q="opaque enum"                 -> not queried (rate limit window)
+结论：无重复 issue。

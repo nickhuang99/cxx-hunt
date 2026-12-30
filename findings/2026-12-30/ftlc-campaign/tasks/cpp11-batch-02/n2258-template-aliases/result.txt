@@ -1,0 +1,5 @@
+# n2258-template-aliases — three-way -std=c++11 -O0 (ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
+clang_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
+ftlc_run_rc=0 md5=d1aa3a9abec31bf631a0b7ffefecdabe out='42 7 3 5 9 42\same=1,1,1\'
