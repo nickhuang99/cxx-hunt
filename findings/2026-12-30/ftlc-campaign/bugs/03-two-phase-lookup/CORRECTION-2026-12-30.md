@@ -16,3 +16,11 @@
 - Correction posted to issue #1204 as comment 8219143715.
 - Lesson (also stored to memory): verify the SOURCE of a built binary before drawing any conclusion —
   grep a patch marker (`adl_call_`) in the tree the compiler was pointed at, and check the binary itself with `strings`.
+
+## Remaining case (function_template-44.cpp) — separate root cause
+- Without the explicit specialization `template<> void f<>(A*)`, ftlc 0.5.6 and 0.5.6+patch both print `#2` (= expected), so ADL itself is fine after the patch.
+- With the explicit specialization declared **after** the point of reference `g`: gcc/clang print `#2`, ftlc prints `#3` —
+  i.e. the explicit specialization is attributed to the wrong primary template (or preferred over the better-match primary `#2`).
+  Standard: [temp.expl.spec] — the explicit specialization belongs to the template declared before it (#1), and #2 wins the
+  overload among primaries; the explicit specialization of #1 must not be chosen.
+- Tracked as a separate follow-up on #1204 (not fixed by the two-phase patch).
