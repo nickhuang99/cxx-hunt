@@ -1,0 +1,74 @@
+From daa5c55c3ef27b5d1249f93a324d5233198e49d0 Mon Sep 17 00:00:00 2001
+From: nickhuang99 <nickhuang99@hotmail.com>
+Date: Wed, 30 Dec 2026 19:07:18 +0800
+Subject: [PATCH] =?UTF-8?q?rebase=20#1204=20two-phase-lookup=20partial=20p?=
+ =?UTF-8?q?atch=20onto=200.5.6=20(fix1204-056)=20=E2=80=94=20builds,=20but?=
+ =?UTF-8?q?=20behavior=20on=200.5.6=20unchanged=20(#2/#3);=20needs=20deepe?=
+ =?UTF-8?q?r=20root=20cause?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+host: nick-HP
+---
+ src/front/parser_impl.h     |  1 +
+ src/front/sema_overload.cpp | 15 +++++++++++++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/src/front/parser_impl.h b/src/front/parser_impl.h
+index f32bb10..0ec6ec4 100644
+--- a/src/front/parser_impl.h
++++ b/src/front/parser_impl.h
+@@ -969,6 +969,7 @@ class Parser : TokenCursor, ParseState, SoftState {
+     UnorderedMap<u64, AdlSet*> adl_sets_;
+     const AdlSet& adl_set(const Vec<Expr*>& args);
+     bool adl_ = false;
++    bool adl_call_ = false;   // FTLC_PATCH1204: whether the current call is subject to ADL
+     u32 adl_sym_ = 0;
+     Expr* adl_ref_ = nullptr;
+     Expr* block_ref_ = nullptr;
+diff --git a/src/front/sema_overload.cpp b/src/front/sema_overload.cpp
+index 0652daf..4e97909 100644
+--- a/src/front/sema_overload.cpp
++++ b/src/front/sema_overload.cpp
+@@ -3851,10 +3851,17 @@ void Parser::adl_cands(u32 sym, Vec<Expr*>& args, const Entry* seen, Vec<TArg>*
+ }
+ 
+ u32 Parser::two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, TemplateDef* ts, usize found, SrcLoc loc) {
+-    if (pos_ >= first_pass_end_ || e->depth != 0 || e->value || !cxx()) return UINT32_MAX;
++    if (e->depth != 0 || e->value || !cxx()) return UINT32_MAX;
+     for (Expr* a : args)
+         if (a->kind == ExprKind::InitList) return UINT32_MAX;
+-    u32 at = seq_at(pos_);
++    u32 at;
++    if (pos_ >= first_pass_end_) {
++        TemplateDef* td = fn_ && fn_->inst_of ? fn_->inst_of : nullptr;
++        if (!td || td->seq == 0) return UINT32_MAX;
++        at = td->seq;
++    } else {
++        at = seq_at(pos_);
++    }
+     usize visible = found, all = found;
+     SrcLoc later{};
+     for (; fs; fs = fs->next_overload)
+@@ -3877,6 +3884,7 @@ u32 Parser::two_phase_at(const Entry* e, const Vec<Expr*>& args, Func* fs, Templ
+ 
+ bool Parser::late_overload(u32 seq, u32 ns, u32 at, const Vec<Expr*>& args) {
+     if (seq <= at) return false;
++    if (!adl_call_) return true;
+     const AdlSet& as = adl_set(args);
+     u32 n = ns_effective(ns);
+     return !contains(as.nss, n) || (!n && !as.global_user && !in_runtime());
+@@ -3923,6 +3931,9 @@ Expr* Parser::call_overload_set_impl(const Entry* e0, Vec<Expr*>& args, Vec<TArg
+     u32 name = 0;
+     bool user_tmpl = false;
+     bool adl = adl_ && (nss_.size() > 1 || !friend_tmpls_.empty() || lazy_unquiet());
++    bool sv_adl_call = adl_call_;
++    adl_call_ = adl_ || adl;
++    struct AdlCallRestore { bool& r; bool v; ~AdlCallRestore() { r = v; } } adl_call_restore{adl_call_, sv_adl_call};
+     bool adl_lib_soft = false;
+     auto adl_name = [&] {
+         u32 n = e->kind == EntryKind::Func ? static_cast<Func*>(e->p)->method : static_cast<TemplateDef*>(e->p)->name;
+-- 
+2.34.1
+

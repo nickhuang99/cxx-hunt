@@ -2,3 +2,4 @@ case_id	issue	path	flags	before_ftlc	after_ftlc	gcc	clang	note
 1202-digraph-include	#1202	1202-digraph-include.cpp	-std=c++23 -O0	1	0	0	0	%:include digraph prescan
 1203-static-cast-vector	#1203	1203-static-cast-vector.cpp	-std=c++23 -O0	1	0	0	0	static_cast<vector<int>>(10)
 1204-two-phase-lookup	#1204	1204-two-phase-lookup.cpp	-std=c++23 -O0	0	0	0	0	partial patch (function_template-44 still differs)
+1204-two-phase-lookup	#1204	1204-two-phase-lookup.cpp	-std=c++23 -O0	0	0	0	0	partial patch on 0.5.6: min/ft36/ft40 -> #1 (expected), ft44 still #3
