@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cpp20-lib-batch-22 three-way runner: ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7, -std=c++20 -O0.
+"""cpp20-lib-batch-23 three-way runner: ftlc 0.5.5 / gcc 16.2.0 / clang 23.1.7, -std=c++20 -O0.
 
 Reads <feature-id>/*.cpp under this directory, compiles+runs each in a fresh
 /tmp/ftlc-worker-XXXXXX sandbox (FTLC_NOCACHE=1), writes <feature-id>/result.txt
