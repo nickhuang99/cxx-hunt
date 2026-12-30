@@ -1,0 +1,19 @@
+# dedup search — member typedefs on typed std::X<T> functors (first_argument_type /
+# second_argument_type / result_type / argument_type absent in ftlc)
+# method: GitHub search API (token from /home/nick/.git-credentials), 2026-12-30
+#   q=repo:rysana-os/ftlc <keywords>
+# conclusion: 0 direct hits. Closest neighbours are all different defects:
+#   #1253 (noexcept(std::plus<int>{}(1,2)) is true — prelude functors missing noexcept) — same prelude file, different defect;
+#   #1554 (typed logical functors evaluate original argument types) / #1555 (typed bitwise functors dispatch user-defined operators) — operator() body, not typedefs;
+#   #701 (FTM macros) — unrelated.
+# --- raw query output ---
+Q: repo:rysana-os/ftlc first_argument_type                      total 0
+Q: repo:rysana-os/ftlc second_argument_type                     total 0
+Q: repo:rysana-os/ftlc argument_type                            total 0
+Q: repo:rysana-os/ftlc result_type                              total 2 -> #1530 (generate_canonical), #1002 (random seed sequence) — both unrelated
+Q: repo:rysana-os/ftlc binary_function                         total 0
+Q: repo:rysana-os/ftlc first_argument_type OR second_argument_type OR argument_type   total 0
+Q: repo:rysana-os/ftlc adaptable function object                total 0
+Q: repo:rysana-os/ftlc missing deprecated typedefs              total 0
+Q: repo:rysana-os/ftlc binary_function unary_function           total 0
+Q: repo:rysana-os/ftlc std::plus<int>                           total 52 -> #1253 (noexcept), rest unrelated

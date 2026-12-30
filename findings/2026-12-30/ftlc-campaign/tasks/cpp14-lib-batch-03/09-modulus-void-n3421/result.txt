@@ -1,0 +1,14 @@
+env: ftlc 0.5.5 (x64-linux) (source HEAD 04df8fc49ed8) / gcc (GCC) 16.2.0 / clang 23.1.7 / Linux 5.15.0-185-generic
+cmd: -std=c++14 -O0 three-way (see cmd.txt)
+-- case :
+09-modulus-void-n3421          gcc   cc=0   run=0   md5=053cacce479bd1e21cb1f99f2a9c2217 out=i=1 neg=-1|mix=1 long=1|
+09-modulus-void-n3421          clang cc=0   run=0   md5=053cacce479bd1e21cb1f99f2a9c2217 out=i=1 neg=-1|mix=1 long=1|
+09-modulus-void-n3421          ftlc  cc=0   run=0   md5=053cacce479bd1e21cb1f99f2a9c2217 out=i=1 neg=-1|mix=1 long=1|
+-- probe/min : 09-modulus-void-n3421/min/min_member_typedef.cpp :
+09-modulus-void-n3421/min/min_member_typedef.cpp gcc   cc=0   run=0   md5=d41d8cd98f00b204e9800998ecf8427e out=
+09-modulus-void-n3421/min/min_member_typedef.cpp clang cc=0   run=0   md5=d41d8cd98f00b204e9800998ecf8427e out=
+09-modulus-void-n3421/min/min_member_typedef.cpp ftlc  cc=1   run=NA  md5=NA out=09-modulus-void-n3421/min/min_member_typedef.cpp:4:30: error: no type named 'first_argument_type' in 'std::modulus<int>' 
+-- probe/min : 09-modulus-void-n3421/probe_member_typedefs.cpp :
+09-modulus-void-n3421/probe_member_typedefs.cpp gcc   cc=0   run=0   md5=3130d324fe87fba7063fc4f3653f852f out=first_argument_type=1 second_argument_type=1 result_type=1|
+09-modulus-void-n3421/probe_member_typedefs.cpp clang cc=0   run=0   md5=3130d324fe87fba7063fc4f3653f852f out=first_argument_type=1 second_argument_type=1 result_type=1|
+09-modulus-void-n3421/probe_member_typedefs.cpp ftlc  cc=0   run=0   md5=2cf26edbfa0eaf1c2878be929ef24fa3 out=first_argument_type=0 second_argument_type=0 result_type=0|
