@@ -1,0 +1,12 @@
+# 16-uses_allocator_construction_args — uses_allocator_construction_args (P0591R4)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+# cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=1
+gcc_run_rc=0 md5=8ba7a47d5247db91ca016dffc409a774 out='leading v=5|trailing v=5|plain v=9|pair 1 2|pair2 3 4|pair_def 77 77|scoped=hi|ok|'
+clang_run_rc=0 md5=8ba7a47d5247db91ca016dffc409a774 out='leading v=5|trailing v=5|plain v=9|pair 1 2|pair2 3 4|pair_def 77 77|scoped=hi|ok|'
+ftlc_run=not_run cc=not_run err_first=/home/nick/workspace/01a2c5c6-93a8-7050-b492-832ac8721eff/findings/2026-12-30/ftlc-campaign/tasks/cpp20-lib-batch-11/16-uses_allocator_construction_args/case.cpp:99:14: error: no matching function for call to 'construct_at(std::string*, con
+run_same=false
+# verdict: DIFF
+# FTM: __cpp_lib_to_address=201711L __cpp_lib_destroying_delete=201806L (ftlc); gcc/clang 另有 __cpp_lib_raw_memory_algorithms=201606L __cpp_lib_constexpr_dynamic_alloc=201907L; ftlc 缺这两个 → known #701 不重复报
+# env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+# sandbox: /tmp/ftlc-worker-0wsJri (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)

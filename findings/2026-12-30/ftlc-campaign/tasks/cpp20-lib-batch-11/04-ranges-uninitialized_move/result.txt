@@ -1,0 +1,12 @@
+# 04-ranges-uninitialized_move — ranges::uninitialized_move (P0896R4)
+# 三方实测：-std=c++20 -O0；ftlc 0.5.5 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ headers) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+# cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=36c34e419db8148ea2f0a48002ca5620 out='in_end=1 out_end=1 n=3|o0=one s0=|o1=two s1=|o2=three s2=|empty_in=1 empty_out=1|partial in=2 moved=5 vals=a,b|range in=1 out=1 first=|'
+clang_run_rc=0 md5=36c34e419db8148ea2f0a48002ca5620 out='in_end=1 out_end=1 n=3|o0=one s0=|o1=two s1=|o2=three s2=|empty_in=1 empty_out=1|partial in=2 moved=5 vals=a,b|range in=1 out=1 first=|'
+ftlc_run_rc=0 md5=36c34e419db8148ea2f0a48002ca5620 out='in_end=1 out_end=1 n=3|o0=one s0=|o1=two s1=|o2=three s2=|empty_in=1 empty_out=1|partial in=2 moved=5 vals=a,b|range in=1 out=1 first=|'
+run_same=true
+# verdict: 支持
+# FTM: __cpp_lib_to_address=201711L __cpp_lib_destroying_delete=201806L (ftlc); gcc/clang 另有 __cpp_lib_raw_memory_algorithms=201606L __cpp_lib_constexpr_dynamic_alloc=201907L; ftlc 缺这两个 → known #701 不重复报
+# env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 (0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+# sandbox: /tmp/ftlc-worker-0wsJri (mktemp -d /tmp/ftlc-worker-XXXXXX; 中间文件仅在此)
