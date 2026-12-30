@@ -1,0 +1,12 @@
+# basic-stacktrace-formatter -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=d1d6532efe208a78bb4ae2eb1688c1f9 out='same_as_to_string=1 nonempty=1~'
+run clang rc=0 md5=d1d6532efe208a78bb4ae2eb1688c1f9 out='same_as_to_string=1 nonempty=1~'
+run ftlc  rc=NR md5=none out=''
+err_ftlc=/home/nick/workspace/01a2c644-674a-76a0-86fe-0a9bfba6062e/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-17/basic-stacktrace-formatter/case.cpp:8:19: error: incomplete type 'std::tuple_size<s
+
+verdict=DIFF

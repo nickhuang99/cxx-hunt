@@ -1,0 +1,11 @@
+# pair-common-type -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=7fc46742d642452396fb286e199762a3 out='ct1=1 ct2=1 ct3=1 mixed_self=1 value=7000000000~c=1,2~'
+run clang rc=0 md5=7fc46742d642452396fb286e199762a3 out='ct1=1 ct2=1 ct3=1 mixed_self=1 value=7000000000~c=1,2~'
+run ftlc  rc=0 md5=7fc46742d642452396fb286e199762a3 out='ct1=1 ct2=1 ct3=1 mixed_self=1 value=7000000000~c=1,2~'
+
+verdict=支持

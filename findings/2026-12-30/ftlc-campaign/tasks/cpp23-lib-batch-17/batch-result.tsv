@@ -1,0 +1,20 @@
+declval	std::declval	(C++11; [declval] C++14 return type)	0	0	0	true	支持	three-way cc=0 run=0 md5 86649c408ec177825ddf7b998eab60ac identical; ref-collapse/int&/void/Incomplete/SFINAE
+pair-basic-common-reference	basic_common_reference<std::pair>	P2165R4	0	0	0	true	支持	three-way cc=0 md5 adfc493e9227f6ea6c0a0c72ff6a9d17; common_reference_t pair formula + negative no-cr
+pair-common-type	common_type<std::pair>	P2165R4	0	0	0	true	支持	three-way cc=0 md5 7fc46742d642452396fb286e199762a3
+basic-stacktrace-operator-cmp	basic_stacktrace operator== / operator<=>	P0881R7	0	0	0	false	DIFF	DIFF: ftlc current() empty -> cur_eq=1 cmp_eq=1 size_ge1=0 (gcc/clang 0/0/1); known #1239 no new issue
+basic-stacktrace-formatter	std::formatter<std::basic_stacktrace>	P0881R7+P2693R1	0	0	1	false	DIFF	DIFF: ftlc cc=1 error incomplete type std::tuple_size<stacktrace_entry>; gcc/clang cc=0 same_as_to_string=1; known #1251 no new issue
+stacktrace-entry-operator-cmp	stacktrace_entry operator== / operator<=>	P0881R7	0	0	0	false	DIFF	DIFF: ftlc current() empty -> cur_empty_ne=0 (gcc/clang 1); known #1239 no new issue
+stacktrace-entry-formatter	std::formatter<std::stacktrace_entry>	P0881R7+P2693R1	0	0	1	false	DIFF	DIFF: ftlc cc=1 error incomplete type std::tuple_size<stacktrace_entry>; gcc/clang cc=0 eq_to_string=1 width_pad=1; known #1251 no new issue
+optional-and-then	optional::and_then	P0798R8	1	1	0	false	DIFF	DIFF (neg point): case.cpp positive 3-way cc=0 md5 9252495cd306aea3013d0cfee6ee6f02 identical; neg.cpp and_then(lambda returning int) gcc/clang cc=1 static_assert vs ftlc cc=0 prints 42; known #1048 part2 no new issue
+optional-transform	optional::transform	P0798R8	1	1	0	false	DIFF	DIFF (neg point): case.cpp positive 3-way cc=0 md5 2dce795a9026fd88f404a8b9905a5a1f identical; neg.cpp transform returning int& gcc/clang cc=1 vs ftlc cc=0 prints 42; known #1048 part3 no new issue
+optional-or-else	optional::or_else	P0798R8	0	0	0	false	DIFF	DIFF (neg point): case.cpp positive 3-way cc=0 md5 e829aba82186dbed114c462b8ece4bf4 identical; neg.cpp or_else -> optional<int>& gcc/clang cc=0 print 42 vs ftlc cc=1 no matching member function; known #1048 part1 no new issue
+move-only-function-swap	swap(std::move_only_function)	P0288R9	0	0	0	true	支持	three-way cc=0 md5 e4d06af1babf26c20745f4a628b468cb; noexcept hidden-friend swap + ranges::swap
+pair-tuple-element	std::tuple_element<std::pair>	P2165R4	0	0	0	true	支持	three-way cc=0 md5 69a49d32f58bc51015448ce9b5c97893; tuple_element_t cv-qualified pair + structured binding
+reference-wrapper-basic-common-reference	basic_common_reference<std::reference_wrapper>	P2655R3	0	0	0	true	支持	three-way cc=0 md5 f1ff3d5c76465ee75ab543000312cf29; P2655R3 reference-yielding common_reference
+functional-function-ref-return	std::function reference-returning target	P2255R2	0	0	0	true	支持	three-way cc=0 md5 1a5dda1b87fd9972e0aed39e47fc6dc2; function<int&()> targets + P2255R2 is_constructible false
+move-only-function-operator-eq	operator==(std::move_only_function, nullptr_t)	P0288R9	0	0	0	true	支持	three-way cc=0 md5 6feff6e6572a32e9717f510f508ac073; == nullptr both orders, != synthesized, = nullptr
+bind-back	std::bind_back	P2387R3	0	0	0	true	支持	three-way cc=0 md5 d1715aabb93aa3e6b459b189f8d04860; constexpr-evaluable, member ptr, copies bound args
+reference-wrapper-deduction-guides	reference_wrapper deduction guide	LWG 2993 (C++17 guide, kept in C++23)	0	0	0	true	支持	three-way cc=0 md5 f2f1d628741c3795eb1c78f6e5b67696; CTAD int/const int/non-copyable T & copy stays wrapper
+range-default-formatter-sequence	range-default-formatter<range_format::sequence>	P2286R8	0	0	0	true	支持	three-way cc=0 md5 7a3b1609a27195af00c42bc7ae83ee0e; {} :n ::>3 :x :s :?s quoted strings; known #1250 noted not retested
+tuple-uses-allocator	std::uses_allocator<std::tuple>	P2165R4 (orig C++11 [tuple.helper])	0	0	0	true	支持	three-way cc=0 md5 0748dff3d1c0bf2d6e12d6fb92c1b8fd; true for any Alloc incl void/empty tuple, false int/pair
+tuple-like-helper-concepts	tuple-like / pair-like helper concepts	P2165R4	0	0	0	true	支持	three-way cc=0 md5 368c0e1f76d34e4121a73721a75e9ad8; tuple protocol on pair/array/tuple/subrange + pair->tuple conversion

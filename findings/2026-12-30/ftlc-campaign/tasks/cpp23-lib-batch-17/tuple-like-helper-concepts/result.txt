@@ -1,0 +1,11 @@
+# tuple-like-helper-concepts -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=368c0e1f76d34e4121a73721a75e9ad8 out='t=1,2 pair_eq=1 sub=3 s=ab~'
+run clang rc=0 md5=368c0e1f76d34e4121a73721a75e9ad8 out='t=1,2 pair_eq=1 sub=3 s=ab~'
+run ftlc  rc=0 md5=368c0e1f76d34e4121a73721a75e9ad8 out='t=1,2 pair_eq=1 sub=3 s=ab~'
+
+verdict=支持

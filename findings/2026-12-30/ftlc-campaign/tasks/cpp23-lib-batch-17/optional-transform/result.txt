@@ -1,0 +1,19 @@
+# optional-transform -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=2dce795a9026fd88f404a8b9905a5a1f out='a=6 b_has=0 c=v3 d=104 o_moved=1 chain=18~'
+run clang rc=0 md5=2dce795a9026fd88f404a8b9905a5a1f out='a=6 b_has=0 c=v3 d=104 o_moved=1 chain=18~'
+run ftlc  rc=0 md5=2dce795a9026fd88f404a8b9905a5a1f out='a=6 b_has=0 c=v3 d=104 o_moved=1 chain=18~'
+
+verdict=DIFF
+
+-- neg.cpp (the DIFF point)
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=NR md5=none out=''
+run clang rc=NR md5=none out=''
+run ftlc  rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42~'
+err_gcc=/mnt/sda1/gccdev/install/include/c++/16.2.0/optional:264:15: error: non-static data member 'std::_Optional_payload_base<int&>::_Storage<int&, true>::_M_value' in a union may not have reference type 'i
+err_clang=/mnt/sda1/gccdev/install/include/c++/16.2.0/optional:264:8: error: union member '_M_value' has reference type 'int &'

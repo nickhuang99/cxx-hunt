@@ -1,0 +1,19 @@
+# optional-and-then -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=9252495cd306aea3013d0cfee6ee6f02 out='a=42 b_has=0 c=21 d=6 o_moved=1~chain=20~'
+run clang rc=0 md5=9252495cd306aea3013d0cfee6ee6f02 out='a=42 b_has=0 c=21 d=6 o_moved=1~chain=20~'
+run ftlc  rc=0 md5=9252495cd306aea3013d0cfee6ee6f02 out='a=42 b_has=0 c=21 d=6 o_moved=1~chain=20~'
+
+verdict=DIFF
+
+-- neg.cpp (the DIFF point)
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+run gcc   rc=NR md5=none out=''
+run clang rc=NR md5=none out=''
+run ftlc  rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42~'
+err_gcc=/mnt/sda1/gccdev/install/include/c++/16.2.0/optional:1343:25: error: static assertion failed: the function passed to std::optional<T>::and_then must return a std::optional
+err_clang=/mnt/sda1/gccdev/install/include/c++/16.2.0/optional:1343:18: error: static assertion failed due to requirement '__is_optional_v<int>': the function passed to std::optional<T>::and_then must return a

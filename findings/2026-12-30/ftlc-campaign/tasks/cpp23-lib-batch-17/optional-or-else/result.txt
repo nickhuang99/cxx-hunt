@@ -1,0 +1,18 @@
+# optional-or-else -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=e829aba82186dbed114c462b8ece4bf4 out='a=42 b=7 c=42 calls=0 d=9 moved_from=42 f_has=0~'
+run clang rc=0 md5=e829aba82186dbed114c462b8ece4bf4 out='a=42 b=7 c=42 calls=0 d=9 moved_from=42 f_has=0~'
+run ftlc  rc=0 md5=e829aba82186dbed114c462b8ece4bf4 out='a=42 b=7 c=42 calls=0 d=9 moved_from=42 f_has=0~'
+
+verdict=DIFF
+
+-- neg.cpp (the DIFF point)
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42~'
+run clang rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42~'
+run ftlc  rc=NR md5=none out=''
+err_ftlc=/home/nick/workspace/01a2c644-674a-76a0-86fe-0a9bfba6062e/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-17/optional-or-else/neg.cpp:8:14: error: no matching member function for call to 'or_e

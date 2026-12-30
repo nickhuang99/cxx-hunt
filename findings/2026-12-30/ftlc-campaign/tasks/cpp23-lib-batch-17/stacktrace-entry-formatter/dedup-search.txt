@@ -1,0 +1,5 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+q: "stacktrace+formatter" -> #1251 (MATCH), #701
+  "stacktrace_entry+formatter" -> #1251
+=> KNOWN #1251, no new issue.

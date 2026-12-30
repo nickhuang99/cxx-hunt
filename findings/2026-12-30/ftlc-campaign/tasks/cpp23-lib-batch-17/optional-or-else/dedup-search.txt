@@ -1,0 +1,4 @@
+# GitHub issue dedup — 2026-12-30 (API: GET /search/issues?q=repo:rysana-os/ftlc+<kw>)
+# Also grep'd local snapshot 1274 issues (findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json)
+q: "monadic+optional" -> #1048 (MATCH), #701
+=> KNOWN #1048, no new issue.

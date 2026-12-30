@@ -1,0 +1,11 @@
+# basic-stacktrace-operator-cmp -- three-way results
+env: ftlc 0.5.5 (x64-linux) / g++ (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=964f116e2ef1f058f4ad902c6614dffe out='empty_eq=1 empty_cmp0=1 self_eq=1 cur_eq=0 cmp_eq=0 size_ge1=1~ne=0 le=1 ge=1~'
+run clang rc=0 md5=964f116e2ef1f058f4ad902c6614dffe out='empty_eq=1 empty_cmp0=1 self_eq=1 cur_eq=0 cmp_eq=0 size_ge1=1~ne=0 le=1 ge=1~'
+run ftlc  rc=0 md5=507e85216205553f0498ee02f40aa582 out='empty_eq=1 empty_cmp0=1 self_eq=1 cur_eq=1 cmp_eq=1 size_ge1=0~ne=0 le=1 ge=1~'
+
+verdict=DIFF
