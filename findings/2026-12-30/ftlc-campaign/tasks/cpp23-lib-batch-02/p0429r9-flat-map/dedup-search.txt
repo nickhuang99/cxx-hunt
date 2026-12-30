@@ -1,0 +1,10 @@
+# dedup-search · p0429r9-flat-map (2026-12-30, GitHub API repo:rysana-os/ftlc)
+q=prvalue+lvalue+reference      total 0
+q=lvalue+reference+prvalue+bind total 0
+q=reference+bind+temporary      RATE/NONJSON (api rate limit exceeded)
+q=lvalue+reference+temporary+class RATE/NONJSON (api rate limit exceeded)
+q=rvalue+lvalue+reference       total 6 (1116,1104,1056,1084,270,383) -> none about non-const lvalue ref bound to class prvalue
+q=lvalue+reference              total 18 (830,1116,1126,1112,934,807,998,1056,1091,1104) -> none matches accept-ill-formed
+q=flat_map+reference            total 2 (1051 map swap, 701 FTM) -> unrelated
+q=reference+to+temporary+class+object total 1 (541 arm64 report) -> unrelated
+conclusion: no duplicate open issue found; new candidate.

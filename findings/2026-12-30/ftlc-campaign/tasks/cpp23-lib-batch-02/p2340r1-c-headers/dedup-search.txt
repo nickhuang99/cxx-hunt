@@ -1,0 +1,9 @@
+# dedup-search · p2340r1-c-headers (2026-12-30, GitHub API repo:rysana-os/ftlc)
+# NOTE: anonymous API is rate-limited (~10 req/min); rate-limited queries recorded as RATE/NONJSON, never as "0 hits".
+q=std::+macro                       total 54  (top hits: 701, 1104, 1233, 1210, 658, 1239, 406) -> none about qualified macros
+q=qualified+macro                   total 3   (658 Parenthesized qualified name; 72 arm64; 1104 not_fn) -> none matches
+q=macro+namespace+qualifier         RATE/NONJSON (api rate limit exceeded)
+q=UINT64_MAX                        RATE/NONJSON (api rate limit exceeded)
+q=std%3A%3A+UINT64_MAX             total 4   (1023,1029,1028,1027 x64 codegen perf issues) -> unrelated
+q=std+namespace+macro               total 8   (1198,406,1219,520,253,72,701,541) -> unrelated (701 is FTM macros, not this)
+conclusion: no duplicate open issue found; new candidate.

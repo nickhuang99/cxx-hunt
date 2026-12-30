@@ -1,0 +1,16 @@
+# p2340r1-c-headers
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=2841ca9ac58bac1ef3ce1b953ed0ce2b out='alpha=1 len=5 len2=5 i32=7 g32=3 ubig=1 sz=8 abs=3 atoi=41\n'
+  gcc run_rc=0 md5=2841ca9ac58bac1ef3ce1b953ed0ce2b out='alpha=1 len=5 len2=5 i32=7 g32=3 ubig=1 sz=8 abs=3 atoi=41\n'
+  clang run_rc=0 md5=2841ca9ac58bac1ef3ce1b953ed0ce2b out='alpha=1 len=5 len2=5 i32=7 g32=3 ubig=1 sz=8 abs=3 atoi=41\n'
+## neg_std_macro_qualified.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p2340r1-c-headers/neg_std_macro_qualified.cpp:2:30: error: expected unqualified-id before '(' token
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p2340r1-c-headers/neg_std_macro_qualified.cpp:2:30: error: expected unqualified-id

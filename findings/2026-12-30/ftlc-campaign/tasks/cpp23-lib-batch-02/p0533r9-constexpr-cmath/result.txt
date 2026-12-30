@@ -1,0 +1,16 @@
+# p0533r9-constexpr-cmath
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d5eef04b6cf8732503d26ddad7162f49 out='sq=3 pw=1024 fd=2 cd=3 mx=2 ci=42 x=5 y=8\n'
+  gcc run_rc=0 md5=d5eef04b6cf8732503d26ddad7162f49 out='sq=3 pw=1024 fd=2 cd=3 mx=2 ci=42 x=5 y=8\n'
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0533r9-constexpr-cmath/case.cpp:6:15: error: static assertion expression is not an integral constant expression
+## clang_constexpr_probe.cpp
+  compile: gcc=0 clang=1 ftlc=0
+  ftlc run_rc=11 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  gcc run_rc=11 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0533r9-constexpr-cmath/clang_constexpr_probe.cpp:4:18: error: constexpr variable 'a' must be initialized by a constant expression

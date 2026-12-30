@@ -1,0 +1,19 @@
+# p2387r3-range-adaptor-closure
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=bf7dcf2df91f5594dfd612c31420f5e5 out='a=21 b=21 c=36 f5=15 plus_noexcept=1 bindback_noexcept=1\n'
+  gcc run_rc=0 md5=5205dd5cbee5e22f893e0c86f65eaeb7 out='a=21 b=21 c=36 f5=15 plus_noexcept=0 bindback_noexcept=0\n'
+  clang run_rc=0 md5=5205dd5cbee5e22f893e0c86f65eaeb7 out='a=21 b=21 c=36 f5=15 plus_noexcept=0 bindback_noexcept=0\n'
+## repro_noexcept_plus.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+  gcc run_rc=0 md5=897316929176464ebc9ad085f31e7284 out='0\n'
+  clang run_rc=0 md5=897316929176464ebc9ad085f31e7284 out='0\n'
+## repro_noexcept_shows_plus_int.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1\n'
+  gcc run_rc=0 md5=9206393a9e48ffd02a2369608bbd6dcd out='0 1\n'
+  clang run_rc=0 md5=9206393a9e48ffd02a2369608bbd6dcd out='0 1\n'

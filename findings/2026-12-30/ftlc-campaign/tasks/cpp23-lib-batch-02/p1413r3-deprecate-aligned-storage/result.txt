@@ -1,0 +1,9 @@
+# p1413r3-deprecate-aligned-storage
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=a094a3f8f7037ab5679da26d1e2a15f1 out='buf=16 al=8 uni=8 val=42\n'
+  gcc run_rc=0 md5=a094a3f8f7037ab5679da26d1e2a15f1 out='buf=16 al=8 uni=8 val=42\n'
+  clang run_rc=0 md5=a094a3f8f7037ab5679da26d1e2a15f1 out='buf=16 al=8 uni=8 val=42\n'

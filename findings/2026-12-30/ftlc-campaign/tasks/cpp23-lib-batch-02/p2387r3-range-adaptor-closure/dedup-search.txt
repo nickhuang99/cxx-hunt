@@ -1,0 +1,7 @@
+# dedup-search · p2387r3-range-adaptor-closure (2026-12-30, GitHub API repo:rysana-os/ftlc)
+q=noexcept+plus                  total 1   (1123 unique_ptr default_delete) -> unrelated
+q=noexcept+wrong                 total 12  (1057,343,1137,905,1190,1093,1050,61,286,191...) -> none about noexcept(std::plus<int>)
+q=bind_back+noexcept             total 0
+q=plus+noexcept                  total 1   (1123) -> unrelated
+q=bind+const+lvalue+reference+function total 3 (934, 1112, 1104) -> unrelated
+conclusion: no duplicate open issue found; new candidate.

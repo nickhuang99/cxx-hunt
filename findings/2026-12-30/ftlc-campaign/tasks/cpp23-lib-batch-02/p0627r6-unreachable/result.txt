@@ -1,0 +1,9 @@
+# p0627r6-unreachable
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=3d530d2374fc82e303ab01479c999e46 out='f=1,0 g=10,20\n'
+  gcc run_rc=0 md5=3d530d2374fc82e303ab01479c999e46 out='f=1,0 g=10,20\n'
+  clang run_rc=0 md5=3d530d2374fc82e303ab01479c999e46 out='f=1,0 g=10,20\n'

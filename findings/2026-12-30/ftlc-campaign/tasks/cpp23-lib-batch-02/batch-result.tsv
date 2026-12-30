@@ -1,0 +1,21 @@
+p1147r1-print-volatile	Printing volatile T*	P1147R1	0	0	0	true	支持	ostringstream<<volatile T*/void*; three compilers identical output md5 e58f63c2fba508e98811484244946880
+p1072r10-resize-and-overwrite	basic_string::resize_and_overwrite()	P1072R10	0	0	0	true	支持	grow/shrink/in-place rewrite; __cpp_lib_string_resize_and_overwrite=202110L all 3
+p0798r8-optional-monadic	Monadic operations for std::optional	P0798R8	0	0	0	true	支持	and_then/transform/or_else chains + empty short-circuit; __cpp_lib_optional=201606L(ftlc) vs 202110L(gcc/clang) -> known #701
+p0288r9-move-only-function	std::move_only_function	P0288R9	0	0	0	true	支持	move-only lambda/unique_ptr capture, vector, noexcept move static_assert; __cpp_lib_move_only_function=202110L all 3
+p2401r0-exchange-noexcept	Add a conditional noexcept specification to std::exchange	P2401R0	0	0	0	true	支持	noexcept(std::exchange) conditional on type; three compilers identical
+p2251r1-trivial-span-stringview	Require std::span & std::basic_string_view to be TriviallyCopyable	P2251R1	0	0	0	true	支持	is_trivially_copyable static_assert + memcpy round-trip; all 3 identical
+p2340r1-c-headers	Clarifying the status of the C headers	P2340R1	0	0	0	true	DIFF	positive <c...>/<...h> mix OK all 3; neg std::UINT64_MAX / std::INT32_MAX (macro qualified with std::) ftlc cc=0 run ok vs gcc/clang cc=1 -> issue-draft.md
+p0323r12-expected	<expected>	P0323R12P2549R1	0	0	0	true	支持	value/error paths + monadic ops + expected<void,int>; __cpp_lib_expected=202202L(ftlc) vs 202211L -> known #701
+p0533r9-constexpr-cmath	constexpr for <cmath> and <cstdlib>	P0533R9	0	1	0	false	支持	gcc=ftlc cc=0 identical output (sq=3 pw=1024 ...); clang 23.1.7 cc=1 cannot constant-fold even __builtin_sqrt (clang limitation, probe clang_constexpr_probe.cpp); gcc=ftlc so not DIFF
+p0627r6-unreachable	std::unreachable()	P0627R6	0	0	0	true	支持	unreachable() in default/else branches; __cpp_lib_unreachable=202202L all 3
+p1413r3-deprecate-aligned-storage	Deprecating std::aligned_storage and std::aligned_union	P1413R3	0	0	0	true	支持	deprecated-not-removed: aligned_storage_t<16,8> + aligned_union_t placement-new; all 3 identical
+p2255r2-ref-from-temporary	std::reference_constructs_from_temporary & std::reference_converts_from_temporary	P2255R2	0	0	0	true	支持	six trait outcomes + static_asserts; __cpp_lib_reference_from_temporary=202202L all 3
+p2273r3-constexpr-unique-ptr	constexpr std::unique_ptr	P2273R3	0	0	0	true	支持	constexpr make_unique/move/reset static_assert; __cpp_lib_constexpr_memory missing in ftlc vs 202202L -> known #701
+p1206r7-ranges-to	ranges::to, from_range_t, insert/assign/append_range	P1206R7	0	0	0	true	支持	ranges::to<vector/list/string/map>, from_range ctor, append/insert/assign_range; __cpp_lib_containers_ranges missing ftlc -> known #701
+p2387r3-range-adaptor-closure	Pipe support for user-defined range adaptors (range_adaptor_closure, bind_back)	P2387R3	0	0	0	false	DIFF	functional output identical (a=21 b=21 c=36); DIFF: noexcept(std::plus<int>{}(1,2)) ftlc=1 vs gcc/clang=0 (also less/equal_to/minus; user template functor OK) -> issue-draft.md
+p2440r1-ranges-iota-shift	ranges::iota(), ranges::shift_left(), ranges::shift_right()	P2440R1	0	0	0	true	支持	iota 1..5 + out==end, shift_left/right subrange results; __cpp_lib_ranges_iota=202202L all 3
+p2441r2-join-with	views::join_with	P2441R2	0	0	0	true	支持	string/vector<vector<int>>/char delimiter join_with; __cpp_lib_ranges_join_with=202202L all 3
+p2442r1-chunk-slide	views::chunk and views::slide	P2442R1	0	0	0	true	支持	chunk(3)/slide(3)/chunk(10)/slide(10) on 7 elements; __cpp_lib_ranges_chunk/slide=202202L all 3
+p2443r1-chunk-by	views::chunk_by	P2443R1	0	0	0	true	支持	run-length groups {2:1 3:2 1:3 1:1} + empty/single edges; __cpp_lib_ranges_chunk_by=202202L all 3
+p0009r18-mdspan	std::mdspan	P0009R18P2599R2P2604R0P2613R1P2763R1	0	0	0	true	支持	dextents 2x3, operator[i,j], operator[array], layout_stride; neg m(0,0) rejected all 3; __cpp_lib_mdspan missing ftlc vs 202207L -> known #701
+p0429r9-flat-map	<flat_map>	P0429R9	0	0	0	true	DIFF	positive flat_map/flat_set identical; DIFF: ftlc accepts non-const lvalue ref bound to class prvalue (auto& r = *fm.begin(); minimal struct P make() case) vs gcc/clang cc=1 -> issue-draft.md

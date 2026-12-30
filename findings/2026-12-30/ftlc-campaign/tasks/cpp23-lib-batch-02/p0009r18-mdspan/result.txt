@@ -1,0 +1,17 @@
+# p0009r18-mdspan
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=fae54f956fb1befeceabd5f070ae1a55 out='sum=21 m12=6 rank=2 ext=2,3 opidx=4 stride=20,40\n'
+  gcc run_rc=0 md5=fae54f956fb1befeceabd5f070ae1a55 out='sum=21 m12=6 rank=2 ext=2,3 opidx=4 stride=20,40\n'
+  clang run_rc=0 md5=fae54f956fb1befeceabd5f070ae1a55 out='sum=21 m12=6 rank=2 ext=2,3 opidx=4 stride=20,40\n'
+## neg_operator_call.cpp
+  compile: gcc=1 clang=1 ftlc=1
+  ftlc run=not_run(compile failed)
+  ftlc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0009r18-mdspan/neg_operator_call.cpp:3:117: error: no member function named 'operator()' in 'std::mdspan<int, std::extents<unsigned long, 1844
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0009r18-mdspan/neg_operator_call.cpp:3:117: error: no match for call to '(std::mdspan<int, std::extents<long unsigned int, 1844674407370955161
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0009r18-mdspan/neg_operator_call.cpp:3:116: error: type 'std::mdspan<int, std::dextents<std::size_t, 2>>' (aka 'std::mdspan<int, extents<unsig

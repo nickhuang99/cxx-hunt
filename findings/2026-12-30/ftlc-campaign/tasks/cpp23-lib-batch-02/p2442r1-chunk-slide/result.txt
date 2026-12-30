@@ -1,0 +1,9 @@
+# p2442r1-chunk-slide
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=4c308f0b0b2d5892e4c2a8a1a5440c47 out='chunk=[123|456|7|] slide=[123|234|345|456|567|] big=[7] wide=[]\n'
+  gcc run_rc=0 md5=4c308f0b0b2d5892e4c2a8a1a5440c47 out='chunk=[123|456|7|] slide=[123|234|345|456|567|] big=[7] wide=[]\n'
+  clang run_rc=0 md5=4c308f0b0b2d5892e4c2a8a1a5440c47 out='chunk=[123|456|7|] slide=[123|234|345|456|567|] big=[7] wide=[]\n'

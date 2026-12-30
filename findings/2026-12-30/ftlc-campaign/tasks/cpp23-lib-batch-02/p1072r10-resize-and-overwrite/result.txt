@@ -1,0 +1,28 @@
+# p1072r10-resize-and-overwrite
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b1626692d8a875175addc8c7d43d1206 out='abcdefgh 8 | abcd 4 | [] 0 | 1234X\n'
+  gcc run_rc=0 md5=b1626692d8a875175addc8c7d43d1206 out='abcdefgh 8 | abcd 4 | [] 0 | 1234X\n'
+  clang run_rc=0 md5=b1626692d8a875175addc8c7d43d1206 out='abcdefgh 8 | abcd 4 | [] 0 | 1234X\n'
+## neg_lvalue_ref_prvalue.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p1072r10-resize-and-overwrite/neg_lvalue_ref_prvalue.cpp:4:40: error: cannot bind non-const lvalue reference of type 'P&' to an rvalue of type 
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p1072r10-resize-and-overwrite/neg_lvalue_ref_prvalue.cpp:4:32: error: non-const lvalue reference to type 'P' cannot bind to a temporary of type
+## neg_std_qualified_macro.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p1072r10-resize-and-overwrite/neg_std_qualified_macro.cpp:2:30: error: expected unqualified-id before '(' token
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p1072r10-resize-and-overwrite/neg_std_qualified_macro.cpp:2:30: error: expected unqualified-id
+## repro_noexcept_plus.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+  gcc run_rc=0 md5=897316929176464ebc9ad085f31e7284 out='0\n'
+  clang run_rc=0 md5=897316929176464ebc9ad085f31e7284 out='0\n'

@@ -1,0 +1,23 @@
+# p0429r9-flat-map
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+cmd: see cmd.txt (three-way -std=c++23 -O0; ./run3x.sh)
+clang header note: -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 (+x86_64-pc-linux-gnu,+backward) -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+## case.cpp
+  compile: gcc=0 clang=0 ftlc=0
+  ftlc run_rc=0 md5=df64c66ec1f959b75a1d128ccefc2724 out='order=[1a 2b 3c ] it=2,bee keys0=1 size=3\nfs=3 first=1 last=5\n'
+  gcc run_rc=0 md5=df64c66ec1f959b75a1d128ccefc2724 out='order=[1a 2b 3c ] it=2,bee keys0=1 size=3\nfs=3 first=1 last=5\n'
+  clang run_rc=0 md5=df64c66ec1f959b75a1d128ccefc2724 out='order=[1a 2b 3c ] it=2,bee keys0=1 size=3\nfs=3 first=1 last=5\n'
+## neg_general_class_prvalue.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0429r9-flat-map/neg_general_class_prvalue.cpp:4:40: error: cannot bind non-const lvalue reference of type 'P&' to an rvalue of type 'P'
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0429r9-flat-map/neg_general_class_prvalue.cpp:4:32: error: non-const lvalue reference to type 'P' cannot bind to a temporary of type 'P'
+## neg_lvalue_ref_to_prvalue.cpp
+  compile: gcc=1 clang=1 ftlc=0
+  ftlc run_rc=0 md5=f303b7d2f2b87f9e16df05e2bca7c409 out='1 2\n'
+  gcc run=not_run(compile failed)
+  gcc err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0429r9-flat-map/neg_lvalue_ref_to_prvalue.cpp:6:13: error: cannot bind non-const lvalue reference of type 'std::pair<const int&, int&>&' to an
+  clang run=not_run(compile failed)
+  clang err: /home/nick/workspace/01a2c43f-a9f7-72ea-a0d6-0c52116c2fef/findings/2026-12-30/ftlc-campaign/tasks/cpp23-lib-batch-02/p0429r9-flat-map/neg_lvalue_ref_to_prvalue.cpp:6:9: error: non-const lvalue reference to type 'pair<...>' cannot bind to a temporary of type 'p

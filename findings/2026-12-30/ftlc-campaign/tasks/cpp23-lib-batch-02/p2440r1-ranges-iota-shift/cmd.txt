@@ -1,0 +1,15 @@
+# p2440r1-ranges-iota-shift
+env: ftlc 0.5.5 (x64-linux) / gcc (GCC) 16.2.0 / clang 23.1.7 ; uname -sr: Linux 5.15.0-185-generic
+sandbox: /tmp/ftlc-b02-cPgA5r (mktemp -d; 中间文件仅在此)
+ftlc source revision: 04df8fc49ed8 (/tmp/rsysana 等同 /tmp/rysana-os-ftlc-04df8fc); ftlc binary /mnt/sda2/clangdev/ftlc/bin/ftlc
+# three-way command (run3x.sh 等价命令) for every case.cpp in this dir:
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc/bin/ftlc -std=c++23 -O0 <case.cpp> -o <sandbox>/ftlc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 <case.cpp> -o <sandbox>/gcc.out
+LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang-23 -std=c++23 -O0 -nostdinc++ \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu \
+  -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward <case.cpp> -o <sandbox>/clang.out \
+  -L/mnt/sda1/gccdev/install/lib64 -lstdc++
+./<out> ; echo run_rc=$?
+FTM probe: FTLC_NOCACHE=1 ftlc -std=c++23 -dM -E -x c++ <file.cpp> | grep __cpp_lib_<name>
+# clang 头注: 默认 /usr/include/c++/11 旧头在 C++23 下解析失败（template parameter redefines default argument），改用 gcc16 libstdc++ 头 + -nostdinc++；链接用 gcc16 libstdc++。
