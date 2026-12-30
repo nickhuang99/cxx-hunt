@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1.570796 1.685750 2.413672\n2.4137\n' md5=211150dbb741
+clang cc=0 run=0 stdout='1.570796 1.685750 2.413672\n2.4137\n' md5=211150dbb741
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-ellint-3/case.cpp:7:15: error: static assertion failed: C++17 float overload must return float
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-ellint-3/probe_float.cpp:6:15: error: static assertion failed: ellint_3(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='1.2280\n' md5=e56f925fdefc
+clang cc=0 run=0 stdout='1.2280\n' md5=e56f925fdefc
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 11-ellint-3/probe_long_double.cpp:6:42: error: use of undeclared identifier 'ellint_3l'

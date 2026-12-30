@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0.282095 -0.302387 -0.302387\n-0.3024\n' md5=a8d37320dfe3
+clang cc=0 run=0 stdout='0.282095 -0.302387 -0.302387\n-0.3024\n' md5=a8d37320dfe3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-sph-legendre/case.cpp:7:15: error: static assertion failed: C++17 float overload must return float
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-sph-legendre/probe_float.cpp:6:15: error: static assertion failed: sph_legendre(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='-0.3106\n' md5=13715f377cc3
+clang cc=0 run=0 stdout='-0.3106\n' md5=13715f377cc3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 18-sph-legendre/probe_long_double.cpp:6:42: error: use of undeclared identifier 'sph_legendrel'

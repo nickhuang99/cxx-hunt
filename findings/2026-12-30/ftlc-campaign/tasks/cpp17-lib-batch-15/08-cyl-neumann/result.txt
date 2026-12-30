@@ -1,0 +1,4 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0.088257 0.234786\n0.2348 0.2348\n' md5=401efdcf849f
+clang cc=0 run=0 stdout='0.088257 0.234786\n0.2348 0.2348\n' md5=401efdcf849f
+ftlc  cc=0 run=0 stdout='0.088257 0.234786\n0.2348 0.2348\n' md5=401efdcf849f

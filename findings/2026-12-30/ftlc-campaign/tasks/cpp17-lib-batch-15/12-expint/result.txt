@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1.895118 -inf -0.219384\n1.8951\n' md5=8b6f3e55698d
+clang cc=0 run=0 stdout='1.895118 -inf -0.219384\n1.8951\n' md5=8b6f3e55698d
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-expint/case.cpp:7:15: error: static assertion failed: C++17 float overload must return float
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-expint/probe_float.cpp:6:15: error: static assertion failed: expint(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='1.8951\n' md5=b36320ce7eab
+clang cc=0 run=0 stdout='1.8951\n' md5=b36320ce7eab
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 12-expint/probe_long_double.cpp:6:42: error: use of undeclared identifier 'expintl'

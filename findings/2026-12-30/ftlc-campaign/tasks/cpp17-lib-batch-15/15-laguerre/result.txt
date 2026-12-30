@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='0.500000 0.125000 1.000000\n0.1250\n' md5=9f2ed7b704ae
+clang cc=0 run=0 stdout='0.500000 0.125000 1.000000\n0.1250\n' md5=9f2ed7b704ae
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-laguerre/case.cpp:7:15: error: static assertion failed
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-laguerre/probe_float.cpp:6:15: error: static assertion failed: laguerre(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='0.1250\n' md5=6174f93f5524
+clang cc=0 run=0 stdout='0.1250\n' md5=6174f93f5524
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 15-laguerre/probe_long_double.cpp:6:42: error: use of undeclared identifier 'laguerrel'

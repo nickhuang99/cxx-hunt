@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1.000000 7880.000000 155212.000000\n7880.0000 -1.000000\n' md5=850628e6bdcc
+clang cc=0 run=0 stdout='1.000000 7880.000000 155212.000000\n7880.0000 -1.000000\n' md5=850628e6bdcc
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-hermite/case.cpp:7:15: error: static assertion failed
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-hermite/probe_float.cpp:6:15: error: static assertion failed: hermite(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='-5.0000\n' md5=bd3ee0fadfba
+clang cc=0 run=0 stdout='-5.0000\n' md5=bd3ee0fadfba
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 13-hermite/probe_long_double.cpp:6:42: error: use of undeclared identifier 'hermitel'

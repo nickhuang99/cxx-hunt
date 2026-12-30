@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='-0.500000 1.644934 -0.083333 -1.460355\n1.6449\n' md5=462e71caef14
+clang cc=0 run=0 stdout='-0.500000 1.644934 -0.083333 -1.460355\n1.6449\n' md5=462e71caef14
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-riemann-zeta/case.cpp:7:15: error: static assertion failed: C++17 float overload must return float
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-riemann-zeta/probe_float.cpp:6:15: error: static assertion failed: riemann_zeta(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='1.6449\n' md5=9ad6191e2c26
+clang cc=0 run=0 stdout='1.6449\n' md5=9ad6191e2c26
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 16-riemann-zeta/probe_long_double.cpp:6:42: error: use of undeclared identifier 'riemann_zetal'

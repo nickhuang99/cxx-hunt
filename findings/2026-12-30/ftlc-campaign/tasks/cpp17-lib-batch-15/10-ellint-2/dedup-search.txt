@@ -1,0 +1,13 @@
+# GitHub issue dedup — repo:rysana-os/ftlc (search API, 2026-12-30)
+query: repo:rysana-os/ftlc beta float                          -> total=1  #701 open (FTM, unrelated)
+query: repo:rysana-os/ftlc "special functions" float           -> total=2  #1374 (long double *l missing, different defect) #701
+query: repo:rysana-os/ftlc hermite                             -> total=2  #1536 (C++23 hermite(0,NaN) value bug) #701
+query: repo:rysana-os/ftlc legendre                            -> total=1  #701
+query: repo:rysana-os/ftlc ellint                              -> total=2  #1374 #701
+query: repo:rysana-os/ftlc double overload                     -> total=19 #637 #1374 #997 #1514 #1293 #1403 #854 #151 #1052 #998 #79 #72 #447 #171 #853 #384 #387 #349 #377 (none about special-function float overloads)
+query: repo:rysana-os/ftlc "returns double"                    -> total=1  #853 (cbrt long double, unrelated)
+# result: no duplicate found -> new candidate (issue-draft.md)
+# 相关但不同：#1374 = 15 个 long double `*l` 重载缺失；本缺陷 = 13 个名字的 float 形参重载未返回 float（返回 double）。
+query: repo:rysana-os/ftlc special functions float overload -> total=1  #1374 (unrelated: long double *l)
+query: repo:rysana-os/ftlc "sf.cmath"                         -> total=1  #1374
+query: repo:rysana-os/ftlc "float overload"                   -> total=4  #1374 #344 #716 #171 (none about this defect)

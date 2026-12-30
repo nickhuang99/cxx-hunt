@@ -1,0 +1,17 @@
+## case.cpp
+gcc   cc=0 run=0 stdout='1.000000 -0.335938 0.157715\n-0.3359 -0.125000\n' md5=982e8edaa639
+clang cc=0 run=0 stdout='1.000000 -0.335938 0.157715\n-0.3359 -0.125000\n' md5=982e8edaa639
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-legendre/case.cpp:7:15: error: static assertion failed
+
+## probe_float.cpp
+gcc   cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+clang cc=0 run=0 stdout='4\n' md5=48a24b70a0b3
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-legendre/probe_float.cpp:6:15: error: static assertion failed: legendre(float) must return float
+
+## probe_long_double.cpp
+gcc   cc=0 run=0 stdout='-0.3359\n' md5=c548684e4fbd
+clang cc=0 run=0 stdout='-0.3359\n' md5=c548684e4fbd
+ftlc  cc=1 run=n/a stdout='' md5=-
+      stderr[0]: 14-legendre/probe_long_double.cpp:6:42: error: use of undeclared identifier 'legendrel'
