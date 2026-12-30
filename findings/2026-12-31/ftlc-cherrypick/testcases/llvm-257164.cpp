@@ -1,0 +1,1 @@
+The same with an encoding of IREE. `in-place.mlir` is `@i1_type` of `tests/e2e/subbyte_types/subbyte_types.mlir`; I made `%rhs` the init in place of the `tensor.empty`, removed the indexing map and the block argument that were left over, and the XOR reads the init. It computes the same value:

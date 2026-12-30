@@ -1,0 +1,6 @@
+With `-verify-machineinstrs` the verifier catches it first, after two-address: `Bad machine code: illegal copy from vector register to SGPR` on `%13:sreg_32 = COPY %9:vgpr_32`.
+
+`SITargetLowering::LowerINLINEASM` inserts a `v_readfirstlane_b32` for every inline asm input that has to be in an SGPR, including tied inputs matched to an SGPR output, but it's only hooked up for `ISD::INLINEASM`: `setOperationAction` marks only INLINEASM as Custom, and `LowerOperation` only dispatches INLINEASM to it. For the plain call the input gets `V_READFIRSTLANE_B32` right after selection, but the `INLINEASM_BR` keeps a plain `%14:sreg_32 = COPY %9:vgpr_32`. SIFixSGPRCopies then replaces the asm's tied input with the VGPR `%9`, since its cost heuristic chooses to move the copy to the VALU rather than make it a readfirstlane (reasoned, from the description of #244052). The two-address pass turns the tie into `%13:sreg_32 = COPY %9:vgpr_32`, and `SIInstrInfo::copyPhysReg` reports that copy as illegal.
+
+An untied SGPR input on a callbr doesn't error, but it's wrong. For `"=s,s"`, SIFixSGPRCopies does the same rewrite, and with no tie there's no copy left to catch it, so the asm gets `v0` where it asked for an SGPR. A template of `"; $0 $1"` prints `; s4 v0`, and `"s_mov_b32 $0, $1"` fails in the integrated assembler:
+

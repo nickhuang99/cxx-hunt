@@ -1,0 +1,201 @@
+source	bug	title	std	rc_ftlc	rc_gcc	rc_clang	verdict	testcase
+gcc	130162	[trivial_abi] Double destruction of trivial_abi parameter in inheriting constructor					NODATA	
+gcc	130107	[modules][contracts] Precondition not checked on imported class template member					NOCODE	
+gcc	130091	[C++17] missing mandatory copy elision for a default member initializer `(e, c ? P (1) : P (2))`; ICE in cp_gimplify_expr with checking	c++17	0	0	0	AGREES-CLANG	gcc-130091.cpp
+gcc	130090	Non-dependent operator expression in a template is resolved again at instantiation and finds an operator declared after the template	c++17	0	0	0	SAME	gcc-130090.cpp
+gcc	130088	[14/15/16/17 Regression] NRVO applied to the parameter of a handler (`catch (P e) { return e; }`)	c++17	0	0	0	AGREES-GCC	gcc-130088.cpp
+gcc	130086	Temporary bound to a reference member of an automatic aggregate is destroyed before the aggregate	c++17	0	0	0	AGREES-CLANG	gcc-130086.cpp
+gcc	130077	[17 regression] Possibly wrong code on nlohmann_json-3.12.0 since r17-7937-gcf797f29b8f1a5					NOCODE	
+gcc	130041	[c++26][contracts] -fcontracts-client-check double-destroys and uses-after-destroy [[clang::trivial_abi]] parameters	c++17	1	1	1	SAME-FAIL	gcc-130041.cpp
+gcc	129994	[modules] may_alias on a typedef is lost on import, causing wrong code					NOCODE	
+gcc	129944	[c++26][contracts] diagnose_failing_condition double-mutates objects and leaks temporary cleanups under observe	c++17	1	1	1	SAME-FAIL	gcc-129944.cpp
+gcc	129939	[trivial_abi][constexpr] Returning trivial_abi class holding pointer to this leaves self-pointer referring to temporary	c++20	0	0	0	SAME	gcc-129939.cpp
+gcc	129938	[trivial_abi][lambda] Double destruction of trivial_abi parameter in captureless lambda static conversion thunk	c++17	0	0	0	SAME	gcc-129938.cpp
+gcc	129937	[trivial_abi][coroutines] Double destruction of trivial_abi by-value coroutine parameter	c++20	0	0	0	SAME	gcc-129937.cpp
+gcc	129841	[15/16/17 Regression] Wrong code at -O0/1/2/3/s on x86_64-pc-linux-gnu					NOCODE	
+gcc	129734	[15/16/17 Regression] wrong code at -O2: C23 enum with fixed underlying type does not alias its underlying type	c11	1	1	1	SAME-FAIL	gcc-129734.c
+gcc	129667	a bit-precise integer bit-field of a volatile or const struct is not promoted to its declared _BitInt type					NOCODE	
+gcc	129666	Constructor elements that overlap the lhs share one formal temporary					NOCODE	
+gcc	129664	aarch64, ABI: Implementation divergence in mangling cv qualified Advanced SIMD (NEON) types					NOCODE	
+gcc	129533	[16 Regression] Constant evaluator bypasses the destruction of a while loop condition variable when the loop is exited by return	c++11	0	1	1	ACCEPTS-INVALID	gcc-129533.cpp
+gcc	129519	[14/15/16/17 Regression] wrong code for temporary aggregates when a constexpr constructor in a default member initializer modifies a sibling	c++17	0	0	0	AGREES-CLANG	gcc-129519.cpp
+gcc	129386	c++/contracts: wrong-code and ICE with trivial_abi parameters when use_eh_spec_block is false	c++17	1	1	1	SAME-FAIL	gcc-129386.cpp
+gcc	129233	[C++26][modules] GGC use-after-free and corrupted mangling of handle_contract_violation when importing module with contracts	c++17	1	1	1	SAME-FAIL	gcc-129233.cpp
+gcc	129186	c-family: access attribute accepts invalid mode names that start with a valid mode	c11	0	1	0	ACCEPTS-DIFF	gcc-129186.c
+gcc	129139	[14/15/16/17 Regression] wrong code at -O1: end-of-object clobber of an explicit destructor call on a base subobject uses the full class siz					NOCODE	
+gcc	129078	-fzero-init-padding-bits=all: C++ aggregate initialization with non-constant initializers leaves padding bits uninitialized	c++17	0	0	0	WRONG-OUTPUT	gcc-129078.cpp
+gcc	129028	[14/15/16/17 Regression] Missing initialization of initializer-list backing array inside omp simd	c++17	1	1	1	SAME-FAIL	gcc-129028.cpp
+gcc	128922	forward declaration of nested function shadows definition	c11	1	1	1	SAME-FAIL	gcc-128922.c
+gcc	128909	[contracts] precondition of a templated function silently not checked when its declaration comes from a precompiled header; outcome depends 					NOCODE	
+gcc	128889	GCC rejects valid program with deleted conversion operator bool					NODATA	
+gcc	128826	[15/16/17 Regression] optional<T> initialization unconditionally zeroes the contained storage	c++17	1	1	1	SAME-FAIL	gcc-128826.cpp
+gcc	128816	static_assert in pedantic C17 allows omitting 2nd parameter					NOCODE	
+gcc	128760	[14/15 Regression] initialization of static variable with nested function should error	c11	1	1	1	SAME-FAIL	gcc-128760.c
+gcc	128756	[15/16/17 Regression] wrong code at -O1: A w = A{} = g; copies the {} initializer of the temporary, not the assigned value, since r15-8011					NOCODE	
+gcc	128633	[14/15/16/17 Regression] wrong code at -O1: constexpr (true ? s.w : s.w) * 2 on a 33-bit bit-field is evaluated in 33 bits since r9-6136	c++17	1	1	1	SAME-FAIL	gcc-128633.cpp
+gcc	128567	[14/15 Regression] Wrong static initializer emitted	c++17	1	1	1	SAME-FAIL	gcc-128567.cpp
+gcc	128477	type attribute on __typeof__ of an array drops the named address space from the element type	c11	1	1	1	SAME-FAIL	gcc-128477.c
+gcc	128209	[15/16 Regression] valgrind error in vn_is_backedge(edge_def*, void*) (tree-ssa-sccvn.cc:4103)	c++17	1	1	1	SAME-FAIL	gcc-128209.cpp
+gcc	128184	wrong code with __sync_fetch_and_nand on _BitInt on riscv64	c11	1	1	1	SAME-FAIL	gcc-128184.c
+gcc	128163	wrong code at -O1: store through the pointer argument of an [[unsequenced]] function declared without a prototype is ignored	c11	1	1	1	SAME-FAIL	gcc-128163.c
+gcc	128160	"""initializer element is not constant"" for a cast to or from a fixed-point type of a negative constant, e.g. (_Accum) -0.5r"					NOCODE	
+gcc	128118	GCC miscompiles enum main for C2Y	c11	0	0	1	ACCEPTS-DIFF	gcc-128118.c
+gcc	128098	Delegating value-initialization incorrectly zeroes a virtual base of a base subobject					NOCODE	
+gcc	128043	Guard variable of an inline static data member takes #pragma GCC visibility in effect at end of TU, not the variable's visibility	c++17	0	0	0	SAME	gcc-128043.cpp
+gcc	128040	"[modules] std::string::npos defined as a strong global symbol in every TU importing the <iomanip> header unit at -O1+ in C++/20 (""multiple d"	c++17	1	1	1	SAME-FAIL	gcc-128040.cpp
+gcc	127887	GCC fails to match a friend declaration with its definition when the return type is `C<> auto` with a defaulted concept argument; friendship	c++20	0	0	0	AGREES-CLANG	gcc-127887.cpp
+gcc	127886	[miscompilation] gcc fails template argument deduction for a template template parameter pack and calls the fallback overload	c++17	0	0	0	AGREES-CLANG	gcc-127886.cpp
+gcc	127833	Null `typeid` on a final polymorphic glvalue					NOCODE	
+gcc	127816	[15/16/17 Regression] [OpenMP] metadirective parallel makes GCC reject otherwise ordinary acceptable statements					NOCODE	
+gcc	127750	[17 Regression] Lambda in polymorphic typeid operand mangled with wrong discriminator (undocumented ABI break vs 16)					NOCODE	
+gcc	127659	ICE: 'verify_gimple' failed (mismatching comparison operand types) after match.pd folds popcount(x) & 1 to parity(x) when __builtin_popcount					NOCODE	
+gcc	127658	ICE in build_complex_type (tree.cc:8055) / fold_convert_loc: argument checks of const type-generic builtins are skipped when the builtin is 					NOCODE	
+gcc	127614	static constexpr member with placeholder type and requires-expression initializer defers definition instantiation despite the definition bei	c++17	1	1	1	SAME-FAIL	gcc-127614.cpp
+gcc	127577	[14/15/16/17 Regression] [[no_unique_address]]/base tail padding member lost after aggregate init with -fstore-merging	c++17	1	1	1	SAME-FAIL	gcc-127577.cpp
+gcc	127414	[c++26][contracts] a violation handler throwing out of a postcondition leaks the returned object	c++17	1	1	1	SAME-FAIL	gcc-127414.cpp
+gcc	127383	[C23 _BitInt] wrong code for complement of unsigned _BitInt(63) converted to unsigned long long	c11	1	1	1	SAME-FAIL	gcc-127383.c
+gcc	127320	[15/16/17 Regression] coroutine frame refcount (_Coro_frame_refcount) is updated non-atomically by ramp and actor; races when the handle is 	c++17	1	1	1	SAME-FAIL	gcc-127320.cpp
+gcc	127282	[[assume]]: a nested assumption's side effects are not rolled back during constant evaluation	c++11	0	1	0	ACCEPTS-DIFF	gcc-127282.cpp
+gcc	127218	[14/15/16 Regression] constexpr memchr/strchr/strrchr/strstr count a nonzero offset in the first argument twice	c++17	1	1	1	SAME-FAIL	gcc-127218.cpp
+gcc	127193	Alignment problem when using modules					NODATA	
+gcc	127174	[OpenMP] declare target does not check for invalid 'device_type'	c11	1	1	1	SAME-FAIL	gcc-127174.c
+gcc	127096	[14/15/16/17 Regression] Wrong decltype((S::x)) in const member function of unrelated class A					NOCODE	
+gcc	126948	[14/15/16/17 Regression] Error on goto label after pragma directive in if statement	c11	0	1	0	ACCEPTS-DIFF	gcc-126948.c
+gcc	126746	[17 Regression] trivial_abi attribute class with just declared destructor erroneously destroyed twice	c++20	0	0	0	SAME	gcc-126746.cpp
+gcc	126331	wrong __builtin_object_size with interior FAM	c11	0	0	0	SAME	gcc-126331.c
+gcc	126312	Bad ARM64 codegen: mandatory copy elision not enforced creates dangling reference	c++17	1	1	1	SAME-FAIL	gcc-126312.cpp
+gcc	126264	attribute error is ignored with invalid param	c11	1	1	1	SAME-FAIL	gcc-126264.c
+gcc	125995	constexpr struct initialization leads to unexpected results	c11	1	1	1	SAME-FAIL	gcc-125995.c
+gcc	125973	-- with static bool compound literal is mishandled	c11	1	1	1	SAME-FAIL	gcc-125973.c
+gcc	125841	[C++26] P3868R1, Allow #line before module declarations					NOCODE	
+gcc	125836	[C++29] P3670R4, Pack indexing for template names					NODATA	
+gcc	125835	[C++29] P2414R12, Pointer lifetime-end zap proposed solutions					NODATA	
+gcc	125834	[C++29] P3097R3, Contracts for C++: virtual functions					NOCODE	
+gcc	125832	[C++29] P3847R1, Lexical order for lambdas	c++17	1	1	1	SAME-FAIL	gcc-125832.cpp
+gcc	125828	[C++29] P3347R6, Invalid pointer operations					NOCODE	
+gcc	125827	[C++29] P2434R5, Nondeterministic pointer provenance					NOCODE	
+gcc	125825	[C++29] P3668R4, Defaulting postfix increment and decrement operations					NOCODE	
+gcc	125824	[C++29] P3899R3, Clarify the behavior of floating-point overflow	c++17	1	1	1	SAME-FAIL	gcc-125824.cpp
+gcc	125823	[C++29] P2243R0, Language linkage for templates					NOCODE	
+gcc	125821	Implement C++29 language features					NOCODE	
+gcc	125797	[reflection] Faulty immediate-escalation with std::meta::current_function, templates, and 'requires' clause	c++17	1	1	1	SAME-FAIL	gcc-125797.cpp
+gcc	125771	[14/15/16 Regression] Double destructor call during aggregate initialization with designated initializers when an exception is thrown.	c++17	1	1	1	SAME-FAIL	gcc-125771.cpp
+gcc	125725	[contracts] attribute with a postcondition result binding is rejected	c++17	1	1	1	SAME-FAIL	gcc-125725.cpp
+gcc	125678	[C++23] ICE: error reporting routines re-entered in tsubst_lambda_expr via pp_format on NTTP lambda mismatch					NOCODE	
+gcc	125587	"[contracts] ""contract condition is not constant"" when post being used"	c++17	1	1	1	SAME-FAIL	gcc-125587.cpp
+gcc	125574	[contracts] ICE when calling post twice in function returning struct	c++17	1	1	1	SAME-FAIL	gcc-125574.cpp
+gcc	125537	[contracts] g++-16 crashes on contracts pre and post with placeholder return type	c++17	1	1	1	SAME-FAIL	gcc-125537.cpp
+gcc	125495	ICE in co-routine range for, c++23	c++17	1	1	1	SAME-FAIL	gcc-125495.cpp
+gcc	125459	"[contracts] ""contract condition is not constant"" in constexpr function"	c++17	1	1	1	SAME-FAIL	gcc-125459.cpp
+gcc	125426	lambda with try block treated as constexpr in C++17					NOCODE	
+gcc	125418	[16 regression] #pragma weak isn't applied hidden TLS symbol	c11	1	1	1	SAME-FAIL	gcc-125418.c
+gcc	125415	"[g++][OpenMP] unexpected behavior with iterator loop update ""it = it - 1U"" in omp parallel for"	c++11	0	1	1	ACCEPTS-INVALID	gcc-125415.cpp
+gcc	125403	ICE in maybe_apply_function_contracts with contract postcondition on in-class defaulted constructor	c++17	1	1	1	SAME-FAIL	gcc-125403.cpp
+gcc	125398	[reflection] Use of std::meta::reflect_constant_array across module boundary results in error	c++17	1	1	1	SAME-FAIL	gcc-125398.cpp
+gcc	125367	[OpenMP] Missing diagnostic for list item in both map and private clauses					NOCODE	
+gcc	125359	[16/17 regression] undefined reference to `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std	c++17	1	1	1	SAME-FAIL	gcc-125359.cpp
+gcc	125343	[15/16 Regression] ICE when parsing malformed lambda	c++17	1	1	1	SAME-FAIL	gcc-125343.cpp
+gcc	125313	ICE in coroutine handling with incomplete std::coroutine_handle declaration and co_await expression	c++17	1	1	1	SAME-FAIL	gcc-125313.cpp
+gcc	125306	[14/15/16/17 Regression] ICE when optimizing generic lambda returning nested lambda with dependent parameter pack	c++17	1	1	1	SAME-FAIL	gcc-125306.cpp
+gcc	125289	Segmentation fault when awaitable derives from abstract class	c++17	1	1	1	SAME-FAIL	gcc-125289.cpp
+gcc	125282	Referencing a structured-binding-introduced pack in RHS of said binding ICEs the compiler	c++17	1	1	1	SAME-FAIL	gcc-125282.cpp
+llvm	257618	[InstCombine] Miscompile: select folded to a shift by the bit width or more: x > 31 ? x >> amt : 0 with amt = 32 becomes poison	c++17	0	0	0	SAME	llvm-257618.cpp
+llvm	257607	[fuzzer-found] [MemCpyOpt] Wrong code: memmove(p, p+8, 24) after memset(p, 0, 24) is removed	c++17	1	1	1	SAME-FAIL	llvm-257607.cpp
+llvm	257559	[fuzzer-found][PowerPC] Wrong code with -mcpu=power9: (float)(*p & 255) loses the & 255	c++17	0	0	0	SAME	llvm-257559.cpp
+llvm	257557	[X86] Wrong code at every optimization level with AVX2: extending a `<128 x i1>` bitcast from `i128` to `<128 x i8>` tests bits of the wrong	c++17	1	1	1	SAME-FAIL	llvm-257557.cpp
+llvm	257535	[MLIR] LLVM dialect coro.align and coro.size accept floating-point results that fail LLVM IR export	c++17	1	1	1	SAME-FAIL	llvm-257535.cpp
+llvm	257525	[mlir][Math] math-expand-ops convertFPowIOp silently miscompiles >64-bit exponents (asserts in Debug), and hangs on i64 INT64_MIN / i65 2^63	c++17	1	1	1	SAME-FAIL	llvm-257525.cpp
+llvm	257523	[clang] Wrong code at every optimization level: `#embed` data that continues from a struct member into a flexible array member restarts at t	c++17	1	0	0	REJECTS-VALID	llvm-257523.cpp
+llvm	257517	[clang] Wrong code at -O1 and above: an `unsigned _BitInt(1)` read from memory with set padding bits converts to 254 and `x == 0` gives 255 	c++11	1	1	0	REJECTS-VALID-MAYBE	llvm-257517.cpp
+llvm	257508	[X86][APX][Disassembler] llvm-objdump accepts #UD legacy prefixes (`66`/`67`/`F2`/`F3`) and non-zero `REX2.W` on `jmpabs`	c++17	1	1	1	SAME-FAIL	llvm-257508.cpp
+llvm	257476	[LoopVectorize] Invalid IR and wrong results in LLVM 22: `vec.ind` phi placed after non-phi instructions	c++17	1	1	1	SAME-FAIL	llvm-257476.cpp
+llvm	257439	"[clang] Wrong code at every optimization level: `&a == &b` folded to false when `b` is declared `__attribute__((alias(""a"")))` in the same fi"	c++17	0	0	0	AGREES-GCC	llvm-257439.cpp
+llvm	257438	"[clang] Crash at -O0 and above: assertion ""threadlocal_address only applies to thread local variables"" for a `__thread` tentative definition"	c++17	1	1	1	SAME-FAIL	llvm-257438.cpp
+llvm	257437	[InstSimplify] Wrong code at -O1/2/3/s on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-257437.cpp
+llvm	257436	[clang] Wrong code at every optimization level: a `transparent_union` argument is converted to the first assignment-compatible member (`long	c++17	1	1	1	SAME-FAIL	llvm-257436.cpp
+llvm	257431	[X86] Wrong code at -O2/3/s on x86_64-linux-gnu	c++11	0	0	1	ACCEPTS-DIFF	llvm-257431.cpp
+llvm	257430	[InstCombine] Wrong code at -O1/2/3/s on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-257430.cpp
+llvm	257428	[X86] Wrong code at -O1/2/3/s on x86_64-linux-gnu	c++17	0	0	0	SAME	llvm-257428.cpp
+llvm	257416	[ARM] Negated FMA has wrong signed zero	c++17	0	0	0	SAME	llvm-257416.cpp
+llvm	257411	[AVR] Inline asm with two far stack operands addresses both wrong	c++17	1	1	1	SAME-FAIL	llvm-257411.cpp
+llvm	257404	[fuzzer-found] [RISC-V] Wrong code: llvm.vector.interleave3 of a mask with a minimum VLEN of 256 or more reserves 1 * vlenb of stack for a 1	c++17	1	1	1	SAME-FAIL	llvm-257404.cpp
+llvm	257403	[AMDGPU] Long-branch expansion clobbers unsaved callee-saved SGPR pairs in callable functions (breaks llvm-libc GPU tests)	c++17	1	1	1	SAME-FAIL	llvm-257403.cpp
+llvm	257388	"[clang] Rejects valid C at every optimization level since #219045: `musttail` return whose call has a compound literal argument (""tail call "	c++17	0	0	0	SAME	llvm-257388.cpp
+llvm	257386	[clang][CodeGen] Wrong code (stack exhaustion, segfault) at every optimization level: a computed `goto *p` that leaves the scope of a VLA do	c++17	0	0	0	WRONG-OUTPUT	llvm-257386.cpp
+llvm	257385	[X86] Wrong code (segfault) at -O1 and above since clang 15: atomic bit-test (`lock bts/btr/btc`) and `xor`-flag atomics on a `__seg_gs` poi	c++11	1	1	0	REJECTS-VALID-MAYBE	llvm-257385.cpp
+llvm	257382	[X86][AtomicExpand] Wrong code (segfault) at every optimization level: a 16-byte atomic on a `__seg_gs` pointer becomes `__atomic_load_16` /	c++11	1	1	0	REJECTS-VALID-MAYBE	llvm-257382.cpp
+llvm	257379	[clang][Sema] Wrong code (segfault) at every optimization level: `__builtin_strlen` / `__builtin_strchr` / `__builtin_remquo` / `__builtin_s	c++17	1	1	1	SAME-FAIL	llvm-257379.cpp
+llvm	257376	"[clang][CodeGen] Crash at every optimization level (assertion ""Invalid cast!""; release builds drop the address space and the program segfaul"	c++17	1	1	1	SAME-FAIL	llvm-257376.cpp
+llvm	257372	[clang][CodeGen] Crash at every optimization level: `__builtin_counted_by_ref` on a `counted_by` member reached through a cast (`((struct G 	c++17	1	1	1	SAME-FAIL	llvm-257372.cpp
+llvm	257280	[mlir][scf] scf.for results share a buffer after bufferization when a tensor is yielded twice (miscompile)	c++17	1	1	1	SAME-FAIL	llvm-257280.cpp
+llvm	257278	[AggressiveInstCombine] Silent miscompilation in tryToRecognizePopCount1 on unmasked intermediate lshr	c++17	0	0	0	SAME	llvm-257278.cpp
+llvm	257277	[X86][SelectionDAG] LegalizeTypes memory corruption / SIGSEGV and silent wrong-code on select <N x i1> for non-byte-aligned N > 16	c++17	1	1	1	SAME-FAIL	llvm-257277.cpp
+llvm	257271	[X86][Win64] musttail tailcc call drops the store of a stack argument	c++17	1	1	1	SAME-FAIL	llvm-257271.cpp
+llvm	257270	[SROA] Wrong code at -O2/3/s on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-257270.cpp
+llvm	257269	[DSE] Wrong code at -O2/3/s on x86_64-linux-gnu: the initializes attribute of one argument removes a store that a second argument reads	c++17	0	0	0	AGREES-GCC	llvm-257269.cpp
+llvm	257267	[VectorCombine] Silent miscompilation in foldShuffleToIdentity due to (Value*, Use*) leaf key collision	c++17	0	0	0	AGREES-GCC	llvm-257267.cpp
+llvm	257251	[clang] Narrowing check of an unscoped enumeration without fixed underlying type uses the underlying type's range instead of the enumeration	c++11	0	0	1	ACCEPTS-DIFF	llvm-257251.cpp
+llvm	257218	[SPARC] Branch folder moves the %o7 restore away from a tail call	c++17	0	0	0	SAME	llvm-257218.cpp
+llvm	257207	[clang][CodeGen] wrong code at -O1 and above `#embed` in a non-constant array initializer drops the conversion to the element type	c++11	0	0	1	ACCEPTS-DIFF	llvm-257207.cpp
+llvm	257200	[clang] `#embed` into a `_Bool` or `_BitInt` array uses the raw byte with the storage width: wrong code (`_Bool` element = 42) and assertion	c++17	1	1	1	SAME-FAIL	llvm-257200.cpp
+llvm	257172	DSE removes a needed memset of calloc'ed memory in a loop (miscompile at -O2)	c++17	1	1	1	SAME-FAIL	llvm-257172.cpp
+llvm	257164	[fuzzer-found][mlir][linalg] linalg-fold-unit-extent-dims drops the encoding of an init operand that it moves to the inputs (invalid IR; ire	c++17	1	1	1	SAME-FAIL	llvm-257164.cpp
+llvm	257137	[fuzzer-found][mlir][vector] foldExtractFromShapeCast ignores scalable dimensions (silent miscompile for vscale > 1 and invalid IR)	c++17	1	1	1	SAME-FAIL	llvm-257137.cpp
+llvm	257134	[fuzzer-found][mlir][vector] isBroadcastLike and foldExtractFromBroadcast ignore scalable dimensions (silent miscompile for vscale > 1 and i	c++17	1	1	1	SAME-FAIL	llvm-257134.cpp
+llvm	257132	[fuzzer-found][mlir][tosa] ClampIsNoOp stores unsigned bounds in signed int64_t, silently deleting ui64 clamps and asserting on >64-bit inte	c++17	1	1	1	SAME-FAIL	llvm-257132.cpp
+llvm	257078	[AggressiveInstCombine] `getStrideAndModOffsetOfGEP` ignores 64-bit address wrap on outer constant-offset GEPs, loading the wrong byte	c++17	1	1	1	SAME-FAIL	llvm-257078.cpp
+llvm	257076	[ConstraintElimination] Induction bound from an unreached loop latch is assumed non-poison in the header	c++17	1	1	1	SAME-FAIL	llvm-257076.cpp
+llvm	257075	[LoopFlatten] Flattening a 2D GEP misses extra uses of the outer row pointer, leaving 'A[i * M]' reading out of bounds	c++17	1	1	1	SAME-FAIL	llvm-257075.cpp
+llvm	257073	"[fuzzer-found] [AArch64] Assertion ""Size mismatch!"" in MachineMemOperand::refineAlignment: the <3 x i8> load combine gives its i16 load a 3-"	c++17	1	1	1	SAME-FAIL	llvm-257073.cpp
+llvm	257055	[IndVars] Congruent IV replacement only strips poison flags on the outer 'add', leaving 'nsw' on inner steps and causing 'br i1 poison'	c++17	1	1	1	SAME-FAIL	llvm-257055.cpp
+llvm	257050	[mlir] --int-range-optimizations ignores the result of scf.parallel (miscompile)	c++17	1	1	1	SAME-FAIL	llvm-257050.cpp
+llvm	257047	[AArch64]: miscompile, load from a constant global moved above a call that may not return	c++17	1	1	1	SAME-FAIL	llvm-257047.cpp
+llvm	257039	[AArch64][SVE] Miscompile (i8/i16) and ICE (i32/i64) lowering extractelement of bitcast to <vscale x 128 x i1>	c++17	1	1	1	SAME-FAIL	llvm-257039.cpp
+llvm	257025	[X86] EFLAGS copy lowering reads the wrong flags in a block where two different EFLAGS copies meet	c++17	1	1	1	SAME-FAIL	llvm-257025.cpp
+llvm	257021	[AMDGPU] callbr SGPR inputs don't get v_readfirstlane, so a divergent tied input is an illegal VGPR to SGPR copy	c++17	1	1	1	SAME-FAIL	llvm-257021.cpp
+llvm	257019	[SelectionDAG] An expanded integer dbg.declare address is split into fragments of the variable	c++17	1	1	1	SAME-FAIL	llvm-257019.cpp
+llvm	256992	[fuzzer-found][mlir][arith] `--arith-emulate-wide-int` lowers `uitofp`/`sitofp` of `i128` with a high-limb multiplier of `1.0` instead of `2	c++17	1	1	1	SAME-FAIL	llvm-256992.cpp
+llvm	256991	[fuzzer-found][mlir][tosa] `tosa.cast` folder converts boolean `true` to `-1.0` when casting `i1` to float	c++17	1	1	1	SAME-FAIL	llvm-256991.cpp
+llvm	256974	[fuzzer-found][mlir][vector] vector.insert verifier accepts a source of the wrong shape, and --canonicalize then writes out of bounds	c++17	1	1	1	SAME-FAIL	llvm-256974.cpp
+llvm	256970	[fuzzer-found] [clang][OpenCL] Segfault emitting a kernel whose function type is sugared: kernel void (k)(void) {}	c++17	1	1	1	SAME-FAIL	llvm-256970.cpp
+llvm	256961	[fuzzer-found][mlir][NVVM] convert-math-to-nvvm rounds math.fma twice on f16 and bf16 (miscompile)	c++17	1	1	1	SAME-FAIL	llvm-256961.cpp
+llvm	256955	[X86] Clang does not follow the Windows x64 ABI: -fzero-call-used-regs inserts instructions in the function epilogue	c++17	1	1	1	SAME-FAIL	llvm-256955.cpp
+llvm	256919	[SLPVectorizer] Wrong code at -O2/3/s on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-256919.cpp
+llvm	256881	"[fuzzer-found] [AArch64] Assertion ""Cannot BITCAST between types of different sizes!"" for a store of trunc <3 x i64> to <3 x i8> with fixed-"	c++17	1	1	1	SAME-FAIL	llvm-256881.cpp
+llvm	256873	[fuzzer-found] [clang] Wrong code: __builtin_masked_scatter scales the indices by the size of the index type, not of the element	c++17	1	1	1	SAME-FAIL	llvm-256873.cpp
+llvm	256851	[LoopVectorize] Incorrect loop vectorization					NOCODE	
+llvm	256820	[SPIR-V] Miscompilation of bitreverse, store and add on integers with a non-power-of-two width	c++17	1	1	1	SAME-FAIL	llvm-256820.cpp
+llvm	256819	[fuzzer-found][mlir][tosa] tosa-to-linalg-named takes a dynamic number of output channels from the input of the convolution (invalid IR for 	c++17	1	1	1	SAME-FAIL	llvm-256819.cpp
+llvm	256800	[fuzzer-found] [X86] Tail call through a function pointer passed on the stack jumps to the wrong address (tailcc, swifttailcc)	c++17	1	1	1	SAME-FAIL	llvm-256800.cpp
+llvm	256797	[fuzzer-found] [Coroutines][InstCombine] `pthread_self()` is sunk past a suspend point, so a coroutine sees the wrong thread	c++20	0	0	0	AGREES-GCC	llvm-256797.cpp
+llvm	256739	[LAA] Wrong code at -O2/3 on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-256739.cpp
+llvm	256731	[MemoryBuiltins]  wrong code at -O1 : `__builtin_object_size(p, 2)` returns `(size_t)-4`: `combineOffsetRange` (min mode) mixes the PHI inpu	c++17	0	0	0	AGREES-GCC	llvm-256731.cpp
+llvm	256730	[CIR] Globals are dynamically initialized in order of use instead of declaration order (silent miscompile)	c++17	0	0	0	SAME	llvm-256730.cpp
+llvm	256729	[X86] _mm_fmul_sch returns numbers from the wrong input	c++17	1	1	1	SAME-FAIL	llvm-256729.cpp
+llvm	256728	[X86] _mm_mask_sqrt_sd takes the square root of the wrong input	c++17	1	1	1	SAME-FAIL	llvm-256728.cpp
+llvm	256727	[AArch64] 0 - 0 gives -0 instead of 0 in a loop	c++17	1	1	1	SAME-FAIL	llvm-256727.cpp
+llvm	256725	[X86] Conversion from 16 to 64 bits gets lost (AVX2)	c++11	0	1	1	ACCEPTS-INVALID	llvm-256725.cpp
+llvm	256724	[X86] Wrong bit count after a byte swap	c++11	0	1	1	ACCEPTS-INVALID	llvm-256724.cpp
+llvm	256716	[NewGVN] Grouping 'trunc' with 'trunc nuw' keeps 'nuw' on the leader during numbering, folding 'zext(trunc %x)' to '%x'	c++17	1	1	1	SAME-FAIL	llvm-256716.cpp
+llvm	256715	[InstCombine] (a 22-year-old bug) visitLoadInst turns a load of a select into two loads although the memory of one pointer can be freed betw	c++17	1	1	1	SAME-FAIL	llvm-256715.cpp
+llvm	256709	[LoopIdiomRecognize] CRC table-lookup lowering computes 'iv << 3' before zero-extending 'iv', turning 3-bit byte-CRC counters into 'poison'	c++17	1	1	1	SAME-FAIL	llvm-256709.cpp
+llvm	256708	[Loads / LICM] Dereferenceability check ignores 'nuw' wrap on negative GEP indices when net offset >= 0, speculating 'load ptr poison'	c++17	1	1	1	SAME-FAIL	llvm-256708.cpp
+llvm	256707	[VectorCombine] Folding scalar binop of extracts mutates a shared vector operand in place, adding 'disjoint' and poisoning other lanes	c++17	1	1	1	SAME-FAIL	llvm-256707.cpp
+llvm	256675	Floating-point division executes even when the division is GUARDED; this is a C violation!	c++11	0	0	1	ACCEPTS-DIFF	llvm-256675.cpp
+llvm	256674	[LoopRotate] rotateLoop gives the loop header new noalias scopes but not the exit blocks, causing GVN to forward a stale value to a load aft	c++17	1	1	1	SAME-FAIL	llvm-256674.cpp
+llvm	256624	[WebAssembly] Signed i8 dot product is miscompiled to relaxed_dot, even without relaxed-simd	c++17	1	1	1	SAME-FAIL	llvm-256624.cpp
+llvm	256621	[X86] Silent miscompilation in X86DomainReassignment: INSERT_SUBREG with live upper bits is replaced with COPY	c++11	0	1	1	ACCEPTS-INVALID	llvm-256621.cpp
+llvm	256592	[fuzzer-found] [X86] Incorrect code generation for vector multiplication with SSE2	c++17	1	1	1	SAME-FAIL	llvm-256592.cpp
+llvm	256586	[SPIR-V] SPIRVStructurizer emits invalid non-nested OpSelectionMerge constructs on chained conditional early exits (fails spirv-val)	c++17	1	1	1	SAME-FAIL	llvm-256586.cpp
+llvm	256573	[fuzzer-found] [X86][MC] llvm-mc accepts 64-bit integer conversions in i386 mode and encodes 32-bit loads	c++17	1	1	1	SAME-FAIL	llvm-256573.cpp
+llvm	256568	[fuzzer-found][mlir][vector] Canonicalization of vector.reduction takes a scalable vector<[1]xf32> for a vector of one element (wrong result	c++17	1	1	1	SAME-FAIL	llvm-256568.cpp
+llvm	256565	[fuzzer-found][mlir][vector] Canonicalization of a masked one-element vector.reduction without an accumulator drops the mask (wrong result)	c++17	1	1	1	SAME-FAIL	llvm-256565.cpp
+llvm	256560	[fuzzer-found][mlir][spirv] spirv-unify-aliased-resource uses the wrong component index when it reads a scalar from a vector with narrower c	c++17	1	1	1	SAME-FAIL	llvm-256560.cpp
+llvm	256558	[fuzzer-found][mlir][vector] FromElementsToShapeCast ignores dynamic extract indices (--canonicalize replaces a lookup with row 0, silently 	c++17	1	1	1	SAME-FAIL	llvm-256558.cpp
+llvm	256486	[MemCpyOpt] Wrong code: memcpy after setjmp is removed, although longjmp makes it run again	c++17	0	0	0	AGREES-GCC	llvm-256486.cpp
+llvm	256484	[fuzzer-found] [RISC-V] Wrong code: an out-of-range fptoui to i8/i16 that the IR discards changes a defined result (AssertZext on the promot	c++17	0	0	0	SAME	llvm-256484.cpp
+llvm	256478	[RISCV] Inline asm clobbers of vxrm, vxsat, frm, and fflags are dropped	c++17	1	1	1	SAME-FAIL	llvm-256478.cpp
+llvm	256474	[fuzzer-found][mlir][affine] affine-super-vectorize silently miscompiles inner loop bounds depending on a vectorized outer IV	c++17	1	1	1	SAME-FAIL	llvm-256474.cpp
+llvm	256457	[SLPVectorizer] Wrong code at -O2/3/s on x86_64-linux-gnu	c++17	0	0	0	AGREES-GCC	llvm-256457.cpp
+llvm	256448	[fuzzer-found][Float2Int] wrong result for a double product of 2^65, miscompile with -O1+	c++17	0	0	0	SAME	llvm-256448.cpp
+llvm	256382	[AMDGPU] V_DOT2C_F32_{F16,BF16} (_dpp and _e64) hardware wires [ABS, NEG] bits to [NEG_HI, NEG_LO], not scalar FPVRegInputMods					NOCODE	
