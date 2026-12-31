@@ -1,0 +1,5 @@
+[2027-01-01T00:00:01] ERROR disk full
+[..] INFO ok
+[..] ERROR disk full
+[..] WARN slow
+[..] ERROR timeout

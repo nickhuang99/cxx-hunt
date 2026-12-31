@@ -1,0 +1,52 @@
+# FTLC Agent-Surface 实测（2027-01-01 05:0x CST）
+
+二进制：`ftlc 0.5.10 (x64-linux)`（官方 `ftlc-x64-linux`，sha256 `855dd1b0cedc05b9b3780219dd28a95a7ead1ddfec97196647e11a4c7832ebc0`，与 checksums.txt 一致）。
+所有命令在 `findings/2027-01-01/agent-surface/work/` 下实测（本机 HP），文件都在 `work/`。
+
+## 1. `docs/agents.md` 承诺逐条实测
+
+| 文档承诺 | 实测 | 结果 |
+|---|---|---|
+| `ftlc -o app x.cpp` → static executable, 默认 -O3 | `ftlc -O3 -o hello hello.cpp`；`file hello` → `ELF 64-bit LSB executable, x86-64, statically linked`；`ldd hello` → `not a dynamic executable`；8832 B | **符合** |
+| `ftlc run -O0 prog.cpp args...` 传参并运行 | `ftlc run -O0 prog.cpp first second` → `argc=3 argv1=first`；`rc=0` | **符合** |
+| `run` 未变跳过（缓存） | 首次 0.01 s、第二次 0.00 s；编辑后再 0.01 s；缓存目录 `/home/nick/.cache/ftlc/run/<hash>` 存在 | **符合** |
+| shebang `#!/usr/bin/env -S ftlc run` | `tool.ftlc` 加 shebang + chmod +x，PATH 前置后 `./tool.ftlc a b` → `tool args=3`；第二次 0.006 s | **符合** |
+| `run` 返回程序自身 exit code | `return 7` → rc=7；`return 300` → rc=44（=300&255） | **符合** |
+| `--diagnostics-format=json` 每行一个 JSON：kind/severity/file/line/col/message/notes/fixits | `err.cpp`/`e2.cpp` 实测三条：`kind=generic`+`fixits=[{edit,file,line,col,len,text,applies}]`；`kind=no-such-member`+`label="did you mean 'val'?"`+`applies:false` fixit；`kind=failed-conversion`；warning 带 `flag:"-Warray-bounds"`；`notes` 数组带子对象 {kind,file,line,col,message} | **字段齐全**（与文档一致；`file`/`line` 对无文件诊断可为 null/0 未在本次测到） |
+| `--fix` 实际成功率 | 见 §2 | **部分**：语法类 fixit 1/1 成功，拼写类 fixit `applies:false` 不应用 |
+| `--fix-dry-run` | `fx2` → `ftlc --fix-dry-run: no fixes to apply`（此时 fx2 已修好）；`-Wparentheses` fixit 的 `applies:false` | **符合（无 fix 时明说）** |
+| `--fix` 末行 fix_summary | `{"kind":"fix_summary","text":"fixed: fx2.cpp:4: insert ';'\nfixed: fx2.cpp:5: insert ';'\nftlc --fix: 2 fixes applied in 1 file\n"}` | **符合** |
+| exit code 0/1/2/4 | 成功 0；程序错误 1；`--bogus` → 2；ICE 4（另测：`using namespace boost::parser; auto p=string("a")` → 4） | **符合** |
+| C 默认 gnu23、C++ 恒 C++23 | `--version` 的 `-h` 页写明（未逐字节测 gnu23 宏集） | 文档 |
+| `ftlc install` / FTL TS | `ftlc install` 列出 `ts`；`ftlc install ts` 成功（`ftl-ts of release 0.5.10 installed`，sha256 与 checksums.txt 的 `ftl-ts-x64-linux` 一致 `e8d9807b…`，22.7MB 静态 ELF）；**但本机执行 `ftl-ts --version` 失败**：`ftl-ts: cannot start a thread: there is a limit on threads or memory`（exit 70）。`strace` 见它先 `mmap` 12817793024 B（11.94 GiB, MAP_NORESERVE）再 `mmap` 536903680 B（512 MiB MAP_STACK）失败 ENOMEM；本机 `ulimit -Hv`=12582912 KiB（12 GiB 硬上限，不能提）。`--threads 1`、`taskset -c 0,1` 均同 | **安装成功、本机不能运行（环境限制，RPATH/arena 预留 vs RLIMIT_AS）**；与 ftlc 本体无关 |
+| plugins 真能跑通 | 从 0.5.10 源码 `sh plugins/build.sh`（FTLC=0.5.10 二进制，本机）成功产出 `ftlc-plugins` 30.9MB 静态 ELF，`--plugins` 列出 8 个插件（csv/json/layout/re/toml/si/soa/sql）；8 个 example 全跑通：data→`shop on port 8080…`、sql→`1 Ada…`、regex→`GET /index.html took 12 ms…`、si→`1.5 kg needs 73.6 W…`、soa→`boid 2 at (2.5, 1.0)…`、layout→`Trade 40 bytes, PackedTrade 24, Node 64, Ring 128` | **8/8 实跑通过** |
+
+## 2. `--fix` 成功率小样本（4 个文件）
+| 文件 | 错误类 | fixit | --fix 后 | 再编译 |
+|---|---|---|---|---|
+| fx1.cpp（漏 `;` ×2 + `s.vale` 拼写） | 语法 + 拼写 | 语法：insert `;` `applies:true`；拼写：replace-span `val` `applies:false` | 应用 1 处（`int x = 1;`），拼写未改 | 仍 1 error（`no member named 'vale'`） |
+| fx2.cpp（`printf(...)` 少 2 个 `;`） | 语法 | insert `;` ×2 `applies:true` | 应用 2 处 | 0 error |
+| fx4.cpp（`if (x = 2)` `-Wparentheses`） | 警告 | replace `=`→`==` `applies:false` | 不应用（fix_summary: no fixes to apply） | — |
+| fx5.cpp（`-Wunused-variable`） | 警告 | 无 fixit | — | — |
+结论：**语法类修好率 2/2（3 处）；拼写/警告类 fixit 默认 `applies:false`，`--fix` 不应用**（文档也写明 `applies` = "whether --fix makes it"，行为与文档一致）。Agent 不能指望 `--fix` 修拼写。
+
+## 3. Agent 小工具（single binary）
+源码 `work/logtool.cpp`（日志汇总工具：`--top N` / `--level L` / `-h`，读文件、按级别计数、ERROR 去重排序取 top）。编译一条命令：
+```
+ftlc -O3 -o logtool logtool.cpp    # 0.09 s（冷缓存 FC_NOCACHE=1），二进制 52864 B，static，ldd "not a dynamic executable"
+```
+运行实测：
+```
+$ ./logtool --top 2 sample.log
+files=1 lines=5
+ERROR=3
+INFO=1
+WARN=1
+    2  ERROR disk full
+    1  ERROR timeout
+$ ./logtool --help   → usage 行，rc=0
+$ ./logtool --bogus  → unknown option --bogus，rc=2
+$ ./logtool /nope.log → cannot open /nope.log，rc=1
+```
+对比 g++ 16.2.0：`g++ -O3` 1.88 s（冷）、`g++ -O3 -O0` 1.12 s；ftlc `-O3` 0.09 s、`-O0` 0.04 s（**~20x / ~25x**）；产物 gcc 42128 B 动态链接（依赖 libstdc++.so.6），ftlc 52864 B 静态无依赖。运行输出与退出码三例与 gcc 版逐字节一致。
+体感（L2 心得）：① 最顺的是「一条命令出静态单文件」与 `ftlc run` 的秒级增量——不用 Makefile/链接器路径/`-lstdc++`，Agent 不会卡在编译链路；② 唯一卡点是 `ftl-ts` 在本机因 12 GiB RLIMIT_AS 预留直接起不来（与 ftlc 本体无关，但要给 Agent 用 TS 需要更大地址空间或调小 arena）；③ `--diagnostics-format=json` 的 fixit 带 `applies` 字样很贴心，但拼写类不给自动修，Agent 仍要自己改一行。与 gcc 比：短生命周期的小工具/探针/校验脚本，ftlc 省事（20x 冷编译 + 零依赖产物 + JSON 诊断）；只有需要系统头/预编译库/系统 ABI 的既有项目才回到 gcc。
