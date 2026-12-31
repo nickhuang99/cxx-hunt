@@ -1,0 +1,10 @@
+# 05-algorithm-move-backward — algorithm/move backward (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=d3ded9168f4404f9fa462b6f26cbf5d4 out=' a b c\n'
+clang_run_rc=0 md5=d3ded9168f4404f9fa462b6f26cbf5d4 out=' a b c\n'
+ftlc_run_rc=0 md5=d3ded9168f4404f9fa462b6f26cbf5d4 out=' a b c\n'
+run_same=true
+# verdict: 支持
+# note: std::move_backward overlapping shift | algorithm-move-backward; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d3ded9168f44
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

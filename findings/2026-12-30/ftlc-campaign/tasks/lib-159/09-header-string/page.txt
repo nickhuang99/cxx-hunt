@@ -1,0 +1,2 @@
+header/string	C++11
+<string> basic_string and stoi

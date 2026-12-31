@@ -1,0 +1,2 @@
+atomic/atomic init	C++11
+std::atomic<int> init and load/store

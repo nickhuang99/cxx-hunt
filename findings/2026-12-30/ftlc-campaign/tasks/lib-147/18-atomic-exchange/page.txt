@@ -1,0 +1,2 @@
+atomic/atomic exchange	C++11
+free atomic_exchange returns old value

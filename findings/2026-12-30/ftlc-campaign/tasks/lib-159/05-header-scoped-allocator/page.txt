@@ -1,0 +1,2 @@
+header/scoped allocator	C++11
+<scoped_allocator> provides scoped_allocator_adaptor

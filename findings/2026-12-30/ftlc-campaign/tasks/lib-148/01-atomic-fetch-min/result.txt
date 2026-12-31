@@ -1,0 +1,10 @@
+# 01-atomic-fetch-min — atomic/atomic fetch min (C++26 P0493R5)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="tasks/lib-148/01-atomic-fetch-min/case.cpp:5:16: error: 'atomic_fetch_min' is not a member of 'std'; did you mean 'atomic_fetch_xor'?"
+clang_cc=1 err="tasks/lib-148/01-atomic-fetch-min/case.cpp:5:11: error: no member named 'atomic_fetch_min' in namespace 'std'; did you mean '__atomic_fetch_min'?"
+ftlc_cc=1 err="tasks/lib-148/01-atomic-fetch-min/case.cpp:5:11: error: use of undeclared identifier 'atomic_fetch_min'"
+run_same=n/a
+# verdict: 拒绝
+# note: free atomic_fetch_min (C++26) probed under C++11 | atomic-fetch-min; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-148/01-atomic-fetch-min/case.cpp:5:11: error: use of undeclared identifier 'atomic_fetch_min'
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

@@ -1,0 +1,2 @@
+atomic/atomic store	C++11
+atomic::store with memory_order_relaxed

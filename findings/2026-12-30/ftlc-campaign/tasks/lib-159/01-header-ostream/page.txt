@@ -1,0 +1,2 @@
+header/ostream	C++11
+<ostream> provides ostream, basic_ostream instantiation

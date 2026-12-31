@@ -1,0 +1,2 @@
+atomic/atomic flag	C++11
+std::atomic_flag default state and clear

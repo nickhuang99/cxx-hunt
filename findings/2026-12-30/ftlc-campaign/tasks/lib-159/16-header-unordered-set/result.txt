@@ -1,0 +1,10 @@
+# 16-header-unordered-set — header/unordered set (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=3e49d46d6c574dc91c9736436eb06d0a out='4 1\n'
+clang_run_rc=0 md5=3e49d46d6c574dc91c9736436eb06d0a out='4 1\n'
+ftlc_run_rc=0 md5=3e49d46d6c574dc91c9736436eb06d0a out='4 1\n'
+run_same=true
+# verdict: 支持
+# note: <unordered_set> insert/count | header-unordered-set; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3e49d46d6c57
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

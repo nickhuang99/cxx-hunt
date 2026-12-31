@@ -1,0 +1,2 @@
+io/basic filebuf/imbue	C++11
+basic_filebuf::imbue returns previous locale

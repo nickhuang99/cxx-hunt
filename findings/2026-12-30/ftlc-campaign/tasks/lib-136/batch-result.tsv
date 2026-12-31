@@ -1,0 +1,20 @@
+01-string-view-starts-with	string/basic string view/starts with	C++20	0	0	0	true	支持	string_view::starts_with string/char/string_view | string-view-starts-with; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7
+02-string-compare	string/basic string/compare	C++20	0	0	0	true	支持	basic_string::compare pos/count/string | string-compare; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7
+03-string-erase2	string/basic string/erase2	C++20 P1208R6	0	0	0	true	支持	std::erase / std::erase_if on basic_string | string-erase2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6530074a2d9f
+04-string-operator-cmp	string/basic string/operator cmp	C++20	0	0	0	true	支持	basic_string relational operators | string-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9d44b4caf53e
+05-string-starts-with-1	string/basic string/starts with	C++20	0	0	0	true	支持	basic_string::starts_with string | string-starts-with-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+06-string-starts-with-2	string/basic string/starts with	C++20	0	0	0	true	支持	basic_string::starts_with char | string-starts-with-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+07-string-swap2	string/basic string/swap2	C++20	0	0	0	true	支持	free std::swap(basic_string&, basic_string&) | string-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cd1fe6a45ec7
+08-multibyte-c8rtomb	string/multibyte/c8rtomb	C++20 P0482R6	1	1	0	n/a	DIFF	c8rtomb converts char8_t to char (C locale) | multibyte-c8rtomb; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a
+09-multibyte-mbrtoc32	string/multibyte/mbrtoc32	C++11	0	0	0	true	支持	mbrtoc32 decodes ASCII 'a' to char32_t | multibyte-mbrtoc32; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e8467acaa55b
+10-multibyte-mbrtoc8	string/multibyte/mbrtoc8	C++20 P0482R6	1	1	0	n/a	DIFF	mbrtoc8 decodes ASCII to char8_t | multibyte-mbrtoc8; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a
+11-multibyte-wcsrtombs	string/multibyte/wcsrtombs	C++11	0	0	0	true	支持	wcsrtombs converts wide string to narrow (C locale) | multibyte-wcsrtombs; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 93aeef0296b9
+12-types-header	types	C++20	0	0	0	true	支持	types library basics: is_same_v / remove_cv_t | types-header; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5d5a2bac2daf
+13-types-common-reference-1	types/common reference	C++20	0	0	0	true	支持	common_reference_t of two lvalue refs | types-common-reference-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b2533f3e787b
+14-types-common-reference-2	types/common reference	C++20	0	0	0	true	支持	common_reference_t int and long -> long | types-common-reference-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1aa85cf61fa5
+15-types-common-type	types/common type	C++20	0	0	0	true	支持	common_type_t of int and double | types-common-type; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 47dade8c9b65
+16-types-decay	types/decay	C++20	0	0	0	true	支持	decay removes reference/cv and array-to-pointer | types-decay; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c67c2f5f69aa
+17-types-endian	types/endian	C++20 P0463R1	0	0	0	true	支持	std::endian: native equals one of little/big, other differs (values impl-defined) | types-endian; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ff7809f97e24
+18-types-is-bounded-array	types/is bounded array	C++20 P1357R1	0	0	0	true	支持	is_bounded_array_v vs is_unbounded_array_v | types-is-bounded-array; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 57b64312c71a
+19-types-is-constant-evaluated	types/is constant evaluated	C++20 P0595R2	0	0	0	true	支持	is_constant_evaluated inside constexpr fn | types-is-constant-evaluated; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 700934ef08a0
+20-types-is-convertible	types/is convertible	C++20	0	0	0	true	支持	is_convertible_v int->double, int*->const int* | types-is-convertible; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7

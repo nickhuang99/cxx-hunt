@@ -1,0 +1,2 @@
+atomic/atomic flag clear	C++11
+atomic_flag::clear then test_and_set false

@@ -1,0 +1,2 @@
+identifier with special meaning/final	C++11
+final on virtual function and class

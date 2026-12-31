@@ -1,0 +1,2 @@
+string/multibyte/wcsrtombs	C++11
+wcsrtombs converts wide string to narrow (C locale)

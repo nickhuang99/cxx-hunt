@@ -1,0 +1,2 @@
+string/multibyte/mbrtoc32	C++11
+mbrtoc32 decodes ASCII 'a' to char32_t

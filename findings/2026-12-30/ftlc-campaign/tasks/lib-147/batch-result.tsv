@@ -1,0 +1,20 @@
+01-algorithm-min-element	algorithm/min element	C++11	0	0	0	true	支持	min_element returns iterator to smallest | algorithm-min-element; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2385875eec79
+02-algorithm-minmax	algorithm/minmax	C++11	0	0	0	true	支持	minmax returns pair(min,max) | algorithm-minmax; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8d904a0f412e
+03-algorithm-minmax-element	algorithm/minmax element	C++11	0	0	0	true	支持	minmax_element over vector | algorithm-minmax-element; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9ab908352f80
+04-algorithm-move	algorithm/move	C++11	0	0	0	true	支持	std::move forward iterators | algorithm-move; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 87c5edb29eb0
+05-algorithm-move-backward	algorithm/move backward	C++11	0	0	0	true	支持	std::move_backward overlapping shift | algorithm-move-backward; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d3ded9168f44
+06-algorithm-partial-sort-copy	algorithm/partial sort copy	C++11	0	0	0	true	支持	partial_sort_copy into smaller dest | algorithm-partial-sort-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 27a1db497bcb
+07-algorithm-partition	algorithm/partition	C++11	0	0	0	true	支持	std::partition returns split point | algorithm-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c35660c1389b
+08-algorithm-partition-copy	algorithm/partition copy	C++11	0	0	0	true	支持	partition_copy into two outputs | algorithm-partition-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f66283ca8f00
+09-algorithm-partition-point	algorithm/partition point	C++11	0	0	0	true	支持	partition_point finds boundary | algorithm-partition-point; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0ceaf1ea21d9
+10-algorithm-prev-permutation	algorithm/prev permutation	C++11	0	0	0	true	支持	prev_permutation wraps to descending | algorithm-prev-permutation; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5167ed211afd
+11-algorithm-random-shuffle	algorithm/random shuffle	C++11	0	0	0	true	支持	random_shuffle still available under -std=c++11 | algorithm-random-shuffle; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3fc30694cd13
+12-algorithm-rotate-copy	algorithm/rotate copy	C++11	0	0	0	true	支持	rotate_copy rotates into output | algorithm-rotate-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 27fc1e9667e8
+13-algorithm-sort-heap	algorithm/sort heap	C++11	0	0	0	true	支持	make_heap + sort_heap sorts ascending | algorithm-sort-heap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 27a1db497bcb
+14-algorithm-stable-partition	algorithm/stable partition	C++11	0	0	0	true	支持	stable_partition preserves relative order | algorithm-stable-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 31a306a6f7bb
+15-atomic-atomic-flag-init	atomic/ATOMIC FLAG INIT	C++11	0	0	0	true	支持	ATOMIC_FLAG_INIT macro initializes atomic_flag | atomic-atomic-flag-init; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+16-atomic-atomic-var-init	atomic/ATOMIC VAR INIT	C++11	0	0	0	true	支持	ATOMIC_VAR_INIT macro initializes atomic | atomic-atomic-var-init; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1dcca2335527
+17-atomic-compare-exchange	atomic/atomic compare exchange	C++11	0	0	0	true	支持	free atomic_compare_exchange_strong | atomic-compare-exchange; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bd40143b6631
+18-atomic-exchange	atomic/atomic exchange	C++11	0	0	0	true	支持	free atomic_exchange returns old value | atomic-exchange; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cab87f295cdd
+19-atomic-fetch-add	atomic/atomic fetch add	C++11	0	0	0	true	支持	free atomic_fetch_add returns previous | atomic-fetch-add; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 37022cafe62b
+20-atomic-fetch-and	atomic/atomic fetch and	C++11	0	0	0	true	支持	free atomic_fetch_and | atomic-fetch-and; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 49cc2e1a8882

@@ -1,0 +1,2 @@
+atomic/atomic fetch and	C++11
+free atomic_fetch_and

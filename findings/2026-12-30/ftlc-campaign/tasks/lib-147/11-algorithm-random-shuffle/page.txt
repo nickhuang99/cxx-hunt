@@ -1,0 +1,2 @@
+algorithm/random shuffle	C++11
+random_shuffle still available under -std=c++11

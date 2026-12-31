@@ -1,0 +1,2 @@
+atomic/memory order	C++11
+memory_order enum constants distinct values

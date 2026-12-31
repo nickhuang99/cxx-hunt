@@ -1,0 +1,2 @@
+atomic/ATOMIC FLAG INIT	C++11
+ATOMIC_FLAG_INIT macro initializes atomic_flag

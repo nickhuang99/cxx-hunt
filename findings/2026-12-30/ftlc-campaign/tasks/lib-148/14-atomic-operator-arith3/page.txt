@@ -1,0 +1,2 @@
+atomic/atomic/operator arith3	C++11
+atomic operator++/-- and +=/-=

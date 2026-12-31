@@ -1,0 +1,2 @@
+types/endian	C++20 P0463R1
+std::endian: native equals one of little/big, other differs (values impl-defined)

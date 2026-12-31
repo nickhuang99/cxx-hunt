@@ -1,0 +1,2 @@
+header/stack	C++11
+<stack> push/pop/top

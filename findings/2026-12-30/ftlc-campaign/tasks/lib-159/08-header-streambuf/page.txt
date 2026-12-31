@@ -1,0 +1,2 @@
+header/streambuf	C++11
+<streambuf> basic_streambuf subclass put area

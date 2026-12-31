@@ -1,0 +1,2 @@
+atomic/atomic load	C++11
+atomic::load with memory_order_seq_cst

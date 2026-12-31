@@ -1,0 +1,2 @@
+atomic/ATOMIC VAR INIT	C++11
+ATOMIC_VAR_INIT macro initializes atomic

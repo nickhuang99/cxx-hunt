@@ -1,0 +1,9 @@
+#include <atomic>
+#include <cstdio>
+int main(){
+  std::atomic_flag f = ATOMIC_FLAG_INIT;
+  bool a = f.test_and_set();
+  bool b = f.test_and_set();
+  f.clear();
+  std::printf("%d %d\n", (int)a, (int)b);
+}

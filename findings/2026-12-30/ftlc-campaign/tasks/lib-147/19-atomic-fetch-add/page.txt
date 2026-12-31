@@ -1,0 +1,2 @@
+atomic/atomic fetch add	C++11
+free atomic_fetch_add returns previous

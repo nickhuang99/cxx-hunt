@@ -1,0 +1,2 @@
+algorithm/partial sort copy	C++11
+partial_sort_copy into smaller dest

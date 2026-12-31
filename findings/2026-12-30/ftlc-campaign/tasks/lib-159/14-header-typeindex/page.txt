@@ -1,0 +1,2 @@
+header/typeindex	C++11
+<typeindex> type_index equality and hash

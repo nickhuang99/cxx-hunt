@@ -1,0 +1,2 @@
+atomic/atomic fetch min	C++26 P0493R5
+free atomic_fetch_min (C++26) probed under C++11

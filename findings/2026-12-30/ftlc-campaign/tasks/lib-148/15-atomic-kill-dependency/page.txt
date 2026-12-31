@@ -1,0 +1,2 @@
+atomic/kill dependency	C++26 P0690R1
+std::kill_dependency (C++26 deprecated/removed) probed

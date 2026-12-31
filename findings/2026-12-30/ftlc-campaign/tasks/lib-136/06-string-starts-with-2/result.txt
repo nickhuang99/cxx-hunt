@@ -1,0 +1,10 @@
+# 06-string-starts-with-2 — string/basic string/starts with (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+clang_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+ftlc_run_rc=0 md5=fa1c53cfad89089136b377113339ff82 out='1 0\n'
+run_same=true
+# verdict: 支持
+# note: basic_string::starts_with char | string-starts-with-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

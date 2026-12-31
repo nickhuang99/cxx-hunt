@@ -1,0 +1,2 @@
+algorithm/prev permutation	C++11
+prev_permutation wraps to descending

@@ -1,0 +1,2 @@
+atomic/atomic thread fence	C++11
+atomic_thread_fence seq_cst

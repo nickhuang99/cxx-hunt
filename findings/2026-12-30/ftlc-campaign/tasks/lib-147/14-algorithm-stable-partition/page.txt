@@ -1,0 +1,2 @@
+algorithm/stable partition	C++11
+stable_partition preserves relative order

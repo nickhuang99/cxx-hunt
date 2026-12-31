@@ -1,0 +1,2 @@
+algorithm/partition	C++11
+std::partition returns split point

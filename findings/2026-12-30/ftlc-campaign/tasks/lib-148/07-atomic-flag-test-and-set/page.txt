@@ -1,0 +1,2 @@
+atomic/atomic flag test and set	C++11
+test_and_set returns previous

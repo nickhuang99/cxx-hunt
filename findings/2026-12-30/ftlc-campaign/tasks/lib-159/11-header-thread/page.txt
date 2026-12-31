@@ -1,0 +1,2 @@
+header/thread	C++11
+<thread> this_thread::get_id and std::thread join

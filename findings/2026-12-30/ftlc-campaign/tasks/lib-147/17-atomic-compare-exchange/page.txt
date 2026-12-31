@@ -1,0 +1,2 @@
+atomic/atomic compare exchange	C++11
+free atomic_compare_exchange_strong

@@ -1,0 +1,2 @@
+algorithm/rotate copy	C++11
+rotate_copy rotates into output

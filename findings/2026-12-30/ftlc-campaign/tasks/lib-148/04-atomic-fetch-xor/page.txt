@@ -1,0 +1,2 @@
+atomic/atomic fetch xor	C++11
+free atomic_fetch_xor

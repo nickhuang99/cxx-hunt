@@ -1,0 +1,2 @@
+string/basic string/swap2	C++20
+free std::swap(basic_string&, basic_string&)

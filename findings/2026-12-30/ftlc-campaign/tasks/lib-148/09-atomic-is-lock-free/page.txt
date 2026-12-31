@@ -1,0 +1,2 @@
+atomic/atomic is lock free	C++11
+atomic<int>::is_always_lock_free / atomic_is_lock_free

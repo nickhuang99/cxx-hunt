@@ -1,0 +1,10 @@
+# 12-types-header — types (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=5d5a2bac2daf6b6efb151f5f9c0fad12 out='same=1\n'
+clang_run_rc=0 md5=5d5a2bac2daf6b6efb151f5f9c0fad12 out='same=1\n'
+ftlc_run_rc=0 md5=5d5a2bac2daf6b6efb151f5f9c0fad12 out='same=1\n'
+run_same=true
+# verdict: 支持
+# note: types library basics: is_same_v / remove_cv_t | types-header; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5d5a2bac2daf
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

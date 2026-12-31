@@ -1,0 +1,2 @@
+types/is constant evaluated	C++20 P0595R2
+is_constant_evaluated inside constexpr fn

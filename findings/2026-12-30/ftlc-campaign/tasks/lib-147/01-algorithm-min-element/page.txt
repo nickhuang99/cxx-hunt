@@ -1,0 +1,2 @@
+algorithm/min element	C++11
+min_element returns iterator to smallest

@@ -1,0 +1,10 @@
+# 08-multibyte-c8rtomb — string/multibyte/c8rtomb (C++20 P0482R6)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="tasks/lib-136/08-multibyte-c8rtomb/case.cpp:7:19: error: 'c8rtomb' is not a member of 'std'; did you mean 'wcrtomb'?"
+clang_cc=1 err="tasks/lib-136/08-multibyte-c8rtomb/case.cpp:7:19: error: no member named 'c8rtomb' in namespace 'std'"
+ftlc_run_rc=0 md5=cfdefe0680cfd9554d275b8b412efaf4 out='n=1 c=a\n'
+run_same=n/a
+# verdict: DIFF
+# note: c8rtomb converts char8_t to char (C locale) | multibyte-c8rtomb; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

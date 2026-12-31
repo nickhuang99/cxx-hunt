@@ -1,0 +1,20 @@
+01-atomic-fetch-min	atomic/atomic fetch min	C++26 P0493R5	1	1	1	n/a	拒绝	free atomic_fetch_min (C++26) probed under C++11 | atomic-fetch-min; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-148/01-atomic-fetch-min/case.cpp:5:11: error: use of undeclared identifier 'atomic_fetch_min'
+02-atomic-fetch-or	atomic/atomic fetch or	C++11	0	0	0	true	支持	free atomic_fetch_or | atomic-fetch-or; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c3008f5dba42
+03-atomic-fetch-sub	atomic/atomic fetch sub	C++11	0	0	0	true	支持	free atomic_fetch_sub | atomic-fetch-sub; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7249c35e36bf
+04-atomic-fetch-xor	atomic/atomic fetch xor	C++11	0	0	0	true	支持	free atomic_fetch_xor | atomic-fetch-xor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 42cbf2a61f82
+05-atomic-flag	atomic/atomic flag	C++11	0	0	0	true	支持	std::atomic_flag default state and clear | atomic-flag; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+06-atomic-flag-clear	atomic/atomic flag clear	C++11	0	0	0	true	支持	atomic_flag::clear then test_and_set false | atomic-flag-clear; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 897316929176
+07-atomic-flag-test-and-set	atomic/atomic flag test and set	C++11	0	0	0	true	支持	test_and_set returns previous | atomic-flag-test-and-set; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+08-atomic-init	atomic/atomic init	C++11	0	0	0	true	支持	std::atomic<int> init and load/store | atomic-init; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1788f01b6c85
+09-atomic-is-lock-free	atomic/atomic is lock free	C++11	0	0	0	true	支持	atomic<int>::is_always_lock_free / atomic_is_lock_free | atomic-is-lock-free; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+10-atomic-load	atomic/atomic load	C++11	0	0	0	true	支持	atomic::load with memory_order_seq_cst | atomic-load; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c30f7472766d
+11-atomic-signal-fence	atomic/atomic signal fence	C++11	0	0	0	true	支持	atomic_signal_fence is a no-op fence | atomic-signal-fence; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+12-atomic-store	atomic/atomic store	C++11	0	0	0	true	支持	atomic::store with memory_order_relaxed | atomic-store; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 50a2fabfdd27
+13-atomic-thread-fence	atomic/atomic thread fence	C++11	0	0	0	true	支持	atomic_thread_fence seq_cst | atomic-thread-fence; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1dcca2335527
+14-atomic-operator-arith3	atomic/atomic/operator arith3	C++11	0	0	0	true	支持	atomic operator++/-- and +=/-= | atomic-operator-arith3; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9342bfb0de1c
+15-atomic-kill-dependency	atomic/kill dependency	C++26 P0690R1	0	0	0	true	支持	std::kill_dependency (C++26 deprecated/removed) probed | atomic-kill-dependency; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1dcca2335527
+16-atomic-memory-order	atomic/memory order	C++11	0	0	0	true	支持	memory_order enum constants distinct values | atomic-memory-order; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ca2b5716c136
+17-chrono-basic-1	chrono	C++11	0	0	0	true	支持	chrono::seconds / milliseconds arithmetic | chrono-basic-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c721be842066
+18-chrono-basic-2	chrono	C++11	0	0	0	true	支持	chrono::steady_clock::now monotonic non-decreasing | chrono-basic-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cbfa82e8ca84
+19-chrono-basic-3	chrono	C++11	0	0	0	true	支持	chrono::duration common_type ratio | chrono-basic-3; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 685d6bb36549
+20-chrono-duration-values	chrono/duration values	C++11	0	0	0	true	支持	chrono::duration_values zero/max/min | chrono-duration-values; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 803c967d214c

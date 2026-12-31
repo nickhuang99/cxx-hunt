@@ -1,0 +1,20 @@
+01-header-ostream	header/ostream	C++11	0	0	0	true	支持	<ostream> provides ostream, basic_ostream instantiation | header-ostream; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 50a2fabfdd27
+02-header-random	header/random	C++11	0	0	0	true	支持	<random> provides mt19937 and uniform_int_distribution | header-random; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+03-header-ratio	header/ratio	C++11	0	0	0	true	支持	<ratio> ratio_add and milli | header-ratio; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2229b52a6131
+04-header-regex	header/regex	C++11	0	0	0	true	支持	<regex> regex_match | header-regex; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+05-header-scoped-allocator	header/scoped allocator	C++11	0	0	0	true	支持	<scoped_allocator> provides scoped_allocator_adaptor | header-scoped-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9956e5e53703
+06-header-stack	header/stack	C++11	0	0	0	true	支持	<stack> push/pop/top | header-stack; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+07-header-stdexcept	header/stdexcept	C++11	0	0	0	true	支持	<stdexcept> runtime_error catch | header-stdexcept; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9ffbf43126e3
+08-header-streambuf	header/streambuf	C++11	0	0	0	true	支持	<streambuf> basic_streambuf subclass put area | header-streambuf; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 41c9614c904d
+09-header-string	header/string	C++11	0	0	0	true	支持	<string> basic_string and stoi | header-string; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 dcdb058ab649
+10-header-system-error	header/system error	C++11	0	0	0	true	支持	<system_error> error_code and error_category | header-system-error; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c93cdb9f8e8c
+11-header-thread	header/thread	C++11	0	0	0	true	支持	<thread> this_thread::get_id and std::thread join | header-thread; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b58df98f7b84
+12-header-tuple	header/tuple	C++11	0	0	0	true	支持	<tuple> make_tuple and get | header-tuple; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7c00581c4ba6
+13-header-type-traits	header/type traits	C++11	0	0	0	true	支持	<type_traits> is_same and enable_if | header-type-traits; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+14-header-typeindex	header/typeindex	C++11	0	0	0	true	支持	<typeindex> type_index equality and hash | header-typeindex; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+15-header-unordered-map	header/unordered map	C++11	0	0	0	true	支持	<unordered_map> insert/find/size | header-unordered-map; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 16749e6e7243
+16-header-unordered-set	header/unordered set	C++11	0	0	0	true	支持	<unordered_set> insert/count | header-unordered-set; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3e49d46d6c57
+17-identifier-final	identifier with special meaning/final	C++11	0	0	0	true	支持	final on virtual function and class | identifier-final; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 26ab0db90d72
+18-identifier-module	identifier with special meaning/module	C++11	0	0	0	true	支持	module as ordinary identifier in C++11 mode | identifier-module; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1dcca2335527
+19-identifier-override	identifier with special meaning/override	C++11	0	0	0	true	支持	override specifier on virtual override | identifier-override; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
+20-io-basic-filebuf-imbue	io/basic filebuf/imbue	C++11	0	0	0	true	支持	basic_filebuf::imbue returns previous locale | io-basic-filebuf-imbue; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0d3c9155688d

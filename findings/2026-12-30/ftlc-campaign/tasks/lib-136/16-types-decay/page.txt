@@ -1,0 +1,2 @@
+types/decay	C++20
+decay removes reference/cv and array-to-pointer

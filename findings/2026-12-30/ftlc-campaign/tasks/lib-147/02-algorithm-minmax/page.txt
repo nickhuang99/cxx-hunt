@@ -1,0 +1,2 @@
+algorithm/minmax	C++11
+minmax returns pair(min,max)

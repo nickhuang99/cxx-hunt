@@ -1,0 +1,2 @@
+header/stdexcept	C++11
+<stdexcept> runtime_error catch
