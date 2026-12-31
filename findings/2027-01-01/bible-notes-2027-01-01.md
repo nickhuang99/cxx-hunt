@@ -1,0 +1,63 @@
+# bible-notes 2027-01-01 — FTLC 0.5.10 × Boost 1.88 未扫库：5 条新的真 bug 与 -std 门控停发（L1/L2/L3）
+
+## L1｜官方文档/源码精读（≥20 处）
+1. `ftlc/docs/differences.md:34-36`（Language 节，逐字）：「C is C23 with GNU extensions (`gnu23`) by default. C++ is C++23 (`__cplusplus` is `202302`); `-std=c++26` (`202400`) adds contracts and pack indexing (experimental).」「Every `-std=c++` value below `c++26` compiles C++23: no `std::auto_ptr`, `register` or `throw(...)`.」「C89 forms (implicit `int`, undeclared functions) are errors with every `-std`; GCC 14 accepts them with `-std=gnu89`.」「Modules: only `import std;` and `import std.compat;`.」「No Objective-C or Objective-C++ yet, and no `-framework`.」→ 结论：-std 门控 / 版本宏 / 被移除特性 = documented by design。
+2. cppreference 本地镜像（/mnt/sda3/diabloforum/cpp-20250209/en/cpp/）共读 12 页，实测字节：
+   - `language/member_template.html`（74870B）
+   - `language/conflicting_declarations.html`（63732B）
+   - `language/function_template.html`（172162B）
+   - `language/adl.html`（60023B）
+   - `language/lookup.html`（40893B）
+   - `language/overload_resolution.html`（146020B）
+   - `language/template_parameters.html`（153707B）
+   - `language/partial_specialization.html`（84013B）
+   - `language/delete.html`（55266B）
+   - `language/using_declaration.html`（86950B）
+   - `utility/functional/function.html`（97189B）
+   - `language/class_template_argument_deduction.html`（119936B）
+3. `function_template.html` 关键段（「Two expressions involving template parameters are called equivalent...」）：等价 = 两函数定义在 ODR 下相同，即「same sequence of tokens whose names are resolved to same entities via name lookup, except template parameters may be differently named」；`template<int I,int J> void f(A<I+J>);` 与 `template<int K,int L> void f(A<K+L>);` 等价。→ Q4 条文依据。
+4. `member_template.html:574`：「An out-of-class definition of a member function template must be equivalent to the declaration inside the class ... otherwise it is considered to be an overload.」→ Q5 的 alias/decltype 表达是否等价的条文背景。
+5. `adl.html` 开头定义：ADL 是「the rules for looking up the unqualified function names in function-call expressions」，在「the namespaces of their arguments in addition to the scopes and namespaces considered by the usual unqualified name lookup」→ Q6 条文依据。
+6. Boost.Fusion `boost/fusion/container/vector/vector.hpp:233-247`：`using store_at = decltype(store_at_impl<J>(static_cast<vector_data*>(nullptr)));` + `template <typename J> typename store_at<J::value>::elem_type& at_impl(J)` + const 重载。
+7. `boost/fusion/container/vector/detail/deref_impl.hpp:47`：`return i.vec.at_impl(index());`（Q5 报错点）。
+8. `boost/fusion/container/vector/detail/at_impl.hpp:53`：`return v.at_impl(N());`。
+9. `boost/regex/v5/regex_format.hpp:917-930`：`format_traits_imp`、`static formatter_wrapper<...> f;`、`static const int value = sizeof(check_is_formatter(f(m), f(m, out), f(m, out, flags)));`。
+10. `boost/regex/v5/regex_format.hpp:880-899`：`formatter_wrapper<Formatter> : Formatter, unary_binary_ternary` / `template<typename Formatter> struct formatter_wrapper<Formatter,true>` 特化。
+11. `boost/regex/v5/regex_format.hpp:868-878`：`unary_binary_ternary` 的 `operator unary_fun/binary_fun/ternary_fun()`。
+12. `boost/regex/v5/regex_replace.hpp:28-60`：`regex_replace(OutputIterator, ...)` 与 `regex_replace(const basic_string&, const basic_regex&, Formatter, flags)` 两个入口。
+13. `boost/math/special_functions/expint.hpp:41-44` 前向声明（`typename tools::promote_args<T>::type expint(unsigned, T, const Policy&)`）与 `math_fwd.hpp:996`（`tools::promote_args_t<T> expint(unsigned, T, const Policy&)`）双声明 → Q4 真实命中。
+14. `boost/math/special_functions/expint.hpp:1624`：`return boost::math::expint(n, z, policies::policy<>());`（ambiguous 报错点）。
+15. `boost/math/special_functions/ellint_1.hpp:784` 与 `math_fwd.hpp:450`：同根双声明 → `ellint_1` ambiguous 4 例。
+16. `boost/math/concepts/real_concept.hpp:218`：`inline real_concept fabs(real_concept a)`（Q6 的 ADL 候选）；`boost/math/tools/config.hpp:508-533` 的 `BOOST_MATH_STD_USING_CORE` 含 `using std::fabs;`。
+17. `boost/math/tools/roots.hpp:380`：`using std::fabs;` 后 `fabs(...)`。
+18. `boost/math/special_functions/detail/hypergeometric_1F1_recurrence.hpp:305`：`T ak = modf(a, &integer_part);`（`std::modf` 第二参是 `double*`，`long long*` 不匹配 — 待定性）。
+19. `boost/parser/parser.hpp` + `boost::parser::string("str")`：ftlc ICE signal 11（Q1，0.5.8/0.5.9/0.5.10 同）。
+20. `boost/static_string/static_string.hpp:6791` redefinition of member template 'replace'；`:6729` `template<typename ForwardIterator> replace(...)` 与 `:6790` `template<typename InputIterator> replace(...)`。
+21. `boost/config/requires_threads.hpp:47` `#error "Compiler threading support is not turned on"`（thread 宏 182 例，归 #2184）。
+
+## L2｜cppreference 条目（10 条）
+1. `cpp/language/function_template`（等价声明）
+2. `cpp/language/adl`
+3. `cpp/language/member_template`
+4. `cpp/language/conflicting_declarations`
+5. `cpp/language/overload_resolution`
+6. `cpp/language/template_parameters`
+7. `cpp/language/partial_specialization`
+8. `cpp/language/using_declaration`
+9. `cpp/utility/functional/function`
+10. `cpp/language/class_template_argument_deduction`
+
+## L3｜今日 bug 判定（三层判据，全部本机实测）
+1. 【可发 Q1】Boost.Parser `string("str")` → ftlc ICE signal 11（退出码 4）；0.5.8/0.5.9/0.5.10 均崩，gcc 16.2.0 / clang 23.1.8 rc=0；2 行复现；godbolt https://godbolt.org/z/rYEqq8vhb。
+2. 【可发 Q3】Boost.Regex `regex_replace(s, r, std::string("x"))` → `regex_format.hpp:924 static_assert` / `930 no member named 'operator()' in 'std::string'`；ftlc 0.5.10 rc=1，gcc rc=0；最小化 10 行（/tmp/d19/rxf.cpp）。
+3. 【可发 Q4】alias-template 声明 vs `typename promote<T>::type` 声明被当两个函数模板 → `call to 'f' is ambiguous`；5 行复现；0.5.8/0.5.9/0.5.10 rc=1，gcc/clang rc=0；godbolt https://godbolt.org/z/8eochf8fv；命中 Boost.Math expint/ellint。
+4. 【可发 Q5】`store_at` = alias template(decltype) 作返回类型 `typename store_at<J::value>::t&` → `no matching member function for call to 'g(c)'`；11 行复现；0.5.8/0.5.9/0.5.10 rc=1，gcc/clang rc=0；godbolt https://godbolt.org/z/hasc9rso5；命中 Boost.Fusion vector at_impl（spirit 22+ 例）。
+5. 【可发 Q6】`using std::fabs;` 下 ADL 找到 `a::b::fabs(T)` 被 std::fabs 抢先（`cannot convert 'fabs(x)' from 'double' to 'a::b::T'`）；4 行复现；0.5.8/0.5.9/0.5.10 rc=1，gcc/clang rc=0；godbolt https://godbolt.org/z/4nobcjxPr；命中 real_concept 7 例 + `cannot convert 'T' to 'double'` 2 例。
+6. 【停发】-std 门控 / 版本宏 / 已移除特性：docs/differences.md:34-36 documented by design，永久停发（今日 #2369–#2373 即此类被批量关闭并招致 rysana-os block 1 天至 2027-01-01T14:15Z）。
+7. 【非 bug/噪声】threading 宏 182（#2184 known）、4096 嵌套 3（ftlc 限制）、gmp.h 缺 1（环境）、gcc 超时 37（扫描噪声）、cobalt any_io_executor 构造 gcc 亦败。
+
+## 附：方法教训
+- GitHub 写入 403 `Blocked` 时不要反复重试（14:24–14:28Z 试 4 次全 403），直接把复现落盘成队列草稿。
+- godbolt 短链发起必须用 v2 会话格式（`{"lang":"c++","sessions":[{"id":1,...,"compilers":[{"id":"g162","options":"-std=c++23 -O0"},{"id":"clang2318",...}]}]}` 到 `/api/shortener`），旧 `/api/shortener` 单编译器格式返回 `Missing config parameter`。
+- 每最小组件都要三家验证：ftlc + gcc 16.2 + clang 22.1.8（23.1.8 用 godbolt），避免把 gcc permissive 行为当标准。
+- 后台扫描必须走 job 通道（bash 超时会把子进程整组杀掉，nohup 也无效），且要逐条 jsonl 落盘支持断点续跑。
