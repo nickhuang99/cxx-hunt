@@ -1,16 +1,16 @@
-# 16-io-basic-stringbuf-basic-stringbuf - std::basic_stringbuf::basic_stringbuf
+# lib-162/16-io-basic-stringbuf-basic-stringbuf — std::basic_stringbuf::basic_stringbuf
 
-**判定：DIFF**
+**判定：支持**
 
-- **feature**：std::basic_stringbuf::basic_stringbuf
+- **feature**：std::basic_stringbuf::basic_stringbuf（C++11 (N3337)）
 - **page**：cppreference `en/cpp/io/basic stringbuf/basic stringbuf.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/basic_stringbuf/basic_stringbuf.html`
-- **标准**：-std=c++11；**why**：C++11 constructors: default, (ios_base::openmode), (const string&, mode)
+- **标准**：-std=c++11 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |
 |---|---|---|---|---|
 | gcc | 0 | 0 | 28f621d97c3b | `ch=97 c=xbc\n` |
-| clang | 99 | None | - | `` |
+| clang | 0 | 0 | 28f621d97c3b | `ch=97 c=xbc\n` |
 | ftlc | 0 | 0 | 28f621d97c3b | `ch=97 c=xbc\n` |
-- clang error: `SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu', '-i`
-- **三方同输出**：false
-- **环境**：ftlc 0.5.9 (x64-linux) / gcc (GCC) 16.2.0 / clang 22.1.8（gcc16 头）/ `FTLC_NOCACHE=1`；中间文件只在 mktemp 沙盒。
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=28f621d97c3b
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox

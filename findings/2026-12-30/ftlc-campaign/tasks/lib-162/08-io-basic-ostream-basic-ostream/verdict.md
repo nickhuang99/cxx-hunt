@@ -1,17 +1,16 @@
-# 08-io-basic-ostream-basic-ostream - std::basic_ostream::~basic_ostream
+# lib-162/08-io-basic-ostream-basic-ostream — std::basic_ostream::~basic_ostream
 
-**判定：DIFF**
+**判定：支持**
 
-- **feature**：std::basic_ostream::~basic_ostream
+- **feature**：std::basic_ostream::~basic_ostream（C++11 (N3337)）
 - **page**：cppreference `en/cpp/io/basic ostream/~basic ostream.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/basic_ostream/~basic_ostream.html`
-- **标准**：-std=c++11；**why**：destructor; sentry-like output still flushed
+- **标准**：-std=c++11 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |
 |---|---|---|---|---|
 | gcc | 0 | 0 | 938bb0765d96 | `before=x\n` |
-| clang | 99 | None | - | `` |
-| ftlc | 99 | None | - | `` |
-- clang error: `SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu', '-i`
-- ftlc error: `SPAWN-ERROR: Command '['/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux', '-std=c++11', '-O0', '/home/nick/workspace/01a2cb71-96b7-7a6f-861c-1a3fd23f58d1/findings/2026-12-30/ftlc-campaign/tasks/lib-162/08-io-basic-ostream-basic-ostrea`
-- **三方同输出**：false
-- **环境**：ftlc 0.5.9 (x64-linux) / gcc (GCC) 16.2.0 / clang 22.1.8（gcc16 头）/ `FTLC_NOCACHE=1`；中间文件只在 mktemp 沙盒。
+| clang | 0 | 0 | 938bb0765d96 | `before=x\n` |
+| ftlc | 0 | 0 | 938bb0765d96 | `before=x\n` |
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=938bb0765d96
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox

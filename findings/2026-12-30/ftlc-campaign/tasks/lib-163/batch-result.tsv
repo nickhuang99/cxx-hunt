@@ -1,20 +1,20 @@
-1	std::basic_stringbuf::swap	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
-2	std::swap(std::basic_stringbuf)	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-3	std::swap(std::basic_stringbuf)	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-4	std::basic_stringstream::operator=	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
-5	std::basic_stringstream::operator=	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
-6	std::basic stringstream::swap	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
-7	std::basic stringstream::swap	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
-8	std::swap(std::basic stringstream)	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
-9	std::swap(std::basic stringstream)	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+1	std::basic_stringbuf::swap	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec
+2	std::swap(std::basic_stringbuf)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=eb74088c0ac5
+3	std::swap(std::basic_stringbuf)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=eb74088c0ac5
+4	std::basic_stringstream::operator=	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ae6e37ceb12b
+5	std::basic_stringstream::operator=	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ae6e37ceb12b
+6	std::basic stringstream::swap	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6eeaf6235b9
+7	std::basic stringstream::swap	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6eeaf6235b9
+8	std::swap(std::basic stringstream)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6eeaf6235b9
+9	std::swap(std::basic stringstream)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6eeaf6235b9
 10	std::basic_stringstream::view	C++11 (N3337)	1	1	0	false	DIFF	gcc_cc=1 clang_cc=1 ftlc_cc=0
-11	std::scanf / std::fscanf / std::sscanf	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-12	std::scanf / std::fscanf / std::sscanf	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-13	std::wscanf / std::fwscanf / std::swscanf	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-14	std::vprintf / std::vfprintf / std::vsprintf / std::vsnprintf	C++11 (N3337)	99	99	99	false	拒绝	gcc_cc=99 clang_cc=99 ftlc_cc=99
-15	std::vscanf / std::vfscanf / std::vsscanf	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-16	std::vwscanf / std::vfwscanf / std::vswscanf	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-17	std::fpos	C++11 (N3337)	99	99	99	false	拒绝	gcc_cc=99 clang_cc=99 ftlc_cc=99
-18	std::is_error_code_enum<std::io_errc>	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
-19	std::make_error_code(std::io_errc)	C++11 (N3337)	99	99	99	false	拒绝	gcc_cc=99 clang_cc=99 ftlc_cc=99
-20	std::make_error_condition(std::io_errc)	C++11 (N3337)	99	99	0	false	DIFF	gcc_cc=99 clang_cc=99 ftlc_cc=0
+11	std::scanf / std::fscanf / std::sscanf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=de5e79323f77
+12	std::scanf / std::fscanf / std::sscanf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=de5e79323f77
+13	std::wscanf / std::fwscanf / std::swscanf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=56a59c9f68a5
+14	std::vprintf / std::vfprintf / std::vsprintf / std::vsnprintf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a01bae2c144a
+15	std::vscanf / std::vfscanf / std::vsscanf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9d33a33eef6b
+16	std::vwscanf / std::vfwscanf / std::vswscanf	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=8086a1fafc38
+17	std::fpos	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=2adaca5c306b
+18	std::is_error_code_enum<std::io_errc>	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=de46d677f295
+19	std::make_error_code(std::io_errc)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5dca11a2514a
+20	std::make_error_condition(std::io_errc)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ca671ccc67b1

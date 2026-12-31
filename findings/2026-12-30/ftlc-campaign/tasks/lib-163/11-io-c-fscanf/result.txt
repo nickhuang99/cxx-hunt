@@ -1,11 +1,14 @@
-# 11-io-c-fscanf -- three-way results (-std=c++11 -O0)
-env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang 22.1.8 ; sandbox /tmp/ftlc-worker-9wbfcrv1
-mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang uses gcc16 libstdc++ headers (-isystem .../16.2.0) -lstdc++ -lm
+# 11-io-c-fscanf -- three-way results (wave-4 gap re-run)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang 22.1.8 with libstdc++ 16.2.0 headers (-nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm)
 
 -- case.cpp
-compile: gcc_cc=99 clang_cc=99 ftlc_cc=0
-gcc   cc=99 err="SPAWN-ERROR: Command '['/mnt/sda1/gccdev/install/bin/g++', '-std=c++11', '-O0', '/home/nick/workspace/01a2cb71-96b7-7a6f-861c-1a3fd23f58d1/findings/2026-12-30/ftlc-campaign/tasks/lib-163/12-io-c-fscanf/case.cpp', '-o', '/tmp/ftlc-worker-2wr"
-clang cc=99 err="SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu', '-i"
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=de5e79323f77 out='r=3 a=12 b=34 s=hi\n'
+run clang rc=0 md5=de5e79323f77 out='r=3 a=12 b=34 s=hi\n'
 run ftlc  rc=0 md5=de5e79323f77 out='r=3 a=12 b=34 s=hi\n'
 
-verdict=DIFF
+run_same=true
+
+verdict=支持
+note=三方同编译同运行 rc=0 stdout md5=de5e79323f77
