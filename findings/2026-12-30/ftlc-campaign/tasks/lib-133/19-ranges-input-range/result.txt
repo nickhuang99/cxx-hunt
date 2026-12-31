@@ -1,0 +1,10 @@
+# 19-ranges-input-range — ranges/input range (P0896R4)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=ec618ff5e98bdd547f08c29cdc53cdc3 out='in=1 int_is_range=0\n'
+clang_run_rc=0 md5=ec618ff5e98bdd547f08c29cdc53cdc3 out='in=1 int_is_range=0\n'
+ftlc_run_rc=0 md5=ec618ff5e98bdd547f08c29cdc53cdc3 out='in=1 int_is_range=0\n'
+run_same=true
+# verdict: 支持
+# note: input_range concept holds for input iterators | ranges-input-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ec618ff5e98b
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

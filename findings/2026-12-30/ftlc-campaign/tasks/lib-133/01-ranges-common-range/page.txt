@@ -1,0 +1,2 @@
+ranges/common range	P0896R4
+std::ranges::common_range on vector (begin/end same type)

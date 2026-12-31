@@ -1,0 +1,2 @@
+ranges/elements view/sentinel/operator cmp	P2165R4
+elements_view sentinel operator==

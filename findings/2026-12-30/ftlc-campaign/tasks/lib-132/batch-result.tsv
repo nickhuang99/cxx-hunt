@@ -1,20 +1,20 @@
-01-01-numeric	numeric	C++20	0	0	0	true	支持	01-numeric; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 31d30eea8d09
-02-02-numeric-bit-ceil	numeric/bit ceil	C++20	0	0	0	true	支持	02-numeric-bit-ceil; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 47e5416e0a3d
-03-03-numeric-bit-floor	numeric/bit floor	C++20	0	0	0	true	支持	03-numeric-bit-floor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 287be6be0b9a
-04-04-numeric-bit-width	numeric/bit width	C++20	0	0	0	true	支持	04-numeric-bit-width; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 14c6895103dc
-05-05-numeric-constants	numeric/constants	C++20	0	0	0	true	支持	05-numeric-constants; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
-06-06-numeric-countl-one	numeric/countl one	C++20	0	0	0	true	支持	06-numeric-countl-one; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-07-07-numeric-countl-zero	numeric/countl zero	C++20	0	0	0	true	支持	07-numeric-countl-zero; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 28b67e6b692c
-08-08-numeric-countr-one	numeric/countr one	C++20	0	0	0	true	支持	08-numeric-countr-one; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
-09-09-numeric-countr-zero	numeric/countr zero	C++20	0	0	0	true	支持	09-numeric-countr-zero; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
-10-10-numeric-has-single-bit	numeric/has single bit	C++20	0	0	0	true	支持	10-numeric-has-single-bit; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
-11-11-numeric-lerp	numeric/lerp	C++20	0	0	0	true	支持	11-numeric-lerp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-12-12-numeric-midpoint	numeric/midpoint	C++20	0	0	0	true	支持	12-numeric-midpoint; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 14c6895103dc
-13-13-numeric-popcount	numeric/popcount	C++20	0	0	0	true	支持	13-numeric-popcount; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48a24b70a0b3
-14-14-numeric-random	numeric/random	C++20	0	0	0	true	支持	14-numeric-random; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
-15-15-numeric-random-uniform-random-bit-generator	numeric/random/uniform random bit generator	C++20	0	0	0	true	支持	15-numeric-random-uniform-random-bit-generator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-16-16-numeric-rotl	numeric/rotl	C++20	0	0	0	true	支持	16-numeric-rotl; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c5032cc230b3
-17-17-numeric-rotr	numeric/rotr	C++20	0	0	0	true	支持	17-numeric-rotr; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7e9899ef6160
-18-18-ranges-all-view	ranges/all view	C++20	0	0	0	true	支持	18-ranges-all-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b046aa8a6b3f
-19-19-ranges-basic-istream-view	ranges/basic istream view	C++20	124	124	0	n/a	DIFF	19-ranges-basic-istream-view; DIFF: gcc cc=124 clang cc=124 ftlc cc=0 run_same=n/a; ftlc: 
-20-20-ranges-bidirectional-range	ranges/bidirectional range	C++20	124	124	0	n/a	DIFF	20-ranges-bidirectional-range; DIFF: gcc cc=124 clang cc=124 ftlc cc=0 run_same=n/a; ftlc: 
+01-numeric	numeric	P0896R4	0	0	0	true	支持	from existing case | numeric; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 31d30eea8d09
+02-numeric-bit-ceil	numeric/bit ceil	P0896R4	0	0	0	true	支持	from existing case | numeric-bit-ceil; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 47e5416e0a3d
+03-numeric-bit-floor	numeric/bit floor	P0896R4	0	0	0	true	支持	from existing case | numeric-bit-floor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 287be6be0b9a
+04-numeric-bit-width	numeric/bit width	P0896R4	0	0	0	true	支持	from existing case | numeric-bit-width; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 14c6895103dc
+05-numeric-constants	numeric/constants	P0896R4	0	0	0	true	支持	from existing case | numeric-constants; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+06-numeric-countl-one	numeric/countl one	P0896R4	0	0	0	true	支持	from existing case | numeric-countl-one; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+07-numeric-countl-zero	numeric/countl zero	P0896R4	0	0	0	true	支持	from existing case | numeric-countl-zero; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 28b67e6b692c
+08-numeric-countr-one	numeric/countr one	P0896R4	0	0	0	true	支持	from existing case | numeric-countr-one; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
+09-numeric-countr-zero	numeric/countr zero	P0896R4	0	0	0	true	支持	from existing case | numeric-countr-zero; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
+10-numeric-has-single-bit	numeric/has single bit	P0896R4	0	0	0	true	支持	from existing case | numeric-has-single-bit; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+11-numeric-lerp	numeric/lerp	P0896R4	0	0	0	true	支持	from existing case | numeric-lerp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+12-numeric-midpoint	numeric/midpoint	P0896R4	0	0	0	true	支持	from existing case | numeric-midpoint; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 14c6895103dc
+13-numeric-popcount	numeric/popcount	P0896R4	0	0	0	true	支持	from existing case | numeric-popcount; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48a24b70a0b3
+14-numeric-random	numeric/random	P0896R4	0	0	0	true	支持	from existing case | numeric-random; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
+15-numeric-random-uniform-random-bit-generator	numeric/random/uniform random bit generator	P0896R4	0	0	0	true	支持	from existing case | numeric-random-uniform-random-bit-generator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+16-numeric-rotl	numeric/rotl	P0896R4	0	0	0	true	支持	from existing case | numeric-rotl; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c5032cc230b3
+17-numeric-rotr	numeric/rotr	P0896R4	0	0	0	true	支持	from existing case | numeric-rotr; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7e9899ef6160
+18-ranges-all-view	ranges/all view	P0896R4	0	0	0	true	支持	from existing case | ranges-all-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b046aa8a6b3f
+19-ranges-basic-istream-view	ranges/basic istream view	P0896R4	0	0	0	true	支持	from existing case | ranges-basic-istream-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9ae0ea9e3c9c
+20-ranges-bidirectional-range	ranges/bidirectional range	P0896R4	0	0	0	true	支持	from existing case | ranges-bidirectional-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904

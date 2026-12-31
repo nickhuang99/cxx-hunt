@@ -1,0 +1,10 @@
+# 13-ranges-filter-view — ranges/filter view (P0896R4)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e2873f5bf7626fbf31f7f95d349c2cd5 out='n=3 sum=12\n'
+clang_run_rc=0 md5=e2873f5bf7626fbf31f7f95d349c2cd5 out='n=3 sum=12\n'
+ftlc_run_rc=0 md5=e2873f5bf7626fbf31f7f95d349c2cd5 out='n=3 sum=12\n'
+run_same=true
+# verdict: 支持
+# note: views::filter keeps matching elements | ranges-filter-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e2873f5bf762
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

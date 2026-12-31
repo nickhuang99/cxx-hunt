@@ -1,0 +1,2 @@
+ranges/forward range	P0896R4
+forward_range concept holds for vector, not for istream

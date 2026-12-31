@@ -1,0 +1,2 @@
+ranges/filter view/sentinel	P0896R4
+filter_view::sentinel operator==

@@ -1,0 +1,2 @@
+ranges/elements view	P2165R4
+views::elements<N> projects tuple-like element

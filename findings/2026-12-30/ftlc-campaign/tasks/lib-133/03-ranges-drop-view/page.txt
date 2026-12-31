@@ -1,0 +1,2 @@
+ranges/drop view	P0896R4
+views::drop skips leading elements, size shrinks

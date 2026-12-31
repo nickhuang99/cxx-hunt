@@ -1,0 +1,2 @@
+ranges/common view	P0896R4
+std::ranges::common_view makes sentinel/iterator same type

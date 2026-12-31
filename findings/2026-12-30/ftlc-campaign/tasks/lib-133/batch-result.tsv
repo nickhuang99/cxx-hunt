@@ -1,0 +1,20 @@
+01-ranges-common-range	ranges/common range	P0896R4	0	0	0	true	支持	std::ranges::common_range on vector (begin/end same type) | ranges-common-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bcd5e14b13e3
+02-ranges-common-view	ranges/common view	P0896R4	0	0	0	true	支持	std::ranges::common_view makes sentinel/iterator same type | ranges-common-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a9e327553b8a
+03-ranges-drop-view	ranges/drop view	P0896R4	0	0	0	true	支持	views::drop skips leading elements, size shrinks | ranges-drop-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bac0af984c5d
+04-ranges-drop-while-view	ranges/drop while view	P0896R4	0	0	0	true	支持	views::drop_while drops prefix by predicate | ranges-drop-while-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 67afe725aa8f
+05-ranges-elements-view	ranges/elements view	P2165R4	0	0	0	true	支持	views::elements<N> projects tuple-like element | ranges-elements-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e9374db4af93
+06-ranges-elements-view-iter-arith2	ranges/elements view/iterator/operator arith2	P2165R4	0	0	0	true	支持	elements_view iterator += n and it+n | ranges-elements-view-iter-arith2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 07f5a9c02a85
+07-ranges-elements-view-iter-at	ranges/elements view/iterator/operator at	P2165R4	0	0	0	true	支持	elements_view iterator operator[] | ranges-elements-view-iter-at; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fdb1192d5447
+08-ranges-elements-view-iter-cmp	ranges/elements view/iterator/operator cmp	P2165R4	0	0	0	true	支持	elements_view iterator ==, < | ranges-elements-view-iter-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b4f083cf8dff
+09-ranges-elements-view-iter-star	ranges/elements view/iterator/operator*	P2165R4	0	0	0	true	支持	elements_view iterator operator* returns element& | ranges-elements-view-iter-star; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 867c6562736b
+10-ranges-elements-view-sentinel-cmp	ranges/elements view/sentinel/operator cmp	P2165R4	0	0	0	true	支持	elements_view sentinel operator== | ranges-elements-view-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5b01a54f7a9c
+11-ranges-elements-view-sentinel-minus	ranges/elements view/sentinel/operator-	P2165R4	0	0	0	true	支持	elements_view sentinel operator- distance | ranges-elements-view-sentinel-minus; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 37bfc8259881
+12-ranges-empty-view	ranges/empty view	P0896R4	0	0	0	true	支持	views::empty<T> is empty range | ranges-empty-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 52a06a8c92fe
+13-ranges-filter-view	ranges/filter view	P0896R4	0	0	0	true	支持	views::filter keeps matching elements | ranges-filter-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e2873f5bf762
+14-ranges-filter-view-iterator-1	ranges/filter view/iterator	P0896R4	0	0	0	true	支持	filter_view::iterator operator* dereference | ranges-filter-view-iterator-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c9d01b2c2e82
+15-ranges-filter-view-iterator-2	ranges/filter view/iterator	P0896R4	0	0	0	true	支持	filter_view::iterator ++ skips non-matching | ranges-filter-view-iterator-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7772c8125746
+16-ranges-filter-view-iterator-3	ranges/filter view/iterator	P0896R4	0	0	0	true	支持	filter_view::iterator equality/default_sentinel | ranges-filter-view-iterator-3; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a2fe95cfea4d
+17-ranges-filter-view-sentinel	ranges/filter view/sentinel	P0896R4	0	0	0	true	支持	filter_view::sentinel operator== | ranges-filter-view-sentinel; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 16d6e0763bb6
+18-ranges-forward-range	ranges/forward range	P0896R4	0	0	0	true	支持	forward_range concept holds for vector, not for istream | ranges-forward-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 396a4f484c11
+19-ranges-input-range	ranges/input range	P0896R4	0	0	0	true	支持	input_range concept holds for input iterators | ranges-input-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ec618ff5e98b
+20-ranges-join-view-iter-iter-move	ranges/join view/iterator/iter move	P0896R4	0	0	0	true	支持	ranges::iter_move on join_view iterator | ranges-join-view-iter-iter-move; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 176a5167f28b
