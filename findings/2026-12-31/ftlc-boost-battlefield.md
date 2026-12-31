@@ -274,3 +274,11 @@
   ftlc 0.5.9 rc=1（-std=c++17/c++23），gcc 16.2.0 rc=0，clang 23.1.8 rc=0。→ **新 issue #2013**（godbolt https://godbolt.org/z/Y834aj1h4，comment 8244046115）。
 - 触发面测过：std::string / vector / array / tuple / optional / unique_ptr / deque / list / map / set 全败；string_view / error_code / mutex / 用户 struct（含声明在 namespace std 里的用户 struct）都过；命名调用 `operator++(s)` 过 —— 只 `++s` 操作符语法败。这打破了 `is_incrementable` 检测惯用法。
 - 今日 FTLC issue 累计 **24 条**（#1890…#2013，含本轮 #2008/#2013）。
+
+## 22. 第十五轮（13:2x CST 起）：vmd 167 / tti 128 / leaf 117 / system 114 / graph 113 / hash2 112
+- vmd：167 个，107 双方过 / 44 双方拒 / 16 个 ftlc 超时（无 gcc-only 差异），无真实 DIFF。
+- tti：128 个，50 双方过 / 61 双方拒 / 1 gcc-only / 16 DIFF（全部 f0 g1 的 `*_fail*.cpp` 组与 `test_has_data_compile.cpp`）。
+  - 根因定位：`boost/tti/detail/dstatic_mem_data.hpp` 用 `template<T*> struct helper; chkt(helper<&U::name>*)` 的 SFINAE 检测 **static** 成员；`&U::name` 的 type 是 `bool C::*`，代入 `T*` 必须失败并走 fallback。ftlc 把无效 NTTP 实参 `&C::name`（bool C::*）直接当 `T*` 接受，导致 `has_data_aMember<AnotherType,int>::value == 1`（gcc/clang 为 0）。
+  - 最小 1 行：`template<int*> struct H{}; int main(){ H<1> h; }` → ftlc rc=0，gcc 16.2 / clang 23.1.8 rc=1。对照表：`H<0>`、`H<&C::name>`（bool*>）、`H<&C::name>`（bool）、const int& 绑 const int 都错收；合法 `H<x>`（int&）、`H<&f>`（fnptr）、`H<nullptr>`（int*）对；`H<"abc">`、`H<1.5>` 正确拒。
+  - → **新 issue #2094**（godbolt https://godbolt.org/z/KhbhPrrEs，comment 8245404902）。
+  - 今日 FTLC issue 累计 **25 条**（#1890…#2094，含本轮 #2008/#2013/#2094）。
