@@ -133,3 +133,24 @@
   3. 真的定义 `set s;`（实例化 defaulted ctor 才触发成员模板）。
 - 已提 **issue #1915**，godbolt 在正文 + comment 8240275015。影响面：Boost.Hana tuple.hpp:134/143/156，接住 8/144 个 hana rejects-valid（cnstr.move/cnstr.default 等）。
 - 未完成（诚实记录）：at_impl/fusion 62、prepare_impl 22、cannot convert 45 三类仍未最小化到独立 ≤10 行（自写近似复现 ftlc 与 gcc 同结果），故暂未开 issue。PM 令 2「at_impl+prepare_impl 合并 1 条」暂不能成立（根因未锁定，不臆测）。
+
+
+## 15. 第八轮（01:4xZ）：boost 第二批 8 库 + 3 条新 issue
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| smart_ptr | 288 | 58 | 160 | 1 | 69 |
+| type_index | 13 | 10 | 1 | 0 | 2 |
+| type_erasure | 60 | 3 | 30 | 0 | 27 |
+| any | 40 | 12 | 22 | 6 | 0 |
+| variant | 33 | 25 | 5 | 0 | 3 |
+| tuple | 8 | 8 | 0 | 0 | 0 |
+| sort | 11 | 0 | 7 | 0 | 4 |
+| align | 16 | 16 | 0 | 0 | 0 |
+| endian | 35 | 34 | 0 | 0 | 1 |
+
+- smart_ptr 160 里 152 个 `std::auto_ptr`（-std=c++23 环境性，加 -DBOOST_NO_AUTO_PTR=1 可过）+ 6 windows.h + 2 auto_ptr；sort 7 个同 auto_ptr。0 新 issue。
+- **type_erasure 30 个 → 新 issue #1925**（godbolt https://godbolt.org/z/c7v4Wd4GK，comment 8240696595）：宏实参里的反引号 `` ` `` 被 ftlc 报 `unterminated argument list invoking macro`。最小 3 行 `#define M(a,b) int y=0; M(1, `)` → ftlc rc=1，gcc/clang rc=0。Boost 1.88 `boost/type_erasure/tuple.hpp:571` 正是 `BOOST_PP_REPEAT(N, ..., `)`；连 <boost/type_erasure/tuple.hpp> 都失败。14 个 test 文件连锁。
+- **any 6 个 accepts-invalid → 新 issue #1924**（godbolt https://godbolt.org/z/sb6MjsGcz，comment 8240662015）：模板返回类型返回引用时漏检 const —— `template<class V> V cast(const int& x) { return x; } int& r = cast<int&>(c);` ftlc rc=0，gcc/clang rc=1（int&& 同）。直接形式 `int& r = c;` ftlc 正确报错。Boost.Any 6 个 neg test（any_cast_cv_failed 等）期待编译报错却编过了。
+- smart_ptr 1 个 accept（pointer_cast_dy_fail2）是 negative test 期望报错、ftlc 报了不同类型 → 不算缺陷。
+- boost 线累计扫 **18 库 2540 个 .cpp**（+ smart_ptr 288/type_index 13/type_erasure 60/any 40/variant 33/tuple 8/sort 11/align 16/endian 35 = 504 → 1949+504=2453）→ 更正：2453。
+- 今日 FTLC issue 累计 **13 条**：#1890 #1891 #1892 #1894 #1895 #1897 #1898 #1899 #1904 #1905 #1915 #1923 #1924 #1925 = 14 条（含 #1923 kernel `__builtin_has_attribute`）→ 14 条。
