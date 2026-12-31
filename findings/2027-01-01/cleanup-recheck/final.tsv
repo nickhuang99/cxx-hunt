@@ -7,7 +7,7 @@ number	first_flag	ftlc_c23	gcc_c23	clang_c23	verdict	reason	title
 1218	c++17	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003R5)
 1219	c++17	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	ftlc accepts using-declaration pack expansion with missing member (ill-formed per [namespace.udecl])
 1220	c++17	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	ftlc accepts template-template kind mismatch (non-type template for template<class> parameter, [temp.arg.templ
-1234	c++17	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+1234	c++17	1	1	1	B	c++23 下三方都报 static_assert 失败（gcc/ftlc 同：is_aggregate 为 false）→ 该缺陷在 C++23 不复现（C++17 语义争议，gcc 与 ftlc 同判）	ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
 1237	c++11	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++11: unscoped opaque enum declaration without enum-base accepted
 1242	c++11	0	1	1	A	body 含两个程序（alignof(void) 与 alignof(不完整类型)），自动抽取合成一个文件致 redefinition；拆开后 1242a/1242b 均为 ftlc 0 / gcc 1 / clang 1 → c++23 仍复现	C++11: alignof on void / incomplete type accepted without a diagnostic
 1243	c++11	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
@@ -15,7 +15,7 @@ number	first_flag	ftlc_c23	gcc_c23	clang_c23	verdict	reason	title
 1245	c++11	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++11: nullptr + 1 accepted (nullptr_t has no arithmetic), result stays nullptr_t
 1246	c++11	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++11: char16_t character literal outside BMP (u'\U0001F600') accepted
 1248	c++11	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++11: ftlc accepts trailing return type on a function not declared auto (ill-formed per [dcl.fct]/1.3)
-1249	c++11	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+1249	c++11	1	1	1	B	c++23 下三方全部拒绝（ftlc/gcc/clang 都报 deleted default constructor）→ 该 repro 在 C++23 不复现	C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
 1276	c++20	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++: missing 'typename' diagnostic before a dependent qualified-id in an expression context (P0634R3 context-r
 1277	c++20	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++: structured binding to private data members outside the class is accepted (P0969R0 accessibility)
 1278	c++20	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++: ftlc accepts a non-constant expression as the argument of explicit(...) (P0892R2)
@@ -65,7 +65,7 @@ number	first_flag	ftlc_c23	gcc_c23	clang_c23	verdict	reason	title
 1327	c++26	1	0	1	B	repro 是 C++26 特性（constexpr structured binding）；-std=c++23 下 clang 拒绝，gcc 仅以扩展示警（-pedantic-errors 也拒），ftlc 拒绝 → 属 C++26 不属 C++23	C++26: constexpr structured binding on a constexpr array rejected (P2686R5, rejects-valid)
 1328	c++26	0	0	0	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: array-vs-array comparison still accepted in -std=c++26 (P2865R6 only warns)
 1331	c++14	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++14: constexpr std::array::at() out-of-range is constant-folded instead of a compile error
-1332	c++14	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)
+1332	c++14	1	1	1	B	c++23 下三方全部拒绝（tuple_size<integer_sequence> 三方均未定义/不完整）→ C++23 不复现	C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)
 1333	c++26	0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	C++26: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false
 1334	c++26	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::copyable_function is a type alias of std::function in ftlc (P2548R6 requires a distinct type)
 1335	c++26	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: bind_front<&add> NTTP callable form rejected (P2714R1, rejects-valid)
@@ -150,7 +150,7 @@ number	first_flag	ftlc_c23	gcc_c23	clang_c23	verdict	reason	title
 1884	gnu++20	1	0	0	A	c++23 下 ftlc 拒绝而 gcc/clang 通过 → 缺陷仍复现	C++: `const` object's `operator[](Key)` is rejected as non-const when `Key` is converted from `int` via inheri
 1885	gnu++20	1	0	0	A	c++23 下 ftlc 拒绝而 gcc/clang 通过 → 缺陷仍复现	C++: qualified `TBase::operator()(b)` through a class deriving from `std::function` is rejected by the built-i
 1890	gnu11	1	0	0	A	c++23 下 ftlc 拒绝而 gcc/clang 通过 → 缺陷仍复现	C: inline asm `mov $~0xfa1e0ff3, %[e]` is rejected with `immediate out of range` (Linux kernel arch/x86/includ
-1894	gnu11	1	1	1	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C: file-scope asm with `"" "\0"` string concatenation is rejected (`'"\0"' after a string`) — Linux kernel EXP
+1894	gnu11	1	1	1	B	C issue：-std=c++23 下三方全部拒绝（gcc/clang 报 expected declaration specifiers）；-std=gnu11 下 gcc/clang 通过而 ftlc 仍拒绝 → 该行为只在 gnu11 出现，不是 C++23 issue	C: file-scope asm with `"" "\0"` string concatenation is rejected (`'"\0"' after a string`) — Linux kernel EXP
 1895	gnu11	1	0	0	A	c++23 下 ftlc 拒绝而 gcc/clang 通过 → 缺陷仍复现	C: inline asm `.pushsection`/`.popsection` is rejected (`not supported by FTLC yet`) — Linux kernel LOCK_PREFI
 1923	gnu11	1	0	0	A	c++23 下 ftlc 拒绝而 gcc/clang 通过 → 缺陷仍复现	C: `__has_builtin(__builtin_has_attribute)` is true but the builtin is rejected as undeclared
 1252		0	1	1	A	c++23 下 ftlc 接受而 gcc/clang 拒绝 → 缺陷仍复现	ftlc accepts std:: qualified C macro (std::UINT64_MAX / std::INT32_MAX) — ill-formed

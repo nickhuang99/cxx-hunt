@@ -86,7 +86,7 @@
   "gcc": 1,
   "clang": 1,
   "verdict": "B",
-  "reason": "c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue",
+  "reason": "c++23 下三方都报 static_assert 失败（gcc/ftlc 同：is_aggregate 为 false）→ 该缺陷在 C++23 不复现（C++17 语义争议，gcc 与 ftlc 同判）",
   "title": "ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor"
  },
  {
@@ -166,7 +166,7 @@
   "gcc": 1,
   "clang": 1,
   "verdict": "B",
-  "reason": "c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue",
+  "reason": "c++23 下三方全部拒绝（ftlc/gcc/clang 都报 deleted default constructor）→ 该 repro 在 C++23 不复现",
   "title": "C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)"
  },
  {
@@ -666,7 +666,7 @@
   "gcc": 1,
   "clang": 1,
   "verdict": "B",
-  "reason": "c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue",
+  "reason": "c++23 下三方全部拒绝（tuple_size<integer_sequence> 三方均未定义/不完整）→ C++23 不复现",
   "title": "C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)"
  },
  {
@@ -1516,7 +1516,7 @@
   "gcc": 1,
   "clang": 1,
   "verdict": "B",
-  "reason": "c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue",
+  "reason": "C issue：-std=c++23 下三方全部拒绝（gcc/clang 报 expected declaration specifiers）；-std=gnu11 下 gcc/clang 通过而 ftlc 仍拒绝 → 该行为只在 gnu11 出现，不是 C++23 issue",
   "title": "C: file-scope asm with `\"\" \"\\0\"` string concatenation is rejected (`'\"\\0\"' after a string`) — Linux kernel EXP"
  },
  {

@@ -35,3 +35,12 @@
 
 ## A 名单（不关，122 条）
 见 `final.tsv` verdict 列 = A（完整 122 个号 + 每条理由）。
+
+## 解禁前交付的两份现成文本（PM 01-01 07:0x 令）
+- `close-comments/<number>.md`（40 条 B）：每条 close comment 正文 —— 为什么不属于 C++23 / FTLC 意图 + 实测的 `-std=c++23` 命令与 ftlc / g++ 16.2.0 / clang++ 22.1.8 三行 rc。
+- `close-comments.jsonl`：同一内容的 JSONL（每行 `{"number":N,"action":"close","body":"..."}`），便于 PM 逐条 POST 再 close。
+- `recheck-replies/<number>.md`（122 条 A）：每条补充回帖 —— 一句「Re-tested with -std=c++23 on FTLC 0.5.10 (x64-linux): still reproduces.」+ 命令 + 三列 rc + 一句针对该 issue 的断言（不是通用模板，逐条带各自现象与 rc）。7 条运行时输出不同的（1253/1407/1563/1570/1571/1572/1579）写入了 ftlc 与 gcc/clang 的运行输出对照。
+- `recheck-replies.jsonl`：同上 JSONL（每行 `{"number":N,"body":"..."}`）。
+- C 的 4 条：1890/1895/1923 的 A 回帖命令用 `repro.c`；1894 的 close comment 写明 C++23/c23 三方全拒、只有 gnu11 有差异。
+- 1210 / 1242 的回帖写明「body 把多个片段拼一块，拆开逐个测都复现」。
+- 1327 的 close comment 写明 gcc 只带 -Wc++26-extensions 警告接受、-pedantic-errors 拒。
