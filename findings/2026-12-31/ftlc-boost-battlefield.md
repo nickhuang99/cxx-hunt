@@ -259,3 +259,18 @@
 
 ### local_function 15 个 DIFF
 - 全部报在 `error: expected ';' but found '::'`，行内容为 `declared< resolve< sizeof(boost_local_function_auxXargsX) >::cmp1<0>::cmp2 > boost_local_function_auxXargsX;` —— 即 **#1997** 同一根因（Boost.ScopeExit 的 declared/resolve 惯用法）。测试里 `BOOST_LOCAL_FUNCTION` 展开成 scope_exit 的这个声明。0 新 issue。
+
+### 第十四轮补充：icl 在 `-DBOOST_NO_AUTO_PTR=1` 下的 26 个 DIFF（12:2x–12:4x CST）
+- bind：重跑 77 文件 → 76 双方通过、1 双方拒、**DIFF 0**（证明 auto_ptr 之外无缺陷）。
+- icl：`-DBOOST_NO_AUTO_PTR=1` 后重跑 64 文件：30 双方通过 / 13 ftlc 拒 gcc 过 / 13 ftlc 过 gcc 拒（gcc 侧为评测超时 TIMEOUT 1 个为 gcc 真失败 `fix_tickets.cpp` 'span'）、8 双方拒。
+- 13 个 ftlc 拒全部同一根因：`boost/detail/is_incrementable.hpp:78` 的 `sizeof(is_incrementable_::check_(++x))` 对 `std::string` / `std::vector<int>` 报 `no 'operator++' for ...`。
+- 最小化 6 行：
+  ```cpp
+  #include <string>
+  struct any { template <class T> any(T const&); };
+  int operator++(any const&);
+  int main(){ std::string s; return sizeof(++s); }
+  ```
+  ftlc 0.5.9 rc=1（-std=c++17/c++23），gcc 16.2.0 rc=0，clang 23.1.8 rc=0。→ **新 issue #2013**（godbolt https://godbolt.org/z/Y834aj1h4，comment 8244046115）。
+- 触发面测过：std::string / vector / array / tuple / optional / unique_ptr / deque / list / map / set 全败；string_view / error_code / mutex / 用户 struct（含声明在 namespace std 里的用户 struct）都过；命名调用 `operator++(s)` 过 —— 只 `++s` 操作符语法败。这打破了 `is_incrementable` 检测惯用法。
+- 今日 FTLC issue 累计 **24 条**（#1890…#2013，含本轮 #2008/#2013）。
