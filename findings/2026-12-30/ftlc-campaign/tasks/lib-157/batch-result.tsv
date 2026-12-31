@@ -2,12 +2,12 @@
 02-error-system-error	std::system_error	N2241	1	1	1	n/a	拒绝	system_error(code) and system_error(code, what_arg)
 03-error-terminate-handler	std::terminate_handler	N2179	0	0	0	true	支持	set_terminate returns the previous handler (typedef terminate_handler)
 04-error-throw-with-nested	std::throw_with_nested	N2179	0	0	0	true	支持	throw_with_nested wraps current exception into the thrown object
-05-error-uncaught-exception	std::uncaught_exception	N2179	0	0	0	false	DIFF	uncaught_exception() false normally, true during stack unwinding
+05-error-uncaught-exception	std::uncaught_exception	N2179	0	0	0	true	支持	uncaught_exception() false normally, true during stack unwinding | HP re-run 2026-12-31 20:3x: worker clang run timed out (load); HP three-way re-run identical output → 支持
 06-filesystem	Filesystem library (C++17 under -std=c++11)	P0218R1 (C++17)	1	1	0	n/a	DIFF	std::filesystem is exposed by ftlc under -std=c++11; gcc/clang reject it as C++17
 07-header	Standard library headers (Containers view)	N3337 17.6.1	0	0	0	true	支持	header page (Containers view): <array> header usable
 08-header	Standard library headers (Concurrency support view)	N3337 17.6.1	0	0	0	true	支持	header page (Concurrency support view): <atomic> header usable
 09-header	Standard library headers (Input/output view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ac9e0dd82478
-10-header	Standard library headers (Numerics view)	N3337 17.6.1	0	0	0	false	DIFF	header page (Numerics view): <cfenv> header usable
+10-header	Standard library headers (Numerics view)	N3337 17.6.1	0	0	0	true	支持	header page (Numerics view): <cfenv> header usable | HP re-run 2026-12-31 20:3x: worker clang run timed out (load); HP three-way re-run identical output → 支持
 11-header	Standard library headers (Metaprogramming view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5b90afae03cf
 12-header	Standard library headers (Time view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6d7fce9fee47
 13-header-array	<array>	N3337 20.7.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=882abc83f4a8

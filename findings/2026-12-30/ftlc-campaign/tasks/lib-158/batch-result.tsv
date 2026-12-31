@@ -1,12 +1,12 @@
 01-header-complex	<complex>	N3337 26.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b7f31777b6a1
 02-header-condition-variable	<condition_variable>	N3337 30.5	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec
 03-header-cstdalign	<cstdalign>	N3337 20.8	0	0	0	true	支持	cstdalign header: alignas / __alignas_is_defined
-04-header-cstdbool	<cstdbool>	N3337 20.9	0	0	0	false	DIFF	cstdbool header: bool / __bool_true_false_are_defined
+04-header-cstdbool	<cstdbool>	N3337 20.9	0	0	0	true	支持	cstdbool header: bool / __bool_true_false_are_defined | HP re-run 2026-12-31 20:3x: worker clang run timed out (load); HP three-way re-run identical output → 支持
 05-header-cstddef	<cstddef>	N3337 18.2	1	1	0	n/a	DIFF	cstddef header: size_t/max_align_t/offsetof
 06-header-cstdint	<cstdint>	N3337 18.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=629d46fb6b9b
 07-header-cstring	<cstring>	N3337 21.8	0	0	0	true	支持	cstring header: strcpy/strlen/strcmp
 08-header-ctgmath	<ctgmath>	N3337 26.8.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=4439a7a296ee
-09-header-cuchar	<cuchar>	N3337 20.6	0	0	0	false	DIFF	cuchar header: char16_t literals / sizeof
+09-header-cuchar	<cuchar>	N3337 20.6	0	0	0	true	支持	cuchar header: char16_t literals / sizeof | HP re-run 2026-12-31 20:3x: worker clang run timed out (load); HP three-way re-run identical output → 支持
 10-header-exception	<exception>	N3337 18.8	1	1	0	false	DIFF	gcc/clang 拒 ftlc 接受: gcc=1 clang=1 ftlc=0 ; gcc=0 clang=0? no ; gcc: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/10-header-exception/case.cpp:4:22: error: ‘runtime_error’ is not a member of ‘std’ | clang: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/10-header-exception/case.cpp:4:22: error: no member named 'runtime_error' in namespace 'std'
 11-header-flat-set	<flat_set>	P1222R4 (C++23)	1	1	0	false	DIFF	gcc/clang 拒 ftlc 接受: gcc=1 clang=1 ftlc=0 ; gcc=0 clang=0? no ; gcc: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: ‘flat_set’ is not a member of ‘std’ | clang: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: no member named 'flat_set' in namespace 'std'
 12-header-forward-list	<forward_list>	N3337 23.3.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7805a58bc9b1
