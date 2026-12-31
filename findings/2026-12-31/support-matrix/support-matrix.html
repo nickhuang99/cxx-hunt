@@ -46,13 +46,13 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 </style></head><body>
 <header>
 <h1>FTLC C++ support matrix</h1>
-<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 19:13 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
+<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 19:48 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
 <div class="legend"><span class="ok">✔ Supported</span><span class="no">✘ Not supported</span><span class="un">— Not tested</span></div>
 <p class="sub">判定口径：只以实测行为为准 —— 测试通过=支持；测试没通过（未实现或有 bug 均算）=不支持；未测留白。语言特性与库成员页两层，来源 cppreference 特性/成员表（本地镜像 2025-02-09）与三方实测（ftlc / gcc 16.2.0 / clang 23.1.8）。</p>
 <p class="sub" id="howto-recompute"><b>How to reproduce / 如何复算</b>：<code>python3 findings/2026-12-30/ftlc-campaign/tools/lang-coverage.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/lib-untested.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/support-matrix-html.py</code>（run from the cxx-hunt repo root）</p>
 <div class="stats">
 <div><b>Language features</b><br>160/237 supported · 77 not supported · 0 untested</div>
-<div><b>Library member pages</b><br>2399/3672 tested (1889 supported, 510 not) · 1273 untested</div>
+<div><b>Library member pages</b><br>2545/3672 tested (2032 supported, 513 not) · 1127 untested</div>
 <div><b>ftlc version</b><br>0.5.9 official x64-linux</div>
 </div>
 <nav class="toc">Jump to: 
@@ -1750,7 +1750,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 </tbody></table></div>
 <h2 id="library">C++ library member pages</h2>
 <p class="sub">cppreference member-page universe (3672 pages across C++11..C++26), joined to the campaign test rows (approximate page-name join, same normalization as tools/lib-untested.py). Untested pages appear as —.</p>
-<h3 id="lib-11">C++11 library pages <span class="sub">(1376 total · ✔ 668 · ✘ 122 · — 586)</span></h3>
+<h3 id="lib-11">C++11 library pages <span class="sub">(1376 total · ✔ 763 · ✘ 123 · — 490)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/meta" target="_blank" rel="noopener">meta</a></td>
@@ -2025,8 +2025,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/identifier with special meaning/override" target="_blank" rel="noopener">identifier with special meaning/override</a></td>
 <td>override</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=26ab0db90d72</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv" target="_blank" rel="noopener">numeric/fenv</a></td>
@@ -2379,134 +2379,134 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic flag" target="_blank" rel="noopener">atomic/atomic flag</a></td>
 <td>atomic_flag</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=f6dedea061d8</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic init" target="_blank" rel="noopener">atomic/atomic init</a></td>
 <td>atomic_init</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=0ade138937c4</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/ATOMIC VAR INIT" target="_blank" rel="noopener">atomic/ATOMIC VAR INIT</a></td>
 <td>ATOMIC_VAR_INIT</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=4692d489b063</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/ATOMIC FLAG INIT" target="_blank" rel="noopener">atomic/ATOMIC FLAG INIT</a></td>
 <td>ATOMIC_FLAG_INIT</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=84bc3da1b3e3</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/memory order" target="_blank" rel="noopener">atomic/memory order</a></td>
 <td>memory_order</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=b026324c6904</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/kill dependency" target="_blank" rel="noopener">atomic/kill dependency</a></td>
 <td>kill_dependency</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=401be239b8c9</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic thread fence" target="_blank" rel="noopener">atomic/atomic thread fence</a></td>
 <td>atomic_thread_fence</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=dde3a3e914b5</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic signal fence" target="_blank" rel="noopener">atomic/atomic signal fence</a></td>
 <td>atomic_signal_fence</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=26ab0db90d72</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic store" target="_blank" rel="noopener">atomic/atomic store</a></td>
 <td>atomic_storeatomic_store_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=84bc3da1b3e3</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic load" target="_blank" rel="noopener">atomic/atomic load</a></td>
 <td>atomic_loadatomic_load_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=48a24b70a0b3</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic exchange" target="_blank" rel="noopener">atomic/atomic exchange</a></td>
 <td>atomic_exchangeatomic_exchange_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=9ab908352f80</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic compare exchange" target="_blank" rel="noopener">atomic/atomic compare exchange</a></td>
 <td>atomic_compare_exchange_weakatomic_compare_exchange_weak_explicitatomic_compare_exchange_strongatomic_compare_exchange_strong_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=43a2053278a4</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch add" target="_blank" rel="noopener">atomic/atomic fetch add</a></td>
 <td>atomic_fetch_addatomic_fetch_add_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=33149f70bcf3</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch sub" target="_blank" rel="noopener">atomic/atomic fetch sub</a></td>
 <td>atomic_fetch_subatomic_fetch_sub_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=7bf3d0e1364a</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch and" target="_blank" rel="noopener">atomic/atomic fetch and</a></td>
 <td>atomic_fetch_andatomic_fetch_and_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=d539062fba08</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch or" target="_blank" rel="noopener">atomic/atomic fetch or</a></td>
 <td>atomic_fetch_oratomic_fetch_or_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=5ed36cc98309</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch xor" target="_blank" rel="noopener">atomic/atomic fetch xor</a></td>
 <td>atomic_fetch_xoratomic_fetch_xor_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f2b6c39bd7f9 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic is lock free" target="_blank" rel="noopener">atomic/atomic is lock free</a></td>
 <td>atomic_is_lock_free</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6f6ac77e008e identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic flag test and set" target="_blank" rel="noopener">atomic/atomic flag test and set</a></td>
 <td>atomic_flag_test_and_setatomic_flag_test_and_set_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=0ade138937c4</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic flag clear" target="_blank" rel="noopener">atomic/atomic flag clear</a></td>
 <td>atomic_flag_clearatomic_flag_clear_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 55f997ef85c1 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex" target="_blank" rel="noopener">regex</a></td>
 <td>Regular expressions library</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4439a7a296ee identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/standard library/decay-copy" target="_blank" rel="noopener">standard library/decay-copy</a></td>
 <td>decay-copy</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=-11 md5 - identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/all any none of" target="_blank" rel="noopener">algorithm/all any none of</a></td>
@@ -2535,26 +2535,26 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/move" target="_blank" rel="noopener">algorithm/move</a></td>
 <td>move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=daa8075d6ac5</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/move backward" target="_blank" rel="noopener">algorithm/move backward</a></td>
 <td>move_backward</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=10520295bfb5</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/random shuffle" target="_blank" rel="noopener">algorithm/random shuffle</a></td>
 <td>random_shuffleshuffle</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · std::shuffle 置换正确性与同种子可复现性（序列本身由实现定义，不比较具体值）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/partition copy" target="_blank" rel="noopener">algorithm/partition copy</a></td>
 <td>partition_copy</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=1efd289b1c62</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/is partitioned" target="_blank" rel="noopener">algorithm/is partitioned</a></td>
@@ -2565,8 +2565,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/partition point" target="_blank" rel="noopener">algorithm/partition point</a></td>
 <td>partition_point</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=b039e1926876</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/is sorted" target="_blank" rel="noopener">algorithm/is sorted</a></td>
@@ -2595,14 +2595,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/minmax" target="_blank" rel="noopener">algorithm/minmax</a></td>
 <td>minmax</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · minmax 返回 pair</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/minmax element" target="_blank" rel="noopener">algorithm/minmax element</a></td>
 <td>minmax_element</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=253bbef03037</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/is permutation" target="_blank" rel="noopener">algorithm/is permutation</a></td>
@@ -2685,38 +2685,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/system error" target="_blank" rel="noopener">header/system error</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=1baecc758797</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/scoped allocator" target="_blank" rel="noopener">header/scoped allocator</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=1dcca2335527</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/type traits" target="_blank" rel="noopener">header/type traits</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=31d30eea8d09</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/ratio" target="_blank" rel="noopener">header/ratio</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=ffab65d0912a</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/tuple" target="_blank" rel="noopener">header/tuple</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=b9f7c9eb4e6d</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/typeindex" target="_blank" rel="noopener">header/typeindex</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=2737b49252e2</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/array" target="_blank" rel="noopener">header/array</a></td>
@@ -2733,14 +2733,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/unordered map" target="_blank" rel="noopener">header/unordered map</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=8c8210878b0f</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/unordered set" target="_blank" rel="noopener">header/unordered set</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=ee00735bc014</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/cuchar" target="_blank" rel="noopener">header/cuchar</a></td>
@@ -2751,8 +2751,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/regex" target="_blank" rel="noopener">header/regex</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 b026324c6904 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/cfenv" target="_blank" rel="noopener">header/cfenv</a></td>
@@ -2763,8 +2763,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/random" target="_blank" rel="noopener">header/random</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9f94f756379f identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/chrono" target="_blank" rel="noopener">header/chrono</a></td>
@@ -2805,8 +2805,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/thread" target="_blank" rel="noopener">header/thread</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=b026324c6904</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/codecvt" target="_blank" rel="noopener">header/codecvt</a></td>
@@ -3477,86 +3477,86 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/basic regex" target="_blank" rel="noopener">regex/basic regex</a></td>
 <td>basic_regex</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=d8d3ff8eeac0</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/sub match" target="_blank" rel="noopener">regex/sub match</a></td>
 <td>sub_match</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=5473a295c98f</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/match results" target="_blank" rel="noopener">regex/match results</a></td>
 <td>match_results</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=71399978aab5</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex match" target="_blank" rel="noopener">regex/regex match</a></td>
 <td>regex_match</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · std::regex_match 全串匹配</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex search" target="_blank" rel="noopener">regex/regex search</a></td>
 <td>regex_search</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=d6b4368a3024</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex replace" target="_blank" rel="noopener">regex/regex replace</a></td>
 <td>regex_replace</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=334e59bf2b3c</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex iterator" target="_blank" rel="noopener">regex/regex iterator</a></td>
 <td>regex_iterator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=26ab0db90d72</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex token iterator" target="_blank" rel="noopener">regex/regex token iterator</a></td>
 <td>regex_token_iterator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=603702191eb5</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex error" target="_blank" rel="noopener">regex/regex error</a></td>
 <td>regex_error</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=401be239b8c9</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex traits" target="_blank" rel="noopener">regex/regex traits</a></td>
 <td>regex_traits</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=89f4b0a1ddf3</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/syntax option type" target="_blank" rel="noopener">regex/syntax option type</a></td>
 <td>syntax_option_type</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=4439a7a296ee</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/match flag type" target="_blank" rel="noopener">regex/match flag type</a></td>
 <td>match_flag_type</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=2fe51daae840</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/error type" target="_blank" rel="noopener">regex/error type</a></td>
 <td>error_type</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=1c1041f7228b</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/ecmascript" target="_blank" rel="noopener">regex/ecmascript</a></td>
 <td>Modified ECMAScript-262</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 三方 cc=0 run=0 同输出 md5=393e9f205814</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/tuple/tuple element" target="_blank" rel="noopener">utility/tuple/tuple element</a></td>
@@ -5247,38 +5247,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/operator=" target="_blank" rel="noopener">io/basic fstream/operator=</a></td>
 <td>basic_fstream::operator=</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/swap" target="_blank" rel="noopener">io/basic fstream/swap</a></td>
 <td>basic_fstream::swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/swap2" target="_blank" rel="noopener">io/basic fstream/swap2</a></td>
 <td>swap(std::basic_fstream)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/operator=" target="_blank" rel="noopener">io/basic fstream/operator=</a></td>
 <td>operator=</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/swap" target="_blank" rel="noopener">io/basic fstream/swap</a></td>
 <td>swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/swap2" target="_blank" rel="noopener">io/basic fstream/swap2</a></td>
 <td>std::swap(std::basic_fstream)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic iostream/operator=" target="_blank" rel="noopener">io/basic iostream/operator=</a></td>
@@ -5331,8 +5331,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ios/move" target="_blank" rel="noopener">io/basic ios/move</a></td>
 <td>basic_ios::move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 0337e00744db（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ios/swap" target="_blank" rel="noopener">io/basic ios/swap</a></td>
@@ -5349,8 +5349,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ios/move" target="_blank" rel="noopener">io/basic ios/move</a></td>
 <td>move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 0337e00744db（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ios/swap" target="_blank" rel="noopener">io/basic ios/swap</a></td>
@@ -5361,38 +5361,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/operator=" target="_blank" rel="noopener">io/basic ifstream/operator=</a></td>
 <td>basic_ifstream::operator=</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 6b1b4c2292ab（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/swap" target="_blank" rel="noopener">io/basic ifstream/swap</a></td>
 <td>basic_ifstream::swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/swap2" target="_blank" rel="noopener">io/basic ifstream/swap2</a></td>
 <td>swap(std::basic_ifstream)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/operator=" target="_blank" rel="noopener">io/basic ifstream/operator=</a></td>
 <td>operator=</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 6b1b4c2292ab（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/swap" target="_blank" rel="noopener">io/basic ifstream/swap</a></td>
 <td>swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 16a8328311c6（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/swap2" target="_blank" rel="noopener">io/basic ifstream/swap2</a></td>
 <td>std::swap(std::basic_ifstream)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 04a82c630490（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringbuf/basic stringbuf" target="_blank" rel="noopener">io/basic stringbuf/basic stringbuf</a></td>
@@ -5433,14 +5433,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/basic fstream" target="_blank" rel="noopener">io/basic fstream/basic fstream</a></td>
 <td>basic_fstream::basic_fstream</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 1a8ece40265d（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic fstream/close" target="_blank" rel="noopener">io/basic fstream/close</a></td>
 <td>basic_fstream::close</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 62791329892b（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic istringstream/view" target="_blank" rel="noopener">io/basic istringstream/view</a></td>
@@ -5523,8 +5523,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringstream/view" target="_blank" rel="noopener">io/basic stringstream/view</a></td>
 <td>basic_stringstream::view</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 c81c981580af identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringstream/operator=" target="_blank" rel="noopener">io/basic stringstream/operator=</a></td>
@@ -5547,20 +5547,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ios/init" target="_blank" rel="noopener">io/basic ios/init</a></td>
 <td>basic_ios::init</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 7abfb3581c88（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/basic ifstream" target="_blank" rel="noopener">io/basic ifstream/basic ifstream</a></td>
 <td>basic_ifstream::basic_ifstream</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 cefba159ad89（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ifstream/close" target="_blank" rel="noopener">io/basic ifstream/close</a></td>
 <td>basic_ifstream::close</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 8ede0087a7e9（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/manip/setiosflags" target="_blank" rel="noopener">io/manip/setiosflags</a></td>
@@ -5577,14 +5577,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic filebuf/~basic filebuf" target="_blank" rel="noopener">io/basic filebuf/~basic filebuf</a></td>
 <td>basic_filebuf::~basic_filebuf</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 b9a7cb67b677（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic filebuf/imbue" target="_blank" rel="noopener">io/basic filebuf/imbue</a></td>
 <td>basic_filebuf::imbue</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 9570adc5a25b（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ostringstream/view" target="_blank" rel="noopener">io/basic ostringstream/view</a></td>
@@ -5619,8 +5619,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic/operator arith3" target="_blank" rel="noopener">atomic/atomic/operator arith3</a></td>
 <td>operator&amp;=operator|=operator^=</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 53a7aa3a292a（cc=0 run=0 stdout 逐字节一致）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/thread" target="_blank" rel="noopener">thread</a></td>
@@ -5637,8 +5637,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch min" target="_blank" rel="noopener">atomic/atomic fetch min</a></td>
 <td>atomic_fetch_minatomic_fetch_min_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c no">✘ DIFF</td>
+<td class="note">0.5.9 x64 · 3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -&gt; issue-draft.md (dedup 0)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/thread" target="_blank" rel="noopener">thread</a></td>
@@ -5661,14 +5661,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Clocks</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Duration</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/duration/operator arith4" target="_blank" rel="noopener">chrono/duration/operator arith4</a></td>
@@ -5703,14 +5703,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/duration values" target="_blank" rel="noopener">chrono/duration values</a></td>
 <td>duration_values</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4db533c4d9c6 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Time point</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/time point/operator arith2" target="_blank" rel="noopener">chrono/time point/operator arith2</a></td>
@@ -6327,8 +6327,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/stdexcept" target="_blank" rel="noopener">header/stdexcept</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 8dd4430eaad4 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/stop token" target="_blank" rel="noopener">header/stop token</a></td>
@@ -7179,8 +7179,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/valarray/swap2" target="_blank" rel="noopener">numeric/valarray/swap2</a></td>
 <td>std::swap(std::valarray)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 79e58af808e3 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/ios" target="_blank" rel="noopener">header/ios</a></td>
@@ -7191,8 +7191,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/streambuf" target="_blank" rel="noopener">header/streambuf</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 073729b6ad45 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/istream" target="_blank" rel="noopener">header/istream</a></td>
@@ -7203,8 +7203,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/ostream" target="_blank" rel="noopener">header/ostream</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f805cb515c59 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/cstddef" target="_blank" rel="noopener">header/cstddef</a></td>
@@ -7527,8 +7527,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/stack" target="_blank" rel="noopener">header/stack</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3a5da5b9797e (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/locale" target="_blank" rel="noopener">header/locale</a></td>
@@ -7539,14 +7539,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/basic regex/swap2" target="_blank" rel="noopener">regex/basic regex/swap2</a></td>
 <td>std::swap(std::basic_regex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 非成员 swap(basic_regex)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/match results/swap2" target="_blank" rel="noopener">regex/match results/swap2</a></td>
 <td>std::swap(std::match_results)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 ba529090dfa9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string" target="_blank" rel="noopener">string/basic string</a></td>
@@ -7575,8 +7575,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/valarray/swap2" target="_blank" rel="noopener">numeric/valarray/swap2</a></td>
 <td>swap(std::valarray)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 79e58af808e3 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/valarray/begin2" target="_blank" rel="noopener">numeric/valarray/begin2</a></td>
@@ -9933,14 +9933,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/partition" target="_blank" rel="noopener">algorithm/partition</a></td>
 <td>partition</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 09-algorithm-partition-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b6efdc0f0eae</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/prev permutation" target="_blank" rel="noopener">algorithm/prev permutation</a></td>
 <td>prev_permutation</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 10-algorithm-prev-permutation-prev-permutation; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e0dd96a4c70f</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/copy backward" target="_blank" rel="noopener">algorithm/copy backward</a></td>
@@ -9951,8 +9951,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/partial sort copy" target="_blank" rel="noopener">algorithm/partial sort copy</a></td>
 <td>partial_sort_copy</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 12-algorithm-partial-sort-copy-partial-sort-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6725baad7dd9</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm" target="_blank" rel="noopener">algorithm</a></td>
@@ -9963,8 +9963,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/rotate copy" target="_blank" rel="noopener">algorithm/rotate copy</a></td>
 <td>rotate_copy</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 14-algorithm-rotate-copy-rotate-copy; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 35f11c870c7a</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm" target="_blank" rel="noopener">algorithm</a></td>
@@ -9987,20 +9987,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/stable partition" target="_blank" rel="noopener">algorithm/stable partition</a></td>
 <td>stable_partition</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 18-algorithm-stable-partition-stable-partition; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ad8b656e0a32</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/min element" target="_blank" rel="noopener">algorithm/min element</a></td>
 <td>min_element</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 19-algorithm-min-element-min-element; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 29c5ca7c197c</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/sort heap" target="_blank" rel="noopener">algorithm/sort heap</a></td>
 <td>sort_heap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 20-algorithm-sort-heap-sort-heap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 87318b7c967a</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm" target="_blank" rel="noopener">algorithm</a></td>
@@ -10546,7 +10546,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <td class="note">0.5.9 x64 · is_polymorphic 多态类/非多态类</td>
 </tr>
 </tbody></table></div>
-<h3 id="lib-17">C++17 library pages <span class="sub">(417 total · ✔ 230 · ✘ 92 · — 95)</span></h3>
+<h3 id="lib-17">C++17 library pages <span class="sub">(417 total · ✔ 233 · ✘ 92 · — 92)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/filesystem" target="_blank" rel="noopener">filesystem</a></td>
@@ -12651,14 +12651,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/regex match" target="_blank" rel="noopener">regex/regex match</a></td>
 <td>std::regex_match</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · std::regex_match 全串匹配</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/basic regex/swap2" target="_blank" rel="noopener">regex/basic regex/swap2</a></td>
 <td>swap(std::basic_regex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 非成员 swap(basic_regex)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric" target="_blank" rel="noopener">numeric</a></td>
@@ -13029,8 +13029,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/minmax" target="_blank" rel="noopener">algorithm/minmax</a></td>
 <td>minmax</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · minmax 返回 pair</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/for each" target="_blank" rel="noopener">algorithm/for each</a></td>
@@ -13051,7 +13051,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <td class="note">0.5.9 x64 · case md5 8e9f380679b70408edc38553ac2ac120 same; neg_const_src_move 三方一致</td>
 </tr>
 </tbody></table></div>
-<h3 id="lib-20">C++20 library pages <span class="sub">(963 total · ✔ 624 · ✘ 105 · — 234)</span></h3>
+<h3 id="lib-20">C++20 library pages <span class="sub">(963 total · ✔ 662 · ✘ 106 · — 195)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/feature test" target="_blank" rel="noopener">feature test</a></td>
@@ -13116,8 +13116,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/is constant evaluated" target="_blank" rel="noopener">types/is constant evaluated</a></td>
 <td>is_constant_evaluated</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 5928dd99059f identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/source location" target="_blank" rel="noopener">utility/source location</a></td>
@@ -13446,20 +13446,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/input range" target="_blank" rel="noopener">ranges/input range</a></td>
 <td>ranges::input_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 3837950762bf identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/output range" target="_blank" rel="noopener">ranges/output range</a></td>
 <td>ranges::output_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 62770763b868 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/forward range" target="_blank" rel="noopener">ranges/forward range</a></td>
 <td>ranges::forward_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 e2132f56fa2a identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/bidirectional range" target="_blank" rel="noopener">ranges/bidirectional range</a></td>
@@ -13470,8 +13470,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/random access range" target="_blank" rel="noopener">ranges/random access range</a></td>
 <td>ranges::random_access_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 79ffe7289c5a identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/contiguous range" target="_blank" rel="noopener">ranges/contiguous range</a></td>
@@ -13482,38 +13482,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/common range" target="_blank" rel="noopener">ranges/common range</a></td>
 <td>ranges::common_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 386dde9a6b91 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/viewable range" target="_blank" rel="noopener">ranges/viewable range</a></td>
 <td>ranges::viewable_range</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c no">✘ DIFF</td>
+<td class="note">0.5.9 x64 · 3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; known #1421 (C++23: view concept omits movable, enable_view accepts a private view_base) — same root cause at -std=c++20: ftlc view=1/viewable=1 for a view_base type with movable=false <a href="https://github.com/rysana-os/ftlc/issues/1421" target="_blank" rel="noopener">#1421</a></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/view interface" target="_blank" rel="noopener">ranges/view interface</a></td>
 <td>ranges::view_interface</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 81423f23a9fd identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/subrange" target="_blank" rel="noopener">ranges/subrange</a></td>
 <td>ranges::subrange</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 17e7e7c33ad9 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/empty view" target="_blank" rel="noopener">ranges/empty view</a></td>
 <td>ranges::empty_viewviews::empty</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4f74b5287e93 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/single view" target="_blank" rel="noopener">ranges/single view</a></td>
 <td>ranges::single_viewviews::single</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 112f081d45e5 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/iota view" target="_blank" rel="noopener">ranges/iota view</a></td>
@@ -13536,8 +13536,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/ref view" target="_blank" rel="noopener">ranges/ref view</a></td>
 <td>ranges::ref_view</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 06f7b239ec86 identical ; ref_view::base() aliases the underlying vector; mutation reflected</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/owning view" target="_blank" rel="noopener">ranges/owning view</a></td>
@@ -13548,38 +13548,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/filter view" target="_blank" rel="noopener">ranges/filter view</a></td>
 <td>ranges::filter_viewviews::filter</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 a8a85a6cbb31 identical ; filter_view base()/size via base; empty result for &gt;4 threshold edge</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view" target="_blank" rel="noopener">ranges/transform view</a></td>
 <td>ranges::transform_viewviews::transform</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 b3d5d80130ee identical ; transform_view::size() and base() on sized input</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take view" target="_blank" rel="noopener">ranges/take view</a></td>
 <td>ranges::take_viewviews::take</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f40bb3da0eb5 identical ; take(3) of 5; take(10) clamps; take_view::size(), base()</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take while view" target="_blank" rel="noopener">ranges/take while view</a></td>
 <td>ranges::take_while_viewviews::take_while</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9ae0ea9e3c9c identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/drop view" target="_blank" rel="noopener">ranges/drop view</a></td>
 <td>ranges::drop_viewviews::drop</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 3ba3d189d378 identical ; drop(2) of 5; drop(10) -&gt; empty; drop_view::size()/base()</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/drop while view" target="_blank" rel="noopener">ranges/drop while view</a></td>
 <td>ranges::drop_while_viewviews::drop_while</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 87dd86261db1 identical ; drop_while drops leading &lt;3 only; subsequent 1,2 kept; base()</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/join view" target="_blank" rel="noopener">ranges/join view</a></td>
@@ -13590,26 +13590,26 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/lazy split view" target="_blank" rel="noopener">ranges/lazy split view</a></td>
 <td>ranges::lazy_split_viewviews::lazy_split</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 3b08fbf55ea2 identical ; lazy_split &#x27;,&#x27; on &#x27;a,bb,,c&#x27; -&gt; 4 pieces/4 chars; multi-char pattern string_view &#x27;--&#x27; -&gt; 3 pieces</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/split view" target="_blank" rel="noopener">ranges/split view</a></td>
 <td>ranges::split_viewviews::split</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 5f625d7988d9 identical ; split with string_view(&quot;,&quot;) pattern (C++20 range-pattern form); 4 pieces/4 chars; multi-char pattern &#x27;bb&#x27; -&gt; 2</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/view counted" target="_blank" rel="noopener">ranges/view counted</a></td>
 <td>views::counted</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9a2c2c623383 identical ; views::counted(iter,3) is random_access; std::counted_iterator count()/deref</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/common view" target="_blank" rel="noopener">ranges/common view</a></td>
 <td>ranges::common_viewviews::common</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 1fd15943f3db identical ; take_while_view is not common_range (begin/end sentinel differ); views::common makes it common_range; iteration count and base() preserved</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/reverse view" target="_blank" rel="noopener">ranges/reverse view</a></td>
@@ -13620,14 +13620,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view" target="_blank" rel="noopener">ranges/elements view</a></td>
 <td>ranges::elements_viewviews::elements</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 bd5e3d9d9147 identical ; elements&lt;1&gt; on vector&lt;pair&lt;int,string&gt;&gt; sums size; elements&lt;0&gt; on tuple&lt;int,char&gt; via views::elements</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/keys view" target="_blank" rel="noopener">ranges/keys view</a></td>
 <td>ranges::keys_viewviews::keys</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 7a930a3a8350 identical ; views::keys(vector&lt;pair&lt;int,double&gt;&gt;) is elements_view&lt;ref_view,...&gt;,0; views::keys(std::map)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/values view" target="_blank" rel="noopener">ranges/values view</a></td>
@@ -15318,8 +15318,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/is bounded array" target="_blank" rel="noopener">types/is bounded array</a></td>
 <td>is_bounded_array</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · [page types/is_bounded_array] type trait is_bounded_array：int[3] / int[2][3] / int / int[]</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/is unbounded array" target="_blank" rel="noopener">types/is unbounded array</a></td>
@@ -15792,8 +15792,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/subrange/get" target="_blank" rel="noopener">ranges/subrange/get</a></td>
 <td>get(std::ranges::subrange)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 27ab228eeae7 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/container/array" target="_blank" rel="noopener">container/array</a></td>
@@ -15804,8 +15804,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/subrange/tuple size" target="_blank" rel="noopener">ranges/subrange/tuple size</a></td>
 <td>std::tuple_size</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 ee36598f880a identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/container/array/swap2" target="_blank" rel="noopener">container/array/swap2</a></td>
@@ -16032,56 +16032,56 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator cmp" target="_blank" rel="noopener">iterator/counted iterator/operator cmp</a></td>
 <td>operator==operator</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 b8cb324967de identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator cmp2" target="_blank" rel="noopener">iterator/counted iterator/operator cmp2</a></td>
 <td>operator==(default_sentinel_t)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f2fde938d453 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator+" target="_blank" rel="noopener">iterator/counted iterator/operator+</a></td>
 <td>operator+</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 e1c75e5afb27 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator-" target="_blank" rel="noopener">iterator/counted iterator/operator-</a></td>
 <td>operator-</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 43bd5eecc197 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator-2" target="_blank" rel="noopener">iterator/counted iterator/operator-2</a></td>
 <td>operator-(default_sentinel_t)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6fbd6723b9ba identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/iter move" target="_blank" rel="noopener">iterator/counted iterator/iter move</a></td>
 <td>iter_move</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 928b46fd62c4 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/iter swap" target="_blank" rel="noopener">iterator/counted iterator/iter swap</a></td>
 <td>iter_swap</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 3949fbb141ae identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/iterator traits" target="_blank" rel="noopener">iterator/counted iterator/iterator traits</a></td>
 <td>iterator_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6ce7262dcb5f identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/counted iterator" target="_blank" rel="noopener">iterator/counted iterator/counted iterator</a></td>
 <td>(constructor)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 7514af779def identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator=" target="_blank" rel="noopener">iterator/counted iterator/operator=</a></td>
@@ -16092,50 +16092,50 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/base" target="_blank" rel="noopener">iterator/counted iterator/base</a></td>
 <td>base</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 0d98281dad15 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/count" target="_blank" rel="noopener">iterator/counted iterator/count</a></td>
 <td>count</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 0933b2605e0c identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator*" target="_blank" rel="noopener">iterator/counted iterator/operator*</a></td>
 <td>operator*operator-&gt;</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6ad95d63ff46 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator at" target="_blank" rel="noopener">iterator/counted iterator/operator at</a></td>
 <td>operator[]</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 14b65a89abfa identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator arith" target="_blank" rel="noopener">iterator/counted iterator/operator arith</a></td>
 <td>operator++operator++(int)operator+=operator+operator--operator--(int)operator-=operator-</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 2d5d962fb5bf identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator cmp2" target="_blank" rel="noopener">iterator/counted iterator/operator cmp2</a></td>
 <td>operator==(std::default_sentinel)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f2fde938d453 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/operator-2" target="_blank" rel="noopener">iterator/counted iterator/operator-2</a></td>
 <td>operator-(std::default_sentinel_t)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6fbd6723b9ba identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/counted iterator/iterator traits" target="_blank" rel="noopener">iterator/counted iterator/iterator traits</a></td>
 <td>std::iterator_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6ce7262dcb5f identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/rend" target="_blank" rel="noopener">iterator/rend</a></td>
@@ -16146,74 +16146,74 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/operator cmp" target="_blank" rel="noopener">iterator/common iterator/operator cmp</a></td>
 <td>operator==</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 7d76255f171c identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/operator-" target="_blank" rel="noopener">iterator/common iterator/operator-</a></td>
 <td>operator-</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 dcb34d873375 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/iter move" target="_blank" rel="noopener">iterator/common iterator/iter move</a></td>
 <td>iter_move</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 ec135f9a5296 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/iter swap" target="_blank" rel="noopener">iterator/common iterator/iter swap</a></td>
 <td>iter_swap</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 26eafe8d0d01 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/incrementable traits" target="_blank" rel="noopener">iterator/common iterator/incrementable traits</a></td>
 <td>incrementable_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 934a398213b8 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/iterator traits" target="_blank" rel="noopener">iterator/common iterator/iterator traits</a></td>
 <td>iterator_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 8481f3ffddaf identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/common iterator" target="_blank" rel="noopener">iterator/common iterator/common iterator</a></td>
 <td>(constructor)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 dfe70b925521 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/operator=" target="_blank" rel="noopener">iterator/common iterator/operator=</a></td>
 <td>operator=</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 73ff549f2846 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/operator*" target="_blank" rel="noopener">iterator/common iterator/operator*</a></td>
 <td>operator*operator-&gt;</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 77228860cbca identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/operator arith" target="_blank" rel="noopener">iterator/common iterator/operator arith</a></td>
 <td>operator++operator++(int)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 70a6eae2f257 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/incrementable traits" target="_blank" rel="noopener">iterator/common iterator/incrementable traits</a></td>
 <td>std::incrementable_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 934a398213b8 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/common iterator/iterator traits" target="_blank" rel="noopener">iterator/common iterator/iterator traits</a></td>
 <td>std::iterator_traits</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 8481f3ffddaf identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator" target="_blank" rel="noopener">iterator</a></td>
@@ -16242,8 +16242,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/back inserter" target="_blank" rel="noopener">iterator/back inserter</a></td>
 <td>back_inserter</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 b6042070e47f identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/move iterator/operator cmp2" target="_blank" rel="noopener">iterator/move iterator/operator cmp2</a></td>
@@ -16440,44 +16440,44 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic syncbuf/get allocator" target="_blank" rel="noopener">io/basic syncbuf/get allocator</a></td>
 <td>basic_syncbuf::get_allocator</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9a0da357e5f7 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic syncbuf/set emit on sync" target="_blank" rel="noopener">io/basic syncbuf/set emit on sync</a></td>
 <td>basic_syncbuf::set_emit_on_sync</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 ad51af55bf11 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic syncbuf/sync" target="_blank" rel="noopener">io/basic syncbuf/sync</a></td>
 <td>basic_syncbuf::sync</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 ccbcc4e49f4b identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic syncbuf/swap2" target="_blank" rel="noopener">io/basic syncbuf/swap2</a></td>
 <td>swap(std::basic_syncbuf)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 e31bf6e1fc5c identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic syncbuf/swap2" target="_blank" rel="noopener">io/basic syncbuf/swap2</a></td>
 <td>std::swap(std::basic_syncbuf)</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 e31bf6e1fc5c identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringstream/view" target="_blank" rel="noopener">io/basic stringstream/view</a></td>
 <td>basic_stringstream::view</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 c81c981580af identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringstream/view" target="_blank" rel="noopener">io/basic stringstream/view</a></td>
 <td>view</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 c81c981580af identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic istringstream/view" target="_blank" rel="noopener">io/basic istringstream/view</a></td>
@@ -16530,20 +16530,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic stringstream/str" target="_blank" rel="noopener">io/basic stringstream/str</a></td>
 <td>basic_stringstream::str</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 1c328ddf688b identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/manip/unitbuf" target="_blank" rel="noopener">io/manip/unitbuf</a></td>
 <td>unitbufnounitbuf</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 3bb3818a0d0b identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/manip/endl" target="_blank" rel="noopener">io/manip/endl</a></td>
 <td>endl</td>
-<td class="c ok">✔ 支持</td>
-<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 257562ad54a9 identical</td>
+<td class="c untested">— untested</td>
+<td class="note"></td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/basic ostringstream/str" target="_blank" rel="noopener">io/basic ostringstream/str</a></td>
@@ -16674,14 +16674,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic is lock free" target="_blank" rel="noopener">atomic/atomic is lock free</a></td>
 <td>atomic_is_lock_free</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6f6ac77e008e identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic flag clear" target="_blank" rel="noopener">atomic/atomic flag clear</a></td>
 <td>atomic_flag_clearatomic_flag_clear_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 55f997ef85c1 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic/compare exchange" target="_blank" rel="noopener">atomic/atomic/compare exchange</a></td>
@@ -16722,8 +16722,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>chrono I/O</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/system clock/from stream" target="_blank" rel="noopener">chrono/system clock/from stream</a></td>
@@ -16806,8 +16806,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Calendar</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/day/operator cmp" target="_blank" rel="noopener">chrono/day/operator cmp</a></td>
@@ -17094,8 +17094,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Time of day</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/month day/operator cmp" target="_blank" rel="noopener">chrono/month day/operator cmp</a></td>
@@ -17148,8 +17148,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono" target="_blank" rel="noopener">chrono</a></td>
 <td>Time zone</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 95a497a29ae8 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/year month day last/operator cmp" target="_blank" rel="noopener">chrono/year month day last/operator cmp</a></td>
@@ -17376,8 +17376,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/duration values" target="_blank" rel="noopener">chrono/duration values</a></td>
 <td>duration_values</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4db533c4d9c6 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/time point/operator arith2" target="_blank" rel="noopener">chrono/time point/operator arith2</a></td>
@@ -17538,8 +17538,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/starts with" target="_blank" rel="noopener">string/basic string/starts with</a></td>
 <td>basic_string::starts_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 0008fc87bc93 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/ends with" target="_blank" rel="noopener">string/basic string/ends with</a></td>
@@ -17550,20 +17550,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/erase2" target="_blank" rel="noopener">string/basic string/erase2</a></td>
 <td>erase(std::basic_string)erase_if(std::basic_string)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 7b058e817a0d identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/operator cmp" target="_blank" rel="noopener">string/basic string/operator cmp</a></td>
 <td>operator==operator!=operatoroperator&gt;operatoroperator&gt;=operator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 1830c4e23634 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/starts with" target="_blank" rel="noopener">string/basic string/starts with</a></td>
 <td>starts_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 0008fc87bc93 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/ends with" target="_blank" rel="noopener">string/basic string/ends with</a></td>
@@ -17574,14 +17574,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/starts with" target="_blank" rel="noopener">string/basic string view/starts with</a></td>
 <td>basic_string_view::starts_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 cf18b4c34de2 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/ends with" target="_blank" rel="noopener">string/basic string view/ends with</a></td>
 <td>basic_string_view::ends_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 bd37c9a3af4b identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/operator cmp" target="_blank" rel="noopener">string/basic string view/operator cmp</a></td>
@@ -17598,8 +17598,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/deduction guides" target="_blank" rel="noopener">string/basic string view/deduction guides</a></td>
 <td>Deduction guides</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 297d147b5370 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/string view" target="_blank" rel="noopener">header/string view</a></td>
@@ -17610,14 +17610,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/starts with" target="_blank" rel="noopener">string/basic string view/starts with</a></td>
 <td>starts_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 cf18b4c34de2 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/ends with" target="_blank" rel="noopener">string/basic string view/ends with</a></td>
 <td>ends_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 bd37c9a3af4b identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/hash" target="_blank" rel="noopener">string/basic string view/hash</a></td>
@@ -17628,8 +17628,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/multibyte/wcsrtombs" target="_blank" rel="noopener">string/multibyte/wcsrtombs</a></td>
 <td>wcsrtombs</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 297d147b5370 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/multibyte/mbrtoc32" target="_blank" rel="noopener">string/multibyte/mbrtoc32</a></td>
@@ -17646,14 +17646,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/compare" target="_blank" rel="noopener">string/basic string/compare</a></td>
 <td>basic_string::compare</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 ca2b5716c136 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string/swap2" target="_blank" rel="noopener">string/basic string/swap2</a></td>
 <td>swap(std::basic_string)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 671cd574a43a identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view" target="_blank" rel="noopener">string/basic string view</a></td>
@@ -17664,8 +17664,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/compare" target="_blank" rel="noopener">string/basic string view/compare</a></td>
 <td>basic_string_view::compare</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 803c967d214c identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view" target="_blank" rel="noopener">string/basic string view</a></td>
@@ -17706,8 +17706,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/sub match/operator cmp" target="_blank" rel="noopener">regex/sub match/operator cmp</a></td>
 <td>operator==operator!=operatoroperatoroperator&gt;operator&gt;=operator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 863d5c57b0c1 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/chrono/duration" target="_blank" rel="noopener">chrono/duration</a></td>
@@ -17724,8 +17724,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/standard library/decay-copy" target="_blank" rel="noopener">standard library/decay-copy</a></td>
 <td>decay-copy</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=-11 md5 - identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/bitset" target="_blank" rel="noopener">header/bitset</a></td>
@@ -17736,8 +17736,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/endian" target="_blank" rel="noopener">types/endian</a></td>
 <td>endian</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 126f05feb572 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/has single bit" target="_blank" rel="noopener">numeric/has single bit</a></td>
@@ -17832,14 +17832,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/subrange kind" target="_blank" rel="noopener">ranges/subrange kind</a></td>
 <td>ranges::subrange_kind</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 6d70e5096ba6 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/subrange/tuple element" target="_blank" rel="noopener">ranges/subrange/tuple element</a></td>
 <td>std::tuple_element</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4439a7a296ee identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/variant/operator cmp" target="_blank" rel="noopener">utility/variant/operator cmp</a></td>
@@ -18174,8 +18174,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex/sub match/swap" target="_blank" rel="noopener">regex/sub match/swap</a></td>
 <td>sub_match::swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 796e5178b801 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/bit" target="_blank" rel="noopener">utility/bit</a></td>
@@ -18252,8 +18252,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/regex" target="_blank" rel="noopener">regex</a></td>
 <td>Regular expressions library</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 4439a7a296ee identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/format/basic format arg/handle" target="_blank" rel="noopener">utility/format/basic format arg/handle</a></td>
@@ -18594,8 +18594,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take view/sentinel" target="_blank" rel="noopener">ranges/take view/sentinel</a></td>
 <td>sentinel</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · take_view sentinel 与迭代器比较</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/standard library" target="_blank" rel="noopener">standard library</a></td>
@@ -18606,122 +18606,122 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/iterator/operator cmp" target="_blank" rel="noopener">ranges/elements view/iterator/operator cmp</a></td>
 <td>operator==operatoroperator&gt;operatoroperator&gt;=operator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · elements_view 迭代器比较 ==/&lt; </td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/iterator/operator arith2" target="_blank" rel="noopener">ranges/elements view/iterator/operator arith2</a></td>
 <td>operator+operator-</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · elements_view 迭代器 + - 与 +=</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/iterator" target="_blank" rel="noopener">ranges/transform view/iterator</a></td>
 <td>iterator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · transform_view 迭代器 解引用/++/[]</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/sentinel/operator cmp" target="_blank" rel="noopener">ranges/elements view/sentinel/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · elements_view sentinel 与迭代器 ==</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/sentinel/operator-" target="_blank" rel="noopener">ranges/elements view/sentinel/operator-</a></td>
 <td>operator-</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · sentinel - iterator 得距离</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/iterator/operator*" target="_blank" rel="noopener">ranges/elements view/iterator/operator*</a></td>
 <td>operator*</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · elements_view 解引用/-&gt;/operator[]</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/elements view/iterator/operator at" target="_blank" rel="noopener">ranges/elements view/iterator/operator at</a></td>
 <td>operator[]</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · elements_view iterator operator[] (at)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/join view/iterator/operator cmp" target="_blank" rel="noopener">ranges/join view/iterator/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · join_view 迭代器之间 ==</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/join view/iterator/iter move" target="_blank" rel="noopener">ranges/join view/iterator/iter move</a></td>
 <td>iter_move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · ranges::iter_move(join_view::iterator)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/join view/iterator/iter swap" target="_blank" rel="noopener">ranges/join view/iterator/iter swap</a></td>
 <td>iter_swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · ranges::iter_swap(join_view::iterator, ...)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/join view/sentinel/operator cmp" target="_blank" rel="noopener">ranges/join view/sentinel/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · join_view iterator == sentinel</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/filter view/iterator" target="_blank" rel="noopener">ranges/filter view/iterator</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · filter_view iterator 构造/解引用</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/filter view/iterator" target="_blank" rel="noopener">ranges/filter view/iterator</a></td>
 <td>iter_move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · filter_view iterator 构造/解引用</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/filter view/iterator" target="_blank" rel="noopener">ranges/filter view/iterator</a></td>
 <td>iter_swap</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · filter_view iterator 构造/解引用</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/filter view/sentinel" target="_blank" rel="noopener">ranges/filter view/sentinel</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · filter_view sentinel 与迭代器比较</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/iterator/operator cmp" target="_blank" rel="noopener">ranges/transform view/iterator/operator cmp</a></td>
 <td>operator==operatoroperator&gt;operatoroperator&gt;=operator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · transform_view 迭代器 ==/&lt;</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/iterator/operator arith2" target="_blank" rel="noopener">ranges/transform view/iterator/operator arith2</a></td>
 <td>operator+operator-</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · transform_view 迭代器 +/-</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/iterator/iter move" target="_blank" rel="noopener">ranges/transform view/iterator/iter move</a></td>
 <td>iter_move</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · ranges::iter_move(transform_view::iterator)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/sentinel/operator cmp" target="_blank" rel="noopener">ranges/transform view/sentinel/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · transform_view iterator == sentinel</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/transform view/sentinel/operator-" target="_blank" rel="noopener">ranges/transform view/sentinel/operator-</a></td>
 <td>operator-</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · sentinel - iterator 距离</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/iterator/default sentinel" target="_blank" rel="noopener">iterator/default sentinel</a></td>
@@ -18732,20 +18732,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/lazy split view/inner iterator" target="_blank" rel="noopener">ranges/lazy split view/inner iterator</a></td>
 <td>inner_iterator</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · lazy_split_view inner iterator 解引用</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take view/sentinel/operator cmp" target="_blank" rel="noopener">ranges/take view/sentinel/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · take_view sentinel == iterator</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take while view/sentinel/operator cmp" target="_blank" rel="noopener">ranges/take while view/sentinel/operator cmp</a></td>
 <td>operator==</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · take_while sentinel == iterator</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/view" target="_blank" rel="noopener">ranges/view</a></td>
@@ -18816,8 +18816,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/random shuffle" target="_blank" rel="noopener">algorithm/random shuffle</a></td>
 <td>random_shuffleshuffle</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · std::shuffle 置换正确性与同种子可复现性（序列本身由实现定义，不比较具体值）</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/algorithm/is execution policy" target="_blank" rel="noopener">algorithm/is execution policy</a></td>
@@ -18832,7 +18832,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <td class="note"></td>
 </tr>
 </tbody></table></div>
-<h3 id="lib-23">C++23 library pages <span class="sub">(577 total · ✔ 317 · ✘ 99 · — 161)</span></h3>
+<h3 id="lib-23">C++23 library pages <span class="sub">(577 total · ✔ 319 · ✘ 99 · — 159)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/named req/LayoutMapping" target="_blank" rel="noopener">named req/LayoutMapping</a></td>
@@ -20763,8 +20763,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/string/basic string view/ends with" target="_blank" rel="noopener">string/basic string view/ends with</a></td>
 <td>basic_string_view::ends_with</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 bd37c9a3af4b identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/unreachable" target="_blank" rel="noopener">utility/unreachable</a></td>
@@ -20799,8 +20799,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/ostream" target="_blank" rel="noopener">header/ostream</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f805cb515c59 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/map" target="_blank" rel="noopener">header/map</a></td>
@@ -22297,7 +22297,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <td class="note"></td>
 </tr>
 </tbody></table></div>
-<h3 id="lib-26">C++26 library pages <span class="sub">(250 total · ✔ 22 · ✘ 49 · — 179)</span></h3>
+<h3 id="lib-26">C++26 library pages <span class="sub">(250 total · ✔ 27 · ✘ 50 · — 173)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/execution" target="_blank" rel="noopener">execution</a></td>
@@ -22626,8 +22626,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch min" target="_blank" rel="noopener">atomic/atomic fetch min</a></td>
 <td>atomic_fetch_minatomic_fetch_min_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c no">✘ DIFF</td>
+<td class="note">0.5.9 x64 · 3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; NEW candidate -&gt; issue-draft.md (dedup 0)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/thread/stoppable-source（页面不存在）" target="_blank" rel="noopener">thread/stoppable-source（页面不存在）</a></td>
@@ -23004,8 +23004,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic fetch xor" target="_blank" rel="noopener">atomic/atomic fetch xor</a></td>
 <td>atomic_fetch_xoratomic_fetch_xor_explicit</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 f2b6c39bd7f9 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/atomic/atomic" target="_blank" rel="noopener">atomic/atomic</a></td>
@@ -23370,8 +23370,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/random" target="_blank" rel="noopener">header/random</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9f94f756379f identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/simd/basic simd" target="_blank" rel="noopener">numeric/simd/basic simd</a></td>
@@ -23418,8 +23418,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/regex" target="_blank" rel="noopener">header/regex</a></td>
 <td></td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 b026324c6904 identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/text/text encoding/hash" target="_blank" rel="noopener">text/text encoding/hash</a></td>
@@ -23730,8 +23730,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/ranges/take while view" target="_blank" rel="noopener">ranges/take while view</a></td>
 <td>take_while_viewviews::take_while</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 9ae0ea9e3c9c identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/container/inplace vector/inplace vector" target="_blank" rel="noopener">container/inplace vector/inplace vector</a></td>
@@ -23778,8 +23778,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/is constant evaluated" target="_blank" rel="noopener">types/is constant evaluated</a></td>
 <td>is_constant_evaluated</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 3-way cc=0 run=0 md5 5928dd99059f identical</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/types/is base of" target="_blank" rel="noopener">types/is base of</a></td>
