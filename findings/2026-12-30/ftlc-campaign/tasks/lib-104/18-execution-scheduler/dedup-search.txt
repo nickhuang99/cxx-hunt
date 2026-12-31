@@ -1,0 +1,16 @@
+dedup search for lib-104/18-execution-scheduler
+feature: std::execution::scheduler concept
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #109 [closed] x64 immintrin.h lacks _mm_rcp14_pd with AVX-512F and VL enabled (score=2)
+   #121 [closed] A concept with the same name as a std:: class template is rejected in template <C T> (score=2)
+   #147 [closed] A concept with the same name as a class template of an outer namespace is not found in `template<C T>` (score=2)
+   #170 [closed] `std::span<int>()` is rejected when the program has a concept named `span` in any namespace (score=2)
+   #242 [closed] Accept std::filesystem::directory_iterator in std::ranges::all_of (score=2)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=2)
+   #312 [closed] A concept in any namespace hides a member function template of the same name (score=2)
+
+2) GitHub API search execution scheduler concept
+   status: ok(-4) total=None

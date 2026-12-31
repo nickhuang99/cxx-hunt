@@ -1,0 +1,15 @@
+# 02-container-mdspan-submdspan-mapping-result -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1 for ftlc; clang = clang++ 23.1.7 with libstdc++ 16.2.0 headers (-nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++)
+NOTE: brief named clang 23.1.8 at /mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ (that binary is 22.1.8 and assert-crashes on -std=c++26 libstdc++16 _CwOperators); clang column is 23.1.7 /mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=1
+run gcc   rc=0 md5=c30f7472766d out='8\n'
+run clang rc=0 md5=c30f7472766d out='8\n'
+ftlc cc=1 err="/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp:3:28: error: 'std::submdspan_mapping_result' does not name a type"
+
+run_same=false
+
+verdict=DIFF
+note=gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp:3:28: error: 'std::submdspan_mapping_result' does not name a type

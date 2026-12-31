@@ -1,0 +1,16 @@
+dedup search for lib-104/02-container-mdspan-submdspan-mapping-result
+feature: std::submdspan_mapping_result
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #791 [open] `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layout_left` (score=5)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=3)
+   #9 [closed] Overload resolution: braced aggregate argument incorrectly ambiguous after a class member (score=3)
+   #230 [closed] C++ library: unordered_map, unordered_set and deque call user-defined free through ADL (score=3)
+   #789 [closed] `flat_map::erase` leaves mismatched key/value sizes when a mapped move assignment throws (score=3)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=2)
+
+2) GitHub API search submdspan_mapping_result
+   status: ok(-4) total=None

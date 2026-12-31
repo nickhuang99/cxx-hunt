@@ -1,0 +1,582 @@
+{
+ "01-container-mdspan-strided-slice": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:17: error: 'strided_slice' is not a member of 'std'\n    6 |   auto s = std::strided_slice<std::dynamic_extent, 2, 1>{};\n      |                 ^~~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/01-container-mdspan-strided-slice/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:17: error: no member named 'strided_slice' in namespace 'std'\n    6 |   auto s = std::strided_slice<std::dynamic_extent, 2, 1>{};\n      |                 ^~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:52: error: expected unqualified-id\n    6 |   auto s = std::strided_slice<std::dynamic_extent, 2, 1>{};\n      |                                                    ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:51: error: expected ';' at end of declaration\n    6 |   auto s = std::strided_slice<std::dynamic_extent, 2, 1>{};\n      |                                                   ^\n      |                                                   ;\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/01-container-mdspan-strided-slice/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:12: error: use of undeclared identifier 'strided_slice'\n  6 │   auto s = std::strided_slice<std::dynamic_extent, 2, 1>{};\n    │            ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/01-container-mdspan-strided-slice/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:17: error: 'strided_slice' is not a member of 'std' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/01-container-mdspan-strided-slice/case.cpp:6:12: error: use of undeclared identifier 'strided_slice'",
+  "std": "c++26"
+ },
+ "02-container-mdspan-submdspan-mapping-result": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "c30f7472766d25af1dc80b3ffc9a58c7",
+   "out": "8\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/02-container-mdspan-submdspan-mapping-result/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "c30f7472766d25af1dc80b3ffc9a58c7",
+   "out": "8\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/02-container-mdspan-submdspan-mapping-result/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp:3:28: error: 'std::submdspan_mapping_result' does not name a type\n  3 │ int main(){ using R = std::submdspan_mapping_result<std::layout_right::mapping<std::extents<int,2,3>>>;\n    │                            ^^^^^^^^^^^^^^^^^^^^^^^^\n    note: 2 follow-on errors suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/02-container-mdspan-submdspan-mapping-result/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/02-container-mdspan-submdspan-mapping-result/case.cpp:3:28: error: 'std::submdspan_mapping_result' does not name a type",
+  "std": "c++26"
+ },
+ "03-container-span-at": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/03-container-span-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/03-container-span-at/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/03-container-span-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/03-container-span-at/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/03-container-span-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/03-container-span-at/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=6b505a3f79d4",
+  "std": "c++26"
+ },
+ "04-container-span-at-v2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/04-container-span-at-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/04-container-span-at-v2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/04-container-span-at-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/04-container-span-at-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6b505a3f79d484cf724424b2c2f56028",
+   "out": "10 30\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/04-container-span-at-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/04-container-span-at-v2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=6b505a3f79d4",
+  "std": "c++26"
+ },
+ "05-container-span-back": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "94875d84e6c50b89524d89cb252f7fd7",
+   "out": "9 4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/05-container-span-back/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/05-container-span-back/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "94875d84e6c50b89524d89cb252f7fd7",
+   "out": "9 4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/05-container-span-back/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/05-container-span-back/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "94875d84e6c50b89524d89cb252f7fd7",
+   "out": "9 4\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/05-container-span-back/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/05-container-span-back/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=94875d84e6c5",
+  "std": "c++26"
+ },
+ "06-container-vector-bool": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d9ea5914a98311a469db00406c85e2dc",
+   "out": "3 1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/06-container-vector-bool/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/06-container-vector-bool/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d9ea5914a98311a469db00406c85e2dc",
+   "out": "3 1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/06-container-vector-bool/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/06-container-vector-bool/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d9ea5914a98311a469db00406c85e2dc",
+   "out": "3 1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/06-container-vector-bool/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/06-container-vector-bool/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=d9ea5914a983",
+  "std": "c++26"
+ },
+ "07-error": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp:1:10: fatal error: error: No such file or directory\n    1 | #include <error>\n      |          ^~~~~~~\ncompilation terminated.",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/07-error/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp:1:10: fatal error: 'error' file not found\n    1 | #include <error>\n      |          ^~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/07-error/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp:1:2: error: 'error' file not found\n  1 │ #include <error>\n    │  ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/07-error/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp:1:10: fatal error: error: No such file or directory | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/07-error/case.cpp:1:2: error: 'error' file not found",
+  "std": "c++26"
+ },
+ "08-execution": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp:3:38: error: 'just' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::just(1); (void)s; std::printf(\"ok\\n\"); }\n      |                                      ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/08-execution/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp:3:38: error: no member named 'just' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::just(1); (void)s; std::printf(\"ok\\n\"); }\n      |                                      ^~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/08-execution/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp:3:22: error: use of undeclared identifier 'just'\n  3 │ int main(){ auto s = std::execution::just(1); (void)s; std::printf(\"ok\\n\"); }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/08-execution/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp:3:38: error: 'just' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/08-execution/case.cpp:3:22: error: use of undeclared identifier 'just'",
+  "std": "c++26"
+ },
+ "09-execution-into-variant": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:38: error: 'into_variant' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::into_variant(std::execution::just(1)); (void)s; }\n      |                                      ^~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:67: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::into_variant(std::execution::just(1)); (void)s; }\n      |                                                                   ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/09-execution-into-variant/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:38: error: no member named 'into_variant' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::into_variant(std::execution::just(1)); (void)s; }\n      |                                      ^~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:67: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::into_variant(std::execution::just(1)); (void)s; }\n      |                                                                   ^~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/09-execution-into-variant/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:22: error: use of undeclared identifier 'into_variant'\n  2 │ int main(){ auto s = std::execution::into_variant(std::execution::just(1)); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/09-execution-into-variant/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:38: error: 'into_variant' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/09-execution-into-variant/case.cpp:2:22: error: use of undeclared identifier 'into_variant'",
+  "std": "c++26"
+ },
+ "10-execution-just": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp:3:38: error: 'just' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::just(41, 42); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/10-execution-just/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp:3:38: error: no member named 'just' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::just(41, 42); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/10-execution-just/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp:3:22: error: use of undeclared identifier 'just'\n  3 │ int main(){ auto s = std::execution::just(41, 42); (void)s; printf(\"ok\\n\"); }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/10-execution-just/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp:3:38: error: 'just' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/10-execution-just/case.cpp:3:22: error: use of undeclared identifier 'just'",
+  "std": "c++26"
+ },
+ "11-execution-just-error": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp:2:38: error: 'just_error' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::just_error(42); (void)s; }\n      |                                      ^~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/11-execution-just-error/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp:2:38: error: no member named 'just_error' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::just_error(42); (void)s; }\n      |                                      ^~~~~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/11-execution-just-error/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp:2:22: error: use of undeclared identifier 'just_error'\n  2 │ int main(){ auto s = std::execution::just_error(42); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/11-execution-just-error/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp: In function 'int main()': | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/11-execution-just-error/case.cpp:2:22: error: use of undeclared identifier 'just_error'",
+  "std": "c++26"
+ },
+ "12-execution-let-error": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:38: error: 'let_error' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                      ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:64: error: 'just_error' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                                                ^~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp: In lambda function:\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:113: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                                                                                                 ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/12-execution-let-error/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:38: error: no member named 'let_error' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                      ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:64: error: no member named 'just_error' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                                                ^~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:113: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n      |                                                                                                                 ^~~~\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/12-execution-let-error/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:22: error: use of undeclared identifier 'let_error'\n  2 │ int main(){ auto s = std::execution::let_error(std::execution::just_error(1), [](int e){ return std::execution::just(e); }); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/12-execution-let-error/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp: In function 'int main()': | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/12-execution-let-error/case.cpp:2:22: error: use of undeclared identifier 'let_error'",
+  "std": "c++26"
+ },
+ "13-execution-let-stopped": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:38: error: 'let_stopped' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                      ^~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:66: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                                                  ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp: In lambda function:\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:102: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                                                                                      ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/13-execution-let-stopped/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:38: error: no member named 'let_stopped' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                      ^~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:66: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                                                  ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:102: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n      |                                                                                                      ^~~~\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/13-execution-let-stopped/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:22: error: use of undeclared identifier 'let_stopped'\n  2 │ int main(){ auto s = std::execution::let_stopped(std::execution::just(1), []{ return std::execution::just(2); }); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/13-execution-let-stopped/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:38: error: 'let_stopped' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/13-execution-let-stopped/case.cpp:2:22: error: use of undeclared identifier 'let_stopped'",
+  "std": "c++26"
+ },
+ "14-execution-let-value": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:38: error: 'let_value' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                      ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:64: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                                                ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp: In lambda function:\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:107: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                                                                                           ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/14-execution-let-value/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:38: error: no member named 'let_value' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                      ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:64: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                                                ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:107: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n      |                                                                                                           ^~~~\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/14-execution-let-value/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:22: error: use of undeclared identifier 'let_value'\n  2 │ int main(){ auto s = std::execution::let_value(std::execution::just(1), [](int x){ return std::execution::just(x+1); }); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/14-execution-let-value/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:38: error: 'let_value' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/14-execution-let-value/case.cpp:2:22: error: use of undeclared identifier 'let_value'",
+  "std": "c++26"
+ },
+ "15-execution-on": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:38: error: 'on' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:57: error: 'inline_scheduler' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                                         ^~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:93: error: 'just' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                                                                             ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/15-execution-on/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:38: error: no member named 'on' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:57: error: no member named 'inline_scheduler' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                                         ^~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:93: error: no member named 'just' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n      |                                                                                             ^~~~\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/15-execution-on/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:22: error: use of undeclared identifier 'on'\n  3 │ int main(){ auto s = std::execution::on(std::execution::inline_scheduler{}, std::execution::just(1)); (void)s; printf(\"ok\\n\"); }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/15-execution-on/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:38: error: 'on' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/15-execution-on/case.cpp:3:22: error: use of undeclared identifier 'on'",
+  "std": "c++26"
+ },
+ "16-execution-read-env": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:38: error: 'read_env' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::read_env(std::execution::get_scheduler); (void)s; }\n      |                                      ^~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:63: error: 'get_scheduler' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::read_env(std::execution::get_scheduler); (void)s; }\n      |                                                               ^~~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/16-execution-read-env/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:38: error: no member named 'read_env' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::read_env(std::execution::get_scheduler); (void)s; }\n      |                                      ^~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:63: error: no member named 'get_scheduler' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::read_env(std::execution::get_scheduler); (void)s; }\n      |                                                               ^~~~~~~~~~~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/16-execution-read-env/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:22: error: use of undeclared identifier 'read_env'\n  2 │ int main(){ auto s = std::execution::read_env(std::execution::get_scheduler); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/16-execution-read-env/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:38: error: 'read_env' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/16-execution-read-env/case.cpp:2:22: error: use of undeclared identifier 'read_env'",
+  "std": "c++26"
+ },
+ "17-execution-schedule": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:38: error: 'schedule' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::schedule(std::execution::inline_scheduler{}); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:63: error: 'inline_scheduler' is not a member of 'std::execution'\n    3 | int main(){ auto s = std::execution::schedule(std::execution::inline_scheduler{}); (void)s; printf(\"ok\\n\"); }\n      |                                                               ^~~~~~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/17-execution-schedule/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:38: error: no member named 'schedule' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::schedule(std::execution::inline_scheduler{}); (void)s; printf(\"ok\\n\"); }\n      |                                      ^~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:63: error: no member named 'inline_scheduler' in namespace 'std::execution'\n    3 | int main(){ auto s = std::execution::schedule(std::execution::inline_scheduler{}); (void)s; printf(\"ok\\n\"); }\n      |                                                               ^~~~~~~~~~~~~~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/17-execution-schedule/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:22: error: use of undeclared identifier 'schedule'\n  3 │ int main(){ auto s = std::execution::schedule(std::execution::inline_scheduler{}); (void)s; printf(\"ok\\n\"); }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/17-execution-schedule/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:38: error: 'schedule' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/17-execution-schedule/case.cpp:3:22: error: use of undeclared identifier 'schedule'",
+  "std": "c++26"
+ },
+ "18-execution-scheduler": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:55: error: 'scheduler' is not a member of 'std::execution'\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                       ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:66: error: expected primary-expression before '>' token\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                                  ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:67: error: expected primary-expression before ';' token\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                                   ^",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/18-execution-scheduler/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:55: error: no member named 'scheduler' in namespace 'std::execution'\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                       ^~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:65: error: 'S' does not refer to a value\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                                 ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:17: note: declared here\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                 ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:67: error: expected expression\n    3 | template <class S> concept is_sched = std::execution::scheduler<S>;\n      |                                                                   ^\n3 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/18-execution-scheduler/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "890814c4442aa836d022ac295517b2cc",
+   "out": "never=0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/18-execution-scheduler/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 拒 ftlc 接受: gcc=1 clang=1 ftlc=0 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:55: error: 'scheduler' is not a member of 'std::execution' | clang: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/18-execution-scheduler/case.cpp:3:55: error: no member named 'scheduler' in namespace 'std::execution'",
+  "std": "c++26"
+ },
+ "19-execution-stopped-as-error": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:38: error: 'stopped_as_error' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_error(std::execution::just(1), 7); (void)s; }\n      |                                      ^~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:71: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_error(std::execution::just(1), 7); (void)s; }\n      |                                                                       ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/19-execution-stopped-as-error/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:38: error: no member named 'stopped_as_error' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_error(std::execution::just(1), 7); (void)s; }\n      |                                      ^~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:71: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_error(std::execution::just(1), 7); (void)s; }\n      |                                                                       ^~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/19-execution-stopped-as-error/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:22: error: use of undeclared identifier 'stopped_as_error'\n  2 │ int main(){ auto s = std::execution::stopped_as_error(std::execution::just(1), 7); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/19-execution-stopped-as-error/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp: In function 'int main()': | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/19-execution-stopped-as-error/case.cpp:2:22: error: use of undeclared identifier 'stopped_as_error'",
+  "std": "c++26"
+ },
+ "20-execution-stopped-as-optional": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:38: error: 'stopped_as_optional' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_optional(std::execution::just(1)); (void)s; }\n      |                                      ^~~~~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:74: error: 'just' is not a member of 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_optional(std::execution::just(1)); (void)s; }\n      |                                                                          ^~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/20-execution-stopped-as-optional/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:38: error: no member named 'stopped_as_optional' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_optional(std::execution::just(1)); (void)s; }\n      |                                      ^~~~~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:74: error: no member named 'just' in namespace 'std::execution'\n    2 | int main(){ auto s = std::execution::stopped_as_optional(std::execution::just(1)); (void)s; }\n      |                                                                          ^~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/20-execution-stopped-as-optional/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:22: error: use of undeclared identifier 'stopped_as_optional'\n  2 │ int main(){ auto s = std::execution::stopped_as_optional(std::execution::just(1)); (void)s; }\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-104/work/lib-104/20-execution-stopped-as-optional/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:38: error: 'stopped_as_optional' is not a member of 'std::execution' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-104/20-execution-stopped-as-optional/case.cpp:2:22: error: use of undeclared identifier 'stopped_as_optional'",
+  "std": "c++26"
+ }
+}
