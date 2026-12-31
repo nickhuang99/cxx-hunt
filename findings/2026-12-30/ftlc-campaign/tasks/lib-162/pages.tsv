@@ -1,0 +1,20 @@
+C++11	io/basic ofstream/operator=
+C++11	io/basic ofstream/operator=
+C++11	io/basic ofstream/swap
+C++11	io/basic ofstream/swap
+C++11	io/basic ofstream/swap2
+C++11	io/basic ofstream/swap2
+C++11	io/basic ostream/flush
+C++11	io/basic ostream/~basic ostream
+C++11	io/basic ostringstream/operator=
+C++11	io/basic ostringstream/operator=
+C++11	io/basic ostringstream/swap
+C++11	io/basic ostringstream/swap
+C++11	io/basic ostringstream/swap2
+C++11	io/basic ostringstream/swap2
+C++11	io/basic streambuf/basic streambuf
+C++11	io/basic stringbuf/basic stringbuf
+C++11	io/basic stringbuf/operator=
+C++11	io/basic stringbuf/operator=
+C++11	io/basic stringbuf/seekpos
+C++11	io/basic stringbuf/swap

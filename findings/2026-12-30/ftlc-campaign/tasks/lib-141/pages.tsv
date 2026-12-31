@@ -1,0 +1,20 @@
+C++17	header/string view
+C++17	header/utility
+C++17	header/variant
+C++17	io
+C++17	io/c/FILE
+C++17	io/c/fpos t
+C++17	iterator/data
+C++17	iterator/empty
+C++17	memory/c/realloc
+C++17	memory/enable shared from this/shared from this
+C++17	memory/new/bad array new length
+C++17	memory/new/nothrow t
+C++17	memory/raw storage iterator/operator*
+C++17	memory/scoped allocator adaptor/operator cmp
+C++17	memory/shared ptr/hash
+C++17	memory/shared ptr/operator*
+C++17	named req/ContiguousContainer
+C++17	named req/ContiguousIterator
+C++17	named req/RandomAccessIterator
+C++17	named req/SequenceContainer

@@ -1,0 +1,20 @@
+C++20	chrono/day/operator arith 2
+C++20	chrono/day/operator ltlt
+C++20	chrono/duration values
+C++20	chrono/duration/formatter
+C++20	chrono/duration/formatter
+C++20	chrono/duration/from stream
+C++20	chrono/duration/operator arith4
+C++20	chrono/duration/operator cmp
+C++20	chrono/duration/operator ltlt
+C++20	chrono/file clock/formatter
+C++20	chrono/file clock/operator ltlt
+C++20	chrono/gps clock/formatter
+C++20	chrono/gps clock/operator ltlt
+C++20	chrono/hh mm ss/formatter
+C++20	chrono/hh mm ss/operator ltlt
+C++20	chrono/high resolution clock
+C++20	chrono/leap second/operator cmp
+C++20	chrono/local info/formatter
+C++20	chrono/local info/operator ltlt
+C++20	chrono/local t/formatter

@@ -1,0 +1,20 @@
+C++11	numeric/random/shuffle order engine/min
+C++11	numeric/random/shuffle order engine/operator cmp
+C++11	numeric/random/shuffle order engine/operator ltltgtgt
+C++11	numeric/random/shuffle order engine/operator()
+C++11	numeric/random/shuffle order engine/seed
+C++11	numeric/random/shuffle order engine/shuffle order engine
+C++11	numeric/random/student t distribution/max
+C++11	numeric/random/student t distribution/max
+C++11	numeric/random/student t distribution/min
+C++11	numeric/random/student t distribution/operator cmp
+C++11	numeric/random/student t distribution/operator ltltgtgt
+C++11	numeric/random/student t distribution/operator()
+C++11	numeric/random/student t distribution/param
+C++11	numeric/random/student t distribution/reset
+C++11	numeric/random/student t distribution/student t distribution
+C++11	numeric/random/weibull distribution/max
+C++11	numeric/random/weibull distribution/max
+C++11	numeric/random/weibull distribution/min
+C++11	numeric/random/weibull distribution/operator cmp
+C++11	numeric/random/weibull distribution/operator ltltgtgt

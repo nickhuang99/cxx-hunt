@@ -1,0 +1,20 @@
+C++11	locale/codecvt utf8
+C++11	locale/codecvt utf8 utf16
+C++11	locale/isalnum
+C++11	locale/isblank
+C++11	locale/isblank
+C++11	locale/time get/get
+C++11	locale/time get/get
+C++11	locale/wbuffer convert
+C++11	locale/wstring convert
+C++11	memory/addressof
+C++11	memory/allocation result
+C++11	memory/allocator
+C++11	memory/allocator arg
+C++11	memory/allocator arg
+C++11	memory/allocator traits
+C++11	memory/auto ptr
+C++11	memory/bad weak ptr
+C++11	memory/default delete
+C++11	memory/enable shared from this
+C++11	memory/gc/declare no pointers

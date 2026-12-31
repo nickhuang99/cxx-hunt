@@ -1,0 +1,20 @@
+C++26	ranges/concat view/iterator/operator cmp
+C++26	ranges/concat view/iterator/operator*
+C++26	ranges/take while view
+C++26	text
+C++26	text/text encoding
+C++26	text/text encoding/hash
+C++26	text/text encoding/operator eq
+C++26	types/is base of
+C++26	types/is constant evaluated
+C++26	types/is virtual base of
+C++26	types/is within lifetime
+C++26	utility/breakpoint
+C++26	utility/breakpoint if debugging
+C++26	utility/format/runtime format
+C++26	utility/functional/copyable function
+C++26	utility/functional/copyable function/operator==
+C++26	utility/functional/copyable function/swap2
+C++26	utility/functional/function ref
+C++26	utility/functional/reference wrapper/operator cmp
+C++26	utility/functional/reference wrapper/operator()

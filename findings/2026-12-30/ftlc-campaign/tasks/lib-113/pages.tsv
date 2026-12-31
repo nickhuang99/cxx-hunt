@@ -1,0 +1,20 @@
+C++23	header
+C++23	header/charconv
+C++23	header/debugging
+C++23	header/deque
+C++23	header/expected
+C++23	header/flat map
+C++23	header/flat set
+C++23	header/generator
+C++23	header/map
+C++23	header/mdspan
+C++23	header/ostream
+C++23	header/print
+C++23	header/spanstream
+C++23	header/stacktrace
+C++23	header/stdatomic.h
+C++23	header/stdfloat
+C++23	io
+C++23	io/basic ospanstream/basic ospanstream
+C++23	io/basic ospanstream/operator=
+C++23	io/basic ospanstream/rdbuf

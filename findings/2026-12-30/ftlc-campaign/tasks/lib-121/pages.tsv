@@ -1,0 +1,20 @@
+C++20	chrono/local t/operator ltlt
+C++20	chrono/month day last/formatter
+C++20	chrono/month day last/operator cmp
+C++20	chrono/month day last/operator ltlt
+C++20	chrono/month day/formatter
+C++20	chrono/month day/operator cmp
+C++20	chrono/month day/operator ltlt
+C++20	chrono/month weekday last/formatter
+C++20	chrono/month weekday last/operator cmp
+C++20	chrono/month weekday last/operator ltlt
+C++20	chrono/month weekday/formatter
+C++20	chrono/month weekday/operator cmp
+C++20	chrono/month weekday/operator ltlt
+C++20	chrono/month/formatter
+C++20	chrono/month/operator arith 2
+C++20	chrono/month/operator cmp
+C++20	chrono/month/operator ltlt
+C++20	chrono/steady clock
+C++20	chrono/sys info/formatter
+C++20	chrono/sys info/operator ltlt

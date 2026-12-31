@@ -1,0 +1,20 @@
+C++20	ranges/take while view/sentinel/operator cmp
+C++20	ranges/transform view
+C++20	ranges/transform view/iterator
+C++20	ranges/transform view/iterator/iter move
+C++20	ranges/transform view/iterator/operator arith2
+C++20	ranges/transform view/iterator/operator cmp
+C++20	ranges/transform view/sentinel/operator cmp
+C++20	ranges/transform view/sentinel/operator-
+C++20	ranges/view counted
+C++20	ranges/view interface
+C++20	ranges/viewable range
+C++20	regex
+C++20	regex/sub match/operator cmp
+C++20	regex/sub match/swap
+C++20	standard library/decay-copy
+C++20	string/basic string view/compare
+C++20	string/basic string view/deduction guides
+C++20	string/basic string view/ends with
+C++20	string/basic string view/ends with
+C++20	string/basic string view/starts with

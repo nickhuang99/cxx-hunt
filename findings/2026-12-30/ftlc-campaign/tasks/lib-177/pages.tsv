@@ -1,0 +1,20 @@
+C++11	numeric/random/discrete distribution/max
+C++11	numeric/random/discrete distribution/min
+C++11	numeric/random/discrete distribution/operator cmp
+C++11	numeric/random/discrete distribution/operator ltltgtgt
+C++11	numeric/random/discrete distribution/operator()
+C++11	numeric/random/discrete distribution/param
+C++11	numeric/random/discrete distribution/reset
+C++11	numeric/random/exponential distribution/exponential distribution
+C++11	numeric/random/exponential distribution/lambda
+C++11	numeric/random/exponential distribution/max
+C++11	numeric/random/exponential distribution/max
+C++11	numeric/random/exponential distribution/min
+C++11	numeric/random/exponential distribution/operator cmp
+C++11	numeric/random/exponential distribution/operator ltltgtgt
+C++11	numeric/random/exponential distribution/operator()
+C++11	numeric/random/exponential distribution/param
+C++11	numeric/random/exponential distribution/reset
+C++11	numeric/random/fisher f distribution/fisher f distribution
+C++11	numeric/random/fisher f distribution/max
+C++11	numeric/random/fisher f distribution/max

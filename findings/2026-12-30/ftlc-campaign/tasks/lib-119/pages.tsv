@@ -1,0 +1,20 @@
+C++20	algorithm
+C++20	algorithm/lexicographical compare
+C++20	algorithm/random shuffle
+C++20	algorithm/ranges/return types/in found result
+C++20	algorithm/ranges/return types/in fun result
+C++20	algorithm/ranges/return types/in in out result
+C++20	algorithm/ranges/return types/in in result
+C++20	algorithm/ranges/return types/in out out result
+C++20	algorithm/ranges/return types/in out result
+C++20	algorithm/ranges/return types/min max result
+C++20	algorithm/swap
+C++20	atomic/atomic flag clear
+C++20	atomic/atomic flag/test and set
+C++20	atomic/atomic is lock free
+C++20	atomic/atomic/compare exchange
+C++20	chrono
+C++20	chrono
+C++20	chrono
+C++20	chrono
+C++20	chrono/day/formatter

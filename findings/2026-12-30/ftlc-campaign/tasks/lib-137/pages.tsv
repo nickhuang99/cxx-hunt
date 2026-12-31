@@ -1,0 +1,20 @@
+C++20	types/is corresponding member
+C++20	types/is layout compatible
+C++20	types/is pointer interconvertible base of
+C++20	types/is pointer interconvertible with class
+C++20	types/is same
+C++20	types/is unbounded array
+C++20	types/is unsigned
+C++20	types/remove cvref
+C++20	types/type identity
+C++20	types/type index/operator cmp
+C++20	types/type index/operator cmp
+C++20	types/type index/type index
+C++20	types/underlying type
+C++20	utility/feature test
+C++20	utility/format
+C++20	utility/functional/identity
+C++20	utility/functional/ranges/equal to
+C++20	utility/functional/ranges/greater
+C++20	utility/functional/ranges/greater equal
+C++20	utility/functional/ranges/less

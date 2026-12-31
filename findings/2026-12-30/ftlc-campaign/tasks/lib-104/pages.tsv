@@ -1,0 +1,20 @@
+C++26	container/mdspan/strided slice
+C++26	container/mdspan/submdspan mapping result
+C++26	container/span/at
+C++26	container/span/at
+C++26	container/span/back
+C++26	container/vector bool
+C++26	error
+C++26	execution
+C++26	execution/into variant
+C++26	execution/just
+C++26	execution/just error
+C++26	execution/let error
+C++26	execution/let stopped
+C++26	execution/let value
+C++26	execution/on
+C++26	execution/read env
+C++26	execution/schedule
+C++26	execution/scheduler
+C++26	execution/stopped as error
+C++26	execution/stopped as optional

@@ -1,0 +1,20 @@
+C++17	named req/TimedMutex
+C++17	numeric
+C++17	numeric/valarray/deduction guides
+C++17	numeric/valarray/mask array
+C++17	regex/basic regex/deduction guides
+C++17	regex/basic regex/mark count
+C++17	regex/basic regex/swap2
+C++17	regex/regex match
+C++17	text
+C++17	thread/hardware destructive interference size
+C++17	thread/lock guard
+C++17	thread/packaged task/deduction guides
+C++17	thread/packaged task/uses allocator
+C++17	thread/recursive mutex
+C++17	thread/scoped lock
+C++17	thread/shared mutex
+C++17	types/byte
+C++17	types/byte
+C++17	types/climits/FLT EVAL METHOD
+C++17	types/conjunction

@@ -1,0 +1,20 @@
+C++11	numeric/valarray/swap2
+C++11	regex
+C++11	regex/basic regex
+C++11	regex/basic regex/swap2
+C++11	regex/ecmascript
+C++11	regex/error type
+C++11	regex/match flag type
+C++11	regex/match results
+C++11	regex/match results/swap2
+C++11	regex/regex error
+C++11	regex/regex iterator
+C++11	regex/regex match
+C++11	regex/regex replace
+C++11	regex/regex search
+C++11	regex/regex token iterator
+C++11	regex/regex traits
+C++11	regex/sub match
+C++11	regex/syntax option type
+C++11	standard library/decay-copy
+C++11	string/basic string/begin

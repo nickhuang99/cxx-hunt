@@ -1,0 +1,20 @@
+C++17	filesystem/path/hash value
+C++17	filesystem/path/operator cmp
+C++17	filesystem/path/operator ltltgtgt
+C++17	filesystem/path/operator slash
+C++17	filesystem/path/swap2
+C++17	filesystem/path/u8path
+C++17	filesystem/status known
+C++17	header
+C++17	header
+C++17	header/any
+C++17	header/charconv
+C++17	header/cstdio
+C++17	header/cwctype
+C++17	header/execution
+C++17	header/filesystem
+C++17	header/functional
+C++17	header/memory
+C++17	header/memory resource
+C++17	header/optional
+C++17	header/string view

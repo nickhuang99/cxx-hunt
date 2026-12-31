@@ -1,0 +1,20 @@
+C++11	thread/notify all at thread exit
+C++11	thread/once flag
+C++11	thread/packaged task
+C++11	thread/packaged task/swap2
+C++11	thread/packaged task/uses allocator
+C++11	thread/promise
+C++11	thread/promise/swap2
+C++11	thread/promise/uses allocator
+C++11	thread/recursive mutex
+C++11	thread/recursive timed mutex
+C++11	thread/scoped lock
+C++11	thread/shared future
+C++11	thread/shared mutex
+C++11	thread/sleep for
+C++11	thread/sleep until
+C++11	thread/thread/id/hash
+C++11	thread/thread/swap2
+C++11	thread/thread/swap2
+C++11	thread/timed mutex
+C++11	thread/try lock

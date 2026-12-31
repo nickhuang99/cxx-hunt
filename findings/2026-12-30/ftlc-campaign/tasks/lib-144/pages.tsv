@@ -1,0 +1,20 @@
+C++17	utility/functional/boyer moore horspool searcher
+C++17	utility/functional/boyer moore searcher
+C++17	utility/functional/default searcher
+C++17	utility/functional/function/deduction guides
+C++17	utility/functional/function/uses allocator
+C++17	utility/functional/not fn
+C++17	utility/functional/reference wrapper/operator cmp
+C++17	utility/move if noexcept
+C++17	utility/optional/bad optional access
+C++17	utility/optional/hash
+C++17	utility/optional/make optional
+C++17	utility/optional/nullopt
+C++17	utility/optional/nullopt t
+C++17	utility/optional/operator cmp
+C++17	utility/optional/swap2
+C++17	utility/pair/deduction guides
+C++17	utility/piecewise construct
+C++17	utility/tuple element
+C++17	utility/tuple/deduction guides
+C++17	utility/tuple/ignore

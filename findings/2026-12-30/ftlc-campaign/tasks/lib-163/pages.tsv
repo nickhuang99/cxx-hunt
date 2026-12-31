@@ -1,0 +1,20 @@
+C++11	io/basic stringbuf/swap
+C++11	io/basic stringbuf/swap2
+C++11	io/basic stringbuf/swap2
+C++11	io/basic stringstream/operator=
+C++11	io/basic stringstream/operator=
+C++11	io/basic stringstream/swap
+C++11	io/basic stringstream/swap
+C++11	io/basic stringstream/swap2
+C++11	io/basic stringstream/swap2
+C++11	io/basic stringstream/view
+C++11	io/c/fscanf
+C++11	io/c/fscanf
+C++11	io/c/fwscanf
+C++11	io/c/vfprintf
+C++11	io/c/vfscanf
+C++11	io/c/vfwscanf
+C++11	io/fpos
+C++11	io/io errc/is error code enum
+C++11	io/io errc/make error code
+C++11	io/io errc/make error condition

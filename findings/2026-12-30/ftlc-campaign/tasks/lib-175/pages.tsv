@@ -1,0 +1,20 @@
+C++11	numeric/random/binomial distribution/max
+C++11	numeric/random/binomial distribution/min
+C++11	numeric/random/binomial distribution/operator cmp
+C++11	numeric/random/binomial distribution/operator ltltgtgt
+C++11	numeric/random/binomial distribution/operator()
+C++11	numeric/random/binomial distribution/param
+C++11	numeric/random/binomial distribution/params
+C++11	numeric/random/binomial distribution/reset
+C++11	numeric/random/cauchy distribution/cauchy distribution
+C++11	numeric/random/cauchy distribution/max
+C++11	numeric/random/cauchy distribution/max
+C++11	numeric/random/cauchy distribution/min
+C++11	numeric/random/cauchy distribution/operator cmp
+C++11	numeric/random/cauchy distribution/operator ltltgtgt
+C++11	numeric/random/cauchy distribution/operator()
+C++11	numeric/random/cauchy distribution/param
+C++11	numeric/random/cauchy distribution/params
+C++11	numeric/random/cauchy distribution/reset
+C++11	numeric/random/chi squared distribution/chi squared distribution
+C++11	numeric/random/chi squared distribution/max

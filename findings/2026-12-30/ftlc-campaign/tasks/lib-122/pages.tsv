@@ -1,0 +1,20 @@
+C++20	chrono/system clock/formatter
+C++20	chrono/system clock/operator ltlt
+C++20	chrono/tai clock/formatter
+C++20	chrono/tai clock/operator ltlt
+C++20	chrono/time point
+C++20	chrono/time point/operator arith
+C++20	chrono/time point/operator arith2
+C++20	chrono/time point/operator cmp
+C++20	chrono/time point/operator inc dec
+C++20	chrono/time point/operator inc dec
+C++20	chrono/time zone link/operator cmp
+C++20	chrono/time zone/operator cmp
+C++20	chrono/utc clock/formatter
+C++20	chrono/utc clock/operator ltlt
+C++20	chrono/weekday indexed/formatter
+C++20	chrono/weekday indexed/operator cmp
+C++20	chrono/weekday indexed/operator ltlt
+C++20	chrono/weekday last/formatter
+C++20	chrono/weekday last/operator cmp
+C++20	chrono/weekday last/operator ltlt

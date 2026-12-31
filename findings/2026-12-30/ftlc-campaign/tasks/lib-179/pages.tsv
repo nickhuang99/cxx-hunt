@@ -1,0 +1,20 @@
+C++11	numeric/random/geometric distribution/min
+C++11	numeric/random/geometric distribution/operator cmp
+C++11	numeric/random/geometric distribution/operator ltltgtgt
+C++11	numeric/random/geometric distribution/operator()
+C++11	numeric/random/geometric distribution/p
+C++11	numeric/random/geometric distribution/param
+C++11	numeric/random/geometric distribution/reset
+C++11	numeric/random/independent bits engine/base
+C++11	numeric/random/independent bits engine/discard
+C++11	numeric/random/independent bits engine/independent bits engine
+C++11	numeric/random/independent bits engine/max
+C++11	numeric/random/independent bits engine/max
+C++11	numeric/random/independent bits engine/min
+C++11	numeric/random/independent bits engine/operator cmp
+C++11	numeric/random/independent bits engine/operator ltltgtgt
+C++11	numeric/random/independent bits engine/operator()
+C++11	numeric/random/independent bits engine/seed
+C++11	numeric/random/lognormal distribution/lognormal distribution
+C++11	numeric/random/lognormal distribution/max
+C++11	numeric/random/lognormal distribution/max

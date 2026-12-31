@@ -1,0 +1,20 @@
+C++11	chrono/duration/common type
+C++11	chrono/duration/operator arith4
+C++11	chrono/duration/operator cmp
+C++11	chrono/high resolution clock
+C++11	chrono/steady clock
+C++11	chrono/system clock
+C++11	chrono/time point
+C++11	chrono/time point/common type
+C++11	chrono/time point/operator arith2
+C++11	chrono/time point/operator cmp
+C++11	chrono/treat as floating point
+C++11	container
+C++11	container
+C++11	container/array/get
+C++11	container/array/swap2
+C++11	container/deque
+C++11	container/deque
+C++11	container/deque/begin
+C++11	container/deque/begin
+C++11	container/deque/emplace

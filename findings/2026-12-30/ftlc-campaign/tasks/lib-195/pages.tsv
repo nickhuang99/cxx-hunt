@@ -1,0 +1,20 @@
+C++11	utility/pair
+C++11	utility/pair
+C++11	utility/pair/get
+C++11	utility/pair/operator cmp
+C++11	utility/pair/operator=
+C++11	utility/pair/swap
+C++11	utility/pair/swap
+C++11	utility/pair/swap2
+C++11	utility/pair/swap2
+C++11	utility/pair/tuple size
+C++11	utility/pair/tuple size
+C++11	utility/piecewise construct
+C++11	utility/piecewise construct
+C++11	utility/program/ Exit
+C++11	utility/program/at quick exit
+C++11	utility/program/atexit
+C++11	utility/program/exit
+C++11	utility/program/quick exit
+C++11	utility/program/sig atomic t
+C++11	utility/tuple element

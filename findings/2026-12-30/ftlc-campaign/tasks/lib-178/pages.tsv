@@ -1,0 +1,20 @@
+C++11	numeric/random/fisher f distribution/min
+C++11	numeric/random/fisher f distribution/operator cmp
+C++11	numeric/random/fisher f distribution/operator ltltgtgt
+C++11	numeric/random/fisher f distribution/operator()
+C++11	numeric/random/fisher f distribution/param
+C++11	numeric/random/fisher f distribution/params
+C++11	numeric/random/fisher f distribution/reset
+C++11	numeric/random/gamma distribution/gamma distribution
+C++11	numeric/random/gamma distribution/max
+C++11	numeric/random/gamma distribution/max
+C++11	numeric/random/gamma distribution/min
+C++11	numeric/random/gamma distribution/operator cmp
+C++11	numeric/random/gamma distribution/operator ltltgtgt
+C++11	numeric/random/gamma distribution/operator()
+C++11	numeric/random/gamma distribution/param
+C++11	numeric/random/gamma distribution/params
+C++11	numeric/random/gamma distribution/reset
+C++11	numeric/random/geometric distribution/geometric distribution
+C++11	numeric/random/geometric distribution/max
+C++11	numeric/random/geometric distribution/max

@@ -1,0 +1,20 @@
+C++23	memory/allocator/allocate at least
+C++23	memory/default delete
+C++23	memory/inout ptr t
+C++23	memory/inout ptr t/inout ptr
+C++23	memory/inout ptr t/inout ptr t
+C++23	memory/inout ptr t/operator ptr
+C++23	memory/inout ptr t/~inout ptr t
+C++23	memory/new/operator new
+C++23	memory/out ptr t
+C++23	memory/out ptr t/operator ptr
+C++23	memory/out ptr t/out ptr
+C++23	memory/out ptr t/out ptr t
+C++23	memory/out ptr t/~out ptr t
+C++23	memory/start lifetime as
+C++23	named req
+C++23	named req/AccessorPolicy
+C++23	named req/LayoutMapping
+C++23	named req/LayoutMappingPolicy
+C++23	preprocessor
+C++23	ranges/enumerate view/iterator/iter move

@@ -1,0 +1,20 @@
+C++20	header/new
+C++20	header/rcu
+C++20	header/set
+C++20	header/stdatomic.h
+C++20	header/string
+C++20	header/string view
+C++20	header/strstream
+C++20	header/typeinfo
+C++20	identifier with special meaning/final
+C++20	identifier with special meaning/import
+C++20	identifier with special meaning/module
+C++20	io/basic istringstream/str
+C++20	io/basic istringstream/view
+C++20	io/basic istringstream/view
+C++20	io/basic ostringstream/str
+C++20	io/basic stringbuf/get allocator
+C++20	io/basic stringbuf/get allocator
+C++20	io/basic stringbuf/str
+C++20	io/basic stringbuf/view
+C++20	io/basic stringbuf/view

@@ -1,0 +1,20 @@
+C++23	ranges/enumerate view/iterator/operator arith2
+C++23	ranges/enumerate view/iterator/operator at
+C++23	ranges/enumerate view/iterator/operator cmp
+C++23	ranges/enumerate view/iterator/operator*
+C++23	ranges/enumerate view/sentinel/operator cmp
+C++23	ranges/enumerate view/sentinel/operator-
+C++23	ranges/join with view/iterator
+C++23	ranges/join with view/sentinel/sentinel
+C++23	ranges/slide view/iterator/operator at
+C++23	ranges/slide view/iterator/operator*
+C++23	ranges/stride view/iterator/iter move
+C++23	ranges/stride view/iterator/iter swap
+C++23	ranges/stride view/iterator/operator arith2
+C++23	ranges/stride view/iterator/operator at
+C++23	ranges/stride view/iterator/operator cmp
+C++23	ranges/stride view/iterator/operator*
+C++23	ranges/zip transform view/iterator/operator arith2
+C++23	ranges/zip transform view/iterator/operator cmp
+C++23	ranges/zip transform view/sentinel/operator cmp
+C++23	ranges/zip transform view/sentinel/operator-

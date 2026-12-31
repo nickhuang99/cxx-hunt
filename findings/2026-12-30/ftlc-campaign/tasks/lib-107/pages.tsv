@@ -1,0 +1,20 @@
+C++26	memory/shared ptr/owner equal
+C++26	memory/shared ptr/owner equal
+C++26	memory/shared ptr/owner hash
+C++26	memory/shared ptr/owner hash
+C++26	memory/weak ptr/owner before
+C++26	memory/weak ptr/owner equal
+C++26	memory/weak ptr/owner equal
+C++26	memory/weak ptr/owner hash
+C++26	memory/weak ptr/owner hash
+C++26	numeric
+C++26	numeric/add sat
+C++26	numeric/complex
+C++26	numeric/complex/get
+C++26	numeric/complex/operator ltltgtgt
+C++26	numeric/complex/tuple element
+C++26	numeric/complex/tuple element
+C++26	numeric/complex/tuple size
+C++26	numeric/complex/tuple size
+C++26	numeric/constants
+C++26	numeric/div sat

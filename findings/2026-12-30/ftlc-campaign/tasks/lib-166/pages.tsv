@@ -1,0 +1,20 @@
+C++11	memory/gc/declare reachable
+C++11	memory/gc/get pointer safety
+C++11	memory/gc/pointer safety
+C++11	memory/gc/undeclare no pointers
+C++11	memory/gc/undeclare reachable
+C++11	memory/new/bad alloc
+C++11	memory/new/bad array new length
+C++11	memory/new/get new handler
+C++11	memory/new/operator delete
+C++11	memory/new/operator delete
+C++11	memory/owner equal
+C++11	memory/shared ptr
+C++11	memory/shared ptr/hash
+C++11	memory/uninitialized copy n
+C++11	memory/unique ptr/hash
+C++11	memory/unique ptr/swap2
+C++11	memory/weak ptr
+C++11	meta
+C++11	meta
+C++11	named req

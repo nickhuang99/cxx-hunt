@@ -1,0 +1,20 @@
+C++11	io/basic filebuf/~basic filebuf
+C++11	io/basic fstream/basic fstream
+C++11	io/basic fstream/close
+C++11	io/basic fstream/operator=
+C++11	io/basic fstream/operator=
+C++11	io/basic fstream/swap
+C++11	io/basic fstream/swap
+C++11	io/basic fstream/swap2
+C++11	io/basic fstream/swap2
+C++11	io/basic ifstream/basic ifstream
+C++11	io/basic ifstream/close
+C++11	io/basic ifstream/operator=
+C++11	io/basic ifstream/operator=
+C++11	io/basic ifstream/swap
+C++11	io/basic ifstream/swap
+C++11	io/basic ifstream/swap2
+C++11	io/basic ifstream/swap2
+C++11	io/basic ios/init
+C++11	io/basic ios/move
+C++11	io/basic ios/move

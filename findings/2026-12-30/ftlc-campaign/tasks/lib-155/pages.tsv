@@ -1,0 +1,20 @@
+C++11	container/unordered multiset/operator cmp
+C++11	container/unordered multiset/swap2
+C++11	container/unordered set/operator cmp
+C++11	container/unordered set/swap2
+C++11	container/vector
+C++11	container/vector bool
+C++11	container/vector bool/hash
+C++11	container/vector bool/hash
+C++11	container/vector/begin
+C++11	container/vector/begin
+C++11	container/vector/emplace
+C++11	container/vector/emplace
+C++11	container/vector/emplace back
+C++11	container/vector/emplace back
+C++11	container/vector/end
+C++11	container/vector/end
+C++11	container/vector/rbegin
+C++11	container/vector/rbegin
+C++11	container/vector/rend
+C++11	container/vector/rend

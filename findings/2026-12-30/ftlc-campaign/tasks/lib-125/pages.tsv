@@ -1,0 +1,20 @@
+C++20	concepts/strict weak order
+C++20	container
+C++20	container/array/swap2
+C++20	container/deque
+C++20	container/deque/swap2
+C++20	container/forward list/swap2
+C++20	container/list
+C++20	container/list/swap2
+C++20	container/map
+C++20	container/map/find
+C++20	container/map/swap2
+C++20	container/multiset/find
+C++20	container/multiset/swap2
+C++20	container/queue/swap2
+C++20	container/set
+C++20	container/set/find
+C++20	container/set/swap2
+C++20	container/span/size
+C++20	container/stack/swap2
+C++20	container/unordered map/find

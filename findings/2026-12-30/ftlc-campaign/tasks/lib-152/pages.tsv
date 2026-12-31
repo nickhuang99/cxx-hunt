@@ -1,0 +1,20 @@
+C++11	container/map/rbegin
+C++11	container/map/rend
+C++11	container/map/rend
+C++11	container/multimap/begin
+C++11	container/multimap/begin
+C++11	container/multimap/emplace
+C++11	container/multimap/emplace
+C++11	container/multimap/end
+C++11	container/multimap/end
+C++11	container/multimap/rbegin
+C++11	container/multimap/rbegin
+C++11	container/multimap/rend
+C++11	container/multimap/rend
+C++11	container/multiset
+C++11	container/multiset/begin
+C++11	container/multiset/begin
+C++11	container/multiset/emplace
+C++11	container/multiset/emplace
+C++11	container/multiset/emplace hint
+C++11	container/multiset/emplace hint

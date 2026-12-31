@@ -1,0 +1,20 @@
+C++11	numeric/fenv/FE exceptions
+C++11	numeric/fenv/FE round
+C++11	numeric/fenv/feclearexcept
+C++11	numeric/fenv/feenv
+C++11	numeric/fenv/feexceptflag
+C++11	numeric/fenv/feholdexcept
+C++11	numeric/fenv/feraiseexcept
+C++11	numeric/fenv/feround
+C++11	numeric/fenv/fetestexcept
+C++11	numeric/fenv/feupdateenv
+C++11	numeric/math/acos
+C++11	numeric/math/acosh
+C++11	numeric/math/acosh
+C++11	numeric/math/asin
+C++11	numeric/math/asinh
+C++11	numeric/math/asinh
+C++11	numeric/math/atan
+C++11	numeric/math/atan2
+C++11	numeric/math/atanh
+C++11	numeric/math/atanh

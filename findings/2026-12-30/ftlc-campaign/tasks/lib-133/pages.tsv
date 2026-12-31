@@ -1,0 +1,20 @@
+C++20	ranges/common range
+C++20	ranges/common view
+C++20	ranges/drop view
+C++20	ranges/drop while view
+C++20	ranges/elements view
+C++20	ranges/elements view/iterator/operator arith2
+C++20	ranges/elements view/iterator/operator at
+C++20	ranges/elements view/iterator/operator cmp
+C++20	ranges/elements view/iterator/operator*
+C++20	ranges/elements view/sentinel/operator cmp
+C++20	ranges/elements view/sentinel/operator-
+C++20	ranges/empty view
+C++20	ranges/filter view
+C++20	ranges/filter view/iterator
+C++20	ranges/filter view/iterator
+C++20	ranges/filter view/iterator
+C++20	ranges/filter view/sentinel
+C++20	ranges/forward range
+C++20	ranges/input range
+C++20	ranges/join view/iterator/iter move

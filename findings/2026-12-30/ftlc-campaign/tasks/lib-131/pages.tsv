@@ -1,0 +1,20 @@
+C++20	iterator/counted iterator/operator=
+C++20	iterator/default sentinel
+C++20	iterator/make move iterator
+C++20	iterator/move iterator/operator arith
+C++20	iterator/move iterator/operator-
+C++20	iterator/next
+C++20	iterator/reverse iterator/iter move
+C++20	iterator/reverse iterator/iter swap
+C++20	iterator/reverse iterator/operator cmp
+C++20	iterator/reverse iterator/operator-
+C++20	named req
+C++20	named req
+C++20	named req
+C++20	named req/BasicFormatter
+C++20	named req/ConstexprIterator
+C++20	named req/ContiguousIterator
+C++20	named req/Formatter
+C++20	named req/RangeAdaptorClosureObject
+C++20	named req/RangeAdaptorObject
+C++20	numeric

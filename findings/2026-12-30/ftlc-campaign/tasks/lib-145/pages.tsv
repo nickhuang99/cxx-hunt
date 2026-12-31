@@ -1,0 +1,20 @@
+C++14	experimental/simd/simd mask
+C++14	iterator/data
+C++14	named req/Clock
+C++14	numeric/complex
+C++14	numeric/complex/atanh
+C++14	numeric/complex/complex
+C++14	numeric/complex/operator=
+C++14	numeric/complex/polar
+C++14	numeric/complex/proj
+C++14	numeric/ratio
+C++14	string/basic string view/basic string view
+C++14	string/basic string/to wstring
+C++14	thread/recursive timed mutex
+C++14	thread/shared lock/swap2
+C++14	thread/unique lock
+C++14	types/is polymorphic
+C++14	utility/functional/bind
+C++14	utility/functional/bit or
+C++14	utility/functional/logical not void
+C++14	utility/functional/logical not void

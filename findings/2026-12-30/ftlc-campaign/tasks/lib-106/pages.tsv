@@ -1,0 +1,20 @@
+C++26	header/text encoding
+C++26	io/basic filebuf/native handle
+C++26	io/basic filebuf/native handle
+C++26	io/basic fstream/native handle
+C++26	io/basic fstream/native handle
+C++26	io/basic fstream/rdbuf
+C++26	io/basic ifstream/native handle
+C++26	io/basic ifstream/native handle
+C++26	io/basic ifstream/rdbuf
+C++26	io/basic ofstream/native handle
+C++26	io/basic ofstream/native handle
+C++26	io/basic ofstream/rdbuf
+C++26	iterator/projected value t
+C++26	locale/locale/encoding
+C++26	locale/locale/encoding
+C++26	locale/locale/name
+C++26	memory/is sufficiently aligned
+C++26	memory/owner equal
+C++26	memory/owner hash
+C++26	memory/shared ptr/owner before

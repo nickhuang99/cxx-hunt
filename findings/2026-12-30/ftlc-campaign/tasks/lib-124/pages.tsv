@@ -1,0 +1,20 @@
+C++20	chrono/year month/formatter
+C++20	chrono/year month/operator arith 2
+C++20	chrono/year month/operator cmp
+C++20	chrono/year month/operator ltlt
+C++20	chrono/year/formatter
+C++20	chrono/year/operator arith 2
+C++20	chrono/year/operator cmp
+C++20	chrono/year/operator ltlt
+C++20	chrono/zoned time/formatter
+C++20	chrono/zoned time/operator cmp
+C++20	chrono/zoned time/operator ltlt
+C++20	concepts
+C++20	concepts
+C++20	concepts
+C++20	concepts
+C++20	concepts
+C++20	concepts/boolean-testable
+C++20	concepts/equivalence relation
+C++20	concepts/predicate
+C++20	concepts/relation

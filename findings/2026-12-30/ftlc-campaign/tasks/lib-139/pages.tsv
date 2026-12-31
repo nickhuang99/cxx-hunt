@@ -1,0 +1,20 @@
+C++17	atomic/atomic/is always lock free
+C++17	container/map/emplace hint
+C++17	container/map/swap
+C++17	container/multiset/swap
+C++17	container/set/swap
+C++17	container/unordered multimap/operator cmp
+C++17	container/unordered multimap/swap
+C++17	container/unordered multiset/swap
+C++17	error/error condition/hash
+C++17	error/exception
+C++17	error/uncaught exception
+C++17	filesystem
+C++17	filesystem
+C++17	filesystem/directory iterator/begin
+C++17	filesystem/is fifo
+C++17	filesystem/is other
+C++17	filesystem/is regular file
+C++17	filesystem/is socket
+C++17	filesystem/is symlink
+C++17	filesystem/path/hash

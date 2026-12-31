@@ -1,0 +1,20 @@
+C++20	numeric
+C++20	numeric/bit ceil
+C++20	numeric/bit floor
+C++20	numeric/bit width
+C++20	numeric/constants
+C++20	numeric/countl one
+C++20	numeric/countl zero
+C++20	numeric/countr one
+C++20	numeric/countr zero
+C++20	numeric/has single bit
+C++20	numeric/lerp
+C++20	numeric/midpoint
+C++20	numeric/popcount
+C++20	numeric/random
+C++20	numeric/random/uniform random bit generator
+C++20	numeric/rotl
+C++20	numeric/rotr
+C++20	ranges/all view
+C++20	ranges/basic istream view
+C++20	ranges/bidirectional range

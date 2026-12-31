@@ -1,0 +1,20 @@
+C++20	io/basic stringstream/str
+C++20	io/basic stringstream/view
+C++20	io/basic stringstream/view
+C++20	io/basic syncbuf/get allocator
+C++20	io/basic syncbuf/set emit on sync
+C++20	io/basic syncbuf/swap2
+C++20	io/basic syncbuf/swap2
+C++20	io/basic syncbuf/sync
+C++20	io/manip/endl
+C++20	io/manip/unitbuf
+C++20	iterator/back inserter
+C++20	iterator/common iterator/common iterator
+C++20	iterator/common iterator/incrementable traits
+C++20	iterator/common iterator/incrementable traits
+C++20	iterator/common iterator/iter move
+C++20	iterator/common iterator/iter swap
+C++20	iterator/common iterator/iterator traits
+C++20	iterator/common iterator/iterator traits
+C++20	iterator/common iterator/operator arith
+C++20	iterator/common iterator/operator cmp

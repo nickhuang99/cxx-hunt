@@ -1,0 +1,20 @@
+C++26	execution/then
+C++26	execution/upon error
+C++26	execution/upon stopped
+C++26	execution/when all
+C++26	filesystem/path/formatter
+C++26	filesystem/path/formatter
+C++26	filesystem/path/hash
+C++26	header/cerrno
+C++26	header/complex
+C++26	header/debugging
+C++26	header/forward list
+C++26	header/future
+C++26	header/hazard pointer
+C++26	header/inplace vector
+C++26	header/linalg
+C++26	header/mutex
+C++26	header/random
+C++26	header/rcu
+C++26	header/regex
+C++26	header/simd

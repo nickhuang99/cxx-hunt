@@ -1,0 +1,20 @@
+C++11	container/list/emplace front
+C++11	container/list/emplace front
+C++11	container/list/end
+C++11	container/list/end
+C++11	container/list/push back
+C++11	container/list/push front
+C++11	container/list/rbegin
+C++11	container/list/rbegin
+C++11	container/list/rend
+C++11	container/list/rend
+C++11	container/map
+C++11	container/map/begin
+C++11	container/map/begin
+C++11	container/map/emplace
+C++11	container/map/emplace
+C++11	container/map/emplace hint
+C++11	container/map/emplace hint
+C++11	container/map/end
+C++11	container/map/end
+C++11	container/map/rbegin

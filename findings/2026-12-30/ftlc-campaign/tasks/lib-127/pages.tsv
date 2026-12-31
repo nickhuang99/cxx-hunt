@@ -1,0 +1,20 @@
+C++20	error/error category/operator cmp
+C++20	error/error category/operator cmp
+C++20	error/error code/operator bool
+C++20	error/error code/operator cmp
+C++20	error/error condition/operator bool
+C++20	error/error condition/operator cmp
+C++20	filesystem/directory entry/operator cmp
+C++20	filesystem/directory entry/operator cmp
+C++20	filesystem/directory entry/status
+C++20	filesystem/file status/operator==
+C++20	filesystem/file status/permissions
+C++20	filesystem/path/operator cmp
+C++20	header
+C++20	header/atomic
+C++20	header/bitset
+C++20	header/climits
+C++20	header/expected
+C++20	header/generator
+C++20	header/hazard pointer
+C++20	header/linalg

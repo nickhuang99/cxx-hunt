@@ -1,0 +1,20 @@
+C++11	types/is invocable
+C++11	types/is literal type
+C++11	types/is lvalue reference
+C++11	types/is member function pointer
+C++11	types/is member object pointer
+C++11	types/is member pointer
+C++11	types/is move assignable
+C++11	types/is move constructible
+C++11	types/is pod
+C++11	types/is polymorphic
+C++11	types/is rvalue reference
+C++11	types/is same
+C++11	types/is signed
+C++11	types/is standard layout
+C++11	types/is swappable
+C++11	types/is trivial
+C++11	types/is trivially copyable
+C++11	types/is unsigned
+C++11	types/is virtual base of
+C++11	types/is volatile

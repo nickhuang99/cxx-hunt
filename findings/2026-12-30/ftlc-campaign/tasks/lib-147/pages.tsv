@@ -1,0 +1,20 @@
+C++11	algorithm/min element
+C++11	algorithm/minmax
+C++11	algorithm/minmax element
+C++11	algorithm/move
+C++11	algorithm/move backward
+C++11	algorithm/partial sort copy
+C++11	algorithm/partition
+C++11	algorithm/partition copy
+C++11	algorithm/partition point
+C++11	algorithm/prev permutation
+C++11	algorithm/random shuffle
+C++11	algorithm/rotate copy
+C++11	algorithm/sort heap
+C++11	algorithm/stable partition
+C++11	atomic/ATOMIC FLAG INIT
+C++11	atomic/ATOMIC VAR INIT
+C++11	atomic/atomic compare exchange
+C++11	atomic/atomic exchange
+C++11	atomic/atomic fetch add
+C++11	atomic/atomic fetch and

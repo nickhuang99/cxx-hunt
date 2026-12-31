@@ -1,0 +1,20 @@
+C++20	chrono/weekday/formatter
+C++20	chrono/weekday/operator arith 2
+C++20	chrono/weekday/operator cmp
+C++20	chrono/weekday/operator ltlt
+C++20	chrono/year month day last/formatter
+C++20	chrono/year month day last/operator arith 2
+C++20	chrono/year month day last/operator cmp
+C++20	chrono/year month day last/operator ltlt
+C++20	chrono/year month day/formatter
+C++20	chrono/year month day/operator arith 2
+C++20	chrono/year month day/operator cmp
+C++20	chrono/year month day/operator ltlt
+C++20	chrono/year month weekday last/formatter
+C++20	chrono/year month weekday last/operator arith 2
+C++20	chrono/year month weekday last/operator cmp
+C++20	chrono/year month weekday last/operator ltlt
+C++20	chrono/year month weekday/formatter
+C++20	chrono/year month weekday/operator arith 2
+C++20	chrono/year month weekday/operator cmp
+C++20	chrono/year month weekday/operator ltlt

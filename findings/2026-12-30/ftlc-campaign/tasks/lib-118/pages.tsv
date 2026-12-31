@@ -1,0 +1,20 @@
+C++23	ranges/zip view/iterator/iter move
+C++23	ranges/zip view/iterator/iter swap
+C++23	ranges/zip view/iterator/operator arith2
+C++23	ranges/zip view/iterator/operator cmp
+C++23	ranges/zip view/sentinel/operator cmp
+C++23	ranges/zip view/sentinel/operator-
+C++23	string/basic string view/ends with
+C++23	thread/thread/id/formatter
+C++23	thread/thread/id/formatter
+C++23	thread/thread/id/hash
+C++23	types/floating-point
+C++23	types/floating-point
+C++23	types/floating-point
+C++23	types/is aggregate
+C++23	types/is corresponding member
+C++23	types/is implicit lifetime
+C++23	types/is scoped enum
+C++23	types/is unbounded array
+C++23	types/reference constructs from temporary
+C++23	types/reference converts from temporary

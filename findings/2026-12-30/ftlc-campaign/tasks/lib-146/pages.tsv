@@ -1,0 +1,20 @@
+C++14	utility/functional/logical or void
+C++14	utility/functional/logical or void
+C++14	utility/ranges/swap
+C++11	algorithm
+C++11	algorithm
+C++11	algorithm
+C++11	algorithm/all any none of
+C++11	algorithm/copy
+C++11	algorithm/copy backward
+C++11	algorithm/copy n
+C++11	algorithm/equal
+C++11	algorithm/find
+C++11	algorithm/iota
+C++11	algorithm/is heap
+C++11	algorithm/is heap until
+C++11	algorithm/is partitioned
+C++11	algorithm/is permutation
+C++11	algorithm/is sorted
+C++11	algorithm/is sorted until
+C++11	algorithm/min

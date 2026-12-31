@@ -1,0 +1,20 @@
+C++11	container/multiset/end
+C++11	container/multiset/end
+C++11	container/multiset/rbegin
+C++11	container/multiset/rbegin
+C++11	container/multiset/rend
+C++11	container/multiset/rend
+C++11	container/priority queue/emplace
+C++11	container/priority queue/emplace
+C++11	container/priority queue/pop
+C++11	container/priority queue/swap
+C++11	container/priority queue/swap
+C++11	container/priority queue/swap2
+C++11	container/priority queue/swap2
+C++11	container/priority queue/uses allocator
+C++11	container/priority queue/uses allocator
+C++11	container/queue
+C++11	container/queue
+C++11	container/queue/emplace
+C++11	container/queue/emplace
+C++11	container/queue/pop

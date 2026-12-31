@@ -1,0 +1,20 @@
+C++26	utility/is debugger present
+C++26	utility/nontype
+C++26	utility/optional/begin
+C++26	utility/optional/begin
+C++26	utility/optional/end
+C++26	utility/optional/end
+C++26	utility/variant/visit
+C++26	utility/variant/visit
+C++23	algorithm/iota
+C++23	algorithm/ranges/return types/in out result
+C++23	algorithm/ranges/return types/min max result
+C++23	algorithm/ranges/return types/min max result
+C++23	container/deque/assign
+C++23	container/deque/deque
+C++23	container/deque/emplace back
+C++23	container/deque/emplace front
+C++23	container/deque/insert
+C++23	container/flat map/flat map
+C++23	container/flat multimap/flat multimap
+C++23	container/flat multiset/flat multiset

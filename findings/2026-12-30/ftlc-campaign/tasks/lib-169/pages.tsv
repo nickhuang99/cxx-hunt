@@ -1,0 +1,20 @@
+C++11	named req/ValueSwappable
+C++11	numeric
+C++11	numeric
+C++11	numeric/complex/acos
+C++11	numeric/complex/acos
+C++11	numeric/complex/acosh
+C++11	numeric/complex/acosh
+C++11	numeric/complex/asin
+C++11	numeric/complex/asin
+C++11	numeric/complex/asinh
+C++11	numeric/complex/asinh
+C++11	numeric/complex/atan
+C++11	numeric/complex/atan
+C++11	numeric/complex/atanh
+C++11	numeric/complex/atanh
+C++11	numeric/complex/conj
+C++11	numeric/complex/proj
+C++11	numeric/complex/tan
+C++11	numeric/complex/tanh
+C++11	numeric/fenv/FE DFL ENV

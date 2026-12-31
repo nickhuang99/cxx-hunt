@@ -1,0 +1,20 @@
+C++11	io/basic ios/set rdbuf
+C++11	io/basic ios/swap
+C++11	io/basic ios/swap
+C++11	io/basic iostream/operator=
+C++11	io/basic iostream/swap
+C++11	io/basic istream/operator=
+C++11	io/basic istream/operator=
+C++11	io/basic istream/swap
+C++11	io/basic istream/swap
+C++11	io/basic istream/sync
+C++11	io/basic istream/~basic istream
+C++11	io/basic istringstream/operator=
+C++11	io/basic istringstream/operator=
+C++11	io/basic istringstream/swap
+C++11	io/basic istringstream/swap
+C++11	io/basic istringstream/swap2
+C++11	io/basic istringstream/swap2
+C++11	io/basic istringstream/view
+C++11	io/basic ofstream/basic ofstream
+C++11	io/basic ofstream/close

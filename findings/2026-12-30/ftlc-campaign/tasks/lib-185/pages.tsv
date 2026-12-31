@@ -1,0 +1,20 @@
+C++11	string/basic string/begin
+C++11	string/basic string/end
+C++11	string/basic string/end
+C++11	string/basic string/rbegin
+C++11	string/basic string/rbegin
+C++11	string/basic string/rend
+C++11	string/basic string/rend
+C++11	string/basic string/stof
+C++11	string/basic string/stol
+C++11	string/basic string/stoul
+C++11	string/basic string/to string
+C++11	string/basic string/to wstring
+C++11	string/byte/atof
+C++11	string/byte/atoi
+C++11	string/byte/isblank
+C++11	string/byte/isxdigit
+C++11	string/byte/strtof
+C++11	string/byte/strtoimax
+C++11	string/byte/strtoimax
+C++11	string/byte/strtol

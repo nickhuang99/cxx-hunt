@@ -1,0 +1,20 @@
+C++11	string/wide/wctype
+C++11	thread/async
+C++11	thread/call once
+C++11	thread/condition variable
+C++11	thread/condition variable any
+C++11	thread/cv status
+C++11	thread/future
+C++11	thread/future category
+C++11	thread/future errc
+C++11	thread/future errc/is error code enum
+C++11	thread/future errc/make error code
+C++11	thread/future errc/make error condition
+C++11	thread/future error
+C++11	thread/future status
+C++11	thread/get id
+C++11	thread/launch
+C++11	thread/lock
+C++11	thread/lock guard
+C++11	thread/lock tag
+C++11	thread/mutex

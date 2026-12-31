@@ -1,0 +1,20 @@
+C++26	chrono/year month day/hash
+C++26	chrono/year month day/hash
+C++26	chrono/year month weekday last/formatter
+C++26	chrono/year month weekday last/hash
+C++26	chrono/year month weekday last/hash
+C++26	chrono/year month weekday/formatter
+C++26	chrono/year month/formatter
+C++26	chrono/year/formatter
+C++26	chrono/zoned time/formatter
+C++26	chrono/zoned time/hash
+C++26	chrono/zoned time/hash
+C++26	container/inplace vector
+C++26	container/inplace vector/erase2
+C++26	container/inplace vector/inplace vector
+C++26	container/inplace vector/operator cmp
+C++26	container/inplace vector/swap2
+C++26	container/mdspan/full extent
+C++26	container/mdspan/full extent
+C++26	container/mdspan/layout left padded
+C++26	container/mdspan/layout right padded

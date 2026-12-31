@@ -1,0 +1,20 @@
+C++11	error
+C++11	error/current exception
+C++11	error/errc
+C++11	error/errc/is error condition enum
+C++11	error/errc/make error code
+C++11	error/errc/make error condition
+C++11	error/errno
+C++11	error/error category
+C++11	error/error code
+C++11	error/error code/hash
+C++11	error/error code/is error code enum
+C++11	error/error condition
+C++11	error/error condition/is error condition enum
+C++11	error/exception ptr
+C++11	error/generic category
+C++11	error/get terminate
+C++11	error/make exception ptr
+C++11	error/nested exception
+C++11	error/rethrow exception
+C++11	error/rethrow if nested

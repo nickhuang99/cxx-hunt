@@ -1,0 +1,20 @@
+C++11	atomic/atomic fetch min
+C++11	atomic/atomic fetch or
+C++11	atomic/atomic fetch sub
+C++11	atomic/atomic fetch xor
+C++11	atomic/atomic flag
+C++11	atomic/atomic flag clear
+C++11	atomic/atomic flag test and set
+C++11	atomic/atomic init
+C++11	atomic/atomic is lock free
+C++11	atomic/atomic load
+C++11	atomic/atomic signal fence
+C++11	atomic/atomic store
+C++11	atomic/atomic thread fence
+C++11	atomic/atomic/operator arith3
+C++11	atomic/kill dependency
+C++11	atomic/memory order
+C++11	chrono
+C++11	chrono
+C++11	chrono
+C++11	chrono/duration values

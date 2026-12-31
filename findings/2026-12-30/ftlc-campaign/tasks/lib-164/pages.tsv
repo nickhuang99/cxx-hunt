@@ -1,0 +1,20 @@
+C++11	io/manip/setiosflags
+C++11	io/manip/setprecision
+C++11	iterator/distance
+C++11	iterator/make move iterator
+C++11	iterator/move iterator
+C++11	iterator/move iterator/base
+C++11	iterator/move iterator/move iterator
+C++11	iterator/move iterator/operator arith
+C++11	iterator/move iterator/operator at
+C++11	iterator/move iterator/operator*
+C++11	iterator/move iterator/operator+
+C++11	iterator/move iterator/operator-
+C++11	iterator/move iterator/operator=
+C++11	iterator/next
+C++11	iterator/prev
+C++11	keyword
+C++11	keyword
+C++11	locale
+C++11	locale/codecvt mode
+C++11	locale/codecvt utf16

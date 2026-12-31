@@ -1,0 +1,20 @@
+C++11	types/is within lifetime
+C++11	types/make signed
+C++11	types/make unsigned
+C++11	types/negation
+C++11	types/numeric limits/digits10
+C++11	types/numeric limits/float denorm style
+C++11	types/numeric limits/lowest
+C++11	types/numeric limits/lowest
+C++11	types/numeric limits/max digits10
+C++11	types/numeric limits/max digits10
+C++11	types/numeric limits/min
+C++11	types/ptrdiff t
+C++11	types/rank
+C++11	types/reference converts from temporary
+C++11	types/remove all extents
+C++11	types/remove cv
+C++11	types/remove cvref
+C++11	types/remove extent
+C++11	types/remove pointer
+C++11	types/remove reference

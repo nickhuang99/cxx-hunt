@@ -1,0 +1,20 @@
+C++20	string/basic string view/starts with
+C++20	string/basic string/compare
+C++20	string/basic string/erase2
+C++20	string/basic string/operator cmp
+C++20	string/basic string/starts with
+C++20	string/basic string/starts with
+C++20	string/basic string/swap2
+C++20	string/multibyte/c8rtomb
+C++20	string/multibyte/mbrtoc32
+C++20	string/multibyte/mbrtoc8
+C++20	string/multibyte/wcsrtombs
+C++20	types
+C++20	types/common reference
+C++20	types/common reference
+C++20	types/common type
+C++20	types/decay
+C++20	types/endian
+C++20	types/is bounded array
+C++20	types/is constant evaluated
+C++20	types/is convertible

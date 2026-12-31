@@ -1,0 +1,20 @@
+C++20	utility/functional/ranges/less equal
+C++20	utility/functional/ranges/not equal to
+C++20	utility/functional/ref
+C++20	utility/functional/unwrap reference
+C++20	utility/in range
+C++20	utility/initializer list
+C++20	utility/optional/operator cmp
+C++20	utility/pair/make pair
+C++20	utility/pair/operator cmp
+C++20	utility/ranges/swap
+C++20	utility/tuple/operator cmp
+C++20	utility/tuple/tuple cat
+C++20	utility/variadic
+C++17	algorithm
+C++17	algorithm
+C++17	algorithm/accumulate
+C++17	algorithm/for each
+C++17	algorithm/minmax
+C++17	algorithm/partial sum
+C++17	atomic/atomic/is always lock free

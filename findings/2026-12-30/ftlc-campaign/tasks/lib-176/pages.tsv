@@ -1,0 +1,20 @@
+C++11	numeric/random/chi squared distribution/max
+C++11	numeric/random/chi squared distribution/min
+C++11	numeric/random/chi squared distribution/n
+C++11	numeric/random/chi squared distribution/operator cmp
+C++11	numeric/random/chi squared distribution/operator ltltgtgt
+C++11	numeric/random/chi squared distribution/operator()
+C++11	numeric/random/chi squared distribution/param
+C++11	numeric/random/chi squared distribution/reset
+C++11	numeric/random/discard block engine/base
+C++11	numeric/random/discard block engine/discard
+C++11	numeric/random/discard block engine/discard block engine
+C++11	numeric/random/discard block engine/max
+C++11	numeric/random/discard block engine/max
+C++11	numeric/random/discard block engine/min
+C++11	numeric/random/discard block engine/operator cmp
+C++11	numeric/random/discard block engine/operator ltltgtgt
+C++11	numeric/random/discard block engine/operator()
+C++11	numeric/random/discard block engine/seed
+C++11	numeric/random/discrete distribution/discrete distribution
+C++11	numeric/random/discrete distribution/max

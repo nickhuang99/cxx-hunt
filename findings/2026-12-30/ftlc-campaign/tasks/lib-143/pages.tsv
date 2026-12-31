@@ -1,0 +1,20 @@
+C++17	types/disjunction
+C++17	types/enable if
+C++17	types/extent
+C++17	types/has unique object representations
+C++17	types/has virtual destructor
+C++17	types/integral constant
+C++17	types/integral constant
+C++17	types/is abstract
+C++17	types/is aggregate
+C++17	types/is invocable
+C++17	types/is scoped enum
+C++17	types/is swappable
+C++17	types/negation
+C++17	types/numeric limits/max digits10
+C++17	types/remove cvref
+C++17	types/result of
+C++17	types/void t
+C++17	utility/any/any cast
+C++17	utility/any/make any
+C++17	utility/any/swap2

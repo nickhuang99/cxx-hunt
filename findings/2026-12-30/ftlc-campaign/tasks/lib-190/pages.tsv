@@ -1,0 +1,20 @@
+C++11	types/extent
+C++11	types/floating-point
+C++11	types/has unique object representations
+C++11	types/has virtual destructor
+C++11	types/integral constant
+C++11	types/integral constant
+C++11	types/integral constant
+C++11	types/integral constant
+C++11	types/is abstract
+C++11	types/is assignable
+C++11	types/is base of
+C++11	types/is const
+C++11	types/is constructible
+C++11	types/is convertible
+C++11	types/is copy assignable
+C++11	types/is copy constructible
+C++11	types/is default constructible
+C++11	types/is destructible
+C++11	types/is empty
+C++11	types/is implicit lifetime

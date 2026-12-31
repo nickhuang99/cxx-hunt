@@ -1,0 +1,20 @@
+C++26	chrono/leap second/operator cmp
+C++26	chrono/month day last/formatter
+C++26	chrono/month day last/hash
+C++26	chrono/month day last/hash
+C++26	chrono/month day/formatter
+C++26	chrono/month weekday last/formatter
+C++26	chrono/month weekday last/hash
+C++26	chrono/month weekday last/hash
+C++26	chrono/month weekday/formatter
+C++26	chrono/month/formatter
+C++26	chrono/time point/common type
+C++26	chrono/time point/hash
+C++26	chrono/time point/hash
+C++26	chrono/weekday indexed/formatter
+C++26	chrono/weekday last/formatter
+C++26	chrono/weekday/formatter
+C++26	chrono/year month day last/formatter
+C++26	chrono/year month day last/hash
+C++26	chrono/year month day last/hash
+C++26	chrono/year month day/formatter

@@ -1,0 +1,20 @@
+C++20	ranges/join view/iterator/iter swap
+C++20	ranges/join view/iterator/operator cmp
+C++20	ranges/join view/sentinel/operator cmp
+C++20	ranges/keys view
+C++20	ranges/lazy split view
+C++20	ranges/lazy split view/inner iterator
+C++20	ranges/output range
+C++20	ranges/random access range
+C++20	ranges/ref view
+C++20	ranges/single view
+C++20	ranges/split view
+C++20	ranges/subrange
+C++20	ranges/subrange kind
+C++20	ranges/subrange/get
+C++20	ranges/subrange/tuple element
+C++20	ranges/subrange/tuple size
+C++20	ranges/take view
+C++20	ranges/take view/sentinel
+C++20	ranges/take view/sentinel/operator cmp
+C++20	ranges/take while view

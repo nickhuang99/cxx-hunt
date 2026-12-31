@@ -1,0 +1,12 @@
+C++11	utility/tuple size
+C++11	utility/tuple/forward as tuple
+C++11	utility/tuple/get
+C++11	utility/tuple/ignore
+C++11	utility/tuple/make tuple
+C++11	utility/tuple/swap2
+C++11	utility/tuple/tie
+C++11	utility/tuple/tuple cat
+C++11	utility/tuple/tuple element
+C++11	utility/tuple/tuple size
+C++11	utility/variadic/va arg
+C++11	utility/variadic/va copy

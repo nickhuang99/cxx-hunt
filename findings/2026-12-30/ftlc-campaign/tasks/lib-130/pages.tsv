@@ -1,0 +1,20 @@
+C++20	iterator/common iterator/operator*
+C++20	iterator/common iterator/operator-
+C++20	iterator/common iterator/operator=
+C++20	iterator/counted iterator/base
+C++20	iterator/counted iterator/count
+C++20	iterator/counted iterator/counted iterator
+C++20	iterator/counted iterator/iter move
+C++20	iterator/counted iterator/iter swap
+C++20	iterator/counted iterator/iterator traits
+C++20	iterator/counted iterator/iterator traits
+C++20	iterator/counted iterator/operator arith
+C++20	iterator/counted iterator/operator at
+C++20	iterator/counted iterator/operator cmp
+C++20	iterator/counted iterator/operator cmp2
+C++20	iterator/counted iterator/operator cmp2
+C++20	iterator/counted iterator/operator*
+C++20	iterator/counted iterator/operator+
+C++20	iterator/counted iterator/operator-
+C++20	iterator/counted iterator/operator-2
+C++20	iterator/counted iterator/operator-2

@@ -1,0 +1,20 @@
+C++11	utility/functional/bad function call
+C++11	utility/functional/bind
+C++11	utility/functional/function ref
+C++11	utility/functional/function/swap2
+C++11	utility/functional/function/uses allocator
+C++11	utility/functional/is bind expression
+C++11	utility/functional/is placeholder
+C++11	utility/functional/mem fn
+C++11	utility/functional/placeholders
+C++11	utility/functional/placeholders
+C++11	utility/functional/placeholders
+C++11	utility/functional/ref
+C++11	utility/functional/reference wrapper
+C++11	utility/hash
+C++11	utility/hash
+C++11	utility/initializer list
+C++11	utility/initializer list/begin2
+C++11	utility/initializer list/end2
+C++11	utility/move
+C++11	utility/move if noexcept

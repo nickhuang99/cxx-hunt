@@ -1,0 +1,20 @@
+C++11	header/ostream
+C++11	header/random
+C++11	header/ratio
+C++11	header/regex
+C++11	header/scoped allocator
+C++11	header/stack
+C++11	header/stdexcept
+C++11	header/streambuf
+C++11	header/string
+C++11	header/system error
+C++11	header/thread
+C++11	header/tuple
+C++11	header/type traits
+C++11	header/typeindex
+C++11	header/unordered map
+C++11	header/unordered set
+C++11	identifier with special meaning/final
+C++11	identifier with special meaning/module
+C++11	identifier with special meaning/override
+C++11	io/basic filebuf/imbue

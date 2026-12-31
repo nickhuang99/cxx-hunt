@@ -1,0 +1,20 @@
+C++11	numeric/random/weibull distribution/operator()
+C++11	numeric/random/weibull distribution/param
+C++11	numeric/random/weibull distribution/params
+C++11	numeric/random/weibull distribution/reset
+C++11	numeric/random/weibull distribution/weibull distribution
+C++11	numeric/ratio
+C++11	numeric/ratio/ratio
+C++11	numeric/ratio/ratio add
+C++11	numeric/ratio/ratio divide
+C++11	numeric/ratio/ratio equal
+C++11	numeric/ratio/ratio greater
+C++11	numeric/ratio/ratio greater equal
+C++11	numeric/ratio/ratio less
+C++11	numeric/ratio/ratio less equal
+C++11	numeric/ratio/ratio multiply
+C++11	numeric/ratio/ratio not equal
+C++11	numeric/ratio/ratio subtract
+C++11	numeric/simd
+C++11	numeric/valarray
+C++11	numeric/valarray/swap2
