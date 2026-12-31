@@ -61,3 +61,13 @@
 - godbolt 短链发起必须用 v2 会话格式（`{"lang":"c++","sessions":[{"id":1,...,"compilers":[{"id":"g162","options":"-std=c++23 -O0"},{"id":"clang2318",...}]}]}` 到 `/api/shortener`），旧 `/api/shortener` 单编译器格式返回 `Missing config parameter`。
 - 每最小组件都要三家验证：ftlc + gcc 16.2 + clang 22.1.8（23.1.8 用 godbolt），避免把 gcc permissive 行为当标准。
 - 后台扫描必须走 job 通道（bash 超时会把子进程整组杀掉，nohup 也无效），且要逐条 jsonl 落盘支持断点续跑。
+
+## L4｜主线改向后的新面（05:0x CST，2027-01-01）
+1. **`--diagnostics-format=json` 实测字段**：`kind`/`severity`/`file`/`line`/`col`/`message`/`notes[]`/`fixits[]` 齐全；fixit 带 `edit/file/line/col/len/text/applies`；warning 带 `flag`；诊断带 `label`（did you mean / expected N args）与 `help`；`--fix` 末行 `{"kind":"fix_summary","text":...}`。
+2. **`--fix` 成功率**：语法类 insert `;` 3/3 全部应用成功（aplies:true）；拼写（`s.vale`→`val`）与 `-Wparentheses`（`=`→`==`）的 fixit `applies:false`，`--fix` 不改；`-Wunused-variable` 无 fixit。结论：Agent 靠 `--fix` 只能修语法，拼写要自己改。
+3. **`ftlc run`**：传参、返回程序自身 exit code（return 7→7、300→44）、未变跳过（首次 0.01s → 二次 0.00s）、shebang `#!/usr/bin/env -S ftlc run` 可用（第二次 6ms）、缓存目录 `/home/nick/.cache/ftlc/run/<hash>`。
+4. **single-binary**：`ftlc -O3 -o hello hello.cpp` → 8832 B `ELF … statically linked`、`ldd` = not a dynamic executable；`ftlc -O0` 0.04s、`-O3` 0.09s vs g++ 16.2 `-O0` 1.12s、`-O3` 1.88s（约 20 倍）；产物静态无依赖、gcc 产物 42KB 动态依赖 libstdc++.so.6。
+5. **plugins**：用 0.5.10 源码 `sh plugins/build.sh`（FTLC=0.5.10）成功，产出 30.9 MB 静态 `ftlc-plugins`，`--plugins` 列 8 个（csv/json/layout/re/toml/si/soa/sql），8 个 example 全部跑通（data/sql/re/si/soa/layout 输出逐一实测）。
+6. **`ftlc install ts`**：成功安装 `ftl-ts`（22.7MB 静态，sha256 与 checksums.txt 一致 `e8d9807b…`），但本机执行即 `ftl-ts: cannot start a thread: there is a limit on threads or memory`：strace 见先 mmap 11.94 GiB (MAP_NORESERVE) 再 512 MiB MAP_STACK 失败，本机 `ulimit -Hv` 12 GiB 硬上限无法提高；`--threads 1`、`taskset` 无效。属环境限制，不是 ftlc 缺陷。
+7. **Agent 小工具（single binary）**：`work/logtool.cpp`（`--top N` / `--level L` / `-h`，读日志、级别计数、ERROR 去重 top N）`ftlc -O3 -o logtool logtool.cpp` 一条命令 0.09 s 产 52864 B 静态二进制；`--top 2 sample.log` 输出 `files=1 lines=5 / ERROR=3 INFO=1 WARN=1 / 2 ERROR disk full / 1 ERROR timeout`、rc=0；`--bogus`→2、缺文件→1、`--help`→0；与 gcc 版输出/退出码逐字节一致。
+8. **体感（L2）**：最顺 = 一条命令得静态可执行 + `ftlc run` 增量秒级 + JSON 诊断带 `fix_summary`；最卡 = (a) `ftl-ts` 在本机起不来（需 >12GiB VA）；(b) 拼写类 fixit 不自动应用。Agent 场景（小工具/探针/校验脚本）ftlc 明显省事，需要系统库/预编译库/系统 ABI 时才回 gcc。
