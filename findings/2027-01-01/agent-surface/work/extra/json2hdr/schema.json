@@ -1,0 +1,7 @@
+{
+  "service": "metrics-gw",
+  "port": 9100,
+  "timeout_ms": 1500,
+  "tags": ["edge", "prod"],
+  "limits": { "max_body": 65536, "burst": 3 }
+}

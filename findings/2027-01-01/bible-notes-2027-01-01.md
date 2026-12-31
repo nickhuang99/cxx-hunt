@@ -76,3 +76,12 @@
 - **自写 plugin ini**：~230 行 provider，`__import("app.ini")` → `namespace ini_<section>` 的 constexpr 常量（bool/long/hex/double/str/数组）；`ftlc-plugins --plugins` 8→9 个；`app` 输出 `logscan top=2 rate=0.25 verbose=1 level=ERROR / max_bytes=4096 ports=3:80,443,8080 tags=2:b`；4 条诊断（重复 key/混类型数组/空 section/非法数字 12abc）都落在 ini 行列并带 `note: in expansion of provider from plugin ini`；用户侧 `long x = ini_global::name` 报 cannot convert。坑：out.code 一个 piece 必须完整闭合（拆 3 段会拼坏 namespace）。
 - **dlopen**：无 `-fdlopen` → `dlopen failed: FTLC loads shared libraries only in a program built with -fdlopen` rc=1；`-fdlopen` → `dlopen libm.so.6 ok` / `cos(0.0)=1.000` rc=0（动态 ELF，libc+libdl）；缺库报系统错误；`-fdlopen -pie` 警告 -pie 无效。**targets**：`-march=x86-64`/`-march=native`/`-pie`(static-pie) 全 rc=0；`-S` 可用；多 target 各是独立二进制（本机仅 x64-linux，未测其他）。
 - **第二个工具 todo.cpp**（TODO/FIXME/HACK/XXX → TSV）：`ftlc -O3` 0.06s vs g++ 0.84s（14x），37184B 静态 vs 22648B 动态；TSV 与 --counts 输出与 gcc 版 diff 为空；`--counts` 实测 `files=2 lines=10 hits=5 / TODO=2 FIXME=1 HACK=1 XXX=1`。
+
+## L4 追加 2（05:50 CST）
+- `-fsanitize=undefined`（-O0）：除零 → `runtime error: division by zero` + SIGFPE(136)；有符号溢出 → `signed integer overflow: 2147483647 + 1` 并继续；**越界读 a[argc] 未报**（不查此类的 OOB；OOB 用 `--diff-opt`）。
+- `--facts=file`：4.7KB JSON，含 functions[].name/at/ir_before/ir_after/code_bytes/frame_bytes/spill_slots/inlined/calls。
+- `--pgo-train='./train.sh {exe}'` 可用（{exe} 占位）；不给 {exe} 警告 "wrote no profile … result is the plain build"。
+- `--cache=stats` 报 results/size/hits（`hits 4 of 12 lookups (33.3%)`）；`--cache=clear` 清空。
+- `-ferror-limit=5` 截断并印 "5 errors (error limit reached)"。
+- `-Wperf` 真触发：`parameter 's' is passed by value … [-Wperf]` + `'a = a + ...' … [-Wstring-concat-loop] help: append in place: 'a += a;' (ftlc --fix)`；`--fix` 真改（1 fix applied，diff 只改那一行）→ 性能 fixit 可 applies:true。
+- `json2hdr`（data 插件 JSON→头文件）：构建 0.02s，生成 `kService/kPort/kTimeoutMs/kMaxBody/kBurst/kTags[]`，用户程序 ftlc/g++ 均输出 `metrics-gw:9100 body=65536 tags=2`；坑：`__load` 必须写在 `constexpr T x = __load(...)` 里，独立语句报 "'__load' does not name a type"。

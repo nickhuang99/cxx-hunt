@@ -1,0 +1,32 @@
+int main(){
+  int x0 = undef_0;
+  int x1 = undef_1;
+  int x2 = undef_2;
+  int x3 = undef_3;
+  int x4 = undef_4;
+  int x5 = undef_5;
+  int x6 = undef_6;
+  int x7 = undef_7;
+  int x8 = undef_8;
+  int x9 = undef_9;
+  int x10 = undef_10;
+  int x11 = undef_11;
+  int x12 = undef_12;
+  int x13 = undef_13;
+  int x14 = undef_14;
+  int x15 = undef_15;
+  int x16 = undef_16;
+  int x17 = undef_17;
+  int x18 = undef_18;
+  int x19 = undef_19;
+  int x20 = undef_20;
+  int x21 = undef_21;
+  int x22 = undef_22;
+  int x23 = undef_23;
+  int x24 = undef_24;
+  int x25 = undef_25;
+  int x26 = undef_26;
+  int x27 = undef_27;
+  int x28 = undef_28;
+  int x29 = undef_29;
+}

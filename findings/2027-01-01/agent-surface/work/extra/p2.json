@@ -1,0 +1,3 @@
+{"kind":"generic","severity":"warning","file":"perf2_fix.cpp","line":4,"col":7,"message":"parameter 's' is passed by value (24 bytes + what it owns)","flag":"-Wperf","label":"copied on every call, never modified","help":"take it as 'const std::string& s'","notes":[],"fixits":[]}
+{"kind":"generic","severity":"warning","file":"perf2_fix.cpp","line":7,"col":27,"message":"'a = a + ...' builds a new string each iteration","flag":"-Wstring-concat-loop","help":"append in place: 'a += a;'","notes":[],"fixits":[{"edit":"replace","file":"perf2_fix.cpp","line":7,"col":25,"len":9,"text":"a += a","applies":true}]}
+{"kind":"fix_summary","text":"fixed: perf2_fix.cpp:7: replace 'a = a + a' with 'a += a'\nftlc --fix: 1 fix applied in 1 file\n"}
