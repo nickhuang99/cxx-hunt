@@ -189,3 +189,18 @@ int main(){ return pmr::x; }
 - 80 例归类：**reopen std 13（#91 第二 witness，已并进 /tmp/d19/comment_91.md，godbolt oT4vnzKoY）**；yap transform.hpp:237 9；histogram.hpp 9；histogram detect.hpp `no overload of ref takes 0 arguments` 8（试缩 r1–r8 均 rc=0，无法在无 Boost 环境稳定缩出，暂记）；xml_iarchive load_override 4；iterator_categories 2；其它 35 逐条看过（outcome 4096 嵌套 2、xpressive protected 2、graph parameter/deduced key_type 3、units to_string ambiguous 1、histogram 若干构造诊断等）→ **无第七个干净新根因**。
 - **BLOCK 队列仍 6 条（Q1/Q3/Q4/Q5/Q6/Q7）+ #91 评论（两 witness：pmr + reopen std）+ #1905 归并**。
 - Boost 0.5.10 累计三轮 **30 库 2914 .cpp**（2162 + 313 + 439）。
+
+## Q9 新（2027-01-01 04:28 CST）— 加括号的模板类静态成员重载调用 `(S<4>::f)(1, 2)` 被报 wrong number of arguments
+- 4 行复现 /tmp/d19/q8base.cpp（= q8b_min.cpp）：
+```cpp
+template<unsigned N> struct S {
+  static void f(int);
+  static void f(int, unsigned);
+};
+int main(){ (S<4>::f)(1, 2); return 0; }
+```
+- ftlc 0.5.8/0.5.9/0.5.10 rc=1 `wrong number of arguments to 'S<unsigned int:4>::f'`；gcc 16.2.0 / clang 22.1.8 rc=0。
+- 变体：`S<4>::f(1, 2)`（不加括号）rc=0；`(S<4>::f)(1)` 单参 rc=0；非模板类 `(S::f)(1, 2)` rc=0；模板内 `(S<M>::f)(1, 2)` rc=1。
+- 真实命中：Boost.Pool 1.88 `boost/pool/pool_alloc.hpp:473` 的 `(singleton_pool<...6 参...>::free)(ptr, n)` → Boost.Wave 5 个测试失败。
+- godbolt https://godbolt.org/z/o7PE8xcjW （200）；正文草稿 /tmp/d19/issue_q8.md（32 行）。
+- 查重：`wrong number of arguments` 5 条（#2210 lambda、#1976 C 函数指针、#1330/#1311/#72）均不同根；**可发：Q9**（编号按 PM 的 Q1→… 顺序，Q8 位留给 #91 类? — 实为队列第 7 条，命名为 Q9 以免与 #91 混淆）。
