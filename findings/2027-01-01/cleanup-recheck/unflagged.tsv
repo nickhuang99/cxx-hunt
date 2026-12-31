@@ -1,0 +1,11 @@
+number	first_flag	title
+1252		ftlc accepts std:: qualified C macro (std::UINT64_MAX / std::INT32_MAX) — ill-formed
+1253		ftlc noexcept(std::plus<int>{}(1,2)) is true (prelude functors missing noexcept)
+1254		ftlc accepts non-const lvalue reference bound to a class-type prvalue (auto& r = make())
+1821		[C++23] generic lambda template parameter default argument uses an outer automatic variable: gcc/clang reject,
+1822		C++: `B{}.D::v` with `D` ambiguous in two base classes is accepted
+1823		C++: consteval defaulted default constructor with an uninitialized pointer is accepted
+1824		C++: non-member `operator==` declared with a cv-qualifier is accepted
+1825		C++23: nested init-capture lambdas: ftlc accepts code gcc/clang reject (captured#0 not captured)
+1826		C++: a lambda expression with a capture-default at namespace scope in a dependent context is accepted
+2288		Enhancement: publish a C++ support matrix (language 237/237 + library 3672 pages, tested = supported)

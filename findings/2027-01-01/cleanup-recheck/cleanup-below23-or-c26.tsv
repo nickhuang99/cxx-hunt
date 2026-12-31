@@ -1,0 +1,155 @@
+number	first_flag	title
+1210	c++17	__has_include malformed forms silently accepted (missing operands / extra args / bare identifier)
+1211	c++17	ftlc accepts [[fallthrough]] outside a switch statement (ill-formed per [dcl.attr.fallthrough])
+1212	c++17	ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed per [lex.fcon])
+1214	c++17	ftlc accepts auto x{1,2} under -std=c++17 (ill-formed per N3922 / [dcl.type.auto.deduct])
+1217	c++17	ftlc accepts block-scope inline variable under C++17 (ill-formed per [dcl.spec.auto]/[basic.def])
+1218	c++17	ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003R5)
+1219	c++17	ftlc accepts using-declaration pack expansion with missing member (ill-formed per [namespace.udecl])
+1220	c++17	ftlc accepts template-template kind mismatch (non-type template for template<class> parameter, [temp.arg.templ
+1234	c++17	ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+1237	c++11	C++11: unscoped opaque enum declaration without enum-base accepted
+1242	c++11	C++11: alignof on void / incomplete type accepted without a diagnostic
+1243	c++11	C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
+1244	c++11	C++11: std::atomic<T> accepts non-trivially-copyable T (missing static_assert)
+1245	c++11	C++11: nullptr + 1 accepted (nullptr_t has no arithmetic), result stays nullptr_t
+1246	c++11	C++11: char16_t character literal outside BMP (u'\U0001F600') accepted
+1248	c++11	C++11: ftlc accepts trailing return type on a function not declared auto (ill-formed per [dcl.fct]/1.3)
+1249	c++11	C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+1276	c++20	C++: missing 'typename' diagnostic before a dependent qualified-id in an expression context (P0634R3 context-r
+1277	c++20	C++: structured binding to private data members outside the class is accepted (P0969R0 accessibility)
+1278	c++20	C++: ftlc accepts a non-constant expression as the argument of explicit(...) (P0892R2)
+1279	c++20	C++20: ftlc accepts taking the address of a consteval (immediate) function ([expr.prim.id]/3.4)
+1280	c++20	C++20: ftlc accepts a requires-clause on a non-templated free function ([dcl.decl]/5)
+1281	c++20	C++20: ftlc accepts typeid(*nullptr) of a polymorphic glvalue in a constant expression
+1282	c++20	C++20: ftlc accepts reading an inactive union member in a constant expression ([expr.const]/5.8)
+1283	c++20	C++20: ftlc accepts std::terminate() without including <exception> ([using.headers]/3)
+1284	c++20	C++20: a class with only operator< gets operator> / operator<= / operator>= synthesized ([over.match.oper]/3.4
+1285	c++20	C++20: deduction guide declared for an alias template is accepted ([temp.deduct.guide]/1,3)
+1286	c++20	C++20: defaulted member comparison with a by-value parameter is accepted ([class.compare.default]/1.3)
+1287	c++20	C++20: ftlc accepts [=, this] lambda capture in a non-member function ([expr.prim.lambda.capture])
+1288	c++20	C++20: ftlc accepts __VA_OPT__ nested inside its own replacement tokens ([cpp.replace])
+1289	c++20	C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init.aggr])
+1290	c++20	C++20: ftlc accepts redeclaration of the range-for init-statement variable ([stmt.ranged])
+1291	c++20	C++20: ftlc accepts an explicitly-defaulted copy assignment operator taking the class by value ([dcl.fct.def.d
+1292	c++20	C++20: ftlc accepts std::endian (scoped enum) implicitly converting to int ([dcl.enum])
+1293	c++20	C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.types.float])
+1294	c++20	C++20: ftlc accepts constexpr std::sqrt(std::complex) (complex transcendentals are not constexpr in C++20)
+1295	c++20	C++20: ftlc accepts std::partial_ordering -> std::weak_ordering implicit conversion ([cmp.categories])
+1296	c++20	C++20: ftlc accepts std::span<int,2> from int[3] (extent-mismatch constraint not enforced, [span.cons])
+1300	c++20	C++20: std::assume_aligned<N> accepts a non-power-of-two N (missing Mandates check, [ptr.align])
+1302	c++20	C++20: std::stringbuf lacks the (basic_stringbuf&&, const Allocator&) constructor on the char specialization (
+1303	c++20	C++20: ftlc accepts constexpr std::string out-of-bounds subscript in a static_assert ([expr.const]/5)
+1304	c++14	C++14: std::exchange accepts a const object and is constexpr-folded in C++14 mode (N3668)
+1305	c++14	C++14: std::make_unsigned/make_signed accept float, void, bool and classes (missing constraint, N3655)
+1306	c++14	C++14: std::tuple_element_t yields a type for non-tuple-like types such as std::string/int/void (N3887)
+1307	c++14	C++14: empty binary literal 0b accepted with a warning only (ill-formed per [lex.icon])
+1308	c++14	C++14: digit separator right after a base indicator 0x'1F / 0b'1010 accepted with a warning only
+1309	c++14	C++14: brace-init of a non-aggregate (base class / private member) accepted without error
+1311	c++14	C++14: [[deprecated]] argument constraints not enforced (two args, non-string accepted)
+1312	c++14	C++14: invalid class operator delete signature (void*, char) accepted
+1313	c++26	C++26: string literal with an incomplete universal-character-name (\u004) accepted
+1314	c++26	C++26: surrogate \uD800 in an ordinary string literal accepted (P1854R4)
+1315	c++26	C++26: encoding-prefixed unevaluated string accepted in static_assert / attribute (P2361R6)
+1316	c++26	C++26: constexpr static_cast from void* to non-similar pointer accepted (P2738R1)
+1317	c++26	C++26: static_assert accepts a plain const char* pointer as message (P2741R3)
+1318	c++26	C++26: duplicate '_' function parameters accepted (P2169R4 exemption must not apply)
+1319	c++26	C++26: braced non-type template argument A<{3}> rejected (P2308R1, rejects-valid)
+1320	c++26	C++26: returning a reference bound to a temporary only warns (P2748R5)
+1321	c++26	C++26: use of a deleted destructor accepted (S s; with ~S() = delete)
+1322	c++26	C++26: P2893R3 comma friend-class list 'friend class A, B;' — B is not a friend (valid code rejected)
+1323	c++26	C++26: constexpr placement new missing transparent-replaceability checks (P2747R2)
+1324	c++26	C++26: structured binding as an if-condition rejected (P0963R3, rejects-valid)
+1325	c++26	C++26: delete-expression on a pointer to an incomplete type accepted (P3144R2)
+1326	c++26	C++26: structured-binding pack accepted outside a template (P1061R10)
+1327	c++26	C++26: constexpr structured binding on a constexpr array rejected (P2686R5, rejects-valid)
+1328	c++26	C++26: array-vs-array comparison still accepted in -std=c++26 (P2865R6 only warns)
+1331	c++14	C++14: constexpr std::array::at() out-of-range is constant-folded instead of a compile error
+1332	c++14	C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)
+1333	c++26	C++26: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false
+1334	c++26	C++26: std::copyable_function is a type alias of std::function in ftlc (P2548R6 requires a distinct type)
+1335	c++26	C++26: bind_front<&add> NTTP callable form rejected (P2714R1, rejects-valid)
+1336	c++26	C++26: std::tuple<double,double> t = std::complex<double> conversion rejected (P2819R2/P2165R4, rejects-valid)
+1337	c++26	C++26: std::allocator<T>::is_always_equal not removed under -std=c++26 (P2868R3)
+1338	c++26	C++26: to_chars_result/from_chars_result missing operator bool() (P2497R0, rejects-valid)
+1339	c++26	C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)
+1340	c++26	C++26: std::to_string(double) still prints printf %f style '0.100000' (P2587R3)
+1341	c++26	C++26: basic_format_parse_context missing check_dynamic_spec* (P2757R3, rejects-valid)
+1342	c++26	C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)
+1343	c++26	C++26: std::projected<int*, int> accepted without constraints (P2538R1)
+1344	c++26	C++26: associative containers lack heterogeneous try_emplace/insert_or_assign/insert overloads (P2363R5)
+1345	c++26	C++26: file streams missing native_handle() (P1759R6, rejects-valid)
+1346	c++26	C++26: basic_stringbuf missing std::string_view constructor (P2495R3, rejects-valid)
+1347	c++26	C++26: std::bitset missing std::string_view constructor despite __cpp_lib_bitset=202306L (P2697R1)
+1348	c++26	C++26: std::wstring + std::wstring_view rejected — P2591R5 operator+ only implemented for char
+1349	c++26	C++26: ranges::fill(v, {1,2}) rejected — P2248R8/P3217R0 default value-type template argument missing
+1350	c++26	C++26: std::layout_left_padded / layout_right_padded missing from <mdspan> (P2642R6)
+1351	c++26	C++26: std::span CTAD with integral_constant deduces dynamic extent (P3029R1, span half; mdspan half is #810)
+1352	c++26	C++26: std::philox_engine / philox4x32 missing from <random> (P2075R6)
+1353	c++26	C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)
+1354	c++26	C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)
+1355	c++26	C++26: std::expected equality operators unconstrained (P3379R0)
+1356	c++26	C++26: std::aligned_accessor missing from <mdspan> (P2897R7)
+1357	c++26	C++26: std::is_sufficiently_aligned missing from <memory> (P2897R7)
+1358	c++26	C++26: std::atomic_ref::address() missing (P2835R7)
+1359	c++26	C++26: std::atomic<const int> accepted (P3323R1 cv-qualified atomic)
+1360	c++26	C++26: C23 headers <stdckdint.h> / <stdbit.h> missing (P3370R1)
+1364	c++17	C++17: std::filesystem::filesystem_error copy constructor is not noexcept (is_nothrow_copy_constructible = fal
+1369	c++17	C++17: 4-argument deduction guide (InputIt, InputIt, Comp, Alloc) missing for set/multiset/multimap CTAD
+1370	c++17	C++17: std::vector CTAD from a heterogeneous braced list takes the FIRST element's type (rejects {1,2.0}, acce
+1372	c++17	C++17: std::string's operator basic_string_view cannot be named (s.operator std::string_view() / &std::string:
+1374	c++17	C++17: <cmath> special functions — all 15 long double (*l) overloads are missing (assoc_laguerrel, assoc_legen
+1375	c++20	C++20: std::atomic_ref<T> accepts non-trivially-copyable T and reference types (missing ill-formed mandate [at
+1380	c++20	C++20: disabled std::formatter<T> specializations are default/copy/move constructible (must be none of them [f
+1381	c++20	C++20: basic_format_context has no locale() member (rejects-valid; also copy ctor not deleted)
+1382	c++20	C++20: basic_format_args is default-constructible (no default ctor in [format.args])
+1388	c++20	C++20: ranges::cbegin/cend/crbegin/cdata accept a non-const-only range (const-cast requirement not enforced; 4
+1389	c++20	C++20: std::ranges::rend before ranges::rbegin in the same TU makes rbegin unresolvable (order-dependent; also
+1390	c++20	C++20 P0591R4: std::string construction from std::scoped_allocator_adaptor rejected (uses-allocator path; hits
+1391	c++20	C++20: ranges::shift_left/shift_right (C++23) accepted under -std=c++20, and shift_left accepts const elements
+1392	c++20	C++20: lexicographical_compare_three_way accepts a bool-returning comparator (Mandates [alg.three.way]/2 not e
+1401	c++20	C++20: clock_cast accepts an ambiguous conversion (both to_sys/from_sys and to_utc/from_utc well-formed) — [ti
+1402	c++20	C++20: std::chrono::last_spec is an aggregate / its explicit default ctor is missing (last_spec s = {} accepte
+1403	c++20	C++20: std::to_array(unique_ptr lvalue) accepted (Mandates [array.creation]/1 not enforced; binary double-free
+1404	c++20	C++20: queue::operator<=> missing and < fallback accepts a non-three_way_comparable container ([queue.ops]/7)
+1405	c++20	C++20: comparison category types implicitly convert to int/bool and from int (strong_ordering int i = s; accep
+1406	c++20	C++20: compare_three_way_result_t<NoSuch> accepted (placeholder type) instead of ill-formed
+1407	c++20	C++20: indirect_binary_predicate / indirect_equivalence_relation / indirect_strict_weak_order check only one r
+1415	c++17	C++17: container merge() is unconstrained — incompatible key_type accepted and corrupts (node moved, value uni
+1416	c++17	C++17: map::insert_or_assign accepts a const mapped_type (std::map<int, const int>), writes to a const member
+1485	c++11	C++11: qualified template-id typedef direct-initialized with a functional cast of the same type is rejected (e
+1495	c++11	std::tuple_element<3, std::array<int,2>> (out-of-range index on std::array) is accepted with no diagnostic
+1496	c++11	"std::set<int>::emplace(""text"") is accepted and stores a garbage int (no argument constraint)"
+1516	c++11	protected member access of standard library classes (basic_streambuf::setg/swap, basic_ostream::swap/operator=
+1561	c++20	C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no matching functi
+1563	c++20	C++20: from_stream(weekday) sets failbit for a calendar date (%F / %Y-%j) that determines the weekday
+1570	c++20	C++20: std::swappable<T> is true for a type with noexcept(false) destructor (destructible<T> is false)
+1571	c++20	C++20: is_convertible<E&,E> and copy_constructible<E> are true for a type with only an explicit copy construct
+1572	c++20	C++20: assignable_from<VA&, VA> is true while is_assignable_v<VA&, VA> is false (volatile-ref operator=)
+1573	c++20	C++20: unique_ptr comparison operators accept unrelated pointer types (unique_ptr<int> == unique_ptr<long>)
+1574	c++20	C++20: shared_ptr comparison operators accept unrelated pointer types (shared_ptr<int> == shared_ptr<long>)
+1575	c++20	C++20: a non-dependent requires-expression with an invalid type is accepted (must be ill-formed, [expr.prim.re
+1576	c++20	C++20: std::common_iterator<int*, int*> accepted despite the !same_as<I,S> class-template constraint
+1577	c++20	C++: a lambda with a capture-default but zero captures ([&]{} / [=]{}) is treated as captureless and converts 
+1578	c++17	C++17: <cmath> special functions — the float-parameter overload named f(...) is missing (std::beta(2.0f,3.0f) 
+1579	c++17	C++17: std::chrono::time_point_cast is not constrained on ToDuration (time_point_cast<int>(tp) is accepted)
+1582	c++17	C++17: ftlc accepts variant::visit member (C++26) and std::visit<R> (C++20) under -std=c++17 (version gate mis
+1616	c++11	C++11: protected member access through a base-typed object (static_cast<std::istream&>) is accepted ([class.pr
+1618	c++11	C++11: std::error_condition(Enum) fails to find the ADL make_error_condition(Enum) overload for an is_error_co
+1620	c++26	C++26: a constrained placeholder whose concept-id is not declared is accepted (`Nope auto x = 1;`)
+1621	c++26	C++26: std::owner_hash and std::owner_equal (P1901R2) are missing from <memory>
+1622	c++26	C++26: std::atomic_fetch_max / std::atomic_fetch_min (P0493R5) free functions are missing from <atomic>
+1623	c++26	C++26: std::projected_value_t (P2538R1) is missing from <iterator>
+1624	c++26	C++26: std::submdspan_mapping_result (P2630R4) is missing from <mdspan>
+1627	c++20	C++20: std::common_reference_t<A,B> for two unrelated classes compiles to a placeholder type instead of being 
+1635	c++20	C++20: constexpr std::counted_iterator with a constexpr `operator-(default_sentinel)` is rejected as not a con
+1637	c++20	C++20: operator<<(ostream&, const std::chrono::local_info&) and operator<<(ostream&, const std::chrono::sys_in
+1638	c++20	C++20: std::formatter<std::chrono::local_info> and std::formatter<std::chrono::sys_info> are missing ([time.fo
+1830	gnu++20	C++: no matching member function when an enum is passed to a class with a template inheriting-constructor chai
+1883	gnu++20	C++: `std::map::operator[]` rejects an `int` key whose conversion comes through two levels of `using`-inherite
+1884	gnu++20	C++: `const` object's `operator[](Key)` is rejected as non-const when `Key` is converted from `int` via inheri
+1885	gnu++20	C++: qualified `TBase::operator()(b)` through a class deriving from `std::function` is rejected by the built-i
+1890	gnu11	C: inline asm `mov $~0xfa1e0ff3, %[e]` is rejected with `immediate out of range` (Linux kernel arch/x86/includ
+1894	gnu11	"C: file-scope asm with `"""" ""\0""` string concatenation is rejected (`'""\0""' after a string`) — Linux kernel EXP"
+1895	gnu11	C: inline asm `.pushsection`/`.popsection` is rejected (`not supported by FTLC yet`) — Linux kernel LOCK_PREFI
+1923	gnu11	C: `__has_builtin(__builtin_has_attribute)` is true but the builtin is rejected as undeclared
