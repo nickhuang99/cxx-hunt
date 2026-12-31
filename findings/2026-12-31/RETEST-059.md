@@ -19,3 +19,12 @@
 
 - 汇总：**PASS 4**（1156 / 253 / 686 / 1089，全为 x64 可测且 0.5.8/0.5.7 修复已在 0.5.9 生效）；**N/A 6**（1096 性能 a64、1103 a64 asm、1102/1101 macOS、919/485 Darwin import_module）——均非「未修复」，是宿主平台不可测，需 a64-macOS 机补测。
 - 备注：本轮无新 FAIL、无回归证据；10 条关闭声明与实测方向一致。宿主负载（multiprecision 扫描 load 78.75）导致 1089/686 计时噪声大，已在表里注明。
+
+## 附：v3-closed11 新增 #989 的 0.5.9 verdict（12:0x CST）
+- 包：https://www.staroceans.com/reports/ftlc-seed/ftlc-issue-suite-v3-closed11.tar.gz（13431B，md5 c9ab53b23c0e2f07c9e65ee05005c521，实测一致）。
+- **包内 cases/989/case0.cpp 是报错文本而非源码**（476B，内容是 `repro.cpp:3:30: error: use of undeclared identifier 'words'` 那段），无法直接编译；已从 issue #989 正文重建源码（`Map<N>{ static constexpr unsigned words = N; struct Rep{unsigned data[words];}; }` / `Proxy<N>` 显式特化）。
+- 实测（ftlc 0.5.9 官方 x64-linux）：
+  - `ftlc -std=c++17 -O0 -c c989.cpp` → **rc=0**；`-std=c++23` → **rc=0**
+  - gcc 16.2.0 `-std=c++23` → rc=0（对照一致）
+- **verdict：#989 PASS（x64 + 0.5.9 已修）**。v3-closed11 汇总：与 closed10 相同的 PASS 4 / N/A 6，再加 #989 → **PASS 5 / N/A 6**，无 FAIL、无回归。
+- 备注：请 Search Bot 修 extractor —— #989 的 case0.cpp 抓成了「Got」段的错误输出；重建源已放在 /tmp/t1204/c989.cpp 并已跑通。
