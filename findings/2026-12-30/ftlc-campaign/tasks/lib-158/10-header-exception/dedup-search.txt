@@ -1,0 +1,16 @@
+dedup search for lib-158/10-header-exception
+feature: <exception>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/work/cxx-hunt/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits (>=2 tokens):
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=5)
+   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=4)
+   #9 [closed] Overload resolution: braced aggregate argument incorrectly ambiguous after a class member (score=4)
+   #72 [open] 0.4.23 rejects C++23 template and lookup cases and misreports disabled features on arm64 macOS (score=4)
+   #80 [closed] C++ lookup picks a library function over a nearer namespace template via `using namespace` (score=4)
+   #89 [closed] Linking: `ambiguous partial specializations` when two files include a header with `void_t<decltype(a < b)>` (score=4)
+   #115 [closed] Linking: `redefinition of 'V'` for a class with a `constexpr friend` function when its header is seen with different macros (score=4)
+   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=4)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue exception header runtime_error uncaught_exception
+   status: ok total=0

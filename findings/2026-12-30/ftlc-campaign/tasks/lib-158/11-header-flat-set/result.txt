@@ -1,11 +1,14 @@
-# 11-header-flat-set — <flat_set> (P1222R4 (C++23))
-# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
-cmd: see cmd.txt
-gcc_cc=1 clang_cc=99 ftlc_cc=0
-gcc_cc=1 err="lib-158/11-header-flat-set/case.cpp:4:10: error: 'flat_set' is not a member of 'std'"
-clang_cc=99 err="SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccd"
-ftlc_run_rc=0 md5=dde3a3e914b55cf3f3c3c80fb6f97347 out='2 1\n'
-run_same=n/a
-# verdict: DIFF
-# note: flat_set header under -std=c++11: ftlc exposes it, gcc/clang do not
-env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8
+# 11-header-flat-set -- three-way results (wave-4 gap re-run)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang 22.1.8 with libstdc++ 16.2.0 headers (-nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc cc=1 err='/home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: ‘flat_set’ is not a member of ‘std’'
+clang cc=1 err="/home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: no member named 'flat_set' in namespace 'std'"
+run ftlc  rc=0 md5=dde3a3e914b5 out='2 1\n'
+
+run_same=false
+
+verdict=DIFF
+note=gcc/clang 拒 ftlc 接受: gcc=1 clang=1 ftlc=0 ; gcc=0 clang=0? no ; gcc: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: ‘flat_set’ is not a member of ‘std’ | clang: /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-158/11-header-flat-set/case.cpp:4:10: error: no member named 'flat_set' in namespace 'std'

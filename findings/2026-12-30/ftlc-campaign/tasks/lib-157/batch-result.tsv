@@ -6,15 +6,15 @@
 06-filesystem	Filesystem library (C++17 under -std=c++11)	P0218R1 (C++17)	1	1	0	n/a	DIFF	std::filesystem is exposed by ftlc under -std=c++11; gcc/clang reject it as C++17
 07-header	Standard library headers (Containers view)	N3337 17.6.1	0	0	0	true	支持	header page (Containers view): <array> header usable
 08-header	Standard library headers (Concurrency support view)	N3337 17.6.1	0	0	0	true	支持	header page (Concurrency support view): <atomic> header usable
-09-header	Standard library headers (Input/output view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Input/output view): <cinttypes> header usable
+09-header	Standard library headers (Input/output view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ac9e0dd82478
 10-header	Standard library headers (Numerics view)	N3337 17.6.1	0	0	0	false	DIFF	header page (Numerics view): <cfenv> header usable
-11-header	Standard library headers (Metaprogramming view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Metaprogramming view): <type_traits> header usable
-12-header	Standard library headers (Time view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Time view): <chrono> header usable
-13-header-array	<array>	N3337 20.7.2	99	99	0	n/a	DIFF	array header: std::array aggregate + size/operator[]
-14-header-atomic	<atomic>	N3337 29.5	99	99	0	n/a	DIFF	atomic header: std::atomic<int> fetch_add/load/is_lock_free
-15-header-ccomplex	<ccomplex>	C++11 26.8.2 (deprecated in C++17, removed in C++20? no: removed in C++17? see header page)	99	99	0	n/a	DIFF	ccomplex header exists (deprecated in C++17; still a header in compilers)
-16-header-cerrno	<cerrno>	N3337 19.4	0	99	0	n/a	DIFF	cerrno header: errno / EDOM EILSEQ ERANGE macros
-17-header-cfenv	<cfenv>	N3337 26.8.3	99	99	0	n/a	DIFF	cfenv header: fenv_t / fegetenv / FE_TONEAREST
-18-header-cinttypes	<cinttypes>	N3337 27.9.3	0	99	0	n/a	DIFF	cinttypes header: PRId64 macro formatting + INT64_MAX
-19-header-cmath	<cmath>	N3337 26.8	0	99	0	n/a	DIFF	cmath header: sqrt/abs/floor overloads
-20-header-codecvt	<codecvt>	N3337 22.4.5	99	99	0	n/a	DIFF	codecvt header: codecvt_utf8<wchar_t>::max_length
+11-header	Standard library headers (Metaprogramming view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5b90afae03cf
+12-header	Standard library headers (Time view)	N3337 17.6.1	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6d7fce9fee47
+13-header-array	<array>	N3337 20.7.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=882abc83f4a8
+14-header-atomic	<atomic>	N3337 29.5	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ee0720bcf754
+15-header-ccomplex	<ccomplex>	C++11 26.8.2 (deprecated in C++17, removed in C++20? no: removed in C++17? see header page)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec
+16-header-cerrno	<cerrno>	N3337 19.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=4439a7a296ee
+17-header-cfenv	<cfenv>	N3337 26.8.3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9206393a9e48
+18-header-cinttypes	<cinttypes>	N3337 27.9.3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ac9e0dd82478
+19-header-cmath	<cmath>	N3337 26.8	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ca2b5716c136
+20-header-codecvt	<codecvt>	N3337 22.4.5	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904

@@ -1,11 +1,7 @@
-# 12-header — Standard library headers (Time view) (N3337 17.6.1)
-# 三方实测（-std=c++11 -O0），case.cpp 见本目录
-W=lib-157/12-header
-S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
-export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
-FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 $W/case.cpp -o $S/ftlc.out
-/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 $W/case.cpp -o $S/gcc.out
-/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++11 -O0 \
-  -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu $W/case.cpp -o $S/clang.out \
-  -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm
-$S/ftlc.out; $S/gcc.out; $S/clang.out
+# lib-157/12-header — Standard library headers (Time view) (N3337 17.6.1)
+# three-way compile+run, -std=c++11 -O0; FTLC_NOCACHE=1; sandbox=/home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox
+# cppreference mirror: /mnt/sda3/diabloforum/cpp-20250209/en/cpp/header
+/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-157/12-header/case.cpp -o /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox/lib-157/12-header/ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-157/12-header/case.cpp -o /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox/lib-157/12-header/gcc.out -lm  # rc=0
+/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05a5-7de3-917a-a2ebe447bca8/findings/2026-12-30/ftlc-campaign/tasks/lib-157/12-header/case.cpp -o /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox/lib-157/12-header/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

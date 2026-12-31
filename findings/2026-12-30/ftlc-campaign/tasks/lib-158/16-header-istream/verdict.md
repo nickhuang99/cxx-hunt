@@ -1,14 +1,16 @@
-# 16-header-istream — <istream>
+# lib-158/16-header-istream — <istream>
 
-- **Feature**: <istream>
-- **cppreference（本地镜像）**: `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/header/istream.html`
-- **规范**: N3337 27.7
-- **flags**: -std=c++11 -O0（三方一律）
-- **判定**: **拒绝**
-- **实测**: gcc cc=99 / clang cc=99 / ftlc cc=99 ; run_same=n/a
-  - gcc err: `SPAWN-ERROR: Command '['/mnt/sda1/gccdev/install/bin/g++', '-std=c++11', '-O0', 'lib-158/16-header-istream/case.cpp', '-o', '/tmp/ftlc-worker-r93irhoo/16_gcc.out', '-lm']' timed out after 299.99997312`
-  - clang err: `SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccd`
-  - ftlc err: `SPAWN-ERROR: Command '['/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux', '-std=c++11', '-O0', 'lib-158/16-header-istream/case.cpp', '-o', '/tmp/ftlc-worker-r93irhoo/16_ftlc.out']' timed out aft`
-- **用例**: `case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **备注**: istream header: istringstream >> int/string
-- **环境**: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-r93irhoo
+**判定：支持**
+
+- **feature**：<istream>（N3337 27.7）
+- **page**：cppreference `en/cpp/header/istream.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/header/istream.html`
+- **标准**：-std=c++11 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 5a5d171b4da3 | `12 abc\n` |
+| clang | 0 | 0 | 5a5d171b4da3 | `12 abc\n` |
+| ftlc | 0 | 0 | 5a5d171b4da3 | `12 abc\n` |
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=5a5d171b4da3
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /home/nick/.gopi/sessions/01a2cbff-05a5-7de3-917a-a2ebe447bca8/sandbox

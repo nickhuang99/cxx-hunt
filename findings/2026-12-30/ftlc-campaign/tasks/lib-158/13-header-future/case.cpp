@@ -4,6 +4,8 @@ int main() {
     std::promise<int> p;
     std::future<int> f = p.get_future();
     p.set_value(42);
-    printf("%d %d\n", f.get(), (int)f.valid());
+    int v = f.get();
+    int ok = (int)f.valid();
+    printf("%d %d\n", v, ok);
     return 0;
 }
