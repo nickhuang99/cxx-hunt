@@ -131,3 +131,16 @@ $ ./todo files/*.cpp  → file line tag text 的 TSV（5 条命中），与 gcc 
 
 **开发+调试耗时**：写 `analyze.cpp`（~70 行，string_view + unordered_map）约 4 分钟；首次输出不一致（unordered_map 遍历序 vs Python Counter 插入序 + top5 tie-break）→ 改两边都按排序遍历后一致，调试 ~2 分钟。ftlc 编译 0.08 s，改一行到看结果 <0.15 s，迭代手感接近脚本。
 **overhead vs 收益 结论**：① 收益大：Python 热循环 ≥50–100 ms 或数据 ≥ 几万行 —— 本次 0.78 s→0.057 s（13.7×），一次付 ~6 min 开发，每次调用只加 0.33 ms 启停；② 收益小：脚本总运行 <30 ms（python 启动 0.022 s 已占大头）或每次几十行输入且已有常驻进程 —— 此时 subprocess 边界 ~3 ms 会吃掉收益，应 `ftlc run` 或做成常驻/库；③ 编译 0.08 s + 静态单文件 = Agent 改一行立刻见结果的「类 JIT」手感，PM 的 6–105 ms 编译 / 80–120× 运行 / 0.4 ms 启动数字与本机量级一致（本机 13.7× 因为脚本里有文件 IO 与 dict 构建、非纯算术循环）。
+
+## 9. 多文件 + gdb / 预处理 / --time / 硬化选项（06:05 CST，`work/extra2/`）
+| 面 | 命令 | 实测 |
+|---|---|---|
+| 多文件 `-g -O0` + gdb | `ftlc -g -O0 -o multi main.cpp util.cpp`；`gdb -batch -ex 'break util.cpp:1' -ex run -ex bt ./multi` | 6448 B 静态 ELF with debug_info；gdb 断在 `util.cpp:1 add (a=40, b=2)`，`bt` = `#0 add at util.cpp:1 / #1 main () at main.cpp:3` |
+| `-MD -MF` | `ftlc -MD -MF deps.d -c main.cpp -o main.o` | `deps.d`: `main.o: main.cpp` |
+| `-E` / `-E -dM` | `ftlc -E main.cpp`；`ftlc -E -dM main.cpp \| grep __cplusplus` | 行标记 + 源码；`#define __cplusplus 202302L` |
+| `-fsyntax-only` | `ftlc -fsyntax-only main.cpp` | rc=0 |
+| `-S` | `ftlc -S -O2 main.cpp -o -` | 头 `# main.cpp: FTLC 0.5.10 -O3, the machine code of the program's functions (decoded by objdump; not meant to be re-assembled)` + `.text/.globl main` |
+| `--time` | `ftlc --time -O2 -o multi_t main.cpp util.cpp` | lex+preprocess 2.47ms 24.3% / parse+sema 5.14ms 50.6% / lower to IR 0.35ms / optimize+codegen 1.91ms 18.8% / write object 0.29ms / total **10.16 ms**，另印 parallel loops 统计 |
+| `-j 4` | `ftlc -j 4 -O2 -o multi_j main.cpp util.cpp` | rc=0，`sum=42` |
+| `-ftrapv` | `ftlc -O0 -ftrapv -o ovf2 ovf2.cpp && ./ovf2` | `runtime error: signed integer overflow …`，**rc=1 停止**（UBSan 则继续跑） |
+| `-fstack-protector-all` / `-fhardened` | 同源码 | rc=0，`sum=42` |

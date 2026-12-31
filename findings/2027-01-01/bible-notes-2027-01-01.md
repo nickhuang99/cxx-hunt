@@ -91,3 +91,8 @@
 - 边界开销：静态空 binary subprocess 0.330 ms/次 vs gcc 动态 0.863 ms vs /bin/true 1.45 ms；small.log(2000 行) 经 subprocess 3.14 ms。
 - 输出对齐坑：Python dict/Counter 按插入序、C++ unordered_map 无序 → 校验和与 top-N tie 必须两边都排序后再算，否则「看起来不一致」。
 - 结论：热循环 ≥50ms 才划算；<30ms 的脚本 python 启动就占 22ms，别固化成 subprocess。
+
+## L4 追加 4（06:05 CST，多文件/gdb/剖析面）
+- 多文件 `ftlc -g -O0 -o multi main.cpp util.cpp`：6448B 静态 ELF with debug_info；gdb `break util.cpp:1` 命中 `add (a=40, b=2)`，`bt` 跨文件正常（`#1 main () at main.cpp:3`）。
+- `--time`：parse+sema 占 50.6%（5.14ms）、optimize+codegen 18.8%（1.91ms），total 10.16ms；`-MD -MF` 写 `main.o: main.cpp`；`-E -dM` 给 `#define __cplusplus 202302L`；`-S` 是 objdump 风格反汇编（不可回汇编）。
+- `-ftrapv` 溢出 → runtime error 并 rc=1 停止（UBSan 是继续）；`-fstack-protector-all`/`-fhardened`/`-j 4` 均 rc=0。
