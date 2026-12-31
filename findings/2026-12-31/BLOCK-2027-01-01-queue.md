@@ -112,5 +112,5 @@ int main(){ v x; return x.g(c()); }
 - 真实命中：`boost::fusion::vector<int,char>::base::at_impl`（/tmp/d19/fu.cpp 4 行：`begin(v)` + `deref(it)` → `at_impl.hpp:53 no member function named 'at_impl'`）、spirit 大量测试。
 - 0.5.8/0.5.9/0.5.10 均 rc=1（未逐个复测 0.5.8/9 的此项，待发前补）。
 - 查重 repo：`at_impl` 0、`boost::fusion` 0、`no matching member function for call` 无同根（#1807 是返回函数指针的成员模板、#1521/#1398 是标准库视图成员）。
-- **待发前补**：三版本复测 + godbolt 短链；目前还是候选（Q5），解禁后若时间够补进队列。
+- **待发前补**：三版本复测 + godbolt 短链；**已晋升为可发 Q5**：0.5.8/0.5.9/0.5.10 均 rc=1，godbolt 短链 https://godbolt.org/z/hasc9rso5（g162/clang2318 编译成功）；正文草稿 /tmp/d19/issue_q5.md（26 行）。
 - 后台：扫描因 bash 超时 2 次被带断（进程随 bash 进程组被杀），已改用 job 通道（job-1）续跑，已 457/2162。
