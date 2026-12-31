@@ -231,3 +231,31 @@
 - random 118 个：**全部 `std::auto_ptr`**（环境性，-DBOOST_NO_AUTO_PTR=1 可解，与 VCMI 那条 74/78 同源）；beast 44 个：22 auto_ptr、15 `openssl/conf.h` 缺头、6 个 #2007、1 个 static_string swap（注入头文件后单独编译却是 rc=0，未复现，不报）。
 - 未收敛候选：gil `semantic_at_c` 歧义 25 个（已证 ftlc 对 `&U::begin` 基线「SFINAE 探针继承链上的库成员」两处 bug 都已分别报 #2006/#2007）。
 - Boost 累计 **36 库 3648 .cpp**（3336 + 312）。今日 FTLC issue 累计 **22 条**（+ #2006 #2007）。
+
+## 21. 第十四轮（11:5x–12:2x CST）：pfr 79 / bind 77 / icl 64 / local_function 83
+
+- 工具同前：ftlc 0.5.9 官方 x64-linux，gcc 16.2.0（`-isystem libstdc++-16.2`），`-std=c++23 -O0`。
+- 累计 Boost 40 库 3951 个 test .cpp。
+
+| 库 | 测试 | 双方通过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 双方拒 | 结论 |
+|---|---|---|---|---|---|---|
+| pfr | 79 | 50 | 1 | 2 | 26 | **新 issue #2008**（noexcept 说明符里的 constexpr 未被实例化）+ 1 个设计限制 |
+| bind | 77 | 54 | 22 | 0 | 1 | 21/22 是 `std::auto_ptr`（-DBOOST_NO_AUTO_PTR=1 后 76/77 一致、DIFF 0） |
+| icl | 64 | 0 | 36 | 0 | 28 | 36 全是 `std::auto_ptr`（同 #1831），布尔对比 0/64 来自 auto_ptr 阻断 |
+| local_function | 83 | 62 | 15 | 0 | 6 | 15 个同为 `declared<resolve<sizeof(aux)>::cmp1<0>::cmp2>` 语法 → **#1997 同族** |
+
+### pfr 结果
+- `libs/pfr/test/core/compile-fail/inherited.cpp` 与 `inherited_nonempty.cpp`：这俩是 compile-fail 测试，期望报错（`boost::pfr::tuple_size<B>` where `B : A` 必须不合法）。
+  - gcc 16.2：rc=1 `static assertion failed: Boost.PFR: Inherited types are not supported.`
+  - ftlc 0.5.9：rc=0（没报错）
+  - 根因：`boost/pfr/detail/fields_count.hpp:131` 用 `noexcept(detail::static_assert_non_inherited<Derived, Type>())` 来强迫实例化。最小化 → **#2008**：`noexcept(...)` 说明符里的 constexpr 函数体不被实例化（`template<class T> constexpr bool chk(){static_assert(sizeof(T)==0);return true;}` + `template<class T> void take(T const&) noexcept(chk<T>())` → ftlc rc=0，gcc/clang rc=1；且 `static_assert(noexcept(take(1)))` 在 ftlc 通过，gcc/clang 也通过，但非模板 static_assert 形式 ftlc 会报）。
+  - godbolt https://godbolt.org/z/jfjzYW6hW，comment 8243426803。
+- `huge_count.cpp`：gcc rc=0 / ftlc rc=1 `'B' is too large (FTLC objects must be smaller than 4 GiB)` —— `docs/differences.md:45` 明写的限制（"No single object of 4 GiB or more"），**非 bug**。
+- 另 2 个 ftlc 过 gcc 拒本身就是 compile-fail 测试的期望报错（gcc 报错即「通过」测试）→ 不计。
+
+### icl / bind 的 auto_ptr
+- `-DBOOST_NO_AUTO_PTR=1` 后：bind 76/77 双方通过、1 双方拒、**DIFF 0**（原 22 个 DIFF 全是 auto_ptr）；从 #1831 已报（libstdc++ 16 内置库缺 `std::auto_ptr`）。
+- icl 的 36 个 DIFF 全部同一原因（`boost/smart_ptr/shared_ptr.hpp:354` 引用 `std::auto_ptr`）。
+
+### local_function 15 个 DIFF
+- 全部报在 `error: expected ';' but found '::'`，行内容为 `declared< resolve< sizeof(boost_local_function_auxXargsX) >::cmp1<0>::cmp2 > boost_local_function_auxXargsX;` —— 即 **#1997** 同一根因（Boost.ScopeExit 的 declared/resolve 惯用法）。测试里 `BOOST_LOCAL_FUNCTION` 展开成 scope_exit 的这个声明。0 新 issue。
