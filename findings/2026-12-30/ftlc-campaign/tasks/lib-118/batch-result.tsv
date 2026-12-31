@@ -1,0 +1,20 @@
+1	iter_move(ranges::zip_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 fdb1192d5447 identical
+2	iter_swap(ranges::zip_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 2a0841efb0a9 identical
+3	operator+,-(zip_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 f3203c9dbb13 identical
+4	operator==,<=>(zip_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+5	operator==(zip_view::iterator, zip_view::sentinel)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+6	operator-(zip_view::sentinel)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 a436ad359d78 identical
+7	std::basic_string_view::ends_with	P0457R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 3ca38348b7d7 identical
+8	std::formatter<std::thread::id>	P2592R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+9	std::formatter<std::thread::id> (dup page)	P2592R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical ; duplicate page within batch — aspect: format spec width/align on thread::id
+10	std::hash<std::thread::id>	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+11	Fixed width floating-point types: std::float64_t	P1467R9 (C++23)	0	1	0	false	支持	3-way cc=0 run=0 md5 6fe989de2992 identical ; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 libstdc++16 <stdfloat> 依赖 __STDCPP_FLOAT64_T__（clang 未定义，工具链组合限制，非 ftlc 差异；同 lib-011/02）
+12	Fixed width floating-point types: std::float32_t	P1467R9 (C++23)	0	1	0	false	支持	3-way cc=0 run=0 md5 3e49d46d6c57 identical ; duplicate page within batch — aspect: float32_t arithmetic and epsilon; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __STDCPP_FLOAT32_T__ 未定义（libstdc++16+clang 组合限制，非 ftlc 差异）
+13	Fixed width floating-point types: std::float16_t	P1467R9 (C++23)	0	1	0	false	支持	3-way cc=0 run=0 md5 dde3a3e914b5 identical ; duplicate page within batch — aspect: float16_t conversion; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __STDCPP_FLOAT16_T__/__STDCPP_FLOAT64_T__ 未定义（libstdc++16+clang 组合限制，非 ftlc 差异）
+14	std::is_aggregate	P0859R0 (C++17)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+15	std::is_corresponding_member	P0466R5 (C++20)	0	1	0	false	支持	3-way cc=0 run=0 md5 b026324c6904 identical ; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __has_builtin(__builtin_is_corresponding_member)=0 致 gcc16 type_traits.h 按宏门省略（libstdc++16+clang 组合限制，非 ftlc 差异；同 lib-019/01）
+16	std::is_implicit_lifetime	P2674R1 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+17	std::is_scoped_enum	P1048R1 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9206393a9e48 identical
+18	std::is_unbounded_array	P1357R1 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 57b64312c71a identical
+19	std::reference_constructs_from_temporary	P2255R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+20	std::reference_converts_from_temporary	P2255R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical

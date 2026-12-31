@@ -3,9 +3,9 @@ env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -
 mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
 
 -- case.cpp
-compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
-gcc   cc=1 err='/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:39: error: wrong number of template arguments (1, should be at least 2)'
-clang cc=1 err="/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:26: error: too few template arguments for class template 'inout_ptr_t'"
-ftlc  cc=1 err="/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:41: error: too few template arguments for 'inout_ptr_t'"
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=6d7fce9fee47 out='3\n'
+run clang rc=0 md5=6d7fce9fee47 out='3\n'
+run ftlc  rc=0 md5=6d7fce9fee47 out='3\n'
 
-verdict=拒绝
+verdict=支持

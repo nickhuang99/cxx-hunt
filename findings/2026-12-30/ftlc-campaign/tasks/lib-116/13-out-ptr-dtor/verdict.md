@@ -12,4 +12,4 @@
 | clang | 0 | 0 | 8d7e35631f83 | `55\n` |
 | ftlc | 0 | 0 | 8d7e35631f83 | `55\n` |
 - **三方同输出**：true
-- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-116-nthxw2qd。
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-116-8wrtvyoc。

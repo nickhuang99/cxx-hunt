@@ -1,6 +1,6 @@
 #include <memory>
 #include <cstdio>
-struct S { std::unique_ptr<int> p; explicit S(int v): p(new int(v)){} };
-int main(){ S s(1);
-  { auto ip = std::inout_ptr(s); (void)ip; }
-  std::printf("%d\n", s.p ? *s.p : -1); }
+void reset(int** pp){ *pp = new int(7); }
+int main(){ std::unique_ptr<int> u = std::make_unique<int>(1);
+  { auto ip = std::inout_ptr(u); reset(static_cast<int**>(ip)); }
+  std::printf("%d\n", u ? *u : -1); }

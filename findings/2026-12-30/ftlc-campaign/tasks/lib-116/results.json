@@ -5,21 +5,21 @@
    "run": 0,
    "out": "1 1\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/01-allocator-allocate-at-least_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/01-allocator-allocate-at-least_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "1 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/01-allocator-allocate-at-least_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/01-allocator-allocate-at-least_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "1 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/01-allocator-allocate-at-least_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/01-allocator-allocate-at-least/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/01-allocator-allocate-at-least_ftlc.out"
   }
  },
  "02-default-delete": {
@@ -28,90 +28,90 @@
    "run": 0,
    "out": "3\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/02-default-delete_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/02-default-delete_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "3\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/02-default-delete_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/02-default-delete_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "3\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/02-default-delete_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/02-default-delete/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/02-default-delete_ftlc.out"
   }
  },
  "03-inout-ptr-t": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:22: error: static assertion failed: first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/03-inout-ptr-t_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "11\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/03-inout-ptr-t_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:21: error: static assertion failed due to requirement '!is_void_v<void>': first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/03-inout-ptr-t_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "11\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/03-inout-ptr-t_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp:5:66: error: no member function named 'get' in 'std::inout_ptr_t<S>'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/03-inout-ptr-t_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "11\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/03-inout-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/03-inout-ptr-t_ftlc.out"
   }
  },
  "04-inout-ptr-fn": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:22: error: static assertion failed: first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/04-inout-ptr-fn_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/04-inout-ptr-fn_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:21: error: static assertion failed due to requirement '!is_void_v<void>': first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/04-inout-ptr-fn_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "9\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/04-inout-ptr-fn_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp:5:35: error: no member function named 'get' in 'std::inout_ptr_t<S>'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/04-inout-ptr-fn_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "9\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/04-inout-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/04-inout-ptr-fn_ftlc.out"
   }
  },
  "05-inout-ptr-t-ctor": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:39: error: wrong number of template arguments (1, should be at least 2)",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/05-inout-ptr-t-ctor_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/05-inout-ptr-t-ctor_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:26: error: too few template arguments for class template 'inout_ptr_t'",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/05-inout-ptr-t-ctor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/05-inout-ptr-t-ctor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp:4:41: error: too few template arguments for 'inout_ptr_t'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/05-inout-ptr-t-ctor_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/05-inout-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/05-inout-ptr-t-ctor_ftlc.out"
   }
  },
  "06-inout-ptr-operator-ptr": {
@@ -120,44 +120,44 @@
    "run": 0,
    "out": "11\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/06-inout-ptr-operator-ptr_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/06-inout-ptr-operator-ptr_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "11\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/06-inout-ptr-operator-ptr_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/06-inout-ptr-operator-ptr_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "11\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/06-inout-ptr-operator-ptr_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/06-inout-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/06-inout-ptr-operator-ptr_ftlc.out"
   }
  },
  "07-inout-ptr-dtor": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:22: error: static assertion failed: first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/07-inout-ptr-dtor_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/07-inout-ptr-dtor_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:21: error: static assertion failed due to requirement '!is_void_v<void>': first argument to std::inout_ptr must be a pointer-like type",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/07-inout-ptr-dtor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/07-inout-ptr-dtor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp:6:3: error: used type 'void' where a scalar is required",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/07-inout-ptr-dtor_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/07-inout-ptr-dtor_ftlc.out"
   }
  },
  "08-operator-new": {
@@ -166,21 +166,21 @@
    "run": 0,
    "out": "5 6 1\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/08-operator-new_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/08-operator-new_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "5 6 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/08-operator-new_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/08-operator-new_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "5 6 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/08-operator-new_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/08-operator-new/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/08-operator-new_ftlc.out"
   }
  },
  "09-out-ptr-t": {
@@ -189,21 +189,21 @@
    "run": 0,
    "out": "21\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/09-out-ptr-t_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/09-out-ptr-t_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "21\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/09-out-ptr-t_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/09-out-ptr-t_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "21\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/09-out-ptr-t_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/09-out-ptr-t/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/09-out-ptr-t_ftlc.out"
   }
  },
  "10-out-ptr-operator-ptr": {
@@ -212,67 +212,67 @@
    "run": 0,
    "out": "33 1\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/10-out-ptr-operator-ptr_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/10-out-ptr-operator-ptr_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "33 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/10-out-ptr-operator-ptr_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/10-out-ptr-operator-ptr_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "33 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/10-out-ptr-operator-ptr_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/10-out-ptr-operator-ptr/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/10-out-ptr-operator-ptr_ftlc.out"
   }
  },
  "11-out-ptr-fn": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:216:42: error: no match for 'operator=' (operand types are 'std::default_delete<int>' and 'int**')",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/11-out-ptr-fn_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "44\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/11-out-ptr-fn_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:216:35: error: no viable overloaded '='",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/11-out-ptr-fn_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "44\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/11-out-ptr-fn_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp:5:3: error: no matching constructor for call to 'std::unique_ptr<int>(int*, int**)'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/11-out-ptr-fn_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "44\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/11-out-ptr-fn/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/11-out-ptr-fn_ftlc.out"
   }
  },
  "12-out-ptr-t-ctor": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp:3:83: error: wrong number of template arguments (1, should be at least 2)",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/12-out-ptr-t-ctor_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/12-out-ptr-t-ctor_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp:3:54: error: too few template arguments for class template 'out_ptr_t'",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/12-out-ptr-t-ctor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/12-out-ptr-t-ctor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp:3:86: error: too few template arguments for 'out_ptr_t'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/12-out-ptr-t-ctor_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/12-out-ptr-t-ctor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/12-out-ptr-t-ctor_ftlc.out"
   }
  },
  "13-out-ptr-dtor": {
@@ -281,21 +281,21 @@
    "run": 0,
    "out": "55\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/13-out-ptr-dtor_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/13-out-ptr-dtor_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "55\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/13-out-ptr-dtor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/13-out-ptr-dtor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "55\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/13-out-ptr-dtor_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/13-out-ptr-dtor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/13-out-ptr-dtor_ftlc.out"
   }
  },
  "14-start-lifetime-as": {
@@ -304,21 +304,21 @@
    "run": 0,
    "out": "5 2 1\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/14-start-lifetime-as_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/14-start-lifetime-as_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "5 2 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/14-start-lifetime-as_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/14-start-lifetime-as_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "5 2 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/14-start-lifetime-as_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/14-start-lifetime-as/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/14-start-lifetime-as_ftlc.out"
   }
  },
  "15-named-req": {
@@ -327,44 +327,44 @@
    "run": 0,
    "out": "1 3 3\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/15-named-req_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/15-named-req_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "1 3 3\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/15-named-req_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/15-named-req_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "1 3 3\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/15-named-req_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/15-named-req/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/15-named-req_ftlc.out"
   }
  },
  "16-named-req-AccessorPolicy": {
   "gcc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp:7:60: error: 'const std::mdspan<int, std::extents<int, 18446744073709551615>, std::layout_right, ",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/16-named-req-AccessorPolicy_gcc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "1 3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/16-named-req-AccessorPolicy_gcc.out"
   },
   "clang": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp:7:60: error: no member named 'ptr' in 'std::default_accessor<int>'",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/16-named-req-AccessorPolicy_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run": 0,
+   "out": "1 3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/16-named-req-AccessorPolicy_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
-   "cc": 1,
-   "run": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp:7:60: error: no member named 'ptr' in 'std::default_accessor<int>'",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/16-named-req-AccessorPolicy_ftlc.out"
+   "cc": 0,
+   "run": 0,
+   "out": "1 3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/16-named-req-AccessorPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/16-named-req-AccessorPolicy_ftlc.out"
   }
  },
  "17-named-req-LayoutMapping": {
@@ -373,21 +373,21 @@
    "run": 0,
    "out": "2 3 5\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/17-named-req-LayoutMapping_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/17-named-req-LayoutMapping_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "2 3 5\n",
    "err": "/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp:5:31: warning: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'ind",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/17-named-req-LayoutMapping_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/17-named-req-LayoutMapping_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "2 3 5\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/17-named-req-LayoutMapping_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/17-named-req-LayoutMapping/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/17-named-req-LayoutMapping_ftlc.out"
   }
  },
  "18-named-req-LayoutMappingPolicy": {
@@ -396,21 +396,21 @@
    "run": 0,
    "out": "2 1\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/18-named-req-LayoutMappingPolicy_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/18-named-req-LayoutMappingPolicy_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "2 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/18-named-req-LayoutMappingPolicy_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/18-named-req-LayoutMappingPolicy_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "2 1\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/18-named-req-LayoutMappingPolicy_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/18-named-req-LayoutMappingPolicy/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/18-named-req-LayoutMappingPolicy_ftlc.out"
   }
  },
  "19-preprocessor": {
@@ -419,21 +419,21 @@
    "run": 0,
    "out": "3 x 6\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/19-preprocessor_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/19-preprocessor_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "3 x 6\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/19-preprocessor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/19-preprocessor_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "3 x 6\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/19-preprocessor_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/19-preprocessor/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/19-preprocessor_ftlc.out"
   }
  },
  "20-enumerate-iter-move": {
@@ -442,21 +442,21 @@
    "run": 0,
    "out": "0 10\n",
    "err": "",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/20-enumerate-iter-move_gcc.out"
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/20-enumerate-iter-move_gcc.out"
   },
   "clang": {
    "cc": 0,
    "run": 0,
    "out": "0 10\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/20-enumerate-iter-move_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/20-enumerate-iter-move_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 0,
    "run": 0,
    "out": "0 10\n",
    "err": "",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-nthxw2qd/20-enumerate-iter-move_ftlc.out"
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/20-enumerate-iter-move/case.cpp -o /tmp/ftlc-lib-lib-116-8wrtvyoc/20-enumerate-iter-move_ftlc.out"
   }
  }
 }

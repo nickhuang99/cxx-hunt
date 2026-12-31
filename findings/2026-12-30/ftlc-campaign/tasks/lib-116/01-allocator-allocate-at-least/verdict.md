@@ -13,4 +13,4 @@
 | ftlc | 0 | 0 | 4439a7a296ee | `1 1\n` |
 - **三方同输出**：true
 - **备注**：duplicate page within batch — aspect: allocate_at_least count >= n
-- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-116-nthxw2qd。
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-116-8wrtvyoc。

@@ -1,0 +1,20 @@
+1	std::counted_iterator::operator=	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 29b6832f5f60 identical
+2	std::default_sentinel / std::default_sentinel_t	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 a878cacbca1c identical
+3	std::make_move_iterator	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 578708f3ed00 identical
+4	std::move_iterator operator++/--/+=	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 ea178aea800c identical
+5	std::move_iterator operator-	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 28089f79b734 identical
+6	std::next	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 a0bbcc1b4ddd identical
+7	std::ranges::iter_move(std::reverse_iterator)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 2ce5301da323 identical
+8	std::ranges::iter_swap(std::reverse_iterator)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 3949fbb141ae identical
+9	std::reverse_iterator operator cmp	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 ad3b24129704 identical
+10	std::reverse_iterator operator-	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 5f6e7d9fe710 identical
+11	LegacyIterator named requirement	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 c96ab6628081 identical
+12	LegacyInputIterator named requirement	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 b2cdf75ae8ee identical
+13	LegacyForwardIterator named requirement	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 9146f58f43e0 identical
+14	BasicFormatter named requirement	P0645R10 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9a940c5d4b2e identical
+15	ConstexprIterator named requirement	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 dfb0ffc6948f identical
+16	ContiguousIterator named requirement	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 c02b2ddc8cb9 identical
+17	Formatter named requirement	P0645R10 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 5badaa76b097 identical
+18	RangeAdaptorClosureObject named requirement	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ec0e997019e3 identical
+19	RangeAdaptorObject named requirement	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 d56b2a51a2c2 identical
+20	Numeric operations (numeric library page)	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 509726aa1aeb identical

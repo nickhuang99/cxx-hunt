@@ -23,7 +23,7 @@ int main(){ std::unique_ptr<int> u = std::make_unique<int>(4);
 #include <cstdio>
 void reset(int** pp){ *pp = new int(9); }
 int main(){ std::unique_ptr<int> u = std::make_unique<int>(1);
-  { auto ip = std::inout_ptr(u); static_cast<void*>(ip); reset(static_cast<int**>(ip)); }
+  { auto ip = std::inout_ptr(u); reset(static_cast<int**>(ip)); }
   std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="05-inout-ptr-t-ctor", feature="std::inout_ptr_t<Smart,Pointer,Args...>::inout_ptr_t", paper="P1132R8 (C++23)", page="memory/inout ptr t/inout ptr t",
       code=r'''#include <memory>

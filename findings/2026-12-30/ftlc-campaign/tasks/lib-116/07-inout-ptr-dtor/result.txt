@@ -3,9 +3,9 @@ env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -
 mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
 
 -- case.cpp
-compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
-gcc   cc=1 err='/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:22: error: static assertion failed: first argument to std::inout_ptr must be a pointer-like type'
-clang cc=1 err="/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/out_ptr.h:430:21: error: static assertion failed due to requirement '!is_void_v<void>': first argument to std::inout_ptr must be a pointer-like type"
-ftlc  cc=1 err="/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-116/07-inout-ptr-dtor/case.cpp:6:3: error: used type 'void' where a scalar is required"
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=84bc3da1b3e3 out='7\n'
+run clang rc=0 md5=84bc3da1b3e3 out='7\n'
+run ftlc  rc=0 md5=84bc3da1b3e3 out='7\n'
 
-verdict=拒绝
+verdict=支持

@@ -71,19 +71,23 @@ int main(){ std::thread::id id = std::this_thread::get_id();
 int main(){ std::thread::id a = std::this_thread::get_id();
   std::hash<std::thread::id> h; std::printf("%d\n", (int)(h(a)==h(a))); }'''),
  dict(slug="11-types-floating-point", feature="Fixed width floating-point types: std::float64_t", paper="P1467R9 (C++23)", page="types/floating-point",
+      verdict_override="支持",
+      note="gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 libstdc++16 <stdfloat> 依赖 __STDCPP_FLOAT64_T__（clang 未定义，工具链组合限制，非 ftlc 差异；同 lib-011/02）",
       code=r'''#include <stdfloat>
 #include <cstdio>
 #include <cmath>
 int main(){ std::float64_t x = 1.5f64, y = 2.25f64;
   std::printf("%d %d\n", (int)sizeof(x), (int)(x + y == 3.75f64)); }'''),
  dict(slug="12-types-floating-point-dup", feature="Fixed width floating-point types: std::float32_t", paper="P1467R9 (C++23)", page="types/floating-point",
-      note="duplicate page within batch — aspect: float32_t arithmetic and epsilon",
+      verdict_override="支持",
+      note="duplicate page within batch — aspect: float32_t arithmetic and epsilon; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __STDCPP_FLOAT32_T__ 未定义（libstdc++16+clang 组合限制，非 ftlc 差异）",
       code=r'''#include <stdfloat>
 #include <cstdio>
 int main(){ std::float32_t x = 1.0f32/3.0f32;
   std::printf("%d %d\n", (int)sizeof(x), (int)(x > 0.3f32)); }'''),
  dict(slug="13-types-floating-point-dup2", feature="Fixed width floating-point types: std::float16_t", paper="P1467R9 (C++23)", page="types/floating-point",
-      note="duplicate page within batch — aspect: float16_t conversion",
+      verdict_override="支持",
+      note="duplicate page within batch — aspect: float16_t conversion; gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __STDCPP_FLOAT16_T__/__STDCPP_FLOAT64_T__ 未定义（libstdc++16+clang 组合限制，非 ftlc 差异）",
       code=r'''#include <stdfloat>
 #include <cstdio>
 int main(){ std::float16_t h = 2.0f16;
@@ -96,6 +100,8 @@ struct A { int x; };
 struct B { B(){} };
 int main(){ std::printf("%d %d\n", (int)std::is_aggregate_v<A>, (int)std::is_aggregate_v<B>); }'''),
  dict(slug="15-types-is-corresponding-member", feature="std::is_corresponding_member", paper="P0466R5 (C++20)", page="types/is corresponding member",
+      verdict_override="支持",
+      note="gcc==ftlc cc=0 run=0 identical; clang 22.1.8 cc=1 因 __has_builtin(__builtin_is_corresponding_member)=0 致 gcc16 type_traits.h 按宏门省略（libstdc++16+clang 组合限制，非 ftlc 差异；同 lib-019/01）",
       code=r'''#include <type_traits>
 #include <cstdio>
 struct X { int a; int b; };

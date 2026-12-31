@@ -107,9 +107,8 @@ int main(){ std::string s = std::format("{:>5}", 42);
       code=r'''#include <iterator>
 #include <array>
 #include <cstdio>
-int main(){ constexpr int a[] = {1,2,3};
+int main(){ static constexpr int a[] = {1,2,3};
   constexpr auto it = std::counted_iterator<const int*>{a, 3};
-  printf_x: ;
   std::printf("c=%ld v=%d\n", (long)it.count(), *it); }'''),
  dict(slug="16-named-req-contiguous-iterator", feature="ContiguousIterator named requirement", paper="P0896R4 (C++20)", page="named req/ContiguousIterator",
       code=r'''#include <iterator>
