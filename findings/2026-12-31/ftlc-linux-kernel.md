@@ -99,3 +99,10 @@ int main(void) {
   - 4 个 `include/linux/jump_label.h:290 STATIC_KEY_CHECK_USE(key)` → `WARN()` 的 `5: nop; .pushsection .discard.instr_begin; .long 5b - .; .popsection;` —— **与 #1895 同一 .pushsection 家族**（WARN 标注），不是新缺陷；
   - 2 个 `operand type mismatch for 'cmpxchg'`（cmpxchg-emu.c:41 / llist.c:33）。
 - 判断：kernel 线到 C 语义层前还剩 3 道 asm 挡板（`.pushsection`(WARN) / `cmpxchg` 操作数 / asm goto `__SCT__`），逐道 shim 成本渐高且会引入 shim 副作用（pgprot_t）；已拿到的 C 语义层真 bug 是 **#1923**。后续若要继续，应改走「只挑自包含、不引 WARN/cmpxchg 的 lib 文件」策略而不是全量 shim。
+
+
+## 11. 第六轮（02:35–02:45Z）：按 PM 指示「不修 shim、只挑自包含文件」→ 扩到 fs/ 1512 文件
+- 改动仅一处：autoconf 的 CONFIG_PGTABLE_LEVELS 5→4（消掉 288 个文件共同的 `pgtable.h:1179 P4D_SHIFT` 双方失败噪声），不再新增 shim。
+- **lib/ 439 个 .c 复扫**（kernel_r5.json）：一致过 53 / 双方失败 315 / ftlc 拒 gcc 过 67 / ftlc 过 gcc 拒 4（TIMEOUT）。67 个 rejects-valid 归因：**64 `.pushsection`（WARN/jump_label.h:290）+ 2 cmpxchg 操作数（cmpxchg-emu.c:41、llist.c:33）+ 1 `.skip`（segment.h:257）** → 全部 asm 层，0 个 C 语义层新 bug。
+- **fs/ 1512 个 .c**（kernel_fs.json）：一致过 3（bcachefs/eytzinger.c、bcachefs/tests.c、smb/client/winucase.c）/ 双方失败 1455 / ftlc 拒 gcc 过 54（**46 .pushsection + 8 .skip**）/ ftlc 过 gcc 拒 0 → **非 asm 的 rejects-valid = 0**。
+- 结论：kernel 线在现有 shim 下已探底 —— 所有剩余分歧都是 ftlc 未实现的 asm 指令（.pushsection/.skip/cmpxchg 操作数，均已对应既有 issue #1895 家族），C 语义层的唯一真 bug 仍是 **#1923**。再往下需要新 shim，按 PM 指示停手。
