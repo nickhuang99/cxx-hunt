@@ -57,13 +57,13 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 </head><body>
 <header>
 <h1>FTLC C++ support matrix</h1>
-<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 20:11 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
+<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 20:22 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
 <div class="legend"><span class="ok">✔ Supported</span><span class="no">✘ Not supported</span><span class="un">— Not tested</span></div>
 <p class="sub">判定口径：只以实测行为为准 —— 测试通过=支持；测试没通过（未实现或有 bug 均算）=不支持；未测留白。语言特性与库成员页两层，来源 cppreference 特性/成员表（本地镜像 2025-02-09）与三方实测（ftlc / gcc 16.2.0 / clang 23.1.8）。</p>
 <p class="sub" id="howto-recompute"><b>How to reproduce / 如何复算</b>：<code>python3 findings/2026-12-30/ftlc-campaign/tools/lang-coverage.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/lib-untested.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/support-matrix-html.py</code>（run from the cxx-hunt repo root）</p>
 <div class="stats">
 <div><b>Language features</b><br>160/237 supported · 77 not supported · 0 untested</div>
-<div><b>Library member pages</b><br>3466/3672 tested (2811 supported, 655 not) · 206 untested</div>
+<div><b>Library member pages</b><br>3540/3672 tested (2885 supported, 655 not) · 132 untested</div>
 <div><b>ftlc version</b><br>0.5.9 official x64-linux</div>
 </div>
 <nav class="toc">Jump to: 
@@ -1761,7 +1761,7 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 </tbody></table></div>
 <h2 id="library">C++ library member pages</h2>
 <p class="sub">cppreference member-page universe (3672 pages across C++11..C++26), joined to the campaign test rows (approximate page-name join, same normalization as tools/lib-untested.py). Untested pages appear as —.</p>
-<h3 id="lib-11">C++11 library pages <span class="sub">(1376 total · ✔ 1039 · ✘ 131 · — 206)</span></h3>
+<h3 id="lib-11">C++11 library pages <span class="sub">(1376 total · ✔ 1113 · ✘ 131 · — 132)</span></h3>
 <div class="wrap"><table><thead><tr><th>Page</th><th>Title</th><th>Result</th><th>Note / issues</th></tr></thead><tbody>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/meta" target="_blank" rel="noopener">meta</a></td>
@@ -1808,8 +1808,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/named req/ValueSwappable" target="_blank" rel="noopener">named req/ValueSwappable</a></td>
 <td>ValueSwappable</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · ValueSwappable 具名要求：iter_swap 可用</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/named req/NullablePointer" target="_blank" rel="noopener">named req/NullablePointer</a></td>
@@ -6500,14 +6500,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/cbrt" target="_blank" rel="noopener">numeric/math/cbrt</a></td>
 <td>cbrtcbrtfcbrtl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 8af7fc0c46a9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/hypot" target="_blank" rel="noopener">numeric/math/hypot</a></td>
 <td>hypothypotfhypotl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 e11727d697e2 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/sin" target="_blank" rel="noopener">numeric/math/sin</a></td>
@@ -6518,8 +6518,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/cos" target="_blank" rel="noopener">numeric/math/cos</a></td>
 <td>coscosfcosl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/tan" target="_blank" rel="noopener">numeric/math/tan</a></td>
@@ -6530,26 +6530,26 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/asin" target="_blank" rel="noopener">numeric/math/asin</a></td>
 <td>asinasinfasinl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/acos" target="_blank" rel="noopener">numeric/math/acos</a></td>
 <td>acosacosfacosl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/atan" target="_blank" rel="noopener">numeric/math/atan</a></td>
 <td>atanatanfatanl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/atan2" target="_blank" rel="noopener">numeric/math/atan2</a></td>
 <td>atan2atan2fatan2l</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 c335438428a3 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/sinh" target="_blank" rel="noopener">numeric/math/sinh</a></td>
@@ -6560,8 +6560,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/cosh" target="_blank" rel="noopener">numeric/math/cosh</a></td>
 <td>coshcoshfcoshl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/tanh" target="_blank" rel="noopener">numeric/math/tanh</a></td>
@@ -6572,32 +6572,32 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/asinh" target="_blank" rel="noopener">numeric/math/asinh</a></td>
 <td>asinhasinhfasinhl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/acosh" target="_blank" rel="noopener">numeric/math/acosh</a></td>
 <td>acoshacoshfacoshl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/atanh" target="_blank" rel="noopener">numeric/math/atanh</a></td>
 <td>atanhatanhfatanhl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/erf" target="_blank" rel="noopener">numeric/math/erf</a></td>
 <td>erferfferfl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/erfc" target="_blank" rel="noopener">numeric/math/erfc</a></td>
 <td>erfcerfcferfcl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/tgamma" target="_blank" rel="noopener">numeric/math/tgamma</a></td>
@@ -6608,8 +6608,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/lgamma" target="_blank" rel="noopener">numeric/math/lgamma</a></td>
 <td>lgammalgammaflgammal</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/trunc" target="_blank" rel="noopener">numeric/math/trunc</a></td>
@@ -6632,20 +6632,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/frexp" target="_blank" rel="noopener">numeric/math/frexp</a></td>
 <td>frexpfrexpffrexpl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 ed14148a9072 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/ldexp" target="_blank" rel="noopener">numeric/math/ldexp</a></td>
 <td>ldexpldexpfldexpl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 6f90669f1fdd (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/modf" target="_blank" rel="noopener">numeric/math/modf</a></td>
 <td>modfmodffmodfl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 151f61e20b01 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/scalbn" target="_blank" rel="noopener">numeric/math/scalbn</a></td>
@@ -6656,14 +6656,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/ilogb" target="_blank" rel="noopener">numeric/math/ilogb</a></td>
 <td>ilogbilogbfilogbl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 84a6fec90197 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/logb" target="_blank" rel="noopener">numeric/math/logb</a></td>
 <td>logblogbflogbl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 14f06f8fd57d (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/nextafter" target="_blank" rel="noopener">numeric/math/nextafter</a></td>
@@ -6674,38 +6674,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/copysign" target="_blank" rel="noopener">numeric/math/copysign</a></td>
 <td>copysigncopysignfcopysignl</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 99b042527ce5 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/fpclassify" target="_blank" rel="noopener">numeric/math/fpclassify</a></td>
 <td>fpclassify</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 c98fd19073dd (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isfinite" target="_blank" rel="noopener">numeric/math/isfinite</a></td>
 <td>isfinite</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 f80a56d533e7 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isinf" target="_blank" rel="noopener">numeric/math/isinf</a></td>
 <td>isinf</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 42a3ee8eb657 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isnan" target="_blank" rel="noopener">numeric/math/isnan</a></td>
 <td>isnan</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3a7feaef675b (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isnormal" target="_blank" rel="noopener">numeric/math/isnormal</a></td>
 <td>isnormal</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 004108383112 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/signbit" target="_blank" rel="noopener">numeric/math/signbit</a></td>
@@ -6716,38 +6716,38 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isgreater" target="_blank" rel="noopener">numeric/math/isgreater</a></td>
 <td>isgreater</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 540384dc202d (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isgreaterequal" target="_blank" rel="noopener">numeric/math/isgreaterequal</a></td>
 <td>isgreaterequal</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 dc473f4e88c4 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isless" target="_blank" rel="noopener">numeric/math/isless</a></td>
 <td>isless</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 5561fbfb836d (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/islessequal" target="_blank" rel="noopener">numeric/math/islessequal</a></td>
 <td>islessequal</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 dc473f4e88c4 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/islessgreater" target="_blank" rel="noopener">numeric/math/islessgreater</a></td>
 <td>islessgreater</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 990f56968210 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/isunordered" target="_blank" rel="noopener">numeric/math/isunordered</a></td>
 <td>isunordered</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 d8f50619d2a9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header" target="_blank" rel="noopener">header</a></td>
@@ -7046,8 +7046,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/div" target="_blank" rel="noopener">numeric/math/div</a></td>
 <td>imaxdiv_t</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3180c4509543 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/abs" target="_blank" rel="noopener">numeric/math/abs</a></td>
@@ -7058,8 +7058,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/div" target="_blank" rel="noopener">numeric/math/div</a></td>
 <td>div(std::intmax_t)imaxdiv</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3180c4509543 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/io/c/fprintf" target="_blank" rel="noopener">io/c/fprintf</a></td>
@@ -7142,8 +7142,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/div" target="_blank" rel="noopener">numeric/math/div</a></td>
 <td>lldiv_t</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3180c4509543 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/program/at quick exit" target="_blank" rel="noopener">utility/program/at quick exit</a></td>
@@ -7154,8 +7154,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/div" target="_blank" rel="noopener">numeric/math/div</a></td>
 <td>div(int)ldivlldiv</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3180c4509543 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/header/latch" target="_blank" rel="noopener">header/latch</a></td>
@@ -7274,68 +7274,68 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feclearexcept" target="_blank" rel="noopener">numeric/fenv/feclearexcept</a></td>
 <td>feclearexcept</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 ef136253bf71 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/fetestexcept" target="_blank" rel="noopener">numeric/fenv/fetestexcept</a></td>
 <td>fetestexcept</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 a7fd9b9ee300 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feraiseexcept" target="_blank" rel="noopener">numeric/fenv/feraiseexcept</a></td>
 <td>feraiseexcept</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 81365fc9f20e (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feexceptflag" target="_blank" rel="noopener">numeric/fenv/feexceptflag</a></td>
 <td>fegetexceptflagfesetexceptflag</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 ec29405ab21a (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feround" target="_blank" rel="noopener">numeric/fenv/feround</a></td>
 <td>fegetroundfesetround</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 a3026db60b47 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feenv" target="_blank" rel="noopener">numeric/fenv/feenv</a></td>
 <td>fegetenvfesetenv</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 22df21e8e1c0 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feholdexcept" target="_blank" rel="noopener">numeric/fenv/feholdexcept</a></td>
 <td>feholdexcept</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 a4ba1c872837 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/feupdateenv" target="_blank" rel="noopener">numeric/fenv/feupdateenv</a></td>
 <td>feupdateenv</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 629fa7db1ac2 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/FE exceptions" target="_blank" rel="noopener">numeric/fenv/FE exceptions</a></td>
 <td>FE_ALL_EXCEPTFE_DIVBYZEROFE_INEXACTFE_INVALIDFE_OVERFLOWFE_UNDERFLOW</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 8f6d7ae62f74 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/FE round" target="_blank" rel="noopener">numeric/fenv/FE round</a></td>
 <td>FE_DOWNWARDFE_TONEARESTFE_TOWARDZEROFE_UPWARD</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 5895f9f124b3 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/fenv/FE DFL ENV" target="_blank" rel="noopener">numeric/fenv/FE DFL ENV</a></td>
 <td>FE_DFL_ENV</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 0a656cad252d (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/ratio/ratio" target="_blank" rel="noopener">numeric/ratio/ratio</a></td>
@@ -7502,32 +7502,32 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/asin" target="_blank" rel="noopener">numeric/complex/asin</a></td>
 <td>asin(std::complex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 1845dc9f2dda (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/acos" target="_blank" rel="noopener">numeric/complex/acos</a></td>
 <td>acos(std::complex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 94a032bd44e9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/atan" target="_blank" rel="noopener">numeric/complex/atan</a></td>
 <td>atan(std::complex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 aaf6d3a48d12 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/asinh" target="_blank" rel="noopener">numeric/complex/asinh</a></td>
 <td>asinh(std::complex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 a792c10301b7 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/acosh" target="_blank" rel="noopener">numeric/complex/acosh</a></td>
 <td>acosh(std::complex)</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 9051dadc9cc6 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/atanh" target="_blank" rel="noopener">numeric/complex/atanh</a></td>
@@ -7610,8 +7610,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/div" target="_blank" rel="noopener">numeric/math/div</a></td>
 <td>divldivlldivimaxdiv</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 3180c4509543 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/remainder" target="_blank" rel="noopener">numeric/math/remainder</a></td>
@@ -7676,50 +7676,50 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/cbrt" target="_blank" rel="noopener">numeric/math/cbrt</a></td>
 <td>cbrt</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 8af7fc0c46a9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/hypot" target="_blank" rel="noopener">numeric/math/hypot</a></td>
 <td>hypot</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 e11727d697e2 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/asinh" target="_blank" rel="noopener">numeric/math/asinh</a></td>
 <td>asinh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/acosh" target="_blank" rel="noopener">numeric/math/acosh</a></td>
 <td>acosh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/atanh" target="_blank" rel="noopener">numeric/math/atanh</a></td>
 <td>atanh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 848334815945 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/erf" target="_blank" rel="noopener">numeric/math/erf</a></td>
 <td>erf</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/erfc" target="_blank" rel="noopener">numeric/math/erfc</a></td>
 <td>erfc</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/lgamma" target="_blank" rel="noopener">numeric/math/lgamma</a></td>
 <td>lgamma</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 31c9af7dfae8 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/tgamma" target="_blank" rel="noopener">numeric/math/tgamma</a></td>
@@ -7760,14 +7760,14 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/ilogb" target="_blank" rel="noopener">numeric/math/ilogb</a></td>
 <td>ilogb</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 84a6fec90197 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/logb" target="_blank" rel="noopener">numeric/math/logb</a></td>
 <td>logb</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 14f06f8fd57d (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/nextafter" target="_blank" rel="noopener">numeric/math/nextafter</a></td>
@@ -7778,8 +7778,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/copysign" target="_blank" rel="noopener">numeric/math/copysign</a></td>
 <td>copysign</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 99b042527ce5 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math" target="_blank" rel="noopener">numeric/math</a></td>
@@ -7796,32 +7796,32 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/asin" target="_blank" rel="noopener">numeric/complex/asin</a></td>
 <td>asin</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 1845dc9f2dda (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/acos" target="_blank" rel="noopener">numeric/complex/acos</a></td>
 <td>acos</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 94a032bd44e9 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/atan" target="_blank" rel="noopener">numeric/complex/atan</a></td>
 <td>atan</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 aaf6d3a48d12 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/asinh" target="_blank" rel="noopener">numeric/complex/asinh</a></td>
 <td>asinh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 a792c10301b7 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/acosh" target="_blank" rel="noopener">numeric/complex/acosh</a></td>
 <td>acosh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 9051dadc9cc6 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/atanh" target="_blank" rel="noopener">numeric/complex/atanh</a></td>
@@ -9380,8 +9380,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/ldexp" target="_blank" rel="noopener">numeric/math/ldexp</a></td>
 <td>ldexp</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 6f90669f1fdd (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math" target="_blank" rel="noopener">numeric/math</a></td>
@@ -9410,8 +9410,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math/modf" target="_blank" rel="noopener">numeric/math/modf</a></td>
 <td>modf</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · case 三方一致 md5 151f61e20b01 (cc=0 run=0 stdout 逐字节一致)</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/math" target="_blank" rel="noopener">numeric/math</a></td>
@@ -9428,20 +9428,20 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/tanh" target="_blank" rel="noopener">numeric/complex/tanh</a></td>
 <td>tanh</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 18-numeric-complex-tanh-tanh; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 387b9a3d8f59</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/tan" target="_blank" rel="noopener">numeric/complex/tan</a></td>
 <td>tan</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 19-numeric-complex-tan-tan; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48c663560a79</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/numeric/complex/conj" target="_blank" rel="noopener">numeric/complex/conj</a></td>
 <td>conj</td>
-<td class="c untested">— untested</td>
-<td class="note"></td>
+<td class="c ok">✔ 支持</td>
+<td class="note">0.5.9 x64 · 20-numeric-complex-conj-conj; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 65bb19ee4b00</td>
 </tr>
 <tr>
 <td class="feature"><a href="https://en.cppreference.com/w/cpp/utility/forward like" target="_blank" rel="noopener">utility/forward like</a></td>
