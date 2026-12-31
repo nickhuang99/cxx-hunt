@@ -1,0 +1,6 @@
+# dedup search — lib-120/11-file-clock-operator-ltlt (DIFF)
+Local snapshot: /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json (1612 issues, 2026-12-31 read)
+  Q 'file_time' -> 3 hits : #1561 C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no match; #746 `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS`; #817 `filesystem::last_write_time` rejects the representable timestamp `9223372036s` with `EOVERFLOW`
+  Q 'file_clock' -> 1 hits : #1561 C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no match
+  Q 'operator<<' -> 8 hits : #1473 C++23: rvalue stream insertion incorrectly participates for noninsertable types; #270 C++: `unsigned << enum` selects an `operator<<` template that is not viable; #537 Inserting narrow char into a wide stream widens through a temporary wstring and is 2.0-2.6x slower; #642 Importing a second operator<< template is diagnosed as a redefinition; #739 `std::chrono::duration` prints `us` instead of `µs` for microseconds; #762 `operator<<(streambuf*)` skips setting `badbit` for a null streambuf when the stream is already fail
+=> related hits above — check before filing

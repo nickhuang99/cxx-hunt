@@ -1,0 +1,5 @@
+# dedup search — lib-121/20-sys-info-operator-ltlt (DIFF)
+Local snapshot: /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json (1612 issues, 2026-12-31 read)
+  Q 'sys_info' -> 0 hits
+  Q 'operator<<' -> 8 hits : #1473 C++23: rvalue stream insertion incorrectly participates for noninsertable types; #270 C++: `unsigned << enum` selects an `operator<<` template that is not viable; #537 Inserting narrow char into a wide stream widens through a temporary wstring and is 2.0-2.6x slower; #642 Importing a second operator<< template is diagnosed as a redefinition; #739 `std::chrono::duration` prints `us` instead of `µs` for microseconds; #762 `operator<<(streambuf*)` skips setting `badbit` for a null streambuf when the stream is already fail
+=> related hits above — check before filing

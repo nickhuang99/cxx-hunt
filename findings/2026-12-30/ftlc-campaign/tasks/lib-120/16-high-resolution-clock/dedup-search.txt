@@ -1,0 +1,5 @@
+# dedup search — lib-120/16-high-resolution-clock (DIFF)
+Local snapshot: /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json (1612 issues, 2026-12-31 read)
+  Q 'high_resolution_clock' -> 1 hits : #882 a64-macos: `std::chrono::steady_clock` advances in steps of 1 µs (41 ns with Clang)
+  Q 'is_steady' -> 1 hits : #1401 C++20: clock_cast accepts an ambiguous conversion (both to_sys/from_sys and to_utc/from_utc well-for
+=> related hits above — check before filing

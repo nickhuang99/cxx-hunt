@@ -1,0 +1,11 @@
+# 11-time-zone-link-operator-cmp -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc   cc=1 err="/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-122/11-time-zone-link-operator-cmp/case.cpp:4:51: error: no matching function for call to 'std::chrono::time_zone_link::time_zone_link(<br"
+clang cc=1 err="/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-122/11-time-zone-link-operator-cmp/case.cpp:4:41: error: no matching constructor for initialization of 'std::chrono::time_zone_link'"
+ftlc  cc=1 err='/home/nick/workspace/01a2cbce-af76-7301-80f7-88d4a6099b27/findings/2026-12-30/ftlc-campaign/tasks/lib-122/11-time-zone-link-operator-cmp/case.cpp:4:13: error: FTLC does not support a time-zone database (time zones other than UTC)'
+
+verdict=拒绝

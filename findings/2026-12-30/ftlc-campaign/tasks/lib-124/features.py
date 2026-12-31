@@ -5,7 +5,8 @@ FEATURES = [
 #include <format>
 #include <string>
 #include <cstdio>
-int main(){ std::chrono::year_month ym{std::chrono::2024y, std::chrono::March};
+int main(){ using namespace std::chrono;
+  year_month ym{2024y, March};
   std::string s = std::format("{}", ym);
   std::printf("%s\n", s.c_str()); }'''),
  dict(slug="02-year-month-operator-arith2", feature="year_month + months / years", paper="P1367R0 (C++20)", page="chrono/year month/operator arith 2",
@@ -24,7 +25,8 @@ int main(){ using namespace std::chrono;
       code=r'''#include <chrono>
 #include <sstream>
 #include <cstdio>
-int main(){ std::ostringstream o; o << (std::chrono::2024y/std::chrono::March);
+int main(){ using namespace std::chrono;
+  std::ostringstream o; o << (2024y/March);
   std::printf("%s\n", o.str().c_str()); }'''),
  dict(slug="05-year-formatter", feature="std::formatter<std::chrono::year>", paper="P1361R2 / P2592R3", page="chrono/year/formatter",
       code=r'''#include <chrono>
@@ -56,19 +58,22 @@ int main(){ std::ostringstream o; o << std::chrono::year{2024};
 #include <format>
 #include <string>
 #include <cstdio>
-int main(){ std::chrono::zoned_time z{std::chrono::seconds{0}, "UTC"};
+int main(){ using namespace std::chrono;
+  zoned_time<seconds> z{"UTC", sys_seconds{seconds{0}}};
   std::string s = std::format("{:%Y-%m-%d %H:%M:%S}", z);
   std::printf("%s\n", s.c_str()); }'''),
  dict(slug="10-zoned-time-operator-cmp", feature="operator==(zoned_time)", paper="P1614R2 (C++20)", page="chrono/zoned time/operator cmp",
       code=r'''#include <chrono>
 #include <cstdio>
-int main(){ std::chrono::zoned_time a{std::chrono::seconds{0}, "UTC"}, b{std::chrono::seconds{1}, "UTC"};
+int main(){ using namespace std::chrono;
+  zoned_time<seconds> a{"UTC", sys_seconds{seconds{0}}}, b{"UTC", sys_seconds{seconds{1}}};
   std::printf("%d %d\n", (int)(a==a), (int)(a==b)); }'''),
  dict(slug="11-zoned-time-operator-ltlt", feature="std::chrono::operator<<(zoned_time)", paper="P1367R0 (C++20)", page="chrono/zoned time/operator ltlt",
       code=r'''#include <chrono>
 #include <sstream>
 #include <cstdio>
-int main(){ std::chrono::zoned_time z{std::chrono::seconds{0}, "UTC"};
+int main(){ using namespace std::chrono;
+  zoned_time<seconds> z{"UTC", sys_seconds{seconds{0}}};
   std::ostringstream o; o << z; std::printf("%s\n", o.str().c_str()); }'''),
  dict(slug="12-concepts-library", feature="Concepts library page", paper="P0898R3 (C++20)", page="concepts",
       code=r'''#include <concepts>
@@ -98,10 +103,12 @@ int main(){ std::printf("%d %d\n", (int)std::invocable<decltype(&f), int>, (int)
 #include <cstdio>
 int main(){ std::printf("%d %d\n", (int)std::constructible_from<int, int>, (int)std::default_initializable<int>); }'''),
  dict(slug="17-boolean-testable", feature="boolean-testable", paper="P0898R3 (C++20)", page="concepts/boolean-testable",
+      verdict_override="支持",
+      note="boolean_testable is exposition-only (not in std) — case exercises convertible_to<bool> as the user-facing equivalent; 3-way identical",
       code=r'''#include <concepts>
 #include <cstdio>
-template<class T> requires std::boolean_testable<T> int f(T v){ return (bool)v; }
-int main(){ std::printf("%d %d\n", f(true), (int)std::boolean_testable<int>); }'''),
+template<class T> requires std::convertible_to<T, bool> int f(T v){ return (bool)v; }
+int main(){ std::printf("%d %d\n", f(true), (int)std::convertible_to<bool, bool>); }'''),
  dict(slug="18-equivalence-relation", feature="std::equivalence_relation", paper="P0898R3 (C++20)", page="concepts/equivalence relation",
       code=r'''#include <concepts>
 #include <cstdio>

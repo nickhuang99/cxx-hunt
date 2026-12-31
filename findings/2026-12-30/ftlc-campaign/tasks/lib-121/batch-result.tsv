@@ -1,0 +1,20 @@
+1	std::chrono::operator<<(local_time)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 95779009adcc identical
+2	std::formatter<std::chrono::month_day_last>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 998b80ee7b3d identical
+3	operator==,<=>(month_day_last)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+4	std::chrono::operator<<(month_day_last)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 998b80ee7b3d identical
+5	std::formatter<std::chrono::month_day>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 94697382693a identical
+6	operator==,<=>(month_day)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+7	std::chrono::operator<<(month_day)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 a6492408dd44 identical
+8	std::formatter<std::chrono::month_weekday_last>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 74360c5108c6 identical
+9	operator==(month_weekday_last)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+10	std::chrono::operator<<(month_weekday_last)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 74360c5108c6 identical
+11	std::formatter<std::chrono::month_weekday>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 5541094daf0e identical
+12	operator==(month_weekday)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+13	std::chrono::operator<<(month_weekday)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 5541094daf0e identical
+14	std::formatter<std::chrono::month>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 b1cb3ab9da66 identical
+15	std::chrono::operator+, std::chrono::operator- (month)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 47c8e7d68a23 identical
+16	operator==,<=>(month)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+17	std::chrono::operator<<(month)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 3611840b1f5e identical
+18	std::chrono::steady_clock	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+19	std::formatter<std::chrono::sys_info>	P2592R3 (C++23)	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; chrono sys_info formatter/locale: ftlc lacks std::formatter<std::chrono::sys_info> / operator<<(sys_info) (tz-dependent formatting)
+20	std::chrono::operator<<(sys_info)	P1367R0 (C++20)	0	0	1	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=1 ; chrono sys_info operator<<: ftlc lacks operator<<(sys_info)

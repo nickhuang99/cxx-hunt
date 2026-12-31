@@ -1,0 +1,20 @@
+1	std::formatter<std::chrono::weekday>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 8c79de1947b5 identical
+2	std::chrono::operator+, operator- (weekday)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+3	operator==,<=>(weekday)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 803c967d214c identical
+4	std::chrono::operator<<(weekday)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 1ecdb93fe7eb identical
+5	std::formatter<std::chrono::year_month_day_last>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 3e8fe291bda8 identical
+6	year_month_day_last + months / years	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 8ecb342dcced identical
+7	operator==,<=>(year_month_day_last)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+8	std::chrono::operator<<(year_month_day_last)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 3e8fe291bda8 identical
+9	std::formatter<std::chrono::year_month_day>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 487173a4555b identical
+10	year_month_day + months / years / days	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4ea22224f9a6 identical
+11	operator==,<=>(year_month_day)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+12	std::chrono::operator<<(year_month_day)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 487173a4555b identical
+13	std::formatter<std::chrono::year_month_weekday_last>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 299b0f3aea16 identical
+14	year_month_weekday_last + months / years	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 8ecb342dcced identical
+15	operator==,<=>(year_month_weekday_last)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+16	std::chrono::operator<<(year_month_weekday_last)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 299b0f3aea16 identical
+17	std::formatter<std::chrono::year_month_weekday>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 948f387dfc78 identical
+18	year_month_weekday + months / years	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 bb282b2f479f identical
+19	operator==,<=>(year_month_weekday)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical
+20	std::chrono::operator<<(year_month_weekday)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 948f387dfc78 identical

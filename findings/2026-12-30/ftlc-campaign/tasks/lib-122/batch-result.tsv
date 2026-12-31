@@ -1,0 +1,20 @@
+1	std::formatter<std::chrono::sys_time>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 24961e26c00c identical
+2	std::chrono::operator<<(sys_time)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 95779009adcc identical
+3	std::formatter<std::chrono::tai_time>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 c443f9d38f98 identical
+4	std::chrono::operator<<(tai_time)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 0d6404247eb2 identical
+5	std::chrono::time_point page	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 50a2fabfdd27 identical
+6	std::chrono::operator+(time_point, duration)	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 d539062fba08 identical
+7	std::chrono::operator-(time_point, time_point)	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 dbbf8220893d identical
+8	operator==,<=>(time_point)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+9	std::chrono::time_point operator++ / --	P1466R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 84bc3da1b3e3 identical
+10	std::chrono::time_point operator+= / -=	P1466R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9ae0ea9e3c9c identical ; duplicate page within batch — aspect: += and -= duration
+11	operator==(time_zone_link)	P1614R2 (C++20)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+12	operator==(time_zone)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+13	std::formatter<std::chrono::utc_time>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 24961e26c00c identical
+14	std::chrono::operator<<(utc_time)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 95779009adcc identical
+15	std::formatter<std::chrono::weekday_indexed>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 d5ea2a5b31ee identical
+16	operator==(weekday_indexed)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+17	std::chrono::operator<<(weekday_indexed)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 d5ea2a5b31ee identical
+18	std::formatter<std::chrono::weekday_last>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 2951d3701568 identical
+19	operator==(weekday_last)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+20	std::chrono::operator<<(weekday_last)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 2951d3701568 identical

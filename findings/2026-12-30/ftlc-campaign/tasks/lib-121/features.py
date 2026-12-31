@@ -119,6 +119,7 @@ int main(){ auto a = std::chrono::steady_clock::now();
   auto b = std::chrono::steady_clock::now();
   std::printf("%d %d\n", (int)(b >= a), (int)std::chrono::steady_clock::is_steady); }'''),
  dict(slug="19-sys-info-formatter", feature="std::formatter<std::chrono::sys_info>", paper="P2592R3 (C++23)", page="chrono/sys info/formatter",
+      note="chrono sys_info formatter/locale: ftlc lacks std::formatter<std::chrono::sys_info> / operator<<(sys_info) (tz-dependent formatting)",
       code=r'''#include <chrono>
 #include <format>
 #include <string>
@@ -127,6 +128,7 @@ int main(){ std::chrono::sys_info si{};
   std::string s = std::format("{}", si);
   std::printf("%d\n", (int)!s.empty()); }'''),
  dict(slug="20-sys-info-operator-ltlt", feature="std::chrono::operator<<(sys_info)", paper="P1367R0 (C++20)", page="chrono/sys info/operator ltlt",
+      note="chrono sys_info operator<<: ftlc lacks operator<<(sys_info)",
       code=r'''#include <chrono>
 #include <sstream>
 #include <cstdio>

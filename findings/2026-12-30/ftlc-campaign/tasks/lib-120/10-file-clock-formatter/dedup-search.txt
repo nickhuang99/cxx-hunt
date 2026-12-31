@@ -1,0 +1,6 @@
+# dedup search — lib-120/10-file-clock-formatter (DIFF)
+Local snapshot: /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json (1612 issues, 2026-12-31 read)
+  Q 'file_time' -> 3 hits : #1561 C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no match; #746 `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS`; #817 `filesystem::last_write_time` rejects the representable timestamp `9223372036s` with `EOVERFLOW`
+  Q 'file_clock' -> 1 hits : #1561 C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no match
+  Q 'formatter' -> 18 hits : #1597 C++17: <format> / std::format (C++20) is usable under -std=c++17; #1400 C++23: std::formatter / std::formattable for the container adaptors (std::queue/stack/priority_queue; #1381 C++20: basic_format_context has no locale() member (rejects-valid; also copy ctor not deleted); #1380 C++20: disabled std::formatter<T> specializations are default/copy/move constructible (must be none ; #1363 C++23: std::range_formatter accepts non-formattable / cv-qualified T (missing requires clause); #1263 C++23 P2418R2/LWG3636: ftlc accepts a formatter whose format() member is not const
+=> related hits above — check before filing

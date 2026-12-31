@@ -5,7 +5,7 @@ FEATURES = [
 #include <cstdio>
 int main(){ using namespace std::chrono;
   day d = day{5} + days{3};
-  day e = d - days{10};
+  day e = day{20} - days{10};
   std::printf("%u %u\n", (unsigned)d, (unsigned)e); }'''),
  dict(slug="02-day-operator-ltlt", feature="std::chrono::operator<<(day)", paper="P1367R0 (C++20)", page="chrono/day/operator ltlt",
       code=r'''#include <chrono>
@@ -38,9 +38,13 @@ int main(){ std::string s = std::format("{:%H:%M:%S}", std::chrono::seconds{3661
       code=r'''#include <chrono>
 #include <sstream>
 #include <cstdio>
-int main(){ std::istringstream in("1h 30min");
+int main(){ std::istringstream in("01h 30min");
   std::chrono::minutes m{};
-  in >> m; std::printf("%lld\n", (long long)m.count()); }'''),
+  std::chrono::from_stream(in, "%Hh %Mmin", m);
+  std::printf("%lld\n", (long long)m.count());
+  std::istringstream j("42");
+  std::chrono::seconds sec{}; std::chrono::from_stream(j, "%S", sec);
+  std::printf("%lld\n", (long long)sec.count()); }'''),
  dict(slug="07-duration-operator-arith4", feature="operator+,-,*,/,%(duration)", paper="N3337 (C++11)", page="chrono/duration/operator arith4",
       code=r'''#include <chrono>
 #include <cstdio>
@@ -51,7 +55,7 @@ int main(){ using namespace std::chrono;
       code=r'''#include <chrono>
 #include <cstdio>
 int main(){ using namespace std::chrono;
-  auto a = seconds{10}, b = minutes{1};
+  seconds a{10}; minutes b{1};
   std::printf("%d %d %d %d\n", (int)(a<b), (int)(a==b), (int)(a<=b), (int)((a<=>b)<0)); }'''),
  dict(slug="09-duration-operator-ltlt", feature="std::chrono::operator<<(duration)", paper="P1367R0 (C++20)", page="chrono/duration/operator ltlt",
       code=r'''#include <chrono>
@@ -114,8 +118,11 @@ int main(){ using C = std::chrono::high_resolution_clock;
  dict(slug="17-leap-second-operator-cmp", feature="operator==,<,<=,>,>=,<=>(leap_second)", paper="P2674R1 / P1614R2 (C++20)", page="chrono/leap second/operator cmp",
       code=r'''#include <chrono>
 #include <cstdio>
-int main(){ std::chrono::leap_second a{std::chrono::seconds{100}}, b{std::chrono::seconds{200}};
-  std::printf("%d %d %d\n", (int)(a < b), (int)(a == a), (int)(a != b)); }'''),
+int main(){ using namespace std::chrono;
+  const auto& ls = get_tzdb().leap_seconds;
+  if (ls.size() < 2) { std::printf("no-leap %zu\n", ls.size()); return 0; }
+  leap_second a = ls[0], b = ls[0], c = ls[1];
+  std::printf("%d %d %d %d\n", (int)(a == b), (int)(a != c), (int)(a < c), (int)((a <=> c) < 0)); }'''),
  dict(slug="18-local-info-formatter", feature="std::formatter<std::chrono::local_info>", paper="P2592R3 (C++23)", page="chrono/local info/formatter",
       code=r'''#include <chrono>
 #include <format>

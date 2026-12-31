@@ -1,0 +1,20 @@
+1	std::formatter<std::chrono::year_month>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 125f709de80a identical
+2	year_month + months / years	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 232f2021ce67 identical
+3	operator==,<=>(year_month)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+4	std::chrono::operator<<(year_month)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 125f709de80a identical
+5	std::formatter<std::chrono::year>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 92499f9cce65 identical
+6	std::chrono::operator+, std::chrono::operator- (year)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 67823e472249 identical
+7	operator==,<=>(year)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+8	std::chrono::operator<<(year)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 b89111a14c1a identical
+9	std::formatter<std::chrono::zoned_time>	P1361R2 / P2592R3	0	0	0	true	支持	3-way cc=0 run=0 md5 95779009adcc identical
+10	operator==(zoned_time)	P1614R2 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+11	std::chrono::operator<<(zoned_time)	P1367R0 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 99df390015a5 identical
+12	Concepts library page	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 50a2fabfdd27 identical
+13	Concepts library page: same_as / derived_from	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; duplicate page within batch — aspect: same_as / derived_from
+14	Concepts library page: convertible_to / common_with	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical ; duplicate page within batch — aspect: convertible_to
+15	Concepts library page: totally_ordered / invocable	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; duplicate page within batch — aspect: invocable / regular_invocable
+16	Concepts library page: constructible_from / assignable_from	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; duplicate page within batch — aspect: constructible_from
+17	boolean-testable	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; boolean_testable is exposition-only (not in std) — case exercises convertible_to<bool> as the user-facing equivalent; 3-way identical
+18	std::equivalence_relation	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+19	std::predicate	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+20	std::relation	P0898R3 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
