@@ -217,3 +217,17 @@
 - stl_interfaces 4 个 reject：3 个 `expressions or statements nested deeper than 4096 levels`（bidirectional/random_access/static_vec/static_vec_noncopyable 的 iterator_interface 1092 行、sequence_container_interface 349 行）→ 已归 known **#1962**（jsoncons 4096 层限）；另 1 个 `compile_sfinae_path_mutable_iterator.cpp` ftlc 过 gcc 拒（三方 rc：ftlc=0 gcc=1 clang=1，gcc 报 incomplete type 'iterator<node>' in type_traits）—— 是 ftlc 过宽，未最小化，待查。
 - gil 30 个 reject-two 类别：25 个 `call to 'semantic_at_c' is ambiguous`（color_base_algorithm.hpp:262，命中 `kth_semantic_element_reference_type` + `const` 两重载在模板实参依赖下），4 个 `a class template placeholder declares no reference`（promote_integral.hpp:172），1 个 `png.h not found`（环境）。`semantic_at_c` 歧义我复现到 15 行最小例子 gil5.cpp 但**尚未收敛到无 Boost 头**（ami1/ami2 的替身都三方一致），未提 issue，列候选。
 - Boost 累计 **33 库 3336 .cpp**（2976 + 360）。今日 FTLC issue 累计 **20 条**（+ #2000 #2001）。
+
+
+## 20. 第十三轮（03:3x–04:2xZ）：convert 16 / random 129 / beast 167
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 双方拒 |
+|---|---|---|---|---|---|
+| convert | 16 | 6 | 9 | 1 | 0 |
+| random | 129 | 11 | 118 | 0 | 0 |
+| beast | 167 | 86 | 44 | 0 | 37 |
+
+- **convert 9 个 + 直接案例 → 新 issue #2006**（godbolt https://godbolt.org/z/G4as93K5j，comment 8243320489）：**从库类（std::string）派生的类找不到库成员**。12 行 has_begin 探针 `struct mixin : base, T` 对 `T=std::string` 得 0（gcc/clang 得 1）；直接形式 `struct D : std::string {}; auto p = &D::size;` ftlc 报 `no member named 'size' in 'D'`、gcc rc=0。对照 `struct D : B`（B 是普通类 `int f()`）三方都过 → 触发点是「继承库类」。真实命中：Boost.Convert `is_range<std::string>` 变 0 → `base.hpp:60 operator()` 选错 → 9/16 个 test 报 `invalid operands 'int' and 'boost::optional<std::string>' to binary 'operator>>'`。
+- **beast 6 个 → 新 issue #2007**（godbolt https://godbolt.org/z/YGx6d5EoW，comment 8243322601）：**成员类模板里的嵌套类做类外定义** `template<class A> template<bool B> class outer<A>::sub<B>::inner { … };` → `error: expected class body`（gcc/clang rc=0）；`struct` 头同样失败，少一层模板（`outer<A>::sub::inner`）三方都过，含先前定义时三方一律 redefinition（ftlc=0 偏差）。真实命中：Boost.Beast `multi_buffer.hpp:334`。
+- random 118 个：**全部 `std::auto_ptr`**（环境性，-DBOOST_NO_AUTO_PTR=1 可解，与 VCMI 那条 74/78 同源）；beast 44 个：22 auto_ptr、15 `openssl/conf.h` 缺头、6 个 #2007、1 个 static_string swap（注入头文件后单独编译却是 rc=0，未复现，不报）。
+- 未收敛候选：gil `semantic_at_c` 歧义 25 个（已证 ftlc 对 `&U::begin` 基线「SFINAE 探针继承链上的库成员」两处 bug 都已分别报 #2006/#2007）。
+- Boost 累计 **36 库 3648 .cpp**（3336 + 312）。今日 FTLC issue 累计 **22 条**（+ #2006 #2007）。
