@@ -340,4 +340,4 @@
 - **hof `apply.cpp:407` 根因提 issue #2151**（godbolt https://godbolt.org/z/nfoffo9sx，comment 8246867216）：ftlc 接受 `p == 1`（`p` 为成员函数指针），只报 `invalid operands 'int(X_ref*) X_ref::*' and 'int' to binary 'operator=='` 发生在 Boost.HOF 场景是因为左操作数被算成成员指针；最小复现 `struct X{int f(){return 1;}}; auto p=&X::f; bool b=(p==1);` ftlc rc=0 无诊断，gcc 16.2 / clang 23.1.8 rc=1 `invalid operands of types 'int (X::*)()' and 'int'`；成员函数指针 vs 成员数据指针 `p == q` 同样只 ftlc 放过；模板上下文同。
 - 另观察：`boost::hof::apply(&X_ref::f, std::ref(x))` 单独使用（不比较）ftlc 直接报 `a variadic argument of type 'int(X_ref*) X_ref::*' is not supported by FTLC yet`（未支持项，非 bug 类，记录不报）。
 - hof 剩余 2 条：`construct.cpp` 已由 #2143 覆盖；`combine.cpp` 同 #2143（`boost/hof/construct.hpp:165`）；`is_invocable.cpp:115` 同 #2143；`placeholders.cpp:461/469` 是 `static_assert` 里 constexpr 调用被 ftlc 判非恒常（warning static-assert-unchecked 同一族），待下一轮定性。
-- 今日我方 issue：30 → 34（+ #2142/#2143/#2144/#2151）。
+- 今日我方 issue：29 → 33（API 实测 33 条：#1890… #2151，本轮新增 #2142/#2143/#2144/#2151 共 4 条；全仓同日 265）。
