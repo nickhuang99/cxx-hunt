@@ -63,3 +63,19 @@ using T = decltype(boost::parser::string("str"));
 - 新发现候选 **Q5**：`boost::fusion::vector<int,char>::base::{at_impl}` 调用被 ftlc 拒（`no matching member function for call to at_impl(mpl_::int_<0>)` / `no member function named 'at_impl'`），gcc/clang rc=0，命中 spirit 测试大量案例（at_impl 错误家族）；尚未最小化（尝试 8 个变体均 rc=0）。查重 repo 0 命中。
 - spirit 早期 2 个切片（0-60 / 60-120）已见 70 候选，多为同一 at_impl 根因和 gcc 超时。
 - bible-notes 2027-01-01 未交（按 WORKPLAN 次日 20:15 前交）。
+
+## Q4 已最小化（2027-01-01 02:3x CST）— 命名/同签名重复声明经 alias-id 与 typename-id 写法被判两个不同函数模板
+- 5 行复现（/tmp/d19/e13.cpp）：
+```cpp
+template <class T> struct promote { typedef T type; };
+template <class T> using promote_t = typename promote<T>::type;
+template <class T> promote_t<T> f(T);
+template <class T> typename promote<T>::type f(T);
+int main(){ return (int)f(1.0); }
+```
+- ftlc 0.5.8/0.5.9/0.5.10 rc=1 `call to 'f' is ambiguous`；gcc 16.2.0 rc=0、clang 23.1.8 rc=0。
+- 同一函数模板的两次等价声明（[temp.over.link]：同一 token 序列）应算同一实体；ftlc 把 alias 展开写法与 typename 写法当两个重载。
+- 变体实测：e14（typename 先、alias 后）同样 rc=1；e10/e11（两次都用同名写法）rc=0；e12（只声明不调用）rc=0。
+- 真实命中：Boost.Math `boost/math/special_functions/expint.hpp` 与 `math_fwd.hpp:996` 对 `expint(unsigned, T, const Policy&)` 的双声明（alias `promote_args_t` vs `typename promote_args<T>::type`）→ `expint(2u, 1.0)` 报 ambiguous（exmin.cpp）。
+- godbolt 短链 https://godbolt.org/z/8eochf8fv （g162 + clang2318 均 rc=0）。
+- 查重：repo 内 “alias template”/“call to 'f' is ambiguous”/“typename alias” 均无同根；**可发：Q4**。
