@@ -140,3 +140,7 @@ void g(){ using x3::f; f("hi"); }
 - 真实命中：Boost.Spirit.X3 `boost::spirit::x3::lit` 是 `using standard::lit; using standard_wide::lit;` 的再导出（literal_string.hpp:192-197），`using boost::spirit::x3::lit; lit("kimpo")` 报 `no matching function for call to 'boost::spirit::x3::standard_wide::lit(const char[6])'` → libs/spirit/test/x3/lit2.cpp:22 与 difference.cpp:29。
 - godbolt 短链 https://godbolt.org/z/cfbvz4KcK ；查重：repo 内 using-declaration 相关 open 13+ 条中 #2222（using-directive 多份）、#1668（unnamed namespace / using std::max）均不同根，#2222 的 p129 复现（`using C::f; f(1,2)` 丢了 using-directive 的重载）与我们同族但不同写法；需在正文交叉引用 #2222。
 - **Q7 候选已可发（待 godbolt 链接补入）**。
+
+## 备注：point_without_dimension.cpp（ftlc rc=0 / gcc rc=1）不提
+- Boost.Geometry `libs/geometry/test/concepts/point_without_dimension.cpp` 是 compile-fail 测试（缺 dimension trait 应触发 static_assert）；ftlc 0.5.10 rc=0 接受、gcc 16.2.0 rc=1。
+- 最小化：static_assert(check<false,P>::value) 在类模板 dimension<P> 体内，pointer 声明 `dimension<point>*` 三家均 rc=0；与 Boost 测试用函数体实例化不同，未能在无 Boost 环境稳定缩出干净最小复现 → 暂按 #421（惰性模板体）家族处理，不提 issue，只记录。
