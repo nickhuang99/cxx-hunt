@@ -54,3 +54,11 @@ int main(void) {
 ## 6. 进度与下一步
 - 本轮：取料 + 命令打通 + 第一失败点定案 + 1 条 issue（#1890）。
 - 下一轮：为 20–50 个自包含 C 文件（lib/、kernel/、mm/）批量扫描，用 `-include` 一个 shim 把 `asm/ibt.h` 的 `gen_endbr` 绕开（只改 shim 文件、不改 gcc 对照侧；两侧都加 shim），收集通过/失败与第二失败点分类。
+
+## 7. 第二轮（08:5x）：绕开 ibt 后找到第二/第三失败点
+- 用 `-I/tmp/t1204/kgen/include`（只放一份删掉 `CONFIG_X86_KERNEL_IBT` 的 autoconf.h）让 `HAS_KERNEL_IBT` 不生效、绕开 #1890；8 个抽样文件（gcc 6/8 rc=0）：
+  - `lib/ctype.c`、`lib/sort.c` → `file-scope asm: '"\0"' after a string`（**#1894**，内核 `EXPORT_SYMBOL()` → `include/linux/export.h:33-39` `.ascii ns "\0"` 的字符串拼接）
+  - `lib/math/gcd.c`、`lib/math/int_sqrt.c`、`lib/list_sort.c`、`lib/rbtree.c` → `cannot assemble this inline assembly: the directive '.pushsection' is not supported`（**#1895**，`LOCK_PREFIX` in `arch/x86/include/asm/alternative.h:44-51`，经 `bitops.h:55`/`cmpxchg_64.h:52`）
+  - `lib/string.c`、`lib/radix-tree.c` → gcc 也失败（不是 ftlc 差异）
+- 三条 kernel issue：#1890（ibt immediate）、#1894（`"" "\0"` 拼接，https://godbolt.org/z/PP6s415Eb，comment 8238915125）、#1895（`.pushsection`，https://godbolt.org/z/vf5ssxdnW，comment 8238927429）。
+- 归类仍属 GCC 扩展/内联汇编层；下一步要绕过这三个点才能到真正的语义层（第三轮用 shim 替换 LOCK_PREFIX/EXPORT_SYMBOL）。
