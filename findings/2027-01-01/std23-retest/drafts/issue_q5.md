@@ -27,5 +27,8 @@ int main(){ v<int> x; return x.g(c()); }
   `template <typename J> typename store_at<J::value>::elem_type& at_impl(J) { return store_at<J::value>::elem; }`
 - With Boost 1.88, `boost::fusion::vector<int,char> v(1,'a'); boost::fusion::deref(boost::fusion::begin(v));` fails with `no member function named 'at_impl' in 'boost::fusion::vector<int, char>'` (deref_impl.hpp:47).
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"store_at"` → 0; `"at_impl"` → 0; `"alias template" "decltype" "return type"` → #862 (closed, local member fn ptr) #701 (FTM); `"no matching member function" alias template` → #1829 (two member templates mixed up when defined in another order), #997 (closed, valarray/duration/ratio) — different trigger.
+
 ### Compiler Explorer
 https://godbolt.org/z/hasc9rso5

@@ -28,5 +28,8 @@ int main(){ return (int)f(1.0); }
 ### Real-world hit
 Boost.Math 1.88 declares `expint(unsigned n, T z, const Policy&)` twice (`boost/math/special_functions/math_fwd.hpp:996` with `tools::promote_args_t<T>` and `boost/math/special_functions/expint.hpp:41` with `typename tools::promote_args<T>::type`); with ftlc `boost::math::expint(2u, 1.0)` fails with `call to 'expint' is ambiguous`. It breaks `libs/math/test/test_instances/{float,double,ldouble}_test_instances_9.cpp`.
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"promote" ambiguous` → 0; `"alias template" "return type" ambiguous` → 0; `"expint" ambiguous` → 0; `"same function template"` → #2044/#636/#1869/#1736/#1184/#1783 — none about alias-template vs `typename promote<T>::type` equivalence of two declarations.
+
 ### Compiler Explorer
 https://godbolt.org/z/8eochf8fv

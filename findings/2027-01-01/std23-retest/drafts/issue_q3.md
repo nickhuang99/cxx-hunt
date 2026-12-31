@@ -22,5 +22,8 @@ int main(){ return impl<std::string>(); }
 ### Real-world hit
 Boost.Regex `boost/regex/v5/regex_format.hpp:917-930` builds `formatter_wrapper<Formatter>` (derives from `Formatter` and `unary_binary_ternary`, which has `operator unary_fun()` / `binary_fun` / `ternary_fun`) and evaluates `sizeof(check_is_formatter(f(m), f(m, out), f(m, out, flags)))`. With `Formatter = std::string` in `regex_replace(const basic_string&, const basic_regex&, const std::string&, match_flag_type)` the substitution should convert `f` to a function pointer; ftlc instead looks for `std::string::operator()` and fails with a `static_assert` location at regex_format.hpp:924/930.
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"formatter_wrapper"` → 0; `"unary_fun"` → 0; `"regex_format"` → 0; `"no member named" "operator()" string` → #1372/#2006/#241/#92 — none about a derived wrapper choosing `F::operator()` over the converted function pointer.
+
 ### Compiler Explorer
 https://godbolt.org/z/rfs7Yqbj5

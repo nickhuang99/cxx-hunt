@@ -39,5 +39,8 @@ int main(){ return b(1); }
 - ftlc 0.5.10: rc=1 `no matching member function for call to 'operator()(int)'`
 - gcc 16.2.0: rc=0 · clang 22.1.8: rc=0
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"result_type" bind` → 0; `"decltype(b)::result_type"` → 0; `"std::bind"` → #1265/#1253/#1252/#1104/#91/#179 — none about `decltype(b)::result_type` or the missing member on the bind return type.
+
 ### Compiler Explorer
 https://godbolt.org/z/d3cdxoxT1

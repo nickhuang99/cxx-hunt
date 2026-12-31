@@ -28,5 +28,8 @@ int main(){ (S<4>::f)(1, 2); return 0; }
 ### Real-world hit
 Boost.Pool 1.88 `boost/pool/pool_alloc.hpp:473` calls `(singleton_pool<fast_pool_allocator_tag, sizeof(T), UserAllocator, Mutex, NextSize, MaxSize>::free)(ptr, n)` — 6 template arguments, parenthesized to force the function-pointer interpretation. 5 Boost.Wave test files fail with `wrong number of arguments to 'boost::singleton_pool<...>::free'`.
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"parenthesized" static member overload` → #1175 (s.*p in SFINAE), #2412 (constructor-inheriting using-declaration); `"wrong number of arguments" to` → #1976/#1311/#2210/#72 — none about a parenthesized qualified-id call of an overloaded static member function of a class template; `"singleton_pool"` → 0.
+
 ### Compiler Explorer
 https://godbolt.org/z/o7PE8xcjW

@@ -32,5 +32,8 @@ so `using boost::spirit::x3::lit; lit("kimpo")` fails with `no matching function
 ### Related
 #2222 is the using-directive form of a using-declaration losing overloads (`using C::f; f(1,2)`), a different spelling of the same family; this report is the two-using-declaration re-export case.
 
+### Dedup (GitHub search, repo:rysana-os/ftlc is:issue, 2027-01-01)
+- `"using a::f; using b::f;"` → #2222 (using-declaration finds overloads through multiple using-directives, p129), others #2362–#2376 (0.5.9 C++23 audits); `"using declaration" overload lost` → #1090 (closed, local operator template); `"re-export" using` → 0. #2222 is a different spelling: here a namespace re-exports `using a::f; using b::f;` and a later `using x3::f;` brings only the second.
+
 ### Compiler Explorer
 https://godbolt.org/z/cfbvz4KcK
