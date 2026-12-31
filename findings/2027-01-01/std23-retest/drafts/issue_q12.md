@@ -24,8 +24,8 @@ using R = decltype(b)::result_type;
 
 Note: `decltype(expr)::name` in general works in ftlc (`struct A{using T=int;}; A a; using R = decltype(a)::T;` compiles) — the failure is specific to `std::bind`'s return type (`__ftl_bind_t`), which (a) rejects the `decltype(b)::` parse and (b) has no `result_type` member at all.
 
-### Real-world hit
-libstdc++ test suite `20_util/bind/83427.cc` (PR 83427) `static_assert(std::is_same_v<decltype(b)::result_type, int>);` fails on this; also `20_util/bind/79798.cc` (a bound object's deleted const-rvalue overload selected wrongly → `no matching member function for call to 'operator()(int)'` — 另见下).
+### Background
+Also observed with libstdc++'s own bind tests (`20_util/bind/83427.cc`, `79798.cc`) — the second symptom below is from `79798.cc`.
 
 ### Second symptom (same TU family, likely same __ftl_bind_t)
 ```cpp

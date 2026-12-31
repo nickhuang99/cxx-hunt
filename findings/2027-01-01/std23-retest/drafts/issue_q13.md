@@ -25,8 +25,8 @@ static_assert(A<void(foo::*)()>::value);
 | same but `using q = void(const T&);` | 0 | 0 | 0 |
 | same but `A<int>` (primary `value=false`, specialization never instantiated) | 0 | 0 | 0 |
 
-### Real-world hit
-Boost.CallableTraits 1.88: `libs/callable_traits/test/class_of.cpp`, `qualified_class_of.cpp`, `apply_member_pointer_pmd.cpp` fail on this (3 tests, `__ftl` message at `pmd.hpp:33`).
+### Background
+This pattern is used by Boost.CallableTraits (`boost/callable_traits/detail/pmd.hpp:33`).
 
 ### Compiler Explorer
 https://godbolt.org/z/x5W7c48c6
