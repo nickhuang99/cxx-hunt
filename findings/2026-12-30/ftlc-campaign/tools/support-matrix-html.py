@@ -364,6 +364,22 @@ a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
 .stats div{background:#f6f8fa;border:1px solid var(--bd);border-radius:6px;padding:6px 12px}
 .wrap{overflow-x:auto}
 footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);font-size:12px}
+@media (max-width: 700px){
+  body{font-size:16px}
+  header{padding:16px 12px 6px}
+  h1{font-size:20px}
+  h2{font-size:18px}
+  h3{font-size:16px}
+  .wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px;width:100%}
+  th,td{padding:6px 8px}
+  th{position:static}
+  td.feature{min-width:160px}
+  td.note{max-width:260px}
+  code{font-size:12px;word-break:break-all}
+  .stats div{width:100%}
+  .legend{gap:12px}
+}
 </style></head><body>''')
     a('<header>')
     a('<h1>FTLC C++ support matrix</h1>')

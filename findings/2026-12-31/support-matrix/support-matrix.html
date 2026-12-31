@@ -27,10 +27,26 @@ a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
 .stats div{background:#f6f8fa;border:1px solid var(--bd);border-radius:6px;padding:6px 12px}
 .wrap{overflow-x:auto}
 footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);font-size:12px}
+@media (max-width: 700px){
+  body{font-size:16px}
+  header{padding:16px 12px 6px}
+  h1{font-size:20px}
+  h2{font-size:18px}
+  h3{font-size:16px}
+  .wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px;width:100%}
+  th,td{padding:6px 8px}
+  th{position:static}
+  td.feature{min-width:160px}
+  td.note{max-width:260px}
+  code{font-size:12px;word-break:break-all}
+  .stats div{width:100%}
+  .legend{gap:12px}
+}
 </style></head><body>
 <header>
 <h1>FTLC C++ support matrix</h1>
-<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 17:57 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
+<p class="sub">ftlc 0.5.9 (official x64-linux build) · generated 2026-12-31 18:07 · test-based verdict: <b>✔</b> test passed · <b>✘</b> test did not pass · <b>—</b> not tested</p>
 <div class="legend"><span class="ok">✔ Supported</span><span class="no">✘ Not supported</span><span class="un">— Not tested</span></div>
 <p class="sub">判定口径：只以实测行为为准 —— 测试通过=支持；测试没通过（未实现或有 bug 均算）=不支持；未测留白。语言特性与库成员页两层，来源 cppreference 特性/成员表（本地镜像 2025-02-09）与三方实测（ftlc / gcc 16.2.0 / clang 23.1.8）。</p>
 <p class="sub" id="howto-recompute"><b>How to reproduce / 如何复算</b>：<code>python3 findings/2026-12-30/ftlc-campaign/tools/lang-coverage.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/lib-untested.py</code> · <code>python3 findings/2026-12-30/ftlc-campaign/tools/support-matrix-html.py</code>（run from the cxx-hunt repo root）</p>
