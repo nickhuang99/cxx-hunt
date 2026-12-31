@@ -121,3 +121,15 @@
 - **at_impl/fusion 62**：boost fusion vector 的 `v.at_impl(N())`（vector.hpp:238 私有/公有两模板 `typename store_at<J::value>::elem_type& at_impl(J)`）+ vector_data 继承，ftlc 报 `no member function named 'at_impl' in 'boost::fusion::vector<int,int>'`；自写 10 行近似结构（fu4–fu12）均 0/0 不复现 → 需在 boost 上下文进一步剥离，暂未找到独立最小例。
 - **prepare_impl 22**：hana string.hpp:97 `prepare_impl(s, std::make_index_sequence<sizeof(S::get())-1>{})`，自写等价 s1/u1–u3/v1–v4 均 0/0 → 未最小化。
 - 结论：4 类中只有 tuple 注入类名一类最小化到 18 行可独立复现；其余三类暂时只能挂 hana/fusion 上下文，按 PM 令「若成立开 issue」—— 暂未开（等 tuple 类先开 1 条）。kind: 说明 pending。
+
+
+## 14. 第七轮：hana tuple 注入类名最小化成功 → 新 issue #1915
+- 7 行最小复现 e1min.cpp：
+  `template<class X> struct tuple { tuple() {} template<class Y> tuple(tuple<Y> const&) {} }; struct set { tuple<int> t; set() = default; }; int main() { set s; return 0; }`
+  ftlc 0.5.8/0.5.9 rc=1 `use of undeclared identifier 'tuple'`（did you mean 'std::tuple'?）；g++16.2/clang22 rc=0；godbolt https://godbolt.org/z/rK88hM1Eo（API 复核 0/0，链接 200）。
+- 触发三条件（缺一不触发，已逐条对照 E1/E2/E3/E4/E5/E6/D3）：
+  1. 类模板的模板构造函数形参写成自身模板实参 `tuple<Y>`（注入类名）；
+  2. 外层 struct `set` 有 `set() = default;` 并含 `tuple<int>` 成员（with `set(set&&)=default` 或普通成员不触发）；
+  3. 真的定义 `set s;`（实例化 defaulted ctor 才触发成员模板）。
+- 已提 **issue #1915**，godbolt 在正文 + comment 8240275015。影响面：Boost.Hana tuple.hpp:134/143/156，接住 8/144 个 hana rejects-valid（cnstr.move/cnstr.default 等）。
+- 未完成（诚实记录）：at_impl/fusion 62、prepare_impl 22、cannot convert 45 三类仍未最小化到独立 ≤10 行（自写近似复现 ftlc 与 gcc 同结果），故暂未开 issue。PM 令 2「at_impl+prepare_impl 合并 1 条」暂不能成立（根因未锁定，不臆测）。
