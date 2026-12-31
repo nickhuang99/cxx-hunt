@@ -56,3 +56,10 @@ using T = decltype(boost::parser::string("str"));
 - 查重：repo 内 "boost/regex" 2 条（#2108 不同、#25 closed）、regex_replace 2 条（已 closed）→ 无重复。
 - 待办：解禁后（或进一步最小化到 10 行内）作为 Q3 提交；标题「C++: Boost.Regex regex_replace with std::string formatter is rejected」。
 - 另记：cobalt 26 例 `any_io_executor(io_context)` 无匹配构造（/tmp/d19/co.cpp 最小复现，gcc 同样失败）→ 非 ftlc 差异，排除。
+
+## 2027-01-01 02:2x CST 补扫状态（spirit/thread/geometry/math）
+- 上一轮 4 库扫描进程在 00:03 后消失（被 job 生命周期回收），本轮重起为**小文件优先、6 并发、逐条落盘**的 `scan4.py`（jsonl 断点续跑），已跑 172/2162 文件。
+- 已见候选分类：`threading support is not turned on` 25 例（已知 #2184，非新）、gcc 超时 21 例（噪声）、**math `expint(n, z)` 在 `expint_forwarder` 内 ambiguous 3 例**（`boost/math/special_functions/expint.hpp:1624`，最小复现 exmin.cpp：`boost::math::expint(2u,1.0)` ftlc rc=1，gcc/clang rc=0；尚未压缩到 10 行内，暂记 **Q4 候选**）、multiprecision 4096 嵌套深度 1 例（ftlc 限制，非 bug）。
+- 新发现候选 **Q5**：`boost::fusion::vector<int,char>::base::{at_impl}` 调用被 ftlc 拒（`no matching member function for call to at_impl(mpl_::int_<0>)` / `no member function named 'at_impl'`），gcc/clang rc=0，命中 spirit 测试大量案例（at_impl 错误家族）；尚未最小化（尝试 8 个变体均 rc=0）。查重 repo 0 命中。
+- spirit 早期 2 个切片（0-60 / 60-120）已见 70 候选，多为同一 at_impl 根因和 gcc 超时。
+- bible-notes 2027-01-01 未交（按 WORKPLAN 次日 20:15 前交）。
