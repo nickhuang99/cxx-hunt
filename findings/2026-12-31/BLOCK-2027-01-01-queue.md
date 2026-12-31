@@ -178,3 +178,8 @@ int main(){ return pmr::x; }
 - 54 例归类：**pointer_rebind ambiguous partial specializations 20 → 已知 #1905**（open，"variadic vs 1-arg template-template partial specializations are both matched"，Boost.Intrusive pointer_rebind.hpp:179）；**pmr(#91) 12**（已备评论草稿 comment_91.md）；at_impl 2（Q5）；bind1st 2（C++98 std::bind1st 已移除，非 bug）；其余 18 逐条看过（is_incrementable/operator++ 最小化后 gcc 也 rc=1 非 DIFF；__declspec 1；json 5；container set/map CTAD 2；multi_index 1；mp11 1；operator, ambiguous 1；iterator_traits 2 等）无第七个干净新根因。
 - **BLOCK 队列仍 6 条（Q1/Q3/Q4/Q5/Q6/Q7），另 #91 评论草稿 1 条 + #1905 归并**。
 - Boost 0.5.10 累计已扫 18 库 + 6 库 = 24 库（第一轮 2162 + 第二轮 313 = 2475 .cpp）。
+
+## #91 第二 witness（2027-01-01 04:07 CST）
+- 4 行：`#include <vector>` + `namespace std { int g(){ return (int)sizeof(vector<int>); } }` + `int main(){ return std::g(); }` → ftlc 0.5.8/9/10 rc=1 `use of undeclared identifier 'vector'`；gcc 16.2.0 / clang 22.1.8 rc=0；`std::vector<int>` 限定写法 rc=0；空的 `namespace std { }` 就够破坏；`string` 同。
+- godbolt https://godbolt.org/z/oT4vnzKoY （200）；命中 Boost.Histogram `libs/histogram/test/std_ostream.hpp:18`（18+ 测试）。
+- 已合并进 /tmp/d19/comment_91.md（第二条 witness），与 pmr 那条一起作为 #91 评论发出。**不占 BLOCK 队列**。
