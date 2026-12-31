@@ -85,3 +85,9 @@
 - `-ferror-limit=5` 截断并印 "5 errors (error limit reached)"。
 - `-Wperf` 真触发：`parameter 's' is passed by value … [-Wperf]` + `'a = a + ...' … [-Wstring-concat-loop] help: append in place: 'a += a;' (ftlc --fix)`；`--fix` 真改（1 fix applied，diff 只改那一行）→ 性能 fixit 可 applies:true。
 - `json2hdr`（data 插件 JSON→头文件）：构建 0.02s，生成 `kService/kPort/kTimeoutMs/kMaxBody/kBurst/kTags[]`，用户程序 ftlc/g++ 均输出 `metrics-gw:9100 body=65536 tags=2`；坑：`__load` 必须写在 `constexpr T x = __load(...)` 里，独立语句报 "'__load' does not name a type"。
+
+## L4 追加 3（06:00 CST，脚本瓶颈固化）
+- Python 300k 行/24.8MB 日志分析 0.78 s → ftlc C++ `-O3` 0.057 s（**13.7×**），输出完全一致（fnv=ff20e84bc325deda）；ftlc 编译 0.08 s，产物 56320B 静态 ELF；写 C++ ~4 min + 对齐输出 ~2 min。
+- 边界开销：静态空 binary subprocess 0.330 ms/次 vs gcc 动态 0.863 ms vs /bin/true 1.45 ms；small.log(2000 行) 经 subprocess 3.14 ms。
+- 输出对齐坑：Python dict/Counter 按插入序、C++ unordered_map 无序 → 校验和与 top-N tie 必须两边都排序后再算，否则「看起来不一致」。
+- 结论：热循环 ≥50ms 才划算；<30ms 的脚本 python 启动就占 22ms，别固化成 subprocess。
