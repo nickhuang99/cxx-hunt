@@ -1,0 +1,12 @@
+lines=300000
+level DEBUG 75000
+level ERROR 75000
+level INFO 75000
+level WARN 75000
+distinct_paths=997
+path 301 /api/v2/items/0
+path 301 /api/v2/items/1
+path 301 /api/v2/items/10
+path 301 /api/v2/items/100
+path 301 /api/v2/items/101
+fnv=ff20e84bc325deda
