@@ -331,3 +331,7 @@
 - hof 其余 4 条（apply / placeholders 属 `BOOST_HOF_STATIC_TEST_CHECK` ftlc 报 warning 不检查，非错误；另 2 条）待查。
 - interprocess 2 例 `pointer_rebind.hpp:39 expected ')'`、date_time 4 例 special_value、log 2、iostreams 4：待下一轮二分。
 - 今日我方 issue 30 条（+ #2143）；全仓 API 待 20:00 统一复核。
+
+## 27. 第三轮二分（16:1x–16:3x CST）
+- **interprocess 4 例 `#error This platform does not support memory mapped files!` 根因已定并提 issue #2144**（godbolt https://godbolt.org/z/5s1W7WG3n、https://godbolt.org/z/c94ez5zaP，comment 8246778182）：ftlc 0.5.9 内置 glibc 头未定义 `_POSIX_MAPPED_FILES` / `_POSIX_SHARED_MEMORY_OBJECTS` / `_POSIX_SEMAPHORES`（gcc 16.2 / clang 23.1.8 均为 200809），`_POSIX_THREADS`、`_POSIX_VERSION` 有定义。触发链 `boost/interprocess/detail/workaround.hpp:107` → `file_mapping.hpp:26`。最小复现 `#ifdef _POSIX_SHARED_MEMORY_OBJECTS` 程序 ftlc 退出码 1、gcc/clang 0。
+- interprocess 另 2 例 `boost/intrusive/pointer_rebind.hpp:39 expected ')' but found '<'`（shared_ptr_test.cpp / stable_vector_test.cpp）：仍在二分。
