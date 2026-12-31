@@ -88,3 +88,19 @@
 - 今日 boost 线新 issue 7 条（#1891 #1892 #1897 #1898 #1899 #1904 #1905）+ #410/#1408 评论；kernel 线 3 条（#1890 #1894 #1895）。
 - PM 转的 4 条 bedair81 通知（#28530297497/2445/4914/3656）仅知悉，落 VERIFY-2026-12-31.md（commit 1e40c5ae）。
 - hana 重跑（job-7，含 -I test/_include）与 beast（4 个）仍在跑；出数后再报。
+
+
+## 11. 第五轮（11:0x）：hana 747（含 -I libs/hana/test/_include）
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| hana | 747 | 574 | **144** | 9（全 TIMEOUT） | 20 |
+
+- ftlc 拒 gcc 过 144 的归因（按首错）：
+  - 62 `no member function named 'at_impl' in 'boost::fusion::tuple<...>'`（`boost/fusion/container/vector/detail/at_impl.hpp:38`, `v.at_impl(N())`）—— fusion 容器成员查找，待复核（可能 gcc 扩展或 ftlc 查找缺陷）
+  - 45 `cannot convert 'const <template parameter>' to '<dependent template>'`（`boost/hana/length.hpp:36` `Length::apply(xs)`，经 BOOST_HANA_DISPATCH_IF = std::conditional_t）—— ftlc 对 dependent template-id 的错误诊断（消息文本本身也不像 C++ 诊断），待最小化
+  - 22 `no matching function for call to 'prepare_impl(tmp, std::integer_sequence<...>)'`（`boost/hana/string.hpp:97`，`std::index_sequence` 与 `std::integer_sequence` 形参不匹配）
+  - 8 `use of undeclared identifier 'tuple'`（`boost/hana/tuple.hpp:134`，未用 `this->` 的注入类名查找）
+  - 4 `no type named 'type' in 'boost::hana::common<...>'`、3 `static assertion failed: this must never be instantiated`
+- ftlc 过 gcc 拒 9：全是 **TIMEOUT**（ftlc 45s 超时被记 rc=-98→看似 0；gcc 也有 29 个 45s 超时）→ 实为超时噪声，不计 accepts-invalid。
+- hana 的 144 失败未提新 issue（多数是同一批模板查找/诊断形态；其中 length::apply 与 tuple 注入类名两类最像 ftlc 真缺陷，需再最小化；已记录）。
+- 小结论：hana 是最重的一个 header-only 库（747 个 test .cpp），也是失败率最高（144/747=19% rejects-valid）的库，主因集中在 ftlc 的 dependent-template / 成员查找 / index_sequence 匹配三处。
