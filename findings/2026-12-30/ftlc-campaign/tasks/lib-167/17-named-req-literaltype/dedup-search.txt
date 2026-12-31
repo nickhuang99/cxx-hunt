@@ -1,0 +1,20 @@
+dedup search for lib-167/17-named-req-literaltype
+feature: LiteralType
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=2)
+   #20 [closed] toml++ parser cannot resolve node::ref_cast<table> (score=2)
+   #22 [closed] Boost.Beast buffers_cat_view constructor loses its parameter pack (score=2)
+   #23 [closed] Boost.Multiprecision cpp_int cannot be initialized from an int (score=2)
+   #24 [closed] Boost.Hana fails to resolve ext::std::integer_sequence_tag (score=2)
+   #25 [closed] Boost.Xpressive fails to find umaskex_t during cpp_regex_traits instantiation (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue LiteralType
+   status: ok(-4) total=0
+3) GitHub API follow-up (targeted, 2026-12-31): repo:rysana-os/ftlc is:issue is_literal_type
+   status: ok(-4) total=2
+   #1235 [open] C++11: std::is_literal_type missing from <type_traits> in ftlc   ← exact match, known issue
+   #2143 [open] C++: `std::enable_if<__is_same(T, T)>` in a partial specialization is evaluated to false

@@ -1,20 +1,20 @@
-01-named-req	Named requirements (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-named-req	Named requirements (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-named-req-allocatorawarecontainer	AllocatorAwareContainer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-named-req-associativecontainer	AssociativeContainer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-named-req-basiclockable	BasicLockable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-named-req-binarytypetrait	BinaryTypeTrait	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-named-req-bitmasktype	BitmaskType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-named-req-chartraits	CharTraits	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-named-req-clock	Clock	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-named-req-copyassignable	CopyAssignable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-named-req-copyinsertable	CopyInsertable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-named-req-defaultconstructible	DefaultConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-named-req-defaultinsertable	DefaultInsertable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-named-req-emplaceconstructible	EmplaceConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-named-req-erasable	Erasable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-named-req-hash	Hash	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-named-req-literaltype	LiteralType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-named-req-lockable	Lockable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-named-req-moveassignable	MoveAssignable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-named-req-moveconstructible	MoveConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-named-req	Named requirements (index)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=fc7f6ff98a90
+02-named-req	Named requirements (index)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=fc7f6ff98a90
+03-named-req-allocatorawarecontainer	AllocatorAwareContainer	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=fb356f9fe060
+04-named-req-associativecontainer	AssociativeContainer	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=821617b9aecb
+05-named-req-basiclockable	BasicLockable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=87048a5e6ca8
+06-named-req-binarytypetrait	BinaryTypeTrait	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=35336440463f
+07-named-req-bitmasktype	BitmaskType	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=364d1aa73063
+08-named-req-chartraits	CharTraits	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a14968ae9730
+09-named-req-clock	Clock	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=dce9a8561d50
+10-named-req-copyassignable	CopyAssignable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=23d7152e4137
+11-named-req-copyinsertable	CopyInsertable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5ea176d8dac2
+12-named-req-defaultconstructible	DefaultConstructible	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6fe54a70bf7
+13-named-req-defaultinsertable	DefaultInsertable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a4200afe044a
+14-named-req-emplaceconstructible	EmplaceConstructible	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=c06338dd4265
+15-named-req-erasable	Erasable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=354e449e0751
+16-named-req-hash	Hash	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=0a931e1457e0
+17-named-req-literaltype	LiteralType	C++11 (N3337)	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-167/17-named-req-literaltype/case.cpp:7:48: error: use of undeclared identifier 'is_literal_type'
+18-named-req-lockable	Lockable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=1cec8ee1a874
+19-named-req-moveassignable	MoveAssignable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a6cb59d3fc3e
+20-named-req-moveconstructible	MoveConstructible	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=79de624db943
