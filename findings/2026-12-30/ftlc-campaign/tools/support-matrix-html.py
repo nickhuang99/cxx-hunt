@@ -431,7 +431,18 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
   .stats div{width:100%}
   .legend{gap:12px}
 }
-</style></head><body>''')
+</style>
+<style>
+/* 2026-12-31 PM: 手机端可读性 */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  table { font-size: 13px; }
+  th, td { padding: 6px 8px; }
+  th { position: static; }
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+</style>
+</head><body>''')
     a('<header>')
     a('<h1>FTLC C++ support matrix</h1>')
     a(f'<p class="sub">ftlc {VERSION} (official x64-linux build) · generated {esc(now)} · test-based verdict: '
