@@ -31,3 +31,19 @@
 - 已跑：type_traits（215/215）。
 - 进行中（后台 job-4）：mp11（234）、mpl（94）、variant2（65）、optional（73）→ 合计 466 个 test .cpp。
 - 之后：outcome、hana、fusion 等；每 2 小时回执数字。
+
+
+## 6. 第二轮（09:0x）：mp11 / mpl / variant2 / optional（共 478 个 test .cpp）
+| 库 | 测试数 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| mp11 | 236 | 233 | 3 | 0 | 0 |
+| mpl | 102 | 99 | 3 | 0 | 0 |
+| variant2 | 65 | 63 | 1 | 0 | 1 |
+| optional | 75 | 42 | 8 | 4 | 21 |
+
+- **mp11 3 个失败同根 → 新 issue #1897**：把 `Q::template fn`（类的成员别名模板）经别名模板传作 template-template 实参时，ftlc 报 `'P' does not name a type` 并注 `in instantiation of 'S<0>'`（Boost `boost/mp11/utility.hpp:142` `mp_not_fn_q`）。最小复现 t8.cpp（`Alias<Q>` 经 `S<Q0::template fn>`）；direct 写法 `S<Q::template fn>` ftlc 接受，需别名模板中介。godbolt https://godbolt.org/z/h79qeE6KK，comment 8239051367。g++16.2/clang22 rc=0。
+- **optional 8 个 rejects-valid 里 4 个同根**：`using boost::addressof;` 后被 `std::addressof` 候选污染成 `call to 'addressof' is ambiguous`（`optional_ref_assign_test_defs.hpp:118/142/174` 共 7 文件用到）→ 归到已有 **#1408**（同一 using-declaration 污染族），已贴评论 8239094361 + godbolt https://godbolt.org/z/orKre5Tqv（ua1.cpp 5 行）。g++/clang rc=0。
+- optional 其余 4 个 rejects-valid：`make_optional` 在 `using boost::make_optional;` 下与 `std::make_optional` 歧义（optional_test_make_optional.cpp:54）、`optional_test_noexcept_move.cpp:96/100` 的 `static_assert(!noexcept(onxC = ONxC()))` 失败（ftlc 认为 optional 的移动赋值是 noexcept=true，`noexcept(a = std::move(b))` 实测 ftlc=1 / gcc=0）；已写最小复现草案 oxc3.cpp（尚未提 issue，下一轮最小化后提）。同族 #1408。
+- optional 4 个 ftlc 过 gcc 拒：全是 `optional_test_fail_*.cpp` 负例（Boost 设计为编译失败）；21 个两边都拒。
+- mpl 3 个失败同一形态：`BOOST_MPL_ASSERT_RELATION(1, <, 5)` 宏展开里 `boost::mpl::assertion_failed<...>` 的 `expected ')' but found '::'`（mpl/assert.hpp:339）—— 与 #1897 同为「复杂 template-id/qualified-id 解析」区，下一轮最小化。
+- variant2 1 个：`variant_alternative<0, void>` 实例化时机（variant.hpp:151，`no type named 'type'`），下一轮复核。
