@@ -1,0 +1,56 @@
+# FTLC 0.5.9 × Linux kernel 6.12.124 战线（HP，2026-12-31 08:xx CST）— 首批数字与第一失败点
+
+## 1. 取料（实测）
+- 按 Search Bot 建议用 LTS：`https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.124.tar.xz` HTTP 200，**149,258,712 B**，sha256 `9340ed5ac6412fe91d735c62b09b202cd74bc6e430b5eabbfd3fd931fc707174`（与 Search Bot 报的一致）。
+- 另下过 `linux-6.12.13.tar.xz`（147,993,220 B，sha256 `f3ebdeea…fbba`）作备份，未用。
+- 解开 `/tmp/t1204/kernel/linux-6.12.124`；`make defconfig` 成功（x86_64_defconfig），`include/generated/autoconf.h`、`include/generated/utsrelease.h` 都已生成。
+- `make prepare` 失败在 host 侧 `tools/objtool`（本机 gcc 16.2 编 objtool 报错），与 kernel 本身和 ftlc 无关 → 不需要 objtool，跳过。
+
+## 2. 最小切片命令（gcc/ftlc 同 flags，已试通到 gcc rc=0）
+```
+I="-nostdinc -isystem /mnt/sda1/gccdev/install/lib/gcc/x86_64-pc-linux-gnu/16.2.0/include \
+   -Iinclude -Iinclude/uapi -Iarch/x86/include -Iarch/x86/include/uapi \
+   -Iinclude/generated -Iarch/x86/include/generated -I/usr/include/x86_64-linux-gnu \
+   -include include/linux/kconfig.h -include include/generated/autoconf.h"
+gcc  -std=gnu11 -O0 -D__KERNEL__ $I -c lib/ctype.c -o /tmp/kg.o     # rc=0
+ftlc -std=gnu11 -O0 -D__KERNEL__ $I -c lib/ctype.c -o /tmp/k.o      # rc=1（ibt.h:52）
+```
+- 关键坑（已解决）：必须 `-I/usr/include/x86_64-linux-gnu`，否则 `<asm/types.h>` 找不到（ftlc -E 里残留 `#include <asm/types.h>` 未展开，于是 `u32` 未声明）；需带 `-include include/linux/kconfig.h -include include/generated/autoconf.h` 否则 `IS_ENABLED`/`CONFIG_PAGE_SHIFT` 未定义（gcc 也一样，非 ftlc 问题）。
+
+## 3. 第一失败点（全部 5 个抽样文件一致）
+`lib/math/gcd.c`、`lib/ctype.c`、`lib/sort.c`、`lib/string.c`、`lib/math/int_sqrt.c`（gcc 4/5 rc=0，lib/string.c 连 gcc 也 rc=1 impossible constraint) —— **ftlc 全部停在同一处**：
+```
+arch/x86/include/asm/ibt.h:52:2: error: cannot assemble this inline assembly: immediate out of range in "mov $~0xfa1e0ff3, %[endbr]"
+```
+`gen_endbr()`（ibt.h:49-56）是 `#include <asm/ibt.h>` 经 `linux/compiler_types.h` 的必经头，所以**这是整条内核线的第一失败点**，不是个别文件问题。
+
+## 4. 最小复现 + issue
+- `ibtmin.c`（7 行，无 kernel 头）：
+```c
+#include <stdio.h>
+int main(void) {
+    unsigned e;
+    __asm__("mov $~0xfa1e0ff3, %[e]\n\t" "not %[e]\n\t" : [e] "=&r" (e));
+    printf("%x\n", e);
+    return 0;
+}
+```
+| 编译器 | rc | 结果 |
+|---|---|---|
+| ftlc 0.5.9 x64-linux | 1 | `cannot assemble this inline assembly: immediate out of range` |
+| gcc 16.2.0 | 0 | 打印 `fa1e0ff3` |
+| clang 22.1.8 | 0 | — |
+- **已提 issue #1890** https://godbolt.org/z/79ha3fhGM（正文含版本锚定 + 复现 + kernel 上下文 + Dedup；comment 8238836312）。
+- 归类：**GCC 扩展 / 内联汇编立即数表达式（GNU asm 的 `$~…` 常量折叠）**，不是 Kconfig/build-system 层。
+
+## 5. 分类口径（供后续扩片）
+| 类别 | 现状 |
+|---|---|
+| build-system（Kconfig/Makefile/objtool） | `make defconfig` 通；`make prepare` 卡 host objtool（gcc 侧），非 ftlc；上游 #1208/#1814 已记 |
+| GCC 扩展（inline asm / 属性） | **第一失败点 #1890（ibt.h:52）**，5/5 文件都在这 |
+| 缺 <linux/*> 头 / include 解析 | `-I/usr/include/x86_64-linux-gnu` 补上后消失（ftlc 对多架构路径不自动进，属命令行配置） |
+| 真 bug | 暂未过第一失败点，下一轮用 `-D` 屏蔽 ibt 或用 gcc `__extension__` 绕开后再测 |
+
+## 6. 进度与下一步
+- 本轮：取料 + 命令打通 + 第一失败点定案 + 1 条 issue（#1890）。
+- 下一轮：为 20–50 个自包含 C 文件（lib/、kernel/、mm/）批量扫描，用 `-include` 一个 shim 把 `asm/ibt.h` 的 `gen_endbr` 绕开（只改 shim 文件、不改 gcc 对照侧；两侧都加 shim），收集通过/失败与第二失败点分类。
