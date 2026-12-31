@@ -170,4 +170,5 @@ int main(){ return pmr::x; }
 - 变体：`::pmr::x` 同败；函数内 `using namespace bc;` 同败；`namespace other { using namespace bc; pmr::x }` 同败；`pmr::x` 直接限定 `bc::pmr::x` rc=0。
 - 根因方向 = 已知 #91「The standard library lives in the global namespace」（open，三条 checklist：`using my::format;` 仍调 std::format (#33)、类成员名 array/vector/string 输给库名 (#47)、using-directive 带入的模板输给 C 库函数 (#80)）→ **本项归 #91 家族，不新开 issue**，在 #91 下加评论（附 3 行复现 + 变体表 + Boost.Container 12 个 pmr_*_test.cpp 命中）。
 - 真实命中：Boost.Container `libs/container/test/pmr_list_test.cpp:20` 等 12 个 pmr_* 测试 + `pmr_string_test.cpp`（`using namespace boost::container;` 后 `pmr::list_of`）。
+- godbolt 短链 https://godbolt.org/z/8o4djqMb6 （g162/clang2318 均 rc=0，实测 200）；评论正文草稿 /tmp/d19/comment_91.md（28 行，含变体表与 12 个 Boost.Container 命中）。
 - 状态：**归 #91，不占 BLOCK 队列条目**（BLOCK 仍 6 条：Q1/Q3/Q4/Q5/Q6/Q7）。
