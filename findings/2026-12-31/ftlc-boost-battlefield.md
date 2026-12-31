@@ -186,3 +186,19 @@
 - preprocessor 25 全一致（22 过 / 3 双方拒）。
 - Boost 累计扫 **25 库 2894 个 .cpp**（2630 + 75 + 65 + 49 + 25 = 2844 → 更正：2630+214=2844）。
 - 今日 FTLC issue 累计 **17 条**（+ #1990 #1992）。
+
+
+## 18. 第十一轮（03:1xZ）：lexical_cast 26 / lockfree 18 / scope_exit 29 / uuid 59
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| lexical_cast | 26 | 20 | 2 | 0 | 4 |
+| lockfree | 18 | 0 | 18 | 0 | 0 |
+| scope_exit | 29 | 20 | 7 | 0 | 2 |
+| uuid | 59 | 53 | 3 | 0 | 3 |
+
+- **scope_exit 7 个 → 新 issue #1997**（godbolt https://godbolt.org/z/48o1jxzsT，comment 8242677497）：`declared< resolve< sizeof(aux) >::cmp1<0>::cmp2 > aux;` 单个声明 ftlc rc=0，**同一块里再来一个同名声明就报 parse error `expected ';' but found '::'`**；gcc/clang 均 rc=0。这是 Boost.ScopeExit 的 Watanabe `declared`/`resolve` 惯用法 → 两份 BOOST_SCOPE_EXIT 就挂（native.cpp:35 等 7 个 test）。
+- lexical_cast 2 个 rejects-valid：`arrays_test.cpp` / `empty_input_test.cpp` 报 `boost::enable_if_c<false,...>` used type — 待查是否 #421/other，暂不新开。
+- lockfree 18 个：10 个 `#error Compiler threading support is not turned on`（ftlc 未定义 `BOOST_HAS_THREADS` → ftlc 无 pthread 宏？环境/宏差异，非语言 bug）；5 个 `std::auto_ptr`（环境）；3 个 `mp_front` on empty `mp_list`（与 gcc 也会报，但 gcc=0 → 疑 #421 家族；未最小化，不报）。
+- uuid 3 个全是 `std::auto_ptr`（环境性）。
+- Boost 累计 **29 库 2976 .cpp**（2844 + 132）。
+- 今日 FTLC issue 累计 **18 条**（+ #1997）。
