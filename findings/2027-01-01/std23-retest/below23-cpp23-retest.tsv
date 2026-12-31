@@ -1,0 +1,95 @@
+number	primary_std	ftlc_cpp23	gcc_cpp23	class	note	title
+1885	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1885.cpp:10:56: error: FTLC does not support the address of 'std::function<bool(const Bonus*)>::operator()'	C++: qualified `TBase::operator()(b)` through a class deriving from `std::function` is rejected by the built-in std::fun
+1884	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1884.cpp:15:45: error: cannot call non-const member function 'operator[]' on a const 'RS'	C++: `const` object's `operator[](Key)` is rejected as non-const when `Key` is converted from `int` via inherited constr
+1883	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1883.cpp:12:51: error: no operator[] for 'std::map<GameResID, std::string>'	C++: `std::map::operator[]` rejects an `int` key whose conversion comes through two levels of `using`-inherited construc
+1830	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1830.cpp:16:30: error: no matching member function for call to 'hasBuilt(Base::Type)'	C++: no matching member function when an enum is passed to a class with a template inheriting-constructor chain
+1638	c++20	1	1	both_fail	/tmp/d19/b23/1638.cpp:5:59: error: call to deleted copy constructor of 'std::formatter<std::chrono::local_info, char>'	C++20: std::formatter<std::chrono::local_info> and std::formatter<std::chrono::sys_info> are missing ([time.format])
+1637	c++20	1	1	both_fail	/tmp/d19/b23/1637.cpp:4:69: error: invalid operands 'std::ostringstream' and 'std::chrono::local_info' to binary 'operat	C++20: operator<<(ostream&, const std::chrono::local_info&) and operator<<(ostream&, const std::chrono::sys_info&) are m
+1635	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1635.cpp:6:18: error: constexpr variable 'd1' must be initialized by a constant expression	C++20: constexpr std::counted_iterator with a constexpr `operator-(default_sentinel)` is rejected as not a constant expr
+1627	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::common_reference_t<A,B> for two unrelated classes compiles to a placeholder type instead of being ill-formed
+1618	c++11	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1618.cpp:7:50: error: no matching function for call to 'make_error_condition(MyCond)'	C++11: std::error_condition(Enum) fails to find the ADL make_error_condition(Enum) overload for an is_error_condition_en
+1616	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: protected member access through a base-typed object (static_cast<std::istream&>) is accepted ([class.protected]/1
+1582	c++17	0	1	accepts(ftlc ok, gcc fails)		C++17: ftlc accepts variant::visit member (C++26) and std::visit<R> (C++20) under -std=c++17 (version gate missing)
+1579	c++17	0	0	both_ok		C++17: std::chrono::time_point_cast is not constrained on ToDuration (time_point_cast<int>(tp) is accepted)
+1578	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1578.cpp:3:15: error: static assertion failed: beta(float) must return float	C++17: <cmath> special functions — the float-parameter overload named f(...) is missing (std::beta(2.0f,3.0f) returns do
+1577	c++20	0	1	accepts(ftlc ok, gcc fails)		C++: a lambda with a capture-default but zero captures ([&]{} / [=]{}) is treated as captureless and converts to a funct
+1576	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::common_iterator<int*, int*> accepted despite the !same_as<I,S> class-template constraint
+1575	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: a non-dependent requires-expression with an invalid type is accepted (must be ill-formed, [expr.prim.req]/4)
+1574	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: shared_ptr comparison operators accept unrelated pointer types (shared_ptr<int> == shared_ptr<long>)
+1573	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: unique_ptr comparison operators accept unrelated pointer types (unique_ptr<int> == unique_ptr<long>)
+1572	c++20	0	0	both_ok		C++20: assignable_from<VA&, VA> is true while is_assignable_v<VA&, VA> is false (volatile-ref operator=)
+1571	c++20	0	0	both_ok		C++20: is_convertible<E&,E> and copy_constructible<E> are true for a type with only an explicit copy constructor
+1570	c++20	0	0	both_ok		C++20: std::swappable<T> is true for a type with noexcept(false) destructor (destructible<T> is false)
+1563	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: from_stream(weekday) sets failbit for a calendar date (%F / %Y-%j) that determines the weekday
+1561	c++20	1	1	both_fail	/tmp/d19/b23/1561.cpp:6:3: error: no matching function for call to 'from_stream(std::basic_istringstream<char>, const ch	C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no matching function)
+1516	c++11	0	1	accepts(ftlc ok, gcc fails)		protected member access of standard library classes (basic_streambuf::setg/swap, basic_ostream::swap/operator=) is accep
+1496	c++11	0	1	accepts(ftlc ok, gcc fails)		std::set<int>::emplace("text") is accepted and stores a garbage int (no argument constraint)
+1495	c++11	0	1	accepts(ftlc ok, gcc fails)		std::tuple_element<3, std::array<int,2>> (out-of-range index on std::array) is accepted with no diagnostic
+1485	c++11	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1485.cpp:3:28: error: expected ')' but found '('	C++11: qualified template-id typedef direct-initialized with a functional cast of the same type is rejected (expected ')
+1416	c++17	0	1	accepts(ftlc ok, gcc fails)		C++17: map::insert_or_assign accepts a const mapped_type (std::map<int, const int>), writes to a const member
+1415	c++17	0	1	accepts(ftlc ok, gcc fails)		C++17: container merge() is unconstrained — incompatible key_type accepted and corrupts (node moved, value uninitialized
+1407	c++20	0	0	both_ok		C++20: indirect_binary_predicate / indirect_equivalence_relation / indirect_strict_weak_order check only one reference/v
+1406	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: compare_three_way_result_t<NoSuch> accepted (placeholder type) instead of ill-formed
+1405	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: comparison category types implicitly convert to int/bool and from int (strong_ordering int i = s; accepted)
+1404	c++20	0	0	both_ok		C++20: queue::operator<=> missing and < fallback accepts a non-three_way_comparable container ([queue.ops]/7)
+1403	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::to_array(unique_ptr lvalue) accepted (Mandates [array.creation]/1 not enforced; binary double-frees)
+1402	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::chrono::last_spec is an aggregate / its explicit default ctor is missing (last_spec s = {} accepted) — [time
+1401	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: clock_cast accepts an ambiguous conversion (both to_sys/from_sys and to_utc/from_utc well-formed) — [time.clock.c
+1392	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: lexicographical_compare_three_way accepts a bool-returning comparator (Mandates [alg.three.way]/2 not enforced)
+1391	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ranges::shift_left/shift_right (C++23) accepted under -std=c++20, and shift_left accepts const elements (Cpp17Mov
+1390	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1390.cpp:6:17: error: no matching constructor for call to 'std::string(const char[3], std::scoped_allocator	C++20 P0591R4: std::string construction from std::scoped_allocator_adaptor rejected (uses-allocator path; hits uses_allo
+1389	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1389.cpp:5:9: error: no matching function for call to '__ranges_rbegin(int[3])'	C++20: std::ranges::rend before ranges::rbegin in the same TU makes rbegin unresolvable (order-dependent; also crend/crb
+1388	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ranges::cbegin/cend/crbegin/cdata accept a non-const-only range (const-cast requirement not enforced; 4 rows)
+1382	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: basic_format_args is default-constructible (no default ctor in [format.args])
+1381	c++20	1	1	both_fail	/tmp/d19/b23/1381.cpp:7:27: error: no member function named 'locale' in 'std::basic_format_context<__ftl_fmt_iter, char>	C++20: basic_format_context has no locale() member (rejects-valid; also copy ctor not deleted)
+1380	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: disabled std::formatter<T> specializations are default/copy/move constructible (must be none of them [format.form
+1375	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::atomic_ref<T> accepts non-trivially-copyable T and reference types (missing ill-formed mandate [atomics.ref.
+1374	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1374.cpp:3:36: error: use of undeclared identifier 'assoc_laguerrel'	C++17: <cmath> special functions — all 15 long double (*l) overloads are missing (assoc_laguerrel, assoc_legendrel, ...)
+1372	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1372.cpp:5:28: error: no member named 'operator' in 'std::string'	C++17: std::string's operator basic_string_view cannot be named (s.operator std::string_view() / &std::string::operator 
+1370	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1370.cpp:4:22: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer	C++17: std::vector CTAD from a heterogeneous braced list takes the FIRST element's type (rejects {1,2.0}, accepts {2.0,1
+1369	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1369.cpp:7:14: error: variable has incomplete type 'std::set<std::vector<int>::iterator, std::vector<int>::	C++17: 4-argument deduction guide (InputIt, InputIt, Comp, Alloc) missing for set/multiset/multimap CTAD
+1364	c++17	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1364.cpp:3:15: error: static assertion failed: filesystem_error copy ctor must be noexcept	C++17: std::filesystem::filesystem_error copy constructor is not noexcept (is_nothrow_copy_constructible = false)
+1332	c++14	1	1	both_fail	/tmp/d19/b23/1332.cpp:3:59: error: expected '(' but found '::'	C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)
+1331	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: constexpr std::array::at() out-of-range is constant-folded instead of a compile error
+1312	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: invalid class operator delete signature (void*, char) accepted
+1311	c++14	0	1	accepts(ftlc ok, gcc fails)	/tmp/d19/b23/1311.cpp:3:21: warning: 'f' is deprecated: a [-Wdeprecated-declarations]	C++14: [[deprecated]] argument constraints not enforced (two args, non-string accepted)
+1309	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: brace-init of a non-aggregate (base class / private member) accepted without error
+1308	c++14	0	1	accepts(ftlc ok, gcc fails)	/tmp/d19/b23/1308.cpp:1:21: warning: numeric literal '0x'1F' has no digits after its prefix [-Winvalid-number-literal]	C++14: digit separator right after a base indicator 0x'1F / 0b'1010 accepted with a warning only
+1307	c++14	0	1	accepts(ftlc ok, gcc fails)	/tmp/d19/b23/1307.cpp:1:21: warning: numeric literal '0b' has no digits after its prefix [-Winvalid-number-literal]	C++14: empty binary literal 0b accepted with a warning only (ill-formed per [lex.icon])
+1306	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: std::tuple_element_t yields a type for non-tuple-like types such as std::string/int/void (N3887)
+1305	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: std::make_unsigned/make_signed accept float, void, bool and classes (missing constraint, N3655)
+1304	c++14	0	1	accepts(ftlc ok, gcc fails)		C++14: std::exchange accepts a const object and is constexpr-folded in C++14 mode (N3668)
+1303	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts constexpr std::string out-of-bounds subscript in a static_assert ([expr.const]/5)
+1302	c++20	1	0	reject(ftlc fails, gcc ok)	/tmp/d19/b23/1302.cpp:5:20: error: no matching constructor for call to 'std::stringbuf(std::stringbuf, std::allocator<ch	C++20: std::stringbuf lacks the (basic_stringbuf&&, const Allocator&) constructor on the char specialization (P0408R7, r
+1300	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: std::assume_aligned<N> accepts a non-power-of-two N (missing Mandates check, [ptr.align])
+1296	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts std::span<int,2> from int[3] (extent-mismatch constraint not enforced, [span.cons])
+1295	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts std::partial_ordering -> std::weak_ordering implicit conversion ([cmp.categories])
+1294	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts constexpr std::sqrt(std::complex) (complex transcendentals are not constexpr in C++20)
+1293	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.types.float])
+1292	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts std::endian (scoped enum) implicitly converting to int ([dcl.enum])
+1291	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts an explicitly-defaulted copy assignment operator taking the class by value ([dcl.fct.def.default]/2)
+1290	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts redeclaration of the range-for init-statement variable ([stmt.ranged])
+1289	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init.aggr])
+1288	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts __VA_OPT__ nested inside its own replacement tokens ([cpp.replace])
+1287	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts [=, this] lambda capture in a non-member function ([expr.prim.lambda.capture])
+1286	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: defaulted member comparison with a by-value parameter is accepted ([class.compare.default]/1.3)
+1285	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: deduction guide declared for an alias template is accepted ([temp.deduct.guide]/1,3)
+1284	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: a class with only operator< gets operator> / operator<= / operator>= synthesized ([over.match.oper]/3.4.2)
+1283	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts std::terminate() without including <exception> ([using.headers]/3)
+1282	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts reading an inactive union member in a constant expression ([expr.const]/5.8)
+1281	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts typeid(*nullptr) of a polymorphic glvalue in a constant expression
+1280	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts a requires-clause on a non-templated free function ([dcl.decl]/5)
+1279	c++20	0	1	accepts(ftlc ok, gcc fails)		C++20: ftlc accepts taking the address of a consteval (immediate) function ([expr.prim.id]/3.4)
+1278	c++20	0	1	accepts(ftlc ok, gcc fails)		C++: ftlc accepts a non-constant expression as the argument of explicit(...) (P0892R2)
+1277	c++20	0	1	accepts(ftlc ok, gcc fails)		C++: structured binding to private data members outside the class is accepted (P0969R0 accessibility)
+1276	c++20	0	1	accepts(ftlc ok, gcc fails)		C++: missing 'typename' diagnostic before a dependent qualified-id in an expression context (P0634R3 context-restricted)
+1246	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: char16_t character literal outside BMP (u'\U0001F600') accepted
+1245	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: nullptr + 1 accepted (nullptr_t has no arithmetic), result stays nullptr_t
+1244	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: std::atomic<T> accepts non-trivially-copyable T (missing static_assert)
+1243	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: repeated = delete declaration accepted (missing redefinition diagnostic)
+1242	c++11	1	1	both_fail	/tmp/d19/b23/1242.cpp:7:5: error: redefinition of 'main'	C++11: alignof on void / incomplete type accepted without a diagnostic
+1237	c++11	0	1	accepts(ftlc ok, gcc fails)		C++11: unscoped opaque enum declaration without enum-base accepted
+1220	c++17	0	1	accepts(ftlc ok, gcc fails)		ftlc accepts template-template kind mismatch (non-type template for template<class> parameter, [temp.arg.template])
+1219	c++17	0	1	accepts(ftlc ok, gcc fails)		ftlc accepts using-declaration pack expansion with missing member (ill-formed per [namespace.udecl])
+1218	c++17	0	1	accepts(ftlc ok, gcc fails)		ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003R5)
+1217	c++17	0	1	accepts(ftlc ok, gcc fails)		ftlc accepts block-scope inline variable under C++17 (ill-formed per [dcl.spec.auto]/[basic.def])

@@ -209,3 +209,16 @@
   e. 诊断文本（规范化路径/行号/数字后）：失败 147 例 147/147 相同、240 条 rc=1 的 97/97 相同。
 - 复现官方流程本身就是最强验证：**stage2 sha == checksums.txt 逐字节相同**（2026-12-31 实测）。
 - 参考公开报告：https://www.staroceans.com/reports/ftlc-official-bootstrap-investigation-20261230.md 、https://www.staroceans.com/reports/ftlc-official-build-public-verification-20261230.md
+
+## FTLC issue 硬规矩（nick 2027-01-01 04:3x 邮件，逐字照抄；所有 worker 必须遵守）
+
+一、硬规矩
+1. 每条 issue 的 **Flags** 必须是 `-std=c++23` 或 `-std=c++26`；复现命令、godbolt、变体表里的每个 cell 都必须是这两个之一。凡以 `-std=c++17/-std=c++20/-std=c++14/-std=c++11/-std=gnu++20` 为主 flag 的，**一律不得提交**。
+2. 「accepts / leaks / usable / is accepted」型（ftlc 接受了本该拒绝的代码）——若只在 c++17/20 下出现，属 docs/differences.md「Every -std=c++ below c++26 compiles C++23」设计范围，发了会被判 by design 再关一次。只发「在 -std=c++23 或 -std=c++26 下 ftlc 错（reject 合法代码 / ICE / wrong code）」的。
+3. 自查三问（每条提交前必须都能答「是」并写进正文）：① Flags 是否 c++23 或 c++26？② 该 repro 在 -std=c++23 -O0 下是否 ftlc 报错 / gcc16.2 与 clang 接受？③ 它是不是「较早标准才有」的行为？是 → 不发。
+4. 若某 bug 是在低 std 扫描中发现的，必须先做 c++23 复测：在 c++23 下同样失败才发（正文只写 c++23 结果）；c++23 下通过的，记进扫描报告、不发。
+
+二、背景
+- rysana-os 账号级 block 至 2027-01-01T14:15:00Z；被 jrysana 关的 50 条里 40 条首 flag 低于 c++23 —— 这就是被 block 的根因。
+- 解禁后先发 Q1→Q3→Q4→Q5→Q6→Q7→Q9（7 条草稿 Flags 全是 `-std=c++23 -O0`，PM 已逐条复核 7/7 合格）。
+- 20:00 CST 总账必须有一节「C++23 合规」：新提 issue 里 c++23/26 flag 占比 = 100%，低 std = 0。
