@@ -1,0 +1,582 @@
+{
+ "01-memory-gc-declare-reachable": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/01-memory-gc-declare-reachable/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/01-memory-gc-declare-reachable/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp:5:5: error: use of undeclared identifier 'declare_reachable'\n  5 │     std::declare_reachable(p);\n    │     ^^^\n\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp:6:5: error: use of undeclared identifier 'undeclare_reachable'\n  6 │     std::undeclare_reachable(p);\n    │     ^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/01-memory-gc-declare-reachable/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/01-memory-gc-declare-reachable/case.cpp:5:5: error: use of undeclared identifier 'declare_reachable'",
+  "std": "c++11"
+ },
+ "02-memory-gc-get-pointer-safety": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7a3890635f5ebff1fd0070cde807eb8a",
+   "out": "relaxed=1 strict=0 vals=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/02-memory-gc-get-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/02-memory-gc-get-pointer-safety/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7a3890635f5ebff1fd0070cde807eb8a",
+   "out": "relaxed=1 strict=0 vals=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/02-memory-gc-get-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/02-memory-gc-get-pointer-safety/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/02-memory-gc-get-pointer-safety/case.cpp:4:5: error: use of undeclared identifier 'pointer_safety'\n  4 │     std::pointer_safety ps = std::get_pointer_safety();\n    │     ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/02-memory-gc-get-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/02-memory-gc-get-pointer-safety/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/02-memory-gc-get-pointer-safety/case.cpp:4:5: error: use of undeclared identifier 'pointer_safety'",
+  "std": "c++11"
+ },
+ "03-memory-gc-pointer-safety": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "456ad8ec7956c66c4d6a3e4a3474aa18",
+   "out": "diff=1 pref=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/03-memory-gc-pointer-safety/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "456ad8ec7956c66c4d6a3e4a3474aa18",
+   "out": "diff=1 pref=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/03-memory-gc-pointer-safety/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp:4:5: error: use of undeclared identifier 'pointer_safety'\n  4 │     std::pointer_safety a = std::pointer_safety::relaxed;\n    │     ^^^\n    note: 1 follow-on error suppressed\n\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp:5:5: error: use of undeclared identifier 'pointer_safety'\n  5 │     std::pointer_safety b = std::pointer_safety::strict;\n    │     ^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/03-memory-gc-pointer-safety/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/03-memory-gc-pointer-safety/case.cpp:4:5: error: use of undeclared identifier 'pointer_safety'",
+  "std": "c++11"
+ },
+ "04-memory-gc-undeclare-no-pointers": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/04-memory-gc-undeclare-no-pointers/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/04-memory-gc-undeclare-no-pointers/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp:5:5: error: use of undeclared identifier 'declare_no_pointers'\n  5 │     std::declare_no_pointers(buf, sizeof buf);\n    │     ^^^\n\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp:6:5: error: use of undeclared identifier 'undeclare_no_pointers'\n  6 │     std::undeclare_no_pointers(buf, sizeof buf);\n    │     ^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/04-memory-gc-undeclare-no-pointers/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/04-memory-gc-undeclare-no-pointers/case.cpp:5:5: error: use of undeclared identifier 'declare_no_pointers'",
+  "std": "c++11"
+ },
+ "05-memory-gc-undeclare-reachable": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5d5a2bac2daf6b6efb151f5f9c0fad12",
+   "out": "same=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/05-memory-gc-undeclare-reachable/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5d5a2bac2daf6b6efb151f5f9c0fad12",
+   "out": "same=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/05-memory-gc-undeclare-reachable/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp:5:5: error: use of undeclared identifier 'declare_reachable'\n  5 │     std::declare_reachable(p);\n    │     ^^^\n\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp:6:15: error: use of undeclared identifier 'undeclare_reachable'\n  6 │     void* q = std::undeclare_reachable(p);\n    │               ^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/05-memory-gc-undeclare-reachable/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/05-memory-gc-undeclare-reachable/case.cpp:5:5: error: use of undeclared identifier 'declare_reachable'",
+  "std": "c++11"
+ },
+ "06-memory-new-bad-alloc": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/06-memory-new-bad-alloc/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/06-memory-new-bad-alloc/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/06-memory-new-bad-alloc/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/06-memory-new-bad-alloc/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/06-memory-new-bad-alloc/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/06-memory-new-bad-alloc/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=8d25acf2186b",
+  "std": "c++11"
+ },
+ "07-memory-new-bad-array-new-length": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/07-memory-new-bad-array-new-length/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/07-memory-new-bad-array-new-length/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/07-memory-new-bad-array-new-length/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/07-memory-new-bad-array-new-length/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8d25acf2186ba773071df81c94a96dad",
+   "out": "caught=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/07-memory-new-bad-array-new-length/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/07-memory-new-bad-array-new-length/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=8d25acf2186b",
+  "std": "c++11"
+ },
+ "08-memory-new-get-new-handler": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb8abf624fd019556741cfb538179c1c",
+   "out": "cur_is_h=1 old_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/08-memory-new-get-new-handler/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/08-memory-new-get-new-handler/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb8abf624fd019556741cfb538179c1c",
+   "out": "cur_is_h=1 old_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/08-memory-new-get-new-handler/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/08-memory-new-get-new-handler/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb8abf624fd019556741cfb538179c1c",
+   "out": "cur_is_h=1 old_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/08-memory-new-get-new-handler/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/08-memory-new-get-new-handler/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=fb8abf624fd0",
+  "std": "c++11"
+ },
+ "09-memory-new-operator-delete": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/09-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/09-memory-new-operator-delete/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/09-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/09-memory-new-operator-delete/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/09-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/09-memory-new-operator-delete/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=7139ae34001f",
+  "std": "c++11"
+ },
+ "10-memory-new-operator-delete": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/10-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/10-memory-new-operator-delete/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/10-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/10-memory-new-operator-delete/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7139ae34001f905bc249899d24827154",
+   "out": "ok=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/10-memory-new-operator-delete/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/10-memory-new-operator-delete/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=7139ae34001f",
+  "std": "c++11"
+ },
+ "11-memory-owner-equal": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:4:10: error: 'owner_equal' is not a member of 'std'\n    4 |     std::owner_equal eq;\n      |          ^~~~~~~~~~~\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:5:33: error: 'eq' was not declared in this scope\n    5 |     std::printf(\"eq=%d\\n\", (int)eq(std::shared_ptr<int>(), std::shared_ptr<int>()));\n      |                                 ^~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/11-memory-owner-equal/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:4:10: error: no type named 'owner_equal' in namespace 'std'\n    4 |     std::owner_equal eq;\n      |     ~~~~~^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/11-memory-owner-equal/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:4:5: error: use of undeclared identifier 'owner_equal'\n  4 │     std::owner_equal eq;\n    │     ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/11-memory-owner-equal/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:4:10: error: 'owner_equal' is not a member of 'std' | ftlc: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/11-memory-owner-equal/case.cpp:4:5: error: use of undeclared identifier 'owner_equal'",
+  "std": "c++11"
+ },
+ "12-memory-shared-ptr": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "98680084f5eee8b7415ac324f72f6343",
+   "out": "v=9 use=2 bool=1\nuse=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/12-memory-shared-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/12-memory-shared-ptr/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "98680084f5eee8b7415ac324f72f6343",
+   "out": "v=9 use=2 bool=1\nuse=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/12-memory-shared-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/12-memory-shared-ptr/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "98680084f5eee8b7415ac324f72f6343",
+   "out": "v=9 use=2 bool=1\nuse=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/12-memory-shared-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/12-memory-shared-ptr/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=98680084f5ee",
+  "std": "c++11"
+ },
+ "13-memory-shared-ptr-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "210145843e61b1adcf093a79be9d732d",
+   "out": "stable=1 zero=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/13-memory-shared-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/13-memory-shared-ptr-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "210145843e61b1adcf093a79be9d732d",
+   "out": "stable=1 zero=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/13-memory-shared-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/13-memory-shared-ptr-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "210145843e61b1adcf093a79be9d732d",
+   "out": "stable=1 zero=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/13-memory-shared-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/13-memory-shared-ptr-hash/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=210145843e61",
+  "std": "c++11"
+ },
+ "14-memory-uninitialized-copy-n": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4b4bce42cd97f2e06ba0a77a4cfe3fe7",
+   "out": "v=4 5 6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/14-memory-uninitialized-copy-n/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/14-memory-uninitialized-copy-n/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4b4bce42cd97f2e06ba0a77a4cfe3fe7",
+   "out": "v=4 5 6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/14-memory-uninitialized-copy-n/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/14-memory-uninitialized-copy-n/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4b4bce42cd97f2e06ba0a77a4cfe3fe7",
+   "out": "v=4 5 6\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/14-memory-uninitialized-copy-n/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/14-memory-uninitialized-copy-n/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=4b4bce42cd97",
+  "std": "c++11"
+ },
+ "15-memory-unique-ptr-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "10bed6fe1bd8c258e1f37bd243cd1310",
+   "out": "nonzero_eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/15-memory-unique-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/15-memory-unique-ptr-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "10bed6fe1bd8c258e1f37bd243cd1310",
+   "out": "nonzero_eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/15-memory-unique-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/15-memory-unique-ptr-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "10bed6fe1bd8c258e1f37bd243cd1310",
+   "out": "nonzero_eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/15-memory-unique-ptr-hash/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/15-memory-unique-ptr-hash/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=10bed6fe1bd8",
+  "std": "c++11"
+ },
+ "16-memory-unique-ptr-swap2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/16-memory-unique-ptr-swap2/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/16-memory-unique-ptr-swap2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/16-memory-unique-ptr-swap2/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/16-memory-unique-ptr-swap2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/16-memory-unique-ptr-swap2/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/16-memory-unique-ptr-swap2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ab36b683e774",
+  "std": "c++11"
+ },
+ "17-memory-weak-ptr": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9d97be5911fe0908dfeab102583e3e47",
+   "out": "expired=0 v=8 use=2\nexpired_after=1 lock_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/17-memory-weak-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/17-memory-weak-ptr/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9d97be5911fe0908dfeab102583e3e47",
+   "out": "expired=0 v=8 use=2\nexpired_after=1 lock_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/17-memory-weak-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/17-memory-weak-ptr/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9d97be5911fe0908dfeab102583e3e47",
+   "out": "expired=0 v=8 use=2\nexpired_after=1 lock_null=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/17-memory-weak-ptr/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/17-memory-weak-ptr/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9d97be5911fe",
+  "std": "c++11"
+ },
+ "18-meta": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/18-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/18-meta/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/18-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/18-meta/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/18-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/18-meta/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9db4a36a7ee1",
+  "std": "c++11"
+ },
+ "19-meta": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/19-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/19-meta/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/19-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/19-meta/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9db4a36a7ee16402e19d70e67bc41602",
+   "out": "c=3 d_is_int=1 f=42 cond=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/19-meta/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/19-meta/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9db4a36a7ee1",
+  "std": "c++11"
+ },
+ "20-named-req": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fc7f6ff98a903c55663313e4b5fdd6ea",
+   "out": "dc=1 cc=1 ca=1 ma=1 mc=1 triv=0 n=2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/20-named-req/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/20-named-req/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fc7f6ff98a903c55663313e4b5fdd6ea",
+   "out": "dc=1 cc=1 ca=1 ma=1 mc=1 triv=0 n=2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/20-named-req/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/20-named-req/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fc7f6ff98a903c55663313e4b5fdd6ea",
+   "out": "dc=1 cc=1 ca=1 ma=1 mc=1 triv=0 n=2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-166/20-named-req/case.cpp -o /tmp/w4b5-aAduzJ/lib-166/work/lib-166/20-named-req/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=fc7f6ff98a90",
+  "std": "c++11"
+ }
+}

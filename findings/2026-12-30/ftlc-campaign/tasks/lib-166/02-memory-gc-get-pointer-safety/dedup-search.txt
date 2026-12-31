@@ -1,0 +1,17 @@
+dedup search for lib-166/02-memory-gc-get-pointer-safety
+feature: std::get_pointer_safety
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #1238 [open] C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory> (score=6)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=3)
+   #230 [closed] C++ library: unordered_map, unordered_set and deque call user-defined free through ADL (score=3)
+   #542 [open] wasm32-wasi: exported and imported pointer parameters and return values use i64 instead of i32 (score=3)
+   #704 [open] a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds them) (score=3)
+   #1093 [open] Smart-pointer constraints reject valid conversions and accept invalid array conversions (score=3)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue get_pointer_safety
+   status: ok(-4) total=1
+   #1238 [open] C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>

@@ -1,0 +1,17 @@
+dedup search for lib-166/01-memory-gc-declare-reachable
+feature: std::declare_reachable
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #1238 [open] C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory> (score=5)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #81 [open] a64-macos: <mach/mach.h> lacks vm_allocate, VM_FLAGS_ANYWHERE, mach_host_self and host_statistics64 (used by ggml / llama.cpp) (score=3)
+   #110 [closed] Linux sys/mman.h lacks PROT_GROWSDOWN and MADV_DONTFORK (score=3)
+   #238 [closed] Keep a class template's unused default member initializer unread (score=3)
+   #282 [open] ClickHouse does not build with FTLC 0.4.25: overview (score=3)
+   #377 [closed] Linking at `-O0`: an undefined function is reported although only an unused inline function takes its address (score=3)
+   #704 [open] a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds them) (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue declare_reachable
+   status: ok(-4) total=1
+   #1238 [open] C++11: GC library support (std::declare_reachable, pointer_safety) missing in ftlc <memory>

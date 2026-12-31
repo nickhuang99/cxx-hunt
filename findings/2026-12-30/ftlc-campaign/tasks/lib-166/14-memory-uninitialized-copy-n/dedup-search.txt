@@ -1,0 +1,17 @@
+dedup search for lib-166/14-memory-uninitialized-copy-n
+feature: std::uninitialized_copy_n
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #302 [closed] `return local;` through a converting constructor copies a `std::vector` or `std::string` instead of moving it (score=3)
+   #454 [open] Feature request: -fsanitize=address and -fsanitize=thread (or lightweight memory/race checks) (score=3)
+   #951 [open] x64: inline assembly with `"g"` or `"rm"` operands fails with "too many register operands" (libsecp256k1 assembly) (score=3)
+   #963 [open] Compound assignment to a bit-field evaluates its object twice: `(calls++, s).b += 1` (score=3)
+   #981 [open] x64: inline assembly `syscall` with a memory input (`"m"(*p)`) is rejected (score=3)
+   #1163 [open] C++: `a ?: b` with a temporary object copies it bit by bit: `std::shared_ptr` crashes, `std::unique_ptr` is rejected (score=3)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue uninitialized_copy_n
+   status: ok(-4) total=1
+   #1417 [open] C++23: ranges uninitialized_copy/move and counted variants admit input-only destination iterators
