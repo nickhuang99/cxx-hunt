@@ -79,3 +79,17 @@ int main(){ return (int)f(1.0); }
 - 真实命中：Boost.Math `boost/math/special_functions/expint.hpp` 与 `math_fwd.hpp:996` 对 `expint(unsigned, T, const Policy&)` 的双声明（alias `promote_args_t` vs `typename promote_args<T>::type`）→ `expint(2u, 1.0)` 报 ambiguous（exmin.cpp）。
 - godbolt 短链 https://godbolt.org/z/8eochf8fv （g162 + clang2318 均 rc=0）。
 - 查重：repo 内 “alias template”/“call to 'f' is ambiguous”/“typename alias” 均无同根；**可发：Q4**。
+
+## Q6 新（2027-01-01 02:4x CST）— `using std::fabs;` 下 ADL 找到的自身命名空间重载被 std::fabs 抢先（返回类型不匹配）
+- 最小复现 4 行（/tmp/d19/adl5.cpp）：
+```cpp
+#include <cmath>
+namespace a { namespace b { struct T { operator double() const; }; T fabs(T); } }
+template<class X> X g(X x){ using std::fabs; return fabs(x); }
+int main(){ a::b::T t; auto r = g(t); (void)r; }
+```
+- ftlc 0.5.8/0.5.9/0.5.10 rc=1 `cannot convert 'fabs(x)' from 'double' to the return type 'a::b::T'`（选了 std::fabs 经 operator double()）；gcc 16.2.0 rc=0、clang 23.1.8 rc=0（选 ADL 的 a::b::fabs(T)）。
+- 原因方向：`using std::fabs;` 引入的模板重载与 ADL 候选同台时，ftlc 选了 std 版；C++ 规则里 ADL 找到的 exact-match 非模板应优于需要用户转换的 std::fabs(double)。
+- 真实命中：Boost.Math `real_concept` 测试 7 例 `cannot convert 'boost::math::concepts::real_concept' to 'double'`（roots.hpp:620 / airy.hpp / beta.hpp / zeta.hpp / bessel.hpp / polygamma.hpp 等）。
+- godbolt 短链 https://godbolt.org/z/4nobcjxPr （g162 + clang2318 rc=0）。
+- 查重：repo 内 “using std::fabs” 0、“fabs” 8 条相近（#1782 own overload of fabs/sqrt/sin + integer；#1786 exp10 clash；#1781 std::fabs("a")）均不同根（#1782 是 own overload + 整型实参），**可发：Q6**。
