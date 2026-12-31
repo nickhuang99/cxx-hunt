@@ -210,6 +210,21 @@ def load_lib_rows():
         for j, pg in enumerate(pages):
             if j < len(tr):
                 add(pg, tr[j])
+    # 4b. wave-2/3 (lib-101..196): pages.tsv positional (page list) vs batch-result.tsv rows
+    for i in range(101, 197):
+        pf = os.path.join(CAMPAIGN, 'tasks', f'lib-{i}', 'pages.tsv')
+        bf = os.path.join(CAMPAIGN, 'tasks', f'lib-{i}', 'batch-result.tsv')
+        if not (os.path.exists(pf) and os.path.exists(bf)):
+            continue
+        pl = [l.rstrip('\n').split('\t') for l in open(pf, encoding='utf-8') if l.strip()]
+        tr = [l.rstrip('\n').split('\t') for l in open(bf, encoding='utf-8').read().splitlines() if l.strip()]
+        if tr and tr[0][0] == 'feature_id':
+            tr = tr[1:]
+        for j, prow in enumerate(pl):
+            if j >= len(tr):
+                break
+            if len(prow) > 1:
+                add(prow[1], tr[j])
     # 5. row columns themselves
     for f in glob.glob(os.path.join(CAMPAIGN, 'tasks', '*', 'batch-result.tsv')):
         if '-lang-' in os.path.basename(os.path.dirname(f)):
@@ -249,6 +264,28 @@ def lib_tested_pks():
                 continue  # blanked by add(): not a real run
             for x in c[:2]:
                 tested.add(pk(x))
+    # wave-2/3: pages.tsv positional (page path) joined to batch-result.tsv
+    for i in range(101, 197):
+        pf = os.path.join(CAMPAIGN, 'tasks', f'lib-{i}', 'pages.tsv')
+        bf = os.path.join(CAMPAIGN, 'tasks', f'lib-{i}', 'batch-result.tsv')
+        if not (os.path.exists(pf) and os.path.exists(bf)):
+            continue
+        pl = [l.rstrip('\n').split('\t') for l in open(pf, encoding='utf-8') if l.strip()]
+        tr = [l.rstrip('\n').split('\t') for l in open(bf, encoding='utf-8').read().splitlines() if l.strip()]
+        if tr and tr[0][0] == 'feature_id':
+            tr = tr[1:]
+        for j, prow in enumerate(pl):
+            if j >= len(tr) or len(prow) < 2:
+                continue
+            c = tr[j]
+            if len(c) < 9:
+                continue
+            v = (c[7] or '').strip()
+            if v == 'not_run' or any((c[k] or '').strip() in ('99', '124') for k in (3, 4, 5)):
+                continue
+            if not v:
+                continue
+            tested.add(pk(prow[1]))
     return tested
 
 
