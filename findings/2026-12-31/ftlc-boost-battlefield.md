@@ -350,3 +350,16 @@
 - **hof `placeholders.cpp:461/469` 定性**：`PLACEHOLDER_CHECK(f_add(1) == x_add)` 展开为 `static_assert(f_add(1) == x_add, ...)`，`f_add` 是 `constexpr auto f_add = 2 + boost::hof::_`；ftlc 报 `evaluation stopped: read of 'f_add', whose value is not known at compile time`。同一源代码编译成可执行文件后运行结果正确（`constexpr int y = f_add(1)` rc=0、运行值 3），即**常量求值器不把 constexpr 对象当已求值**，与 `static_assert` 的 constexpr 求值有关（属 ftlc 常量求值缺陷候选；**尚未缩到无 Boost 自包含复现**：简化版 ph9/ph11 都通过）。按诚实口径暂不提 issue，记录线索：触发点疑在 `partial_ap::operator()` 带 `BOOST_HOF_SFINAE_RESULT(...)` 宏展开（依赖 `id_<T>` 标签 + decltype 返回）时的 constexpr 调用。
 - **interprocess `pointer_rebind.hpp:39 expected ')'`（shared_ptr_test/stable_vector_test）**：`pointer_has_rebind<Ptr,U>::test` 的 `typename X::template rebind<U>*` SFINAE 检测在 `Ptr=std::allocator<void>`（C++20 起 libstdc++ `allocator<void>` 没有 `rebind`，gcc 亦同）时 ftlc 报语法错而非 SFINAE 失败。最小触发：#2144 的同一实例化链 `allocator_traits<A>::portable_rebind_alloc<CI<A,D>>::type` 作为基类，`CI` 经 `std::allocator<CI>` 继承 `rebind`；纯合成版 (rb10/rb11/rb13/pr15/pr17/pr21) 三家一致，未复现，只在真实 Boost 头组合下出现 → 尚无自包含最小复现，不提 issue，线索落盘。
 - 今日我方 issue 仍为 33（#1890…#2151）。
+
+## 31. 第 18 轮（16:0x–16:4x CST）：outcome/filesystem/array/callable_traits/function_types/function/charconv/exception/ratio/units/accumulators（492 个 .cpp）
+- 11 库合计 n=492：both-pass 361、ftlc-only 7、gcc-only 69、both-fail 55（累计 75 库 7385 .cpp：4279 / 109 / 1288 / 1709）
+- 逐库：outcome 49 (39/0/5/5)、filesystem 48 (38/2/2/6)、array 47 (44/0/1/2)、callable_traits 47 (43/0/4/0)、function_types 42 (37/0/0/5)、function 38 (33/1/3/1)、charconv 38 (37/0/1/0)、exception 54 (44/1/2/7)、ratio 30 (19/0/0/11)、units 48 (27/3/1/17)、accumulators 51 (0/0/50/1)
+- ftlc-only 7 条归类：
+  - filesystem/path_test.cpp（`next` ambiguous）、operations_test.cpp（`boost::system::system_category` ambiguous）→ 经查为 `namespace std` 内用户同名模板 + 默认实参场景，另立 **#2181**（std::get 被忽略）与 **#2183**（类模板默认模板实参偏序误判）
+  - units/fail_add_temperature.cpp 等 3 个 expect-fail 测试 ftlc rc=0（BOOST_STATIC_ASSERT 无法求值 → 真 bug 吗？未最小化，仅记录）
+  - units/test_output.cpp → **#2183** 命中（Boost.Units io.hpp:254 to_string 重载偏序）
+  - exception/copy_exception_test.cpp + exception_ptr_test.cpp → **#2184**（__GLIBCXX__ / _GLIBCXX_HAS_GTHREADS 未定义致 requires_threads.hpp:47 error；加 -pthread 可过）
+- charconv/test_boost_json_values.cpp:218 → **#2182**（`int d(N::L<int>::x);` expected ')' but found '::'；与既有 #1959 同根因，已关 #2182 并把非依赖最小式补进 #1959 评论 8248482191）
+- callable_traits 4 条：`using traits = function;` 报 undeclared identifier 'function'（`function<Return(Args...)>` 特化内 `using traits = function;`）——未最小化
+- function/std_bind_portable.cpp：`std::bind1st` undeclared（ftlc 无 auto_ptr/register 类，C++23 后 API 移除属预期？gcc -std=c++23 仍接受 → 疑属于 docs 的 deliberate differences，未提 issue）
+- 今日新 issue 3 条：#2181、#2183、#2184（#2182 为重复已关）；今日我方 issue 合计 36（API 实测）
