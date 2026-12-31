@@ -46,3 +46,13 @@ using T = decltype(boost::parser::string("str"));
 - cobalt 33: f 7 / g 33（asio any_io_executor + gather + use_future）。
 - contract 226: f 6 / g 170（thread 宏；加 -pthread 后 32/40 仍 static_assert 失败）。
 - 其余 assert 21/21、crc 6/6、functional 1/1、coroutine2 1/1、conversion 3/3、winapi 0/0。
+
+### Q3（新，待最小化后发）Boost.Regex regex_replace 默认 std::string formatter → static_assert 失败 / no operator()
+- 现象：`boost::regex_replace(s, r, std::string("x"))`（Boost 1.88）ftlc 0.5.10 rc=1：
+  `boost/regex/v5/regex_format.hpp:924 static assertion failed: The functor must be a pointer or a class with a function call operator`
+  （另一形式报 `930:56 error: no member named 'operator()' in 'std::string'`）；gcc 16.2.0 rc=0。
+- 已最小化到 10 行（/tmp/d19/rxf.cpp）：`template<class F> struct formatter_wrapper : F, unary_binary_ternary {}; template<class F> int impl(){ static formatter_wrapper<F> f; return sizeof(check(f(1))); }` 对 F=std::string → ftlc rc=1 no member named 'operator()'；gcc rc=0。仍依赖 `check` 重载 + 用户定义转换（unary_binary_ternary::operator unary_fun）。
+- 触发面：libs/regex/test/quick.cpp、regress/main.cpp、concepts/concept_check.cpp（3 个测试）；quick_icu 是缺 icu 头不算。
+- 查重：repo 内 "boost/regex" 2 条（#2108 不同、#25 closed）、regex_replace 2 条（已 closed）→ 无重复。
+- 待办：解禁后（或进一步最小化到 10 行内）作为 Q3 提交；标题「C++: Boost.Regex regex_replace with std::string formatter is rejected」。
+- 另记：cobalt 26 例 `any_io_executor(io_context)` 无匹配构造（/tmp/d19/co.cpp 最小复现，gcc 同样失败）→ 非 ftlc 差异，排除。
