@@ -62,3 +62,14 @@ int main(void) {
   - `lib/string.c`、`lib/radix-tree.c` → gcc 也失败（不是 ftlc 差异）
 - 三条 kernel issue：#1890（ibt immediate）、#1894（`"" "\0"` 拼接，https://godbolt.org/z/PP6s415Eb，comment 8238915125）、#1895（`.pushsection`，https://godbolt.org/z/vf5ssxdnW，comment 8238927429）。
 - 归类仍属 GCC 扩展/内联汇编层；下一步要绕过这三个点才能到真正的语义层（第三轮用 shim 替换 LOCK_PREFIX/EXPORT_SYMBOL）。
+
+
+## 8. 第三轮（01:1xZ）：120 文件批量（lib/ + mm/，IBT-off autoconf shim）
+- 命令：同 §2 + `-I/tmp/t1204/kshim/inc`（去掉 CONFIG_X86_KERNEL_IBT 的 autoconf.h），gcc 与 ftlc 同 flags，cwd=内核树，`-std=gnu11 -O0 -D__KERNEL__ -c`，30s 超时，6 线程。
+- 结果（120 个 .c）：**一致过 3 / 双方失败 85 / ftlc 拒 gcc 过 31 / ftlc 过 gcc 拒 1**。
+- ftlc 拒 gcc 过 31 的归因：
+  - 18 `cannot assemble this inline assembly: the directive '.pushsection'`（已开 **#1895**）
+  - 7 `arch/x86/include/asm/current.h:41: expected ')' before '__seg_gs'` → 最小复现 `int *__seg_gs p;`（1 行）：ftlc 报 `expected ';' but found 'identifier'`，gcc 16.2/clang 22 rc=0 —— **GCC named address space 不支持**，但注意这是**我们手工 defconfig（来自 gcc）打开了 CONFIG_CC_HAS_NAMED_AS/CONFIG_USE_X86_SEG_SUPPORT**；实测 `int __seg_fs fs;` 在 ftlc 上也失败，故真实 ftlc 配置下 Kconfig 会判 CC_HAS_NAMED_AS=n。**算配置差异不算真 bug**，未开 issue。
+  - 5 `file-scope asm: "\0" after a string`（已开 **#1894**）
+  - 1 `.skip` directive not supported（`lib/check_signature.c`，arch/x86/include/asm/page_64.h:87，与 #1890/#1895 同族 asm 指令不支持；未新开，可归到 asm 指令家族）
+- 结论：kernel 线走到 **asm 指令支持层**（`.pushsection`/`.skip`/`~imm`/`"\0"` 拼接）与 **named address space**；要越过这层需要 ftlc 支持 GNU as 指令或 shim 掉；尚未触及 C 语义层。第三轮的 4 类归因与之前一致（#1890/#1894/#1895 已覆盖 31 中的 24）。
