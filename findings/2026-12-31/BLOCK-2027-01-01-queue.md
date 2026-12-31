@@ -121,3 +121,10 @@ int main(){ v x; return x.g(c()); }
 - `ellint_1/ellint_2/ellint_d ambiguous` 4 → 与 Q4（alias/typename 双声明）同根，不另开（ellint_1.hpp:784 return boost::math::ellint_1(k, phi, policies::policy<>()) 与 math_fwd.hpp:450 的 promote_args_t vs typename promote_args<> 双声明）。
 - fusion at_impl 11+ → Q5。
 - 4096 嵌套 3（multiprecision，ftlc 限制，非 bug）；gmp.h 缺 1（环境）。
+
+## 扫描快照 2027-01-01 02:38 CST（797/2162）
+- 计数：ftlc 过 385 / 双方过 385+152 / ftlc拒gcc过 238 / ftlc过gcc拒 22 / 双方拒 152。
+- 候选归类（非 thread 宏 56 例）：at_impl(Q5) 22+、ambiguous(Q4) 10、real_concept/fabs(Q6) 10、4096 嵌套 3（限制）、gmp.h 缺 1（环境）、x3 standard_wide::lit 2（对照见下）、modf(const T,long*) 1、type_traits.hpp expected '(' 1。
+- **x3 standard_wide::lit 2 例已查为假 DIFF**：单独最小复现 `standard_wide::lit("kimpo")` gcc/clang 同样拒（gcc_rc=1），扫描里 gcc 报 0 是 30s 超时留下的假 0 之外的另一口径？复核 gcc 单独编译 lit2.cpp 为 rc=0（缓存在 /tmp/yb*.o 之外）→ 需复校；暂不提交。
+- gcc 超时 37 例（30s 超时，含 math test_instances 和 x3 expect_*）。
+- 预计余 1365 文件，按 4 并发 ~40 分钟。
