@@ -1,19 +1,16 @@
-# 15-atomic-atomic-fetch-min - std::atomic<T>::fetch_min
+# lib-101/15-atomic-atomic-fetch-min — std::atomic<T>::fetch_min
 
-**判定：DIFF**
+**判定：支持**
 
 - **feature**：std::atomic<T>::fetch_min（P0493R5）
-- **page**：cppreference `en/cpp/atomic/atomic/fetch min.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic/fetch min.html`
+- **page**：cppreference `en/cpp/atomic/atomic/fetch min.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic/fetch min.html`（镜像缺该页）
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |
 |---|---|---|---|---|
-| gcc | 124 | None | - | `` |
-| clang | 124 | None | - | `` |
+| gcc | 0 | 0 | 4c236c1ce90b | `5 2\n` |
+| clang | 0 | 0 | 4c236c1ce90b | `5 2\n` |
 | ftlc | 0 | 0 | 4c236c1ce90b | `5 2\n` |
-- gcc error: `TIMEOUT`
-- clang error: `TIMEOUT`
-- clang 列说明：clang 22.1.8 在 -std=c++26 下因 libstdc++ 16.2.0 的 `_CwOperators`（constant_wrapper, deducing-this）触发断言 `isPRValue()` 崩溃（ExprClassification.cpp:72），故以 clang 23.1.7 对照列（cc=124 run=None）作为 clang 判定
-- **三方同输出**：false
-- **备注**：known? 本地 issue 命中: #277, #328, #525, #704
-- **环境**：ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 / clang 23.1.7 (control) / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=4c236c1ce90b
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）；clang 列 = clang 23.1.7（brief 所写路径 22.1.8 在 -std=c++26 下 assert 崩溃）

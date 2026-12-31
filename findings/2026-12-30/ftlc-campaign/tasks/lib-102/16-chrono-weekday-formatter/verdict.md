@@ -1,6 +1,6 @@
-# 16-chrono-weekday-formatter - std::formatter<std::chrono::weekday>
+# lib-102/16-chrono-weekday-formatter — std::formatter<std::chrono::weekday>
 
-**判定：拒绝**
+**判定：支持**
 
 - **feature**：std::formatter<std::chrono::weekday>（P2592R3）
 - **page**：cppreference `en/cpp/chrono/weekday/formatter.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/chrono/weekday/formatter.html`
@@ -8,12 +8,9 @@
 
 | 编译器 | cc | run | stdout md5(12) | stdout |
 |---|---|---|---|---|
-| gcc | 124 | None | - | `` |
-| clang | 124 | None | - | `` |
-| ftlc | 124 | None | - | `` |
-- gcc error: `TIMEOUT`
-- clang error: `TIMEOUT`
-- ftlc error: `TIMEOUT`
-- clang 列说明：clang 22.1.8 在 -std=c++26 下因 libstdc++ 16.2.0 的 `_CwOperators`（constant_wrapper, deducing-this）触发断言 `isPRValue()` 崩溃（ExprClassification.cpp:72），故以 clang 23.1.7 对照列（cc=124 run=None）作为 clang 判定
+| gcc | 0 | 0 | bfa4097e7d39 | `[Wed Wed]\n` |
+| clang | 0 | 0 | bfa4097e7d39 | `[Wed Wed]\n` |
+| ftlc | 0 | 0 | bfa4097e7d39 | `[Wed Wed]\n` |
 - **三方同输出**：true
-- **环境**：ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 / clang 23.1.7 (control) / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）
+- **备注**：三方同编译同运行 rc=0 stdout md5=bfa4097e7d39
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）；clang 列 = clang 23.1.7（brief 所写路径 22.1.8 在 -std=c++26 下 assert 崩溃）

@@ -1,0 +1,582 @@
+{
+ "01-algorithm-ranges-generate-random": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:16: error: 'generate_random' is not a member of 'std::ranges'; did you mean 'generate_n'?\n    6 |   std::ranges::generate_random(v, gen);\n      |                ^~~~~~~~~~~~~~~\n      |                generate_n",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/01-algorithm-ranges-generate-random/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:16: error: no member named 'generate_random' in namespace 'std::ranges'; did you mean 'generate_n'?\n    6 |   std::ranges::generate_random(v, gen);\n      |                ^~~~~~~~~~~~~~~\n      |                generate_n\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/ranges_algo.h:1252:36: note: 'generate_n' declared here\n 1252 |   inline constexpr __generate_n_fn generate_n{};\n      |                                    ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:3: error: no matching function for call to object of type 'const __generate_n_fn'\n    6 |   std::ranges::generate_random(v, gen);\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/ranges_algo.h:1244:7: note: candidate function template not viable: requires 3 arguments, but 2 were provided\n 1244 |       operator()(_Out __first, iter_difference_t<_Out> __n, _Fp __gen) const\n      |       ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/01-algorithm-ranges-generate-random/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:8: error: use of undeclared identifier 'ranges'\n  6 │   std::ranges::generate_random(v, gen);\n    │        ^^^^^^ did you mean 'range'?\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/01-algorithm-ranges-generate-random/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:16: error: 'generate_random' is not a member of 'std::ranges'; did you mean 'generate_n | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/01-algorithm-ranges-generate-random/case.cpp:6:8: error: use of undeclared identifier 'ranges'",
+  "std": "c++26"
+ },
+ "02-algorithm-ranges-generate-random": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:16: error: 'generate_random' is not a member of 'std::ranges'; did you mean 'generate_n'?\n    6 |   std::ranges::generate_random(v, gen);\n      |                ^~~~~~~~~~~~~~~\n      |                generate_n",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/02-algorithm-ranges-generate-random/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:16: error: no member named 'generate_random' in namespace 'std::ranges'; did you mean 'generate_n'?\n    6 |   std::ranges::generate_random(v, gen);\n      |                ^~~~~~~~~~~~~~~\n      |                generate_n\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/ranges_algo.h:1252:36: note: 'generate_n' declared here\n 1252 |   inline constexpr __generate_n_fn generate_n{};\n      |                                    ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:3: error: no matching function for call to object of type 'const __generate_n_fn'\n    6 |   std::ranges::generate_random(v, gen);\n      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/ranges_algo.h:1244:7: note: candidate function template not viable: requires 3 arguments, but 2 were provided\n 1244 |       operator()(_Out __first, iter_difference_t<_Out> __n, _Fp __gen) const\n      |       ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/02-algorithm-ranges-generate-random/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:8: error: use of undeclared identifier 'ranges'\n  6 │   std::ranges::generate_random(v, gen);\n    │        ^^^^^^ did you mean 'range'?\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/02-algorithm-ranges-generate-random/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:16: error: 'generate_random' is not a member of 'std::ranges'; did you mean 'generate_n | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/02-algorithm-ranges-generate-random/case.cpp:6:8: error: use of undeclared identifier 'ranges'",
+  "std": "c++26"
+ },
+ "03-atomic-atomic-fetch-max": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/03-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/03-atomic-atomic-fetch-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/03-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/03-atomic-atomic-fetch-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/03-atomic-atomic-fetch-max/case.cpp:4:11: error: use of undeclared identifier 'atomic_fetch_max'\n  4 │   int r = std::atomic_fetch_max(&a, 9);\n    │           ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/03-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/03-atomic-atomic-fetch-max/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/03-atomic-atomic-fetch-max/case.cpp:4:11: error: use of undeclared identifier 'atomic_fetch_max'",
+  "std": "c++26"
+ },
+ "04-atomic-atomic-fetch-min": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f248b7132d68829e51779576ff126d80",
+   "out": "5 2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/04-atomic-atomic-fetch-min/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f248b7132d68829e51779576ff126d80",
+   "out": "5 2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/04-atomic-atomic-fetch-min/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp:4:11: error: use of undeclared identifier 'atomic_fetch_min'\n  4 │   int r = std::atomic_fetch_min(&a, 2);\n    │           ^^^\n\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp:5:12: error: use of undeclared identifier 'atomic_fetch_min_explicit'\n  5 │   int r2 = std::atomic_fetch_min_explicit(&a, 1, std::memory_order_acq_rel);\n    │            ^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/04-atomic-atomic-fetch-min/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/04-atomic-atomic-fetch-min/case.cpp:4:11: error: use of undeclared identifier 'atomic_fetch_min'",
+  "std": "c++26"
+ },
+ "05-atomic-atomic-fetch-xor": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f2b6c39bd7f9ee51b617a7e6b6af4cb9",
+   "out": "10 5 4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/05-atomic-atomic-fetch-xor/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/05-atomic-atomic-fetch-xor/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f2b6c39bd7f9ee51b617a7e6b6af4cb9",
+   "out": "10 5 4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/05-atomic-atomic-fetch-xor/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/05-atomic-atomic-fetch-xor/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f2b6c39bd7f9ee51b617a7e6b6af4cb9",
+   "out": "10 5 4\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/05-atomic-atomic-fetch-xor/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/05-atomic-atomic-fetch-xor/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=f2b6c39bd7f9",
+  "std": "c++26"
+ },
+ "06-atomic-atomic-ref-address": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/06-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/06-atomic-atomic-ref-address/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/06-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/06-atomic-atomic-ref-address/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/06-atomic-atomic-ref-address/case.cpp:5:26: error: no member function named 'address' in 'std::atomic_ref<int>'\n  5 │   printf(\"%d\\n\", (int)(r.address() == &x)); }\n    │                          ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/06-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/06-atomic-atomic-ref-address/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/06-atomic-atomic-ref-address/case.cpp:5:26: error: no member function named 'address' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "07-atomic-atomic-ref-address": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/07-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/07-atomic-atomic-ref-address/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/07-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/07-atomic-atomic-ref-address/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/07-atomic-atomic-ref-address/case.cpp:5:26: error: no member function named 'address' in 'std::atomic_ref<int>'\n  5 │   printf(\"%d\\n\", (int)(r.address() == &x)); }\n    │                          ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/07-atomic-atomic-ref-address/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/07-atomic-atomic-ref-address/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/07-atomic-atomic-ref-address/case.cpp:5:26: error: no member function named 'address' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "08-atomic-atomic-ref-fetch-max": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/08-atomic-atomic-ref-fetch-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/08-atomic-atomic-ref-fetch-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp:5:15: error: no member function named 'fetch_max' in 'std::atomic_ref<int>'\n  5 │   int old = r.fetch_max(9);\n    │               ^^^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/08-atomic-atomic-ref-fetch-max/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp:5:15: error: no member function named 'fetch_max' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "09-atomic-atomic-ref-fetch-max": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/09-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/09-atomic-atomic-ref-fetch-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fb1b37d7fdb67d2e73e8c3837c4cceec",
+   "out": "5 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/09-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/09-atomic-atomic-ref-fetch-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/09-atomic-atomic-ref-fetch-max/case.cpp:5:15: error: no member function named 'fetch_max' in 'std::atomic_ref<int>'\n  5 │   int old = r.fetch_max(9);\n    │               ^^^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/09-atomic-atomic-ref-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/09-atomic-atomic-ref-fetch-max/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/09-atomic-atomic-ref-fetch-max/case.cpp:5:15: error: no member function named 'fetch_max' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "10-atomic-atomic-ref-fetch-min": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2f363bc9f650f674a967b54f559917ff",
+   "out": "7 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/10-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/10-atomic-atomic-ref-fetch-min/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2f363bc9f650f674a967b54f559917ff",
+   "out": "7 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/10-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/10-atomic-atomic-ref-fetch-min/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/10-atomic-atomic-ref-fetch-min/case.cpp:5:15: error: no member function named 'fetch_min' in 'std::atomic_ref<int>'\n  5 │   int old = r.fetch_min(3);\n    │               ^^^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/10-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/10-atomic-atomic-ref-fetch-min/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/10-atomic-atomic-ref-fetch-min/case.cpp:5:15: error: no member function named 'fetch_min' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "11-atomic-atomic-ref-fetch-min": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2f363bc9f650f674a967b54f559917ff",
+   "out": "7 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/11-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/11-atomic-atomic-ref-fetch-min/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2f363bc9f650f674a967b54f559917ff",
+   "out": "7 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/11-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/11-atomic-atomic-ref-fetch-min/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/11-atomic-atomic-ref-fetch-min/case.cpp:5:15: error: no member function named 'fetch_min' in 'std::atomic_ref<int>'\n  5 │   int old = r.fetch_min(3);\n    │               ^^^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/11-atomic-atomic-ref-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/11-atomic-atomic-ref-fetch-min/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/11-atomic-atomic-ref-fetch-min/case.cpp:5:15: error: no member function named 'fetch_min' in 'std::atomic_ref<int>'",
+  "std": "c++26"
+ },
+ "12-atomic-atomic-ref-notify-all": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/12-atomic-atomic-ref-notify-all/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/12-atomic-atomic-ref-notify-all/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/12-atomic-atomic-ref-notify-all/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/12-atomic-atomic-ref-notify-all/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/12-atomic-atomic-ref-notify-all/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/12-atomic-atomic-ref-notify-all/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=b026324c6904",
+  "std": "c++26"
+ },
+ "13-atomic-atomic-fetch-max": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/13-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/13-atomic-atomic-fetch-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/13-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/13-atomic-atomic-fetch-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/13-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/13-atomic-atomic-fetch-max/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=47c8e7d68a23",
+  "std": "c++26"
+ },
+ "14-atomic-atomic-fetch-max": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/14-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/14-atomic-atomic-fetch-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/14-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/14-atomic-atomic-fetch-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "47c8e7d68a236ba1cb3e153784601c9b",
+   "out": "5 12\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/14-atomic-atomic-fetch-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/14-atomic-atomic-fetch-max/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=47c8e7d68a23",
+  "std": "c++26"
+ },
+ "15-atomic-atomic-fetch-min": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/15-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/15-atomic-atomic-fetch-min/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/15-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/15-atomic-atomic-fetch-min/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/15-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/15-atomic-atomic-fetch-min/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=4c236c1ce90b",
+  "std": "c++26"
+ },
+ "16-atomic-atomic-fetch-min": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/16-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/16-atomic-atomic-fetch-min/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/16-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/16-atomic-atomic-fetch-min/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4c236c1ce90b9849c77161344f174756",
+   "out": "5 2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/16-atomic-atomic-fetch-min/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/16-atomic-atomic-fetch-min/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=4c236c1ce90b",
+  "std": "c++26"
+ },
+ "17-chrono-day-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "814420e8281fd19ce42c99dec9f5fb64",
+   "out": "[15]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/17-chrono-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/17-chrono-day-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "814420e8281fd19ce42c99dec9f5fb64",
+   "out": "[15]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/17-chrono-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/17-chrono-day-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "814420e8281fd19ce42c99dec9f5fb64",
+   "out": "[15]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/17-chrono-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/17-chrono-day-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=814420e8281f",
+  "std": "c++26"
+ },
+ "18-chrono-duration-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9fcd0319c2634016de054d4de62c8912",
+   "out": "[1500ms 01.500]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/18-chrono-duration-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/18-chrono-duration-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9fcd0319c2634016de054d4de62c8912",
+   "out": "[1500ms 01.500]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/18-chrono-duration-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/18-chrono-duration-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9fcd0319c2634016de054d4de62c8912",
+   "out": "[1500ms 01.500]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/18-chrono-duration-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/18-chrono-duration-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9fcd0319c263",
+  "std": "c++26"
+ },
+ "19-chrono-leap-second-hash": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:6:19: error: 'leap_seconds' was not declared in this scope\n    6 |   const auto &t = leap_seconds();\n      |                   ^~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/19-chrono-leap-second-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:6:19: error: use of undeclared identifier 'leap_seconds'; did you mean 'leap_second'?\n    6 |   const auto &t = leap_seconds();\n      |                   ^~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/chrono:2860:11: note: 'leap_second' declared here\n 2860 |     class leap_second\n      |           ^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/19-chrono-leap-second-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:5:13: error: FTLC does not support a time-zone database (time zones other than UTC)\n  5 │   std::hash<leap_second> h;\n    │             ^^^^^^^^^^^\n\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:6:19: error: use of undeclared identifier 'leap_seconds'\n  6 │   const auto &t = leap_seconds();\n    │                   ^^^^^^^^^^^^\n    note: 2 follow-on errors suppressed\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/19-chrono-leap-second-hash/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:6:19: error: 'leap_seconds' was not declared in this scope | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/19-chrono-leap-second-hash/case.cpp:5:13: error: FTLC does not support a time-zone database (time zones other than UTC)",
+  "std": "c++26"
+ },
+ "20-chrono-leap-second-hash": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:6:19: error: 'leap_seconds' was not declared in this scope\n    6 |   const auto &t = leap_seconds();\n      |                   ^~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/20-chrono-leap-second-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:6:19: error: use of undeclared identifier 'leap_seconds'; did you mean 'leap_second'?\n    6 |   const auto &t = leap_seconds();\n      |                   ^~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/chrono:2860:11: note: 'leap_second' declared here\n 2860 |     class leap_second\n      |           ^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/20-chrono-leap-second-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:5:13: error: FTLC does not support a time-zone database (time zones other than UTC)\n  5 │   std::hash<leap_second> h;\n    │             ^^^^^^^^^^^\n\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:6:19: error: use of undeclared identifier 'leap_seconds'\n  6 │   const auto &t = leap_seconds();\n    │                   ^^^^^^^^^^^^\n    note: 2 follow-on errors suppressed\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-101/work/lib-101/20-chrono-leap-second-hash/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:6:19: error: 'leap_seconds' was not declared in this scope | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-101/20-chrono-leap-second-hash/case.cpp:5:13: error: FTLC does not support a time-zone database (time zones other than UTC)",
+  "std": "c++26"
+ }
+}

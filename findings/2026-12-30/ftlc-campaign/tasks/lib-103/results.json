@@ -1,0 +1,582 @@
+{
+ "01-chrono-year-month-day-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/01-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/01-chrono-year-month-day-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/01-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/01-chrono-year-month-day-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/01-chrono-year-month-day-hash/case.cpp:4:3: error: use of undeclared identifier 'hash'\n  4 │   std::hash<std::chrono::year_month_day> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/01-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/01-chrono-year-month-day-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/01-chrono-year-month-day-hash/case.cpp:4:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "02-chrono-year-month-day-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/02-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/02-chrono-year-month-day-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/02-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/02-chrono-year-month-day-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/02-chrono-year-month-day-hash/case.cpp:4:3: error: use of undeclared identifier 'hash'\n  4 │   std::hash<std::chrono::year_month_day> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/02-chrono-year-month-day-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/02-chrono-year-month-day-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/02-chrono-year-month-day-hash/case.cpp:4:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "03-chrono-year-month-weekday-last-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "db7d65809ebaf1b32bbada05ced147fb",
+   "out": "[2024/Jun/Thu[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/03-chrono-year-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/03-chrono-year-month-weekday-last-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "db7d65809ebaf1b32bbada05ced147fb",
+   "out": "[2024/Jun/Thu[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/03-chrono-year-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/03-chrono-year-month-weekday-last-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "db7d65809ebaf1b32bbada05ced147fb",
+   "out": "[2024/Jun/Thu[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/03-chrono-year-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/03-chrono-year-month-weekday-last-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=db7d65809eba",
+  "std": "c++26"
+ },
+ "04-chrono-year-month-weekday-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/04-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/04-chrono-year-month-weekday-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/04-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/04-chrono-year-month-weekday-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/04-chrono-year-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<year_month_weekday_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/04-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/04-chrono-year-month-weekday-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/04-chrono-year-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "05-chrono-year-month-weekday-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/05-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/05-chrono-year-month-weekday-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/05-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/05-chrono-year-month-weekday-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/05-chrono-year-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<year_month_weekday_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/05-chrono-year-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/05-chrono-year-month-weekday-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/05-chrono-year-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "06-chrono-year-month-weekday-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7fceebde88e405f97561f20d742d65ed",
+   "out": "[2024/Jun/Thu[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/06-chrono-year-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/06-chrono-year-month-weekday-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7fceebde88e405f97561f20d742d65ed",
+   "out": "[2024/Jun/Thu[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/06-chrono-year-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/06-chrono-year-month-weekday-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7fceebde88e405f97561f20d742d65ed",
+   "out": "[2024/Jun/Thu[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/06-chrono-year-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/06-chrono-year-month-weekday-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=7fceebde88e4",
+  "std": "c++26"
+ },
+ "07-chrono-year-month-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "415e3dcaf10f4f0718b650765b9c4466",
+   "out": "[2025/Dec]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/07-chrono-year-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/07-chrono-year-month-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "415e3dcaf10f4f0718b650765b9c4466",
+   "out": "[2025/Dec]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/07-chrono-year-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/07-chrono-year-month-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "415e3dcaf10f4f0718b650765b9c4466",
+   "out": "[2025/Dec]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/07-chrono-year-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/07-chrono-year-month-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=415e3dcaf10f",
+  "std": "c++26"
+ },
+ "08-chrono-year-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8335e88a758d08dff3a521a12b648a47",
+   "out": "[2026]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/08-chrono-year-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/08-chrono-year-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8335e88a758d08dff3a521a12b648a47",
+   "out": "[2026]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/08-chrono-year-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/08-chrono-year-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8335e88a758d08dff3a521a12b648a47",
+   "out": "[2026]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/08-chrono-year-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/08-chrono-year-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=8335e88a758d",
+  "std": "c++26"
+ },
+ "09-chrono-zoned-time-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "acd8a3a1332f812e9c0f7e50b8e602e3",
+   "out": "[00:00]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/09-chrono-zoned-time-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/09-chrono-zoned-time-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "acd8a3a1332f812e9c0f7e50b8e602e3",
+   "out": "[00:00]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/09-chrono-zoned-time-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/09-chrono-zoned-time-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "acd8a3a1332f812e9c0f7e50b8e602e3",
+   "out": "[00:00]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/09-chrono-zoned-time-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/09-chrono-zoned-time-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=acd8a3a1332f",
+  "std": "c++26"
+ },
+ "10-chrono-zoned-time-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/10-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/10-chrono-zoned-time-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/10-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/10-chrono-zoned-time-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/10-chrono-zoned-time-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<zoned_time<seconds>> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/10-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/10-chrono-zoned-time-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/10-chrono-zoned-time-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "11-chrono-zoned-time-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/11-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/11-chrono-zoned-time-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/11-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/11-chrono-zoned-time-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/11-chrono-zoned-time-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<zoned_time<seconds>> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/11-chrono-zoned-time-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/11-chrono-zoned-time-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/11-chrono-zoned-time-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "12-container-inplace-vector": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "e198ae88d826e223dea5ada4c64855f3",
+   "out": "2 3 cde 0\n1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/12-container-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/12-container-inplace-vector/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "e198ae88d826e223dea5ada4c64855f3",
+   "out": "2 3 cde 0\n1\n",
+   "err": "In file included from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/12-container-inplace-vector/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:853:20: warning: 'is_trivial_v<std::basic_string<char>>' is deprecated: use 'is_trivially_default_constructible_v && is_trivially_copyable_v' instead [-Wdeprecated-declarations]\n  853 |             if constexpr (is_trivial_v<_Tp>)\n      |                           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:81:9: note: in instantiation of member function 'std::inplace_vector<std::basic_string<char>, 3>::_M_init' requested here\n   81 |       { _M_init(); }\n      |         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/12-container-inplace-vector/case.cpp:4:49: note: in instantiation of member function 'std::inplace_vector<std::basic_string<char>, 3>::inplace_vector' requested here\n    4 | int main(){ std::inplace_vector<std::string, 3> v;\n      |                                                 ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3660:3: note: 'is_trivial_v<std::basic_string<char>>' has been explicitly marked deprecated here\n 3660 |   _GLIBCXX26_DEPRECATED_SUGGEST(\"is_trivially_default_constructible_v && is_trivially_copyable_v\")\n      |   ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:160:45: note: expanded from macro '_GLIBCXX26_DEPRECATED_SUGGEST'\n  160 | # define _GLIBCXX26_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n      |                                             ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n  112 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n      |                   ^\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/12-container-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/12-container-inplace-vector/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "e198ae88d826e223dea5ada4c64855f3",
+   "out": "2 3 cde 0\n1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/12-container-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/12-container-inplace-vector/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=e198ae88d826",
+  "std": "c++26"
+ },
+ "13-container-inplace-vector-erase2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "234c7c9affe63c05e766ac431b22fa90",
+   "out": "3 1 2 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/13-container-inplace-vector-erase2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/13-container-inplace-vector-erase2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "234c7c9affe63c05e766ac431b22fa90",
+   "out": "3 1 2 3\n",
+   "err": "In file included from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/13-container-inplace-vector-erase2/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:853:20: warning: 'is_trivial_v<int>' is deprecated: use 'is_trivially_default_constructible_v && is_trivially_copyable_v' instead [-Wdeprecated-declarations]\n  853 |             if constexpr (is_trivial_v<_Tp>)\n      |                           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:128:2: note: in instantiation of member function 'std::inplace_vector<int, 8>::_M_init' requested here\n  128 |         _M_init();\n      |         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/13-container-inplace-vector-erase2/case.cpp:3:40: note: in instantiation of member function 'std::inplace_vector<int, 8>::inplace_vector' requested here\n    3 | int main(){ std::inplace_vector<int,8> v{1,2,3,2,4,2};\n      |                                        ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3660:3: note: 'is_trivial_v<int>' has been explicitly marked deprecated here\n 3660 |   _GLIBCXX26_DEPRECATED_SUGGEST(\"is_trivially_default_constructible_v && is_trivially_copyable_v\")\n      |   ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:160:45: note: expanded from macro '_GLIBCXX26_DEPRECATED_SUGGEST'\n  160 | # define _GLIBCXX26_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n      |                                             ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n  112 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n      |                   ^\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/13-container-inplace-vector-erase2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/13-container-inplace-vector-erase2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "234c7c9affe63c05e766ac431b22fa90",
+   "out": "3 1 2 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/13-container-inplace-vector-erase2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/13-container-inplace-vector-erase2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=234c7c9affe6",
+  "std": "c++26"
+ },
+ "14-container-inplace-vector-inplace-vector": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7a26ddc06d26928419777a39d4c79cd0",
+   "out": "3 4 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/14-container-inplace-vector-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/14-container-inplace-vector-inplace-vector/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7a26ddc06d26928419777a39d4c79cd0",
+   "out": "3 4 3\n",
+   "err": "In file included from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/14-container-inplace-vector-inplace-vector/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:853:20: warning: 'is_trivial_v<int>' is deprecated: use 'is_trivially_default_constructible_v && is_trivially_copyable_v' instead [-Wdeprecated-declarations]\n  853 |             if constexpr (is_trivial_v<_Tp>)\n      |                           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:128:2: note: in instantiation of member function 'std::inplace_vector<int, 4>::_M_init' requested here\n  128 |         _M_init();\n      |         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/14-container-inplace-vector-inplace-vector/case.cpp:3:41: note: in instantiation of member function 'std::inplace_vector<int, 4>::inplace_vector' requested here\n    3 | int main(){ std::inplace_vector<int, 4> v{1,2,3};\n      |                                         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3660:3: note: 'is_trivial_v<int>' has been explicitly marked deprecated here\n 3660 |   _GLIBCXX26_DEPRECATED_SUGGEST(\"is_trivially_default_constructible_v && is_trivially_copyable_v\")\n      |   ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:160:45: note: expanded from macro '_GLIBCXX26_DEPRECATED_SUGGEST'\n  160 | # define _GLIBCXX26_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n      |                                             ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n  112 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n      |                   ^\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/14-container-inplace-vector-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/14-container-inplace-vector-inplace-vector/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "7a26ddc06d26928419777a39d4c79cd0",
+   "out": "3 4 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/14-container-inplace-vector-inplace-vector/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/14-container-inplace-vector-inplace-vector/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=7a26ddc06d26",
+  "std": "c++26"
+ },
+ "15-container-inplace-vector-operator-cmp": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ca2b5716c136493d670c362a7a2b3c2c",
+   "out": "1 1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/15-container-inplace-vector-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/15-container-inplace-vector-operator-cmp/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ca2b5716c136493d670c362a7a2b3c2c",
+   "out": "1 1 1\n",
+   "err": "In file included from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/15-container-inplace-vector-operator-cmp/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:853:20: warning: 'is_trivial_v<int>' is deprecated: use 'is_trivially_default_constructible_v && is_trivially_copyable_v' instead [-Wdeprecated-declarations]\n  853 |             if constexpr (is_trivial_v<_Tp>)\n      |                           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:128:2: note: in instantiation of member function 'std::inplace_vector<int, 4>::_M_init' requested here\n  128 |         _M_init();\n      |         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/15-container-inplace-vector-operator-cmp/case.cpp:4:40: note: in instantiation of member function 'std::inplace_vector<int, 4>::inplace_vector' requested here\n    4 | int main(){ std::inplace_vector<int,4> a{1,2}, b{1,3}, c{1,2};\n      |                                        ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3660:3: note: 'is_trivial_v<int>' has been explicitly marked deprecated here\n 3660 |   _GLIBCXX26_DEPRECATED_SUGGEST(\"is_trivially_default_constructible_v && is_trivially_copyable_v\")\n      |   ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:160:45: note: expanded from macro '_GLIBCXX26_DEPRECATED_SUGGEST'\n  160 | # define _GLIBCXX26_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n      |                                             ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n  112 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n      |                   ^\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/15-container-inplace-vector-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/15-container-inplace-vector-operator-cmp/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ca2b5716c136493d670c362a7a2b3c2c",
+   "out": "1 1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/15-container-inplace-vector-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/15-container-inplace-vector-operator-cmp/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ca2b5716c136",
+  "std": "c++26"
+ },
+ "16-container-inplace-vector-swap2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "64660ead1827b35a95a2b266c08deea6",
+   "out": "3 2 3 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/16-container-inplace-vector-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/16-container-inplace-vector-swap2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "64660ead1827b35a95a2b266c08deea6",
+   "out": "3 2 3 1\n",
+   "err": "In file included from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/16-container-inplace-vector-swap2/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:853:20: warning: 'is_trivial_v<int>' is deprecated: use 'is_trivially_default_constructible_v && is_trivially_copyable_v' instead [-Wdeprecated-declarations]\n  853 |             if constexpr (is_trivial_v<_Tp>)\n      |                           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/inplace_vector:128:2: note: in instantiation of member function 'std::inplace_vector<int, 4>::_M_init' requested here\n  128 |         _M_init();\n      |         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/16-container-inplace-vector-swap2/case.cpp:3:40: note: in instantiation of member function 'std::inplace_vector<int, 4>::inplace_vector' requested here\n    3 | int main(){ std::inplace_vector<int,4> a{1,2}, b{3,4,5};\n      |                                        ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/type_traits:3660:3: note: 'is_trivial_v<int>' has been explicitly marked deprecated here\n 3660 |   _GLIBCXX26_DEPRECATED_SUGGEST(\"is_trivially_default_constructible_v && is_trivially_copyable_v\")\n      |   ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:160:45: note: expanded from macro '_GLIBCXX26_DEPRECATED_SUGGEST'\n  160 | # define _GLIBCXX26_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)\n      |                                             ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'\n  112 |   __attribute__ ((__deprecated__ (\"use '\" ALT \"' instead\")))\n      |                   ^\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/16-container-inplace-vector-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/16-container-inplace-vector-swap2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "64660ead1827b35a95a2b266c08deea6",
+   "out": "3 2 3 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/16-container-inplace-vector-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/16-container-inplace-vector-swap2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=64660ead1827",
+  "std": "c++26"
+ },
+ "17-container-mdspan-full-extent": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/17-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/17-container-mdspan-full-extent/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/17-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/17-container-mdspan-full-extent/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/17-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/17-container-mdspan-full-extent/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec",
+  "std": "c++26"
+ },
+ "18-container-mdspan-full-extent": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/18-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/18-container-mdspan-full-extent/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/18-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/18-container-mdspan-full-extent/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/18-container-mdspan-full-extent/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/18-container-mdspan-full-extent/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec",
+  "std": "c++26"
+ },
+ "19-container-mdspan-layout-left-padded": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ff2839a93b3e6e020e1e24c4948ab943",
+   "out": "4 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/19-container-mdspan-layout-left-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/19-container-mdspan-layout-left-padded/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ff2839a93b3e6e020e1e24c4948ab943",
+   "out": "4 9\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/19-container-mdspan-layout-left-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/19-container-mdspan-layout-left-padded/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/19-container-mdspan-layout-left-padded/case.cpp:3:28: error: 'std::layout_left_padded' does not name a type\n  3 │ int main(){ using M = std::layout_left_padded<2>::mapping<std::dextents<int,2>>;\n    │                            ^^^^^^^^^^^^^^^^^^\n    note: 2 follow-on errors suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/19-container-mdspan-layout-left-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/19-container-mdspan-layout-left-padded/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/19-container-mdspan-layout-left-padded/case.cpp:3:28: error: 'std::layout_left_padded' does not name a type",
+  "std": "c++26"
+ },
+ "20-container-mdspan-layout-right-padded": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": -6,
+   "md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "out": "",
+   "err": "\n[run stderr] /mnt/sda1/gccdev/install/include/c++/16.2.0/mdspan:2329: constexpr std::__mdspan::_PaddedStorage<_PaddingValue, _Extents, _LayoutTraits>::_PaddedStorage(const _Extents&, _IndexType) [with long unsigned int _PaddingValue = 2; _Extents = std::extents<int, 18446744073709551615, 18446744073709551615>; _LayoutTraits = std::__mdspan::_RightPaddedLayoutTraits<2>; _IndexType = int]: Assertion 'cmp_equal(_",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/20-container-mdspan-layout-right-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/20-container-mdspan-layout-right-padded/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": -6,
+   "md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "out": "",
+   "err": "\n[run stderr] /mnt/sda1/gccdev/install/include/c++/16.2.0/mdspan:2329: std::__mdspan::_PaddedStorage<2, std::extents<int, 18446744073709551615, 18446744073709551615>, std::__mdspan::_RightPaddedLayoutTraits<2>>::_PaddedStorage(const _Extents &, _IndexType) [_PaddingValue = 2, _Extents = std::extents<int, 18446744073709551615, 18446744073709551615>, _LayoutTraits = std::__mdspan::_RightPaddedLayoutTraits<2>]: As",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/20-container-mdspan-layout-right-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/20-container-mdspan-layout-right-padded/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/20-container-mdspan-layout-right-padded/case.cpp:3:28: error: 'std::layout_right_padded' does not name a type\n  3 │ int main(){ using M = std::layout_right_padded<2>::mapping<std::dextents<int,2>>;\n    │                            ^^^^^^^^^^^^^^^^^^^\n    note: 2 follow-on errors suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/20-container-mdspan-layout-right-padded/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-103/work/lib-103/20-container-mdspan-layout-right-padded/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-103/20-container-mdspan-layout-right-padded/case.cpp:3:28: error: 'std::layout_right_padded' does not name a type",
+  "std": "c++26"
+ }
+}

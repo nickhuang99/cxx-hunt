@@ -1,0 +1,16 @@
+dedup search for lib-103/20-container-mdspan-layout-right-padded
+feature: std::layout_right_padded
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=7)
+   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression (score=7)
+   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=6)
+   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class (score=6)
+   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=6)
+   #147 [closed] A concept with the same name as a class template of an outer namespace is not found in `template<C T>` (score=6)
+   #215 [closed] Crash (signal 11) on the address of a const global with a flexible array member of pointers (score=6)
+   #217 [open] Wrong code when a program has C and C++ files: a static member function callback is not called when a struct member has another name in C++ (Mbed TLS) (score=6)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue layout_right_padded ftlc
+   status: curl-rc=7 

@@ -1,0 +1,582 @@
+{
+ "01-chrono-leap-second-operator-cmp": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp:4:19: error: 'leap_seconds' was not declared in this scope\n    4 |   const auto &v = leap_seconds();\n      |                   ^~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/01-chrono-leap-second-operator-cmp/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp:4:19: error: use of undeclared identifier 'leap_seconds'; did you mean 'leap_second'?\n    4 |   const auto &v = leap_seconds();\n      |                   ^~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/chrono:2860:11: note: 'leap_second' declared here\n 2860 |     class leap_second\n      |           ^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/01-chrono-leap-second-operator-cmp/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp:4:19: error: use of undeclared identifier 'leap_seconds'\n  4 │   const auto &v = leap_seconds();\n    │                   ^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/01-chrono-leap-second-operator-cmp/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp:4:19: error: 'leap_seconds' was not declared in this scope | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/01-chrono-leap-second-operator-cmp/case.cpp:4:19: error: use of undeclared identifier 'leap_seconds'",
+  "std": "c++26"
+ },
+ "02-chrono-month-day-last-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5e0277b04225ba5d1c309cfc58e11c22",
+   "out": "[Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/02-chrono-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/02-chrono-month-day-last-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5e0277b04225ba5d1c309cfc58e11c22",
+   "out": "[Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/02-chrono-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/02-chrono-month-day-last-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5e0277b04225ba5d1c309cfc58e11c22",
+   "out": "[Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/02-chrono-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/02-chrono-month-day-last-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=5e0277b04225",
+  "std": "c++26"
+ },
+ "03-chrono-month-day-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/03-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/03-chrono-month-day-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/03-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/03-chrono-month-day-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/03-chrono-month-day-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<month_day_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/03-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/03-chrono-month-day-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/03-chrono-month-day-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "04-chrono-month-day-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/04-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/04-chrono-month-day-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/04-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/04-chrono-month-day-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/04-chrono-month-day-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<month_day_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/04-chrono-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/04-chrono-month-day-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/04-chrono-month-day-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "05-chrono-month-day-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "14ac9cec11490ae1ca661eb5fba7f022",
+   "out": "[Jul/04]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/05-chrono-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/05-chrono-month-day-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "14ac9cec11490ae1ca661eb5fba7f022",
+   "out": "[Jul/04]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/05-chrono-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/05-chrono-month-day-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "14ac9cec11490ae1ca661eb5fba7f022",
+   "out": "[Jul/04]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/05-chrono-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/05-chrono-month-day-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=14ac9cec1149",
+  "std": "c++26"
+ },
+ "06-chrono-month-weekday-last-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21f2aaaf95ac9a1e94b9e5660c1d14dc",
+   "out": "[May/Tue[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/06-chrono-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/06-chrono-month-weekday-last-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21f2aaaf95ac9a1e94b9e5660c1d14dc",
+   "out": "[May/Tue[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/06-chrono-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/06-chrono-month-weekday-last-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21f2aaaf95ac9a1e94b9e5660c1d14dc",
+   "out": "[May/Tue[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/06-chrono-month-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/06-chrono-month-weekday-last-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=21f2aaaf95ac",
+  "std": "c++26"
+ },
+ "07-chrono-month-weekday-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/07-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/07-chrono-month-weekday-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/07-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/07-chrono-month-weekday-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/07-chrono-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<month_weekday_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/07-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/07-chrono-month-weekday-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/07-chrono-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "08-chrono-month-weekday-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/08-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/08-chrono-month-weekday-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/08-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/08-chrono-month-weekday-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/08-chrono-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<month_weekday_last> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/08-chrono-month-weekday-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/08-chrono-month-weekday-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/08-chrono-month-weekday-last-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "09-chrono-month-weekday-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "059c3746cadccd4a1b93051a793dc42a",
+   "out": "[May/Tue[3]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/09-chrono-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/09-chrono-month-weekday-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "059c3746cadccd4a1b93051a793dc42a",
+   "out": "[May/Tue[3]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/09-chrono-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/09-chrono-month-weekday-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "059c3746cadccd4a1b93051a793dc42a",
+   "out": "[May/Tue[3]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/09-chrono-month-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/09-chrono-month-weekday-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=059c3746cadc",
+  "std": "c++26"
+ },
+ "10-chrono-month-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a9793210110d80151a9965c7c3f3e3e5",
+   "out": "[Mar Mar]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/10-chrono-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/10-chrono-month-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a9793210110d80151a9965c7c3f3e3e5",
+   "out": "[Mar Mar]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/10-chrono-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/10-chrono-month-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a9793210110d80151a9965c7c3f3e3e5",
+   "out": "[Mar Mar]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/10-chrono-month-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/10-chrono-month-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=a9793210110d",
+  "std": "c++26"
+ },
+ "11-chrono-time-point-common-type": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/11-chrono-time-point-common-type/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/11-chrono-time-point-common-type/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/11-chrono-time-point-common-type/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/11-chrono-time-point-common-type/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/11-chrono-time-point-common-type/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/11-chrono-time-point-common-type/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=b026324c6904",
+  "std": "c++26"
+ },
+ "12-chrono-time-point-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/12-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/12-chrono-time-point-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/12-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/12-chrono-time-point-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/12-chrono-time-point-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<sys_time<milliseconds>> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/12-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/12-chrono-time-point-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/12-chrono-time-point-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "13-chrono-time-point-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/13-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/13-chrono-time-point-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/13-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/13-chrono-time-point-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/13-chrono-time-point-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'\n  5 │   std::hash<sys_time<milliseconds>> h;\n    │   ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/13-chrono-time-point-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/13-chrono-time-point-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/13-chrono-time-point-hash/case.cpp:5:3: error: use of undeclared identifier 'hash'",
+  "std": "c++26"
+ },
+ "14-chrono-weekday-indexed-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "16d80c5df779728f694ee1bf2c5366f7",
+   "out": "[Mon[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/14-chrono-weekday-indexed-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/14-chrono-weekday-indexed-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "16d80c5df779728f694ee1bf2c5366f7",
+   "out": "[Mon[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/14-chrono-weekday-indexed-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/14-chrono-weekday-indexed-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "16d80c5df779728f694ee1bf2c5366f7",
+   "out": "[Mon[2]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/14-chrono-weekday-indexed-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/14-chrono-weekday-indexed-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=16d80c5df779",
+  "std": "c++26"
+ },
+ "15-chrono-weekday-last-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "545552cfa6d7ff725c39dbd906c2ab78",
+   "out": "[Fri[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/15-chrono-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/15-chrono-weekday-last-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "545552cfa6d7ff725c39dbd906c2ab78",
+   "out": "[Fri[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/15-chrono-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/15-chrono-weekday-last-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "545552cfa6d7ff725c39dbd906c2ab78",
+   "out": "[Fri[last]]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/15-chrono-weekday-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/15-chrono-weekday-last-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=545552cfa6d7",
+  "std": "c++26"
+ },
+ "16-chrono-weekday-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bfa4097e7d390f0a00e1f81b87c26bc2",
+   "out": "[Wed Wed]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/16-chrono-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/16-chrono-weekday-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bfa4097e7d390f0a00e1f81b87c26bc2",
+   "out": "[Wed Wed]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/16-chrono-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/16-chrono-weekday-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bfa4097e7d390f0a00e1f81b87c26bc2",
+   "out": "[Wed Wed]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/16-chrono-weekday-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/16-chrono-weekday-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=bfa4097e7d39",
+  "std": "c++26"
+ },
+ "17-chrono-year-month-day-last-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bdbba5972feeacd933ce502e5b9f8afa",
+   "out": "[2024/Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/17-chrono-year-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/17-chrono-year-month-day-last-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bdbba5972feeacd933ce502e5b9f8afa",
+   "out": "[2024/Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/17-chrono-year-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/17-chrono-year-month-day-last-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "bdbba5972feeacd933ce502e5b9f8afa",
+   "out": "[2024/Feb/last]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/17-chrono-year-month-day-last-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/17-chrono-year-month-day-last-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=bdbba5972fee",
+  "std": "c++26"
+ },
+ "18-chrono-year-month-day-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/18-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/18-chrono-year-month-day-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/18-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/18-chrono-year-month-day-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/18-chrono-year-month-day-last-hash/case.cpp:5:47: error: std::hash has no specialization for 'std::chrono::year_month_day_last'\n  5 │   std::hash<std::chrono::year_month_day_last> h;\n    │                                               ^\n    note: 2 follow-on errors suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/18-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/18-chrono-year-month-day-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/18-chrono-year-month-day-last-hash/case.cpp:5:47: error: std::hash has no specialization for 'std::chrono::year_month_day_last'",
+  "std": "c++26"
+ },
+ "19-chrono-year-month-day-last-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/19-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/19-chrono-year-month-day-last-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/19-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/19-chrono-year-month-day-last-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/19-chrono-year-month-day-last-hash/case.cpp:5:47: error: std::hash has no specialization for 'std::chrono::year_month_day_last'\n  5 │   std::hash<std::chrono::year_month_day_last> h;\n    │                                               ^\n    note: 2 follow-on errors suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/19-chrono-year-month-day-last-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/19-chrono-year-month-day-last-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/19-chrono-year-month-day-last-hash/case.cpp:5:47: error: std::hash has no specialization for 'std::chrono::year_month_day_last'",
+  "std": "c++26"
+ },
+ "20-chrono-year-month-day-formatter": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d155b2a2b191535c7d77f55d8a8fea9f",
+   "out": "[2024-03-15]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/20-chrono-year-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/20-chrono-year-month-day-formatter/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d155b2a2b191535c7d77f55d8a8fea9f",
+   "out": "[2024-03-15]\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/20-chrono-year-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/20-chrono-year-month-day-formatter/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "d155b2a2b191535c7d77f55d8a8fea9f",
+   "out": "[2024-03-15]\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-102/20-chrono-year-month-day-formatter/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-102/work/lib-102/20-chrono-year-month-day-formatter/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=d155b2a2b191",
+  "std": "c++26"
+ }
+}

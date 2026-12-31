@@ -1,0 +1,16 @@
+dedup search for lib-103/10-chrono-zoned-time-hash
+feature: std::hash<std::chrono::zoned_time>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=7)
+   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=6)
+   #706 [closed] C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name (score=6)
+   #905 [open] C++: frontend template instantiation, overload resolution, and unevaluated return-type deduction optimizations (up to 2.77x faster) (score=6)
+   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=5)
+   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=5)
+   #31 [open] x64-linux: `EDQUOT`, `POLLRDHUP`, `P_PID` and three other names are missing from the system headers (score=5)
+   #81 [open] a64-macos: <mach/mach.h> lacks vm_allocate, VM_FLAGS_ANYWHERE, mach_host_self and host_statistics64 (used by ggml / llama.cpp) (score=5)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::zoned_time> ftlc
+   status: curl-rc=7 

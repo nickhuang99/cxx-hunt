@@ -1,0 +1,16 @@
+dedup search for lib-102/13-chrono-time-point-hash
+feature: std::hash<std::chrono::time_point>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=7)
+   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=6)
+   #592 [closed] __has_builtin(__builtin_assoc_barrier) returns 1 but the builtin is undeclared (score=6)
+   #706 [closed] C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name (score=6)
+   #746 [closed] `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS` (score=6)
+   #905 [open] C++: frontend template instantiation, overload resolution, and unevaluated return-type deduction optimizations (up to 2.77x faster) (score=6)
+   #971 [open] Feature request: source-specific multicast (`struct ip_mreq_source`, `IP_ADD_SOURCE_MEMBERSHIP`, `MCAST_JOIN_SOURCE_GROUP`, ...) (score=6)
+   #1137 [open] C++23: time_point::min and max ignore customized duration_values (score=6)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::time_point> ftlc
+   status: curl-rc=7 

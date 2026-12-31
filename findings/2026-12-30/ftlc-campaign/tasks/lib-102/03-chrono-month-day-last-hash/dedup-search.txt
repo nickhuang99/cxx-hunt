@@ -1,0 +1,16 @@
+dedup search for lib-102/03-chrono-month-day-last-hash
+feature: std::hash<std::chrono::month_day_last>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=7)
+   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=6)
+   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=5)
+   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=5)
+   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=5)
+   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=5)
+   #253 [open] Linking: a name from a header is undeclared in the third file when a header it includes tests its own macro (score=5)
+   #404 [closed] Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejected if `hash` is something else (score=5)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::month_day_last> ftlc
+   status: curl-rc=7 

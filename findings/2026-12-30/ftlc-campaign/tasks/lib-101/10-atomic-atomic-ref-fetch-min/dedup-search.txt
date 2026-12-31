@@ -1,0 +1,16 @@
+dedup search for lib-101/10-atomic-atomic-ref-fetch-min
+feature: std::atomic_ref<T>::fetch_min
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing (score=8)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=6)
+   #258 [closed] C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view` (score=6)
+   #447 [open] 12 valid C++23 snippets are rejected (reduced from a large C++ application) (score=6)
+   #881 [closed] [0.5.0 build regression] Clang 23 cannot emit the conditional assignment to Type::atomic or Type::vol (score=6)
+   #1106 [open] C++: inline on a friend declaration is lost when the definition follows the class in a header (score=6)
+   #8 [closed] Wrong code: an unrelated header in an earlier translation unit changes a function template’s type lookup (score=5)
+   #20 [closed] toml++ parser cannot resolve node::ref_cast<table> (score=5)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue atomic_ref<T>::fetch_min ftlc
+   status: curl-rc=7 

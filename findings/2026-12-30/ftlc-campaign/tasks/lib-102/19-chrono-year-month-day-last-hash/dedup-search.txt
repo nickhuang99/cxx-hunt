@@ -1,0 +1,16 @@
+dedup search for lib-102/19-chrono-year-month-day-last-hash
+feature: std::hash<std::chrono::year_month_day_last>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #404 [closed] Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejected if `hash` is something else (score=6)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=5)
+   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=5)
+   #262 [closed] C++: a partial specialization of `std::hash` is not found if an alias names the container before it (score=5)
+   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=5)
+   #753 [open] `std::chrono::parse` mis-handles field width for `%F` and `%S` (score=5)
+   #778 [open] `std::chrono::parse` does not implement the `%U` and `%W` week-number flags (score=5)
+   #1146 [open] C++23: custom-traits basic_string and basic_string_view incorrectly enable incompatible std::hash specializations (score=5)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::year_month_day_last> ftlc
+   status: curl-rc=7 

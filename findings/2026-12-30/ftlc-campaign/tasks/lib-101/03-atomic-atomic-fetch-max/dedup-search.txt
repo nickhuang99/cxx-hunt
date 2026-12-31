@@ -1,14 +1,16 @@
-# dedup search for std::atomic_fetch_max / atomic_fetch_max_explicit (atomic/atomic fetch max)
-source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
-query tokens: atomic fetch atomic fetch explicit
-hits: 7
-  #277 `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing
-  #328 C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min
-  #525 Linux: pthread_create can leave the creating thread with the wrong signal mask when the ne
-  #704 a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds
-  #994 C++23 library: atomic_ref compares padding and exposes invalid floating-point bitwise oper
-  #1054 C++23: concurrent ios_base::xalloc calls return duplicate storage indices
-  #1293 C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.types.float]
+dedup search for lib-101/03-atomic-atomic-fetch-max
+feature: std::atomic_fetch_max / atomic_fetch_max_explicit
+date: 2026-12-31
 
-local repo grep for known family:
-  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=6)
+   #277 [open] `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing (score=6)
+   #706 [closed] C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name (score=6)
+   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=5)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=5)
+   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=5)
+   #121 [closed] A concept with the same name as a std:: class template is rejected in template <C T> (score=5)
+   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=5)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue atomic_fetch_max / atomic_fetch_max_explicit ftlc
+   status: curl-rc=7 

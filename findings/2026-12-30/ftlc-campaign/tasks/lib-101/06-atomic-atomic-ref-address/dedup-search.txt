@@ -1,12 +1,16 @@
-# dedup search for std::atomic_ref::address (atomic/atomic ref/address)
-source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
-query tokens: atomic address
-hits: 5
-  #173 x64-linux: `<linux/netlink.h>` and `<linux/rtnetlink.h>` are accepted but declare nothing
-  #704 a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds
-  #851 AArch64 spills live registers around plain volatile loads at -O3 (patch)
-  #1274 C++: `[&r = s.b]` reads the wrong bits of a const bit-field, and a lambda with a const cap
-  #1358 C++26: std::atomic_ref::address() missing (P2835R7)
+dedup search for lib-101/06-atomic-atomic-ref-address
+feature: std::atomic_ref::address
+date: 2026-12-31
 
-local repo grep for known family:
-  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #126 [closed] Taking the address of a qualified static member template call fails (score=7)
+   #215 [closed] Crash (signal 11) on the address of a const global with a flexible array member of pointers (score=7)
+   #217 [open] Wrong code when a program has C and C++ files: a static member function callback is not called when a struct member has another name in C++ (Mbed TLS) (score=7)
+   #152 [open] Linking runs twice when an archive member is only needed by a function's address (score=6)
+   #245 [closed] Add struct ifreq and the ifaddrs addresses on x64-linux (score=6)
+   #258 [closed] C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view` (score=6)
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing (score=6)
+   #377 [closed] Linking at `-O0`: an undefined function is reported although only an unused inline function takes its address (score=6)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue atomic_ref::address ftlc
+   status: curl-rc=7 
