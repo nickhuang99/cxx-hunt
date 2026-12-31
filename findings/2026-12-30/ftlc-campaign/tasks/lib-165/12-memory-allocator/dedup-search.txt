@@ -1,0 +1,27 @@
+dedup search for lib-165/12-memory-allocator
+feature: std::allocator
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=4)
+   #649 [closed] std::promise<int> rejects the allocator_arg constructor (score=4)
+   #1091 [open] shared_ptr allocator constructors reject valid move-only and nullptr_t deleters (score=4)
+   #1163 [open] C++: `a ?: b` with a temporary object copies it bit by bit: `std::shared_ptr` crashes, `std::unique_ptr` is rejected (score=4)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=3)
+   #22 [closed] Boost.Beast buffers_cat_view constructor loses its parameter pack (score=3)
+   #43 [open] C++: `duckdb::vector<std::reference_wrapper<Catalog>>::push_back(catalog)` rejected as explicit constructor (DuckDB 1.2.1) (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue allocator
+   status: ok(-4) total=77
+   #1390 [open] C++20 P0591R4: std::string construction from std::scoped_allocator_adaptor rejected (uses-allocator path; hits uses_allocator_construction_args/make_obj_using_allocator/uninitialized_construct_using_allocator)
+   #1466 [open] C++23: scoped_allocator_adaptor omits the mandated allocator_traits max_size fallback
+   #1465 [open] C++23: allocator_traits::max_size overstates capacity when allocator size_type is narrow
+   #1961 [open] C++: jsoncons wchar_t parser constructs basic_string<wchar_t> with allocator<char> (allocator not rebound for character type)
+   #1480 [open] C++23: quoted fails for allocator-aware narrow basic_string
+   #1459 [open] C++23: vector and basic_string accept incompatible allocator value_type
+   #1361 [open] C++23: std::uses_allocator<flat_*<...>, Alloc> is false (no specialization for flat containers)
+   #1634 [open] C++23: std::generator<T>::promise_type::operator new(size_t) is missing for the default Allocator=void (P2502R2)
+3) GitHub API follow-up (targeted, 2026-12-31): repo:rysana-os/ftlc is:issue "allocator" construct
+   status: ok(-4) total=14
+   #1310 [open] C++14: std::allocator<T>::construct/destroy missing (valid C++14/17 code rejected)   ← exact match

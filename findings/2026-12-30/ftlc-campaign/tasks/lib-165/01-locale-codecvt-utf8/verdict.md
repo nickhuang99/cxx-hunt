@@ -1,8 +1,16 @@
-# 01-locale-codecvt-utf8 - std::codecvt_utf8
+# lib-165/01-locale-codecvt-utf8 — std::codecvt_utf8
 
-**判定：not_run**
+**判定：支持**
 
-- **feature**：std::codecvt_utf8
-- **page**：cppreference `en/cpp/locale/codecvt_utf8.html`
-- **标准**：-std=c++11 -O0（三方）
-- **原因**：本段 240 页三方实测未在 session 预算内跑完（宿主机 load average > 400，单页三方编译耗时数分钟）；case.cpp 已写好，数值未跑不编造。
+- **feature**：std::codecvt_utf8（C++11 (N3337)）
+- **page**：cppreference `en/cpp/locale/codecvt utf8.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/locale/codecvt utf8.html`
+- **标准**：-std=c++11 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 7eaa7e9a8034 | `r=0 bytes=3 b0=41 b1=c3\n` |
+| clang | 0 | 0 | 7eaa7e9a8034 | `r=0 bytes=3 b0=41 b1=c3\n` |
+| ftlc | 0 | 0 | 7eaa7e9a8034 | `r=0 bytes=3 b0=41 b1=c3\n` |
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=7eaa7e9a8034
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）；clang 列 = clang 23.1.7（brief 所写路径 22.1.8 在 -std=c++26 下 assert 崩溃）

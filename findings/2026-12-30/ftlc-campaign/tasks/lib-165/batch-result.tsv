@@ -1,20 +1,20 @@
-01-locale-codecvt-utf8	std::codecvt_utf8	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-locale-codecvt-utf8-utf16	std::codecvt_utf8_utf16	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-locale-isalnum	std::isalnum (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-locale-wbuffer-convert	std::wbuffer_convert	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-locale-wstring-convert	std::wstring_convert	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-memory-addressof	std::addressof	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-memory-allocation-result	std::allocation_result (C++23)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-memory-allocator	std::allocator	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-memory-allocator-traits	std::allocator_traits	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-memory-auto-ptr	std::auto_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-memory-bad-weak-ptr	std::bad_weak_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-memory-default-delete	std::default_delete	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-memory-enable-shared-from-this	std::enable_shared_from_this	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-memory-gc-declare-no-pointers	std::declare_no_pointers	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-locale-codecvt-utf8	std::codecvt_utf8	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7eaa7e9a8034
+02-locale-codecvt-utf8-utf16	std::codecvt_utf8_utf16	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b10537116e27
+03-locale-isalnum	std::isalnum (locale-aware)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26e9086da9f9
+04-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5d0ffe3e5130
+05-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5d0ffe3e5130
+06-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ba915038f483
+07-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ba915038f483
+08-locale-wbuffer-convert	std::wbuffer_convert	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=13b4b7f1569e
+09-locale-wstring-convert	std::wstring_convert	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=d82ee5a5d8a7
+10-memory-addressof	std::addressof	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=f3dd88b5ec6e
+11-memory-allocation-result	std::allocation_result (C++23)	C++11 (N3337)	1	1	0	false	DIFF	gcc/clang 拒 ftlc 接受: gcc=1 clang=1 ftlc=0 ; gcc: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-165/11-memory-allocation-result/case.cpp:4:10: error: 'allocation_result' is not a member of 'std' | clang: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-165/11-memory-allocation-result/case.cpp:4:10: error: no member named 'allocation_result' in namespace 'std'
+12-memory-allocator	std::allocator	C++11 (N3337)	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-165/12-memory-allocator/case.cpp:6:7: error: no member function named 'construct' in 'std::allocator<int>'
+13-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=4909bf1e64e8
+14-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=4909bf1e64e8
+15-memory-allocator-traits	std::allocator_traits	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=79383bc3b1bc
+16-memory-auto-ptr	std::auto_ptr	C++11 (N3337)	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-165/16-memory-auto-ptr/case.cpp:4:5: error: use of undeclared identifier 'auto_ptr'
+17-memory-bad-weak-ptr	std::bad_weak_ptr	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=27748fa33277
+18-memory-default-delete	std::default_delete	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6f0d403549ab
+19-memory-enable-shared-from-this	std::enable_shared_from_this	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=41699c14277b
+20-memory-gc-declare-no-pointers	std::declare_no_pointers	C++11 (N3337)	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-165/20-memory-gc-declare-no-pointers/case.cpp:5:5: error: use of undeclared identifier 'declare_no_pointers'

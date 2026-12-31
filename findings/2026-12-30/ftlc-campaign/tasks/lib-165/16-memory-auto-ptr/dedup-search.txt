@@ -1,0 +1,17 @@
+dedup search for lib-165/16-memory-auto-ptr
+feature: std::auto_ptr
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #81 [open] a64-macos: <mach/mach.h> lacks vm_allocate, VM_FLAGS_ANYWHERE, mach_host_self and host_statistics64 (used by ggml / llama.cpp) (score=2)
+   #110 [closed] Linux sys/mman.h lacks PROT_GROWSDOWN and MADV_DONTFORK (score=2)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=2)
+   #141 [closed] Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object (score=2)
+   #158 [closed] Linking: every member of an archive is compiled in when a source file is on the command line (score=2)
+   #174 [closed] x64-linux: `dl_iterate_phdr` is missing from `<link.h>` (score=2)
+   #188 [closed] `using namespace std;` inside a namespace works as if it were written at global scope (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue auto_ptr
+   status: ok(-4) total=1
+   #1831 [open] C++: libstdc++ 16 `std::auto_ptr` is missing from the built-in standard library, so Boost 1.74's `boost/get_pointer.hpp` fails

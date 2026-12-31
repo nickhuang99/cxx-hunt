@@ -1,0 +1,16 @@
+dedup search for lib-165/11-memory-allocation-result
+feature: std::allocation_result (C++23)
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #230 [closed] C++ library: unordered_map, unordered_set and deque call user-defined free through ADL (score=4)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=3)
+   #141 [closed] Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object (score=3)
+   #222 [closed] a64-linux: hardcoded 4096-byte madvise/mmap/mremap rounding corrupts heap on 16 KiB / 64 KiB page kernels (score=3)
+   #302 [closed] `return local;` through a converting constructor copies a `std::vector` or `std::string` instead of moving it (score=3)
+   #542 [open] wasm32-wasi: exported and imported pointer parameters and return values use i64 instead of i32 (score=3)
+   #704 [open] a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds them) (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue allocation_result
+   status: ok(-4) total=0

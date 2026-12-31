@@ -1,8 +1,16 @@
-# 19-memory-enable-shared-from-this - std::enable_shared_from_this
+# lib-165/19-memory-enable-shared-from-this — std::enable_shared_from_this
 
-**判定：not_run**
+**判定：支持**
 
-- **feature**：std::enable_shared_from_this
-- **page**：cppreference `en/cpp/memory/enable_shared_from_this.html`
-- **标准**：-std=c++11 -O0（三方）
-- **原因**：本段 240 页三方实测未在 session 预算内跑完（宿主机 load average > 400，单页三方编译耗时数分钟）；case.cpp 已写好，数值未跑不编造。
+- **feature**：std::enable_shared_from_this（C++11 (N3337)）
+- **page**：cppreference `en/cpp/memory/enable shared from this.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/memory/enable shared from this.html`
+- **标准**：-std=c++11 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 41699c14277b | `use=2 same=1\n` |
+| clang | 0 | 0 | 41699c14277b | `use=2 same=1\n` |
+| ftlc | 0 | 0 | 41699c14277b | `use=2 same=1\n` |
+- **三方同输出**：true
+- **备注**：三方同编译同运行 rc=0 stdout md5=41699c14277b
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp（mktemp）；clang 列 = clang 23.1.7（brief 所写路径 22.1.8 在 -std=c++26 下 assert 崩溃）
