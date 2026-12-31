@@ -282,3 +282,15 @@
   - 最小 1 行：`template<int*> struct H{}; int main(){ H<1> h; }` → ftlc rc=0，gcc 16.2 / clang 23.1.8 rc=1。对照表：`H<0>`、`H<&C::name>`（bool*>）、`H<&C::name>`（bool）、const int& 绑 const int 都错收；合法 `H<x>`（int&）、`H<&f>`（fnptr）、`H<nullptr>`（int*）对；`H<"abc">`、`H<1.5>` 正确拒。
   - → **新 issue #2094**（godbolt https://godbolt.org/z/KhbhPrrEs，comment 8245404902）。
   - 今日 FTLC issue 累计 **25 条**（#1890…#2094，含本轮 #2008/#2013/#2094）。
+
+### 第十五轮其余库结论（13:2x–13:5x）
+- leaf：117 个，94/18 通过/拒绝，+3 gcc-only 本就不该编，2 DIFF：
+  - `function_traits_test.cpp`（f1 g0）= ftlc 对 `&std::function<...>::operator()` 取址报错（已 known #459 closed，属内置 std::function 设计）；gcc 期望通过也失败（std::function::operator() 是 const 成员），属测试期望细节。
+  - `handle_basic_test.cpp` / `result_print_test.cpp`（f1 g0）：ftlc 报 `'boost::leaf::result<detail::void_>' is an inaccessible base of 'result<void>'` —— 基类私有继承下的 operator<< 名字查找。
+- system：114 个，110/2，2 DIFF：`linux_error_test.cpp`（缺 EADV 等 asm-generic 定义，已 known #31 家族）；`system_error_test.cpp`（`using boost::system::system_category; ... system_category()` 歧义，= #1408 同族）。
+- graph：113 个，88 双方过 / 5 双方拒 / 20 DIFF（ftlc 错收 0、全为 ftlc 拒绝 gcc 接受）。多数集中在 `no type named 'key_type'`（boost::parameter 推导）、`std::iterator_traits` member 缺失、`'is' is a protected member of boost::xpressive`、`expected a member name but found '::'`。**待定**：需要逐个二分，属下一轮工作。
+- hash2：112 个，96/1，15 DIFF 全为同一个根因：
+  - `boost/hash2/hash_append_fwd.hpp` 前置声明 `hash_append(Hash&, Flavor const&, T const&)`（未给 Flavor 默认实参），`hash_append.hpp:448` 定义时给 `class Flavor = default_flavor`；调用 `hash_append(h, {}, false)`（花括号实参）。
+  - **最小复现**：后置声明加默认模板参数 + `{}` 实参 → ftlc rc=1 `no matching function`，gcc 16.2 / clang 23.1.8 rc=0。**新 issue #2107**（godbolt https://godbolt.org/z/he7c3sKod，comment 8245558174）。
+  - 变体矩阵：早给默认(0/0/0)、显式实参(0/0/0)、单声明(0/0/0)都对；只有「晚给默认 + {}」错。
+- 今日（12-31）FTLC issue 我方新增 **3 条**：#2008、#2013、#2094、#2107 中的 #2094/#2107 属本轮（今天前两轮 #2008/#2013）。全仓 API 今日 206 条（13:2x 实测）。
