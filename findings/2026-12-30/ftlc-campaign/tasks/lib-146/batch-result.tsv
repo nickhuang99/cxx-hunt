@@ -1,0 +1,20 @@
+1	std::logical_or<void>	N3421	0	0	0	true	支持	3-way cc=0 run=0 md5 94c2d83485f0 identical
+2	std::logical_or<void> transparent	N3421	0	0	0	true	支持	3-way cc=0 run=0 md5 ba9ab89d51bd identical
+3	std::ranges::swap (C++20 in C++14 probe)	P0896R4	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+4	algorithm: sorting family (sort, stable_sort, partial_sort)	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 938f35ba1710 identical
+5	algorithm: non-modifying sequence ops	N3337	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0
+6	algorithm: modifying sequence ops (transform, fill, replace)	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 d7ca6587076e identical
+7	std::all_of / any_of / none_of	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 49d0b5827d91 identical
+8	std::copy	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 3ed3ef506dd4 identical
+9	std::copy_backward	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 e457472599a9 identical
+10	std::copy_n	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 bee7c5c5dd0f identical
+11	std::equal	N3337	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0
+12	std::find / find_if / find_if_not	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 0c1ae0514b59 identical
+13	std::iota	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 db6007021fed identical
+14	std::is_heap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 2fb63362f54e identical
+15	std::is_heap_until	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 ea819e2450e4 identical
+16	std::is_partitioned	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 dbe420b8a19a identical
+17	std::is_permutation	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 2a4d096dc5ba identical
+18	std::is_sorted	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 8f6e4041df9c identical
+19	std::is_sorted_until	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 759841a0441b identical
+20	std::min / std::max / std::minmax	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 404743f30df7 identical

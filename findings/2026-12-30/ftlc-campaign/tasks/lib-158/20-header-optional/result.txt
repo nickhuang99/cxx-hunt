@@ -1,0 +1,11 @@
+# 20-header-optional — <optional> (P0220R1 (C++17))
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="lib-158/20-header-optional/case.cpp:4:10: error: 'optional' is not a member of 'std'"
+clang_cc=1 err="lib-158/20-header-optional/case.cpp:4:10: error: no member named 'optional' in namespace 'std'"
+ftlc_run_rc=0 md5=03c0cdc850e4e7152c44d0defab867ce out='7 1\n'
+run_same=n/a
+# verdict: DIFF
+# note: optional header under -std=c++11: ftlc exposes std::optional, gcc/clang do not
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

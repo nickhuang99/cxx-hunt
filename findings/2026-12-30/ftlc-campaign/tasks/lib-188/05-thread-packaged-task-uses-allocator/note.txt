@@ -1,0 +1,1 @@
+uses_allocator<packaged_task<...>,Alloc> should be true_type; known #1617

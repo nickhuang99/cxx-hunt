@@ -1,0 +1,11 @@
+# 15-header-ccomplex — <ccomplex> (C++11 26.8.2 (deprecated in C++17, removed in C++20? no: removed in C++17? see header page))
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=99 clang_cc=99 ftlc_cc=0
+gcc_cc=99 err="SPAWN-ERROR: Command '['/mnt/sda1/gccdev/install/bin/g++', '-std=c++11', '-O0', 'lib-157/15-header-ccomplex/case.cpp', '-o', '/tmp/ftlc-worker-7fjmsy1g/15_gcc.out', '-lm']' timed out after 299.9999718"
+clang_cc=99 err="SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccd"
+ftlc_run_rc=0 md5=eff5bc1ef8ec9d03e640fc4370f5eacd out='ok\n'
+run_same=n/a
+# verdict: DIFF
+# note: ccomplex header exists (deprecated in C++17; still a header in compilers)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

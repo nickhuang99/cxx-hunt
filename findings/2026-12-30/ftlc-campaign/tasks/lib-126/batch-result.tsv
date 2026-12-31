@@ -1,0 +1,20 @@
+01-01-container-unordered-map-swap2	container/unordered map/swap2	C++20	0	0	0	true	支持	01-container-unordered-map-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0ce5240e7c84
+02-02-container-unordered-multimap-find	container/unordered multimap/find	C++20	0	0	0	true	支持	02-container-unordered-multimap-find; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ee36598f880a
+03-03-container-unordered-multimap-swap2	container/unordered multimap/swap2	C++20	0	0	0	true	支持	03-container-unordered-multimap-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 73305e5a04a5
+04-04-container-unordered-multiset-find	container/unordered multiset/find	C++20	0	0	0	true	支持	04-container-unordered-multiset-find; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0ce5240e7c84
+05-05-container-unordered-multiset-swap2	container/unordered multiset/swap2	C++20	0	0	0	true	支持	05-container-unordered-multiset-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f303b7d2f2b8
+06-06-container-unordered-set-find	container/unordered set/find	C++20	0	0	0	true	支持	06-container-unordered-set-find; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+07-07-container-unordered-set-swap2	container/unordered set/swap2	C++20	0	0	0	true	支持	07-container-unordered-set-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 15c35fab6d05
+08-08-container-vector	container/vector	C++20	0	0	0	true	支持	08-container-vector; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b1b5f24151a7
+09-09-container-vector-swap2	container/vector/swap2	C++20	0	0	0	true	支持	09-container-vector-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4b4489d327a4
+10-10-coroutine	coroutine	C++20	0	0	0	true	支持	10-coroutine; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d41d8cd98f00
+11-11-coroutine-coroutine-handle	coroutine/coroutine handle	C++20	1	1	1	n/a	拒绝	11-coroutine-coroutine-handle; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-126/11-coroutine-c
+12-12-coroutine-coroutine-handle	coroutine/coroutine handle	C++20	1	1	1	n/a	拒绝	12-coroutine-coroutine-handle; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-126/12-coroutine-c
+13-13-coroutine-coroutine-handle-hash	coroutine/coroutine handle/hash	C++20	0	0	0	true	支持	13-coroutine-coroutine-handle-hash; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 897316929176
+14-14-coroutine-coroutine-handle-operator-cmp	coroutine/coroutine handle/operator cmp	C++20	0	0	0	true	支持	14-coroutine-coroutine-handle-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+15-15-coroutine-coroutine-traits	coroutine/coroutine traits	C++20	0	0	0	true	支持	15-coroutine-coroutine-traits; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d41d8cd98f00
+16-16-coroutine-noop-coroutine	coroutine/noop coroutine	C++20	0	0	0	true	支持	16-coroutine-noop-coroutine; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+17-17-coroutine-noop-coroutine-promise	coroutine/noop coroutine promise	C++20	1	1	1	n/a	拒绝	17-coroutine-noop-coroutine-promise; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-126/17-coroutine-n
+18-18-coroutine-suspend-always	coroutine/suspend always	C++20	0	0	0	true	支持	18-coroutine-suspend-always; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 897316929176
+19-19-coroutine-suspend-never	coroutine/suspend never	C++20	0	0	0	true	支持	19-coroutine-suspend-never; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+20-20-error-error-category-message	error/error category/message	C++20	0	0	0	true	支持	20-error-error-category-message; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5d93098ef5f8

@@ -1,0 +1,20 @@
+01-01-error-error-category-operator-cmp	error/error category/operator cmp	C++20	1	1	1	n/a	拒绝	01-error-error-category-operator-cmp; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/01-error-error
+02-02-error-error-category-operator-cmp	error/error category/operator cmp	C++20	1	1	1	n/a	拒绝	02-error-error-category-operator-cmp; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/02-error-error
+03-03-error-error-code-operator-bool	error/error code/operator bool	C++20	0	0	0	true	支持	03-error-error-code-operator-bool; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+04-04-error-error-code-operator-cmp	error/error code/operator cmp	C++20	0	0	0	true	支持	04-error-error-code-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+05-05-error-error-condition-operator-bool	error/error condition/operator bool	C++20	0	0	0	true	支持	05-error-error-condition-operator-bool; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+06-06-error-error-condition-operator-cmp	error/error condition/operator cmp	C++20	0	0	0	true	支持	06-error-error-condition-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+07-07-filesystem-directory-entry-operator-cmp	filesystem/directory entry/operator cmp	C++20	0	0	0	true	支持	07-filesystem-directory-entry-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+08-08-filesystem-directory-entry-operator-cmp	filesystem/directory entry/operator cmp	C++20	0	0	0	true	支持	08-filesystem-directory-entry-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+09-09-filesystem-directory-entry-status	filesystem/directory entry/status	C++20	0	0	0	true	支持	09-filesystem-directory-entry-status; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+10-10-filesystem-file-status-operator	filesystem/file status/operator==	C++20	0	0	0	true	支持	10-filesystem-file-status-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+11-11-filesystem-file-status-permissions	filesystem/file status/permissions	C++20	0	0	0	true	支持	11-filesystem-file-status-permissions; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+12-12-filesystem-path-operator-cmp	filesystem/path/operator cmp	C++20	0	0	0	true	支持	12-filesystem-path-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cf18b4c34de2
+13-13-header	header	C++20	0	0	0	true	支持	13-header; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 0ce5240e7c84
+14-14-header-atomic	header/atomic	C++20	0	0	0	true	支持	14-header-atomic; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f303b7d2f2b8
+15-15-header-bitset	header/bitset	C++20	0	0	0	true	支持	15-header-bitset; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ee00735bc014
+16-16-header-climits	header/climits	C++20	0	0	0	true	支持	16-header-climits; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+17-17-header-expected	header/expected	C++20	1	1	0	n/a	DIFF	17-header-expected; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
+18-18-header-generator	header/generator	C++20	1	1	0	n/a	DIFF	18-header-generator; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
+19-19-header-hazard-pointer	header/hazard pointer	C++20	1	1	1	n/a	拒绝	19-header-hazard-pointer; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/19-header-haza
+20-20-header-linalg	header/linalg	C++20	1	1	1	n/a	拒绝	20-header-linalg; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/20-header-lina

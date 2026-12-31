@@ -1,0 +1,20 @@
+1	std::chrono::leap_second comparison operators	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+2	std::formatter<std::chrono::month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+3	std::hash<std::chrono::month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+4	std::hash<std::chrono::month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+5	std::formatter<std::chrono::month_day>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+6	std::formatter<std::chrono::month_weekday_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+7	std::hash<std::chrono::month_weekday_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+8	std::hash<std::chrono::month_weekday_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+9	std::formatter<std::chrono::month_weekday>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+10	std::formatter<std::chrono::month>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+11	std::chrono::time_point (common_type)	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+12	std::hash<std::chrono::time_point>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+13	std::hash<std::chrono::time_point>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+14	std::formatter<std::chrono::weekday_indexed>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+15	std::formatter<std::chrono::weekday_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+16	std::formatter<std::chrono::weekday>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+17	std::formatter<std::chrono::year_month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+18	std::hash<std::chrono::year_month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+19	std::hash<std::chrono::year_month_day_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+20	std::formatter<std::chrono::year_month_day>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control

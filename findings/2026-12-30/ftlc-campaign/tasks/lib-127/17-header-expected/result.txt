@@ -1,0 +1,10 @@
+# 17-17-header-expected — header/expected (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/17-header-expected/case.cpp:4:8: error: 'expected' is not a member of 'std'"
+clang_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/17-header-expected/case.cpp:4:8: error: no member named 'expected' in namespace 'std'"
+ftlc_run_rc=0 md5=1dcca23355272056f04fe8bf20edfce0 out='5\n'
+run_same=n/a
+# verdict: DIFF
+# note: 17-header-expected; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

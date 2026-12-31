@@ -1,0 +1,20 @@
+01-types-extent	types/extent	cppreference	0	0	0	true	支持	
+02-types-floating-point	types/floating-point	cppreference	0	0	0	true	支持	
+03-types-has-unique-object-representations	types/has unique object representations	cppreference	1	1	0	n/a	DIFF	std::has_unique_object_representations is C++17 (P0528R3 / N4463) under -std=c++11 -> version-gate family
+04-types-has-virtual-destructor	types/has virtual destructor	cppreference	0	0	0	true	支持	
+05-types-integral-constant	types/integral constant	cppreference	0	0	0	true	支持	
+06-types-integral-constant	types/integral constant	cppreference	0	0	0	true	支持	
+07-types-integral-constant	types/integral constant	cppreference	0	0	0	true	支持	
+08-types-integral-constant	types/integral constant	cppreference	0	0	0	true	支持	
+09-types-is-abstract	types/is abstract	cppreference	0	0	0	true	支持	
+10-types-is-assignable	types/is assignable	cppreference	0	0	0	true	支持	
+11-types-is-base-of	types/is base of	cppreference	0	0	0	true	支持	
+12-types-is-const	types/is const	cppreference	0	0	0	true	支持	
+13-types-is-constructible	types/is constructible	cppreference	0	0	0	true	支持	
+14-types-is-convertible	types/is convertible	cppreference	0	0	0	true	支持	
+15-types-is-copy-assignable	types/is copy assignable	cppreference	0	0	0	true	支持	
+16-types-is-copy-constructible	types/is copy constructible	cppreference	0	0	0	true	支持	
+17-types-is-default-constructible	types/is default constructible	cppreference	0	0	0	true	支持	
+18-types-is-destructible	types/is destructible	cppreference	0	0	0	true	支持	
+19-types-is-empty	types/is empty	cppreference	0	0	0	true	支持	
+20-types-is-implicit-lifetime	types/is implicit lifetime	cppreference	1	1	0	n/a	DIFF	std::is_implicit_lifetime is C++23 (P2590R2) under -std=c++11 -> version-gate family

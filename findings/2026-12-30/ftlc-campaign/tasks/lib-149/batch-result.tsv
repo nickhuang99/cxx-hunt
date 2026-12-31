@@ -1,0 +1,20 @@
+01-chrono-duration-common-type	std::common_type<std::chrono::duration>	N2661	0	0	0	true	支持	common_type of two duration types = duration<common rep, gcd(period)>
+02-chrono-duration-operator-arith4	operator+,-,*,/,%(duration)	N2661	0	0	0	true	支持	non-member duration arithmetic + - * / %
+03-chrono-duration-operator-cmp	duration relational operators	N2661	0	0	0	true	支持	operator== != < <= > >= on durations
+04-chrono-high-resolution-clock	std::chrono::high_resolution_clock	N2661	0	0	0	true	支持	now()/period; is_steady is implementation-defined so not printed
+05-chrono-steady-clock	std::chrono::steady_clock	N2661	0	0	0	true	支持	is_steady == true
+06-chrono-system-clock	std::chrono::system_clock	N2661	0	0	0	true	支持	from_time_t/to_time_t round trip
+07-chrono-time-point	std::chrono::time_point	N2661	0	0	0	true	支持	default epoch / duration ctor / compare
+08-chrono-time-point-common-type	std::common_type<std::chrono::time_point>	N2661	0	0	0	true	支持	common_type of two time_points
+09-chrono-time-point-operator-arith2	time_point operator+ operator-	N2661	0	0	0	true	支持	time_point +/- duration and difference
+10-chrono-time-point-operator-cmp	time_point relational operators	N2661	0	0	0	true	支持	time_point == != < <= > >=
+11-chrono-treat-as-floating-point	std::chrono::treat_as_floating_point	N2661	0	0	0	true	支持	true only for floating-point reps
+12-container	Containers library (Sequence)	N3337 23	0	0	0	true	支持	container page (Sequence view): vector/deque/list push_back+front
+13-container	Containers library (Unordered associative)	N3337 23.5	0	0	0	true	支持	container page (Unordered associative view): unordered_set dedup + unordered_map operator[]
+14-container-array-get	std::get(std::array)	N3337 20.7.4	0	0	0	true	支持	get<I> on std::array returns element reference
+15-container-array-swap2	std::swap(std::array)	N3337 20.7.4	0	0	0	true	支持	std::swap(std::array) swaps all elements
+16-container-deque	Containers library (deque view: deque)	N3337 23	0	0	0	true	支持	container page (deque view): deque begin/end
+17-container-deque	Containers library (Iterators view: deque)	N3337 23	0	0	0	true	支持	container page (Iterators view): deque begin/cbegin
+18-container-deque-begin	std::deque<int>::begin / cegin	N3337 23	0	0	0	true	支持	deque begin/cegin iterators (non-empty container)
+19-container-deque-begin	std::deque<int>::begin / cegin	N3337 23	0	0	0	true	支持	deque begin/cegin iterators (non-empty container)
+20-container-deque-emplace	deque::emplace	N3337 23.3.3	0	0	0	true	支持	emplace constructs in place at position

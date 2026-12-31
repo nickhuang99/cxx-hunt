@@ -1,0 +1,13 @@
+# 11-chrono-zoned-time-hash -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; clang 23.1.7 (control) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=124 clang22_cc=1 clang23_cc=124 ftlc_cc=124
+NOTE: clang 22.1.8 assert crash on -std=c++26: clang-22: Assertion `isPRValue()` failed (ExprClassification.cpp:72) on libstdc++16 constant_wrapper _CwOperators deducing-this; measured probe: see notes/clang2218-cpp26-crash.txt
+gcc     cc=124 err='TIMEOUT'
+clang22 cc=1 err='clang-22: Assertion `isPRValue()` failed (ExprClassification.cpp:72) on libstdc++16 constant_wrapper _CwOperators deducing-this; measured probe: see notes/clang2218-cpp26-crash.txt'
+clang23 cc=124 err='TIMEOUT'
+ftlc    cc=124 err='TIMEOUT'
+
+verdict=拒绝

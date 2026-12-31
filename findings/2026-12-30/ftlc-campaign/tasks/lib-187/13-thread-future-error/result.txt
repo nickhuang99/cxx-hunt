@@ -1,0 +1,11 @@
+# 13-thread-future-error — thread/future error
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-187/13-thread-future-error/case.cpp: In function 'int main()':"
+clang_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-187/13-thread-future-error/case.cpp:6:11: error: calling a private constructor of class 'std::futu"
+ftlc_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-187/13-thread-future-error/case.cpp:6:11: error: no matching constructor for call to 'std::future_"
+run_same=n/a
+# verdict: 拒绝
+# note: 
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

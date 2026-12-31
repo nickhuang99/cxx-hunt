@@ -1,0 +1,20 @@
+1	<string_view> header	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 e2aa6b1aaa81 identical
+2	<utility> header	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 6ed7bc237d35 identical
+3	<variant> header	P0088R3	0	0	0	true	支持	3-way cc=0 run=0 md5 1378e28a1e81 identical
+4	iostream basics (std::cout/cin/cerr)	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 f4d878b277f1 identical
+5	std::FILE / fopen / fclose	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 3f9e12e96a13 identical
+6	std::fpos / std::fpos_t	C++11	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+7	std::data	N4280	0	0	0	true	支持	3-way cc=0 run=0 md5 c74f93246335 identical
+8	std::empty	N4280	0	0	0	true	支持	3-way cc=0 run=0 md5 7418bc2011ed identical
+9	std::realloc	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 f2b33fb7b3d0 identical
+10	std::enable_shared_from_this::shared_from_this	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 46e08866b021 identical
+11	std::bad_array_new_length	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 960d4c67cad8 identical
+12	std::nothrow_t / nothrow	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 a23b019be9cf identical
+13	std::raw_storage_iterator::operator*	C++11	0	-1	1	false	ftlc-unsupported	3-way gcc_cc=0 clang_cc=-1 ftlc_cc=1 ; ftlc: use of undeclared identifier 'raw_storage_iterator' (std::raw_storage_iterator not implemented in ftlc; same as wave-1 lib-047/17 raw-storage-iterator-deref; documented/ftlc-unsupported)
+14	std::scoped_allocator_adaptor comparison	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 46d4b1b7a46f identical
+15	std::hash<std::shared_ptr>	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 5d5a2bac2daf identical
+16	std::shared_ptr::operator*	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 f5df7e8eb918 identical ; cppreference mirror page missing; written from standard signature
+17	ContiguousContainer named requirement	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 593ab783b890 identical
+18	ContiguousIterator named requirement	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 861198f7f7dd identical
+19	RandomAccessIterator named requirement	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 7e64f480208e identical
+20	SequenceContainer named requirement	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 204f8c710e74 identical

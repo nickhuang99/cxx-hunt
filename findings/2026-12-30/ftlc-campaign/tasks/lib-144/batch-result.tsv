@@ -1,0 +1,20 @@
+1	std::boyer_moore_horspool_searcher	P0220R1	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+2	std::boyer_moore_searcher	P0220R1	1	-1	-1	true	拒绝	3-way gcc_cc=1 clang_cc=-1 ftlc_cc=-1
+3	std::default_searcher	P0220R1	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+4	std::function deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cebb346ef45b identical
+5	std::uses_allocator<std::function>	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 97fe3a71c619 identical
+6	std::not_fn	P0005R4	0	0	0	true	支持	3-way cc=0 run=0 md5 719cd06c1b8a identical
+7	std::reference_wrapper comparisons	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 0ff93511057d identical
+8	std::move_if_noexcept	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 88c954c1307b identical
+9	std::bad_optional_access	P0220R1	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+10	std::hash<std::optional>	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 75be562a35bf identical
+11	std::make_optional	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 d89f312fa30c identical
+12	std::nullopt	P0220R1	0	-1	0	false	DIFF	3-way gcc_cc=0 clang_cc=-1 ftlc_cc=0
+13	std::nullopt_t	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 b0cce0630607 identical
+14	std::optional comparisons	P0307R2	0	0	0	true	支持	3-way cc=0 run=0 md5 b2be5bc17f1d identical
+15	std::swap(std::optional)	P0220R1	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+16	std::pair deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 98af93085f16 identical
+17	std::piecewise_construct	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 b4c6fa415ecb identical
+18	std::tuple_element	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 712e6656559f identical
+19	std::tuple deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 f5ae870640ce identical
+20	std::ignore / std::tie	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 4f6de5bbbb23 identical

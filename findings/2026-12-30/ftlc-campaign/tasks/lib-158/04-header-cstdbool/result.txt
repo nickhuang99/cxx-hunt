@@ -1,0 +1,11 @@
+# 04-header-cstdbool — <cstdbool> (N3337 20.9)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1\n'
+clang_run_rc=TIMEOUT (no binary)
+ftlc_run_rc=0 md5=4439a7a296ee24e78e402d0cd534fa27 out='1 1\n'
+run_same=false
+# verdict: DIFF
+# note: cstdbool header: bool / __bool_true_false_are_defined
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

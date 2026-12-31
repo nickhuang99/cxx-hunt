@@ -1,0 +1,20 @@
+01-string-byte-strtoul	string/byte/strtoul	cppreference	0	0	0	true	支持	
+02-string-byte-strtoul	string/byte/strtoul	cppreference	0	0	0	true	支持	
+03-string-multibyte	string/multibyte	cppreference	0	0	0	true	支持	
+04-string-multibyte	string/multibyte	cppreference	0	0	0	true	支持	
+05-string-multibyte-c16rtomb	string/multibyte/c16rtomb	cppreference	0	0	0	true	支持	
+06-string-multibyte-c32rtomb	string/multibyte/c32rtomb	cppreference	0	0	0	true	支持	
+07-string-multibyte-c8rtomb	string/multibyte/c8rtomb	cppreference	1	1	0	n/a	DIFF	c8rtomb is C++20 (P0482R6); page listed under C++11 std -> version-gate probe
+08-string-multibyte-mbrtoc16	string/multibyte/mbrtoc16	cppreference	0	0	0	true	支持	
+09-string-multibyte-mbrtoc32	string/multibyte/mbrtoc32	cppreference	0	0	0	true	支持	
+10-string-multibyte-mbrtoc8	string/multibyte/mbrtoc8	cppreference	1	1	0	n/a	DIFF	mbrtoc8 is C++20 (P0482R6); page listed under C++11 std -> version-gate probe
+11-string-wide	string/wide	cppreference	0	0	0	true	支持	
+12-string-wide	string/wide	cppreference	0	0	0	true	支持	
+13-string-wide-iswblank	string/wide/iswblank	cppreference	0	0	0	true	支持	
+14-string-wide-iswblank	string/wide/iswblank	cppreference	0	0	0	true	支持	
+15-string-wide-wcstof	string/wide/wcstof	cppreference	0	0	0	true	支持	
+16-string-wide-wcstoimax	string/wide/wcstoimax	cppreference	0	0	0	true	支持	
+17-string-wide-wcstoimax	string/wide/wcstoimax	cppreference	0	0	0	true	支持	
+18-string-wide-wcstol	string/wide/wcstol	cppreference	0	0	0	true	支持	
+19-string-wide-wcstoul	string/wide/wcstoul	cppreference	0	0	0	true	支持	
+20-string-wide-wcstoul	string/wide/wcstoul	cppreference	0	0	0	true	支持	

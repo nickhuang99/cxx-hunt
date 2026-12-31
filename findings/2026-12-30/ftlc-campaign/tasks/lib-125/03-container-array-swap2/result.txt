@@ -1,0 +1,10 @@
+# 03-03-container-array-swap2 — container/array/swap2 (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=cc2e04b5f8a1ffd99779c3e0de716b17 out='4 6 1 3\n'
+clang_run_rc=0 md5=cc2e04b5f8a1ffd99779c3e0de716b17 out='4 6 1 3\n'
+ftlc_run_rc=0 md5=cc2e04b5f8a1ffd99779c3e0de716b17 out='4 6 1 3\n'
+run_same=true
+# verdict: 支持
+# note: 03-container-array-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cc2e04b5f8a1
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

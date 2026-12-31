@@ -1,0 +1,20 @@
+01-thread-unique-lock	thread/unique lock	cppreference	0	0	0	true	支持	
+02-thread-unique-lock-swap2	thread/unique lock/swap2	cppreference	0	0	0	true	支持	
+03-thread-yield	thread/yield	cppreference	0	0	0	true	支持	
+04-types	types	cppreference	0	0	0	true	支持	
+05-types-add-cv	types/add cv	cppreference	0	0	0	true	支持	
+06-types-add-pointer	types/add pointer	cppreference	0	0	0	true	支持	
+07-types-add-reference	types/add reference	cppreference	0	0	0	true	支持	
+08-types-aligned-storage	types/aligned storage	cppreference	0	0	0	true	支持	
+09-types-aligned-union	types/aligned union	cppreference	0	0	0	true	支持	
+10-types-alignment-of	types/alignment of	cppreference	0	0	0	true	支持	
+11-types-byte	types/byte	cppreference	1	1	0	n/a	DIFF	std::byte is C++17 (P0298R3) under -std=c++11 -> version-gate family
+12-types-climits	types/climits	cppreference	0	0	0	true	支持	
+13-types-climits	types/climits	cppreference	0	0	0	true	支持	
+14-types-climits-flt-eval-method	types/climits/FLT EVAL METHOD	cppreference	0	0	0	true	支持	
+15-types-climits-flt-rounds	types/climits/FLT ROUNDS	cppreference	0	0	0	true	支持	
+16-types-common-reference	types/common reference	cppreference	1	1	0	n/a	DIFF	std::common_reference is C++20 (P0551R3/P0019R8) under -std=c++11 -> version-gate family
+17-types-common-type	types/common type	cppreference	0	0	0	true	支持	
+18-types-conditional	types/conditional	cppreference	0	0	0	true	支持	
+19-types-decay	types/decay	cppreference	0	0	0	true	支持	
+20-types-enable-if	types/enable if	cppreference	0	0	0	true	支持	

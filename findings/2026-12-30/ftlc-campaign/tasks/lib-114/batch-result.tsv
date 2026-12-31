@@ -1,0 +1,20 @@
+1	std::basic_ospanstream::span	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 401be239b8c9 identical
+2	std::basic_ospanstream::swap	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 7557d2f3a6ad identical
+3	std::swap(std::basic_ospanstream)	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 7557d2f3a6ad identical
+4	std::swap(std::basic_ospanstream) (dup page)	P0448R4 (C++23)	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; duplicate page within batch (same as 03) — aspect: ADL swap + noexcept
+5	operator<<(std::basic_ostream) rvalue overload	P0408R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 f60558cd9a60 identical
+6	std::basic_spanbuf::seekoff	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+7	std::basic_spanbuf::seekpos	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+8	std::basic_spanbuf::setbuf	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+9	std::basic_spanbuf::span	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+10	std::basic_spanbuf::swap	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+11	std::swap(std::basic_spanbuf)	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+12	std::swap(std::basic_spanbuf) (dup page)	P0448R4 (C++23)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1 ; duplicate page within batch (same as 11) — aspect: noexcept of swap
+13	std::FILE	C89	0	0	0	true	支持	3-way cc=0 run=0 md5 880617ae0c3f identical
+14	std::basic_const_iterator	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+15	std::basic_const_iterator (ctor from iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 847cf70929d6 identical ; duplicate page within batch — aspect: ++ / [] on basic_const_iterator
+16	std::basic_const_iterator (comparisons)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical ; duplicate page within batch — aspect: comparison with base iterator
+17	std::basic_const_iterator (make_const_iterator / iterator_concept)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 03c0cdc850e4 identical ; duplicate page within batch — aspect: base() and iterator_concept
+18	std::basic_const_iterator (iter_move)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 84bc3da1b3e3 identical ; duplicate page within batch — aspect: ranges::iter_move returns const rvalue
+19	std::basic_const_iterator (operator- / difference)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b039e1926876 identical ; duplicate page within batch — aspect: operator- difference
+20	std::basic_const_iterator (common_type / const_iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 401be239b8c9 identical ; duplicate page within batch — aspect: std::const_iterator alias + common_type

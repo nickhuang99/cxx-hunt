@@ -1,0 +1,3 @@
+# 07-memory-new-bad-array-new-length
+verdict=not_run
+reason=three-way run not completed within the session budget (host load average > 400; per-page compile+run under contention)

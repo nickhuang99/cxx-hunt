@@ -1,0 +1,11 @@
+# 09-error-error-code — std::error_code (N2241)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="lib-156/09-error-error-code/case.cpp: In function 'int main()':"
+clang_cc=1 err="lib-156/09-error-error-code/case.cpp:5:24: error: value of type 'std::errc' is not contextually convertible to 'bool'"
+ftlc_cc=1 err="lib-156/09-error-error-code/case.cpp:5:24: error: could not convert 'std::errc' to 'bool'"
+run_same=n/a
+# verdict: 拒绝
+# note: error_code default ctor / value / category / default_error_condition
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

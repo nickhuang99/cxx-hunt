@@ -1,0 +1,8 @@
+# dedup search for std::inplace_vector (container/inplace vector)
+source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
+query tokens: inplace vector
+hits: 1
+  #539 std::inplace_merge unconditionally buffers the whole left range and is 2.8-5.6x slower on 
+
+local repo grep for known family:
+  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family

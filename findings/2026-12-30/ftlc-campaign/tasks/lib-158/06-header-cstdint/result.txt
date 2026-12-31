@@ -1,0 +1,11 @@
+# 06-header-cstdint — <cstdint> (N3337 18.4)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=99 ftlc_cc=0
+gcc_run_rc=0 md5=629d46fb6b9b96998b6b4607044a6fdc out='1 1 12\n'
+clang_cc=99 err="SPAWN-ERROR: Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++11', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccd"
+ftlc_run_rc=0 md5=629d46fb6b9b96998b6b4607044a6fdc out='1 1 12\n'
+run_same=n/a
+# verdict: DIFF
+# note: cstdint header: int32_t int64_t uint64_t
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

@@ -1,0 +1,20 @@
+01-container-queue-swap	queue::swap	N3337 23.6.3	0	0	0	true	支持	member swap exchanges two queues
+02-container-queue-swap	queue::swap	N3337 23.6.3	0	0	0	true	支持	member swap exchanges two queues
+03-container-queue-swap2	std::swap(std::queue)	N3337 23.6.3	0	0	0	true	支持	non-member std::swap(queue)
+04-container-queue-swap2	std::swap(std::queue)	N3337 23.6.3	0	0	0	true	支持	non-member std::swap(queue)
+05-container-queue-uses-allocator	std::uses_allocator<std::queue>	N3337 20.12.6	0	0	0	true	支持	uses_allocator<queue<int>, allocator<int>> true; int false
+06-container-queue-uses-allocator	std::uses_allocator<std::queue>	N3337 20.12.6	0	0	0	true	支持	uses_allocator<queue<int>, allocator<int>> true; int false
+07-container-set	Containers library (Iterators view: set)	N3337 23	0	0	0	true	支持	container page (Iterators view): set begin/cbegin
+08-container-stack	stack non-member functions (operator== etc.)	N3337 23.6.5	0	0	0	true	支持	stack page (Non-member functions view): operator== != <
+09-container-stack	stack helper classes (uses_allocator)	N3337 20.12.6	0	0	0	true	支持	stack page (Helper classes view): uses_allocator<stack<int>, allocator<int>>
+10-container-stack-emplace	stack::emplace	N3337 23.6.5	0	0	0	true	支持	emplace constructs at the top
+11-container-stack-emplace	stack::emplace	N3337 23.6.5	0	0	0	true	支持	emplace constructs at the top
+12-container-stack-pop	stack::pop	N3337 23.6.5	0	0	0	true	支持	pop() removes the top element
+13-container-stack-swap	stack::swap	N3337 23.6.5	0	0	0	true	支持	member swap exchanges two stacks
+14-container-stack-swap	stack::swap	N3337 23.6.5	0	0	0	true	支持	member swap exchanges two stacks
+15-container-stack-swap2	std::swap(std::stack)	N3337 23.6.5	0	0	0	true	支持	non-member std::swap(stack)
+16-container-stack-swap2	std::swap(std::stack)	N3337 23.6.5	0	0	0	true	支持	non-member std::swap(stack)
+17-container-unordered-map-operator-cmp	operator== != (unordered_map)	N3337 23.5	1	1	1	n/a	拒绝	unordered_map operator== / != (order-independent equality)
+18-container-unordered-map-swap2	std::swap(std::unordered_map)	N3337 23.5	1	1	1	n/a	拒绝	std::swap(unordered_map)
+19-container-unordered-multimap-operator-cmp	operator== != (unordered_multimap)	N3337 23.5	1	1	1	n/a	拒绝	unordered_multimap operator== / != (order-independent equality)
+20-container-unordered-multimap-swap2	std::swap(std::unordered_multimap)	N3337 23.5	1	1	1	n/a	拒绝	std::swap(unordered_multimap)

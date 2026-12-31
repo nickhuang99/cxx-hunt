@@ -1,0 +1,11 @@
+# 05-io-basic-iostream-swap -- three-way results (-std=c++11 -O0)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang 22.1.8 ; sandbox /tmp/ftlc-worker-9wbfcrv1
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang uses gcc16 libstdc++ headers (-isystem .../16.2.0) -lstdc++ -lm
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=7139ae34001f out='ok=1\n'
+run clang rc=0 md5=7139ae34001f out='ok=1\n'
+run ftlc  rc=0 md5=7139ae34001f out='ok=1\n'
+
+verdict=支持

@@ -1,0 +1,20 @@
+1	std::ranges::generate_random	P1068R11	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+2	std::ranges::generate_random	P1068R11	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+3	std::atomic_fetch_max / atomic_fetch_max_explicit	P0493R5	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+4	std::atomic_fetch_min / atomic_fetch_min_explicit	P0493R5	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+5	std::atomic_fetch_xor / _explicit	C++11 [atomics.types.operations]	0	124	0	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #156, #223, #277, #328 ; clang22.1.8 assert-crash -> clang23.1.7 control
+6	std::atomic_ref::address	P1960R0	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #173, #704, #851, #1274 ; clang22.1.8 assert-crash -> clang23.1.7 control
+7	std::atomic_ref::address	P1960R0	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #173, #704, #851, #1274 ; clang22.1.8 assert-crash -> clang23.1.7 control
+8	std::atomic_ref::fetch_max	P0493R5	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+9	std::atomic_ref::fetch_max	P0493R5	0	124	1	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=1 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+10	std::atomic_ref<T>::fetch_min	P0493R5	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+11	std::atomic_ref<T>::fetch_min	P0493R5	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+12	std::atomic_ref<T>::notify_all	P1960R0	0	124	0	false	DIFF	3-way gcc_cc=0 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #173 ; clang22.1.8 assert-crash -> clang23.1.7 control
+13	std::atomic<T>::fetch_max	P0493R5	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+14	std::atomic<T>::fetch_max	P0493R5	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+15	std::atomic<T>::fetch_min	P0493R5	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+16	std::atomic<T>::fetch_min	P0493R5	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #277, #328, #525, #704 ; clang22.1.8 assert-crash -> clang23.1.7 control
+17	std::formatter<std::chrono::day>	P2592R3	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #701, #730, #746, #751 ; clang22.1.8 assert-crash -> clang23.1.7 control
+18	std::formatter<std::chrono::duration>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+19	std::hash<std::chrono::leap_second>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+20	std::hash<std::chrono::leap_second>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control

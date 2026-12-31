@@ -1,0 +1,11 @@
+# 11-algorithm-equal -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang (brief: 23.1.8; binary `clang-22.1.8/bin/clang++ --version` reports 22.1.8) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc   cc=1 err="/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1633:32: error: no match for call to '(__gnu_cxx::__normal_iterator<int*, std::vector<int> >) (int&, int&)'"
+clang cc=1 err="/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/stl_algobase.h:1633:12: error: type '__gnu_cxx::__normal_iterator<int *, std::vector<int>>' does not provide a call operator"
+run ftlc  rc=0 md5=1f55579cdd94 out='eq=1 ne=0 range=1\n'
+
+verdict=DIFF

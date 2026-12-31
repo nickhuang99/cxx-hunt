@@ -1,0 +1,20 @@
+1	std::atomic<T>::is_always_lock_free	P0152R1	0	0	0	true	支持	3-way cc=0 run=0 md5 259aae8be451 identical
+2	std::map::emplace_hint	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 3a71504ff527 identical
+3	std::map::swap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 d91c4358f1f0 identical
+4	std::multiset::swap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 84d2f5bb408c identical
+5	std::set::swap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 728d1798a8f3 identical
+6	std::unordered_multimap == / !=	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 46d4b1b7a46f identical
+7	std::unordered_multimap::swap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 0d22efcb0a97 identical
+8	std::unordered_multiset::swap	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 cf7bcf9c9f08 identical
+9	std::hash<std::error_condition>	LWG 2313 / C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 7e6cb3a13b1d identical
+10	std::exception hierarchy	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 60f6ad6ed3d6 identical
+11	std::uncaught_exceptions / uncaught_exception	N4259	0	0	0	true	支持	3-way cc=0 run=0 md5 3b47a7ba094e identical
+12	std::filesystem::path basics	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 7cfa23fbd0c3 identical
+13	std::filesystem file status queries	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 a98558dbfd9e identical
+14	std::filesystem::directory_iterator::begin	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 44bdbd3b55d4 identical
+15	std::filesystem::is_fifo	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 ed127bbb49e9 identical
+16	std::filesystem::is_other	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 fd0ba7b6e08d identical
+17	std::filesystem::is_regular_file	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 139db21cf578 identical
+18	std::filesystem::is_socket	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 e208eee70a58 identical
+19	std::filesystem::is_symlink	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 beb8c157fe03 identical
+20	std::hash<std::filesystem::path>	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 c2bd27423bc2 identical

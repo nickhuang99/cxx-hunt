@@ -1,0 +1,20 @@
+1	std::hash<std::chrono::year_month_day>	P2592R3	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+2	std::hash<std::chrono::year_month_day>	P2592R3	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+3	std::formatter<std::chrono::year_month_weekday_last>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+4	std::hash<std::chrono::year_month_weekday_last>	P2592R3	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+5	std::hash<std::chrono::year_month_weekday_last>	P2592R3	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+6	std::formatter<std::chrono::year_month_weekday>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+7	std::formatter<std::chrono::year_month>	P2592R3	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #730, #753, #776, #778 ; clang22.1.8 assert-crash -> clang23.1.7 control
+8	std::formatter<std::chrono::year>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+9	std::formatter<std::chrono::zoned_time>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+10	std::hash<std::chrono::zoned_time>	P2592R3	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control
+11	std::hash<std::chrono::zoned_time>	P2592R3	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+12	std::inplace_vector	P0843R14	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #539 ; clang22.1.8 assert-crash -> clang23.1.7 control
+13	std::erase, std::erase_if(std::inplace_vector)	P0843R14	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+14	std::inplace_vector constructor	P0843R14	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #29, #38, #43, #177 ; clang22.1.8 assert-crash -> clang23.1.7 control
+15	operator==,<=>(std::inplace_vector)	P0843R14	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+16	std::swap(std::inplace_vector)	P0843R14	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+17	std::full_extent, std::full_extent_t	P2630R4	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #701, #791 ; clang22.1.8 assert-crash -> clang23.1.7 control
+18	std::full_extent, std::full_extent_t	P2630R4	124	124	0	false	DIFF	3-way gcc_cc=124 clang_cc=124 ftlc_cc=0 ; known? 本地 issue 命中: #701, #791 ; clang22.1.8 assert-crash -> clang23.1.7 control
+19	std::layout_left_padded	P2642R6	124	124	124	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=124 ; clang22.1.8 assert-crash -> clang23.1.7 control
+20	std::layout_right_padded	P2642R6	124	124	1	true	拒绝	3-way gcc_cc=124 clang_cc=124 ftlc_cc=1 ; clang22.1.8 assert-crash -> clang23.1.7 control

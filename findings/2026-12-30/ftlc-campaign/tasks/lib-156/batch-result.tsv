@@ -1,0 +1,20 @@
+01-error	Diagnostics library (System error view)	N2241	0	0	0	true	支持	error page (System error view): error_code + generic_category
+02-error-current-exception	std::current_exception	N2179	0	0	0	true	支持	current_exception captures the in-flight exception; rethrow_exception delivers it
+03-error-errc	std::errc enum	N2241	0	0	0	true	支持	errc enumerators + errno correspondence (EAGAIN)
+04-error-errc-is-error-condition-enum	std::is_error_condition_enum<std::errc>	N2241	0	0	0	true	支持	is_error_condition_enum<errc> is true, for int false
+05-error-errc-make-error-code	std::make_error_code(std::errc)	N2241	0	0	0	true	支持	make_error_code(errc) yields generic_category code
+06-error-errc-make-error-condition	std::make_error_condition(std::errc)	N2241	0	0	0	true	支持	make_error_condition(errc) and error_code == error_condition equivalence
+07-error-errno	<cerrno> errno macro	N3337 19.4	0	0	0	true	支持	errno set to ERANGE by out-of-range strtol
+08-error-error-category	std::error_category	N2241	1	1	1	n/a	拒绝	user-derived error_category: name/message/default equivalent/operator==
+09-error-error-code	std::error_code	N2241	1	1	1	n/a	拒绝	error_code default ctor / value / category / default_error_condition
+10-error-error-code-hash	std::hash<std::error_code>	N2241	1	1	1	n/a	拒绝	hash of equal error_code equal; different code hashes differ (values 22 vs 34 collision-free)
+11-error-error-code-is-error-code-enum	std::is_error_code_enum	N2241	0	0	0	true	支持	is_error_code_enum<errc> true; user specialization true; int false
+12-error-error-condition	std::error_condition	N2241	1	1	1	n/a	拒绝	error_condition comparison and default_error_condition
+13-error-error-condition-is-error-condition-enum	std::is_error_condition_enum	N2241	0	0	0	true	支持	is_error_condition_enum<errc> true; user specialization true; int false
+14-error-exception-ptr	std::exception_ptr	N2179	0	0	0	true	支持	exception_ptr null state and equality
+15-error-generic-category	std::generic_category	N2241	0	0	0	true	支持	generic_category singleton, name "generic", message
+16-error-get-terminate	std::get_terminate	N2179	0	0	0	true	支持	get_terminate returns the handler installed by set_terminate
+17-error-make-exception-ptr	std::make_exception_ptr	N2179	0	0	0	true	支持	make_exception_ptr(e) captures e; rethrow delivers it
+18-error-nested-exception	std::nested_exception	N2179	0	0	0	true	支持	nested_exception nested_ptr null before, set after throw_with_nested
+19-error-rethrow-exception	std::rethrow_exception	N2179	0	0	0	true	支持	rethrow_exception rethrows the captured exception
+20-error-rethrow-if-nested	std::rethrow_if_nested	N2179	0	0	0	false	DIFF	rethrow_if_nested rethrows nested int, no-op when nested_ptr is null

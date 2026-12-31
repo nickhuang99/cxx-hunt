@@ -1,0 +1,11 @@
+# 16-types-common-reference — types/common reference
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-189/16-types-common-reference/case.cpp:4:18: error: 'common_reference' in namespace 'std' does not"
+clang_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-189/16-types-common-reference/case.cpp:4:18: error: no template named 'common_reference' in namesp"
+ftlc_run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+run_same=n/a
+# verdict: DIFF
+# note: std::common_reference is C++20 (P0551R3/P0019R8) under -std=c++11 -> version-gate family
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

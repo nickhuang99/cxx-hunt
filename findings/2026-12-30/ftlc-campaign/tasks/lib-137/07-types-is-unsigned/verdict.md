@@ -1,0 +1,15 @@
+# 07-types-is-unsigned - std::is_unsigned
+
+**判定：支持**
+
+- **feature**：std::is_unsigned（LWG 2197）
+- **page**：cppreference `en/cpp/types/is unsigned.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/types/is unsigned.html`
+- **标准**：-std=c++20
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 76402309244e | `u=1 i=0 b=1 e=0\n` |
+| clang | 0 | 0 | 76402309244e | `u=1 i=0 b=1 e=0\n` |
+| ftlc | 0 | 0 | 76402309244e | `u=1 i=0 b=1 e=0\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux) / gcc (GCC) 16.2.0 / clang (brief: 23.1.8; binary reports 22.1.8) / Linux 5.15.0-185-generic；ftlc 源码 HEAD 04df8fc49ed8；`FTLC_NOCACHE=1`；中间文件只在 mktemp 沙盒。

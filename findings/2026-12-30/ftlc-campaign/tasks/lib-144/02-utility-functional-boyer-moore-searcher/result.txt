@@ -1,0 +1,11 @@
+# 02-utility-functional-boyer-moore-searcher -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang (brief: 23.1.8; binary `clang-22.1.8/bin/clang++ --version` reports 22.1.8) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++17 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=-1 ftlc_cc=-1
+gcc   cc=1 err="/home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-144/02-utility-functional-boyer-moore-searcher/case.cpp:7:26: error: no matching function for call to 'search(std::__cxx11::basic_string<c"
+clang cc=-1 err="Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++17', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu', '"
+ftlc  cc=-1 err="Command '['/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux', '-std=c++17', '-O0', '/home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-144/02-utility-functional-boyer-moore-searcher/ca"
+
+verdict=拒绝

@@ -1,0 +1,20 @@
+01-01-header-new	header/new	C++20	0	0	0	true	支持	01-header-new; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 03c0cdc850e4
+02-02-header-rcu	header/rcu	C++20	1	1	1	n/a	拒绝	02-header-rcu; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-128/02-header-rcu/
+03-03-header-set	header/set	C++20	0	0	0	true	支持	03-header-set; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 dde3a3e914b5
+04-04-header-stdatomic-h	header/stdatomic.h	C++20	1	0	0	n/a	DIFF	04-header-stdatomic-h; DIFF: gcc cc=1 clang cc=0 ftlc cc=0 run_same=n/a; ftlc: 
+05-05-header-string	header/string	C++20	0	0	0	true	支持	05-header-string; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a094eff86067
+06-06-header-string-view	header/string view	C++20	0	0	0	true	支持	06-header-string-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3fc912e049e2
+07-07-header-strstream	header/strstream	C++20	0	1	1	n/a	DIFF	07-header-strstream; DIFF: gcc cc=0 clang cc=1 ftlc cc=1 run_same=n/a; ftlc: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/li
+08-08-header-typeinfo	header/typeinfo	C++20	0	0	0	true	支持	08-header-typeinfo; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+09-09-identifier-with-special-meaning-final	identifier with special meaning/final	C++20	0	0	0	true	支持	09-identifier-with-special-meaning-final; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 26ab0db90d72
+10-10-identifier-with-special-meaning-import	identifier with special meaning/import	C++20	0	0	0	true	支持	10-identifier-with-special-meaning-import; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
+11-11-identifier-with-special-meaning-module	identifier with special meaning/module	C++20	0	0	0	true	支持	11-identifier-with-special-meaning-module; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 48a24b70a0b3
+12-12-io-basic-istringstream-str	io/basic istringstream/str	C++20	0	0	0	true	支持	12-io-basic-istringstream-str; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1bac5c27e932
+13-13-io-basic-istringstream-view	io/basic istringstream/view	C++20	0	0	0	true	支持	13-io-basic-istringstream-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 af01f7ecb354
+14-14-io-basic-istringstream-view	io/basic istringstream/view	C++20	0	0	0	true	支持	14-io-basic-istringstream-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 af01f7ecb354
+15-15-io-basic-ostringstream-str	io/basic ostringstream/str	C++20	0	0	0	true	支持	15-io-basic-ostringstream-str; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fc041954f130
+16-16-io-basic-stringbuf-get-allocator	io/basic stringbuf/get allocator	C++20	0	0	0	true	支持	16-io-basic-stringbuf-get-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+17-17-io-basic-stringbuf-get-allocator	io/basic stringbuf/get allocator	C++20	0	0	0	true	支持	17-io-basic-stringbuf-get-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
+18-18-io-basic-stringbuf-str	io/basic stringbuf/str	C++20	0	0	0	true	支持	18-io-basic-stringbuf-str; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fdeecb4955ff
+19-19-io-basic-stringbuf-view	io/basic stringbuf/view	C++20	0	0	0	true	支持	19-io-basic-stringbuf-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c3441255aa3f
+20-20-io-basic-stringbuf-view	io/basic stringbuf/view	C++20	0	0	0	true	支持	20-io-basic-stringbuf-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c3441255aa3f

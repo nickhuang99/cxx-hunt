@@ -1,0 +1,20 @@
+1	std::is_corresponding_member	P0466R5	0	1	0	false	支持	3-way cc=0 run=0 md5 107a917435eb identical ; gcc==ftlc cc=0 run=0 identical; clang cc=1 because libstdc++16 type_traits.h gates is_corresponding_member on __has_builtin(__builtin_is_corresponding_member) which clang lacks (clang toolchain limitation, not an ftlc difference; same as lib-016 precedent)
+2	std::is_layout_compatible	P0466R5	0	0	0	true	支持	3-way cc=0 run=0 md5 134f4311af2d identical
+3	std::is_pointer_interconvertible_base_of	P0466R5	0	0	0	true	支持	3-way cc=0 run=0 md5 edcc2e40eab8 identical
+4	std::is_pointer_interconvertible_with_class	P0466R5	0	1	0	false	支持	3-way cc=0 run=0 md5 6e41795218f1 identical ; gcc==ftlc cc=0 run=0 identical; clang cc=1 because libstdc++16 type_traits.h gates is_pointer_interconvertible_with_class on __has_builtin(...) which clang lacks (clang toolchain limitation, not an ftlc difference)
+5	std::is_same / is_same_v	P0006R0	0	0	0	true	支持	3-way cc=0 run=0 md5 f4decdfa4a6f identical
+6	std::is_unbounded_array	P0479R5	0	0	0	true	支持	3-way cc=0 run=0 md5 25bcb502d22e identical
+7	std::is_unsigned	LWG 2197	0	0	0	true	支持	3-way cc=0 run=0 md5 76402309244e identical
+8	std::remove_cvref	P0550R2	0	0	0	true	支持	3-way cc=0 run=0 md5 cdc1e0284187 identical
+9	std::type_identity	P0887R1	0	0	0	true	支持	3-way cc=0 run=0 md5 4c6c9b1aa892 identical
+10	std::type_index comparisons	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 02623905d65a identical
+11	std::type_index relational operators (second page)	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 92f7e7f46aab identical
+12	std::type_index::type_index	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 0d2b3d4e751f identical
+13	std::underlying_type	P0437R1	0	0	0	true	支持	3-way cc=0 run=0 md5 356e133213cb identical
+14	feature-test macro (__cpp_lib_*)	SD-6	0	0	0	true	支持	3-way cc=0 run=0 md5 a92dadb04875 identical
+15	std::format	P0645R10	0	0	0	true	支持	3-way cc=0 run=0 md5 10f3d6eb78ae identical
+16	std::identity	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6d5f2b8ed5d9 identical
+17	std::ranges::equal_to	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 0bacc0e5db5d identical
+18	std::ranges::greater	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 6cd88cb43256 identical
+19	std::ranges::greater_equal	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 5b2510da325e identical
+20	std::ranges::less	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 b5e5ccd9fd92 identical

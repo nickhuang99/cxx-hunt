@@ -1,0 +1,20 @@
+01-error-system-category	std::system_category	N2241	0	0	0	true	支持	system_category singleton, name "system", message for errno 2
+02-error-system-error	std::system_error	N2241	1	1	1	n/a	拒绝	system_error(code) and system_error(code, what_arg)
+03-error-terminate-handler	std::terminate_handler	N2179	0	0	0	true	支持	set_terminate returns the previous handler (typedef terminate_handler)
+04-error-throw-with-nested	std::throw_with_nested	N2179	0	0	0	true	支持	throw_with_nested wraps current exception into the thrown object
+05-error-uncaught-exception	std::uncaught_exception	N2179	0	0	0	false	DIFF	uncaught_exception() false normally, true during stack unwinding
+06-filesystem	Filesystem library (C++17 under -std=c++11)	P0218R1 (C++17)	1	1	0	n/a	DIFF	std::filesystem is exposed by ftlc under -std=c++11; gcc/clang reject it as C++17
+07-header	Standard library headers (Containers view)	N3337 17.6.1	0	0	0	true	支持	header page (Containers view): <array> header usable
+08-header	Standard library headers (Concurrency support view)	N3337 17.6.1	0	0	0	true	支持	header page (Concurrency support view): <atomic> header usable
+09-header	Standard library headers (Input/output view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Input/output view): <cinttypes> header usable
+10-header	Standard library headers (Numerics view)	N3337 17.6.1	0	0	0	false	DIFF	header page (Numerics view): <cfenv> header usable
+11-header	Standard library headers (Metaprogramming view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Metaprogramming view): <type_traits> header usable
+12-header	Standard library headers (Time view)	N3337 17.6.1	0	99	0	n/a	DIFF	header page (Time view): <chrono> header usable
+13-header-array	<array>	N3337 20.7.2	99	99	0	n/a	DIFF	array header: std::array aggregate + size/operator[]
+14-header-atomic	<atomic>	N3337 29.5	99	99	0	n/a	DIFF	atomic header: std::atomic<int> fetch_add/load/is_lock_free
+15-header-ccomplex	<ccomplex>	C++11 26.8.2 (deprecated in C++17, removed in C++20? no: removed in C++17? see header page)	99	99	0	n/a	DIFF	ccomplex header exists (deprecated in C++17; still a header in compilers)
+16-header-cerrno	<cerrno>	N3337 19.4	0	99	0	n/a	DIFF	cerrno header: errno / EDOM EILSEQ ERANGE macros
+17-header-cfenv	<cfenv>	N3337 26.8.3	99	99	0	n/a	DIFF	cfenv header: fenv_t / fegetenv / FE_TONEAREST
+18-header-cinttypes	<cinttypes>	N3337 27.9.3	0	99	0	n/a	DIFF	cinttypes header: PRId64 macro formatting + INT64_MAX
+19-header-cmath	<cmath>	N3337 26.8	0	99	0	n/a	DIFF	cmath header: sqrt/abs/floor overloads
+20-header-codecvt	<codecvt>	N3337 22.4.5	99	99	0	n/a	DIFF	codecvt header: codecvt_utf8<wchar_t>::max_length

@@ -1,0 +1,31 @@
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <expected>
+#include <flat_map>
+#include <functional>
+#include <iterator>
+#include <limits>
+#include <map>
+#include <memory>
+#include <optional>
+#include <print>
+#include <random>
+#include <ranges>
+#include <ratio>
+#include <set>
+#include <span>
+#include <spanstream>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <type_traits>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+int main(){ std::vector<int> v{1,2,3}; std::array<int,3> a{{4,5,6}};
+  std::printf("%d %d %zu %ld\n", v[0]+v[2], a[0], std::tuple_size<decltype(a)>::value, (long)__cplusplus); }

@@ -1,0 +1,2 @@
+# 20-memory-gc-declare-no-pointers -- NOT RUN (session budget exhausted; host load ~400)
+# ftlc 0.5.9 (FTLC_NOCACHE=1) / gcc 16.2.0 / clang 22.1.8, -std=c++11 -O0

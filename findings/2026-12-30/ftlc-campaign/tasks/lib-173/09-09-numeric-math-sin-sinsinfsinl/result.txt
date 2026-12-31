@@ -1,0 +1,11 @@
+# 09-09-numeric-math-sin-sinsinfsinl — numeric/math/sin / sinsinfsinl (N3337)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 23.1.7 (GCC16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=f8b71d3e858e90ae13fd791337abc94f out='zero=0.000 in01=1\n'
+clang_run_rc=0 md5=f8b71d3e858e90ae13fd791337abc94f out='zero=0.000 in01=1\n'
+ftlc_run_rc=0 md5=f8b71d3e858e90ae13fd791337abc94f out='zero=0.000 in01=1\n'
+run_same=true
+# verdict: 支持
+# note: lib-173..184 wave-2 seg7/8; page=numeric/math/sin title=sinsinfsinl
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 23.1.7 (/mnt/sda1/gccdev/clangdev/src/llvm-project-23.1.7.src/clang 0b4c75388d8bbbc1780f31e5dc4a746937c59a6e) ; uname -sr: Linux 5.15.0-185-generic

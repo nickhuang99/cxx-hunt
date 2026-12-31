@@ -1,0 +1,1 @@
+std::remove_cvref is C++20 (P0550R2) under -std=c++11 -> version-gate family; known #1610

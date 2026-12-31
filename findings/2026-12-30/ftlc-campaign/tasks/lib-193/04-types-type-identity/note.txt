@@ -1,0 +1,1 @@
+std::type_identity is C++20 (P0887R1) under -std=c++11 -> version-gate family

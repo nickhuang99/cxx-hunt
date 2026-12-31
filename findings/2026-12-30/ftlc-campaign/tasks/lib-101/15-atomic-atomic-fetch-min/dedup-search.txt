@@ -1,0 +1,14 @@
+# dedup search for std::atomic<T>::fetch_min (atomic/atomic/fetch min)
+source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
+query tokens: atomic fetch
+hits: 7
+  #277 `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing
+  #328 C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min
+  #525 Linux: pthread_create can leave the creating thread with the wrong signal mask when the ne
+  #704 a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds
+  #994 C++23 library: atomic_ref compares padding and exposes invalid floating-point bitwise oper
+  #1054 C++23: concurrent ios_base::xalloc calls return duplicate storage indices
+  #1293 C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.types.float]
+
+local repo grep for known family:
+  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family

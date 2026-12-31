@@ -1,0 +1,1 @@
+std::is_virtual_base_of is C++26 (P2985R0) under -std=c++11 -> 3-way reject expected

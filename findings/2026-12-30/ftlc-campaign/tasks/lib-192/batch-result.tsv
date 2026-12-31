@@ -1,0 +1,20 @@
+01-types-is-within-lifetime	types/is within lifetime	cppreference	0	0	0	true	支持	std::is_within_lifetime is C++26 (P2641R4) under -std=c++11 -> 3-way reject expected
+02-types-make-signed	types/make signed	cppreference	0	0	0	true	支持	
+03-types-make-unsigned	types/make unsigned	cppreference	0	0	0	true	支持	
+04-types-negation	types/negation	cppreference	1	1	0	n/a	DIFF	std::negation is C++17 (P0003R5) under -std=c++11 -> version-gate family
+05-types-numeric-limits-digits10	types/numeric limits/digits10	cppreference	0	0	0	true	支持	
+06-types-numeric-limits-float-denorm-style	types/numeric limits/float denorm style	cppreference	0	0	0	true	支持	
+07-types-numeric-limits-lowest	types/numeric limits/lowest	cppreference	0	0	0	true	支持	
+08-types-numeric-limits-lowest	types/numeric limits/lowest	cppreference	0	0	0	true	支持	
+09-types-numeric-limits-max-digits10	types/numeric limits/max digits10	cppreference	0	0	0	true	支持	
+10-types-numeric-limits-max-digits10	types/numeric limits/max digits10	cppreference	0	0	0	true	支持	
+11-types-numeric-limits-min	types/numeric limits/min	cppreference	0	0	0	true	支持	
+12-types-ptrdiff-t	types/ptrdiff t	cppreference	0	0	0	true	支持	
+13-types-rank	types/rank	cppreference	0	0	0	true	支持	
+14-types-reference-converts-from-temporary	types/reference converts from temporary	cppreference	1	1	0	n/a	DIFF	std::reference_converts_from_temporary is C++23 (P2255R2) under -std=c++11 -> version-gate family
+15-types-remove-all-extents	types/remove all extents	cppreference	0	0	0	true	支持	
+16-types-remove-cv	types/remove cv	cppreference	0	0	0	true	支持	
+17-types-remove-cvref	types/remove cvref	cppreference	1	1	0	n/a	DIFF	std::remove_cvref is C++20 (P0550R2) under -std=c++11 -> version-gate family; known #1610
+18-types-remove-extent	types/remove extent	cppreference	0	0	0	true	支持	
+19-types-remove-pointer	types/remove pointer	cppreference	0	0	0	true	支持	
+20-types-remove-reference	types/remove reference	cppreference	0	0	0	true	支持	

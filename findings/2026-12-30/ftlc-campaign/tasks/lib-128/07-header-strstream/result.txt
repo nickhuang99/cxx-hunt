@@ -1,0 +1,10 @@
+# 07-07-header-strstream — header/strstream (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=1 ftlc_cc=1
+gcc_run_rc=0 md5=50a2fabfdd276f573ff97ace8b11c5f4 out='42\n'
+clang_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-128/07-header-strstream/case.cpp:1:10: fatal error: 'strstream' file not found"
+ftlc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-128/07-header-strstream/case.cpp:5:3: error: use of undeclared identifier 'ostrstream'"
+run_same=n/a
+# verdict: DIFF
+# note: 07-header-strstream; DIFF: gcc cc=0 clang cc=1 ftlc cc=1 run_same=n/a; ftlc: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/li
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

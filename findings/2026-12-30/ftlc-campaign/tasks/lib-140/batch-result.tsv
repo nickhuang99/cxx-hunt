@@ -1,0 +1,20 @@
+1	std::filesystem::hash_value	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 c2bd27423bc2 identical
+2	std::filesystem::path comparisons	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 9beec3da02e7 identical
+3	std::filesystem::path operator<</>> 	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 8c5c354cccbe identical
+4	std::filesystem::path::operator/=	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 7f0fee58212c identical
+5	std::filesystem::swap(path)	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 8bb71f3f269e identical
+6	std::filesystem::u8path	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 8b4f2bb6af2c identical
+7	std::filesystem::status_known	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 b1f5d5ab754e identical
+8	standard headers <algorithm> <vector> <string>	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 daa8075d6ac5 identical
+9	standard headers <array> <deque> <list> <forward_list> <queue> <stack>	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 7929a28f13d7 identical
+10	<any> header: std::any	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 a00c2dddd9ed identical
+11	<charconv> header: to_chars / from_chars	P0067R5	0	0	0	true	支持	3-way cc=0 run=0 md5 5d880dea8265 identical
+12	<cstdio> header	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 234f3ebb8845 identical
+13	<cwctype> header	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 461e666101e7 identical
+14	<execution> header (C++17 execution policies)	P0024R2	0	0	0	true	支持	3-way cc=0 run=0 md5 9eebf37d15d0 identical
+15	<filesystem> header	P0218R1	0	0	0	true	支持	3-way cc=0 run=0 md5 f2857bfb6d26 identical
+16	<functional> header	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 c4d1f9968297 identical
+17	<memory> header	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 2b13aa57b7b5 identical
+18	<memory_resource> header	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 447c63fafe43 identical
+19	<optional> header	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 e05503956d12 identical
+20	<string_view> header	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 e2aa6b1aaa81 identical

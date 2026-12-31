@@ -1,0 +1,20 @@
+1	std::disjunction	P0013R1	0	0	0	true	支持	3-way cc=0 run=0 md5 2e84b183abec identical
+2	std::enable_if	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 d158bac9cf95 identical
+3	std::extent	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 8ed8ef3bbc72 identical
+4	std::has_unique_object_representations	P0003R5	0	0	0	true	支持	3-way cc=0 run=0 md5 4dc63bbec0b6 identical
+5	std::has_virtual_destructor	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 51ec5d365585 identical
+6	std::integral_constant / bool_constant	N4389	0	0	0	true	支持	3-way cc=0 run=0 md5 7cbb2dc59496 identical
+7	std::true_type / std::false_type	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 e19deea2fc3e identical
+8	std::is_abstract	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 51ec5d365585 identical
+9	std::is_aggregate	N4510 / P0006R0	0	0	0	true	支持	3-way cc=0 run=0 md5 2dd1e62754c7 identical
+10	std::is_invocable	N4487 / P0077R2	0	0	0	true	支持	3-way cc=0 run=0 md5 6927f5d7cf92 identical
+11	std::is_scoped_enum	P1038R1	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0 ; ftlc accepts C++23 std::is_scoped_enum under -std=c++17 (gcc/clang reject) — newer-standard library leak family (known #1365/#1371/#1373/#1494; same entity as wave-1 lib-098/05)
+12	std::is_swappable	P0185R1	0	0	0	true	支持	3-way cc=0 run=0 md5 8aef2d199bbd identical
+13	std::negation	P0013R1	0	0	0	true	支持	3-way cc=0 run=0 md5 719cd06c1b8a identical
+14	std::numeric_limits<T>::max_digits10	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 aa10f68f5c00 identical
+15	std::remove_cvref	P0550R2	1	1	0	false	DIFF	3-way gcc_cc=1 clang_cc=1 ftlc_cc=0 ; ftlc accepts C++20 std::remove_cvref_t under -std=c++17 (gcc/clang reject) — newer-standard library leak family (known #1610; same entity as wave-1 lib-098/13)
+16	std::result_of	N3462	0	-1	0	false	DIFF	3-way gcc_cc=0 clang_cc=-1 ftlc_cc=0
+17	std::void_t	N3911	0	0	0	true	支持	3-way cc=0 run=0 md5 dbe420b8a19a identical
+18	std::any_cast	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 9505492f8c14 identical
+19	std::make_any	P0220R1	0	0	0	true	支持	3-way cc=0 run=0 md5 d41e23dd4e37 identical
+20	std::swap(std::any)	P0220R1	-1	-1	-1	true	拒绝	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=-1

@@ -1,0 +1,20 @@
+1	TimedMutex named requirement	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 dbe420b8a19a identical
+2	<numeric> header: iota / gcd / lcm / inner_product	C++17	0	0	0	true	支持	3-way cc=0 run=0 md5 7d41e0966005 identical
+3	std::valarray deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 519a56dcb832 identical
+4	std::mask_array	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 64f0ca8846c2 identical
+5	std::basic_regex deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 a918260ae5a9 identical
+6	std::basic_regex::mark_count	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 d1bacf6f03f8 identical
+7	std::swap(basic_regex)	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 2a939eee26a9 identical
+8	std::regex_match	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 087af542c4ba identical
+9	<text_encoding> (C++26) — probe in C++17	P1885R12	0	0	0	true	支持	3-way cc=0 run=0 md5 8285bbe66aab identical
+10	std::hardware_destructive_interference_size	P0154R1	0	0	0	true	支持	3-way cc=0 run=0 md5 8cdec852f8ca identical
+11	std::lock_guard	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 0945fdaa22cd identical
+12	std::packaged_task deduction guides	P0433R2	0	0	0	true	支持	3-way cc=0 run=0 md5 03156778de0a identical
+13	std::uses_allocator<packaged_task>	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 452d31c6f06e identical
+14	std::recursive_mutex	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 7139ae34001f identical
+15	std::scoped_lock	P018486R1 / N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 127f4cfe63ac identical
+16	std::shared_mutex	N4508	-1	-1	0	false	DIFF	3-way gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+17	std::byte	P0298R3	0	0	0	true	支持	3-way cc=0 run=0 md5 d8c2973dd9e0 identical
+18	std::byte: to_integer / arithmetic	P0298R3	0	0	0	true	支持	3-way cc=0 run=0 md5 e74f8ab360bf identical
+19	FLT_EVAL_METHOD	C11/C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 eb6fac49a5cd identical
+20	std::conjunction	P0013R1	0	0	0	true	支持	3-way cc=0 run=0 md5 88384c341793 identical

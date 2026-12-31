@@ -1,0 +1,20 @@
+01-thread-notify-all-at-thread-exit	thread/notify all at thread exit	cppreference	0	0	0	true	支持	
+02-thread-once-flag	thread/once flag	cppreference	0	0	0	true	支持	
+03-thread-packaged-task	thread/packaged task	cppreference	0	0	0	true	支持	
+04-thread-packaged-task-swap2	thread/packaged task/swap2	cppreference	0	0	0	true	支持	
+05-thread-packaged-task-uses-allocator	thread/packaged task/uses allocator	cppreference	0	0	0	false	DIFF	uses_allocator<packaged_task<...>,Alloc> should be true_type; known #1617
+06-thread-promise	thread/promise	cppreference	0	0	0	true	支持	
+07-thread-promise-swap2	thread/promise/swap2	cppreference	0	0	0	true	支持	
+08-thread-promise-uses-allocator	thread/promise/uses allocator	cppreference	0	0	0	true	支持	
+09-thread-recursive-mutex	thread/recursive mutex	cppreference	0	0	0	true	支持	
+10-thread-recursive-timed-mutex	thread/recursive timed mutex	cppreference	0	0	0	true	支持	
+11-thread-scoped-lock	thread/scoped lock	cppreference	1	1	0	n/a	DIFF	std::scoped_lock is C++17 (P0156R2) under -std=c++11 -> version-gate family #1365/#1371/#1373
+12-thread-shared-future	thread/shared future	cppreference	0	0	0	true	支持	
+13-thread-shared-mutex	thread/shared mutex	cppreference	1	1	0	n/a	DIFF	std::shared_mutex is C++17 (P0156R2) under -std=c++11 -> version-gate family
+14-thread-sleep-for	thread/sleep for	cppreference	0	0	0	true	支持	
+15-thread-sleep-until	thread/sleep until	cppreference	0	0	0	true	支持	
+16-thread-thread-id-hash	thread/thread/id/hash	cppreference	0	0	0	true	支持	
+17-thread-thread-swap2	thread/thread/swap2	cppreference	0	0	0	true	支持	
+18-thread-thread-swap2	thread/thread/swap2	cppreference	0	0	0	true	支持	
+19-thread-timed-mutex	thread/timed mutex	cppreference	0	0	0	true	支持	
+20-thread-try-lock	thread/try lock	cppreference	0	0	0	true	支持	

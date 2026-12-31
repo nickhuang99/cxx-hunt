@@ -1,0 +1,20 @@
+01-named-req	Named requirements (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+02-named-req	Named requirements (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+03-named-req-allocatorawarecontainer	AllocatorAwareContainer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+04-named-req-associativecontainer	AssociativeContainer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+05-named-req-basiclockable	BasicLockable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+06-named-req-binarytypetrait	BinaryTypeTrait	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+07-named-req-bitmasktype	BitmaskType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+08-named-req-chartraits	CharTraits	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+09-named-req-clock	Clock	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+10-named-req-copyassignable	CopyAssignable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+11-named-req-copyinsertable	CopyInsertable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+12-named-req-defaultconstructible	DefaultConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+13-named-req-defaultinsertable	DefaultInsertable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+14-named-req-emplaceconstructible	EmplaceConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+15-named-req-erasable	Erasable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+16-named-req-hash	Hash	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+17-named-req-literaltype	LiteralType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+18-named-req-lockable	Lockable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+19-named-req-moveassignable	MoveAssignable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+20-named-req-moveconstructible	MoveConstructible	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget

@@ -1,0 +1,1 @@
+std::is_literal_type is removed in C++20; ftlc has no is_literal_type (known #1235 family)

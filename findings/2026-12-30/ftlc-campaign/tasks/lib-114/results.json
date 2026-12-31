@@ -1,0 +1,462 @@
+{
+ "01-ospanstream-span": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/01-ospanstream-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/01-ospanstream-span_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/01-ospanstream-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/01-ospanstream-span_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/01-ospanstream-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/01-ospanstream-span_ftlc.out"
+  }
+ },
+ "02-ospanstream-swap": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/02-ospanstream-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/02-ospanstream-swap_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/02-ospanstream-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/02-ospanstream-swap_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/02-ospanstream-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/02-ospanstream-swap_ftlc.out"
+  }
+ },
+ "03-ospanstream-swap2": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/03-ospanstream-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/03-ospanstream-swap2_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/03-ospanstream-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/03-ospanstream-swap2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a b\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/03-ospanstream-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/03-ospanstream-swap2_ftlc.out"
+  }
+ },
+ "04-ospanstream-swap2-dup": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "0 \u0000\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/04-ospanstream-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/04-ospanstream-swap2-dup_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "0 \u0000\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/04-ospanstream-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/04-ospanstream-swap2-dup_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 \u0000\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/04-ospanstream-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/04-ospanstream-swap2-dup_ftlc.out"
+  }
+ },
+ "05-ostream-operator-ltlt2": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a1|x\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/05-ostream-operator-ltlt2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/05-ostream-operator-ltlt2_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "a1|x\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/05-ostream-operator-ltlt2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/05-ostream-operator-ltlt2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "a1|x\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/05-ostream-operator-ltlt2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/05-ostream-operator-ltlt2_ftlc.out"
+  }
+ },
+ "06-spanbuf-seekoff": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp:3:71: error: request for member 'sputn' in 'sb', which is of non-class type 'std::spanbuf(std::span<char, ",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/06-spanbuf-seekoff_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp:3:70: error: member reference base type 'std::spanbuf (std::span<char>)' (aka 'basic_spanbuf<char> (std::s",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/06-spanbuf-seekoff_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp:3:70: error: member access on 'sb', which is a function",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/06-spanbuf-seekoff/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/06-spanbuf-seekoff_ftlc.out"
+  }
+ },
+ "07-spanbuf-seekpos": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp:3:71: error: request for member 'sputn' in 'sb', which is of non-class type 'std::spanbuf(std::span<char, ",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/07-spanbuf-seekpos_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp:3:70: error: member reference base type 'std::spanbuf (std::span<char>)' (aka 'basic_spanbuf<char> (std::s",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/07-spanbuf-seekpos_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp:3:70: error: member access on 'sb', which is a function",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/07-spanbuf-seekpos/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/07-spanbuf-seekpos_ftlc.out"
+  }
+ },
+ "08-spanbuf-setbuf": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/08-spanbuf-setbuf/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/08-spanbuf-setbuf_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/08-spanbuf-setbuf/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/08-spanbuf-setbuf_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/08-spanbuf-setbuf/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/08-spanbuf-setbuf_ftlc.out"
+  }
+ },
+ "09-spanbuf-span": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:51: error: request for member 'span' in 'b', which is of non-class type 'std::spanbuf(std::span<char, 18446",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/09-spanbuf-span_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:50: error: member reference base type 'std::spanbuf (std::span<char>)' (aka 'basic_spanbuf<char> (std::span",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/09-spanbuf-span_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:50: error: member access on 'b', which is a function",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/09-spanbuf-span_ftlc.out"
+  }
+ },
+ "10-spanbuf-swap": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp:4:5: error: request for member 'sputn' in 'a', which is of non-class type 'std::spanbuf(std::span<char, 18446",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/10-spanbuf-swap_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp:4:4: error: member reference base type 'std::spanbuf (std::span<char>)' (aka 'basic_spanbuf<char> (std::span<",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/10-spanbuf-swap_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp:4:4: error: member access on 'a', which is a function",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/10-spanbuf-swap/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/10-spanbuf-swap_ftlc.out"
+  }
+ },
+ "11-spanbuf-swap2": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp:5:7: error: no matching function for call to 'swap(std::spanbuf (&)(std::span<char, 18446744073709551615>), ",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/11-spanbuf-swap2_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp:5:3: error: no matching function for call to 'swap'",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/11-spanbuf-swap2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp:5:8: error: invalid conversion from 'std::basic_spanbuf<char> (*)(std::span<char, 18446744073709551615>)' to",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/11-spanbuf-swap2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/11-spanbuf-swap2_ftlc.out"
+  }
+ },
+ "12-spanbuf-swap2-dup": {
+  "gcc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp:5:44: error: no matching function for call to 'swap(std::spanbuf (&)(std::span<char, 1844674407370955161",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/12-spanbuf-swap2-dup_gcc.out"
+  },
+  "clang": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp:5:40: error: no matching function for call to 'swap'",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/12-spanbuf-swap2-dup_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp:5:45: error: invalid conversion from 'std::basic_spanbuf<char> (*)(std::span<char, 18446744073709551615>",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/12-spanbuf-swap2-dup/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/12-spanbuf-swap2-dup_ftlc.out"
+  }
+ },
+ "13-c-FILE": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/13-c-FILE/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/13-c-FILE_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/13-c-FILE/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/13-c-FILE_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/13-c-FILE/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/13-c-FILE_ftlc.out"
+  }
+ },
+ "14-basic-const-iterator": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/14-basic-const-iterator/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/14-basic-const-iterator_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/14-basic-const-iterator/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/14-basic-const-iterator_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/14-basic-const-iterator/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/14-basic-const-iterator_ftlc.out"
+  }
+ },
+ "15-basic-const-iterator-dup2": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/15-basic-const-iterator-dup2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/15-basic-const-iterator-dup2_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/15-basic-const-iterator-dup2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/15-basic-const-iterator-dup2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "2 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/15-basic-const-iterator-dup2/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/15-basic-const-iterator-dup2_ftlc.out"
+  }
+ },
+ "16-basic-const-iterator-dup3": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/16-basic-const-iterator-dup3/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/16-basic-const-iterator-dup3_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/16-basic-const-iterator-dup3/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/16-basic-const-iterator-dup3_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "1 1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/16-basic-const-iterator-dup3/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/16-basic-const-iterator-dup3_ftlc.out"
+  }
+ },
+ "17-basic-const-iterator-dup4": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "7 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/17-basic-const-iterator-dup4/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/17-basic-const-iterator-dup4_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "7 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/17-basic-const-iterator-dup4/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/17-basic-const-iterator-dup4_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "7 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/17-basic-const-iterator-dup4/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/17-basic-const-iterator-dup4_ftlc.out"
+  }
+ },
+ "18-basic-const-iterator-dup5": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/18-basic-const-iterator-dup5/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/18-basic-const-iterator-dup5_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/18-basic-const-iterator-dup5/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/18-basic-const-iterator-dup5_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/18-basic-const-iterator-dup5/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/18-basic-const-iterator-dup5_ftlc.out"
+  }
+ },
+ "19-basic-const-iterator-dup6": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "4 3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/19-basic-const-iterator-dup6/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/19-basic-const-iterator-dup6_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "4 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/19-basic-const-iterator-dup6/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/19-basic-const-iterator-dup6_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "4 3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/19-basic-const-iterator-dup6/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/19-basic-const-iterator-dup6_ftlc.out"
+  }
+ },
+ "20-basic-const-iterator-dup7": {
+  "gcc": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/20-basic-const-iterator-dup7/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/20-basic-const-iterator-dup7_gcc.out"
+  },
+  "clang": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++23 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/20-basic-const-iterator-dup7/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/20-basic-const-iterator-dup7_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run": 0,
+   "out": "5 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++23 -O0 /home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/20-basic-const-iterator-dup7/case.cpp -o /tmp/ftlc-lib-lib-114-bc3o4at3/20-basic-const-iterator-dup7_ftlc.out"
+  }
+ }
+}

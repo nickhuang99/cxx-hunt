@@ -1,0 +1,40 @@
+# dedup search for std::inplace_vector constructor (container/inplace vector/inplace vector)
+source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
+query tokens: inplace vector constructor
+hits: 33
+  #29 `std::span<const T* const>` cannot be constructed from a range of `T*`
+  #38 Some C++ compliance bugs discovered while trying to build well-known open-source C++ proje
+  #43 C++: `duckdb::vector<std::reference_wrapper<Catalog>>::push_back(catalog)` rejected as exp
+  #177 `{v}` is rejected as a `std::vector<T>` argument when `v` is a `std::vector<T>`
+  #229 Enhancement: a differential test suite (ftlc vs clang) — I have one from a 0.4.25 audit to
+  #254 std::vector's range constructor needs a copyable element type when it has a destructor
+  #256 C++: a constructor inherited through an alias template base gets only the first argument
+  #265 C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`
+  #267 C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>`
+  #302 `return local;` through a converting constructor copies a `std::vector` or `std::string` i
+  #366 Wrong code: `T{a, b}` skips an initializer-list constructor that is a template or inherite
+  #464 std::is_default_constructible_v returns false when a nested class initializer uses a priva
+  #539 std::inplace_merge unconditionally buffers the whole left range and is 2.8-5.6x slower on 
+  #541 Incremental C and C++ compilation in FTLC on Apple silicon (technical report, not an issue
+  #556 std::boyer_moore_searcher and boyer_moore_horspool_searcher discard skip tables and run na
+  #568 Per-iteration RAII guard taking a reference leaves an aliasable scalar add/sub loop and is
+  #569 Per-iteration placement-new and explicit polymorphic destructor is refused as op Phi and i
+  #648 priority_queue with a deleted comparator constructor appears default constructible
+  #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although t
+  #784 Default-constructed `piecewise_constant_distribution`/`piecewise_linear_distribution` comp
+  #793 `flat_set::insert` and `flat_map::emplace` leave unsorted/moved-from keys after a move con
+  #916 C++: Initializing a const std::vector member from an initializer_list fails with braces
+  #992 C++ library: four correctness bugs in search_n, expected, priority_queue::swap and istream
+  #1167 C++: `H b = std::move(a)` is accepted for a class with a destructor and a `std::unique_ptr
+  #1172 C++ library: `requires { a = b; }` is false for `std::vector<std::unique_ptr<T>>`, althoug
+  #1173 C++: a defaulted move constructor is deleted if a member is moved by a constructor templat
+  #1177 C++ library: `std::vector<int>(n, value, x)` accepts a third argument that is not an alloc
+  #1197 Fixes from building a large C++20 program (branch ready to take from)
+  #1203 C++: static_cast<std::vector<int>>(10) is rejected — explicit converting constructor of a 
+  #1256 C++23: ranges::filter_view accepts a move-only predicate (missing copy_constructible / ind
+  #1266 C++: `static_cast<const Base&&>(d)` loses the const, and the object is moved from
+  #1273 C++: `v.emplace_back(c)` and `std::optional` reject a class that converts to `std::functio
+  #1602 Unbounded heap memory leak in std::vector<T>::push_back when copy or move constructor thro
+
+local repo grep for known family:
+  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family

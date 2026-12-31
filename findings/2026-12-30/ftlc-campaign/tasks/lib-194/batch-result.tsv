@@ -1,0 +1,20 @@
+01-utility-functional-bad-function-call	utility/functional/bad function call	cppreference	0	0	0	true	支持	
+02-utility-functional-bind	utility/functional/bind	cppreference	0	0	0	true	支持	
+03-utility-functional-function-ref	utility/functional/function ref	cppreference	0	0	0	true	支持	
+04-utility-functional-function-swap2	utility/functional/function/swap2	cppreference	0	0	0	true	支持	
+05-utility-functional-function-uses-allocator	utility/functional/function/uses allocator	cppreference	0	0	0	true	支持	
+06-utility-functional-is-bind-expression	utility/functional/is bind expression	cppreference	0	0	0	true	支持	
+07-utility-functional-is-placeholder	utility/functional/is placeholder	cppreference	0	0	0	true	支持	
+08-utility-functional-mem-fn	utility/functional/mem fn	cppreference	0	0	0	true	支持	
+09-utility-functional-placeholders	utility/functional/placeholders	cppreference	0	0	0	true	支持	
+10-utility-functional-placeholders	utility/functional/placeholders	cppreference	0	0	0	true	支持	
+11-utility-functional-placeholders	utility/functional/placeholders	cppreference	0	0	0	true	支持	
+12-utility-functional-ref	utility/functional/ref	cppreference	0	0	0	true	支持	
+13-utility-functional-reference-wrapper	utility/functional/reference wrapper	cppreference	0	0	0	true	支持	
+14-utility-hash	utility/hash	cppreference	0	0	0	true	支持	
+15-utility-hash	utility/hash	cppreference	0	0	0	true	支持	
+16-utility-initializer-list	utility/initializer list	cppreference	0	0	0	true	支持	
+17-utility-initializer-list-begin2	utility/initializer list/begin2	cppreference	0	0	0	true	支持	
+18-utility-initializer-list-end2	utility/initializer list/end2	cppreference	0	0	0	true	支持	
+19-utility-move	utility/move	cppreference	0	0	0	true	支持	
+20-utility-move-if-noexcept	utility/move if noexcept	cppreference	0	0	0	true	支持	

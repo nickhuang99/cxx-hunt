@@ -1,0 +1,11 @@
+# 17-container-unordered-map-operator-cmp — operator== != (unordered_map) (N3337 23.5)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err='lib-154/17-container-unordered-map-operator-cmp/case.cpp:4:27: error: wrong number of template arguments (1, should be at least 2)'
+clang_cc=1 err="lib-154/17-container-unordered-map-operator-cmp/case.cpp:4:10: error: too few template arguments for class template 'unordered_map'"
+ftlc_cc=1 err="lib-154/17-container-unordered-map-operator-cmp/case.cpp:4:29: error: too few template arguments for 'unordered_map'"
+run_same=n/a
+# verdict: 拒绝
+# note: unordered_map operator== / != (order-independent equality)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

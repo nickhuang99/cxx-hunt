@@ -1,0 +1,20 @@
+01-header-complex	<complex>	N3337 26.4	99	99	0	n/a	DIFF	complex header: arithmetic + abs/real
+02-header-condition-variable	<condition_variable>	N3337 30.5	0	99	0	n/a	DIFF	condition_variable header: wait_for + notify_one
+03-header-cstdalign	<cstdalign>	N3337 20.8	0	0	0	true	支持	cstdalign header: alignas / __alignas_is_defined
+04-header-cstdbool	<cstdbool>	N3337 20.9	0	0	0	false	DIFF	cstdbool header: bool / __bool_true_false_are_defined
+05-header-cstddef	<cstddef>	N3337 18.2	1	1	0	n/a	DIFF	cstddef header: size_t/max_align_t/offsetof
+06-header-cstdint	<cstdint>	N3337 18.4	0	99	0	n/a	DIFF	cstdint header: int32_t int64_t uint64_t
+07-header-cstring	<cstring>	N3337 21.8	0	0	0	true	支持	cstring header: strcpy/strlen/strcmp
+08-header-ctgmath	<ctgmath>	N3337 26.8.4	0	99	0	n/a	DIFF	ctgmath header: sin/cos from C++11 complex overloads
+09-header-cuchar	<cuchar>	N3337 20.6	0	0	0	false	DIFF	cuchar header: char16_t literals / sizeof
+10-header-exception	<exception>	N3337 18.8	1	99	0	n/a	DIFF	exception header: std::exception::what / uncaught_exception
+11-header-flat-set	<flat_set>	P1222R4 (C++23)	1	99	0	n/a	DIFF	flat_set header under -std=c++11: ftlc exposes it, gcc/clang do not
+12-header-forward-list	<forward_list>	N3337 23.3.4	99	99	0	n/a	DIFF	forward_list header: push_front/begin/end/front
+13-header-future	<future>	N3337 30.6	99	99	99	n/a	拒绝	future header: promise/future get/valid
+14-header-initializer-list	<initializer_list>	N3337 18.9	99	99	0	n/a	DIFF	initializer_list header: begin/end
+15-header-ios	<ios>	N3337 27.5	99	99	99	n/a	拒绝	ios header: hex manipulator + ios::hex
+16-header-istream	<istream>	N3337 27.7	99	99	99	n/a	拒绝	istream header: istringstream >> int/string
+17-header-locale	<locale>	N3337 22.3	0	99	0	n/a	DIFF	locale header: locale::classic + ctype facet usage
+18-header-memory-resource	<memory_resource>	P0220R1 (C++17)	1	1	0	n/a	DIFF	memory_resource header under -std=c++11: ftlc exposes std::pmr, gcc/clang do not
+19-header-mutex	<mutex>	N3337 30.4	99	99	0	n/a	DIFF	mutex header: lock_guard/unique_lock
+20-header-optional	<optional>	P0220R1 (C++17)	1	1	0	n/a	DIFF	optional header under -std=c++11: ftlc exposes std::optional, gcc/clang do not

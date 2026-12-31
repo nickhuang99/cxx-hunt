@@ -1,0 +1,20 @@
+01-types-result-of	types/result of	cppreference	0	0	0	true	支持	
+02-types-size-t	types/size t	cppreference	0	0	0	true	支持	
+03-types-size-t	types/size t	cppreference	0	0	0	true	支持	
+04-types-type-identity	types/type identity	cppreference	1	1	0	n/a	DIFF	std::type_identity is C++20 (P0887R1) under -std=c++11 -> version-gate family
+05-types-type-index-hash	types/type index/hash	cppreference	0	0	0	true	支持	
+06-types-type-index-hash	types/type index/hash	cppreference	0	0	0	true	支持	
+07-types-type-index-name	types/type index/name	cppreference	0	0	0	true	支持	
+08-types-type-info	types/type info	cppreference	0	0	0	true	支持	
+09-types-type-info-before	types/type info/before	cppreference	0	0	0	true	支持	
+10-types-type-info-hash-code	types/type info/hash code	cppreference	0	0	0	true	支持	
+11-types-type-info-hash-code	types/type info/hash code	cppreference	0	0	0	true	支持	
+12-types-underlying-type	types/underlying type	cppreference	0	0	0	true	支持	
+13-utility-bitset	utility/bitset	cppreference	0	0	0	true	支持	
+14-utility-bitset	utility/bitset	cppreference	0	0	0	true	支持	
+15-utility-bitset-all-any-none	utility/bitset/all any none	cppreference	0	0	0	true	支持	
+16-utility-bitset-hash	utility/bitset/hash	cppreference	0	0	0	true	支持	
+17-utility-bitset-test	utility/bitset/test	cppreference	0	0	0	true	支持	
+18-utility-bitset-to-ullong	utility/bitset/to ullong	cppreference	0	0	0	true	支持	
+19-utility-bitset-to-ullong	utility/bitset/to ullong	cppreference	0	0	0	true	支持	
+20-utility-bitset-to-ulong	utility/bitset/to ulong	cppreference	0	0	0	true	支持	

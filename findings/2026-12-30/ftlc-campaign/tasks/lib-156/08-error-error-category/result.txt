@@ -1,0 +1,11 @@
+# 08-error-error-category — std::error_category (N2241)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="lib-156/08-error-error-category/case.cpp:5:17: error: looser exception specification on overriding virtual function 'virtual const char* mycat::name() const'"
+clang_cc=1 err='lib-156/08-error-error-category/case.cpp:5:17: error: exception specification of overriding function is more lax than base version'
+ftlc_cc=1 err="lib-156/08-error-error-category/case.cpp:12:65: error: no matching member function for call to 'equivalent(int, mycat)'"
+run_same=n/a
+# verdict: 拒绝
+# note: user-derived error_category: name/message/default equivalent/operator==
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

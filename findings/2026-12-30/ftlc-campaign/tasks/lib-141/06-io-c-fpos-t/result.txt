@@ -1,0 +1,11 @@
+# 06-io-c-fpos-t -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang (brief: 23.1.8; binary `clang-22.1.8/bin/clang++ --version` reports 22.1.8) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++17 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=-1 clang_cc=-1 ftlc_cc=0
+gcc   cc=-1 err="Command '['/mnt/sda1/gccdev/install/bin/g++', '-std=c++17', '-O0', '/home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-141/06-io-c-fpos-t/case.cpp', '-o', '/tmp/ftlc-worker-gfx67_15/06-io-c"
+clang cc=-1 err="Command '['/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++', '-std=c++17', '-O0', '-nostdinc++', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0', '-isystem', '/mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu', '"
+run ftlc  rc=0 md5=8f87baaef1a9 out='c=� pos=0 zero=1\n'
+
+verdict=DIFF

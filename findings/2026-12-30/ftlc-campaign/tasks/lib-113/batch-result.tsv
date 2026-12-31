@@ -1,0 +1,20 @@
+1	C++ Standard Library headers	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 6254631c02eb identical
+2	Standard library header <charconv>	P0067R5 (C++17)	0	0	0	true	支持	3-way cc=0 run=0 md5 20eae530f967 identical
+3	Standard library header <debugging>	P2546R5 (C++26)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1
+4	Standard library header <deque>	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 80c2f88bedca identical
+5	Standard library header <expected>	P0323R12 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 cbe337303063 identical
+6	Standard library header <flat_map>	P0429R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 c65c9a514cb5 identical
+7	Standard library header <flat_set>	P1222R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 1626dcf94b81 identical
+8	Standard library header <generator>	P2502R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 367764329430 identical
+9	Standard library header <map>	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 c4ec8e87bb02 identical
+10	Standard library header <mdspan>	P0009R18 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 02e50b04c305 identical
+11	Standard library header <ostream>	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 368d7b1b99a1 identical
+12	Standard library header <print>	P2093R14 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 64a4259578de identical
+13	Standard library header <spanstream>	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b80dee4a8dd4 identical
+14	Standard library header <stacktrace>	P0881R7 (C++23)	0	0	0	false	DIFF	3-way gcc_cc=0 clang_cc=0 ftlc_cc=0 ; ftlc 不定义 __cpp_lib_stacktrace（gcc/clang=202011）→ FTM 家族 known #701；gcc 链接 std::stacktrace::current() 需 libbacktrace（本机 gcc 安装未带）故只测宏
+15	Standard library header <stdatomic.h>	C11	0	0	0	true	支持	3-way cc=0 run=0 md5 3258ae630027 identical
+16	Standard library header <stdfloat>	P1467R9 (C++23)	0	1	0	false	支持	3-way cc=0 run=0 md5 f55eab8f43f7 identical ; gcc==ftlc cc=0 run=0 md5 identical; clang 22.1.8 cc=1 系 libstdc++16 <stdfloat> 依赖编译器预定义 __STDCPP_FLOAT32_T__（clang 未定义）— clang+libstdc++16 组合限制，非 ftlc 差异（同 lib-011/02、lib-015/05）
+17	Input/output library page	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 d5b4c7d9b06b identical
+18	std::basic_ospanstream::basic_ospanstream	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 d1fe94bf8433 identical
+19	std::basic_ospanstream::operator=	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 9e9371349326 identical
+20	std::basic_ospanstream::rdbuf	P0448R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 c5851b60f9c2 identical

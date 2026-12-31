@@ -1,0 +1,11 @@
+# 20-error-rethrow-if-nested — std::rethrow_if_nested (N2179)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=-6 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+clang_run_rc=-6 md5=d41d8cd98f00b204e9800998ecf8427e out=''
+ftlc_run_rc=TIMEOUT (no binary)
+run_same=false
+# verdict: DIFF
+# note: rethrow_if_nested rethrows nested int, no-op when nested_ptr is null
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

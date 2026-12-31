@@ -1,0 +1,20 @@
+1	Algorithms library page	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 f2b33fb7b3d0 identical
+2	std::lexicographical_compare	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 57b64312c71a identical
+3	std::shuffle	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 5d20f92e7a56 identical
+4	std::ranges::in_found_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+5	std::ranges::in_fun_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 5e4d9ecf43c4 identical
+6	std::ranges::in_in_out_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9d9cfe66d8dd identical
+7	std::ranges::in_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 5928dd99059f identical
+8	std::ranges::in_out_out_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 64a37713dfe5 identical
+9	std::ranges::in_out_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 7805a58bc9b1 identical
+10	std::ranges::min_max_result	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9ab908352f80 identical
+11	std::swap (algorithm page)	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 2a0841efb0a9 identical
+12	std::atomic_flag_clear, std::atomic_flag_clear_explicit	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 897316929176 identical
+13	std::atomic_flag::test_and_set	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 9206393a9e48 identical
+14	std::atomic_is_lock_free / ATOMIC_xxx_LOCK_FREE	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 9bf57e86e18f identical
+15	std::atomic<T>::compare_exchange_weak / strong	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 fe55c35172cf identical
+16	Date and time utilities (chrono library page)	P0092R1/P0355R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 786abd37de75 identical
+17	Date and time utilities (chrono page): durations	P0092R1 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 697ac1aa7029 identical ; duplicate page within batch — aspect: duration arithmetic + duration_cast
+18	Date and time utilities (chrono page): calendars	P0355R7 (C++20)	1	1	1	true	拒绝	3-way gcc_cc=1 clang_cc=1 ftlc_cc=1 ; duplicate page within batch — aspect: weekday / month_day / year_month_day
+19	Date and time utilities (chrono page): clocks	P0355R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 cf18b4c34de2 identical ; duplicate page within batch — aspect: clock::is_steady + time_point relation
+20	std::formatter<std::chrono::day>	P2592R3 (C++23) / P1361R2	0	0	0	true	支持	3-way cc=0 run=0 md5 84b049dbe12f identical

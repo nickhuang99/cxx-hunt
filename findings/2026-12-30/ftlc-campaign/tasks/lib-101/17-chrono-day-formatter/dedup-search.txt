@@ -1,0 +1,11 @@
+# dedup search for std::formatter<std::chrono::day> (chrono/day/formatter)
+source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
+query tokens: formatter chrono
+hits: 4
+  #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although t
+  #730 `std::format` prints `?` instead of throwing `std::format_error` for invalid chrono month/
+  #746 `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS`
+  #751 `std::chrono::parse` cannot parse the `%c` locale date/time format
+
+local repo grep for known family:
+  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family

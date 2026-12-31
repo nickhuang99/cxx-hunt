@@ -1,0 +1,20 @@
+01-types-is-invocable	types/is invocable	cppreference	1	1	0	n/a	DIFF	std::is_invocable is C++17 (P0704R1 / N4440) under -std=c++11 -> version-gate family
+02-types-is-literal-type	types/is literal type	cppreference	0	0	1	n/a	ftlc-unsupported	
+03-types-is-lvalue-reference	types/is lvalue reference	cppreference	0	0	0	true	支持	
+04-types-is-member-function-pointer	types/is member function pointer	cppreference	0	0	0	true	支持	
+05-types-is-member-object-pointer	types/is member object pointer	cppreference	0	0	0	true	支持	
+06-types-is-member-pointer	types/is member pointer	cppreference	0	0	0	true	支持	
+07-types-is-move-assignable	types/is move assignable	cppreference	0	0	0	true	支持	
+08-types-is-move-constructible	types/is move constructible	cppreference	0	0	0	true	支持	
+09-types-is-pod	types/is pod	cppreference	0	0	0	true	支持	
+10-types-is-polymorphic	types/is polymorphic	cppreference	0	0	0	true	支持	
+11-types-is-rvalue-reference	types/is rvalue reference	cppreference	0	0	0	true	支持	
+12-types-is-same	types/is same	cppreference	0	0	0	true	支持	
+13-types-is-signed	types/is signed	cppreference	0	0	0	true	支持	
+14-types-is-standard-layout	types/is standard layout	cppreference	0	0	0	true	支持	
+15-types-is-swappable	types/is swappable	cppreference	1	1	0	n/a	DIFF	std::is_swappable is C++17 (P0185R1) under -std=c++11 -> version-gate family; known #1610 (remove_cvref family)
+16-types-is-trivial	types/is trivial	cppreference	0	0	0	true	支持	
+17-types-is-trivially-copyable	types/is trivially copyable	cppreference	0	0	0	true	支持	
+18-types-is-unsigned	types/is unsigned	cppreference	0	0	0	true	支持	
+19-types-is-virtual-base-of	types/is virtual base of	cppreference	1	1	1	n/a	拒绝	std::is_virtual_base_of is C++26 (P2985R0) under -std=c++11 -> 3-way reject expected
+20-types-is-volatile	types/is volatile	cppreference	0	0	0	true	支持	

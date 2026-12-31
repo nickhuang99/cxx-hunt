@@ -1,0 +1,11 @@
+# 01-string-wide-wctype — string/wide/wctype
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=TIMEOUT clang_cc=TIMEOUT ftlc_cc=TIMEOUT
+gcc_err=''
+clang_err=''
+ftlc_err=''
+run_same=n/a
+# verdict: 拒绝
+# note: 
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

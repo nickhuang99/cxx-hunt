@@ -1,0 +1,20 @@
+01-numeric-math-cbrt	std::cbrt	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+02-numeric-math-cbrt	std::cbrt	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+03-numeric-math-copysign	std::copysign, std::copysignf, std::copysignl	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+04-numeric-math-copysign	std::copysign, std::copysignf, std::copysignl	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+05-numeric-math-cos	std::cos	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+06-numeric-math-cosh	std::cosh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+07-numeric-math-div	std::div, std::ldiv, std::lldiv, std::imaxdiv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+08-numeric-math-div	std::div, std::ldiv, std::lldiv, std::imaxdiv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+09-numeric-math-div	std::div, std::ldiv, std::lldiv, std::imaxdiv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+10-numeric-math-div	std::div, std::ldiv, std::lldiv, std::imaxdiv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+11-numeric-math-div	std::div, std::ldiv, std::lldiv, std::imaxdiv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+12-numeric-math-erf	std::erf	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+13-numeric-math-erf	std::erf	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+14-numeric-math-erfc	std::erfc	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+15-numeric-math-erfc	std::erfc	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+16-numeric-math-fpclassify	std::fpclassify	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+17-numeric-math-frexp	std::frexp	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+18-numeric-math-hypot	std::hypot	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+19-numeric-math-hypot	std::hypot	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+20-numeric-math-ilogb	std::ilogb	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget

@@ -1,0 +1,20 @@
+01-01-numeric-math-nearbyint-nearbyintnearbyintfnearbyintl	numeric/math/nearbyint / nearbyintnearbyintfnearbyintl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/nearbyint title=nearbyintnearbyintfnearbyintl
+02-02-numeric-math-nextafter-nextafternextafterfnextafterlnexttowardnextt	numeric/math/nextafter / nextafternextafterfnextafterlnexttowardnexttowardfnexttowardl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/nextafter title=nextafternextafterfnextafterlnexttowardnexttowardfnexttowardl
+03-03-numeric-math-nextafter-nextafternexttoward	numeric/math/nextafter / nextafternexttoward	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/nextafter title=nextafternexttoward
+04-04-numeric-math-rint-rintrintfrintllrintlrintflrintlllrintllrintfllrin	numeric/math/rint / rintrintfrintllrintlrintflrintlllrintllrintfllrintl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/rint title=rintrintfrintllrintlrintflrintlllrintllrintfllrintl
+05-05-numeric-math-rint-rintlrintllrint	numeric/math/rint / rintlrintllrint	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/rint title=rintlrintllrint
+06-06-numeric-math-scalbn-scalbnscalbnfscalbnlscalblnscalblnfscalblnl	numeric/math/scalbn / scalbnscalbnfscalbnlscalblnscalblnfscalblnl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/scalbn title=scalbnscalbnfscalbnlscalblnscalblnfscalblnl
+07-07-numeric-math-scalbn-scalbnscalbln	numeric/math/scalbn / scalbnscalbln	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/scalbn title=scalbnscalbln
+08-08-numeric-math-signbit-signbit	numeric/math/signbit / signbit	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/signbit title=signbit
+09-09-numeric-math-sin-sinsinfsinl	numeric/math/sin / sinsinfsinl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/sin title=sinsinfsinl
+10-10-numeric-math-sinh-sinhsinhfsinhl	numeric/math/sinh / sinhsinhfsinhl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/sinh title=sinhsinhfsinhl
+11-11-numeric-math-sqrt-sqrtsqrtfsqrtl	numeric/math/sqrt / sqrtsqrtfsqrtl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/sqrt title=sqrtsqrtfsqrtl
+12-12-numeric-math-sqrt-sqrt	numeric/math/sqrt / sqrt	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/sqrt title=sqrt
+13-13-numeric-math-tan-tantanftanl	numeric/math/tan / tantanftanl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/tan title=tantanftanl
+14-14-numeric-math-tanh-tanhtanhftanhl	numeric/math/tanh / tanhtanhftanhl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/tanh title=tanhtanhftanhl
+15-15-numeric-math-tanh-tanh	numeric/math/tanh / tanh	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/tanh title=tanh
+16-16-numeric-math-tgamma-tgammatgammaftgammal	numeric/math/tgamma / tgammatgammaftgammal	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/tgamma title=tgammatgammaftgammal
+17-17-numeric-math-tgamma-tgamma	numeric/math/tgamma / tgamma	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/tgamma title=tgamma
+18-18-numeric-math-trunc-trunctruncftruncl	numeric/math/trunc / trunctruncftruncl	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/trunc title=trunctruncftruncl
+19-19-numeric-math-trunc-trunc	numeric/math/trunc / trunc	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/math/trunc title=trunc
+20-20-numeric-random-non-deterministic-random-numbers	numeric/random / Non-deterministic random numbers	N3337	0	0	0	true	支持	lib-173..184 wave-2 seg7/8; page=numeric/random title=Non-deterministic random numbers

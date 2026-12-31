@@ -1,0 +1,11 @@
+# 09-spanbuf-span -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc   cc=1 err="/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:51: error: request for member 'span' in 'b', which is of non-class type 'std::spanbuf(std::span<char, 18446"
+clang cc=1 err="/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:50: error: member reference base type 'std::spanbuf (std::span<char>)' (aka 'basic_spanbuf<char> (std::span"
+ftlc  cc=1 err="/home/nick/workspace/01a2cb71-7ebf-7b7d-bb51-cef0ff7c8d4b/findings/2026-12-30/ftlc-campaign/tasks/lib-114/09-spanbuf-span/case.cpp:6:50: error: member access on 'b', which is a function"
+
+verdict=拒绝

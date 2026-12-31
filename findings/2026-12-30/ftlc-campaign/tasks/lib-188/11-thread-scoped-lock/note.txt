@@ -1,0 +1,1 @@
+std::scoped_lock is C++17 (P0156R2) under -std=c++11 -> version-gate family #1365/#1371/#1373

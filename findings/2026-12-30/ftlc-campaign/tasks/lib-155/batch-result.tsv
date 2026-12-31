@@ -1,0 +1,20 @@
+01-container-unordered-multiset-operator-cmp	operator== != (unordered_multiset)	N3337 23.5	0	0	0	true	支持	unordered_multiset operator== / != (order-independent equality)
+02-container-unordered-multiset-swap2	std::swap(std::unordered_multiset)	N3337 23.5	0	0	0	true	支持	std::swap(unordered_multiset)
+03-container-unordered-set-operator-cmp	operator== != (unordered_set)	N3337 23.5	0	0	0	true	支持	unordered_set operator== / != (order-independent equality)
+04-container-unordered-set-swap2	std::swap(std::unordered_set)	N3337 23.5	0	0	0	true	支持	std::swap(unordered_set)
+05-container-vector	Containers library (Iterators view: vector)	N3337 23	0	0	0	true	支持	container page (Iterators view): vector begin/cbegin
+06-container-vector-bool	std::vector<bool>	N3337 23.3.7	0	0	0	true	支持	vector<bool> header page (Helper classes view): size/index/is proxy
+07-container-vector-bool-hash	std::hash<std::vector<bool>>	N3337 23.3.7	0	0	0	true	支持	hash<vector<bool>> equal vectors hash equal; empty differs from non-empty
+08-container-vector-bool-hash	std::hash<std::vector<bool>>	N3337 23.3.7	0	0	0	true	支持	hash<vector<bool>> equal vectors hash equal; empty differs from non-empty
+09-container-vector-begin	std::vector<int>::begin / cegin	N3337 23	0	0	0	true	支持	vector begin/cegin iterators (non-empty container)
+10-container-vector-begin	std::vector<int>::begin / cegin	N3337 23	0	0	0	true	支持	vector begin/cegin iterators (non-empty container)
+11-container-vector-emplace	vector::emplace	N3337 23.3.6	0	0	0	true	支持	vector::emplace returns iterator to new element
+12-container-vector-emplace	vector::emplace	N3337 23.3.6	0	0	0	true	支持	vector::emplace returns iterator to new element
+13-container-vector-emplace-back	vector::emplace_back	N3337 23.3.6	0	0	0	true	支持	vector::emplace_back in place construction
+14-container-vector-emplace-back	vector::emplace_back	N3337 23.3.6	0	0	0	true	支持	vector::emplace_back in place construction
+15-container-vector-end	std::vector<int>::end / cnd	N3337 23	0	0	0	true	支持	vector end/cnd iterators (non-empty container)
+16-container-vector-end	std::vector<int>::end / cnd	N3337 23	0	0	0	true	支持	vector end/cnd iterators (non-empty container)
+17-container-vector-rbegin	std::vector<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	vector rbegin/cbegin iterators (non-empty container)
+18-container-vector-rbegin	std::vector<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	vector rbegin/cbegin iterators (non-empty container)
+19-container-vector-rend	std::vector<int>::rend / cend	N3337 23	0	0	0	true	支持	vector rend/cend iterators (non-empty container)
+20-container-vector-rend	std::vector<int>::rend / cend	N3337 23	0	0	0	true	支持	vector rend/cend iterators (non-empty container)

@@ -1,0 +1,11 @@
+# 08-algorithm-copy -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang (brief: 23.1.8; binary `clang-22.1.8/bin/clang++ --version` reports 22.1.8) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=3ed3ef506dd4 out='123 ret_ok=1\n'
+run clang rc=0 md5=3ed3ef506dd4 out='123 ret_ok=1\n'
+run ftlc  rc=0 md5=3ed3ef506dd4 out='123 ret_ok=1\n'
+
+verdict=支持

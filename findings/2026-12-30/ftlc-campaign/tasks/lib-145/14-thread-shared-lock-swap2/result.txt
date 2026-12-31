@@ -1,0 +1,11 @@
+# 14-thread-shared-lock-swap2 -- three-way results
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang (brief: 23.1.8; binary `clang-22.1.8/bin/clang++ --version` reports 22.1.8) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++14 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc   cc=1 err="/home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-145/14-thread-shared-lock-swap2/case.cpp:4:10: error: 'shared_mutex' is not a member of 'std'"
+clang cc=1 err="/home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-145/14-thread-shared-lock-swap2/case.cpp:4:10: error: no type named 'shared_mutex' in namespace 'std'"
+run ftlc  rc=0 md5=9209ecb60482 out='a_owns=0 b_owns=1\n'
+
+verdict=DIFF

@@ -1,0 +1,1 @@
+std::has_unique_object_representations is C++17 (P0528R3 / N4463) under -std=c++11 -> version-gate family

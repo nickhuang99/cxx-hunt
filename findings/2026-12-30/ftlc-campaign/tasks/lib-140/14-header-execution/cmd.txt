@@ -1,0 +1,6 @@
+# 14-header-execution -- three-way compile+run commands (-std=c++17 -O0)
+# ftlc 0.5.9 (FTLC_NOCACHE=1)
+/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++17 -O0 /home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-140/14-header-execution/case.cpp -o /tmp/ftlc-worker-8lzqvdpp/14-header-execution_ftlc.out  # rc=0
+/mnt/sda1/gccdev/install/bin/g++ -std=c++17 -O0 /home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-140/14-header-execution/case.cpp -o /tmp/ftlc-worker-8lzqvdpp/14-header-execution_gcc.out  # rc=0
+/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++17 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cb71-928a-7a3c-87a6-02480b834b9e/findings/2026-12-30/ftlc-campaign/tasks/lib-140/14-header-execution/case.cpp -o /tmp/ftlc-worker-8lzqvdpp/14-header-execution_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

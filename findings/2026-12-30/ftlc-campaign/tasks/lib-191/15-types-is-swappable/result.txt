@@ -1,0 +1,11 @@
+# 15-types-is-swappable — types/is swappable
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-191/15-types-is-swappable/case.cpp:4:17: error: 'is_swappable' is not a member of 'std'"
+clang_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-191/15-types-is-swappable/case.cpp:4:17: error: no template named 'is_swappable' in namespace 'std"
+ftlc_run_rc=0 md5=166d77ac1b46a1ec38aa35ab7e628ab5 out='11\n'
+run_same=n/a
+# verdict: DIFF
+# note: std::is_swappable is C++17 (P0185R1) under -std=c++11 -> version-gate family; known #1610 (remove_cvref family)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

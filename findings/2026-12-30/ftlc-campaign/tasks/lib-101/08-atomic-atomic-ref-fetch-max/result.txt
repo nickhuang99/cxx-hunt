@@ -1,0 +1,13 @@
+# 08-atomic-atomic-ref-fetch-max -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; clang 23.1.7 (control) ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++26 -O0; FTLC_NOCACHE=1; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang22_cc=1 clang23_cc=124 ftlc_cc=1
+NOTE: clang 22.1.8 assert crash on -std=c++26: clang-22: Assertion `isPRValue()` failed (ExprClassification.cpp:72) on libstdc++16 constant_wrapper _CwOperators deducing-this; measured probe: see notes/clang2218-cpp26-crash.txt
+run gcc     rc=0 md5=fb1b37d7fdb6 out='5 9\n'
+clang22 cc=1 err='clang-22: Assertion `isPRValue()` failed (ExprClassification.cpp:72) on libstdc++16 constant_wrapper _CwOperators deducing-this; measured probe: see notes/clang2218-cpp26-crash.txt'
+clang23 cc=124 err='TIMEOUT'
+ftlc    cc=1 err="/home/nick/workspace/01a2cb71-7dd3-72ba-82e8-7a1abd59fe3d/findings/2026-12-30/ftlc-campaign/tasks/lib-101/08-atomic-atomic-ref-fetch-max/case.cpp:5:15: error: no member function named 'fetch_max' in 'std::atomic_ref<int>'"
+
+verdict=DIFF

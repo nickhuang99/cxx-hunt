@@ -1,0 +1,20 @@
+01-container-multiset-end	std::multiset<int>::end / cnd	N3337 23	0	0	0	true	支持	multiset end/cnd iterators (non-empty container)
+02-container-multiset-end	std::multiset<int>::end / cnd	N3337 23	0	0	0	true	支持	multiset end/cnd iterators (non-empty container)
+03-container-multiset-rbegin	std::multiset<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	multiset rbegin/cbegin iterators (non-empty container)
+04-container-multiset-rbegin	std::multiset<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	multiset rbegin/cbegin iterators (non-empty container)
+05-container-multiset-rend	std::multiset<int>::rend / cend	N3337 23	0	0	0	true	支持	multiset rend/cend iterators (non-empty container)
+06-container-multiset-rend	std::multiset<int>::rend / cend	N3337 23	0	0	0	true	支持	multiset rend/cend iterators (non-empty container)
+07-container-priority-queue-emplace	priority_queue::emplace	N3337 23.6.4	0	0	0	true	支持	emplace pushes and preserves heap order
+08-container-priority-queue-emplace	priority_queue::emplace	N3337 23.6.4	0	0	0	true	支持	emplace pushes and preserves heap order
+09-container-priority-queue-pop	priority_queue::pop	N3337 23.6.4	0	0	0	true	支持	pop() removes the largest element
+10-container-priority-queue-swap	priority_queue::swap	N3337 23.6.4	0	0	0	true	支持	member swap exchanges two priority_queues
+11-container-priority-queue-swap	priority_queue::swap	N3337 23.6.4	0	0	0	true	支持	member swap exchanges two priority_queues
+12-container-priority-queue-swap2	std::swap(std::priority_queue)	N3337 23.6.4	0	0	0	true	支持	non-member std::swap(priority_queue)
+13-container-priority-queue-swap2	std::swap(std::priority_queue)	N3337 23.6.4	0	0	0	true	支持	non-member std::swap(priority_queue)
+14-container-priority-queue-uses-allocator	std::uses_allocator<std::priority_queue>	N3337 20.12.6	0	0	0	true	支持	uses_allocator<priority_queue<int>, allocator<int>> is true; with int false
+15-container-priority-queue-uses-allocator	std::uses_allocator<std::priority_queue>	N3337 20.12.6	0	0	0	true	支持	uses_allocator<priority_queue<int>, allocator<int>> is true; with int false
+16-container-queue	queue non-member functions (operator== etc.)	N3337 23.6.3	0	0	0	true	支持	queue page (Non-member functions view): operator== != <
+17-container-queue	queue helper classes (uses_allocator)	N3337 20.12.6	0	0	0	true	支持	queue page (Helper classes view): uses_allocator<queue<int>, allocator<int>>
+18-container-queue-emplace	queue::emplace	N3337 23.6.3	0	0	0	true	支持	emplace constructs at the back
+19-container-queue-emplace	queue::emplace	N3337 23.6.3	0	0	0	true	支持	emplace constructs at the back
+20-container-queue-pop	queue::pop	N3337 23.6.3	0	0	0	true	支持	pop() removes the front element

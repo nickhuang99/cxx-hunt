@@ -1,0 +1,20 @@
+01-container-deque-emplace-back	deque::emplace_back	N3337 23.3.3	0	0	0	true	支持	emplace_back appends in place
+02-container-deque-emplace-back	deque::emplace_back	N3337 23.3.3	0	0	0	true	支持	emplace_back appends in place
+03-container-deque-emplace-front	deque::emplace_front	N3337 23.3.3	0	0	0	true	支持	emplace_front prepends in place
+04-container-deque-emplace-front	deque::emplace_front	N3337 23.3.3	0	0	0	true	支持	emplace_front prepends in place
+05-container-deque-end	std::deque<int>::end / cnd	N3337 23	0	0	0	true	支持	deque end/cnd iterators (non-empty container)
+06-container-deque-end	std::deque<int>::end / cnd	N3337 23	0	0	0	true	支持	deque end/cnd iterators (non-empty container)
+07-container-deque-push-back	deque::push_back	N3337 23.3.3	0	0	0	true	支持	push_back appends
+08-container-deque-push-front	deque::push_front	N3337 23.3.3	0	0	0	true	支持	push_front prepends
+09-container-deque-rbegin	std::deque<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	deque rbegin/cbegin iterators (non-empty container)
+10-container-deque-rbegin	std::deque<int>::rbegin / cbegin	N3337 23	0	0	0	true	支持	deque rbegin/cbegin iterators (non-empty container)
+11-container-deque-rend	std::deque<int>::rend / cend	N3337 23	0	0	0	true	支持	deque rend/cend iterators (non-empty container)
+12-container-deque-rend	std::deque<int>::rend / cend	N3337 23	0	0	0	true	支持	deque rend/cend iterators (non-empty container)
+13-container-forward-list-swap2	std::swap(std::forward_list)	N3337 23.3.5	0	0	0	true	支持	std::swap(forward_list) swaps contents
+14-container-list	Containers library (Iterators view: list)	N3337 23	0	0	0	true	支持	container page (Iterators view): list begin/cbegin
+15-container-list-begin	std::list<int>::begin / cegin	N3337 23	0	0	0	true	支持	list begin/cegin iterators (non-empty container)
+16-container-list-begin	std::list<int>::begin / cegin	N3337 23	0	0	0	true	支持	list begin/cegin iterators (non-empty container)
+17-container-list-emplace	list::emplace	N3337 23.3.4	0	0	0	true	支持	list::emplace at a position
+18-container-list-emplace	list::emplace	N3337 23.3.4	0	0	0	true	支持	list::emplace at a position
+19-container-list-emplace-back	list::emplace_back	N3337 23.3.4	0	0	0	true	支持	list::emplace_back
+20-container-list-emplace-back	list::emplace_back	N3337 23.3.4	0	0	0	true	支持	list::emplace_back

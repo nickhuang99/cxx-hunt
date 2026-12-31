@@ -1,0 +1,1 @@
+std::shared_mutex is C++17 (P0156R2) under -std=c++11 -> version-gate family

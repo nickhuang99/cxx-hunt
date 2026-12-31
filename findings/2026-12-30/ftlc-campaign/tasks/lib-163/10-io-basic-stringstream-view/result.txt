@@ -1,0 +1,11 @@
+# 10-io-basic-stringstream-view -- three-way results (-std=c++11 -O0)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang 22.1.8 ; sandbox /tmp/ftlc-worker-9wbfcrv1
+mode: -std=c++11 -O0; FTLC_NOCACHE=1 for ftlc; clang uses gcc16 libstdc++ headers (-isystem .../16.2.0) -lstdc++ -lm
+
+-- case.cpp
+compile: gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc   cc=1 err="/home/nick/workspace/01a2cb71-96b7-7a6f-861c-1a3fd23f58d1/findings/2026-12-30/ftlc-campaign/tasks/lib-163/10-io-basic-stringstream-view/case.cpp:7:10: error: 'string_view' is not a member of 'std'"
+clang cc=1 err="/home/nick/workspace/01a2cb71-96b7-7a6f-861c-1a3fd23f58d1/findings/2026-12-30/ftlc-campaign/tasks/lib-163/10-io-basic-stringstream-view/case.cpp:7:10: error: no type named 'string_view' in namespace 'std'"
+run ftlc  rc=0 md5=544b33b50237 out='v=xy\n'
+
+verdict=DIFF

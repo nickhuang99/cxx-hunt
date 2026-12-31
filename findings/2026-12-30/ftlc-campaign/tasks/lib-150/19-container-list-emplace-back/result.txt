@@ -1,0 +1,11 @@
+# 19-container-list-emplace-back — list::emplace_back (N3337 23.3.4)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=2d5d3e1c53b1e220a34057efe32c5699 out='7 1 bb\n'
+clang_run_rc=0 md5=2d5d3e1c53b1e220a34057efe32c5699 out='7 1 bb\n'
+ftlc_run_rc=0 md5=2d5d3e1c53b1e220a34057efe32c5699 out='7 1 bb\n'
+run_same=true
+# verdict: 支持
+# note: list::emplace_back
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

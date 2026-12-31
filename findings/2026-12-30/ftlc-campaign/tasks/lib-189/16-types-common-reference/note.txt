@@ -1,0 +1,1 @@
+std::common_reference is C++20 (P0551R3/P0019R8) under -std=c++11 -> version-gate family

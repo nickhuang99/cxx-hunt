@@ -1,0 +1,20 @@
+01-string-wide-wctype	string/wide/wctype	cppreference	0	0	0	true	支持	
+02-thread-async	thread/async	cppreference	0	0	0	true	支持	
+03-thread-call-once	thread/call once	cppreference	0	0	0	true	支持	
+04-thread-condition-variable	thread/condition variable	cppreference	0	0	0	true	支持	
+05-thread-condition-variable-any	thread/condition variable any	cppreference	0	0	0	true	支持	
+06-thread-cv-status	thread/cv status	cppreference	0	0	0	true	支持	
+07-thread-future	thread/future	cppreference	0	0	0	true	支持	
+08-thread-future-category	thread/future category	cppreference	0	0	0	true	支持	
+09-thread-future-errc	thread/future errc	cppreference	0	0	0	true	支持	
+10-thread-future-errc-is-error-code-enum	thread/future errc/is error code enum	cppreference	0	0	0	true	支持	
+11-thread-future-errc-make-error-code	thread/future errc/make error code	cppreference	0	0	0	true	支持	
+12-thread-future-errc-make-error-condition	thread/future errc/make error condition	cppreference	0	0	0	true	支持	make_error_condition(errc) overload; known #1618 family (ADL lookup under -std=c++11)
+13-thread-future-error	thread/future error	cppreference	1	1	1	n/a	拒绝	
+14-thread-future-status	thread/future status	cppreference	0	0	0	true	支持	
+15-thread-get-id	thread/get id	cppreference	0	0	0	true	支持	
+16-thread-launch	thread/launch	cppreference	0	0	0	true	支持	
+17-thread-lock	thread/lock	cppreference	0	0	0	true	支持	
+18-thread-lock-guard	thread/lock guard	cppreference	0	0	0	true	支持	
+19-thread-lock-tag	thread/lock tag	cppreference	0	0	0	true	支持	
+20-thread-mutex	thread/mutex	cppreference	0	0	0	true	支持	

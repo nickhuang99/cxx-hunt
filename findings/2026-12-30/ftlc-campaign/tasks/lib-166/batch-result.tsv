@@ -1,0 +1,20 @@
+01-memory-gc-declare-reachable	std::declare_reachable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+02-memory-gc-get-pointer-safety	std::get_pointer_safety	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+03-memory-gc-pointer-safety	std::pointer_safety	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+04-memory-gc-undeclare-no-pointers	std::undeclare_no_pointers	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+05-memory-gc-undeclare-reachable	std::undeclare_reachable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+06-memory-new-bad-alloc	std::bad_alloc	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+07-memory-new-bad-array-new-length	std::bad_array_new_length	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+08-memory-new-get-new-handler	std::get_new_handler / std::set_new_handler	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+09-memory-new-operator-delete	operator delete / operator delete[]	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+10-memory-new-operator-delete	operator delete / operator delete[]	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+11-memory-owner-equal	std::owner_equal (C++26)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+12-memory-shared-ptr	std::shared_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+13-memory-shared-ptr-hash	std::hash<std::shared_ptr<T>>	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+14-memory-uninitialized-copy-n	std::uninitialized_copy_n	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+15-memory-unique-ptr-hash	std::hash<std::unique_ptr<T>>	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+16-memory-unique-ptr-swap2	std::swap(std::unique_ptr)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+17-memory-weak-ptr	std::weak_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+18-meta	Metaprogramming library (index, since C++11)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+19-meta	Metaprogramming library (index, since C++11)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+20-named-req	Named requirements (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget

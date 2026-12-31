@@ -1,0 +1,20 @@
+1	std::basic ofstream::operator=	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 88270ac49f39 identical
+2	std::basic ofstream::operator=	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 88270ac49f39 identical
+3	std::basic ofstream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 16a8328311c6 identical
+4	std::basic ofstream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 16a8328311c6 identical
+5	std::swap(std::basic ofstream)	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 04a82c630490 identical
+6	std::swap(std::basic ofstream)	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 04a82c630490 identical
+7	std::basic_ostream::flush	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+8	std::basic_ostream::~basic_ostream	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+9	std::basic_ostringstream::operator=	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+10	std::basic_ostringstream::operator=	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+11	std::basic_ostringstream::swap	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+12	std::basic_ostringstream::swap	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+13	std::swap(std::basic ostringstream)	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+14	std::swap(std::basic ostringstream)	C++11 (N3337)	0	99	99	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=99
+15	std::basic_streambuf::basic_streambuf	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+16	std::basic_stringbuf::basic_stringbuf	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+17	std::basic_stringbuf::operator=	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+18	std::basic_stringbuf::operator=	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+19	std::basic_stringbuf::seekpos	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0
+20	std::basic_stringbuf::swap	C++11 (N3337)	0	99	0	false	DIFF	gcc_cc=0 clang_cc=99 ftlc_cc=0

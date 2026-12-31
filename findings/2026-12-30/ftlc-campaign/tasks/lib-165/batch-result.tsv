@@ -1,0 +1,20 @@
+01-locale-codecvt-utf8	std::codecvt_utf8	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+02-locale-codecvt-utf8-utf16	std::codecvt_utf8_utf16	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+03-locale-isalnum	std::isalnum (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+04-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+05-locale-isblank	std::isblank (locale-aware)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+06-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+07-locale-time-get-get	std::time_get<CharT,InputIt>::get_*	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+08-locale-wbuffer-convert	std::wbuffer_convert	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+09-locale-wstring-convert	std::wstring_convert	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+10-memory-addressof	std::addressof	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+11-memory-allocation-result	std::allocation_result (C++23)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+12-memory-allocator	std::allocator	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+13-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+14-memory-allocator-arg	std::allocator_arg / allocator_arg_t	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+15-memory-allocator-traits	std::allocator_traits	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+16-memory-auto-ptr	std::auto_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+17-memory-bad-weak-ptr	std::bad_weak_ptr	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+18-memory-default-delete	std::default_delete	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+19-memory-enable-shared-from-this	std::enable_shared_from_this	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+20-memory-gc-declare-no-pointers	std::declare_no_pointers	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget

@@ -1,0 +1,1 @@
+std::negation is C++17 (P0003R5) under -std=c++11 -> version-gate family

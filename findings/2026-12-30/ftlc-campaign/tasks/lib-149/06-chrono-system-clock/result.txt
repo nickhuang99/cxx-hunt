@@ -1,0 +1,11 @@
+# 06-chrono-system-clock — std::chrono::system_clock (N2661)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=803c967d214ce16d35eb8867bc02b80b out='0 1 1\n'
+clang_run_rc=0 md5=803c967d214ce16d35eb8867bc02b80b out='0 1 1\n'
+ftlc_run_rc=0 md5=803c967d214ce16d35eb8867bc02b80b out='0 1 1\n'
+run_same=true
+# verdict: 支持
+# note: from_time_t/to_time_t round trip
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

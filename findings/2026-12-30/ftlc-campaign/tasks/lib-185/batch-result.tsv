@@ -1,0 +1,20 @@
+01-string-basic-string-begin	string/basic string/begin	cppreference	0	0	0	true	支持	
+02-string-basic-string-end	string/basic string/end	cppreference	0	0	0	true	支持	
+03-string-basic-string-end	string/basic string/end	cppreference	0	0	0	true	支持	
+04-string-basic-string-rbegin	string/basic string/rbegin	cppreference	0	0	0	true	支持	
+05-string-basic-string-rbegin	string/basic string/rbegin	cppreference	0	0	0	true	支持	
+06-string-basic-string-rend	string/basic string/rend	cppreference	0	0	0	true	支持	
+07-string-basic-string-rend	string/basic string/rend	cppreference	0	0	0	true	支持	
+08-string-basic-string-stof	string/basic string/stof	cppreference	0	0	0	true	支持	
+09-string-basic-string-stol	string/basic string/stol	cppreference	0	0	0	true	支持	
+10-string-basic-string-stoul	string/basic string/stoul	cppreference	0	0	0	true	支持	
+11-string-basic-string-to-string	string/basic string/to string	cppreference	0	0	0	true	支持	
+12-string-basic-string-to-wstring	string/basic string/to wstring	cppreference	0	0	0	true	支持	
+13-string-byte-atof	string/byte/atof	cppreference	0	0	0	true	支持	
+14-string-byte-atoi	string/byte/atoi	cppreference	0	0	0	true	支持	
+15-string-byte-isblank	string/byte/isblank	cppreference	0	0	0	true	支持	
+16-string-byte-isxdigit	string/byte/isxdigit	cppreference	0	0	0	true	支持	
+17-string-byte-strtof	string/byte/strtof	cppreference	0	0	0	true	支持	
+18-string-byte-strtoimax	string/byte/strtoimax	cppreference	0	0	0	true	支持	
+19-string-byte-strtoimax	string/byte/strtoimax	cppreference	0	0	0	true	支持	
+20-string-byte-strtol	string/byte/strtol	cppreference	0	0	0	true	支持	

@@ -1,0 +1,10 @@
+# 17-17-container-set-swap2 — container/set/swap2 (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=23c3c82dbf038bb34c6dd58c628e071f out='3 2 3\n'
+clang_run_rc=0 md5=23c3c82dbf038bb34c6dd58c628e071f out='3 2 3\n'
+ftlc_run_rc=0 md5=23c3c82dbf038bb34c6dd58c628e071f out='3 2 3\n'
+run_same=true
+# verdict: 支持
+# note: 17-container-set-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 23c3c82dbf03
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

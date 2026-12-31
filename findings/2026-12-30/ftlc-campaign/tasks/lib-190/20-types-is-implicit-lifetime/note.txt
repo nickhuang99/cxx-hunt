@@ -1,0 +1,1 @@
+std::is_implicit_lifetime is C++23 (P2590R2) under -std=c++11 -> version-gate family

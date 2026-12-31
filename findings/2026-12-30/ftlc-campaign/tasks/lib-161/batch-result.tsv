@@ -1,0 +1,20 @@
+1	std::basic_ios::set_rdbuf	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 03b53a8d5803 identical
+2	std::basic_ios::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 96bb1fd94401 identical
+3	std::basic_ios::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 96bb1fd94401 identical
+4	std::basic_iostream::operator=	C++11 (N3337)	1	1	0	false	DIFF	gcc_cc=1 clang_cc=1 ftlc_cc=0
+5	std::basic_iostream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 7139ae34001f identical
+6	std::basic_istream::operator=	C++11 (N3337)	1	1	0	false	DIFF	gcc_cc=1 clang_cc=1 ftlc_cc=0
+7	std::basic_istream::operator=	C++11 (N3337)	1	1	0	false	DIFF	gcc_cc=1 clang_cc=1 ftlc_cc=0
+8	std::basic_istream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 7139ae34001f identical
+9	std::basic_istream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 7139ae34001f identical
+10	std::basic_istream::sync	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 d54daabdb6c3 identical
+11	std::basic_istream::~basic_istream	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 f32497320057 identical
+12	std::basic_istringstream::operator=	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 c395fddcc392 identical
+13	std::basic_istringstream::operator=	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 c395fddcc392 identical
+14	std::basic istringstream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 928732a84512 identical
+15	std::basic istringstream::swap	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 928732a84512 identical
+16	std::swap(std::basic istringstream)	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 0cdeb691d2a1 identical
+17	std::swap(std::basic istringstream)	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 0cdeb691d2a1 identical
+18	std::basic_istringstream::view	C++11 (N3337)	1	1	0	false	DIFF	gcc_cc=1 clang_cc=1 ftlc_cc=0
+19	std::basic_ofstream::basic_ofstream	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 9d7c476f3bb2 identical
+20	std::basic_ofstream::close	C++11 (N3337)	0	0	0	true	支持	3-way cc=0 run=0 md5 6373059e5def identical

@@ -1,0 +1,11 @@
+# 06-types-numeric-limits-float-denorm-style — types/numeric limits/float denorm style
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+clang_run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+ftlc_run_rc=0 md5=b026324c6904b2a9cb4b88d6d61c81d1 out='1\n'
+run_same=true
+# verdict: 支持
+# note: 
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

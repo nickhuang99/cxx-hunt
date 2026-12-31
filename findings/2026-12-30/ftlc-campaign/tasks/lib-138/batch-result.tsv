@@ -1,0 +1,20 @@
+1	std::ranges::less_equal	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 40b6c698a23a identical
+2	std::ranges::not_equal_to	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 c281e61e1828 identical
+3	std::ref / std::cref	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 f86ba9603625 identical
+4	std::unwrap_reference	P0318R1	0	0	0	true	支持	3-way cc=0 run=0 md5 4aa880215244 identical
+5	std::in_range	P0586R2	0	0	0	true	支持	3-way cc=0 run=0 md5 c54e9de7793b identical
+6	std::initializer_list	N2672	0	0	0	true	支持	3-way cc=0 run=0 md5 d2df0da8dbd8 identical
+7	std::optional comparisons	P0307R2	0	0	0	true	支持	3-way cc=0 run=0 md5 9d7eaa2bd9b5 identical
+8	std::make_pair	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 aa38c8a02b3c identical
+9	std::pair comparisons	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 ebb3d9642960 identical
+10	std::ranges::swap	P0896R4	0	0	0	true	支持	3-way cc=0 run=0 md5 7be33a64bd0d identical
+11	std::tuple comparisons	P1614R2	0	0	0	true	支持	3-way cc=0 run=0 md5 d04119509346 identical
+12	std::tuple_cat	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 6e5d6c59e1c2 identical
+13	variadic templates (sizeof...)	N2242	0	0	0	true	支持	3-way cc=0 run=0 md5 e78da0d521d1 identical
+14	std::sort / stable_sort / nth_element (algorithm overview)	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 f3545e4e3ecb identical
+15	binary_search / lower_bound / upper_bound	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 d4a3b01391e9 identical
+16	std::accumulate	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 4066882e7aab identical
+17	std::for_each	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 cf70e1a75429 identical
+18	std::minmax	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 aad508c6c944 identical
+19	std::partial_sum	N3337	0	0	0	true	支持	3-way cc=0 run=0 md5 b34acf3ac355 identical
+20	std::atomic<T>::is_always_lock_free	P0152R1	0	0	0	true	支持	3-way cc=0 run=0 md5 259aae8be451 identical

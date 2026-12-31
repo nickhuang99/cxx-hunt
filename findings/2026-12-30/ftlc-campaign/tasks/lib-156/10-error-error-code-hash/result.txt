@@ -1,0 +1,11 @@
+# 10-error-error-code-hash — std::hash<std::error_code> (N2241)
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="lib-156/10-error-error-code-hash/case.cpp: In function 'int main()':"
+clang_cc=1 err="lib-156/10-error-error-code-hash/case.cpp:7:46: error: no member named 'out_of_range' in 'std::errc'; did you mean 'std::out_of_range'?"
+ftlc_cc=1 err="lib-156/10-error-error-code-hash/case.cpp:7:57: error: no member named 'out_of_range' in 'std::errc'"
+run_same=n/a
+# verdict: 拒绝
+# note: hash of equal error_code equal; different code hashes differ (values 22 vs 34 collision-free)
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

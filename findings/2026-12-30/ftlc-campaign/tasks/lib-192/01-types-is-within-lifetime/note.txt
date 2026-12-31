@@ -1,0 +1,1 @@
+std::is_within_lifetime is C++26 (P2641R4) under -std=c++11 -> 3-way reject expected

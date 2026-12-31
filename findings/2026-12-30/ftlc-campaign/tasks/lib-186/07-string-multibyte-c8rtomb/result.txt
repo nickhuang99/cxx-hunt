@@ -1,0 +1,11 @@
+# 07-string-multibyte-c8rtomb — string/multibyte/c8rtomb
+# 三方实测: -std=c++11 -O0 ; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 + gcc16 headers ; LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=1 clang_cc=1 ftlc_cc=0
+gcc_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-186/07-string-multibyte-c8rtomb/case.cpp:9:24: error: 'c8rtomb' is not a member of 'std'; did you "
+clang_err="/home/nick/workspace/01a2cb71-995f-7ecf-9ba1-57011b978015/findings/2026-12-30/ftlc-campaign/tasks/lib-186/07-string-multibyte-c8rtomb/case.cpp:9:24: error: no member named 'c8rtomb' in namespace 'std'"
+ftlc_run_rc=0 md5=0bc7cc7d47791a5da1fef40f7b8bf5a4 out='1 A\n'
+run_same=n/a
+# verdict: DIFF
+# note: c8rtomb is C++20 (P0482R6); page listed under C++11 std -> version-gate probe
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

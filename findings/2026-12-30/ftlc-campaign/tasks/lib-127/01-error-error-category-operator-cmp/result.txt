@@ -1,0 +1,10 @@
+# 01-01-error-error-category-operator-cmp — error/error category/operator cmp (C++20)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/01-error-error-category-operator-cmp/case.cpp: In function 'int main()':"
+clang_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/01-error-error-category-operator-cmp/case.cpp:5:15: error: variable type 'A' is an abstract class"
+ftlc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/01-error-error-category-operator-cmp/case.cpp:5:15: error: cannot declare variable 'a' to be of abstract type 'A'"
+run_same=n/a
+# verdict: 拒绝
+# note: 01-error-error-category-operator-cmp; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-127/01-error-error
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8
