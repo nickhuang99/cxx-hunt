@@ -59,3 +59,12 @@
 - **describe 1 个 rejects-valid → 新 issue #1904**（godbolt https://godbolt.org/z/n3s3EcT47，comment 8239256987）：`mfn<X, int (int)>(&X::g)` 在类同时有成员函数 + static 重载时 ftlc 选错模板（报 `no matching function ... no conversion from 'int (X::*)()' to 'int (X::*)(int)'`）；g++16.2 / clang22 rc=0。Boost.Describe `BOOST_DESCRIBE_STRUCT` 的 overloaded 测试就是该形状（`detail/pp_utilities.hpp:88`）。最小 14 行 ov5.cpp。
 - describe 1 个 accepts-invalid：`nested_enum_fail.cpp`。
 - 累计已扫 7 库 946 个 test .cpp；新增 issue 共 6 条（#1891 #1892 #1897 #1898 #1899 #1904）+ 2 个已知族评论（#410 / #1408）。
+
+
+## 8. #1899 补 godbolt（按 PM 注，10:0x）
+- PM 核出 #1899 正文无 godbolt 短链（Boost 头在 godbolt 不可用 → 我原先省略）。已找到 **无 Boost 的 3 行等价复现**（min1899.cpp）：
+  `template<class T> struct span { span& operator=(const span&) = default; }; int main() { return sizeof(std::is_copy_assignable<span<int>>); }`
+  ftlc 0.5.9 rc=1（`use of undeclared identifier 'span'`，note 里 `did you mean 'std::span'?`）；g++16.2/clang22 rc=0（godbolt API 复核 code=0）。
+- godbolt 短链 https://godbolt.org/z/sMW961de6（实测 200）；已 PATCH #1899 正文加入该 3 行 + 「Compiler Explorer」节 + comment 8239299955。
+- 复核：全部 9 条今日 issue 正文都含 godbolt.org（#1890/#1891/#1892/#1894/#1895/#1897/#1898/#1899/#1904 = 9/9 YES）。
+- 顺带找到最小触发面：`sizeof(std::is_copy_assignable<span<int>>)` 直接触发（static_assert 的 ::value 形式不触发），类名 `span` 与 std::span 同名才触发（改 spanX 不触发）；-std=c++17 同样复现。
