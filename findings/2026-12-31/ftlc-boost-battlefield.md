@@ -68,3 +68,16 @@
 - godbolt 短链 https://godbolt.org/z/sMW961de6（实测 200）；已 PATCH #1899 正文加入该 3 行 + 「Compiler Explorer」节 + comment 8239299955。
 - 复核：全部 9 条今日 issue 正文都含 godbolt.org（#1890/#1891/#1892/#1894/#1895/#1897/#1898/#1899/#1904 = 9/9 YES）。
 - 顺带找到最小触发面：`sizeof(std::is_copy_assignable<span<int>>)` 直接触发（static_assert 的 ::value 形式不触发），类名 `span` 与 std::span 同名才触发（改 spanX 不触发）；-std=c++17 同样复现。
+
+
+## 9. 第四轮（10:0x）：container / hana(初跑) / preprocessor
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| container | 69 | 31 | **34** | 0 | 4 |
+| preprocessor | 25 | 22 | 0 | 0 | 3 |
+| hana（初跑，缺 -I test/_include → 无效，重跑中） | 747 | 197 | 27 | 0 | 523 |
+
+- **container 34 个 rejects-valid，主根因 18 个 = 新 issue #1905**：`boost/intrusive/pointer_rebind.hpp:101/107/179` 的「variadic template-template 部分特化 + 1 参 template-template 部分特化」被 ftlc 判成 **ambiguous partial specializations of 'pointer_rebinder'**。最小复现 pr6.cpp（14 行，std::allocator<int> + pr<std::allocator<int>, int*, 0u>）：ftlc rc=1，g++16.2/clang22 rc=0（两家都选更特化的 1 参版）。godbolt https://godbolt.org/z/r7nG1Mdv7（API 复核 g162/clang2318 code=0），comment 8239342557。影响面：Boost.Container 69 个测试里 18 个挂在这（allocator_traits_test/deque_test/map_test/...）。
+- 其余 container 失败：11 个 `pmr::deque_of does not name a type` 是同一 pointer_rebind 错误在宏/static_assert 语境下的连锁（被抑制的 follow-on）；1 个 `cannot deduce template arguments`（set_test）= 已知 #1369；1 个 `__declspec does not name a type`（synchronized_pool_resource_test，Windows 宏）；3 个 other。
+- preprocessor 25 全一致（22 过 3 两边拒）。
+- hana 747 首次跑漏 `-I libs/hana/test/_include`（Jamfile 里的 <include>_include），523 个找不到 laws/base.hpp → 已换 boost_scan2.py 重跑（job-7）。
