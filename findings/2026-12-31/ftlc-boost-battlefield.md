@@ -308,3 +308,16 @@
 ### 12-31 今日 issue 计数（API 14:1x 实测）
 - 我方 author:nickhuang99 created:2026-12-31 = **28** 条（#1890…#2109）；全仓 created:2026-12-31 = **236**；占比 11.9%。
 - 今日两条新（本轮）：#2108、#2109。#2107/#2094 为上一轮。
+
+## 24. 第十七轮（14:4x–15:2x CST）：mysql 174 / test 92 / interprocess 92 / process 68 / date_time 66 / log 62 / iostreams 61 / parameter 60 / hof 60 / chrono 60 / compat 59（共 854 个 .cpp）
+- **新 issue #2124**：`R<const F<P>(P&)>` 形式的 const 限定函数类型偏特化不被匹配（ftlc 留主模板；gcc/clang 匹配）；godbolt https://godbolt.org/z/nbxzdW5fr，comment 8246200855。真实命中 `boost/pending/property.hpp:339`（Boost.Parameter/Graph `lookup_one_property_f_result`），`libs/graph/test/csr_graph_test.cpp` 卡此。
+- mysql 174：27 双方过 / 133 双方拒 / 14 DIFF 全是 `'openssl/sha.h' file not found` —— ftlc 只带 glibc/kernel 头，不提供也不去 `/usr/include` 找第三方头（docs/differences.md:15 文档化行为），**非缺陷**；`-I/usr/include` 触发 #1737 已知问题。
+- test 92（Boost.Test 框架）：27 DIFF 全部同根因 `framework.ipp:1054 call to 'operator,' is ambiguous`（`(keep_empty_tokens, dropped_delimeters = ",", kept_delimeters = dt_none)` 三项 named-parameter 链）；已缩小到 3 项 named-parameter 链才出现，2 项及以下通过。**待提交**。
+- interprocess 92：6 DIFF = 4 例 `file_mapping.hpp:26 #error BOOST_INTERPROCESS_MAPPED_FILES`（平台探测宏未定义，疑 `__has_include`/平台头，需查） + 2 例 `intrusive/pointer_rebind.hpp:39 expected ')'`（`typename X::template rebind<U>*` 在 SFINAE 测试里；单独复现不过，需带上下文）。**待提**。
+- process 68：35 DIFF 全部同根 `boost/test/impl/framework.ipp:1054 operator, ambiguous`（Boost.Test 框架层，同 test 库根因）。
+- date_time 66：4 个「ftlc 过、gcc 拒」的 `*_special_value.cpp`（`hours::special_values` 相关）→ 需查是否 ftlc 少拒绝；chrono 1 个 `ratio_fail.cpp` 同类（负例测试，ftlc rc=0 gcc=1）。**待查是否 rejects-valid 类**。
+- parameter 60：37 DIFF 同根 `boost/mp11/detail/mp_front.hpp:45 no type named 'type'`（mp11 mp_front 空包），疑 ftlc 未正确 SFINAE 或 mp11 用法；**待二分**。
+- hof 60：6 DIFF（apply.cpp operator= 重载、construct enable_if<false>、is_invocable 静态断言、placeholders）**待二分**。
+- log 62：2 DIFF（`filter_parser.hpp:251 expected '>' but found '::'`、util_once_block gcc=1 ftlc=0）。
+- iostreams 61：4 DIFF（grep_filter ctor、pipeline `expected ')' but found '|'`、read_nonblocking iterator_traits、regex_filter operator()）。
+- compat 59：59 双方过；chrono 60：39 双方过 / 20 双方拒。
