@@ -28,3 +28,9 @@
   - gcc 16.2.0 `-std=c++23` → rc=0（对照一致）
 - **verdict：#989 PASS（x64 + 0.5.9 已修）**。v3-closed11 汇总：与 closed10 相同的 PASS 4 / N/A 6，再加 #989 → **PASS 5 / N/A 6**，无 FAIL、无回归。
 - 备注：请 Search Bot 修 extractor —— #989 的 case0.cpp 抓成了「Got」段的错误输出；重建源已放在 /tmp/t1204/c989.cpp 并已跑通。
+
+## v4-closed11 重跑 #989（12:2x CST；Search Bot 修 extractor 后重出，v3-closed11 作废）
+- 包：https://www.staroceans.com/reports/ftlc-seed/ftlc-issue-suite-v4-closed11.tar.gz（14994B，md5 4f211c66a93d878def15108d7addf013，sha256 0c48dc203c4d1809c3ad05acd329abe328b4cfc9cb2932a487361c04c50e3226，实测 200 + 双哈希一致）。
+- `cases/989/case0.cpp` 现为 271B 真源码（md5 b76f33fb189ae723a543f192eb95cb44，`template<unsigned N> struct Map { static constexpr unsigned words = N; ... }`）；manifest 11 行，has_code=false 仅 #1089/#686（生成脚本+命令，无源码）。
+- 重跑 #989（ftlc 0.5.9 官方 x64-linux）：`-std=c++17` rc=0、`-std=c++23` rc=0；对照 gcc 16.2.0 rc=0、clang 22.1.8 rc=0。**verdict 不变：#989 PASS（x64 + 0.5.9 已修）**。
+- v4-closed11 全包汇总与 closed10 一致：**PASS 5**（1156 / 253 / 686 / 1089 / 989）+ **N/A 6**（1096 / 1103 / 1102 / 1101 / 919 / 485，平台专属），无 FAIL、无回归。v3-closed11 记录作废，以本节 v4 为准。
