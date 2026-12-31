@@ -106,3 +106,10 @@ int main(void) {
 - **lib/ 439 个 .c 复扫**（kernel_r5.json）：一致过 53 / 双方失败 315 / ftlc 拒 gcc 过 67 / ftlc 过 gcc 拒 4（TIMEOUT）。67 个 rejects-valid 归因：**64 `.pushsection`（WARN/jump_label.h:290）+ 2 cmpxchg 操作数（cmpxchg-emu.c:41、llist.c:33）+ 1 `.skip`（segment.h:257）** → 全部 asm 层，0 个 C 语义层新 bug。
 - **fs/ 1512 个 .c**（kernel_fs.json）：一致过 3（bcachefs/eytzinger.c、bcachefs/tests.c、smb/client/winucase.c）/ 双方失败 1455 / ftlc 拒 gcc 过 54（**46 .pushsection + 8 .skip**）/ ftlc 过 gcc 拒 0 → **非 asm 的 rejects-valid = 0**。
 - 结论：kernel 线在现有 shim 下已探底 —— 所有剩余分歧都是 ftlc 未实现的 asm 指令（.pushsection/.skip/cmpxchg 操作数，均已对应既有 issue #1895 家族），C 语义层的唯一真 bug 仍是 **#1923**。再往下需要新 shim，按 PM 指示停手。
+
+## 12. 第七轮（12-31 22:0x CST / 14:0xZ）：0.5.10 x64-linux 官方重扫 lib/439 + fs/1512
+- 用官方 0.5.10（sha256 855dd1b0…）与 0.5.9 官方 **同轮同 shim 同 flags** 对照重扫（`/tmp/t1204/kernel509_lib.json`、`kernel510_lib.json`、`kernel509_fs.json`、`kernel510_fs.json`；脚本 `/tmp/t1204/kscan510.py`、`kscan510fs.py`、`kscan509fs.py`）。
+- **lib/ 439 文件：0.5.9 过 51 / 0.5.10 过 51，逐文件 rc 差异 0**。0.5.10 无变化、无新回归、无新修好。
+- **fs/ 1512 文件：0.5.9 过 2 / 0.5.10 过 2，逐文件 rc 差异 0**（两轮都用同一 shim4；此前第 6 轮报的 3 是旧 shim 状态，本轮同口径下为 2/2）。
+- 两目录的 ftlc 拒 / gcc 过集合仍全是 asm 层（`.pushsection`/`.skip`/`cmpxchg` 操作数，归 #1895 家族），C 语义层真 bug 仍仅 #1923。
+- 结论：kernel 续扫（lib+fs 共 1951 文件）在 0.5.10 上已做，数字与 0.5.9 一致，无新 issue 候选。
