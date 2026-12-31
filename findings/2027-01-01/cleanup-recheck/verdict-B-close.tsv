@@ -1,0 +1,41 @@
+number	first_flag	verdict	reason	title
+1234	c++17	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	ftlc std::is_aggregate false for class with defaulted-on-first-declaration default constructor
+1249	c++11	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++11: defaulted destructor of union with non-trivial member not deleted (ill-formed accepted)
+1315	c++26	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: encoding-prefixed unevaluated string accepted in static_assert / attribute (P2361R6)
+1320	c++26	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: returning a reference bound to a temporary only warns (P2748R5)
+1325	c++26	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: delete-expression on a pointer to an incomplete type accepted (P3144R2)
+1327	c++26	B	repro 是 C++26 特性（constexpr structured binding）；-std=c++23 下 clang 拒绝，gcc 仅以扩展示警（-pedantic-errors 也拒），ftlc 拒绝 → 属 C++26 不属 C++23	C++26: constexpr structured binding on a constexpr array rejected (P2686R5, rejects-valid)
+1328	c++26	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: array-vs-array comparison still accepted in -std=c++26 (P2865R6 only warns)
+1332	c++14	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specialization leaks into C++14)
+1334	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::copyable_function is a type alias of std::function in ftlc (P2548R6 requires a distinct type)
+1335	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: bind_front<&add> NTTP callable form rejected (P2714R1, rejects-valid)
+1336	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::tuple<double,double> t = std::complex<double> conversion rejected (P2819R2/P2165R4, rejects-valid)
+1337	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::allocator<T>::is_always_equal not removed under -std=c++26 (P2868R3)
+1338	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: to_chars_result/from_chars_result missing operator bool() (P2497R0, rejects-valid)
+1339	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)
+1340	c++26	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++26: std::to_string(double) still prints printf %f style '0.100000' (P2587R3)
+1341	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: basic_format_parse_context missing check_dynamic_spec* (P2757R3, rejects-valid)
+1342	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)
+1344	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: associative containers lack heterogeneous try_emplace/insert_or_assign/insert overloads (P2363R5)
+1345	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: file streams missing native_handle() (P1759R6, rejects-valid)
+1346	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: basic_stringbuf missing std::string_view constructor (P2495R3, rejects-valid)
+1347	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::bitset missing std::string_view constructor despite __cpp_lib_bitset=202306L (P2697R1)
+1348	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::wstring + std::wstring_view rejected — P2591R5 operator+ only implemented for char
+1349	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: ranges::fill(v, {1,2}) rejected — P2248R8/P3217R0 default value-type template argument missing
+1350	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::layout_left_padded / layout_right_padded missing from <mdspan> (P2642R6)
+1352	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::philox_engine / philox4x32 missing from <random> (P2075R6)
+1353	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)
+1354	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)
+1356	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::aligned_accessor missing from <mdspan> (P2897R7)
+1357	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::is_sufficiently_aligned missing from <memory> (P2897R7)
+1358	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::atomic_ref::address() missing (P2835R7)
+1360	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: C23 headers <stdckdint.h> / <stdbit.h> missing (P3370R1)
+1380	c++20	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++20: disabled std::formatter<T> specializations are default/copy/move constructible (must be none of them [f
+1388	c++20	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++20: ranges::cbegin/cend/crbegin/cdata accept a non-const-only range (const-cast requirement not enforced; 4
+1391	c++20	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++20: ranges::shift_left/shift_right (C++23) accepted under -std=c++20, and shift_left accepts const elements
+1404	c++20	B	c++23 下编译通过且运行三方一致（gcc/clang/ftlc 同样接受）→ 不是 C++23 上的 ftlc 缺陷	C++20: queue::operator<=> missing and < fallback accepts a non-three_way_comparable container ([queue.ops]/7)
+1621	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::owner_hash and std::owner_equal (P1901R2) are missing from <memory>
+1622	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::atomic_fetch_max / std::atomic_fetch_min (P0493R5) free functions are missing from <atomic>
+1623	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::projected_value_t (P2538R1) is missing from <iterator>
+1624	c++26	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C++26: std::submdspan_mapping_result (P2630R4) is missing from <mdspan>
+1894	gnu11	B	c++23 下三方全部拒绝 → 该能力/特性不在 C++23（属于 C++26 或低 std 专属），不是 C++23 issue	C: file-scope asm with `"" "\0"` string concatenation is rejected (`'"\0"' after a string`) — Linux kernel EXP
