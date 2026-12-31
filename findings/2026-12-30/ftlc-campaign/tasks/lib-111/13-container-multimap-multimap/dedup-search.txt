@@ -1,0 +1,19 @@
+dedup search for lib-111/13-container-multimap-multimap
+feature: std::multimap::multimap (constructor, from_range C++23)
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #54 [open] A protected member alias template is rejected in the template parameter list of a derived class's member template (score=4)
+   #113 [open] `M m{{p, p}}` does not use the `std::initializer_list` constructor when there are two or more elements (score=4)
+   #196 [closed] Nested initializer_list construction fails when one element is an empty braced list (score=4)
+   #256 [closed] C++: a constructor inherited through an alias template base gets only the first argument (score=4)
+   #265 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>` (score=4)
+   #267 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>` (score=4)
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17) (score=4)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue multimap multimap constructor
+   status: ok(-4) total=3
+   #1633 [open] C++23: set/multiset/map/multimap: the 4-argument `(std::from_range, R&&, const Compare&, const Allocator&)` constructor is missing (P1206R7)
+   #1192 [open] C++: `std::set` and `std::map` accept a key that cannot be moved in `insert(std::move(k))`, and the program crashes
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work

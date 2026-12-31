@@ -1,0 +1,20 @@
+1	std::uses_allocator<std::queue>	N3337 20.12.6	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=fa1c53cfad89
+2	std::set::insert	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=4439a7a296ee
+3	std::set::set (constructor, from_range C++23)	P1206R7	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-112/03-container-set-set/case.cpp:10:17: error: no matching constructor for call to 'std::set<int>(const std::from_range_t, std::vector<in
+4	std::stack::stack	N3337 23.6.5	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ee36598f880a
+5	std::unordered_map::unordered_map	C++11 23.5.4.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7e5619127d16
+6	std::unordered_multimap::insert	C++11 23.5.5.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ee36598f880a
+7	std::unordered_multimap::unordered_multimap	C++11 23.5.5.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26ab0db90d72
+8	std::unordered_multiset::insert	C++11 23.5.6.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=19bd110323cc
+9	std::unordered_multiset::unordered_multiset	C++11 23.5.6.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6d7fce9fee47
+10	std::unordered_set::unordered_set	C++11 23.5.3.2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b046aa8a6b3f
+11	std::vector<bool>::reference	C++11 23.3.7	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5928dd99059f
+12	std::vector::assign	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=571de327fe96
+13	std::vector::insert	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=65cbd5052a24
+14	std::vector::vector (constructor, from_range C++23)	P1206R7	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7533ae32dbf7
+15	std::generator (yield)	P2502R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6d7fce9fee47
+16	std::generator (yield)	P2502R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6d7fce9fee47
+17	std::generator::promise_type::operator delete	P2502R2 (C++23)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904
+18	std::generator::promise_type::operator new	P2502R2 (C++23)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26ab0db90d72
+19	std::suspend_always	C++20 18.5.6	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5928dd99059f
+20	<error> header	P2546R5	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-112/20-error/case.cpp:1:10: fatal error: error: No such file or directory | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-112/20-error/case.cpp:1:2: error: 'error' file not found

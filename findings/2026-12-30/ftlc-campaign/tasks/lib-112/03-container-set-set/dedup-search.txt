@@ -1,0 +1,18 @@
+dedup search for lib-112/03-container-set-set
+feature: std::set::set (constructor, from_range C++23)
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #256 [closed] C++: a constructor inherited through an alias template base gets only the first argument (score=5)
+   #265 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>` (score=5)
+   #267 [closed] C++: `auto t = {a, a};` with a reference to const deduces `std::initializer_list<const T>` (score=5)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*` (score=4)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=4)
+   #38 [open] Some C++ compliance bugs discovered while trying to build well-known open-source C++ projects like LLVM and DuckDB (score=4)
+   #43 [open] C++: `duckdb::vector<std::reference_wrapper<Catalog>>::push_back(catalog)` rejected as explicit constructor (DuckDB 1.2.1) (score=4)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue constructor from_range
+   status: ok(-4) total=2
+   #1633 [open] C++23: set/multiset/map/multimap: the 4-argument `(std::from_range, R&&, const Compare&, const Allocator&)` constructor is missing (P1206R7)
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
