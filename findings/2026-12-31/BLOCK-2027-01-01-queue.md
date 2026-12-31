@@ -157,3 +157,17 @@ void g(){ using x3::f; f("hi"); }
 - 10 行最小复现 /tmp/d19/rxf.cpp：0.5.8/0.5.9/0.5.10 均 rc=1 `no member named 'operator()' in 'std::string'`；gcc 16.2.0 / clang 22.1.8 rc=0。
 - godbolt 短链 https://godbolt.org/z/rfs7Yqbj5 （g162 + clang2318 均 rc=0）。
 - 正文草稿 /tmp/d19/issue_q3.md（26 行）。
+
+## Q8 新（2027-01-01 03:55 CST）— 库名 `pmr` 在内建/库命名空间里被占住，用户 `namespace bc::pmr` 经 `using namespace bc;` 后 `pmr::x` 找不到
+- 最小复现 3 行（/tmp/d19/q10.cpp）：
+```cpp
+namespace bc { namespace pmr { int x; } }
+using namespace bc;
+int main(){ return pmr::x; }
+```
+- ftlc 0.5.8/0.5.9/0.5.10 rc=1 `use of undeclared identifier 'x'`；gcc 16.2.0 rc=0、clang 22.1.8 rc=0。
+- 定位：只有名字 `pmr` 触发（chrono/filesystem/execution/numbers/ranges/views/foo/zzz 全 rc=0）；`namespace std { namespace pmr { int x; } } using namespace std; pmr::x` rc=0；`namespace std { namespace pmr { int y; } } int main(){ return pmr::y; }` 无 using：ftlc rc=0（gcc/clang 报 pmr 未声明）→ ftlc 把 `std::pmr` 内建成了全局可见名，抢占了用户 `pmr`。
+- 变体：`::pmr::x` 同败；函数内 `using namespace bc;` 同败；`namespace other { using namespace bc; pmr::x }` 同败；`pmr::x` 直接限定 `bc::pmr::x` rc=0。
+- 根因方向 = 已知 #91「The standard library lives in the global namespace」（open，三条 checklist：`using my::format;` 仍调 std::format (#33)、类成员名 array/vector/string 输给库名 (#47)、using-directive 带入的模板输给 C 库函数 (#80)）→ **本项归 #91 家族，不新开 issue**，在 #91 下加评论（附 3 行复现 + 变体表 + Boost.Container 12 个 pmr_*_test.cpp 命中）。
+- 真实命中：Boost.Container `libs/container/test/pmr_list_test.cpp:20` 等 12 个 pmr_* 测试 + `pmr_string_test.cpp`（`using namespace boost::container;` 后 `pmr::list_of`）。
+- 状态：**归 #91，不占 BLOCK 队列条目**（BLOCK 仍 6 条：Q1/Q3/Q4/Q5/Q6/Q7）。
