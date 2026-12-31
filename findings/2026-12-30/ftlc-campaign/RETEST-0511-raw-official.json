@@ -1,0 +1,2402 @@
+[
+{
+"n": 1640,
+"std": "c++23",
+"title": "C++23: enumerate_view::iterator lacks the nested iterator_concept / iterator_cat",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1639,
+"std": "c++23",
+"title": "C++23: join_with_view::iterator / ::sentinel have no converting constructor from",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1639.cpp:10:47: error: cannot convert '__join_with_it<std::vector<std::string>::iterator, __ranges_single_view<char>>' to '__join_with_it<std::vector<std::string>::iterator, const __ran"
+},
+{
+"n": 1638,
+"std": "c++20",
+"title": "C++20: std::formatter<std::chrono::local_info> and std::formatter<std::chrono::s",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1638.cpp:5:59: error: call to deleted copy constructor of 'std::formatter<std::chrono::local_info, char>'"
+},
+{
+"n": 1637,
+"std": "c++20",
+"title": "C++20: operator<<(ostream&, const std::chrono::local_info&) and operator<<(ostre",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1637.cpp:4:69: error: invalid operands 'std::ostringstream' and 'std::chrono::local_info' to binary 'operator<<'"
+},
+{
+"n": 1636,
+"std": "c++23",
+"title": "C++23 P2693R1: std::formatter<std::thread::id> accepts ill-formed format specs (",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1635,
+"std": "c++20",
+"title": "C++20: constexpr std::counted_iterator with a constexpr `operator-(default_senti",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1635.cpp:6:18: error: constexpr variable 'd1' must be initialized by a constant expression"
+},
+{
+"n": 1634,
+"std": "c++23",
+"title": "C++23: std::generator<T>::promise_type::operator new(size_t) is missing for the ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "ftlc: error: no definition of 'main'"
+},
+{
+"n": 1633,
+"std": "c++23",
+"title": "C++23: set/multiset/map/multimap: the 4-argument `(std::from_range, R&&, const C",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1633.cpp:1:1: error: 'set' does not name a type"
+},
+{
+"n": 1632,
+"std": "c++23",
+"title": "C++23: std::stack / std::queue accept a std::vector in a constructor (unconstrai",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "ftlc: error: no definition of 'main'"
+},
+{
+"n": 1628,
+"std": "c++23",
+"title": "C++20/23: std::ranges::swap rejects array operands with different element types ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1628.cpp:11:3: error: no matching function for call to '__ranges_swap(N::IntLike[3], int[3])'"
+},
+{
+"n": 1627,
+"std": "c++20",
+"title": "C++20: std::common_reference_t<A,B> for two unrelated classes compiles to a plac",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1626,
+"std": "c++11",
+"title": "C++11: C++14 std::get<T>(tuple) / std::get<T>(pair) overloads (N3421) are accept",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1624,
+"std": "c++26",
+"title": "C++26: std::submdspan_mapping_result (P2630R4) is missing from <mdspan>",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1624.cpp:4:12: error: use of undeclared identifier 'submdspan_mapping'"
+},
+{
+"n": 1623,
+"std": "c++26",
+"title": "C++26: std::projected_value_t (P2538R1) is missing from <iterator>",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1623.cpp:4:58: error: 'std::projected_value_t' does not name a type"
+},
+{
+"n": 1622,
+"std": "c++26",
+"title": "C++26: std::atomic_fetch_max / std::atomic_fetch_min (P0493R5) free functions ar",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1622.cpp:4:11: error: use of undeclared identifier 'atomic_fetch_max'"
+},
+{
+"n": 1621,
+"std": "c++26",
+"title": "C++26: std::owner_hash and std::owner_equal (P1901R2) are missing from <memory>",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1621.cpp:4:3: error: use of undeclared identifier 'owner_equal'"
+},
+{
+"n": 1620,
+"std": "c++26",
+"title": "C++26: a constrained placeholder whose concept-id is not declared is accepted (`",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1619,
+"std": "c++11",
+"title": "C++11: __cplusplus is 202302L under -std=c++11/-std=c++14/-std=c++17/-std=c++20 ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1618,
+"std": "c++11",
+"title": "C++11: std::error_condition(Enum) fails to find the ADL make_error_condition(Enu",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1618.cpp:7:50: error: no matching function for call to 'make_error_condition(MyCond)'"
+},
+{
+"n": 1617,
+"std": "c++11",
+"title": "C++11: std::uses_allocator<std::packaged_task<R>, Alloc> is false under -std=c++",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1616,
+"std": "c++11",
+"title": "C++11: protected member access through a base-typed object (static_cast<std::ist",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1615,
+"std": "c++11",
+"title": "C++11: ftlc accepts C++17 <filesystem> / std::filesystem under -std=c++11 (missi",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1614,
+"std": "c++11",
+"title": "C++11: ftlc accepts C++14 std::tuple_size_v variable template under -std=c++11 (",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1613,
+"std": "c++14",
+"title": "C++14: ftlc accepts C++20 <ranges> / std::ranges::swap under -std=c++14 (missing",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1612,
+"std": "c++14",
+"title": "C++14: ftlc accepts C++17 std::data under -std=c++14 (missing version gate)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1611,
+"std": "c++14",
+"title": "C++14: ftlc accepts C++17 <string_view> (std::string_view) under -std=c++14 (mis",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1610,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++20 std::remove_cvref under -std=c++17 (missing version ga",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1609,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++23 std::is_scoped_enum under -std=c++17 (missing version ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1599,
+"std": "c++17",
+"title": "C++17: unordered_map::insert_range (C++23 P1206R7) accepted under -std=c++17",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1598,
+"std": "c++17",
+"title": "C++17: std::erase_if for unordered_map/unordered_set (C++20 P0458R2) accepted un",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1597,
+"std": "c++17",
+"title": "C++17: <format> / std::format (C++20) is usable under -std=c++17",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1596,
+"std": "c++17",
+"title": "C++17: the <=> token and container operator<=> are accepted under -std=c++17",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1595,
+"std": "c++23",
+"title": "C++23: chunk_view::iterator (forward-range) has no operator<=> (all other relati",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1595.cpp:9:14: error: invalid operands '__subrange_view<std::vector<int>::iterator, false>' and '__subrange_view<std::vector<int>::iterator, false>' to binary 'operator<'"
+},
+{
+"n": 1594,
+"std": "c++23",
+"title": "C++23: chunk_view::inner-iterator (input-range flavour) has no base() member",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1594.cpp:9:31: error: no member function named 'base' in '__ftl_in_inner_it<__ftl_in_box<__ranges_basic_istream_view<char, char>::__it, std::default_sentinel_t, long>, __ranges_basic_is"
+},
+{
+"n": 1593,
+"std": "c++23",
+"title": "C++23: cartesian_product_view::iterator lacks operator==(iterator, default_senti",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1593.cpp:8:33: error: invalid operands '__cprod_it<std::vector<int>::iterator, std::string::iterator>' and 'std::default_sentinel_t' to binary 'operator!='"
+},
+{
+"n": 1582,
+"std": "c++17",
+"title": "C++17: ftlc accepts variant::visit member (C++26) and std::visit<R> (C++20) unde",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1581,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++20 comparison operators on to_chars_result / from_chars_r",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1579,
+"std": "c++17",
+"title": "C++17: std::chrono::time_point_cast is not constrained on ToDuration (time_point",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1578,
+"std": "c++17",
+"title": "C++17: <cmath> special functions \u2014 the float-parameter overload named f(...) is ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1578.cpp:3:15: error: static assertion failed: beta(float) must return float"
+},
+{
+"n": 1577,
+"std": "c++20",
+"title": "C++: a lambda with a capture-default but zero captures ([&]{} / [=]{}) is treate",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1576,
+"std": "c++20",
+"title": "C++20: std::common_iterator<int*, int*> accepted despite the !same_as<I,S> class",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1575,
+"std": "c++20",
+"title": "C++20: a non-dependent requires-expression with an invalid type is accepted (mus",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1574,
+"std": "c++20",
+"title": "C++20: shared_ptr comparison operators accept unrelated pointer types (shared_pt",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1573,
+"std": "c++20",
+"title": "C++20: unique_ptr comparison operators accept unrelated pointer types (unique_pt",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1572,
+"std": "c++20",
+"title": "C++20: assignable_from<VA&, VA> is true while is_assignable_v<VA&, VA> is false ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1571,
+"std": "c++20",
+"title": "C++20: is_convertible<E&,E> and copy_constructible<E> are true for a type with o",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1570,
+"std": "c++20",
+"title": "C++20: std::swappable<T> is true for a type with noexcept(false) destructor (des",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1569,
+"std": "c++14",
+"title": "C++14: typed std::plus<int> / std::less<int> / std::negate<int> ... lack the req",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1569.cpp:3:27: error: no type named 'first_argument_type' in 'std::plus<int>'"
+},
+{
+"n": 1563,
+"std": "c++20",
+"title": "C++20: from_stream(weekday) sets failbit for a calendar date (%F / %Y-%j) that d",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1561,
+"std": "c++20",
+"title": "C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time /",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1561.cpp:6:3: error: no matching function for call to 'from_stream(std::basic_istringstream<char>, const char[6], std::chrono::time_point<std::chrono::utc_clock, std::chrono::duration<l"
+},
+{
+"n": 1522,
+"std": "c++23",
+"title": "C++23: slide_view, adjacent_view and adjacent_transform_view falsely model commo",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1521,
+"std": "c++23",
+"title": "C++23: enumerate_view::iterator has no base() member (no member function named '",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1521.cpp:7:14: error: no member function named 'base' in '__enumerate_it<std::vector<int>::iterator, true>'"
+},
+{
+"n": 1520,
+"std": "c++23",
+"title": "std::ranges::values_view lacks the view<V> constraint (accepts values_view<std::",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1516,
+"std": "c++11",
+"title": "protected member access of standard library classes (basic_streambuf::setg/swap,",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1496,
+"std": "c++11",
+"title": "std::set<int>::emplace(\"text\") is accepted and stores a garbage int (no argument",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1495,
+"std": "c++11",
+"title": "std::tuple_element<3, std::array<int,2>> (out-of-range index on std::array) is a",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1494,
+"std": "c++11",
+"title": "C++11: unordered_set::contains (C++20) and unordered_*::extract/merge/try_emplac",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1485,
+"std": "c++11",
+"title": "C++11: qualified template-id typedef direct-initialized with a functional cast o",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1485.cpp:3:28: error: expected ')' but found '('"
+},
+{
+"n": 1416,
+"std": "c++17",
+"title": "C++17: map::insert_or_assign accepts a const mapped_type (std::map<int, const in",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1415,
+"std": "c++17",
+"title": "C++17: container merge() is unconstrained \u2014 incompatible key_type accepted and c",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1414,
+"std": "c++17",
+"title": "C++17: C++23 heterogeneous extract(K&&) (P2077R3) leaks into -std=c++17 (unorder",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1413,
+"std": "c++17",
+"title": "C++17: C++23 from_range / iterator-pair deduction guides leak into -std=c++17 (p",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1407,
+"std": "c++20",
+"title": "C++20: indirect_binary_predicate / indirect_equivalence_relation / indirect_stri",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1406,
+"std": "c++20",
+"title": "C++20: compare_three_way_result_t<NoSuch> accepted (placeholder type) instead of",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1405,
+"std": "c++20",
+"title": "C++20: comparison category types implicitly convert to int/bool and from int (st",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1404,
+"std": "c++20",
+"title": "C++20: queue::operator<=> missing and < fallback accepts a non-three_way_compara",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1403,
+"std": "c++20",
+"title": "C++20: std::to_array(unique_ptr lvalue) accepted (Mandates [array.creation]/1 no",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1402,
+"std": "c++20",
+"title": "C++20: std::chrono::last_spec is an aggregate / its explicit default ctor is mis",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1401,
+"std": "c++20",
+"title": "C++20: clock_cast accepts an ambiguous conversion (both to_sys/from_sys and to_u",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1400,
+"std": "c++23",
+"title": "C++23: std::formatter / std::formattable for the container adaptors (std::queue/",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1399,
+"std": "c++23",
+"title": "C++23: chunk_view outer/inner-iterator lack the default_sentinel comparison (inp",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1399.cpp:8:13: error: invalid operands '__ftl_in_outer_it<__ftl_in_box<__ranges_basic_istream_view<char, char>::__it, std::default_sentinel_t, long>, __ranges_basic_istream_view<char, c"
+},
+{
+"n": 1398,
+"std": "c++23",
+"title": "C++23: std::ranges::view_interface lacks cbegin()/cend()",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1398.cpp:8:29: error: no member function named 'cbegin' in 'V'"
+},
+{
+"n": 1397,
+"std": "c++23",
+"title": "C++23: std::ranges::stride_view and std::ranges::cartesian_product_view are not ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1397.cpp:3:48: error: use of undeclared identifier 'ranges'"
+},
+{
+"n": 1396,
+"std": "c++23",
+"title": "C++23: std::ranges::range_adaptor_closure<D> is unconstrained (accepts cv-qualif",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1394,
+"std": "c++17",
+"title": "C++17: std::raw_storage_iterator missing from <memory> (rejects valid C++17; rem",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1394.cpp:4:3: error: use of undeclared identifier 'raw_storage_iterator'"
+},
+{
+"n": 1393,
+"std": "c++17",
+"title": "C++17: shared_ptr *_pointer_cast C++20 rvalue overloads leak into C++17 (and mov",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1392,
+"std": "c++20",
+"title": "C++20: lexicographical_compare_three_way accepts a bool-returning comparator (Ma",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1391,
+"std": "c++20",
+"title": "C++20: ranges::shift_left/shift_right (C++23) accepted under -std=c++20, and shi",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1390,
+"std": "c++20",
+"title": "C++20 P0591R4: std::string construction from std::scoped_allocator_adaptor rejec",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1390.cpp:6:17: error: no matching constructor for call to 'std::string(const char[3], std::scoped_allocator_adaptor<std::allocator<char>>)'"
+},
+{
+"n": 1389,
+"std": "c++20",
+"title": "C++20: std::ranges::rend before ranges::rbegin in the same TU makes rbegin unres",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1389.cpp:5:9: error: no matching function for call to '__ranges_rbegin(int[3])'"
+},
+{
+"n": 1388,
+"std": "c++20",
+"title": "C++20: ranges::cbegin/cend/crbegin/cdata accept a non-const-only range (const-ca",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1387,
+"std": "c++23",
+"title": "C++23: std::forward<const int&>(x) in unevaluated context yields const int inste",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1387.cpp:5:19: error: static assertion failed"
+},
+{
+"n": 1386,
+"std": "c++23",
+"title": "C++23: std::hash<stacktrace_entry> and std::hash<basic_stacktrace> specializatio",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1386.cpp:4:38: error: std::hash has no specialization for 'std::stacktrace_entry'"
+},
+{
+"n": 1385,
+"std": "c++20",
+"title": "C++20: std::vector/std::string iterators are raw pointers (int*/char*) \u2014 sentine",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1384,
+"std": "c++20",
+"title": "C++20: std::formattable is a C++23 concept (P2286R8) but visible under -std=c++2",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1383,
+"std": "c++20",
+"title": "C++20: std::format_kind / std::range_format are C++23 (P2286R8) but visible unde",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1382,
+"std": "c++20",
+"title": "C++20: basic_format_args is default-constructible (no default ctor in [format.ar",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1381,
+"std": "c++20",
+"title": "C++20: basic_format_context has no locale() member (rejects-valid; also copy cto",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1381.cpp:7:27: error: no member function named 'locale' in 'std::basic_format_context<__ftl_fmt_iter, char>'"
+},
+{
+"n": 1380,
+"std": "c++20",
+"title": "C++20: disabled std::formatter<T> specializations are default/copy/move construc",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1379,
+"std": "c++23",
+"title": "C++23: string::insert_range(int, range) accepted and aborts at runtime (__pos > ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1379.cpp:6:5: error: no matching member function for call to 'insert_range(int, std::vector<char>)'"
+},
+{
+"n": 1378,
+"std": "c++23",
+"title": "C++23: std::string::insert(const_iterator, const string&) accepted (non-existent",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1378.cpp:5:5: error: no matching member function for call to 'insert(std::string::iterator, std::string)'"
+},
+{
+"n": 1377,
+"std": "c++23",
+"title": "C++23: std::string::contains(0) accepted (ambiguous overload in C++23)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1377.cpp:3:62: error: call to 'contains' is ambiguous"
+},
+{
+"n": 1376,
+"std": "c++23",
+"title": "C++23: basic_string::*_range rejects a std::ranges::subrange argument (6 rows); ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1375,
+"std": "c++20",
+"title": "C++20: std::atomic_ref<T> accepts non-trivially-copyable T and reference types (",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1374,
+"std": "c++17",
+"title": "C++17: <cmath> special functions \u2014 all 15 long double (*l) overloads are missing",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1374.cpp:3:36: error: use of undeclared identifier 'assoc_laguerrel'"
+},
+{
+"n": 1373,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++20 <ranges> / std::ranges::sort under -std=c++17 (newer-s",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1372,
+"std": "c++17",
+"title": "C++17: std::string's operator basic_string_view cannot be named (s.operator std:",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1372.cpp:5:28: error: no member named 'operator' in 'std::string'"
+},
+{
+"n": 1371,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++20 string_view It/End ctor and C++23 range ctor (version ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1370,
+"std": "c++17",
+"title": "C++17: std::vector CTAD from a heterogeneous braced list takes the FIRST element",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1370.cpp:4:22: error: narrowing conversion of a constant from 'double' to 'int' in a braced initializer"
+},
+{
+"n": 1369,
+"std": "c++17",
+"title": "C++17: 4-argument deduction guide (InputIt, InputIt, Comp, Alloc) missing for se",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1369.cpp:7:14: error: variable has incomplete type 'std::set<std::vector<int>::iterator, std::vector<int>::iterator, std::greater<int>>'"
+},
+{
+"n": 1368,
+"std": "c++23",
+"title": "C++23: chunk_view falsely models common_range (non-common base) and inner block ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1367,
+"std": "c++23",
+"title": "C++23: enumerate_view falsely models common_range for a non-sized forward base (",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1366,
+"std": "c++23",
+"title": "C++23: std::ranges::elements_of is not nameable in ftlc (only internal __ranges_",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1366.cpp:6:3: error: use of undeclared identifier 'ranges'"
+},
+{
+"n": 1365,
+"std": "c++17",
+"title": "C++17: ftlc accepts C++20 std::chrono::is_clock (newer-standard library leak)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1364,
+"std": "c++17",
+"title": "C++17: std::filesystem::filesystem_error copy constructor is not noexcept (is_no",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1364.cpp:3:15: error: static assertion failed: filesystem_error copy ctor must be noexcept"
+},
+{
+"n": 1363,
+"std": "c++23",
+"title": "C++23: std::range_formatter accepts non-formattable / cv-qualified T (missing re",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1363.cpp:6:32: error: call to deleted default constructor of 'std::range_formatter<NotFmt, char>'"
+},
+{
+"n": 1362,
+"std": "c++23",
+"title": "C++23: std::vprint_unicode_buffered / std::vprint_nonunicode_buffered are not de",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1362.cpp:6:3: error: use of undeclared identifier 'vprint_unicode_buffered'"
+},
+{
+"n": 1361,
+"std": "c++23",
+"title": "C++23: std::uses_allocator<flat_*<...>, Alloc> is false (no specialization for f",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1360,
+"std": "c++26",
+"title": "C++26: C23 headers <stdckdint.h> / <stdbit.h> missing (P3370R1)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1360.cpp:2:28: error: use of undeclared identifier 'ckd_add'"
+},
+{
+"n": 1359,
+"std": "c++26",
+"title": "C++26: std::atomic<const int> accepted (P3323R1 cv-qualified atomic)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1358,
+"std": "c++26",
+"title": "C++26: std::atomic_ref::address() missing (P2835R7)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1358.cpp:2:64: error: no member function named 'address' in 'std::atomic_ref<int>'"
+},
+{
+"n": 1357,
+"std": "c++26",
+"title": "C++26: std::is_sufficiently_aligned missing from <memory> (P2897R7)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1357.cpp:2:47: error: use of undeclared identifier 'is_sufficiently_aligned'"
+},
+{
+"n": 1356,
+"std": "c++26",
+"title": "C++26: std::aligned_accessor missing from <mdspan> (P2897R7)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1356.cpp:2:14: error: use of undeclared identifier 'aligned_accessor'"
+},
+{
+"n": 1355,
+"std": "c++26",
+"title": "C++26: std::expected equality operators unconstrained (P3379R0)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1355.cpp:4:15: error: static assertion failed"
+},
+{
+"n": 1354,
+"std": "c++26",
+"title": "C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1354.cpp:3:54: error: use of undeclared identifier 'views'"
+},
+{
+"n": 1353,
+"std": "c++26",
+"title": "C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1353.cpp:3:15: error: use of undeclared identifier 'is_virtual_base_of_v'"
+},
+{
+"n": 1352,
+"std": "c++26",
+"title": "C++26: std::philox_engine / philox4x32 missing from <random> (P2075R6)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1352.cpp:2:14: error: use of undeclared identifier 'philox4x32'"
+},
+{
+"n": 1351,
+"std": "c++26",
+"title": "C++26: std::span CTAD with integral_constant deduces dynamic extent (P3029R1, sp",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1351.cpp:7:17: error: static assertion failed"
+},
+{
+"n": 1350,
+"std": "c++26",
+"title": "C++26: std::layout_left_padded / layout_right_padded missing from <mdspan> (P264",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1350.cpp:5:3: error: use of undeclared identifier 'layout_left_padded'"
+},
+{
+"n": 1349,
+"std": "c++26",
+"title": "C++26: ranges::fill(v, {1,2}) rejected \u2014 P2248R8/P3217R0 default value-type temp",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1349.cpp:6:3: error: no matching function for call to '__ranges_fill(std::vector<std::pair<int, int>>, <brace-enclosed initializer list>)'"
+},
+{
+"n": 1348,
+"std": "c++26",
+"title": "C++26: std::wstring + std::wstring_view rejected \u2014 P2591R5 operator+ only implem",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1348.cpp:6:23: error: invalid operands 'std::wstring' and '__ftl_ustring_view<wchar_t>' to binary 'operator+'"
+},
+{
+"n": 1347,
+"std": "c++26",
+"title": "C++26: std::bitset missing std::string_view constructor despite __cpp_lib_bitset",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1347.cpp:3:28: error: no matching constructor for call to 'std::bitset<8>(std::string_view)'"
+},
+{
+"n": 1346,
+"std": "c++26",
+"title": "C++26: basic_stringbuf missing std::string_view constructor (P2495R3, rejects-va",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1346.cpp:3:28: error: no matching constructor for call to 'std::stringbuf(std::string_view)'"
+},
+{
+"n": 1345,
+"std": "c++26",
+"title": "C++26: file streams missing native_handle() (P1759R6, rejects-valid)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1345.cpp:3:98: error: no member function named 'native_handle' in 'std::basic_ifstream<char>'"
+},
+{
+"n": 1344,
+"std": "c++26",
+"title": "C++26: associative containers lack heterogeneous try_emplace/insert_or_assign/in",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1344.cpp:4:58: error: no matching member function for call to 'try_emplace(std::string_view, int)'"
+},
+{
+"n": 1343,
+"std": "c++26",
+"title": "C++26: std::projected<int*, int> accepted without constraints (P2538R1)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1342,
+"std": "c++26",
+"title": "C++26: std::hash has no specialization for std::chrono value classes (P2592R3, r",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1342.cpp:3:63: error: std::hash has no specialization for 'std::chrono::time_point<std::chrono::system_clock, std::chrono::duration<long, std::ratio<86400, 1>>>'"
+},
+{
+"n": 1341,
+"std": "c++26",
+"title": "C++26: basic_format_parse_context missing check_dynamic_spec* (P2757R3, rejects-",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1341.cpp:3:96: error: no member function named 'check_dynamic_spec_integral' in 'std::basic_format_parse_context<char>'"
+},
+{
+"n": 1340,
+"std": "c++26",
+"title": "C++26: std::to_string(double) still prints printf %f style '0.100000' (P2587R3)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1339,
+"std": "c++26",
+"title": "C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1339.cpp:2:32: error: use of undeclared identifier 'text_encoding'"
+},
+{
+"n": 1338,
+"std": "c++26",
+"title": "C++26: to_chars_result/from_chars_result missing operator bool() (P2497R0, rejec",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1338.cpp:2:75: error: cannot convert 'std::to_chars_result' to 'bool'"
+},
+{
+"n": 1337,
+"std": "c++26",
+"title": "C++26: std::allocator<T>::is_always_equal not removed under -std=c++26 (P2868R3)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1337.cpp:3:15: error: static assertion failed"
+},
+{
+"n": 1336,
+"std": "c++26",
+"title": "C++26: std::tuple<double,double> t = std::complex<double> conversion rejected (P",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1336.cpp:3:43: error: cannot convert 'std::complex<double>(1.5, 2.5)' from 'std::complex<double>' to 'std::tuple<double, double>' in the initialization of 't'"
+},
+{
+"n": 1335,
+"std": "c++26",
+"title": "C++26: bind_front<&add> NTTP callable form rejected (P2714R1, rejects-valid)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1335.cpp:3:38: error: expected a type"
+},
+{
+"n": 1334,
+"std": "c++26",
+"title": "C++26: std::copyable_function is a type alias of std::function in ftlc (P2548R6 ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1334.cpp:3:15: error: static assertion failed"
+},
+{
+"n": 1333,
+"std": "c++26",
+"title": "C++26: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1332,
+"std": "c++14",
+"title": "C++14: std::tuple_size<integer_sequence> accepted (C++26 [intseq.binding] specia",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1332.cpp:3:59: error: expected '(' but found '::'"
+},
+{
+"n": 1331,
+"std": "c++14",
+"title": "C++14: constexpr std::array::at() out-of-range is constant-folded instead of a c",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1330,
+"std": "c++14",
+"title": "C++14: class template argument deduction accepted (std::less l; \u2014 CTAD is C++17)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1329,
+"std": "c++14",
+"title": "C++14: ftlc accepts constexpr std::complex operator+ (P0415R1 constexpr leaks in",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1328,
+"std": "c++26",
+"title": "C++26: array-vs-array comparison still accepted in -std=c++26 (P2865R6 only warn",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1328.cpp:2:23: warning: comparison between two arrays compares their addresses (deprecated in C++20, ill-formed in C++26) [-Warray-compare]"
+},
+{
+"n": 1327,
+"std": "c++26",
+"title": "C++26: constexpr structured binding on a constexpr array rejected (P2686R5, reje",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1327.cpp:2:16: error: cannot decompose 'const int*'"
+},
+{
+"n": 1326,
+"std": "c++26",
+"title": "C++26: structured-binding pack accepted outside a template (P1061R10)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1325,
+"std": "c++26",
+"title": "C++26: delete-expression on a pointer to an incomplete type accepted (P3144R2)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1324,
+"std": "c++26",
+"title": "C++26: structured binding as an if-condition rejected (P0963R3, rejects-valid)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1324.cpp:2:35: error: use of undeclared identifier 'ok'"
+},
+{
+"n": 1323,
+"std": "c++26",
+"title": "C++26: constexpr placement new missing transparent-replaceability checks (P2747R",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1322,
+"std": "c++26",
+"title": "C++26: P2893R3 comma friend-class list 'friend class A, B;' \u2014 B is not a friend ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1322.cpp:3:50: error: 'x' is a private member of 'Y'"
+},
+{
+"n": 1321,
+"std": "c++26",
+"title": "C++26: use of a deleted destructor accepted (S s; with ~S() = delete)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1320,
+"std": "c++26",
+"title": "C++26: returning a reference bound to a temporary only warns (P2748R5)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1320.cpp:1:25: warning: returning a reference to a temporary [-Wreturn-local-addr]"
+},
+{
+"n": 1319,
+"std": "c++26",
+"title": "C++26: braced non-type template argument A<{3}> rejected (P2308R1, rejects-valid",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1319.cpp:2:3: error: expected an expression but found '{'"
+},
+{
+"n": 1318,
+"std": "c++26",
+"title": "C++26: duplicate '_' function parameters accepted (P2169R4 exemption must not ap",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1317,
+"std": "c++26",
+"title": "C++26: static_assert accepts a plain const char* pointer as message (P2741R3)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1316,
+"std": "c++26",
+"title": "C++26: constexpr static_cast from void* to non-similar pointer accepted (P2738R1",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1315,
+"std": "c++26",
+"title": "C++26: encoding-prefixed unevaluated string accepted in static_assert / attribut",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1314,
+"std": "c++26",
+"title": "C++26: surrogate \\uD800 in an ordinary string literal accepted (P1854R4)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1313,
+"std": "c++26",
+"title": "C++26: string literal with an incomplete universal-character-name (\\u004) accept",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1312,
+"std": "c++14",
+"title": "C++14: invalid class operator delete signature (void*, char) accepted",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1311,
+"std": "c++14",
+"title": "C++14: [[deprecated]] argument constraints not enforced (two args, non-string ac",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1311.cpp:3:21: warning: 'f' is deprecated: a [-Wdeprecated-declarations]"
+},
+{
+"n": 1310,
+"std": "c++14",
+"title": "C++14: std::allocator<T>::construct/destroy missing (valid C++14/17 code rejecte",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1310.cpp:6:7: error: no member function named 'construct' in 'std::allocator<P>'"
+},
+{
+"n": 1309,
+"std": "c++14",
+"title": "C++14: brace-init of a non-aggregate (base class / private member) accepted with",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1308,
+"std": "c++14",
+"title": "C++14: digit separator right after a base indicator 0x'1F / 0b'1010 accepted wit",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1308.cpp:1:21: warning: numeric literal '0x'1F' has no digits after its prefix [-Winvalid-number-literal]"
+},
+{
+"n": 1307,
+"std": "c++14",
+"title": "C++14: empty binary literal 0b accepted with a warning only (ill-formed per [lex",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1307.cpp:1:21: warning: numeric literal '0b' has no digits after its prefix [-Winvalid-number-literal]"
+},
+{
+"n": 1306,
+"std": "c++14",
+"title": "C++14: std::tuple_element_t yields a type for non-tuple-like types such as std::",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1305,
+"std": "c++14",
+"title": "C++14: std::make_unsigned/make_signed accept float, void, bool and classes (miss",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1304,
+"std": "c++14",
+"title": "C++14: std::exchange accepts a const object and is constexpr-folded in C++14 mod",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1303,
+"std": "c++20",
+"title": "C++20: ftlc accepts constexpr std::string out-of-bounds subscript in a static_as",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1302,
+"std": "c++20",
+"title": "C++20: std::stringbuf lacks the (basic_stringbuf&&, const Allocator&) constructo",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1302.cpp:5:20: error: no matching constructor for call to 'std::stringbuf(std::stringbuf, std::allocator<char>)'"
+},
+{
+"n": 1301,
+"std": "c++20",
+"title": "C++20: ftlc accepts constexpr std::unique_ptr under -std=c++20 (C++23 P2273R3 le",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1300,
+"std": "c++20",
+"title": "C++20: std::assume_aligned<N> accepts a non-power-of-two N (missing Mandates che",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1298,
+"std": "c++20",
+"title": "C++20: std::atomic<T>::compare_exchange_strong compares padding bytes (P0528R3; ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1297,
+"std": "c++20",
+"title": "C++20: ftlc rejects the deprecated no-argument std::basic_string::reserve() over",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1296,
+"std": "c++20",
+"title": "C++20: ftlc accepts std::span<int,2> from int[3] (extent-mismatch constraint not",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1295,
+"std": "c++20",
+"title": "C++20: ftlc accepts std::partial_ordering -> std::weak_ordering implicit convers",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1294,
+"std": "c++20",
+"title": "C++20: ftlc accepts constexpr std::sqrt(std::complex) (complex transcendentals a",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1293,
+"std": "c++20",
+"title": "C++20: ftlc accepts std::atomic<double> *= 2.0 (operator*= is not in [atomics.ty",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1292,
+"std": "c++20",
+"title": "C++20: ftlc accepts std::endian (scoped enum) implicitly converting to int ([dcl",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1291,
+"std": "c++20",
+"title": "C++20: ftlc accepts an explicitly-defaulted copy assignment operator taking the ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1290,
+"std": "c++20",
+"title": "C++20: ftlc accepts redeclaration of the range-for init-statement variable ([stm",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1289,
+"std": "c++20",
+"title": "C++20: ftlc accepts designated initializers for a non-aggregate class ([dcl.init",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1288,
+"std": "c++20",
+"title": "C++20: ftlc accepts __VA_OPT__ nested inside its own replacement tokens ([cpp.re",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1287,
+"std": "c++20",
+"title": "C++20: ftlc accepts [=, this] lambda capture in a non-member function ([expr.pri",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1286,
+"std": "c++20",
+"title": "C++20: defaulted member comparison with a by-value parameter is accepted ([class",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1285,
+"std": "c++20",
+"title": "C++20: deduction guide declared for an alias template is accepted ([temp.deduct.",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1284,
+"std": "c++20",
+"title": "C++20: a class with only operator< gets operator> / operator<= / operator>= synt",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1283,
+"std": "c++20",
+"title": "C++20: ftlc accepts std::terminate() without including <exception> ([using.heade",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1282,
+"std": "c++20",
+"title": "C++20: ftlc accepts reading an inactive union member in a constant expression ([",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1281,
+"std": "c++20",
+"title": "C++20: ftlc accepts typeid(*nullptr) of a polymorphic glvalue in a constant expr",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1280,
+"std": "c++20",
+"title": "C++20: ftlc accepts a requires-clause on a non-templated free function ([dcl.dec",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1279,
+"std": "c++20",
+"title": "C++20: ftlc accepts taking the address of a consteval (immediate) function ([exp",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1278,
+"std": "c++20",
+"title": "C++: ftlc accepts a non-constant expression as the argument of explicit(...) (P0",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1277,
+"std": "c++20",
+"title": "C++: structured binding to private data members outside the class is accepted (P",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1276,
+"std": "c++20",
+"title": "C++: missing 'typename' diagnostic before a dependent qualified-id in an express",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1263,
+"std": "c++23",
+"title": "C++23 P2418R2/LWG3636: ftlc accepts a formatter whose format() member is not con",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1262,
+"std": "c++23",
+"title": "C++23 P2393R1: iota_view<unsigned __int128> uses 8-byte difference_type; size()/",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1261,
+"std": "c++23",
+"title": "C++23 P2210R2: ftlc accepts std::ranges::split_view<std::string_view, char> (cha",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1258,
+"std": "c++23",
+"title": "C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1258.cpp:9:17: error: static assertion failed"
+},
+{
+"n": 1257,
+"std": "c++23",
+"title": "C++23: float_denorm_style leaks into the global namespace (should be std:: only)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1256,
+"std": "c++23",
+"title": "C++23: ranges::filter_view accepts a move-only predicate (missing copy_construct",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1254,
+"std": "c++20",
+"title": "ftlc accepts non-const lvalue reference bound to a class-type prvalue (auto& r =",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1253,
+"std": "c++20",
+"title": "ftlc noexcept(std::plus<int>{}(1,2)) is true (prelude functors missing noexcept)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 0,
+"e9": ""
+},
+{
+"n": 1252,
+"std": "c++20",
+"title": "ftlc accepts std:: qualified C macro (std::UINT64_MAX / std::INT32_MAX) \u2014 ill-fo",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1251,
+"std": "c++23",
+"title": "C++23 P2693R1: std::format(\"{}\", std::stacktrace) fails to compile in ftlc (inco",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1251.cpp:4:78: error: call to deleted copy constructor of 'std::formatter<std::basic_stacktrace<std::allocator<std::stacktrace_entry>>, char>'"
+},
+{
+"n": 1250,
+"std": "c++23",
+"title": "C++23 P2286R8 Formatting Ranges: ftlc accepts ill-formed range-type specs {:?} /",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1249,
+"std": "c++11",
+"title": "C++11: defaulted destructor of union with non-trivial member not deleted (ill-fo",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1249.cpp:3:15: error: call to deleted default constructor of 'U'"
+},
+{
+"n": 1248,
+"std": "c++11",
+"title": "C++11: ftlc accepts trailing return type on a function not declared auto (ill-fo",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1246,
+"std": "c++11",
+"title": "C++11: char16_t character literal outside BMP (u'\\U0001F600') accepted",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1245,
+"std": "c++11",
+"title": "C++11: nullptr + 1 accepted (nullptr_t has no arithmetic), result stays nullptr_",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1244,
+"std": "c++11",
+"title": "C++11: std::atomic<T> accepts non-trivially-copyable T (missing static_assert)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1243,
+"std": "c++11",
+"title": "C++11: repeated = delete declaration accepted (missing redefinition diagnostic)",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1242,
+"std": "c++11",
+"title": "C++11: alignof on void / incomplete type accepted without a diagnostic",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1242.cpp:7:5: error: redefinition of 'main'"
+},
+{
+"n": 1239,
+"std": "c++23",
+"title": "ftlc <stacktrace> compiles but returns empty stub (std::stacktrace::current().si",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1238,
+"std": "c++11",
+"title": "C++11: GC library support (std::declare_reachable, pointer_safety) missing in ft",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1238.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1237,
+"std": "c++11",
+"title": "C++11: unscoped opaque enum declaration without enum-base accepted",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1236,
+"std": "c++11",
+"title": "C++11: aggregate initialization of class with NSDMI accepted without error",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1235,
+"std": "c++11",
+"title": "C++11: std::is_literal_type missing from <type_traits> in ftlc",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1235.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1234,
+"std": "c++17",
+"title": "ftlc std::is_aggregate false for class with defaulted-on-first-declaration defau",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1234.cpp:3:15: error: static assertion failed: defaulted-on-first-declaration ctor is not user-provided -> aggregate in C++17"
+},
+{
+"n": 1233,
+"std": "c++17",
+"title": "C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constr",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "ftlc: error: no definition of 'main'"
+},
+{
+"n": 1228,
+"std": "c++23",
+"title": "P2201R1: ftlc accepts adjacent string literals with conflicting encoding prefixe",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1227,
+"std": "c++23",
+"title": "P2223R2: ftlc does not trim U+000B/U+000C before line splicing (gcc/clang accept",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1227.cpp:1:24: error: unexpected character '\\'"
+},
+{
+"n": 1226,
+"std": "c++23",
+"title": "C++23 P2468R2 rewritten operator!= with converting operator accepted (should be ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "ftlc: error: no definition of 'main'"
+},
+{
+"n": 1225,
+"std": "c++23",
+"title": "C++23 P2564R3 consteval propagation not implemented: address of escalated immedi",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "ftlc: error: no definition of 'main'"
+},
+{
+"n": 1224,
+"std": "c++23",
+"title": "ftlc accepts empty delimited escape sequences \\x{} \\o{} \\u{} (ill-formed per [le",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1224.cpp:2:5: error: redefinition of 'main'"
+},
+{
+"n": 1223,
+"std": "c++23",
+"title": "ftlc accepts constexpr int x = bad() where bad() has a non-literal local (not a ",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1221,
+"std": "c++23",
+"title": "ftlc rejects lambda trailing-return-type naming its own init-capture (P2036R3 DR",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 0,
+"e9": "/tmp/rt0511/r/i1221.cpp:1:45: error: use of undeclared identifier 'n'"
+},
+{
+"n": 1220,
+"std": "c++17",
+"title": "ftlc accepts template-template kind mismatch (non-type template for template<cla",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1219,
+"std": "c++17",
+"title": "ftlc accepts using-declaration pack expansion with missing member (ill-formed pe",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1218,
+"std": "c++17",
+"title": "ftlc accepts removed dynamic exception specification throw(T) under C++17 (P0003",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1217,
+"std": "c++17",
+"title": "ftlc accepts block-scope inline variable under C++17 (ill-formed per [dcl.spec.a",
+"state": "open",
+"c9": 0,
+"c10": 0,
+"cg": 1,
+"e9": ""
+},
+{
+"n": 1216,
+"std": "c++17",
+"title": "ftlc accepts template argument &arr[2] (subobject address) under -std=c++17 (ill",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1216.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1215,
+"std": "c++17",
+"title": "ftlc gives u8'a' type char8_t under -std=c++17 (should be char per N4267 / [lex.",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1215.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1214,
+"std": "c++17",
+"title": "ftlc accepts auto x{1,2} under -std=c++17 (ill-formed per N3922 / [dcl.type.auto",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1214.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1212,
+"std": "c++17",
+"title": "ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1212.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1211,
+"std": "c++17",
+"title": "ftlc accepts [[fallthrough]] outside a switch statement (ill-formed per [dcl.att",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1211.cpp:1:1: error: 'FTLC_NOCACHE' does not name a type"
+},
+{
+"n": 1210,
+"std": "c++17",
+"title": "__has_include malformed forms silently accepted (missing operands / extra args /",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1210.cpp:1:2: error: unterminated conditional directive (no matching #endif)"
+},
+{
+"n": 1204,
+"std": "c++23",
+"title": "C++: two-phase lookup \u2014 function template declared after the point of reference ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1204.cpp:1:1: error: 'ftlc' does not name a type"
+},
+{
+"n": 1203,
+"std": "c++23",
+"title": "C++: static_cast<std::vector<int>>(10) is rejected \u2014 explicit converting constru",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1203.cpp:1:1: error: 'ftlc' does not name a type"
+},
+{
+"n": 1202,
+"std": "c++23",
+"title": "C++: `%:include <iostream>` (digraph) fails with undeclared identifier \u2014 the hea",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1202.cpp:1:1: error: 'ftlc' does not name a type"
+},
+{
+"n": 1191,
+"std": "c++23",
+"title": "C++: auto (*p)(...) -> R = nullptr deduces p as std::nullptr_t instead of the fu",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1191.cpp:1:1: error: 'ftlc' does not name a type"
+},
+{
+"n": 1181,
+"std": "c++23",
+"title": "C++: explicit specialization of a member function template with decltype(lambda)",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1181.cpp:1:1: error: 'ftlc' does not name a type"
+},
+{
+"n": 1180,
+"std": "c++23",
+"title": "C++: valid array parameter with decltype-in-template parameter type is rejected ",
+"state": "open",
+"c9": 1,
+"c10": 1,
+"cg": 1,
+"e9": "/tmp/rt0511/r/i1180.cpp:1:1: error: 'ftlc' does not name a type"
+}
+]
