@@ -181,7 +181,7 @@
 - **optional 4 个 accepts-invalid → 已最小化**：
   - `f<E1>(e2)`（两个不同 enum 在模板内赋值）→ **新 issue #1990**（godbolt https://godbolt.org/z/1qEnPEMKj，comment 8242354204）：非模板同式 rc=1，模板实例化路径跳过检查。gcc/clang rc=1。
   - 其余 3 个（explicit ctor 在模板 return / value_or 里、private copy ctor 在 optional 内）→ 多数为 **#421 惰性模板家族**（标准库 optional 版在 gcc 上被 static_assert 拦下，rc=1 一致；裸模板写法则 ftlc=0 / gcc/clang=1，属 #421 已跟踪），**不新开**。
-- optional 8 个 rejects-valid 全是同一根因：`using boost::make_optional;` 在全局 + `std::make_optional` 存在时，ftlc 把全局 using-declaration 引入的名字和 std:: 里的同名函数并列成 ambiguous。**已确认是 #1408 同族**（#1408 已记录 Boost.Optional 7 个 test，其中 `optional_ref_assign_test_defs.hpp:118`），后续在 #1408 下留评论补充，不新开。
+- optional 8 个 rejects-valid 全是同一根因：`using boost::make_optional;` 在全局 + `std::make_optional` 存在时，ftlc 把全局 using-declaration 引入的名字和 std:: 里的同名函数并列成 ambiguous。**已确认是 #1408 同族**（#1408 已记录 Boost.Optional 7 个 test，其中 `optional_ref_assign_test_defs.hpp:118`）→ 已在 #1408 留评论 **8242403161**（含 min repro、`using lib::make_optional;` vs `using namespace` 对照、gcc/clang rc=0，并点名 optional_test_make_optional/map/flat_map 三个 test 同因），不新开。
 - variant2 1 个 rejects-valid：`variant_alternative<0, void const>`（依赖别名 `variant_alternative_t<I::value,T>` 经 `mp_defer`/`mp_valid` 的 SFINAE 路径），最小化后（vx2/vx3）ftlc 与 gcc 一致 → **未成立**，不报。
 - preprocessor 25 全一致（22 过 / 3 双方拒）。
 - Boost 累计扫 **25 库 2894 个 .cpp**（2630 + 75 + 65 + 49 + 25 = 2844 → 更正：2630+214=2844）。
