@@ -1,9 +1,5 @@
 #include <iterator>
-#include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v{1,2,3};
-  std::counted_iterator a{v.begin(), 3}, b{v.begin(), 3}, c{v.begin() + 1, 2};
-  std::printf("%d %d\n", a == b ? 1 : 0, a == c ? 1 : 0);
-  return 0;
-}
+int main(){ int a[]={1,2,3,4}; using CI = std::counted_iterator<int*>;
+  CI x{a,4}, y{a,4}, z{a+1,4};
+  std::printf("eq=%d ne=%d lt=%d gt=%d\n", x==y, x!=z, x<z, z>x); }

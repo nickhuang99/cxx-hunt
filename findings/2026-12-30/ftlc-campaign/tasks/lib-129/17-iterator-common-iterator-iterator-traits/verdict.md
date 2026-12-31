@@ -1,12 +1,15 @@
-# 17-17-iterator-common-iterator-iterator-traits — iterator/common iterator/iterator traits
+# 17-iterator-common-iterator-iterator-traits - std::iterator_traits<std::common_iterator>
 
-**判定：DIFF**
+**判定：支持**
 
-- **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/common iterator/iterator traits.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；C++20
-- **标准命令**：`-std=c++20 -O0`（三方一律）
-- **实测**：gcc cc=1 / clang cc=1 / ftlc cc=0 ; run_same=n/a
-  - gcc err: `/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/17-iterator-common-iterator-iterator-traits/case.cpp:5:89: error: template constraint failure for 'template<class _It, class _Sent>  r`
-  - clang err: `/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/17-iterator-common-iterator-iterator-traits/case.cpp:5:19: error: constraints not satisfied for class template 'common_iterator' [with`
-- **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-bOnXil
+- **feature**：std::iterator_traits<std::common_iterator>（P0896R4 (C++20)）
+- **page**：cppreference `en/cpp/iterator/common iterator/iterator traits.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/common iterator/iterator traits.html`
+- **标准**：-std=c++20 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 8481f3ffddaf | `value=1 diff=1 cat=1\n` |
+| clang | 0 | 0 | 8481f3ffddaf | `value=1 diff=1 cat=1\n` |
+| ftlc | 0 | 0 | 8481f3ffddaf | `value=1 diff=1 cat=1\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-129-b93856bj。

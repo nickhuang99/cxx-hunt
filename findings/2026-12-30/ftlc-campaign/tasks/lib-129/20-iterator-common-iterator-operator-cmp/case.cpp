@@ -1,10 +1,7 @@
 #include <iterator>
-#include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v{1,2};
-  using CI = std::common_iterator<std::vector<int>::iterator, std::vector<int>::iterator>;
-  CI a{v.begin()}, b{v.begin() + 1};
-  std::printf("%d %d\n", a == b ? 1 : 0, a != b ? 1 : 0);
-  return 0;
-}
+int main(){ int a[]{0,1,2,3};
+  using CI = std::common_iterator<std::counted_iterator<int*>, std::default_sentinel_t>;
+  CI i1{std::counted_iterator{a + 0, 2}}, i2{std::counted_iterator{a + 1, 2}}, i3{std::counted_iterator{a + 0, 3}};
+  CI e{std::default_sentinel};
+  std::printf("ne=%d eq=%d eqe=%d\n", i1!=i2, i1==i3, e==CI{std::counted_iterator{a+0,0}}); }

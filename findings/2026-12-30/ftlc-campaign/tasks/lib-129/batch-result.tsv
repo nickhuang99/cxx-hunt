@@ -1,20 +1,20 @@
-01-01-io-basic-stringstream-str	io/basic stringstream/str	C++20	0	0	0	true	支持	01-io-basic-stringstream-str; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c33fd20d3f0f
-02-02-io-basic-stringstream-view	io/basic stringstream/view	C++20	0	0	0	true	支持	02-io-basic-stringstream-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d700d334557d
-03-03-io-basic-stringstream-view	io/basic stringstream/view	C++20	0	0	0	true	支持	03-io-basic-stringstream-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d700d334557d
-04-04-io-basic-syncbuf-get-allocator	io/basic syncbuf/get allocator	C++20	0	0	0	true	支持	04-io-basic-syncbuf-get-allocator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-05-05-io-basic-syncbuf-set-emit-on-sync	io/basic syncbuf/set emit on sync	C++20	1	1	1	n/a	拒绝	05-io-basic-syncbuf-set-emit-on-sync; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/05-io-basic-sy
-06-06-io-basic-syncbuf-swap2	io/basic syncbuf/swap2	C++20	0	0	0	true	支持	06-io-basic-syncbuf-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-07-07-io-basic-syncbuf-swap2	io/basic syncbuf/swap2	C++20	0	0	0	true	支持	07-io-basic-syncbuf-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-08-08-io-basic-syncbuf-sync	io/basic syncbuf/sync	C++20	1	1	1	n/a	拒绝	08-io-basic-syncbuf-sync; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/08-io-basic-sy
-09-09-io-manip-endl	io/manip/endl	C++20	0	0	0	true	支持	09-io-manip-endl; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
-10-10-io-manip-unitbuf	io/manip/unitbuf	C++20	0	0	0	true	支持	10-io-manip-unitbuf; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2737b49252e2
-11-11-iterator-back-inserter	iterator/back inserter	C++20	0	0	0	true	支持	11-iterator-back-inserter; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 882abc83f4a8
-12-12-iterator-common-iterator-common-iterator	iterator/common iterator/common iterator	C++20	1	1	1	n/a	拒绝	12-iterator-common-iterator-common-iterator; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/12-iterator-co
-13-13-iterator-common-iterator-incrementable-traits	iterator/common iterator/incrementable traits	C++20	1	1	0	n/a	DIFF	13-iterator-common-iterator-incrementable-traits; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
-14-14-iterator-common-iterator-incrementable-traits	iterator/common iterator/incrementable traits	C++20	1	1	0	n/a	DIFF	14-iterator-common-iterator-incrementable-traits; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
-15-15-iterator-common-iterator-iter-move	iterator/common iterator/iter move	C++20	1	1	1	n/a	拒绝	15-iterator-common-iterator-iter-move; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/15-iterator-co
-16-16-iterator-common-iterator-iter-swap	iterator/common iterator/iter swap	C++20	1	1	1	n/a	拒绝	16-iterator-common-iterator-iter-swap; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/16-iterator-co
-17-17-iterator-common-iterator-iterator-traits	iterator/common iterator/iterator traits	C++20	1	1	0	n/a	DIFF	17-iterator-common-iterator-iterator-traits; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
-18-18-iterator-common-iterator-iterator-traits	iterator/common iterator/iterator traits	C++20	1	1	0	n/a	DIFF	18-iterator-common-iterator-iterator-traits; DIFF: gcc cc=1 clang cc=1 ftlc cc=0 run_same=n/a; ftlc: 
-19-19-iterator-common-iterator-operator-arith	iterator/common iterator/operator arith	C++20	1	1	1	n/a	拒绝	19-iterator-common-iterator-operator-arith; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/19-iterator-co
-20-20-iterator-common-iterator-operator-cmp	iterator/common iterator/operator cmp	C++20	124	124	1	n/a	拒绝	20-iterator-common-iterator-operator-cmp; 三方 cc≠0 同拒：gcc rc=124 clang rc=124 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/20-iterator-co
+1	std::basic_stringstream::str	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 f4e0c36d6fb0 identical
+2	std::basic_stringstream::view	P1206R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 c81c981580af identical
+3	std::basic_stringstream::view (const, growth)	P1206R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 bcd6d25dc797 identical ; duplicate page within batch (same as 02) — aspect: const view + growth
+4	std::basic_syncbuf::get_allocator	P0053R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 9a0da357e5f7 identical
+5	std::basic_syncbuf::set_emit_on_sync	P0053R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ad51af55bf11 identical
+6	std::swap(std::basic_syncbuf)	P0053R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 e31bf6e1fc5c identical
+7	std::swap(std::basic_syncbuf) (member swap / emit flag)	P0053R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 a21e849d9354 identical ; duplicate page within batch (same as 06) — aspect: ADL swap + emit flag state
+8	std::basic_syncbuf::sync	P0053R7 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ccbcc4e49f4b identical
+9	std::endl	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 5d724ca110b5 identical
+10	std::unitbuf / std::nounitbuf	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 0196c02dc48d identical
+11	std::back_inserter	N4861	0	0	0	true	支持	3-way cc=0 run=0 md5 b6042070e47f identical
+12	std::common_iterator::common_iterator (constructor)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 dfe70b925521 identical
+13	std::incrementable_traits<std::common_iterator>	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 79f3168fca3b identical
+14	std::incrementable_traits<std::common_iterator> (difference_type)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 79f3168fca3b identical ; duplicate page within batch (same as 13) — aspect: difference_type == ptrdiff_t
+15	std::ranges::iter_move(std::common_iterator)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 ec135f9a5296 identical
+16	std::ranges::iter_swap(std::common_iterator)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 26eafe8d0d01 identical
+17	std::iterator_traits<std::common_iterator>	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 8481f3ffddaf identical
+18	std::iterator_traits<std::common_iterator> (pointer/reference)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 d48fe06f135d identical ; duplicate page within batch (same as 17) — aspect: pointer/reference
+19	std::common_iterator operator++	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 70a6eae2f257 identical
+20	std::common_iterator operator==	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 7d76255f171c identical

@@ -1,10 +1,7 @@
 #include <iterator>
+#include <list>
 #include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v;
-  auto it = std::back_inserter(v);
-  it = 1; it = 2; it = 3;
-  std::printf("%zu %d %d\n", v.size(), v.front(), v.back());
-  return 0;
-}
+int main(){ std::vector<int> v{1,2}; auto bi = std::back_inserter(v);
+  *bi = 3; ++bi; *bi = 4; std::list<int> l; auto bl = std::back_inserter(l);
+  bl = 9; std::printf("v=%zu last=%d l=%zu\n", v.size(), v.back(), l.size()); }

@@ -1,10 +1,11 @@
-# 11-11-iterator-counted-iterator-operator-arith — iterator/counted iterator/operator arith (C++20)
-# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
-gcc_cc=0 clang_cc=0 ftlc_cc=0
-gcc_run_rc=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d out='3 1\n'
-clang_run_rc=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d out='3 1\n'
-ftlc_run_rc=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d out='3 1\n'
-run_same=true
-# verdict: 支持
-# note: 11-iterator-counted-iterator-operator-arith; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b046aa8a6b3f
-env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8
+# 11-iterator-counted-iterator-operator-arith -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=2d5d962fb5bf out='v=3 c=3 old=2\n'
+run clang rc=0 md5=2d5d962fb5bf out='v=3 c=3 old=2\n'
+run ftlc  rc=0 md5=2d5d962fb5bf out='v=3 c=3 old=2\n'
+
+verdict=支持

@@ -1,10 +1,5 @@
 #include <syncstream>
+#include <sstream>
 #include <cstdio>
-int main(){
-  std::syncbuf sb;
-  const char* s = "abc";
-  sb.sputn(s, 3);
-  bool r = sb.sync();
-  std::printf("%d %d\n", r ? 1 : 0, (int)sb.str().size());
-  return 0;
-}
+struct SB : std::basic_syncbuf<char> { using basic_syncbuf<char>::basic_syncbuf; int do_sync(){ return sync(); } };
+int main(){ SB sb{static_cast<std::streambuf*>(nullptr)}; std::printf("rc=%d\n", sb.do_sync()); }

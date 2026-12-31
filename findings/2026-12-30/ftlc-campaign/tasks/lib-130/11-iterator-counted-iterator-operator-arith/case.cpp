@@ -1,10 +1,5 @@
 #include <iterator>
-#include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v{1,2,3};
-  std::counted_iterator it{v.begin(), 3};
-  std::ranges::advance(it, 2);
-  std::printf("%d %d\n", *it, (int)it.count());
-  return 0;
-}
+int main(){ int a[]={1,2,3,4,5}; std::counted_iterator<int*> it{a,5};
+  ++it; auto old = it++; --it; it += 2; it -= 1;
+  std::printf("v=%d c=%ld old=%d\n", *it, (long)it.count(), *old); }

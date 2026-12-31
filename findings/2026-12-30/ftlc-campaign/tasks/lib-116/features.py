@@ -14,22 +14,24 @@ int main(){ std::default_delete<int> d; int* p = new int(7); d(p);
  dict(slug="03-inout-ptr-t", feature="std::inout_ptr_t", paper="P1132R8 (C++23)", page="memory/inout ptr t",
       code=r'''#include <memory>
 #include <cstdio>
-struct S { std::unique_ptr<int> p; ~S(){} int* raw(){ return p.get(); } };
-int main(){ S s{std::make_unique<int>(4)};
-  { auto ip = std::inout_ptr(s); std::printf("%d %d\n", (int)(ip.get()==s.p.get()), *s.p); }
-  std::printf("after=%d\n", s.p ? *s.p : -1); }'''),
+void reset(int** pp){ *pp = new int(11); }
+int main(){ std::unique_ptr<int> u = std::make_unique<int>(4);
+  { auto ip = std::inout_ptr(u); reset(ip); }
+  std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="04-inout-ptr-fn", feature="std::inout_ptr (factory)", paper="P1132R8 (C++23)", page="memory/inout ptr t/inout ptr",
       code=r'''#include <memory>
 #include <cstdio>
-struct S { std::unique_ptr<int> p; explicit S(int v): p(new int(v)){} };
-int main(){ S s(9); auto ip = std::inout_ptr(s);
-  std::printf("%d %d\n", (int)(ip.get()==s.p.get()), *s.p); }'''),
+void reset(int** pp){ *pp = new int(9); }
+int main(){ std::unique_ptr<int> u = std::make_unique<int>(1);
+  { auto ip = std::inout_ptr(u); static_cast<void*>(ip); reset(static_cast<int**>(ip)); }
+  std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="05-inout-ptr-t-ctor", feature="std::inout_ptr_t<Smart,Pointer,Args...>::inout_ptr_t", paper="P1132R8 (C++23)", page="memory/inout ptr t/inout ptr t",
       code=r'''#include <memory>
 #include <cstdio>
-struct S { std::unique_ptr<int> p; explicit S(int v): p(new int(v)){} };
-int main(){ S s(3); std::inout_ptr_t<S> ip(s);
-  std::printf("%d %d\n", (int)(ip.get()==s.p.get()), *s.p); }'''),
+void reset(int** pp){ *pp = new int(3); }
+int main(){ std::unique_ptr<int> u = std::make_unique<int>(2);
+  { std::inout_ptr_t<std::unique_ptr<int>, int*> ip(u); reset(static_cast<int**>(ip)); }
+  std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="06-inout-ptr-operator-ptr", feature="std::inout_ptr_t::operator Pointer* / void**", paper="P1132R8 (C++23)", page="memory/inout ptr t/operator ptr",
       code=r'''#include <memory>
 #include <cstdio>
@@ -42,10 +44,10 @@ int main(){ std::unique_ptr<int> u; {
  dict(slug="07-inout-ptr-dtor", feature="std::inout_ptr_t::~inout_ptr_t", paper="P1132R8 (C++23)", page="memory/inout ptr t/~inout ptr t",
       code=r'''#include <memory>
 #include <cstdio>
-struct S { std::unique_ptr<int> p; explicit S(int v): p(new int(v)){} };
-int main(){ S s(1);
-  { auto ip = std::inout_ptr(s); (void)ip; }
-  std::printf("%d\n", s.p ? *s.p : -1); }'''),
+void reset(int** pp){ *pp = new int(7); }
+int main(){ std::unique_ptr<int> u = std::make_unique<int>(1);
+  { auto ip = std::inout_ptr(u); reset(static_cast<int**>(ip)); }
+  std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="08-operator-new", feature="operator new / operator new[]", paper="N3337 (C++11)", page="memory/new/operator new",
       code=r'''#include <new>
 #include <cstdio>
@@ -71,13 +73,16 @@ int main(){ std::unique_ptr<int> u; { auto op = std::out_ptr(u); make(static_cas
       code=r'''#include <memory>
 #include <cstdio>
 void make(int** pp){ *pp = new int(44); }
-int main(){ std::unique_ptr<int> u; { auto op = std::out_ptr(u, static_cast<int**>(nullptr)); (void)op; }
-  std::printf("%d\n", u ? *u : 0); }'''),
+int main(){ std::unique_ptr<int> u;
+  { auto op = std::out_ptr(u); make(static_cast<int**>(op)); }
+  std::printf("%d\n", u ? *u : -1); }'''),
  dict(slug="12-out-ptr-t-ctor", feature="std::out_ptr_t<Smart,Pointer,Args...>::out_ptr_t", paper="P1132R8 (C++23)", page="memory/out ptr t/out ptr t",
       code=r'''#include <memory>
 #include <cstdio>
-int main(){ std::unique_ptr<int> u(new int(2)); std::out_ptr_t<std::unique_ptr<int>> op(u);
-  std::printf("%d\n", (int)(op.get()==u.get())); }'''),
+void make(int** pp){ *pp = new int(2); }
+int main(){ std::unique_ptr<int> u;
+  { std::out_ptr_t<std::unique_ptr<int>, int*> op(u); make(static_cast<int**>(op)); }
+  std::printf("%d\n", u ? *u : 0); }'''),
  dict(slug="13-out-ptr-dtor", feature="std::out_ptr_t::~out_ptr_t", paper="P1132R8 (C++23)", page="memory/out ptr t/~out ptr t",
       code=r'''#include <memory>
 #include <cstdio>
@@ -107,8 +112,8 @@ int main(){ std::vector<int> v{3,1,2}; std::sort(v.begin(), v.end());
 int main(){ int data[4]{0,1,2,3};
   using A = std::default_accessor<int>;
   using M = std::mdspan<int, std::dextents<int,1>, std::layout_right, A>;
-  M m(data, 4);
-  std::printf("%d %d %d\n", m[1], m[3], (int)(m.accessor().ptr == data ? 1 : 0)); }'''),
+  M m(data, 4); A acc;
+  std::printf("%d %d %d\n", m[1], m[3], acc.access(data, 2)); }'''),
  dict(slug="17-named-req-LayoutMapping", feature="C++ named requirements: LayoutMapping", paper="P0009R18 (C++23)", page="named req/LayoutMapping",
       code=r'''#include <mdspan>
 #include <cstdio>

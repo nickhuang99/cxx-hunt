@@ -1,11 +1,15 @@
-# 10-10-io-manip-unitbuf — io/manip/unitbuf
+# 10-io-manip-unitbuf - std::unitbuf / std::nounitbuf
 
 **判定：支持**
 
-- **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/manip/unitbuf.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；C++20
-- **标准命令**：`-std=c++20 -O0`（三方一律）
-- **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
-  - gcc run=0 md5=2737b49252e2a4c0fe4c342e92b13285 ; clang run=0 md5=2737b49252e2a4c0fe4c342e92b13285 ; ftlc run=0 md5=2737b49252e2a4c0fe4c342e92b13285
-- **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-bOnXil
+- **feature**：std::unitbuf / std::nounitbuf（N4861）
+- **page**：cppreference `en/cpp/io/manip/unitbuf.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/manip/unitbuf.html`
+- **标准**：-std=c++20 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 0196c02dc48d | `s=xy\n` |
+| clang | 0 | 0 | 0196c02dc48d | `s=xy\n` |
+| ftlc | 0 | 0 | 0196c02dc48d | `s=xy\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-129-b93856bj。

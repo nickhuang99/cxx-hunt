@@ -1,0 +1,20 @@
+1	operator+,-(ranges::enumerate_view::iterator)	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 44b21a71a1dc identical
+2	enumerate_view::iterator::operator[]	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 7e5619127d16 identical
+3	operator==,<=>(enumerate_view::iterator)	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 803c967d214c identical
+4	enumerate_view::iterator::operator*	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 f5470e271552 identical
+5	operator==(enumerate_view::iterator, sentinel)	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+6	operator-(enumerate_view::sentinel)	P2164R9 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 a436ad359d78 identical
+7	std::ranges::join_with_view<V,Pattern>::iterator	P2328R1 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 5bb95ec5fe03 identical
+8	join_with_view::sentinel<Const>::sentinel	P2328R1 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+9	slide_view::iterator::operator[]	P2443R1 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 0c1ae0514b59 identical
+10	slide_view::iterator::operator*	P2443R1 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 73305e5a04a5 identical
+11	iter_move(ranges::stride_view::iterator)	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+12	iter_swap(ranges::stride_view::iterator)	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 7cc482c39994 identical
+13	operator+,-(stride_view::iterator)	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b039e1926876 identical
+14	stride_view::iterator::operator[]	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 a69b01f17a6a identical
+15	operator==,<,>,<=,>=,<=>(stride_view::iterator)	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+16	stride_view::iterator::operator*	P1899R3 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 84bc3da1b3e3 identical
+17	operator+,-(zip_transform_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 92dc44af4943 identical
+18	operator==,<=>(zip_transform_view::iterator)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 ca2b5716c136 identical
+19	operator==(zip_transform_view::sentinel)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 26ab0db90d72 identical
+20	operator-(zip_transform_view::sentinel)	P2321R2 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 a436ad359d78 identical

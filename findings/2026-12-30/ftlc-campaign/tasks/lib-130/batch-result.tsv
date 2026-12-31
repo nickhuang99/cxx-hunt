@@ -1,20 +1,20 @@
-01-01-iterator-common-iterator-operator	iterator/common iterator/operator*	C++20	1	1	1	n/a	拒绝	01-iterator-common-iterator-operator; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/01-iterator-co
-02-02-iterator-common-iterator-operator	iterator/common iterator/operator-	C++20	1	1	1	n/a	拒绝	02-iterator-common-iterator-operator; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/02-iterator-co
-03-03-iterator-common-iterator-operator	iterator/common iterator/operator=	C++20	1	1	1	n/a	拒绝	03-iterator-common-iterator-operator; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/03-iterator-co
-04-04-iterator-counted-iterator-base	iterator/counted iterator/base	C++20	0	0	0	true	支持	04-iterator-counted-iterator-base; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b026324c6904
-05-05-iterator-counted-iterator-count	iterator/counted iterator/count	C++20	1	1	1	n/a	拒绝	05-iterator-counted-iterator-count; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/05-iterator-co
-06-06-iterator-counted-iterator-counted-iterator	iterator/counted iterator/counted iterator	C++20	1	1	1	n/a	拒绝	06-iterator-counted-iterator-counted-iterator; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/06-iterator-co
-07-07-iterator-counted-iterator-iter-move	iterator/counted iterator/iter move	C++20	0	0	0	true	支持	07-iterator-counted-iterator-iter-move; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d8cc241b58e1
-08-08-iterator-counted-iterator-iter-swap	iterator/counted iterator/iter swap	C++20	0	0	0	true	支持	08-iterator-counted-iterator-iter-swap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 dde3a3e914b5
-09-09-iterator-counted-iterator-iterator-traits	iterator/counted iterator/iterator traits	C++20	1	1	1	n/a	拒绝	09-iterator-counted-iterator-iterator-traits; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/09-iterator-co
-10-10-iterator-counted-iterator-iterator-traits	iterator/counted iterator/iterator traits	C++20	1	1	1	n/a	拒绝	10-iterator-counted-iterator-iterator-traits; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/10-iterator-co
-11-11-iterator-counted-iterator-operator-arith	iterator/counted iterator/operator arith	C++20	0	0	0	true	支持	11-iterator-counted-iterator-operator-arith; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b046aa8a6b3f
-12-12-iterator-counted-iterator-operator-at	iterator/counted iterator/operator at	C++20	0	0	0	true	支持	12-iterator-counted-iterator-operator-at; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 6d7fce9fee47
-13-13-iterator-counted-iterator-operator-cmp	iterator/counted iterator/operator cmp	C++20	0	0	0	true	支持	13-iterator-counted-iterator-operator-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
-14-14-iterator-counted-iterator-operator-cmp2	iterator/counted iterator/operator cmp2	C++20	0	0	0	true	支持	14-iterator-counted-iterator-operator-cmp2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
-15-15-iterator-counted-iterator-operator-cmp2	iterator/counted iterator/operator cmp2	C++20	0	0	0	true	支持	15-iterator-counted-iterator-operator-cmp2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
-16-16-iterator-counted-iterator-operator	iterator/counted iterator/operator*	C++20	0	0	0	true	支持	16-iterator-counted-iterator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1dcca2335527
-17-17-iterator-counted-iterator-operator	iterator/counted iterator/operator+	C++20	0	0	0	true	支持	17-iterator-counted-iterator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b046aa8a6b3f
-18-18-iterator-counted-iterator-operator	iterator/counted iterator/operator-	C++20	0	0	0	true	支持	18-iterator-counted-iterator-operator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 26ab0db90d72
-19-19-iterator-counted-iterator-operator-2	iterator/counted iterator/operator-2	C++20	0	124	0	n/a	DIFF	19-iterator-counted-iterator-operator-2; DIFF: gcc cc=0 clang cc=124 ftlc cc=0 run_same=n/a; ftlc: 
-20-20-iterator-counted-iterator-operator-2	iterator/counted iterator/operator-2	C++20	124	124	0	n/a	DIFF	20-iterator-counted-iterator-operator-2; DIFF: gcc cc=124 clang cc=124 ftlc cc=0 run_same=n/a; ftlc: 
+1	std::common_iterator::operator*	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 77228860cbca identical
+2	std::common_iterator operator-	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 dcb34d873375 identical
+3	std::common_iterator::operator=	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 d291637fc058 identical
+4	std::counted_iterator::base	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 0d98281dad15 identical
+5	std::counted_iterator::count	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 0933b2605e0c identical
+6	std::counted_iterator::counted_iterator (constructor)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 7514af779def identical
+7	std::ranges::iter_move(std::counted_iterator)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 928b46fd62c4 identical
+8	std::ranges::iter_swap(std::counted_iterator)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 3949fbb141ae identical
+9	std::iterator_traits<std::counted_iterator>	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 6ce7262dcb5f identical
+10	std::iterator_traits<std::counted_iterator> (category / random_access_iterator)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 e15e6107f91e identical ; duplicate page within batch (same as 09) — aspect: iterator_category + random_access_iterator concept
+11	std::counted_iterator operator++/--/+=/-=	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 2d5d962fb5bf identical
+12	std::counted_iterator::operator[]	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 14b65a89abfa identical
+13	std::counted_iterator operator cmp	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 b8cb324967de identical
+14	std::counted_iterator operator cmp2 (sentinel, iteration)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 56520fc8fef8 identical
+15	std::counted_iterator operator cmp2 (default_sentinel equality)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 f2fde938d453 identical ; duplicate page within batch (same as 14) — aspect: direct == / != against default_sentinel
+16	std::counted_iterator::operator*	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 6ad95d63ff46 identical
+17	std::counted_iterator operator+ (n + it)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 e1c75e5afb27 identical
+18	std::counted_iterator operator- (it - n)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 43bd5eecc197 identical
+19	std::counted_iterator operator- (default_sentinel)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 6fbd6723b9ba identical
+20	std::counted_iterator operator-2 (default_sentinel, constexpr path)	P0896R4 (C++20)	0	0	0	true	支持	3-way cc=0 run=0 md5 7828a56321a8 identical ; duplicate page within batch (same as 19) — aspect: non-constexpr sized_array form (constexpr path kept in lib-027)

@@ -1,0 +1,11 @@
+# 02-enumerate-iter-operator-at -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++23 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=7e5619127d16 out='2 20\n'
+run clang rc=0 md5=7e5619127d16 out='2 20\n'
+run ftlc  rc=0 md5=7e5619127d16 out='2 20\n'
+
+verdict=支持

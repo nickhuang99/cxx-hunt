@@ -1,9 +1,6 @@
 #include <iterator>
-#include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v{1,2,3};
-  std::counted_iterator it{v.begin(), 3};
-  std::printf("%d %d\n", *it, it.length() == 3 ? 1 : 0);
-  return 0;
-}
+int main(){ int a[]={1,2,3};
+  std::counted_iterator<int*> d; std::counted_iterator<int*> it{a+1, 2};
+  std::counted_iterator<const int*> cit{it};
+  std::printf("d=%ld it=%ld v=%d cit=%ld cv=%d\n", (long)d.count(), (long)it.count(), *it, (long)cit.count(), *cit); }

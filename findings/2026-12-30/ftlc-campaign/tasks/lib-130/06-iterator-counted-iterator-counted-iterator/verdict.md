@@ -1,13 +1,15 @@
-# 06-06-iterator-counted-iterator-counted-iterator — iterator/counted iterator/counted iterator
+# 06-iterator-counted-iterator-counted-iterator - std::counted_iterator::counted_iterator (constructor)
 
-**判定：拒绝**
+**判定：支持**
 
-- **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/counted iterator/counted iterator.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；C++20
-- **标准命令**：`-std=c++20 -O0`（三方一律）
-- **实测**：gcc cc=1 / clang cc=1 / ftlc cc=1 ; run_same=n/a
-  - ftlc err: `/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/06-iterator-counted-iterator-counted-iterator/case.cpp:7:34: error: no member function named 'length' in 'std::counted_iterator<std::v`
-  - gcc err: `/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/06-iterator-counted-iterator-counted-iterator/case.cpp:7:34: error: 'class std::counted_iterator<__gnu_cxx::__normal_iterator<int*, st`
-  - clang err: `/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-130/06-iterator-counted-iterator-counted-iterator/case.cpp:7:34: error: no member named 'length' in 'std::counted_iterator<__gnu_cxx::__no`
-- **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-bOnXil
+- **feature**：std::counted_iterator::counted_iterator (constructor)（P0896R4 (C++20)）
+- **page**：cppreference `en/cpp/iterator/counted iterator/counted iterator.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/counted iterator/counted iterator.html`
+- **标准**：-std=c++20 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 7514af779def | `d=0 it=2 v=2 cit=2 cv=2\n` |
+| clang | 0 | 0 | 7514af779def | `d=0 it=2 v=2 cit=2 cv=2\n` |
+| ftlc | 0 | 0 | 7514af779def | `d=0 it=2 v=2 cit=2 cv=2\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-130-5g_ztupq。

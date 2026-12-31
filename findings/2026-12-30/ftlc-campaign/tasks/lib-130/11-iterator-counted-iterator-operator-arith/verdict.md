@@ -1,11 +1,15 @@
-# 11-11-iterator-counted-iterator-operator-arith — iterator/counted iterator/operator arith
+# 11-iterator-counted-iterator-operator-arith - std::counted_iterator operator++/--/+=/-=
 
 **判定：支持**
 
-- **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/counted iterator/operator arith.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；C++20
-- **标准命令**：`-std=c++20 -O0`（三方一律）
-- **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
-  - gcc run=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d ; clang run=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d ; ftlc run=0 md5=b046aa8a6b3f9ae77a03a3eac73a3e4d
-- **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-bOnXil
+- **feature**：std::counted_iterator operator++/--/+=/-=（P0896R4 (C++20)）
+- **page**：cppreference `en/cpp/iterator/counted iterator/operator arith.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/iterator/counted iterator/operator arith.html`
+- **标准**：-std=c++20 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | 2d5d962fb5bf | `v=3 c=3 old=2\n` |
+| clang | 0 | 0 | 2d5d962fb5bf | `v=3 c=3 old=2\n` |
+| ftlc | 0 | 0 | 2d5d962fb5bf | `v=3 c=3 old=2\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-130-5g_ztupq。

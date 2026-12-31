@@ -1,11 +1,7 @@
 #include <iterator>
-#include <vector>
 #include <cstdio>
-int main(){
-  std::vector<int> v{1,2};
-  using CI = std::common_iterator<std::vector<int>::iterator, std::vector<int>::iterator>;
-  CI a{v.begin()}, b{v.begin() + 1};
-  std::ranges::iter_swap(a, b);
-  std::printf("%d %d\n", v[0], v[1]);
-  return 0;
-}
+int main(){ int a[]{1,2,3};
+  using CI = std::common_iterator<std::counted_iterator<int*>, std::default_sentinel_t>;
+  CI x{std::counted_iterator<int*>{a, 3}}, y{std::counted_iterator<int*>{a+2, 1}};
+  std::ranges::iter_swap(x, y);
+  std::printf("a=%d,%d,%d\n", a[0], a[1], a[2]); }

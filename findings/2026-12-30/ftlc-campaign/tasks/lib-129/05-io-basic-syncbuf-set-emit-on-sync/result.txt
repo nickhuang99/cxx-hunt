@@ -1,10 +1,11 @@
-# 05-05-io-basic-syncbuf-set-emit-on-sync — io/basic syncbuf/set emit on sync (C++20)
-# three-way: -std=c++20 -O0; ftlc 0.5.9 FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
-gcc_cc=1 clang_cc=1 ftlc_cc=1
-gcc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/05-io-basic-syncbuf-set-emit-on-sync/case.cpp:6:26: error: 'using std::syncbuf = class std::basic_syncbuf<char>' {aka 'class std::basi"
-clang_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/05-io-basic-syncbuf-set-emit-on-sync/case.cpp:6:26: error: no member named 'emit_on_sync' in 'std::basic_syncbuf<char>'"
-ftlc_cc=1 err="/home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/05-io-basic-syncbuf-set-emit-on-sync/case.cpp:6:26: error: no member function named 'emit_on_sync' in 'std::basic_syncbuf<char>'"
-run_same=n/a
-# verdict: 拒绝
-# note: 05-io-basic-syncbuf-set-emit-on-sync; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: /home/nick/workspace/01a2cb71-9183-7dae-b442-cca9fc1b5c2d/findings/2026-12-30/ftlc-campaign/tasks/lib-129/05-io-basic-sy
-env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8
+# 05-io-basic-syncbuf-set-emit-on-sync -- three-way results
+env: ftlc 0.5.9 (x64-linux official) / g++ (GCC) 16.2.0 / clang 22.1.8 ; uname -sr: Linux 5.15.0-185-generic
+mode: -std=c++20 -O0; FTLC_NOCACHE=1 for ftlc; clang uses libstdc++ 16.2.0 headers (-nostdinc++ -isystem .../16.2.0 ... -L.../lib64 -lstdc++)
+
+-- case.cpp
+compile: gcc_cc=0 clang_cc=0 ftlc_cc=0
+run gcc   rc=0 md5=ad51af55bf11 out='emitted_start=0\nemit2=0\n'
+run clang rc=0 md5=ad51af55bf11 out='emitted_start=0\nemit2=0\n'
+run ftlc  rc=0 md5=ad51af55bf11 out='emitted_start=0\nemit2=0\n'
+
+verdict=支持

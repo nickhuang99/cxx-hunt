@@ -1,11 +1,15 @@
-# 02-02-io-basic-stringstream-view — io/basic stringstream/view
+# 02-io-basic-stringstream-view - std::basic_stringstream::view
 
 **判定：支持**
 
-- **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/basic stringstream/view.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；C++20
-- **标准命令**：`-std=c++20 -O0`（三方一律）
-- **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
-  - gcc run=0 md5=d700d334557dc22ba198e82d646b559c ; clang run=0 md5=d700d334557dc22ba198e82d646b559c ; ftlc run=0 md5=d700d334557dc22ba198e82d646b559c
-- **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; 沙盒 /tmp/ftlc-worker-bOnXil
+- **feature**：std::basic_stringstream::view（P1206R7 (C++20)）
+- **page**：cppreference `en/cpp/io/basic stringstream/view.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/io/basic stringstream/view.html`
+- **标准**：-std=c++20 -O0
+
+| 编译器 | cc | run | stdout md5(12) | stdout |
+|---|---|---|---|---|
+| gcc | 0 | 0 | c81c981580af | `size=7 first=h\n` |
+| clang | 0 | 0 | c81c981580af | `size=7 first=h\n` |
+| ftlc | 0 | 0 | c81c981580af | `size=7 first=h\n` |
+- **三方同输出**：true
+- **环境**：ftlc 0.5.9 (x64-linux official) / gcc (GCC) 16.2.0 / clang 22.1.8 / Linux 5.15.0-185-generic；`FTLC_NOCACHE=1`；沙盒 /tmp/ftlc-lib-lib-129-b93856bj。

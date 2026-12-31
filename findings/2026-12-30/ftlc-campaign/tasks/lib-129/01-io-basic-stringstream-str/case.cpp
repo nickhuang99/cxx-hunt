@@ -1,12 +1,7 @@
 #include <sstream>
 #include <string>
 #include <cstdio>
-int main(){
-  std::stringstream ss;
-  ss << 1 << 'x';
+int main(){ std::stringstream ss; ss << "abc" << 7;
   std::string s = ss.str();
-  ss.str("");
-  int a = 0; ss >> a;
-  std::printf("%s %d %d\n", s.c_str(), a, (int)ss.eof());
-  return 0;
-}
+  std::stringstream t; t.str("xy");
+  std::printf("%s %s %zu\n", s.c_str(), t.str().c_str(), t.str().size()); }
