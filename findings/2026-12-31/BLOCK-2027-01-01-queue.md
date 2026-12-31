@@ -204,3 +204,9 @@ int main(){ (S<4>::f)(1, 2); return 0; }
 - 真实命中：Boost.Pool 1.88 `boost/pool/pool_alloc.hpp:473` 的 `(singleton_pool<...6 参...>::free)(ptr, n)` → Boost.Wave 5 个测试失败。
 - godbolt https://godbolt.org/z/o7PE8xcjW （200）；正文草稿 /tmp/d19/issue_q8.md（32 行）。
 - 查重：`wrong number of arguments` 5 条（#2210 lambda、#1976 C 函数指针、#1330/#1311/#72）均不同根；**可发：Q9**（编号按 PM 的 Q1→… 顺序，Q8 位留给 #91 类? — 实为队列第 7 条，命名为 Q9 以免与 #91 混淆）。
+
+## 第四轮 Boost 0.5.10 扫描收官（2027-01-01 04:28 CST）
+- 4 库 763 .cpp（mp11 236 / wave 243 / leaf 117 / vmd 167），job-3 退出 0：ftlc 过 **507（66.4%）**｜ftlc 败 gcc 过 12｜双方败 244｜无超时。
+- 12 例：**Q9 新增（parenthesized template-class static overload call → wrong number of arguments）5 例（wave）**；mp11 `expected an expression but found ')'` 3（= BOOST_TEST_TRAIT_TRUE 里 `(Q::fn<void>)` 写法，实测三家均 rc=1，非 DIFF）；leaf function_traits arity 1（待查）；leaf result_print inaccessible base 1；wave line number out of range 1（testfile）；leaf handle_basic load 1。
+- Boost 0.5.10 累计四轮 **34 库 3677 .cpp**。
+- **BLOCK 队列 7 条待发：Q1 / Q3 / Q4 / Q5 / Q6 / Q7 / Q9**（外加 #91 评论两 witness + #1905 归并）。
