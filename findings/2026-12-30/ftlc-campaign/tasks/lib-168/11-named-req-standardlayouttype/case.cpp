@@ -1,5 +1,6 @@
 #include <type_traits>
 #include <cstddef>
+#include <cstdio>
 struct SL { int a; char b; int c; };
 struct NotSL { int a; private: int b; };
 int main() {

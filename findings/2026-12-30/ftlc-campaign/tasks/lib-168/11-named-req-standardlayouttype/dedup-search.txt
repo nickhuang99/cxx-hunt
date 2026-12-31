@@ -1,0 +1,16 @@
+dedup search for lib-168/11-named-req-standardlayouttype
+feature: StandardLayoutType
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=3)
+   #86 [closed] A struct defined in a static data member's declaration is not found as a member type (`no type named 'T' in 'V'`) (score=3)
+   #217 [open] Wrong code when a program has C and C++ files: a static member function callback is not called when a struct member has another name in C++ (Mbed TLS) (score=3)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #405 [open] Wrong code: a global variable is merged with a `const` or `static` variable of a header that only an earlier file includes (score=3)
+   #406 [open] Wrong code: the unnamed namespaces of two different headers are the same one for two files: an enum gets the values of the other header (score=3)
+   #1107 [open] C++20: t.T::capacity() fails for std::vector and std::string, changing the result of a requires-expression (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue StandardLayoutType
+   status: ok(-4) total=None

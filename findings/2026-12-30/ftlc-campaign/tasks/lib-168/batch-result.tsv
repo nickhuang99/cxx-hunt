@@ -1,20 +1,20 @@
-01-named-req-moveinsertable	MoveInsertable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-named-req-mutex	Mutex	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-named-req-nullablepointer	NullablePointer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-named-req-numerictype	NumericType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-named-req-podtype	PODType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-named-req-randomnumberdistribution	RandomNumberDistribution	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-named-req-randomnumberengine	RandomNumberEngine	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-named-req-randomnumberengineadaptor	RandomNumberEngineAdaptor	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-named-req-regextraits	RegexTraits	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-named-req-seedsequence	SeedSequence	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-named-req-standardlayouttype	StandardLayoutType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-named-req-swappable	Swappable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-named-req-timedmutex	TimedMutex	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-named-req-transformationtrait	TransformationTrait	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-named-req-trivialclock	TrivialClock	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-named-req-trivialtype	TrivialType	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-named-req-triviallycopyable	TriviallyCopyable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-named-req-unarytypetrait	UnaryTypeTrait	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-named-req-uniformrandombitgenerator	UniformRandomBitGenerator	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-named-req-unorderedassociativecontainer	UnorderedAssociativeContainer	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-named-req-moveinsertable	MoveInsertable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=21a58eae1062
+02-named-req-mutex	Mutex	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=3be22560e4e0
+03-named-req-nullablepointer	NullablePointer	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=8c236341f4fc
+04-named-req-numerictype	NumericType	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ecf0d47ba874
+05-named-req-podtype	PODType	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b237a20fe499
+06-named-req-randomnumberdistribution	RandomNumberDistribution	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=cc200a302493
+07-named-req-randomnumberengine	RandomNumberEngine	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=92a699cf5270
+08-named-req-randomnumberengineadaptor	RandomNumberEngineAdaptor	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=70d8d3bbd1d7
+09-named-req-regextraits	RegexTraits	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=0cc507d6c3b3
+10-named-req-seedsequence	SeedSequence	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=2b2cc82310af
+11-named-req-standardlayouttype	StandardLayoutType	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=c47782128fae
+12-named-req-swappable	Swappable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ab36b683e774
+13-named-req-timedmutex	TimedMutex	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=5866a64a5cf3
+14-named-req-transformationtrait	TransformationTrait	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ee1b3e51e7bd
+15-named-req-trivialclock	TrivialClock	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=78ac8911cacb
+16-named-req-trivialtype	TrivialType	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=f4d98ce53d82
+17-named-req-triviallycopyable	TriviallyCopyable	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=a0d7d5e56738
+18-named-req-unarytypetrait	UnaryTypeTrait	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=69342f4d6c3d
+19-named-req-uniformrandombitgenerator	UniformRandomBitGenerator	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ff2e2ab2c004
+20-named-req-unorderedassociativecontainer	UnorderedAssociativeContainer	C++11 (N3337)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=22583f14daf8

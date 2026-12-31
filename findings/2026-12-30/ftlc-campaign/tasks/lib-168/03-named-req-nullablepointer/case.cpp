@@ -13,6 +13,6 @@ int main() {
     NP a;
     int x = 3;
     NP b(&x);
-    std::printf("a_null=%d b_null=%d eq=%d\n", (int)(a == nullptr), (int)b, (int)(a != b));
+    std::printf("a_null=%d b_null=%d eq=%d\n", (int)(a == NP()), (int)(bool)b, (int)(a != b));
     return 0;
 }

@@ -1,0 +1,582 @@
+{
+ "01-named-req-moveinsertable": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21a58eae106227aeb73633ea2a531638",
+   "out": "n=1 moved_from_size=0 first=x\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/01-named-req-moveinsertable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/01-named-req-moveinsertable/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21a58eae106227aeb73633ea2a531638",
+   "out": "n=1 moved_from_size=0 first=x\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/01-named-req-moveinsertable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/01-named-req-moveinsertable/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "21a58eae106227aeb73633ea2a531638",
+   "out": "n=1 moved_from_size=0 first=x\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/01-named-req-moveinsertable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/01-named-req-moveinsertable/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=21a58eae1062",
+  "std": "c++11"
+ },
+ "02-named-req-mutex": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "3be22560e4e046707b8c943052dbe88c",
+   "out": "t1=1 t2=0 owns=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/02-named-req-mutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/02-named-req-mutex/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "3be22560e4e046707b8c943052dbe88c",
+   "out": "t1=1 t2=0 owns=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/02-named-req-mutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/02-named-req-mutex/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "3be22560e4e046707b8c943052dbe88c",
+   "out": "t1=1 t2=0 owns=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/02-named-req-mutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/02-named-req-mutex/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=3be22560e4e0",
+  "std": "c++11"
+ },
+ "03-named-req-nullablepointer": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8c236341f4fc695421518bb3808a508d",
+   "out": "a_null=1 b_null=1 eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/03-named-req-nullablepointer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/03-named-req-nullablepointer/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8c236341f4fc695421518bb3808a508d",
+   "out": "a_null=1 b_null=1 eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/03-named-req-nullablepointer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/03-named-req-nullablepointer/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "8c236341f4fc695421518bb3808a508d",
+   "out": "a_null=1 b_null=1 eq=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/03-named-req-nullablepointer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/03-named-req-nullablepointer/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=8c236341f4fc",
+  "std": "c++11"
+ },
+ "04-named-req-numerictype": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ecf0d47ba874da455ce831d0a927901d",
+   "out": "int=1 dbl=1 ar=1 max7=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/04-named-req-numerictype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/04-named-req-numerictype/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ecf0d47ba874da455ce831d0a927901d",
+   "out": "int=1 dbl=1 ar=1 max7=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/04-named-req-numerictype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/04-named-req-numerictype/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ecf0d47ba874da455ce831d0a927901d",
+   "out": "int=1 dbl=1 ar=1 max7=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/04-named-req-numerictype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/04-named-req-numerictype/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ecf0d47ba874",
+  "std": "c++11"
+ },
+ "05-named-req-podtype": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b237a20fe499242b5ba84e35ebdeb006",
+   "out": "pod=1 nonpod=0 triv=1 sl=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/05-named-req-podtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/05-named-req-podtype/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b237a20fe499242b5ba84e35ebdeb006",
+   "out": "pod=1 nonpod=0 triv=1 sl=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/05-named-req-podtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/05-named-req-podtype/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b237a20fe499242b5ba84e35ebdeb006",
+   "out": "pod=1 nonpod=0 triv=1 sl=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/05-named-req-podtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/05-named-req-podtype/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=b237a20fe499",
+  "std": "c++11"
+ },
+ "06-named-req-randomnumberdistribution": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "cc200a30249301f7b6b1c8318458794e",
+   "out": "in_range=1 a=1 b=6 min=1 max=6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/06-named-req-randomnumberdistribution/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/06-named-req-randomnumberdistribution/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "cc200a30249301f7b6b1c8318458794e",
+   "out": "in_range=1 a=1 b=6 min=1 max=6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/06-named-req-randomnumberdistribution/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/06-named-req-randomnumberdistribution/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "cc200a30249301f7b6b1c8318458794e",
+   "out": "in_range=1 a=1 b=6 min=1 max=6\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/06-named-req-randomnumberdistribution/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/06-named-req-randomnumberdistribution/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=cc200a302493",
+  "std": "c++11"
+ },
+ "07-named-req-randomnumberengine": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "92a699cf527012c9db24cb9cf0c356da",
+   "out": "same=1 min=0 max=4294967295\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/07-named-req-randomnumberengine/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/07-named-req-randomnumberengine/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "92a699cf527012c9db24cb9cf0c356da",
+   "out": "same=1 min=0 max=4294967295\n",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/07-named-req-randomnumberengine/case.cpp:6:59: warning: format specifies type 'unsigned int' but the argument has type 'result_type' (aka 'unsigned long') [-Wformat]\n    6 |     std::printf(\"same=%d min=%u max=%u\\n\", (int)(x == y), std::mt19937::min(),\n      |                              ~~                           ^~~~~~~~~~~~~~~~~~~\n      |                              %lu\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/07-named-req-randomnumberengine/case.cpp:7:17: warning: format specifies type 'unsigned int' but the argument has type 'result_type' (aka 'unsigned long') [-Wformat]\n    6 |     std::printf(\"same=%d min=%u max=%u\\n\", (int)(x == y), std::mt19937::min(),\n      |                                     ~~\n      |                                     %lu\n    7 |                 std::mt19937::max());\n      |                 ^~~~~~~~~~~~~~~~~~~\n2 warnings generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/07-named-req-randomnumberengine/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/07-named-req-randomnumberengine/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "92a699cf527012c9db24cb9cf0c356da",
+   "out": "same=1 min=0 max=4294967295\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/07-named-req-randomnumberengine/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/07-named-req-randomnumberengine/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=92a699cf5270",
+  "std": "c++11"
+ },
+ "08-named-req-randomnumberengineadaptor": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "70d8d3bbd1d7b621c3e2955e16c27fd1",
+   "out": "le255=1 min=0 max=255\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/08-named-req-randomnumberengineadaptor/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/08-named-req-randomnumberengineadaptor/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "70d8d3bbd1d7b621c3e2955e16c27fd1",
+   "out": "le255=1 min=0 max=255\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/08-named-req-randomnumberengineadaptor/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/08-named-req-randomnumberengineadaptor/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "70d8d3bbd1d7b621c3e2955e16c27fd1",
+   "out": "le255=1 min=0 max=255\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/08-named-req-randomnumberengineadaptor/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/08-named-req-randomnumberengineadaptor/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=70d8d3bbd1d7",
+  "std": "c++11"
+ },
+ "09-named-req-regextraits": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0cc507d6c3b3ad7ab08dcaaf9ab7ef3e",
+   "out": "len=3 tr=a alpha=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/09-named-req-regextraits/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/09-named-req-regextraits/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0cc507d6c3b3ad7ab08dcaaf9ab7ef3e",
+   "out": "len=3 tr=a alpha=1\n",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/09-named-req-regextraits/case.cpp:8:66: warning: adding 'int' to a string does not append to the string [-Wstring-plus-int]\n    8 |     bool eq = t.isctype('a', t.lookup_classname(\"alpha\", \"alpha\" + 5));\n      |                                                          ~~~~~~~~^~~\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/09-named-req-regextraits/case.cpp:8:66: note: use array indexing to silence this warning\n    8 |     bool eq = t.isctype('a', t.lookup_classname(\"alpha\", \"alpha\" + 5));\n      |                                                                  ^  \n      |                                                          &       [  ]\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/09-named-req-regextraits/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/09-named-req-regextraits/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0cc507d6c3b3ad7ab08dcaaf9ab7ef3e",
+   "out": "len=3 tr=a alpha=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/09-named-req-regextraits/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/09-named-req-regextraits/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=0cc507d6c3b3",
+  "std": "c++11"
+ },
+ "10-named-req-seedsequence": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2b2cc82310af64ddc1c8bf0f4360f5fe",
+   "out": "size=3 nonzero=4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/10-named-req-seedsequence/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/10-named-req-seedsequence/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2b2cc82310af64ddc1c8bf0f4360f5fe",
+   "out": "size=3 nonzero=4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/10-named-req-seedsequence/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/10-named-req-seedsequence/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "2b2cc82310af64ddc1c8bf0f4360f5fe",
+   "out": "size=3 nonzero=4\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/10-named-req-seedsequence/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/10-named-req-seedsequence/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=2b2cc82310af",
+  "std": "c++11"
+ },
+ "11-named-req-standardlayouttype": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "c47782128fae046f8f12575c280fd643",
+   "out": "sl=1 notsl=0 off_b=4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/11-named-req-standardlayouttype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/11-named-req-standardlayouttype/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "c47782128fae046f8f12575c280fd643",
+   "out": "sl=1 notsl=0 off_b=4\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/11-named-req-standardlayouttype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/11-named-req-standardlayouttype/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "c47782128fae046f8f12575c280fd643",
+   "out": "sl=1 notsl=0 off_b=4\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/11-named-req-standardlayouttype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/11-named-req-standardlayouttype/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=c47782128fae",
+  "std": "c++11"
+ },
+ "12-named-req-swappable": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/12-named-req-swappable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/12-named-req-swappable/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/12-named-req-swappable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/12-named-req-swappable/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ab36b683e7749008db508256cf51a393",
+   "out": "a=2 b=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/12-named-req-swappable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/12-named-req-swappable/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ab36b683e774",
+  "std": "c++11"
+ },
+ "13-named-req-timedmutex": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5866a64a5cf32924f987b6ccd98bc2e7",
+   "out": "for=1 until=0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/13-named-req-timedmutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/13-named-req-timedmutex/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5866a64a5cf32924f987b6ccd98bc2e7",
+   "out": "for=1 until=0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/13-named-req-timedmutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/13-named-req-timedmutex/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "5866a64a5cf32924f987b6ccd98bc2e7",
+   "out": "for=1 until=0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/13-named-req-timedmutex/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/13-named-req-timedmutex/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=5866a64a5cf3",
+  "std": "c++11"
+ },
+ "14-named-req-transformationtrait": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ee1b3e51e7bd2ad99c08031a2937162c",
+   "out": "a_is_const_int=1 b_is_int=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/14-named-req-transformationtrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/14-named-req-transformationtrait/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ee1b3e51e7bd2ad99c08031a2937162c",
+   "out": "a_is_const_int=1 b_is_int=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/14-named-req-transformationtrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/14-named-req-transformationtrait/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ee1b3e51e7bd2ad99c08031a2937162c",
+   "out": "a_is_const_int=1 b_is_int=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/14-named-req-transformationtrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/14-named-req-transformationtrait/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ee1b3e51e7bd",
+  "std": "c++11"
+ },
+ "15-named-req-trivialclock": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "78ac8911cacb410ce9ab9a4751d589cf",
+   "out": "steady=1 is_rep_int=1 no_throw=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/15-named-req-trivialclock/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/15-named-req-trivialclock/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "78ac8911cacb410ce9ab9a4751d589cf",
+   "out": "steady=1 is_rep_int=1 no_throw=1\n",
+   "err": "/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/15-named-req-trivialclock/case.cpp:6:61: warning: use of logical '||' with constant operand [-Wconstant-logical-operand]\n    6 |                 (int)std::is_same<C::rep, long long>::value || (int)std::is_same<C::rep, long>::value,\n      |                                                             ^  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/15-named-req-trivialclock/case.cpp:6:61: note: use '|' for a bitwise operation\n    6 |                 (int)std::is_same<C::rep, long long>::value || (int)std::is_same<C::rep, long>::value,\n      |                                                             ^~\n      |                                                             |\n1 warning generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/15-named-req-trivialclock/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/15-named-req-trivialclock/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "78ac8911cacb410ce9ab9a4751d589cf",
+   "out": "steady=1 is_rep_int=1 no_throw=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/15-named-req-trivialclock/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/15-named-req-trivialclock/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=78ac8911cacb",
+  "std": "c++11"
+ },
+ "16-named-req-trivialtype": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f4d98ce53d82995f2651bea7631d860b",
+   "out": "T=1 NT=0 int=1 ptr=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/16-named-req-trivialtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/16-named-req-trivialtype/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f4d98ce53d82995f2651bea7631d860b",
+   "out": "T=1 NT=0 int=1 ptr=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/16-named-req-trivialtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/16-named-req-trivialtype/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "f4d98ce53d82995f2651bea7631d860b",
+   "out": "T=1 NT=0 int=1 ptr=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/16-named-req-trivialtype/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/16-named-req-trivialtype/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=f4d98ce53d82",
+  "std": "c++11"
+ },
+ "17-named-req-triviallycopyable": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a0d7d5e567389240faf0b94252bc8014",
+   "out": "tc=1 not=0 a=7 b=2.5\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/17-named-req-triviallycopyable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/17-named-req-triviallycopyable/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a0d7d5e567389240faf0b94252bc8014",
+   "out": "tc=1 not=0 a=7 b=2.5\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/17-named-req-triviallycopyable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/17-named-req-triviallycopyable/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "a0d7d5e567389240faf0b94252bc8014",
+   "out": "tc=1 not=0 a=7 b=2.5\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/17-named-req-triviallycopyable/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/17-named-req-triviallycopyable/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=a0d7d5e56738",
+  "std": "c++11"
+ },
+ "18-named-req-unarytypetrait": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "69342f4d6c3da5ef748096c29a8df864",
+   "out": "int=1 double=0 type_is_ic=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/18-named-req-unarytypetrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/18-named-req-unarytypetrait/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "69342f4d6c3da5ef748096c29a8df864",
+   "out": "int=1 double=0 type_is_ic=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/18-named-req-unarytypetrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/18-named-req-unarytypetrait/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "69342f4d6c3da5ef748096c29a8df864",
+   "out": "int=1 double=0 type_is_ic=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/18-named-req-unarytypetrait/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/18-named-req-unarytypetrait/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=69342f4d6c3d",
+  "std": "c++11"
+ },
+ "19-named-req-uniformrandombitgenerator": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ff2e2ab2c0049c8ba6f54e5916dbf510",
+   "out": "ok=1 steady=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/19-named-req-uniformrandombitgenerator/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/19-named-req-uniformrandombitgenerator/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ff2e2ab2c0049c8ba6f54e5916dbf510",
+   "out": "ok=1 steady=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/19-named-req-uniformrandombitgenerator/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/19-named-req-uniformrandombitgenerator/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "ff2e2ab2c0049c8ba6f54e5916dbf510",
+   "out": "ok=1 steady=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/19-named-req-uniformrandombitgenerator/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/19-named-req-uniformrandombitgenerator/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=ff2e2ab2c004",
+  "std": "c++11"
+ },
+ "20-named-req-unorderedassociativecontainer": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "22583f14daf8979041d97e4f079239b3",
+   "out": "size=2 v=15 hf=1 ke=1 max_load>0=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/20-named-req-unorderedassociativecontainer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/20-named-req-unorderedassociativecontainer/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "22583f14daf8979041d97e4f079239b3",
+   "out": "size=2 v=15 hf=1 ke=1 max_load>0=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++11 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/20-named-req-unorderedassociativecontainer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/20-named-req-unorderedassociativecontainer/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "22583f14daf8979041d97e4f079239b3",
+   "out": "size=2 v=15 hf=1 ke=1 max_load>0=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++11 -O0 /home/nick/workspace/01a2cbff-05dc-7d97-8035-071cb31668b7/findings/2026-12-30/ftlc-campaign/tasks/lib-168/20-named-req-unorderedassociativecontainer/case.cpp -o /tmp/w4b7-0PpYqT/lib-168/work/lib-168/20-named-req-unorderedassociativecontainer/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=22583f14daf8",
+  "std": "c++11"
+ }
+}
