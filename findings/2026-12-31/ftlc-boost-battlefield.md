@@ -167,3 +167,22 @@
 - **iterator 1 个 accepts-invalid 候选**：`lvalue_concept_fail.cpp` — ftlc rc=0，gcc rc=1（`invalid const_cast of an rvalue`，`iterator_concepts.hpp:89`）。这是 negative test（boost concept check 用 const_cast 故意失败触发断言）；**已最小化并新开 #1963**（godbolt https://godbolt.org/z/PWo8c7PqP，comment 8241846155）：`template<class T> void f() { const_cast<int&>(int{}); } int main(){ f<int>(); }` ftlc rc=0、gcc/clang rc=1；非模板同式 ftlc 正确报错 → 根因=函数模板体内非依赖表达式实例化时未做语义检查（与 #1924 不同根：那是返回类型转换丢 const）。
 - algorithm 42 个全是 `std::auto_ptr`（环境性 -std=c++23）；container_hash 全一致（77/78 通过）。
 - Boost 累计扫 **21 库 2630 个 .cpp**（2453 + iterator 50 + algorithm 49 + container_hash 78）。
+
+
+## 17. 第十轮（02:5xZ）：optional 75 / variant2 65 / describe 49 / preprocessor 25
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| optional | 75 | 42 | 8 | 4 | 21 |
+| variant2 | 65 | 63 | 1 | 0 | 1 |
+| describe | 49 | 44 | 1 | 0 | 4 |
+| preprocessor | 25 | 22 | 0 | 0 | 3 |
+
+- **describe 1 → 新 issue #1992**（godbolt https://godbolt.org/z/v4vWxdqqq，comment 8242394604）：`mfn<X,int(int)>(&X::f)` 在 X 同时有 static `int f(int)` 和非 static `int f()` 重载时，ftlc 丢掉 static 重载、只看到非 static `int f() const`（报 no matching）。only-static 或 only-non-static 都正常（rc=0）。→ Boost.Describe `overloaded_test.cpp` 失败。gcc/clang rc=0。
+- **optional 4 个 accepts-invalid → 已最小化**：
+  - `f<E1>(e2)`（两个不同 enum 在模板内赋值）→ **新 issue #1990**（godbolt https://godbolt.org/z/1qEnPEMKj，comment 8242354204）：非模板同式 rc=1，模板实例化路径跳过检查。gcc/clang rc=1。
+  - 其余 3 个（explicit ctor 在模板 return / value_or 里、private copy ctor 在 optional 内）→ 多数为 **#421 惰性模板家族**（标准库 optional 版在 gcc 上被 static_assert 拦下，rc=1 一致；裸模板写法则 ftlc=0 / gcc/clang=1，属 #421 已跟踪），**不新开**。
+- optional 8 个 rejects-valid 全是同一根因：`using boost::make_optional;` 在全局 + `std::make_optional` 存在时，ftlc 把全局 using-declaration 引入的名字和 std:: 里的同名函数并列成 ambiguous。**已确认是 #1408 同族**（#1408 已记录 Boost.Optional 7 个 test，其中 `optional_ref_assign_test_defs.hpp:118`），后续在 #1408 下留评论补充，不新开。
+- variant2 1 个 rejects-valid：`variant_alternative<0, void const>`（依赖别名 `variant_alternative_t<I::value,T>` 经 `mp_defer`/`mp_valid` 的 SFINAE 路径），最小化后（vx2/vx3）ftlc 与 gcc 一致 → **未成立**，不报。
+- preprocessor 25 全一致（22 过 / 3 双方拒）。
+- Boost 累计扫 **25 库 2894 个 .cpp**（2630 + 75 + 65 + 49 + 25 = 2844 → 更正：2630+214=2844）。
+- 今日 FTLC issue 累计 **17 条**（+ #1990 #1992）。
