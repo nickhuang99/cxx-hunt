@@ -128,3 +128,15 @@ int main(){ v x; return x.g(c()); }
 - **x3 standard_wide::lit 2 例已查为假 DIFF**：单独最小复现 `standard_wide::lit("kimpo")` gcc/clang 同样拒（gcc_rc=1），扫描里 gcc 报 0 是 30s 超时留下的假 0 之外的另一口径？复核 gcc 单独编译 lit2.cpp 为 rc=0（缓存在 /tmp/yb*.o 之外）→ 需复校；暂不提交。
 - gcc 超时 37 例（30s 超时，含 math test_instances 和 x3 expect_*）。
 - 预计余 1365 文件，按 4 并发 ~40 分钟。
+
+## Q7 新（2027-01-01 03:1x CST）— using-declaration 只带入同名重载之一（第二个 using 覆盖第一个）
+- 最小复现 2 行（/tmp/d19/x3g.cpp）：
+```cpp
+namespace x3 { namespace a { int f(char const*); } namespace b { int f(wchar_t const*); } using a::f; using b::f; }
+void g(){ using x3::f; f("hi"); }
+```
+- ftlc 0.5.8/0.5.9/0.5.10 rc=1 `cannot convert 'const char*' to 'const wchar_t*'`（只保留了 `b::f`）；gcc 16.2.0 rc=0、clang 22.1.8 rc=0。
+- 变体：A（直接 `x3::f("hi")`）rc=0；C（同一 namespace 两个重载 + using）rc=0；D（顶层 using x3::a::f; using x3::b::f 后 f("hi")）rc=0 → 只在「using-declaration 推出的名字集合被第二次 using-declaration 再导出」时丢掉第一个重载。
+- 真实命中：Boost.Spirit.X3 `boost::spirit::x3::lit` 是 `using standard::lit; using standard_wide::lit;` 的再导出（literal_string.hpp:192-197），`using boost::spirit::x3::lit; lit("kimpo")` 报 `no matching function for call to 'boost::spirit::x3::standard_wide::lit(const char[6])'` → libs/spirit/test/x3/lit2.cpp:22 与 difference.cpp:29。
+- godbolt 短链 https://godbolt.org/z/cfbvz4KcK ；查重：repo 内 using-declaration 相关 open 13+ 条中 #2222（using-directive 多份）、#1668（unnamed namespace / using std::max）均不同根，#2222 的 p129 复现（`using C::f; f(1,2)` 丢了 using-directive 的重载）与我们同族但不同写法；需在正文交叉引用 #2222。
+- **Q7 候选已可发（待 godbolt 链接补入）**。
