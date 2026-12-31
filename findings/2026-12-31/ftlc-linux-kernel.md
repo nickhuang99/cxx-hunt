@@ -90,3 +90,12 @@ int main(void) {
   内核上下文：`include/linux/compiler_types.h:451-455` 的 `__annotated(var, attr)` 宏；`lib/earlycpio.c:129` 用 `__annotated(...)`。
 - godbolt 坑（已记）：C 模式须用 `cg162` / `cclang2318`（C 编译器 id 带 c 前缀），`g162` 是 C++ 编译器会无视 `-std=gnu11`。
 - 结论：asm 层挡掉后，kernel 线第一次摸到 C 语义层（#1923），且是 `__has_builtin` 与实现不一致类。下一步可继续 shim outb/cmpxchg/asm goto 拿更多 C 语义层结果。
+
+
+## 10. 第五轮尝试（01:5xZ）：再挡 asm 层 —— 下一个挡板是 WARN 的 .pushsection
+- 追加 shim：autoconf 再去 PREEMPT_DYNAMIC/JUMP_LABEL/HAVE_STATIC_CALL/HAVE_JUMP_LABEL_HACK/PREEMPTION；`asm/io.h` 用空 `__inb/__outb` 桩。
+- 复测 12 个代表文件：sort/ctype/gcd 3 个已 0/0；check_signature/iomap_copy/stmp_device 3 个变成**双方都失败**（`linux/io.h:32 'pgprot_t' does not name a type` —— 我的 io.h shim 破坏了 include 链，属 shim 副作用，非 ftlc 差异，需把 io.h shim 改成 include_next 或只覆盖 shared/io.h 的调用点）；
+  其余 6 个（argv_split/atomic64/list_sort/earlycpio + cmpxchg-emu/llist）仍停在 asm 层：
+  - 4 个 `include/linux/jump_label.h:290 STATIC_KEY_CHECK_USE(key)` → `WARN()` 的 `5: nop; .pushsection .discard.instr_begin; .long 5b - .; .popsection;` —— **与 #1895 同一 .pushsection 家族**（WARN 标注），不是新缺陷；
+  - 2 个 `operand type mismatch for 'cmpxchg'`（cmpxchg-emu.c:41 / llist.c:33）。
+- 判断：kernel 线到 C 语义层前还剩 3 道 asm 挡板（`.pushsection`(WARN) / `cmpxchg` 操作数 / asm goto `__SCT__`），逐道 shim 成本渐高且会引入 shim 副作用（pgprot_t）；已拿到的 C 语义层真 bug 是 **#1923**。后续若要继续，应改走「只挑自包含、不引 WARN/cmpxchg 的 lib 文件」策略而不是全量 shim。
