@@ -28,3 +28,12 @@ smart_ptr 288 / unordered 106 / range 191 / optional 75 / variant2 65 / describe
 - ftlc 过 618（79.8%）；ftlc 败 gcc 过 33；双方败 123
 - 33 归类：windows.h 6 (#2184) · addressof 6 (#91) · operator, 5 (#2142) · Q10 friend 顺序 5 · iterator_traits 2 · invoke_swap 2 · describe mfn 1 (#1992) · make_optional 1 · noexcept_move 1 · basic_xml_iarchive 1 · variant_alternative 1 · is_nothrow_move_assignable 1 · deduction_tests 1
 - 累计五轮 40 库 4451 .cpp
+
+## 06:0x CST 追加：Boost 第六轮（10 库 423 .cpp，-std=c++23 -O0 -DBOOST_NO_AUTO_PTR=1）
+callable_traits 47 / chrono 60 / endian 35 / integer 25 / locale 30 / move 28 / tti 128 / tuple 8 / sort 11 / dynamic_bitset 10
+- ftlc 过 301（71.2%）；ftlc 败 gcc 过 16；双方败 100；本轮 0 超时
+- 16 归类：
+  - operator, 9（#2142 族）· **callable_traits 3（Q12 新根因，见下）** · 4096 nesting 2（cpp_int multiply，已知递归上限）· gmpxx.h 1（缺第三方）· mpl assert 1（`BOOST_MPL_ASSERT_NOT(has_data<struct,int>)` 在 ftlc 判 false 而 gcc 判 true → 疑似 `BOOST_TTI_HAS_DATA_GEN` 成员探测误判，未最小化）
+  - basic_xml_iarchive protected 1（= #2108 同族：`this->detail_common_iarchive::load_override(t.value())` 经 qualified-id 调 protected 成员被拒）
+- **Q12 候选（第 9 条，待最小化）**：`pmd<D T::*>::qualified_function_type = D(invoke_type)`（D 为函数类型 → 函数返回函数类型，alias 在类内未被使用）ftlc 报 `a function cannot return a function`，gcc/clang 接受（`pmd<D T::*>` 参与 `std::disjunction` 时触发）；Boost.CallableTraits `boost/callable_traits/detail/pmd.hpp:33`，命中 `class_of.cpp` / `qualified_class_of.cpp` / `apply_member_pointer_pmd.cpp` 3 测试。最小复现 pm.hpp：`template<class D, class T> struct A<D T::*>{ using q = D(const T&); }; static_assert(A<void(foo::*)()>::value);` → ftlc 1 / gcc 0 / clang 0。查重：「function returning a function」0 命中、#2108 是另一根因。
+- **累计六轮 50 库 4874 .cpp**
