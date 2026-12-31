@@ -136,6 +136,13 @@ def load_lib_rows():
 
     def add(page, row):
         if page and len(row) >= 9:
+            # HP 2026-12-31: only a REAL run counts as tested. not_run rows, and rows where
+            # any compiler ended with cc 99 (spawn error) or 124 (timeout), stay untested (blank).
+            v = (row[7] or '').strip()
+            bad = v == 'not_run' or any((row[k] or '').strip() in ('99', '124') for k in (3, 4, 5))
+            if bad:
+                row = list(row) + [''] if len(row) == 9 else list(row)
+                row[7] = ''
             km.setdefault(nk(page), row)
 
     # 1. features.py (lib-001..088)
@@ -233,6 +240,13 @@ def lib_tested_pks():
     for f in glob.glob(os.path.join(CAMPAIGN, 'tasks', '*', 'batch-result.tsv')):
         for l in open(f, encoding='utf-8'):
             c = l.split('\t')
+            if len(c) < 9:
+                continue
+            v = (c[7] or '').strip()
+            if v == 'not_run' or any((c[k] or '').strip() in ('99', '124') for k in (3, 4, 5)):
+                continue  # HP 2026-12-31: not a real run -> stays untested
+            if not v:
+                continue  # blanked by add(): not a real run
             for x in c[:2]:
                 tested.add(pk(x))
     return tested
