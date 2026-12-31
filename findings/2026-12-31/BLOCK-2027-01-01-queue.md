@@ -144,3 +144,11 @@ void g(){ using x3::f; f("hi"); }
 ## 备注：point_without_dimension.cpp（ftlc rc=0 / gcc rc=1）不提
 - Boost.Geometry `libs/geometry/test/concepts/point_without_dimension.cpp` 是 compile-fail 测试（缺 dimension trait 应触发 static_assert）；ftlc 0.5.10 rc=0 接受、gcc 16.2.0 rc=1。
 - 最小化：static_assert(check<false,P>::value) 在类模板 dimension<P> 体内，pointer 声明 `dimension<point>*` 三家均 rc=0；与 Boost 测试用函数体实例化不同，未能在无 Boost 环境稳定缩出干净最小复现 → 暂按 #421（惰性模板体）家族处理，不提 issue，只记录。
+
+## 四库扫描收官（2027-01-01 03:10 CST / 19:10Z）
+- 文件总数 2162（spirit 291 / thread 430 / geometry 420 / math 1021），jsonl 断点续跑，job-1 退出码 0。
+- 四格：ftlc 过 & gcc 过 527；ftlc 过 & gcc 败 1（point_without_dimension，判 #421 家族）；ftlc 败 & gcc 过 613；双方败 906；gcc 30s 超时 115（89 败/26 过，未定性）。
+- ftlc 过 554 / 2162 = 25.6%。
+- 613 例 ftlc 拒 gcc 过归类：threading 宏 375（#2184 已知）、at_impl 138（Q5）、real_concept/fabs 27（Q6）、ambiguous 20（Q4）、4096 嵌套 15（限制）、x3 lit 7（Q7）、其它 31。
+- 其它 31 已逐条看：type_traits.hpp `expected '(' but found '::'` 6（Boost.Math 内部 BOOST_MATH_INLINE_CONSTEXPR 变量模板，未缩出干净最小复现，暂记）、`max(double, _Float64)` 6（同族）、`boost::core::isinf has not been declared` 3（spirit qi real1/real2，缺 std/boost 名字）、`#error` 环境宏 4（fftw3/chebyshev）、gmp.h 1、qi/tst `remove` 2、karma 4、x3 lit1 1、其它 4 → 均无第七个干净新根因；不新增队列条目。
+- 结论：**BLOCK 队列维持 6 条（Q1/Q3/Q4/Q5/Q6/Q7）**，全部有 ≤11 行最小复现、三版本实测、gcc+clang 对照、godbolt 短链、查重。
