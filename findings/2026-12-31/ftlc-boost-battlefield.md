@@ -352,9 +352,9 @@
 - 今日我方 issue 仍为 33（#1890…#2151）。
 
 ## 31. 第 18 轮（16:0x–16:4x CST）：outcome/filesystem/array/callable_traits/function_types/function/charconv/exception/ratio/units/accumulators（492 个 .cpp）
-- 11 库合计 n=492：both-pass 361、ftlc-only 7、gcc-only 69、both-fail 55（累计 75 库 7385 .cpp：4279 / 109 / 1288 / 1709）
+- 11 库合计 n=492：both-pass 361、f0g1（ftlc 过、gcc 拒）7、f1g0（ftlc 拒、gcc 过）69、both-fail 55（累计 75 库 7385 .cpp：both-pass 4279 / f0g1（ftlc 过、gcc 拒）109 / f1g0（ftlc 拒、gcc 过）1288 / both-fail 1709）
 - 逐库：outcome 49 (39/0/5/5)、filesystem 48 (38/2/2/6)、array 47 (44/0/1/2)、callable_traits 47 (43/0/4/0)、function_types 42 (37/0/0/5)、function 38 (33/1/3/1)、charconv 38 (37/0/1/0)、exception 54 (44/1/2/7)、ratio 30 (19/0/0/11)、units 48 (27/3/1/17)、accumulators 51 (0/0/50/1)
-- ftlc-only 7 条归类：
+- 7 条 f0g1（ftlc 过、gcc 拒）归类：
   - filesystem/path_test.cpp（`next` ambiguous）、operations_test.cpp（`boost::system::system_category` ambiguous）→ 经查为 `namespace std` 内用户同名模板 + 默认实参场景，另立 **#2181**（std::get 被忽略）与 **#2183**（类模板默认模板实参偏序误判）
   - units/fail_add_temperature.cpp 等 3 个 expect-fail 测试 ftlc rc=0（BOOST_STATIC_ASSERT 无法求值 → 真 bug 吗？未最小化，仅记录）
   - units/test_output.cpp → **#2183** 命中（Boost.Units io.hpp:254 to_string 重载偏序）

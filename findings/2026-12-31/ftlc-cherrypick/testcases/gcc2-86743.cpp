@@ -1,0 +1,3 @@
+      member function
+  A a;
+    ^

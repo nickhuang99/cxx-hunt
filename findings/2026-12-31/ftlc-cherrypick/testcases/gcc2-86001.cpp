@@ -1,0 +1,3 @@
+struct {
+    Union u;
+} s;
