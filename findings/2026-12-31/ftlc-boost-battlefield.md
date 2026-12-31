@@ -321,3 +321,7 @@
 - log 62：2 DIFF（`filter_parser.hpp:251 expected '>' but found '::'`、util_once_block gcc=1 ftlc=0）。
 - iostreams 61：4 DIFF（grep_filter ctor、pipeline `expected ')' but found '|'`、read_nonblocking iterator_traits、regex_filter operator()）。
 - compat 59：59 双方过；chrono 60：39 双方过 / 20 双方拒。
+
+## 25. 第 17 轮二分进展（15:3x–15:5x CST）
+- **`operator,` ambiguous（test 27 + process 35 + parameter 37 DIFF 同根）已提 issue #2142**（godbolt https://godbolt.org/z/4qfz3jnEE 自包含 + https://godbolt.org/z/q8GGqYv31 Boost 版，comment 8246695321）。自包含最小复现：`combine<NP,Rest>` 经 `Rest` 与 `named_parameter_base<combine>` 两条基类路径各得一份 `operator,` 候选，**2 项链通过、3 项链报 ambiguous**；ftlc 0.5.9 rc=1，gcc 16.2.0 / clang 23.1.8 rc=0。另实测：(a, b) OK；(a, b, c) 与 `auto r=(a,b); (r,c);` 均失败；Boost 头抽离为 334 行独立副本后仍复现；逐项删 `apply_to`/`operator[]`/`has`/`erase`/`nil` 转换 均不消除（说明触发点在 named_parameter_base/combine 结构本身）。
+- parameter 37 DIFF：`libs/parameter/test/basics.cpp` 首错 `boost/mp11/detail/mp_front.hpp:45 no type named 'type' in mp_front_impl<mp_list<>>` ← `make_deduced_list_not_empty<mp_list<>>` ← `make_deduced_list<mp_list<>>`（mp11 `mp_if<mp_empty<S>, mp_identity<void_>, make_deduced_list_not_empty<S>>`）。已依次排除：`-DBOOST_PARAMETER_CAN_USE_MP11=0` 无效（同错）；mp11 风格 2 项链 / mp_if bool 样板自测三家一致；单独 `#include <boost/mp11/utility.hpp>` + `mp_if<mp_empty<L>, mp_identity<int>, mp_front<L>>` 三方一致 rc=1（合法拒绝）。**尚未得到自包含最小复现**，暂只记录，不提 issue（疑与 #92「命名即实例化」同族，待证）。
