@@ -152,3 +152,8 @@ void g(){ using x3::f; f("hi"); }
 - 613 例 ftlc 拒 gcc 过归类：threading 宏 375（#2184 已知）、at_impl 138（Q5）、real_concept/fabs 27（Q6）、ambiguous 20（Q4）、4096 嵌套 15（限制）、x3 lit 7（Q7）、其它 31。
 - 其它 31 已逐条看：type_traits.hpp `expected '(' but found '::'` 6（Boost.Math 内部 BOOST_MATH_INLINE_CONSTEXPR 变量模板，未缩出干净最小复现，暂记）、`max(double, _Float64)` 6（同族）、`boost::core::isinf has not been declared` 3（spirit qi real1/real2，缺 std/boost 名字）、`#error` 环境宏 4（fftw3/chebyshev）、gmp.h 1、qi/tst `remove` 2、karma 4、x3 lit1 1、其它 4 → 均无第七个干净新根因；不新增队列条目。
 - 结论：**BLOCK 队列维持 6 条（Q1/Q3/Q4/Q5/Q6/Q7）**，全部有 ≤11 行最小复现、三版本实测、gcc+clang 对照、godbolt 短链、查重。
+
+## Q3 复核（2027-01-01 03:15 CST）
+- 10 行最小复现 /tmp/d19/rxf.cpp：0.5.8/0.5.9/0.5.10 均 rc=1 `no member named 'operator()' in 'std::string'`；gcc 16.2.0 / clang 22.1.8 rc=0。
+- godbolt 短链 https://godbolt.org/z/rfs7Yqbj5 （g162 + clang2318 均 rc=0）。
+- 正文草稿 /tmp/d19/issue_q3.md（26 行）。
