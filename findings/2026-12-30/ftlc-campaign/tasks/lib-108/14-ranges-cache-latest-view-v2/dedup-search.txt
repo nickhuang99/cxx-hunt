@@ -1,0 +1,17 @@
+dedup search for lib-108/14-ranges-cache-latest-view-v2
+feature: std::ranges::cache_latest_view
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #19 [closed] range-v3 iota view rejected as an incomplete base class (score=3)
+   #914 [open] C++: std::span conversion depends on member declaration order (score=3)
+   #1256 [open] C++23: ranges::filter_view accepts a move-only predicate (missing copy_constructible / indirect_unary_predicate constraint) (score=3)
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& instead of indirect-value-t<I>) (score=3)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=2)
+   #9 [closed] Overload resolution: braced aggregate argument incorrectly ambiguous after a class member (score=2)
+   #16 [closed] C++17 treats a UTF-8 literal as char8_t instead of char (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue ranges cache_latest_view
+   status: ok(-4) total=1
+   #1354 [open] C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)

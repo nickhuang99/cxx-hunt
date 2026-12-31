@@ -1,0 +1,19 @@
+dedup search for lib-108/09-numeric-simd
+feature: std::simd (data-parallel types)
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #937 [open] C++26: the `<simd>` header is missing (score=3)
+   #1207 [open] a64-macos: missing <dispatch/dispatch.h> (libdispatch / GCD) header (score=3)
+   #1212 [open] ftlc accepts hexadecimal floating literals without a binary exponent (ill-formed per [lex.fcon]) (score=3)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=2)
+   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=2)
+   #3 [open] a64-macos: missing <arm_neon.h> header (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue parallel types
+   status: ok(-4) total=3
+   #411 [open] OpenMP feature request: compile parallel regions and worksharing loops in native mode
+   #79 [open] Add first-class Windows (x64) support
+   #218 [closed] Linking many C files is slow: each file preprocesses the same headers again (C++ files share them)

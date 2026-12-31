@@ -1,0 +1,582 @@
+{
+ "01-numeric-linalg": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp:1:10: fatal error: linalg: No such file or directory\n    1 | #include <linalg>\n      |          ^~~~~~~~\ncompilation terminated.",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/01-numeric-linalg/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp:1:10: fatal error: 'linalg' file not found\n    1 | #include <linalg>\n      |          ^~~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/01-numeric-linalg/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp:1:2: error: 'linalg' file not found\n  1 │ #include <linalg>\n    │  ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/01-numeric-linalg/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp:1:10: fatal error: linalg: No such file or directory | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/01-numeric-linalg/case.cpp:1:2: error: 'linalg' file not found",
+  "std": "c++26"
+ },
+ "02-numeric-mul-sat": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp:3:38: error: 'mul_sat' is not a member of 'std'\n    3 | int main(){ std::printf(\"%d\\n\", std::mul_sat(3, 4)); }\n      |                                      ^~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/02-numeric-mul-sat/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp:3:38: error: no member named 'mul_sat' in namespace 'std'\n    3 | int main(){ std::printf(\"%d\\n\", std::mul_sat(3, 4)); }\n      |                                      ^~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/02-numeric-mul-sat/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp:3:33: error: use of undeclared identifier 'mul_sat'\n  3 │ int main(){ std::printf(\"%d\\n\", std::mul_sat(3, 4)); }\n    │                                 ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/02-numeric-mul-sat/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp:3:38: error: 'mul_sat' is not a member of 'std' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/02-numeric-mul-sat/case.cpp:3:33: error: use of undeclared identifier 'mul_sat'",
+  "std": "c++26"
+ },
+ "03-numeric-random-philox-engine": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36: error: class template argument deduction failed:\n    3 | int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n      |                                    ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36: error: no matching function for call to 'philox_engine(int)'\n  • there are 4 candidates\nIn file included from /mnt/sda1/gccdev/install/include/c++/16.2.0/random:53,\n                 from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:1:\n    • candidate 1: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts, class _Sseq>  requires  std::philox_engine<_UIntType, __w, __n, __r, __consts ...>::__is_seed_seq<_Sseq> philox_engine(_Sseq&) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:11:\n       2126 |           philox_engine(_Sseq& __q)\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '_UIntType'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36:\n              3 | int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n                |                                    ^\n    • candidate 2: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(_UIntType) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:9:\n       2116 |         philox_engine(result_type __value)\n            |         ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '__w'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36:\n              3 | int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n                |                                    ^\n    • candidate 3: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:9:\n       2111 |         philox_engine()\n            |         ^~~~~~~~~~~~~\n      • candidate expects 0 arguments, 1 provided\n    • candidate 4: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11:\n       2059 |     class philox_engine\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   mismatched types 'std::philox_engine<_UIntType, __w, __n, __r, __consts>' and 'int'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36:\n              3 | int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n                |                                    ^",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/03-numeric-random-philox-engine/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:32: error: no viable constructor or deduction guide for deduction of template arguments of 'std::philox_engine'\n    3 | int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n      |                                ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: candidate template ignored: couldn't infer template argument '__w'\n 2116 |         philox_engine(result_type __value)\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> explicit philox_engine(result_type __value) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: candidate template ignored: couldn't infer template argument '_UIntType'\n 2126 |           philox_engine(_Sseq& __q)\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts, typename _Sseq> requires __is_seed_seq<_Sseq> explicit philox_engine(_Sseq &__q) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: candidate template ignored: could not match 'std::philox_engine<_UIntType, __w, __n, __r, __consts...>' against 'int'\n 2059 |     class philox_engine\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts...>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: candidate function template not viable: requires 0 arguments, but 1 was provided\n 2111 |         philox_engine()\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/03-numeric-random-philox-engine/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:13: error: use of undeclared identifier 'philox_engine'\n  3 │ int main(){ std::philox_engine e(42); std::printf(\"%u\\n\", e()); }\n    │             ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/03-numeric-random-philox-engine/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:36: error: class template argument deduction failed: | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/03-numeric-random-philox-engine/case.cpp:3:13: error: use of undeclared identifier 'philox_engine'",
+  "std": "c++26"
+ },
+ "04-numeric-random-philox-engine-max": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp:3:38: error: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> class std::philox_engine' used without template arguments\n    3 | int main(){ std::printf(\"%u\\n\", std::philox_engine::max()); }\n      |                                      ^~~~~~~~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/04-numeric-random-philox-engine-max/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp:3:38: error: use of class template 'std::philox_engine' requires template arguments\n    3 | int main(){ std::printf(\"%u\\n\", std::philox_engine::max()); }\n      |                                      ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: template is declared here\n 2057 |   template<typename _UIntType, size_t __w, size_t __n, size_t __r,\n      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n 2058 |            _UIntType... __consts>\n      |            ~~~~~~~~~~~~~~~~~~~~~~\n 2059 |     class philox_engine\n      |           ^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/04-numeric-random-philox-engine-max/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp:3:33: error: use of undeclared identifier 'philox_engine'\n  3 │ int main(){ std::printf(\"%u\\n\", std::philox_engine::max()); }\n    │                                 ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/04-numeric-random-philox-engine-max/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp:3:38: error: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, lon | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/04-numeric-random-philox-engine-max/case.cpp:3:33: error: use of undeclared identifier 'philox_engine'",
+  "std": "c++26"
+ },
+ "05-numeric-random-philox-engine-operator-cmp": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35: error: class template argument deduction failed:\n    3 | int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n      |                                   ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35: error: no matching function for call to 'philox_engine(int)'\n  • there are 4 candidates\nIn file included from /mnt/sda1/gccdev/install/include/c++/16.2.0/random:53,\n                 from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:1:\n    • candidate 1: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts, class _Sseq>  requires  std::philox_engine<_UIntType, __w, __n, __r, __consts ...>::__is_seed_seq<_Sseq> philox_engine(_Sseq&) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:11:\n       2126 |           philox_engine(_Sseq& __q)\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '_UIntType'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35:\n              3 | int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n                |                                   ^\n    • candidate 2: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(_UIntType) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:9:\n       2116 |         philox_engine(result_type __value)\n            |         ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '__w'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35:\n              3 | int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n                |                                   ^\n    • candidate 3: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:9:\n       2111 |         philox_engine()\n            |         ^~~~~~~~~~~~~\n      • candidate expects 0 arguments, 1 provided\n    • candidate 4: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11:\n       2059 |     class philox_engine\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   mismatched types 'std::philox_engine<_UIntType, __w, __n, __r, __consts>' and 'int'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35:\n              3 | int main(){ std::phil",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/05-numeric-random-philox-engine-operator-cmp/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:32: error: no viable constructor or deduction guide for deduction of template arguments of 'std::philox_engine'\n    3 | int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n      |                                ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: candidate template ignored: couldn't infer template argument '__w'\n 2116 |         philox_engine(result_type __value)\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> explicit philox_engine(result_type __value) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: candidate template ignored: couldn't infer template argument '_UIntType'\n 2126 |           philox_engine(_Sseq& __q)\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts, typename _Sseq> requires __is_seed_seq<_Sseq> explicit philox_engine(_Sseq &__q) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: candidate template ignored: could not match 'std::philox_engine<_UIntType, __w, __n, __r, __consts...>' against 'int'\n 2059 |     class philox_engine\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts...>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: candidate function template not viable: requires 0 arguments, but 1 was provided\n 2111 |         philox_engine()\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:38: error: no viable constructor or deduction guide for deduction of template arguments of 'std::philox_engine'\n    3 | int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n      |                                      ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: candidate template ignored: couldn't infer template argument '__w'\n 2116 |         philox_engine(result_type __value)\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> explicit philox_engine(result_type __value) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: candidate template ignored: couldn't infer template argument '_UIntType'\n 2126 |           philox_engine(_Sseq& __q)\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts, typename _Sseq> requires __is_seed_seq<_Sseq> explicit philox_engine(_Sseq &__q) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/05-numeric-random-philox-engine-operator-cmp/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:13: error: use of undeclared identifier 'philox_engine'\n  3 │ int main(){ std::philox_engine a(1), b(1); std::printf(\"%d\\n\", (int)(a == b)); }\n    │             ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/05-numeric-random-philox-engine-operator-cmp/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:35: error: class template argument deduction failed: | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/05-numeric-random-philox-engine-operator-cmp/case.cpp:3:13: error: use of undeclared identifier 'philox_engine'",
+  "std": "c++26"
+ },
+ "06-numeric-random-philox-engine-operator-ltltgtgt": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:35: error: class template argument deduction failed:\n    4 | int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n      |                                   ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:35: error: no matching function for call to 'philox_engine(int)'\n  • there are 4 candidates\nIn file included from /mnt/sda1/gccdev/install/include/c++/16.2.0/random:53,\n                 from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:1:\n    • candidate 1: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts, class _Sseq>  requires  std::philox_engine<_UIntType, __w, __n, __r, __consts ...>::__is_seed_seq<_Sseq> philox_engine(_Sseq&) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:11:\n       2126 |           philox_engine(_Sseq& __q)\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '_UIntType'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:35:\n              4 | int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n                |                                   ^\n    • candidate 2: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(_UIntType) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:9:\n       2116 |         philox_engine(result_type __value)\n            |         ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   couldn't deduce template parameter '__w'\n          /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:35:\n              4 | int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n                |                                   ^\n    • candidate 3: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:9:\n       2111 |         philox_engine()\n            |         ^~~~~~~~~~~~~\n      • candidate expects 0 arguments, 1 provided\n    • candidate 4: 'template<class _UIntType, long unsigned int __w, long unsigned int __n, long unsigned int __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts>'\n      /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11:\n       2059 |     class philox_engine\n            |           ^~~~~~~~~~~~~\n      • template argument deduction/substitution failed:\n        •   mismatched types 'std::philox_engine<_UIntType, __w, __n, __r, __consts>' and 'int'\n          /home/nick/workspace/01a2cbc",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:32: error: no viable constructor or deduction guide for deduction of template arguments of 'std::philox_engine'\n    4 | int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n      |                                ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: candidate template ignored: couldn't infer template argument '__w'\n 2116 |         philox_engine(result_type __value)\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> explicit philox_engine(result_type __value) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: candidate template ignored: couldn't infer template argument '_UIntType'\n 2126 |           philox_engine(_Sseq& __q)\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2126:4: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts, typename _Sseq> requires __is_seed_seq<_Sseq> explicit philox_engine(_Sseq &__q) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: candidate template ignored: could not match 'std::philox_engine<_UIntType, __w, __n, __r, __consts...>' against 'int'\n 2059 |     class philox_engine\n      |           ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2059:11: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine(std::philox_engine<_UIntType, __w, __n, __r, __consts...>) -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: candidate function template not viable: requires 0 arguments, but 1 was provided\n 2111 |         philox_engine()\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:119: error: no viable constructor or deduction guide for deduction of template arguments of 'std::philox_engine'\n    4 | int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n      |                                                                                                                       ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: candidate template ignored: couldn't infer template argument '_UIntType'\n 2111 |         philox_engine()\n      |         ^\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2111:2: note: implicit deduction guide declared as 'template <typename _UIntType, size_t __w, size_t __n, size_t __r, _UIntType ...__consts> philox_engine() -> std::philox_engine<_UIntType, __w, __n, __r, __consts...>'\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: candidate function template not viable: requires single argument '__value', but no arguments were provided\n 2116 |         philox_engine(result_type __value)\n      |         ^             ~~~~~~~~~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/random.h:2116:2: note: implicit deduction guide declared as 'template <ty",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:13: error: use of undeclared identifier 'philox_engine'\n  4 │ int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n    │             ^^^\n    note: 2 follow-on errors suppressed\n\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:100: error: use of undeclared identifier 'philox_engine'\n  4 │ int main(){ std::philox_engine a(7); std::ostringstream o; o << a; std::istringstream in(o.str()); std::philox_engine b; in >> b;\n    │                                                                                                    ^^^\n    note: 1 follow-on error suppressed\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:35: error: class template argument deduction failed: | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/06-numeric-random-philox-engine-operator-ltltgtgt/case.cpp:4:13: error: use of undeclared identifier 'philox_engine'",
+  "std": "c++26"
+ },
+ "07-numeric-ratio-ratio-greater-equal": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/07-numeric-ratio-ratio-greater-equal/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/07-numeric-ratio-ratio-greater-equal/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/07-numeric-ratio-ratio-greater-equal/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/07-numeric-ratio-ratio-greater-equal/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/07-numeric-ratio-ratio-greater-equal/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/07-numeric-ratio-ratio-greater-equal/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=fa1c53cfad89",
+  "std": "c++26"
+ },
+ "08-numeric-saturate-cast": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:46: error: 'saturate_cast' is not a member of 'std'; did you mean 'saturating_cast'?\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                              ^~~~~~~~~~~~~\n      |                                              saturating_cast\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:71: error: expected primary-expression before '>' token\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                                                       ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:89: error: 'saturate_cast' is not a member of 'std'; did you mean 'saturating_cast'?\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                                                                         ^~~~~~~~~~~~~\n      |                                                                                         saturating_cast\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:115: error: expected primary-expression before '>' token\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                                                                                                   ^",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/08-numeric-saturate-cast/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:46: error: no template named 'saturate_cast' in namespace 'std'; did you mean 'saturating_cast'?\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                         ~~~~~^~~~~~~~~~~~~\n      |                                              saturating_cast\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/sat_arith.h:113:5: note: 'saturating_cast' declared here\n  113 |     saturating_cast(_Tp __x) noexcept\n      |     ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:89: error: no template named 'saturate_cast' in namespace 'std'; did you mean 'saturating_cast'?\n    4 | int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n      |                                                                                    ~~~~~^~~~~~~~~~~~~\n      |                                                                                         saturating_cast\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/sat_arith.h:113:5: note: 'saturating_cast' declared here\n  113 |     saturating_cast(_Tp __x) noexcept\n      |     ^\n2 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/08-numeric-saturate-cast/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:41: error: use of undeclared identifier 'saturate_cast'\n  4 │ int main(){ std::printf(\"%d %d\\n\", (int)std::saturate_cast<std::int8_t>(696), (int)std::saturate_cast<std::uint8_t>(-5)); }\n    │                                         ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/08-numeric-saturate-cast/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:46: error: 'saturate_cast' is not a member of 'std'; did you mean 'saturating_cast'? | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/08-numeric-saturate-cast/case.cpp:4:41: error: use of undeclared identifier 'saturate_cast'",
+  "std": "c++26"
+ },
+ "09-numeric-simd": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/09-numeric-simd/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:18: error: no member named 'simd' in namespace 'std'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |             ~~~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:31: error: expected '(' for function-style cast or type construction\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                            ~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:36: error: use of undeclared identifier 'a'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                    ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:47: error: no member named 'simd' in namespace 'std'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                          ~~~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:60: error: expected '(' for function-style cast or type construction\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                                         ~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:65: error: use of undeclared identifier 'b'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                                                 ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:69: error: use of undeclared identifier 'a'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                                                     ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:73: error: use of undeclared identifier 'a'\n    3 | int main(){ std::simd::vec<int, 4> a(1); std::simd::vec<int, 4> b = a + a;\n      |                                                                         ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:4:23: error: use of undeclared identifier 'b'\n    4 |   printf(\"%d\\n\", (int)b[0]); }\n      |                       ^\n9 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/09-numeric-simd/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:1:2: error: 'simd' file not found\n  1 │ #include <simd>\n    │  ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/09-numeric-simd/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc=0 clang=1 ftlc=1 (compiler disagreement) ; gcc:  | clang: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:3:18: error: no member named 'simd' in namespace 'std' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/09-numeric-simd/case.cpp:1:2: error: 'simd' file not found",
+  "std": "c++26"
+ },
+ "10-numeric-simd-basic-simd": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:28: error: 'simd' in namespace 'std' does not name a template type\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                            ^~~~\nIn file included from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_iterator.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_mask.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_vec.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/simd:41,\n                 from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_details.h:78:11: note: 'std::simd' declared here\n   78 | namespace simd\n      |           ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:39: error: 'V' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                       ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:62: error: 'a' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                              ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:66: error: 'b' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                                  ^",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/10-numeric-simd-basic-simd/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:28: error: no template named 'simd' in namespace 'std'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                       ~~~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:39: error: unknown type name 'V'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                       ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:49: error: expected ';' at end of declaration\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                 ^\n      |                                                 ;\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:66: error: use of undeclared identifier 'b'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                                  ^\n4 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/10-numeric-simd-basic-simd/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:1:2: error: 'simd' file not found\n  1 │ #include <simd>\n    │  ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/10-numeric-simd-basic-simd/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:3:28: error: 'simd' in namespace 'std' does not name a template type | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/10-numeric-simd-basic-simd/case.cpp:1:2: error: 'simd' file not found",
+  "std": "c++26"
+ },
+ "11-numeric-simd-basic-simd-v2": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:28: error: 'simd' in namespace 'std' does not name a template type\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                            ^~~~\nIn file included from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_iterator.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_mask.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_vec.h:34,\n                 from /mnt/sda1/gccdev/install/include/c++/16.2.0/simd:41,\n                 from /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:1:\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/simd_details.h:78:11: note: 'std::simd' declared here\n   78 | namespace simd\n      |           ^~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:39: error: 'V' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                       ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:62: error: 'a' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                              ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:66: error: 'b' was not declared in this scope\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                                  ^",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/11-numeric-simd-basic-simd-v2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:28: error: no template named 'simd' in namespace 'std'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                       ~~~~~^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:39: error: unknown type name 'V'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                       ^\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:49: error: expected ';' at end of declaration\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                 ^\n      |                                                 ;\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:66: error: use of undeclared identifier 'b'\n    3 | int main(){ using V = std::simd<int>; V a(1), b(2); auto c = a + b; std::printf(\"%d\\n\", c[0]); }\n      |                                                                  ^\n4 errors generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/11-numeric-simd-basic-simd-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:1:2: error: 'simd' file not found\n  1 │ #include <simd>\n    │  ^^^^^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/11-numeric-simd-basic-simd-v2/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:3:28: error: 'simd' in namespace 'std' does not name a template type | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/11-numeric-simd-basic-simd-v2/case.cpp:1:2: error: 'simd' file not found",
+  "std": "c++26"
+ },
+ "12-numeric-sub-sat": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp:3:38: error: 'sub_sat' is not a member of 'std'\n    3 | int main(){ std::printf(\"%d\\n\", std::sub_sat(3, 7)); }\n      |                                      ^~~~~~~",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/12-numeric-sub-sat/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp:3:38: error: no member named 'sub_sat' in namespace 'std'\n    3 | int main(){ std::printf(\"%d\\n\", std::sub_sat(3, 7)); }\n      |                                      ^~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/12-numeric-sub-sat/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp:3:33: error: use of undeclared identifier 'sub_sat'\n  3 │ int main(){ std::printf(\"%d\\n\", std::sub_sat(3, 7)); }\n    │                                 ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/12-numeric-sub-sat/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp:3:38: error: 'sub_sat' is not a member of 'std' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/12-numeric-sub-sat/case.cpp:3:33: error: use of undeclared identifier 'sub_sat'",
+  "std": "c++26"
+ },
+ "13-ranges-cache-latest-view": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/13-ranges-cache-latest-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/13-ranges-cache-latest-view/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/13-ranges-cache-latest-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/13-ranges-cache-latest-view/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/13-ranges-cache-latest-view/case.cpp:4:45: error: use of undeclared identifier 'ranges'\n  4 │ int main(){ std::vector<int> a{1,2,3}; std::ranges::cache_latest_view v(a); std::printf(\"%zu\\n\", (size_t)v.size()); }\n    │                                             ^^^^^^ did you mean 'range'?\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/13-ranges-cache-latest-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/13-ranges-cache-latest-view/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/13-ranges-cache-latest-view/case.cpp:4:45: error: use of undeclared identifier 'ranges'",
+  "std": "c++26"
+ },
+ "14-ranges-cache-latest-view-v2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/14-ranges-cache-latest-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/14-ranges-cache-latest-view-v2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/14-ranges-cache-latest-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/14-ranges-cache-latest-view-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/14-ranges-cache-latest-view-v2/case.cpp:4:45: error: use of undeclared identifier 'ranges'\n  4 │ int main(){ std::vector<int> a{1,2,3}; std::ranges::cache_latest_view v(a); std::printf(\"%zu\\n\", (size_t)v.size()); }\n    │                                             ^^^^^^ did you mean 'range'?\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/14-ranges-cache-latest-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/14-ranges-cache-latest-view-v2/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/14-ranges-cache-latest-view-v2/case.cpp:4:45: error: use of undeclared identifier 'ranges'",
+  "std": "c++26"
+ },
+ "15-ranges-concat-view": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/15-ranges-concat-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/15-ranges-concat-view/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/15-ranges-concat-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/15-ranges-concat-view/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/15-ranges-concat-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/15-ranges-concat-view/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9ae0ea9e3c9c",
+  "std": "c++26"
+ },
+ "16-ranges-concat-view-v2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/16-ranges-concat-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/16-ranges-concat-view-v2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/16-ranges-concat-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/16-ranges-concat-view-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "9ae0ea9e3c9c6e1b9b6252c8395efdc1",
+   "out": "6\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/16-ranges-concat-view-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/16-ranges-concat-view-v2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=9ae0ea9e3c9c",
+  "std": "c++26"
+ },
+ "17-ranges-concat-view-iterator-iter-move": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/17-ranges-concat-view-iterator-iter-move/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/17-ranges-concat-view-iterator-iter-move/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/17-ranges-concat-view-iterator-iter-move/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/17-ranges-concat-view-iterator-iter-move/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/17-ranges-concat-view-iterator-iter-move/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/17-ranges-concat-view-iterator-iter-move/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=b026324c6904",
+  "std": "c++26"
+ },
+ "18-ranges-concat-view-iterator-iter-swap": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/18-ranges-concat-view-iterator-iter-swap/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/18-ranges-concat-view-iterator-iter-swap/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/18-ranges-concat-view-iterator-iter-swap/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/18-ranges-concat-view-iterator-iter-swap/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/18-ranges-concat-view-iterator-iter-swap/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/18-ranges-concat-view-iterator-iter-swap/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=dde3a3e914b5",
+  "std": "c++26"
+ },
+ "19-ranges-concat-view-iterator-operator-arith2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "19bd110323cc081ce07f704fca310891",
+   "out": "3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/19-ranges-concat-view-iterator-operator-arith2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/19-ranges-concat-view-iterator-operator-arith2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "19bd110323cc081ce07f704fca310891",
+   "out": "3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/19-ranges-concat-view-iterator-operator-arith2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/19-ranges-concat-view-iterator-operator-arith2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "19bd110323cc081ce07f704fca310891",
+   "out": "3 2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/19-ranges-concat-view-iterator-operator-arith2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/19-ranges-concat-view-iterator-operator-arith2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=19bd110323cc",
+  "std": "c++26"
+ },
+ "20-ranges-concat-view-iterator-operator-at": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "84bc3da1b3e33a18e8d5e1bdd7a18d7a",
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/20-ranges-concat-view-iterator-operator-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/20-ranges-concat-view-iterator-operator-at/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "84bc3da1b3e33a18e8d5e1bdd7a18d7a",
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/20-ranges-concat-view-iterator-operator-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/20-ranges-concat-view-iterator-operator-at/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "84bc3da1b3e33a18e8d5e1bdd7a18d7a",
+   "out": "7\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-108/20-ranges-concat-view-iterator-operator-at/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-108/work/lib-108/20-ranges-concat-view-iterator-operator-at/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=84bc3da1b3e3",
+  "std": "c++26"
+ }
+}

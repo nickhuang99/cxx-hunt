@@ -1,0 +1,20 @@
+1	std::is_debugger_present	P2546R5 (C++26)	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: collect2: error: ld returned 1 exit status | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-110/01-utility-is-debugger-present/case.cpp:3:38: error: use of undeclared identifier 'is_debugger_present'
+2	std::nontype, std::nontype_t	P2781R4	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-110/02-utility-nontype/case.cpp:3:28: error: 'nontype_t' in namespace 'std' does not name a template type; did you mean 'common_type_t'? | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-110/02-utility-nontype/case.cpp:3:28: error: 'std::nontype_t' does not name a type
+3	std::optional::begin	P3168R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=1dcca2335527
+4	std::optional::begin	P3168R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=1dcca2335527
+5	std::optional::end	P3168R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904
+6	std::optional::end	P3168R2	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904
+7	std::visit (C++26 overload)	P2637R3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26ab0db90d72
+8	std::visit (C++26 overload)	P2637R3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26ab0db90d72
+9	std::iota	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9a70b3905251
+10	std::ranges::in_out_result	P0896R4 (C++20)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7805a58bc9b1
+11	std::ranges::min_max_result	P0896R4 (C++20)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9ab908352f80
+12	std::ranges::min_max_result	P0896R4 (C++20)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9ab908352f80
+13	std::deque::assign	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=e08e326ff42d
+14	std::deque::deque (constructor, from_range C++23)	P1206R7	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=6bbd94bd9e49
+15	deque::emplace_back	N3337 23.3.3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=26c8b58e0b16
+16	deque::emplace_front	N3337 23.3.3	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=93fe97679551
+17	std::deque::insert	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=113cb2a9a402
+18	std::flat_map::flat_map	P0429R9 (C++23)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=63cb802e252b
+19	std::flat_multimap::flat_multimap	P0429R9 (C++23)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=ee36598f880a
+20	std::flat_multiset::flat_multiset	P1222R4 (C++23)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=19bd110323cc

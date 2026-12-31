@@ -1,0 +1,16 @@
+dedup search for lib-107/09-memory-weak-ptr-owner-hash-v2
+feature: std::weak_ptr::owner_hash
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=3)
+   #141 [closed] Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object (score=3)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #302 [closed] `return local;` through a converting constructor copies a `std::vector` or `std::string` instead of moving it (score=3)
+   #886 [open] Feature request for an embeddable JIT to compile C functions in a running process (score=3)
+   #1163 [open] C++: `a ?: b` with a temporary object copies it bit by bit: `std::shared_ptr` crashes, `std::unique_ptr` is rejected (score=3)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue weak_ptr owner_hash
+   status: ok(-4) total=None

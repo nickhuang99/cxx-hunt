@@ -1,0 +1,16 @@
+dedup search for lib-109/07-text-text-encoding-operator-eq
+feature: std::text_encoding::operator==
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=2)
+   #6 [closed] FTLC 0.4.22 rejects ternary operator between std::filesystem::path and std::string_view (score=2)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=2)
+   #44 [open] C++: LLVM 19.1.7 `LLVMSupport` frontend failures (`ArrayRef` from `const T[N]`, `ADL::begin` ambiguity, C++20 `operator==` ambiguity) (score=2)
+   #48 [open] A template friend hides a non-template friend of the same name when called from another in-class friend (score=2)
+   #108 [closed] Built-in __bf16 three-way comparison becomes ambiguous with converting constructors (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue text_encoding operator
+   status: ok(-4) total=0

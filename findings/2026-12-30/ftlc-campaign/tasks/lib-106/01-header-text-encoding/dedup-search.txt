@@ -1,0 +1,24 @@
+dedup search for lib-106/01-header-text-encoding
+feature: Standard library header <text_encoding>
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=4)
+   #37 [closed] C++: duplicate using-directive becomes invisible in a later translation unit (score=4)
+   #733 [closed] x64-linux `<iconv.h>` is empty and the standard `iconv` API is missing (score=4)
+   #1257 [open] C++23: float_denorm_style leaks into the global namespace (should be std:: only) (score=4)
+   #38 [open] Some C++ compliance bugs discovered while trying to build well-known open-source C++ projects like LLVM and DuckDB (score=3)
+   #42 [closed] Linux headers & x86 intrinsics: Missing `PR_SET_PTRACER`, `SYS_getcpu`, `EX_IOERR`, `_SC_GETPW_R_SIZE_MAX`, and legacy MMX shift intrinsics (`_mm_sll_pi16` etc.) (score=3)
+   #68 [closed] --facts=<file> pairs internal stdlib header line numbers with the user's source filename (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue Standard library header
+   status: ok(-4) total=31
+   #91 [open] The standard library lives in the global namespace
+   #1516 [open] protected member access of standard library classes (basic_streambuf::setg/swap, basic_ostream::swap/operator=) is accepted — access checks skipped for embedded library classes
+   #1360 [open] C++26: C23 headers <stdckdint.h> / <stdbit.h> missing (P3370R1)
+   #384 [open] Native object files and the standard C ABI cost little compile speed (x86-64 patch and measurements)
+   #1283 [open] C++20: ftlc accepts std::terminate() without including <exception> ([using.headers]/3)
+   #1373 [open] C++17: ftlc accepts C++20 <ranges> / std::ranges::sort under -std=c++17 (newer-standard leak, family #1365/#1371)
+   #1383 [open] C++20: std::format_kind / std::range_format are C++23 (P2286R8) but visible under -std=c++20
+   #1333 [open] C++26: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false condition

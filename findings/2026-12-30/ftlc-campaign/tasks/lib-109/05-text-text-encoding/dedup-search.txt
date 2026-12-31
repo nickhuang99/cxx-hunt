@@ -1,0 +1,17 @@
+dedup search for lib-109/05-text-text-encoding
+feature: std::text_encoding
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #204 [closed] x64: `vpermq $imm`, `vpermd`, `vpshufd`, `vpsrldq`, `vshufi32x4`, `vextracti64x4`, `vbroadcasti32x4` ... are not assembled in EVEX form (score=2)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=2)
+   #329 [closed] x64: `<cpuid.h>` lacks `bit_PCLMULQDQ`, `bit_GFNI`, `bit_VAES` and seven more names (score=2)
+   #733 [closed] x64-linux `<iconv.h>` is empty and the standard `iconv` API is missing (score=2)
+   #899 [open] x64-windows fails to find #include <sub\a.h> after 127 earlier includes (score=2)
+   #1228 [open] P2201R1: ftlc accepts adjacent string literals with conflicting encoding prefixes (ill-formed) (score=2)
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17) (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue text_encoding
+   status: ok(-4) total=1
+   #1339 [open] C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)

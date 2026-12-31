@@ -1,0 +1,16 @@
+dedup search for lib-106/17-memory-is-sufficiently-aligned
+feature: std::is_sufficiently_aligned
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #81 [open] a64-macos: <mach/mach.h> lacks vm_allocate, VM_FLAGS_ANYWHERE, mach_host_self and host_statistics64 (used by ggml / llama.cpp) (score=3)
+   #222 [closed] a64-linux: hardcoded 4096-byte madvise/mmap/mremap rounding corrupts heap on 16 KiB / 64 KiB page kernels (score=3)
+   #40 [closed] C parser: union/struct member with leading `__attribute__((__aligned__(8)))` and trailing `__attribute__((__vector_size__(8)))` fails to parse (breaks SIMDe / Box2D 3.0.0) (score=2)
+   #110 [closed] Linux sys/mman.h lacks PROT_GROWSDOWN and MADV_DONTFORK (score=2)
+   #133 [open] a64-macos: Apple strip rejects executables (LC_DYLD_INFO_ONLY rebase_size and bind_size omit 8-byte padding) (score=2)
+   #140 [closed] `std::unique_ptr<T, D>` cannot be made from `std::unique_ptr<T>`: `no member named '__d'` (score=2)
+   #141 [closed] Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue is_sufficiently_aligned
+   status: ok(-4) total=None

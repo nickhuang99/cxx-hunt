@@ -1,0 +1,7 @@
+# lib-107/03-memory-shared-ptr-owner-hash — std::shared_ptr::owner_hash (P1901R2 (C++26))
+# three-way compile+run, -std=c++26 -O0; FTLC_NOCACHE=1; sandbox=/tmp (mktemp)
+# cppreference mirror: /mnt/sda3/diabloforum/cpp-20250209/en/cpp/memory/shared_ptr/owner_hash
+/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-107/03-memory-shared-ptr-owner-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-107/work/lib-107/03-memory-shared-ptr-owner-hash/ftlc.out  # rc=1
+/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-107/03-memory-shared-ptr-owner-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-107/work/lib-107/03-memory-shared-ptr-owner-hash/gcc.out -lm  # rc=0
+/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-107/03-memory-shared-ptr-owner-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-107/work/lib-107/03-memory-shared-ptr-owner-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm  # rc=0
+# run: LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64 <out>; echo $?

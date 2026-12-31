@@ -1,0 +1,17 @@
+dedup search for lib-109/10-types-is-virtual-base-of
+feature: std::is_virtual_base_of
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #41 [closed] C++ multi-TU: Linking amalgamated `simdjson.cpp` + `simdjson.h` treats identical types as distinct (`invalid conversion from 'simdjson::error_code' to 'simdjson::error_code'` (score=2)
+   #43 [open] C++: `duckdb::vector<std::reference_wrapper<Catalog>>::push_back(catalog)` rejected as explicit constructor (DuckDB 1.2.1) (score=2)
+   #44 [open] C++: LLVM 19.1.7 `LLVMSupport` frontend failures (`ArrayRef` from `const T[N]`, `ADL::begin` ambiguity, C++20 `operator==` ambiguity) (score=2)
+   #104 [closed] Out-of-line return type rejects an inherited enum with a same-named method (score=2)
+   #144 [closed] Linking: a virtual function defined in a header does not see the anonymous namespace of the file that uses it (score=2)
+   #165 [closed] C++ multi-TU: Linking amalgamated `simdjson.cpp` + `simdjson.h` treats identical types as distinct (`invalid conversion from 'simdjson::error_code' to 'simdjson::error_code'` (score=2)
+   #239 [closed] Accept typeid of a polymorphic reference member (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue is_virtual_base_of
+   status: ok(-4) total=1
+   #1353 [open] C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)

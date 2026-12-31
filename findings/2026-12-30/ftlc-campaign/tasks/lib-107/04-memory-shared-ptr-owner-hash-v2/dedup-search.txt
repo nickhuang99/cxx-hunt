@@ -1,0 +1,16 @@
+dedup search for lib-107/04-memory-shared-ptr-owner-hash-v2
+feature: std::shared_ptr::owner_hash
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #141 [closed] Wrong code: the implicit move constructor of a class copies the members if it is first used for a const object (score=5)
+   #302 [closed] `return local;` through a converting constructor copies a `std::vector` or `std::string` instead of moving it (score=5)
+   #1163 [open] C++: `a ?: b` with a temporary object copies it bit by bit: `std::shared_ptr` crashes, `std::unique_ptr` is rejected (score=5)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #238 [closed] Keep a class template's unused default member initializer unread (score=4)
+   #993 [open] C++23 library: five smart-pointer ownership, casts, deleter and array-interface defects (score=4)
+   #1091 [open] shared_ptr allocator constructors reject valid move-only and nullptr_t deleters (score=4)
+   #1093 [open] Smart-pointer constraints reject valid conversions and accept invalid array conversions (score=4)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue shared_ptr owner_hash
+   status: ok(-4) total=None

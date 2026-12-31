@@ -1,0 +1,17 @@
+dedup search for lib-106/13-iterator-projected-value-t
+feature: std::projected_value_t
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #1258 [open] C++23 DR20 P2609R3: indirectly_unary_invocable false for projected range of move-only rvalue (iter_value_t<I>& instead of indirect-value-t<I>) (score=3)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=2)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=2)
+   #53 [closed] A nested class of a class template is instantiated together with the enclosing class (score=2)
+   #242 [closed] Accept std::filesystem::directory_iterator in std::ranges::all_of (score=2)
+   #251 [closed] Find a nested class's own member before the enclosing class's alias (score=2)
+   #254 [closed] std::vector's range constructor needs a copyable element type when it has a destructor (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue projected_value_t
+   status: ok(-4) total=1
+   #1623 [open] C++26: std::projected_value_t (P2538R1) is missing from <iterator>

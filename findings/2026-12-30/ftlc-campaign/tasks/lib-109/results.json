@@ -1,0 +1,582 @@
+{
+ "01-ranges-concat-view-iterator-operator-cmp": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/01-ranges-concat-view-iterator-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/01-ranges-concat-view-iterator-operator-cmp/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/01-ranges-concat-view-iterator-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/01-ranges-concat-view-iterator-operator-cmp/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "4439a7a296ee24e78e402d0cd534fa27",
+   "out": "1 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/01-ranges-concat-view-iterator-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/01-ranges-concat-view-iterator-operator-cmp/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=4439a7a296ee",
+  "std": "c++26"
+ },
+ "02-ranges-concat-view-iterator-operator": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/02-ranges-concat-view-iterator-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/02-ranges-concat-view-iterator-operator/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/02-ranges-concat-view-iterator-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/02-ranges-concat-view-iterator-operator/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/02-ranges-concat-view-iterator-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/02-ranges-concat-view-iterator-operator/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=6d7fce9fee47",
+  "std": "c++26"
+ },
+ "03-ranges-take-while-view": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/03-ranges-take-while-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/03-ranges-take-while-view/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/03-ranges-take-while-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/03-ranges-take-while-view/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "6d7fce9fee471194aa8b5b6e47267f03",
+   "out": "3\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/03-ranges-take-while-view/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/03-ranges-take-while-view/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=6d7fce9fee47",
+  "std": "c++26"
+ },
+ "04-text": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/04-text/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/04-text/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/04-text/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/04-text/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "eff5bc1ef8ec9d03e640fc4370f5eacd",
+   "out": "ok\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/04-text/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/04-text/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=eff5bc1ef8ec",
+  "std": "c++26"
+ },
+ "05-text-text-encoding": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "48e3b798640336ae306dbc47c2798827",
+   "out": "106\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/05-text-text-encoding/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/05-text-text-encoding/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "48e3b798640336ae306dbc47c2798827",
+   "out": "106\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/05-text-text-encoding/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/05-text-text-encoding/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/05-text-text-encoding/case.cpp:3:13: error: use of undeclared identifier 'text_encoding'\n  3 │ int main(){ std::text_encoding e = std::text_encoding::literal(); std::printf(\"%d\\n\", (int)e.mib()); }\n    │             ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/05-text-text-encoding/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/05-text-text-encoding/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/05-text-text-encoding/case.cpp:3:13: error: use of undeclared identifier 'text_encoding'",
+  "std": "c++26"
+ },
+ "06-text-text-encoding-hash": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/06-text-text-encoding-hash/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/06-text-text-encoding-hash/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp:4:13: error: use of undeclared identifier 'text_encoding'\n  4 │ int main(){ std::text_encoding e = std::text_encoding::literal(); std::hash<std::text_encoding> h;\n    │             ^^^\n    note: 1 follow-on error suppressed\n\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp:4:82: error: 'std::text_encoding' does not name a type\n  4 │ int main(){ std::text_encoding e = std::text_encoding::literal(); std::hash<std::text_encoding> h;\n    │                                                                                  ^^^^^^^^^^^^^\n\n2 errors",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/06-text-text-encoding-hash/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/06-text-text-encoding-hash/case.cpp:4:13: error: use of undeclared identifier 'text_encoding'",
+  "std": "c++26"
+ },
+ "07-text-text-encoding-operator-eq": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/07-text-text-encoding-operator-eq/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/07-text-text-encoding-operator-eq/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/07-text-text-encoding-operator-eq/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/07-text-text-encoding-operator-eq/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/07-text-text-encoding-operator-eq/case.cpp:3:22: error: use of undeclared identifier 'text_encoding'\n  3 │ int main(){ auto a = std::text_encoding::literal(), b = std::text_encoding::literal();\n    │                      ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/07-text-text-encoding-operator-eq/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/07-text-text-encoding-operator-eq/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/07-text-text-encoding-operator-eq/case.cpp:3:22: error: use of undeclared identifier 'text_encoding'",
+  "std": "c++26"
+ },
+ "08-types-is-base-of": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/08-types-is-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/08-types-is-base-of/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/08-types-is-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/08-types-is-base-of/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/08-types-is-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/08-types-is-base-of/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=fa1c53cfad89",
+  "std": "c++26"
+ },
+ "09-types-is-constant-evaluated": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/09-types-is-constant-evaluated/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/09-types-is-constant-evaluated/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/09-types-is-constant-evaluated/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/09-types-is-constant-evaluated/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/09-types-is-constant-evaluated/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/09-types-is-constant-evaluated/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=897316929176",
+  "std": "c++26"
+ },
+ "10-types-is-virtual-base-of": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/10-types-is-virtual-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/10-types-is-virtual-base-of/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "fa1c53cfad89089136b377113339ff82",
+   "out": "1 0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/10-types-is-virtual-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/10-types-is-virtual-base-of/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/10-types-is-virtual-base-of/case.cpp:4:41: error: use of undeclared identifier 'is_virtual_base_of_v'\n  4 │ int main(){ std::printf(\"%d %d\\n\", (int)std::is_virtual_base_of_v<V,B>, (int)std::is_virtual_base_of_v<A,B>); }\n    │                                         ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/10-types-is-virtual-base-of/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/10-types-is-virtual-base-of/ftlc.out"
+  },
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/10-types-is-virtual-base-of/case.cpp:4:41: error: use of undeclared identifier 'is_virtual_base_of_v'",
+  "std": "c++26"
+ },
+ "11-types-is-within-lifetime": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp:5:43: error: 'is_within_lifetime' is not a member of 'std'; did you mean 'is_implicit_lifetime'?\n    5 | int main(){ std::printf(\"%d\\n\", (int)std::is_within_lifetime(&u.a)); }\n      |                                           ^~~~~~~~~~~~~~~~~~\n      |                                           is_implicit_lifetime",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/11-types-is-within-lifetime/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp:5:43: error: no member named 'is_within_lifetime' in namespace 'std'\n    5 | int main(){ std::printf(\"%d\\n\", (int)std::is_within_lifetime(&u.a)); }\n      |                                           ^~~~~~~~~~~~~~~~~~\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/11-types-is-within-lifetime/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp:5:38: error: use of undeclared identifier 'is_within_lifetime'\n  5 │ int main(){ std::printf(\"%d\\n\", (int)std::is_within_lifetime(&u.a)); }\n    │                                      ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/11-types-is-within-lifetime/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp:5:43: error: 'is_within_lifetime' is not a member of 'std'; did you mean 'is_implicit_lifetime'? | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/11-types-is-within-lifetime/case.cpp:5:38: error: use of undeclared identifier 'is_within_lifetime'",
+  "std": "c++26"
+ },
+ "12-utility-breakpoint": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/usr/bin/ld: /tmp/ftlc-w3-jwWzai/lib-109/tmp/ccUxIAkv.o: in function `main':\ncase.cpp:(.text+0x5): undefined reference to `std::breakpoint()'\ncollect2: error: ld returned 1 exit status",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/12-utility-breakpoint/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/12-utility-breakpoint/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/usr/bin/ld: /tmp/ftlc-w3-jwWzai/lib-109/tmp/case-e51382.o: in function `main':\ncase.cpp:(.text+0x5): undefined reference to `std::breakpoint()'\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/12-utility-breakpoint/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/12-utility-breakpoint/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/12-utility-breakpoint/case.cpp:3:13: error: use of undeclared identifier 'breakpoint'\n  3 │ int main(){ std::breakpoint(); printf(\"ok\\n\"); }\n    │             ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/12-utility-breakpoint/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/12-utility-breakpoint/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: collect2: error: ld returned 1 exit status | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/12-utility-breakpoint/case.cpp:3:13: error: use of undeclared identifier 'breakpoint'",
+  "std": "c++26"
+ },
+ "13-utility-breakpoint-if-debugging": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/usr/bin/ld: /tmp/ftlc-w3-jwWzai/lib-109/tmp/ccLqvoNI.o: in function `main':\ncase.cpp:(.text+0x5): undefined reference to `std::breakpoint_if_debugging()'\ncollect2: error: ld returned 1 exit status",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/13-utility-breakpoint-if-debugging/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/13-utility-breakpoint-if-debugging/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/usr/bin/ld: /tmp/ftlc-w3-jwWzai/lib-109/tmp/case-606b32.o: in function `main':\ncase.cpp:(.text+0x5): undefined reference to `std::breakpoint_if_debugging()'\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/13-utility-breakpoint-if-debugging/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/13-utility-breakpoint-if-debugging/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/13-utility-breakpoint-if-debugging/case.cpp:2:13: error: use of undeclared identifier 'breakpoint_if_debugging'\n  2 │ int main(){ std::breakpoint_if_debugging(); }\n    │             ^^^\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/13-utility-breakpoint-if-debugging/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/13-utility-breakpoint-if-debugging/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: collect2: error: ld returned 1 exit status | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/13-utility-breakpoint-if-debugging/case.cpp:2:13: error: use of undeclared identifier 'breakpoint_if_debugging'",
+  "std": "c++26"
+ },
+ "14-utility-format-runtime-format": {
+  "gcc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:4:46: error: 'runtime_format' is not a member of 'std'\n    4 | int main(){ std::string s = std::format(std::runtime_format(\"{} {}\", 1, 2)); std::printf(\"%s\\n\", s.c_str()); }\n      |                                              ^~~~~~~~~~~~~~\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:2:1: note: 'std::runtime_format' is defined in header '<format>'; this is probably fixable by adding '#include <format>'\n    1 | #include <format>\n  +++ |+#include <format>\n    2 | #include <string>",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/14-utility-format-runtime-format/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:4:46: error: no member named 'runtime_format' in namespace 'std'; did you mean 'range_format'?\n    4 | int main(){ std::string s = std::format(std::runtime_format(\"{} {}\", 1, 2)); std::printf(\"%s\\n\", s.c_str()); }\n      |                                              ^~~~~~~~~~~~~~\n/mnt/sda1/gccdev/install/include/c++/16.2.0/bits/formatfwd.h:164:14: note: 'range_format' declared here\n  164 |   enum class range_format {\n      |              ^\n1 error generated.",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/14-utility-format-runtime-format/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 1,
+   "run_rc": null,
+   "md5": null,
+   "out": "",
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:4:41: error: use of undeclared identifier 'runtime_format'\n  4 │ int main(){ std::string s = std::format(std::runtime_format(\"{} {}\", 1, 2)); std::printf(\"%s\\n\", s.c_str()); }\n    │                                         ^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/14-utility-format-runtime-format/ftlc.out"
+  },
+  "verdict": "拒绝",
+  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:4:46: error: 'runtime_format' is not a member of 'std' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/14-utility-format-runtime-format/case.cpp:4:41: error: use of undeclared identifier 'runtime_format'",
+  "std": "c++26"
+ },
+ "15-utility-functional-copyable-function": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/15-utility-functional-copyable-function/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/15-utility-functional-copyable-function/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/15-utility-functional-copyable-function/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/15-utility-functional-copyable-function/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/15-utility-functional-copyable-function/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/15-utility-functional-copyable-function/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=26ab0db90d72",
+  "std": "c++26"
+ },
+ "16-utility-functional-copyable-function-operator": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/16-utility-functional-copyable-function-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/16-utility-functional-copyable-function-operator/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/16-utility-functional-copyable-function-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/16-utility-functional-copyable-function-operator/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "897316929176464ebc9ad085f31e7284",
+   "out": "0\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/16-utility-functional-copyable-function-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/16-utility-functional-copyable-function-operator/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=897316929176",
+  "std": "c++26"
+ },
+ "17-utility-functional-copyable-function-swap2": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/17-utility-functional-copyable-function-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/17-utility-functional-copyable-function-swap2/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/17-utility-functional-copyable-function-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/17-utility-functional-copyable-function-swap2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "dde3a3e914b55cf3f3c3c80fb6f97347",
+   "out": "2 1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/17-utility-functional-copyable-function-swap2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/17-utility-functional-copyable-function-swap2/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=dde3a3e914b5",
+  "std": "c++26"
+ },
+ "18-utility-functional-function-ref": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/18-utility-functional-function-ref/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/18-utility-functional-function-ref/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/18-utility-functional-function-ref/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/18-utility-functional-function-ref/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "26ab0db90d72e28ad0ba1e22ee510510",
+   "out": "2\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/18-utility-functional-function-ref/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/18-utility-functional-function-ref/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=26ab0db90d72",
+  "std": "c++26"
+ },
+ "19-utility-functional-reference-wrapper-operator-cmp": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0ff93511057d99a4f50a7921a696c9c6",
+   "out": "eq=1 lt=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/19-utility-functional-reference-wrapper-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/19-utility-functional-reference-wrapper-operator-cmp/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0ff93511057d99a4f50a7921a696c9c6",
+   "out": "eq=1 lt=1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/19-utility-functional-reference-wrapper-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/19-utility-functional-reference-wrapper-operator-cmp/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "0ff93511057d99a4f50a7921a696c9c6",
+   "out": "eq=1 lt=1\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/19-utility-functional-reference-wrapper-operator-cmp/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/19-utility-functional-reference-wrapper-operator-cmp/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=0ff93511057d",
+  "std": "c++26"
+ },
+ "20-utility-functional-reference-wrapper-operator": {
+  "gcc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "50a2fabfdd276f573ff97ace8b11c5f4",
+   "out": "42\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/20-utility-functional-reference-wrapper-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/20-utility-functional-reference-wrapper-operator/gcc.out -lm"
+  },
+  "clang": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "50a2fabfdd276f573ff97ace8b11c5f4",
+   "out": "42\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/20-utility-functional-reference-wrapper-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/20-utility-functional-reference-wrapper-operator/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+  },
+  "ftlc": {
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "50a2fabfdd276f573ff97ace8b11c5f4",
+   "out": "42\n",
+   "err": "",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-109/20-utility-functional-reference-wrapper-operator/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-109/work/lib-109/20-utility-functional-reference-wrapper-operator/ftlc.out"
+  },
+  "verdict": "支持",
+  "note": "三方同编译同运行 rc=0 stdout md5=50a2fabfdd27",
+  "std": "c++26"
+ }
+}
