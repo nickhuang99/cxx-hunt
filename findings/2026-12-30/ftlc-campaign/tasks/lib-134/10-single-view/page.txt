@@ -1,0 +1,2 @@
+ranges/single view	P0896R4
+views::single holds one element

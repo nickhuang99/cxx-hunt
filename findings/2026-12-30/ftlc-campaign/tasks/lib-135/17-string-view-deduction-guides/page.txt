@@ -1,0 +1,2 @@
+string/basic string view/deduction guides	C++17
+string_view CTAD from char array and string

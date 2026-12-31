@@ -1,0 +1,2 @@
+ranges/output range	P0896R4
+output_range concept on back_inserter/ostream

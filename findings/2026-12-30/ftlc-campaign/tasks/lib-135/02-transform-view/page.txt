@@ -1,0 +1,2 @@
+ranges/transform view	P0896R4
+views::transform applies function on read

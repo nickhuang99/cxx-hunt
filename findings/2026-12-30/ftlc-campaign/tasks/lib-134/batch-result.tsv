@@ -1,0 +1,20 @@
+01-join-iter-iter-swap	ranges/join view/iterator/iter swap	P0896R4	0	0	0	true	支持	ranges::iter_swap on join_view iterator | join-iter-iter-swap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c0011310e8ab
+02-join-iter-cmp	ranges/join view/iterator/operator cmp	P0896R4	0	0	0	true	支持	join_view iterator == / != | join-iter-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7
+03-join-sentinel-cmp	ranges/join view/sentinel/operator cmp	P0896R4	0	0	0	true	支持	join_view sentinel == iterator at end | join-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1b36b27b6fab
+04-keys-view	ranges/keys view	P0896R4	0	0	0	true	支持	views::keys yields first of pair | keys-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2f5eb3563508
+05-lazy-split-view	ranges/lazy split view	P2210R2	0	0	0	true	支持	views::lazy_split on delimiter with pattern | lazy-split-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 dbd7a66c908b
+06-lazy-split-inner-iterator	ranges/lazy split view/inner iterator	P2210R2	0	0	0	true	支持	inner iterator dereference and ++ | lazy-split-inner-iterator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 eee9f509dce8
+07-output-range	ranges/output range	P0896R4	0	0	0	true	支持	output_range concept on back_inserter/ostream | output-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3827fdd9df05
+08-random-access-range	ranges/random access range	P0896R4	0	0	0	true	支持	random_access_range concept + indexing via views | random-access-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f2059ce4d30b
+09-ref-view	ranges/ref view	P0896R4	0	0	0	true	支持	views::ref / views::all on lvalue is ref_view | ref-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fd7c0a818088
+10-single-view	ranges/single view	P0896R4	0	0	0	true	支持	views::single holds one element | single-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1e1b8f9e5ba1
+11-split-view	ranges/split view	P2210R2	0	0	0	true	支持	views::split on forward range | split-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8e1d23eb7740
+12-subrange	ranges/subrange	P0896R4	0	0	0	true	支持	subrange over vector iterators, size and iteration | subrange; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 eb9e8b78404e
+13-subrange-kind	ranges/subrange kind	P0896R4	0	0	0	true	支持	subrange_kind::sized vs unsized | subrange-kind; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 684b7652a0cc
+14-subrange-get	ranges/subrange/get	P0896R4	0	0	0	true	支持	std::get<0> on subrange yields iterator | subrange-get; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f051f78f24e4
+15-subrange-tuple-element	ranges/subrange/tuple element	P0896R4	0	0	0	true	支持	tuple_element<0/1, subrange> | subrange-tuple-element; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4d60f7b5da8c
+16-subrange-tuple-size	ranges/subrange/tuple size	P0896R4	0	0	0	true	支持	tuple_size<subrange> == 2 | subrange-tuple-size; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9a092775c504
+17-take-view	ranges/take view	P0896R4	0	0	0	true	支持	views::take first n elements | take-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5bc4915d84e9
+18-take-view-sentinel	ranges/take view/sentinel	P0896R4	0	0	0	true	支持	take_view sentinel ends iteration after n | take-view-sentinel; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 7381bb3b161a
+19-take-view-sentinel-cmp	ranges/take view/sentinel/operator cmp	P0896R4	0	0	0	true	支持	take_view sentinel == iterator | take-view-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f1e6338640f9
+20-take-while-view	ranges/take while view	P0896R4	0	0	0	true	支持	views::take_while stops on first false | take-while-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 cc5ffcae9538

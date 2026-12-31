@@ -1,0 +1,10 @@
+# 04-transform-view-iter-iter-move — ranges/transform view/iterator/iter move (P0896R4)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=9517ccff02800e3003a5705ffde6ae14 out='15 15\n'
+clang_run_rc=0 md5=9517ccff02800e3003a5705ffde6ae14 out='15 15\n'
+ftlc_run_rc=0 md5=9517ccff02800e3003a5705ffde6ae14 out='15 15\n'
+run_same=true
+# verdict: 支持
+# note: ranges::iter_move on transform_view iterator | transform-view-iter-iter-move; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9517ccff0280
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

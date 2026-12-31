@@ -1,0 +1,2 @@
+ranges/view interface	P0896R4
+deriving from view_interface gives begin/end/empty/operator bool

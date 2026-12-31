@@ -1,0 +1,2 @@
+standard library/decay-copy	P0849R8
+ranges::decay_copy returns decayed copy

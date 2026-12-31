@@ -1,0 +1,10 @@
+# 15-std-decay-copy — standard library/decay-copy (P0849R8)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="tasks/lib-135/15-std-decay-copy/case.cpp:8:25: error: 'decay_copy' is not a member of 'std::ranges'"
+clang_cc=1 err="tasks/lib-135/15-std-decay-copy/case.cpp:8:25: error: no member named 'decay_copy' in namespace 'std::ranges'"
+ftlc_cc=1 err="tasks/lib-135/15-std-decay-copy/case.cpp:8:17: error: use of undeclared identifier 'ranges'"
+run_same=n/a
+# verdict: 拒绝
+# note: ranges::decay_copy returns decayed copy | std-decay-copy; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-135/15-std-decay-copy/case.cpp:8:17: error: use of undeclared identifier 'ranges'
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

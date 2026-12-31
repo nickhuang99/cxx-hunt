@@ -1,0 +1,2 @@
+ranges/take view/sentinel	P0896R4
+take_view sentinel ends iteration after n

@@ -1,0 +1,2 @@
+ranges/transform view/sentinel/operator cmp	P0896R4
+transform_view sentinel equality with iterator

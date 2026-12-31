@@ -1,0 +1,10 @@
+# 07-output-range — ranges/output range (P0896R4)
+# three-way -std=c++20 -O0; case.cpp in this directory
+W=tasks/lib-134/07-output-range
+S=$(mktemp -d /tmp/ftlc-worker-XXXXXX); mkdir -p $S/home $S/tmp
+export HOME=$S/home TMPDIR=$S/tmp LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+FTLC_NOCACHE=1 /mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++20 -O0 $W/case.cpp -o $S/ftlc.out
+/mnt/sda1/gccdev/install/bin/g++ -std=c++20 -O0 $W/case.cpp -o $S/gcc.out -lm
+/mnt/sda2/clangdev/install/clang-22.1.8/bin/clang++ -std=c++20 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu \
+  $W/case.cpp -o $S/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm
+$S/ftlc.out; echo rc=$? ; $S/gcc.out; echo rc=$? ; $S/clang.out; echo rc=$?

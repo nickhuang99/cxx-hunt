@@ -1,0 +1,20 @@
+01-take-while-sentinel-cmp	ranges/take while view/sentinel/operator cmp	P0896R4	0	0	0	true	支持	take_while_view sentinel equality | take-while-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 20f68ff99da8
+02-transform-view	ranges/transform view	P0896R4	0	0	0	true	支持	views::transform applies function on read | transform-view; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fc7ebfb66237
+03-transform-view-iter-1	ranges/transform view/iterator	P0896R4	0	0	0	true	支持	transform_view iterator dereference and ++ | transform-view-iter-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9c53d1aada24
+04-transform-view-iter-iter-move	ranges/transform view/iterator/iter move	P0896R4	0	0	0	true	支持	ranges::iter_move on transform_view iterator | transform-view-iter-iter-move; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9517ccff0280
+05-transform-view-iter-arith2	ranges/transform view/iterator/operator arith2	P0896R4	0	0	0	true	支持	transform_view iterator += and - | transform-view-iter-arith2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 83f5098d8736
+06-transform-view-iter-cmp	ranges/transform view/iterator/operator cmp	P0896R4	0	0	0	true	支持	transform_view iterator equality and ordering | transform-view-iter-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ca2b5716c136
+07-transform-view-sentinel-cmp	ranges/transform view/sentinel/operator cmp	P0896R4	0	0	0	true	支持	transform_view sentinel equality with iterator | transform-view-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d2f21ead0af5
+08-transform-view-sentinel-minus	ranges/transform view/sentinel/operator-	P0896R4	0	0	0	true	支持	transform_view sentinel - iterator distance | transform-view-sentinel-minus; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 db06f51ae65a
+09-view-counted	ranges/view counted	P0896R4	0	0	0	true	支持	views::counted makes counted subrange | view-counted; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 eb9e8b78404e
+10-view-interface	ranges/view interface	P0896R4	0	0	0	true	支持	deriving from view_interface gives begin/end/empty/operator bool | view-interface; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 425d3bd21fe1
+11-viewable-range	ranges/viewable range	P0896R4	0	0	0	true	支持	viewable_range concept for lvalues and views | viewable-range; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 a405f6672c62
+12-regex-basic	regex	C++11	0	0	0	true	支持	std::regex_match with ECMAScript grammar | regex-basic; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 84c5291405eb
+13-regex-sub-match-cmp	regex/sub match/operator cmp	C++11	0	0	0	true	支持	sub_match comparison with string | regex-sub-match-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 ca2b5716c136
+14-regex-sub-match-swap	regex/sub match/swap	C++11	0	0	0	true	支持	sub_match swap | regex-sub-match-swap; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 39e5a44d17ac
+15-std-decay-copy	standard library/decay-copy	P0849R8	1	1	1	n/a	拒绝	ranges::decay_copy returns decayed copy | std-decay-copy; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-135/15-std-decay-copy/case.cpp:8:17: error: use of undeclared identifier 'ranges'
+16-string-view-compare	string/basic string view/compare	C++17	0	0	0	true	支持	string_view::compare 3 overloads | string-view-compare; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 632835008b53
+17-string-view-deduction-guides	string/basic string view/deduction guides	C++17	0	0	0	true	支持	string_view CTAD from char array and string | string-view-deduction-guides; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8c48c7b4e3c5
+18-string-view-ends-with-1	string/basic string view/ends with	C++20	0	0	0	true	支持	string_view::ends_with | string-view-ends-with-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7
+19-string-view-ends-with-2	string/basic string view/ends with	C++20	0	0	0	true	支持	string_view::ends_with empty suffix | string-view-ends-with-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fa1c53cfad89
+20-string-view-starts-with	string/basic string view/starts with	C++20	0	0	0	true	支持	string_view::starts_with | string-view-starts-with; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3ca38348b7d7

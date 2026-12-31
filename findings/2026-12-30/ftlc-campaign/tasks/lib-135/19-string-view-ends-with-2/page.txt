@@ -1,0 +1,2 @@
+string/basic string view/ends with	C++20
+string_view::ends_with empty suffix

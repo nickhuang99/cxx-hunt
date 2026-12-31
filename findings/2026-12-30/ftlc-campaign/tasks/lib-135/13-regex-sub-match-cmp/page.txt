@@ -1,0 +1,2 @@
+regex/sub match/operator cmp	C++11
+sub_match comparison with string

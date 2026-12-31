@@ -1,0 +1,2 @@
+ranges/random access range	P0896R4
+random_access_range concept + indexing via views

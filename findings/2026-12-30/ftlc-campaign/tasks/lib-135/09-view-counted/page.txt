@@ -1,0 +1,2 @@
+ranges/view counted	P0896R4
+views::counted makes counted subrange

@@ -1,0 +1,2 @@
+ranges/take view/sentinel/operator cmp	P0896R4
+take_view sentinel == iterator

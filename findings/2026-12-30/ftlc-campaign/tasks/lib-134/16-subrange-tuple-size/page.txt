@@ -1,0 +1,2 @@
+ranges/subrange/tuple size	P0896R4
+tuple_size<subrange> == 2

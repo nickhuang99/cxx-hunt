@@ -1,0 +1,10 @@
+# 03-join-sentinel-cmp — ranges/join view/sentinel/operator cmp (P0896R4)
+# three-way: -std=c++20 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=1b36b27b6fab2644d5d9cf9f6a2e8670 out='n=3 end=0\n'
+clang_run_rc=0 md5=1b36b27b6fab2644d5d9cf9f6a2e8670 out='n=3 end=0\n'
+ftlc_run_rc=0 md5=1b36b27b6fab2644d5d9cf9f6a2e8670 out='n=3 end=0\n'
+run_same=true
+# verdict: 支持
+# note: join_view sentinel == iterator at end | join-sentinel-cmp; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1b36b27b6fab
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

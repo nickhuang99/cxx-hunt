@@ -1,0 +1,2 @@
+string/basic string view/compare	C++17
+string_view::compare 3 overloads

@@ -1,0 +1,2 @@
+ranges/take while view/sentinel/operator cmp	P0896R4
+take_while_view sentinel equality
