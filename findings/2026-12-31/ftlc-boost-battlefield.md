@@ -81,3 +81,10 @@
 - 其余 container 失败：11 个 `pmr::deque_of does not name a type` 是同一 pointer_rebind 错误在宏/static_assert 语境下的连锁（被抑制的 follow-on）；1 个 `cannot deduce template arguments`（set_test）= 已知 #1369；1 个 `__declspec does not name a type`（synchronized_pool_resource_test，Windows 宏）；3 个 other。
 - preprocessor 25 全一致（22 过 3 两边拒）。
 - hana 747 首次跑漏 `-I libs/hana/test/_include`（Jamfile 里的 <include>_include），523 个找不到 laws/base.hpp → 已换 boost_scan2.py 重跑（job-7）。
+
+
+## 10. 进度快照（10:5x）
+- 已扫 8 库 1035 个有效 test .cpp（type_traits 215、mp11 236、mpl 102、variant2 65、optional 75、core 262、describe 49、container 69 里的 69 个已归因；preprocessor 25 全一致；hana 747 重跑中，需 `-I libs/hana/test/_include`）。
+- 今日 boost 线新 issue 7 条（#1891 #1892 #1897 #1898 #1899 #1904 #1905）+ #410/#1408 评论；kernel 线 3 条（#1890 #1894 #1895）。
+- PM 转的 4 条 bedair81 通知（#28530297497/2445/4914/3656）仅知悉，落 VERIFY-2026-12-31.md（commit 1e40c5ae）。
+- hana 重跑（job-7，含 -I test/_include）与 beast（4 个）仍在跑；出数后再报。
