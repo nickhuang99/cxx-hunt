@@ -104,3 +104,20 @@
 - ftlc 过 gcc 拒 9：全是 **TIMEOUT**（ftlc 45s 超时被记 rc=-98→看似 0；gcc 也有 29 个 45s 超时）→ 实为超时噪声，不计 accepts-invalid。
 - hana 的 144 失败未提新 issue（多数是同一批模板查找/诊断形态；其中 length::apply 与 tuple 注入类名两类最像 ftlc 真缺陷，需再最小化；已记录）。
 - 小结论：hana 是最重的一个 header-only 库（747 个 test .cpp），也是失败率最高（144/747=19% rejects-valid）的库，主因集中在 ftlc 的 dependent-template / 成员查找 / index_sequence 匹配三处。
+
+
+## 12. 第六轮：beast 167（部分测试需 -I libs/beast/test 缺头）
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| beast | 167 | 85 | **39** | 1（TIMEOUT） | 42 |
+
+- beast 39 个 rejects-valid 归因（**多为环境性，非 ftlc 缺陷**）：20 个 `'std::auto_ptr' does not name a type`（Boost 1.88 在 -std=c++23 下 auto_ptr 被移除 —— 加 `-DBOOST_NO_AUTO_PTR=1` 可过，与 VCMI 同方子）、12 个 `openssl/conf.h not found`（缺 OpenSSL 头）、6 个 `expected class body`（宏展开）、1 个 `no matching function for call to 'swap'`。**0 条新 issue**。
+- beast 42 both-fail 多为缺 `boost/beast/test/*.hpp`（未加 -I libs/beast/test）。
+- **boost 线累计扫 10 库 1949 个 .cpp**（含 hana 747、beast 167），新 issue 7 条（#1891 #1892 #1897 #1898 #1899 #1904 #1905）+ #410/#1408 评论。
+
+## 13. hana 两类最小化进展（PM 令 1/2）
+- **tuple.hpp:134 注入类名**：18 行等价复现 z / n1.cpp 找到触发条件 —— `template<class... X> struct tuple { tuple(){}; template<class... Y> tuple(tuple<Y...> const&){}; ... }; template<class T> struct set { tuple<T> t; set()=default; set(set&&)=default; };` 定义 `set<int> s;` 时 ftlc 报 `tuple.hpp:134 use of undeclared identifier 'tuple'`（gcc/clang rc=0）。**触发点：同名类模板作构造函数形参 + 外层类有 defaulted move ctor（三条件缺一不触发；已做 r1/r2/r3/r4/n1/q1 对照）**。该形态疑似 ftlc 在 eager/defaulted 构造函数实例化时丢了类模板名注入作用域。
+- **length.hpp:36 的 `cannot convert 'const <template parameter>' to '<dependent template>'`**：直接写 `std::conditional_t<cond, impl<X>, deleted_impl>` 的 8–10 行最小例均 rc=0（ftlc 正确），只在 hana 的 `hana::ap(basic_tuple, basic_tuple)` 组合下出现；尚未最小化到 ≤10 行。
+- **at_impl/fusion 62**：boost fusion vector 的 `v.at_impl(N())`（vector.hpp:238 私有/公有两模板 `typename store_at<J::value>::elem_type& at_impl(J)`）+ vector_data 继承，ftlc 报 `no member function named 'at_impl' in 'boost::fusion::vector<int,int>'`；自写 10 行近似结构（fu4–fu12）均 0/0 不复现 → 需在 boost 上下文进一步剥离，暂未找到独立最小例。
+- **prepare_impl 22**：hana string.hpp:97 `prepare_impl(s, std::make_index_sequence<sizeof(S::get())-1>{})`，自写等价 s1/u1–u3/v1–v4 均 0/0 → 未最小化。
+- 结论：4 类中只有 tuple 注入类名一类最小化到 18 行可独立复现；其余三类暂时只能挂 hana/fusion 上下文，按 PM 令「若成立开 issue」—— 暂未开（等 tuple 类先开 1 条）。kind: 说明 pending。
