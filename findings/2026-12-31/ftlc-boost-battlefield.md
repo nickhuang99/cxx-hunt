@@ -335,3 +335,9 @@
 ## 27. 第三轮二分（16:1x–16:3x CST）
 - **interprocess 4 例 `#error This platform does not support memory mapped files!` 根因已定并提 issue #2144**（godbolt https://godbolt.org/z/5s1W7WG3n、https://godbolt.org/z/c94ez5zaP，comment 8246778182）：ftlc 0.5.9 内置 glibc 头未定义 `_POSIX_MAPPED_FILES` / `_POSIX_SHARED_MEMORY_OBJECTS` / `_POSIX_SEMAPHORES`（gcc 16.2 / clang 23.1.8 均为 200809），`_POSIX_THREADS`、`_POSIX_VERSION` 有定义。触发链 `boost/interprocess/detail/workaround.hpp:107` → `file_mapping.hpp:26`。最小复现 `#ifdef _POSIX_SHARED_MEMORY_OBJECTS` 程序 ftlc 退出码 1、gcc/clang 0。
 - interprocess 另 2 例 `boost/intrusive/pointer_rebind.hpp:39 expected ')' but found '<'`（shared_ptr_test.cpp / stable_vector_test.cpp）：仍在二分。
+
+## 28. 第四轮二分（16:3x–16:5x CST）
+- **hof `apply.cpp:407` 根因提 issue #2151**（godbolt https://godbolt.org/z/nfoffo9sx，comment 8246867216）：ftlc 接受 `p == 1`（`p` 为成员函数指针），只报 `invalid operands 'int(X_ref*) X_ref::*' and 'int' to binary 'operator=='` 发生在 Boost.HOF 场景是因为左操作数被算成成员指针；最小复现 `struct X{int f(){return 1;}}; auto p=&X::f; bool b=(p==1);` ftlc rc=0 无诊断，gcc 16.2 / clang 23.1.8 rc=1 `invalid operands of types 'int (X::*)()' and 'int'`；成员函数指针 vs 成员数据指针 `p == q` 同样只 ftlc 放过；模板上下文同。
+- 另观察：`boost::hof::apply(&X_ref::f, std::ref(x))` 单独使用（不比较）ftlc 直接报 `a variadic argument of type 'int(X_ref*) X_ref::*' is not supported by FTLC yet`（未支持项，非 bug 类，记录不报）。
+- hof 剩余 2 条：`construct.cpp` 已由 #2143 覆盖；`combine.cpp` 同 #2143（`boost/hof/construct.hpp:165`）；`is_invocable.cpp:115` 同 #2143；`placeholders.cpp:461/469` 是 `static_assert` 里 constexpr 调用被 ftlc 判非恒常（warning static-assert-unchecked 同一族），待下一轮定性。
+- 今日我方 issue：30 → 34（+ #2142/#2143/#2144/#2151）。
