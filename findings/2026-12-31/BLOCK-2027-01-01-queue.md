@@ -32,3 +32,17 @@ using T = decltype(boost::parser::string("str"));
 - phoenix 16 例（cref/ref ambiguous、no operator[] for const ..._gen 等）
 - contract -pthread 后 164 例中抽样 32/40 失败（cond_inv.hpp:38/70 static_assert；PERMISSIVE 后 mpl/push_back.hpp:31 expected class body）
 - property_map transform_value_property_map.hpp:26（property_traits<int>::reference）
+
+## 待发队列补充（block 期间）
+### Q2. protected 基类成员通过成员访问参数调用被拒 → 与 #2108 同族/可能重复
+- 实测：`struct B { protected: int f(int) const { return 0; } }; struct D : B { int m; int g() { return this->B::f(this->m); } };` ftlc 0.5.8/0.5.9/0.5.10 rc=1 `'f' is a protected member of 'B'`，gcc/clang rc=0。
+- 变体：参数为 int 成员（this->B::f(this->m)）、`typedef B base_type` + `this->base_type::is(*this->ctype_)`、经 `this->ctype_` 解引用都 rc=1；无 this-> 的 `this->base_type::is(x)`（x 局部）rc=0。
+- 已知 issue #2108（仍 open）：`this->B::f(this->m)` 已报同一症状 → **不发新 issue**；xpressive 43 例的 `'is'/'imbue' is a protected member` 与 `libs/xpressive/test/*` 同根，归 #2108。
+## 本轮 Boost 0.5.10 扫面（全部结果）
+- parser 37: f 19 / g 11，差异 14 中 9 为 gcc 超时；真 ICE 见 Q1。
+- phoenix 264: f 234 / g 250，16 DIFF（cref/ref ambiguous 为主）。
+- xpressive 55: f 11 / g 54，43 DIFF → 全为 protected access（#2108 同族）。
+- regex 50: f 44 / g 44，4 DIFF。
+- cobalt 33: f 7 / g 33（asio any_io_executor + gather + use_future）。
+- contract 226: f 6 / g 170（thread 宏；加 -pthread 后 32/40 仍 static_assert 失败）。
+- 其余 assert 21/21、crc 6/6、functional 1/1、coroutine2 1/1、conversion 3/3、winapi 0/0。
