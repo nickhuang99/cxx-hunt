@@ -17,3 +17,8 @@ date: 2026-12-31
    #1633 [open] C++23: set/multiset/map/multimap: the 4-argument `(std::from_range, R&&, const Compare&, const Allocator&)` constructor is missing (P1206R7)
    #1192 [open] C++: `std::set` and `std::map` accept a key that cannot be moved in `insert(std::move(k))`, and the program crashes
    #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+3) family query on GitHub API: from_range constructor
+   total=None
+
+KNOWN FAMILY: #1633 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

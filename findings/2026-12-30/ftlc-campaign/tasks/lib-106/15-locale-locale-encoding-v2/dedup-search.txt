@@ -1,0 +1,20 @@
+dedup search for lib-106/15-locale-locale-encoding-v2
+feature: std::locale::encoding
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=2)
+   #20 [closed] toml++ parser cannot resolve node::ref_cast<table> (score=2)
+   #22 [closed] Boost.Beast buffers_cat_view constructor loses its parameter pack (score=2)
+   #23 [closed] Boost.Multiprecision cpp_int cannot be initialized from an int (score=2)
+   #24 [closed] Boost.Hana fails to resolve ext::std::integer_sequence_tag (score=2)
+   #25 [closed] Boost.Xpressive fails to find umaskex_t during cpp_regex_traits instantiation (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue locale encoding
+   status: ok(-4) total=4
+   #1135 [open] C++23 file streams: char filebuf ignores installed codecvt conversion facet
+   #820 [closed] `std::locale::combine<std::codecvt<wchar_t,char,mbstate_t>>` keeps the base facet instead of copying it from the other locale
+   #768 [closed] `std::chrono::parse` rejects month/weekday names followed by other letters instead of consuming the matching name
+   #1034 [closed] C17: three stdio stream-state violations in fgetwc, fread and ungetc

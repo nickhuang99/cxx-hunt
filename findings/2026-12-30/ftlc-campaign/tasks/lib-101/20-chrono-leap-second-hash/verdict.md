@@ -3,7 +3,7 @@
 **判定：拒绝**
 
 - **feature**：std::hash<std::chrono::leap_second>（P2592R3）
-- **page**：cppreference `en/cpp/chrono/leap second/hash.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/chrono/leap second/hash.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/chrono/leap second/hash.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/chrono/leap second/hash.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

@@ -15,3 +15,8 @@ date: 2026-12-31
 2) GitHub API search repo:rysana-os/ftlc is:issue ranges cache_latest_view
    status: ok(-4) total=1
    #1354 [open] C++26: std::ranges::cache_latest_view / views::cache_latest missing (P3138R5)
+
+3) family query on GitHub API: cache_latest_view
+   total=None
+
+KNOWN FAMILY: #1354 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

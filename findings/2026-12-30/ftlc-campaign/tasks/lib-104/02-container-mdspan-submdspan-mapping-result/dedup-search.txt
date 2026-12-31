@@ -14,3 +14,10 @@ date: 2026-12-31
 
 2) GitHub API search submdspan_mapping_result
    status: ok(-4) total=None
+
+3) family query on GitHub API: submdspan_mapping_result
+   total=2
+   #1624 [open] C++26: std::submdspan_mapping_result (P2630R4) is missing from <mdspan>
+   #791 [closed] `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layout_left`
+
+KNOWN FAMILY: #1624 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

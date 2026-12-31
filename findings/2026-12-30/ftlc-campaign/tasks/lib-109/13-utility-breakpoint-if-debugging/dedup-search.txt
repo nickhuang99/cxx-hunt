@@ -1,0 +1,16 @@
+dedup search for lib-109/13-utility-breakpoint-if-debugging
+feature: std::breakpoint_if_debugging
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17) (score=3)
+   #58 [open] source_location::function_name() omits NTTP pack / class-type NTTP values, and nested generic lambda NTTP pack fails to parse (score=2)
+   #89 [closed] Linking: `ambiguous partial specializations` when two files include a header with `void_t<decltype(a < b)>` (score=2)
+   #162 [closed] C++: Trailing return type `Obj<decltype(std::make_tuple(f(args)...))>` instantiates `Obj<void>` (breaks LLVM 19.1.7 FormatVariadic.h) (score=2)
+   #184 [closed] `return {k, v}` for a `std::pair` is rejected when the pair was named while a member type was incomplete (score=2)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=2)
+   #294 [open] a64-macos: `mincore`, `readdir_r`, `getcontext`, `qos_class_t`, `NOFILE`, `<mach-o/loader.h>` and other names are missing (score=2)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue breakpoint_if_debugging
+   status: ok(-4) total=0

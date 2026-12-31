@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **feature**：std::chrono::time_point (common_type)（P2592R3）
-- **page**：cppreference `en/cpp/chrono/time point/common type.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/chrono/time point/common type.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/chrono/time point/common type.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/chrono/time point/common type.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

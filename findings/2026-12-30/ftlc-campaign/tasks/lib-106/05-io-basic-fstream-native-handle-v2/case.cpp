@@ -1,3 +1,5 @@
 #include <fstream>
+#include <type_traits>
 #include <cstdio>
-int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf("%d\n", (int)(h == nullptr)); }
+int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());
+  std::printf("%d\n", (int)std::is_same_v<H, int>); }

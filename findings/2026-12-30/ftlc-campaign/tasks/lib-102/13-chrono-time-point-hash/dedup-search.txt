@@ -2,15 +2,30 @@ dedup search for lib-102/13-chrono-time-point-hash
 feature: std::hash<std::chrono::time_point>
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=7)
-   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=6)
-   #592 [closed] __has_builtin(__builtin_assoc_barrier) returns 1 but the builtin is undeclared (score=6)
-   #706 [closed] C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name (score=6)
-   #746 [closed] `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS` (score=6)
-   #905 [open] C++: frontend template instantiation, overload resolution, and unevaluated return-type deduction optimizations (up to 2.77x faster) (score=6)
-   #971 [open] Feature request: source-specific multicast (`struct ip_mreq_source`, `IP_ADD_SOURCE_MEMBERSHIP`, `MCAST_JOIN_SOURCE_GROUP`, ...) (score=6)
-   #1137 [open] C++23: time_point::min and max ignore customized duration_values (score=6)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #746 [closed] `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS` (score=3)
+   #1137 [open] C++23: time_point::min and max ignore customized duration_values (score=3)
+   #1142 [open] C++23: time_point floor, ceil and round instantiate invalid destination types inside requires (score=3)
+   #1164 [open] x64 codegen regressions vs GCC 16 (-O3 -march=haswell): __builtin_cpu_supports, unhoisted loop div, IV imul, int8 minmax (score=3)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+   #28 [closed] Member template specialization named through an object is rejected unless it is called (score=2)
+   #112 [closed] `abs` of a `std::chrono::duration` is rejected when `<cmath>` is also included (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::time_point> ftlc
-   status: curl-rc=7 
+2) GitHub API search chrono time_point
+   status: ok(-4) total=9
+   #1401 [open] C++20: clock_cast accepts an ambiguous conversion (both to_sys/from_sys and to_utc/from_utc well-formed) — [time.clock.cast.fn]/2 not enforced
+   #1531 [open] C++23: time_point accepts a non-duration type as its Duration parameter
+   #1579 [open] C++17: std::chrono::time_point_cast is not constrained on ToDuration (time_point_cast<int>(tp) is accepted)
+   #1342 [open] C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)
+   #1561 [open] C++20: chrono::from_stream has no overloads for utc_time / tai_time / gps_time / file_time (no matching function)
+   #1137 [closed] C++23: time_point::min and max ignore customized duration_values
+   #1142 [closed] C++23: time_point floor, ceil and round instantiate invalid destination types inside requires
+   #746 [closed] `std::format` prints `UTC` for `%Z` on `tai_time` and `gps_time` instead of `TAI`/`GPS`
+
+3) family query on GitHub API: chrono hash
+   total=2
+   #1342 [open] C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+KNOWN FAMILY: #1342 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

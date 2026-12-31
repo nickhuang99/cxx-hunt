@@ -15,3 +15,8 @@ date: 2026-12-31
 2) GitHub API search repo:rysana-os/ftlc is:issue is_virtual_base_of
    status: ok(-4) total=1
    #1353 [open] C++26: std::is_virtual_base_of missing from <type_traits> (P2985R0)
+
+3) family query on GitHub API: is_virtual_base_of
+   total=None
+
+KNOWN FAMILY: #1353 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

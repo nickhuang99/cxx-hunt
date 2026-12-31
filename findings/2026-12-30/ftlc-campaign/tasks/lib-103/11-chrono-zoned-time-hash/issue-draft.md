@@ -20,7 +20,10 @@ int main(){ using namespace std::chrono;
 ```
 
 ## Dedup
-see `dedup-search.txt`; local hits: ['#443', '#221', '#706', '#905', '#2']
+see `dedup-search.txt`; local hits: ['#10', '#112', '#279', '#754', '#1228']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1342 — reference it, do not re-file.

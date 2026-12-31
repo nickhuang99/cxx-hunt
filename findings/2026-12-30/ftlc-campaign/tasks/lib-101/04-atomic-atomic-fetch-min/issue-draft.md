@@ -20,7 +20,10 @@ int main(){ std::atomic<int> a{5};
 ```
 
 ## Dedup
-see `dedup-search.txt`; local hits: ['#213', '#706', '#2', '#10', '#26']
+see `dedup-search.txt`; local hits: ['#10', '#277', '#328', '#704', '#121']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1622 — reference it, do not re-file.

@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **feature**：std::atomic<T>::fetch_min（P0493R5）
-- **page**：cppreference `en/cpp/atomic/atomic/fetch min.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic/fetch min.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/atomic/atomic/fetch min.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic/fetch min.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

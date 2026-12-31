@@ -2,15 +2,21 @@ dedup search for lib-101/08-atomic-atomic-ref-fetch-max
 feature: std::atomic_ref::fetch_max
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing (score=9)
-   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=6)
-   #258 [closed] C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view` (score=6)
-   #277 [open] `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing (score=6)
-   #447 [open] 12 valid C++23 snippets are rejected (reduced from a large C++ application) (score=6)
-   #881 [closed] [0.5.0 build regression] Clang 23 cannot emit the conditional assignment to Type::atomic or Type::vol (score=6)
-   #1106 [open] C++: inline on a friend declaration is lost when the definition follows the class in a header (score=6)
-   #8 [closed] Wrong code: an unrelated header in an earlier translation unit changes a function template’s type lookup (score=5)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=5)
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing (score=5)
+   #277 [open] `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing (score=4)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #704 [open] a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds them) (score=3)
+   #994 [open] C++23 library: atomic_ref compares padding and exposes invalid floating-point bitwise operations (score=3)
+   #18 [closed] spdlog async_logger delegating constructor is diagnosed as a missing field (score=2)
+   #20 [closed] toml++ parser cannot resolve node::ref_cast<table> (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue atomic_ref::fetch_max ftlc
-   status: curl-rc=7 
+2) GitHub API search atomic_ref fetch_max
+   status: ok(-4) total=1
+   #1622 [open] C++26: std::atomic_fetch_max / std::atomic_fetch_min (P0493R5) free functions are missing from <atomic>
+
+3) family query on GitHub API: atomic_ref fetch_max fetch_min
+   total=0
+
+KNOWN FAMILY: #1622 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

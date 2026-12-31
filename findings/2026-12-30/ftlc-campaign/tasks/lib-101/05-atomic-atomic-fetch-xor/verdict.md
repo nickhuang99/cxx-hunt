@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **feature**：std::atomic_fetch_xor / _explicit（C++11 [atomics.types.operations]）
-- **page**：cppreference `en/cpp/atomic/atomic fetch xor.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic fetch xor.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/atomic/atomic fetch xor.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/atomic/atomic fetch xor.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

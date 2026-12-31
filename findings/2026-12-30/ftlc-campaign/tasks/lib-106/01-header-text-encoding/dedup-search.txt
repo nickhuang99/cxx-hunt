@@ -22,3 +22,9 @@ date: 2026-12-31
    #1373 [open] C++17: ftlc accepts C++20 <ranges> / std::ranges::sort under -std=c++17 (newer-standard leak, family #1365/#1371)
    #1383 [open] C++20: std::format_kind / std::range_format are C++23 (P2286R8) but visible under -std=c++20
    #1333 [open] C++26: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false condition
+
+3) family query on GitHub API: text_encoding
+   total=1
+   #1339 [open] C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)
+
+KNOWN FAMILY: #1339 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

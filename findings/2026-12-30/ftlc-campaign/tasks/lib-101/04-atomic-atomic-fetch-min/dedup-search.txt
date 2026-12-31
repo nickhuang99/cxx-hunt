@@ -2,15 +2,21 @@ dedup search for lib-101/04-atomic-atomic-fetch-min
 feature: std::atomic_fetch_min / atomic_fetch_min_explicit
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=6)
-   #706 [closed] C++ multi-file build rejects a visible type when another file declares a nested namespace of the same name (score=6)
-   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=5)
-   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=5)
-   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=5)
-   #121 [closed] A concept with the same name as a std:: class template is rejected in template <C T> (score=5)
-   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=5)
-   #422 [open] `__has_builtin` is 1 for unknown `__builtin_*` names, so guarded fallbacks fail to compile (breaks CPython) (score=5)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #277 [open] `ext_vector_type` is ignored without a warning, and Clang's vector builtins are missing (score=3)
+   #328 [closed] C++26 library: `std::span` from an initializer list, `std::atomic::fetch_max` / `fetch_min` and `std::variant::visit` are missing (score=3)
+   #704 [open] a64: `.S` files, file-scope `asm` and `asm` statements are not supported (branch that adds them) (score=3)
+   #121 [closed] A concept with the same name as a std:: class template is rejected in template <C T> (score=2)
+   #156 [open] x64-linux PGO performance: FTLC PGO gains +0.7–2.4% vs GCC +5.7–9.8% on Pikafish (-5.8% to -7.0% behind GCC PGO) (score=2)
+   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=2)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue atomic_fetch_min / atomic_fetch_min_explicit ftlc
-   status: curl-rc=7 
+2) GitHub API search atomic_fetch_min atomic_fetch_min_explicit
+   status: ok(-4) total=0
+
+3) family query on GitHub API: atomic_fetch_max/min
+   total=1
+   #1622 [open] C++26: std::atomic_fetch_max / std::atomic_fetch_min (P0493R5) free functions are missing from <atomic>
+
+KNOWN FAMILY: #1622 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

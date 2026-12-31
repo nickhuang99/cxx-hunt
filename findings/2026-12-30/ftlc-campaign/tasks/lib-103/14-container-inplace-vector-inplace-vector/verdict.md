@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **feature**：std::inplace_vector constructor（P0843R14）
-- **page**：cppreference `en/cpp/container/inplace vector/inplace vector.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/container/inplace vector/inplace vector.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/container/inplace vector/inplace vector.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/container/inplace vector/inplace vector.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

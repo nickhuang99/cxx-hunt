@@ -14,3 +14,8 @@ date: 2026-12-31
 
 2) GitHub API search repo:rysana-os/ftlc is:issue weak_ptr owner_equal
    status: ok(-4) total=None
+
+3) family query on GitHub API: owner_equal owner_hash
+   total=None
+
+KNOWN FAMILY: #1621 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

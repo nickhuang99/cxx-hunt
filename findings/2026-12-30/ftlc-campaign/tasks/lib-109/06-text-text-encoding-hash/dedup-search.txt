@@ -15,3 +15,9 @@ date: 2026-12-31
 2) GitHub API search repo:rysana-os/ftlc is:issue text_encoding
    status: ok(-4) total=1
    #1339 [open] C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)
+
+3) family query on GitHub API: text_encoding
+   total=1
+   #1339 [open] C++26: <text_encoding> / std::text_encoding missing (P1885R12, rejects-valid)
+
+KNOWN FAMILY: #1339 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

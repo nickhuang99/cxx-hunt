@@ -30,118 +30,118 @@
  },
  "02-io-basic-filebuf-native-handle": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/02-io-basic-filebuf-native-handle/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/02-io-basic-filebuf-native-handle_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:3:87: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/02-io-basic-filebuf-native-handle/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/02-io-basic-filebuf-native-handle_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  3 │ int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                          ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/02-io-basic-filebuf-native-handle/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/02-io-basic-filebuf-native-handle_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/02-io-basic-filebuf-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "03-io-basic-filebuf-native-handle-v2": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/03-io-basic-filebuf-native-handle-v2/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/03-io-basic-filebuf-native-handle-v2_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:3:87: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/03-io-basic-filebuf-native-handle-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/03-io-basic-filebuf-native-handle-v2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  3 │ int main(){ std::filebuf fb; auto h = fb.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                          ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/03-io-basic-filebuf-native-handle-v2/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/03-io-basic-filebuf-native-handle-v2_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/03-io-basic-filebuf-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "04-io-basic-fstream-native-handle": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/04-io-basic-fstream-native-handle/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/04-io-basic-fstream-native-handle_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:3:87: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/04-io-basic-fstream-native-handle/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/04-io-basic-fstream-native-handle_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_fstream<char>'\n  3 │ int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                          ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/04-io-basic-fstream-native-handle/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/04-io-basic-fstream-native-handle_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_fstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/04-io-basic-fstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "05-io-basic-fstream-native-handle-v2": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/05-io-basic-fstream-native-handle-v2/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/05-io-basic-fstream-native-handle-v2_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:3:87: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                     ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/05-io-basic-fstream-native-handle-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/05-io-basic-fstream-native-handle-v2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_fstream<char>'\n  3 │ int main(){ std::fstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                          ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/05-io-basic-fstream-native-handle-v2/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/05-io-basic-fstream-native-handle-v2_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:3:87: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:3:42: error: no member function named 'native_handle' in 'std::basic_fstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/05-io-basic-fstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "06-io-basic-fstream-rdbuf": {
@@ -175,60 +175,60 @@
  },
  "07-io-basic-ifstream-native-handle": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/07-io-basic-ifstream-native-handle/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/07-io-basic-ifstream-native-handle_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:3:88: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/07-io-basic-ifstream-native-handle/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/07-io-basic-ifstream-native-handle_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ifstream<char>'\n  3 │ int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                           ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/07-io-basic-ifstream-native-handle/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/07-io-basic-ifstream-native-handle_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ifstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/07-io-basic-ifstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "08-io-basic-ifstream-native-handle-v2": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/08-io-basic-ifstream-native-handle-v2/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/08-io-basic-ifstream-native-handle-v2_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:3:88: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/08-io-basic-ifstream-native-handle-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/08-io-basic-ifstream-native-handle-v2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ifstream<char>'\n  3 │ int main(){ std::ifstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                           ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/08-io-basic-ifstream-native-handle-v2/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/08-io-basic-ifstream-native-handle-v2_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator== | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ifstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/08-io-basic-ifstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "09-io-basic-ifstream-rdbuf": {
@@ -262,60 +262,60 @@
  },
  "10-io-basic-ofstream-native-handle": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/10-io-basic-ofstream-native-handle/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/10-io-basic-ofstream-native-handle_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:3:88: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/10-io-basic-ofstream-native-handle/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/10-io-basic-ofstream-native-handle_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ofstream<char>'\n  3 │ int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                           ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/10-io-basic-ofstream-native-handle/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/10-io-basic-ofstream-native-handle_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator==' | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ofstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/10-io-basic-ofstream-native-handle/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "11-io-basic-ofstream-native-handle-v2": {
   "gcc": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp: In function 'int main()':\n/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator=='\n    3 | int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~~^~~~~~~~~~",
-   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/11-io-basic-ofstream-native-handle-v2/gcc.out -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/install/bin/g++ -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/11-io-basic-ofstream-native-handle-v2_gcc.out -lm"
   },
   "clang": {
-   "cc": 1,
-   "run_rc": null,
-   "md5": null,
-   "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:3:88: error: invalid operands to binary expression ('native_handle_type' (aka 'int') and 'std::nullptr_t')\n    3 | int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n      |                                                                                      ~ ^  ~~~~~~~\n1 error generated.",
-   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/11-io-basic-ofstream-native-handle-v2/clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
+   "cc": 0,
+   "run_rc": 0,
+   "md5": "b026324c6904b2a9cb4b88d6d61c81d1",
+   "out": "1\n",
+   "err": "",
+   "cmd": "/mnt/sda1/gccdev/clangdev/build/clang-23.1.7/bin/clang++ -std=c++26 -O0 -nostdinc++ -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0 -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/x86_64-pc-linux-gnu -isystem /mnt/sda1/gccdev/install/include/c++/16.2.0/backward /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/11-io-basic-ofstream-native-handle-v2_clang.out -L/mnt/sda1/gccdev/install/lib64 -lstdc++ -lm"
   },
   "ftlc": {
    "cc": 1,
    "run_rc": null,
    "md5": null,
    "out": "",
-   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ofstream<char>'\n  3 │ int main(){ std::ofstream fs; auto h = fs.native_handle(); std::printf(\"%d\\n\", (int)(h == nullptr)); }\n    │                                           ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
-   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/lib-106/work/lib-106/11-io-basic-ofstream-native-handle-v2/ftlc.out"
+   "err": "/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'\n  4 │ int main(){ using H = decltype(std::declval<std::filebuf>().native_handle());\n    │                                                             ^^^^^^^^^^^^^\n    note: 1 follow-on error suppressed\n\n1 error",
+   "cmd": "/mnt/sda2/clangdev/ftlc-0.5.9/official/ftlc-x64-linux -std=c++26 -O0 /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp -o /tmp/ftlc-w3-jwWzai/fix106/11-io-basic-ofstream-native-handle-v2_ftlc.out"
   },
-  "verdict": "拒绝",
-  "note": "三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:3:88: error: invalid operands of types 'int' and 'std::nullptr_t' to binary 'operator== | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:3:43: error: no member function named 'native_handle' in 'std::basic_ofstream<char>'",
+  "verdict": "DIFF",
+  "note": "gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-106/11-io-basic-ofstream-native-handle-v2/case.cpp:4:61: error: no member function named 'native_handle' in 'std::basic_filebuf<char>'",
   "std": "c++26"
  },
  "12-io-basic-ofstream-rdbuf": {

@@ -14,3 +14,9 @@ date: 2026-12-31
 
 2) GitHub API search execution scheduler concept
    status: ok(-4) total=None
+
+3) family query on GitHub API: execution scheduler
+   total=1
+   #1620 [open] C++26: a constrained placeholder whose concept-id is not declared is accepted (`Nope auto x = 1;`)
+
+KNOWN FAMILY: #1620 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

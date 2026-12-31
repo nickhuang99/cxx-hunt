@@ -1,9 +1,0 @@
-# dedup search for std::full_extent, std::full_extent_t (container/mdspan/full extent)
-source: local cache of 1612 ftlc GitHub issues (#1216..#1612, 2026-12-30) /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
-query tokens: full extent full extent
-hits: 2
-  #701 `<version>`: 43 feature-test macros are not defined and 15 have an older value, although t
-  #791 `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layo
-
-local repo grep for known family:
-  see wave-1 batch-result.tsv notes (lib-001..lib-038) for same feature family

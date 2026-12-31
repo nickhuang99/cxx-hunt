@@ -3,7 +3,7 @@
 **判定：拒绝**
 
 - **feature**：std::ranges::generate_random（P1068R11）
-- **page**：cppreference `en/cpp/algorithm/ranges/generate random.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/algorithm/ranges/generate random.html`（镜像缺该页）
+- **page**：cppreference `en/cpp/algorithm/ranges/generate random.html`；本地镜像 `/mnt/sda3/diabloforum/cpp-20250209/en/cpp/algorithm/ranges/generate random.html`
 - **标准**：-std=c++26 -O0
 
 | 编译器 | cc | run | stdout md5(12) | stdout |

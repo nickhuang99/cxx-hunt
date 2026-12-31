@@ -19,7 +19,10 @@ int main(){ using M = std::layout_right_padded<2>::mapping<std::dextents<int,2>>
 ```
 
 ## Dedup
-see `dedup-search.txt`; local hits: ['#10', '#451', '#26', '#46', '#129']
+see `dedup-search.txt`; local hits: ['#1', '#10', '#791', '#808', '#1233']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1350 — reference it, do not re-file.

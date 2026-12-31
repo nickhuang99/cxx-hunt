@@ -20,7 +20,10 @@ int main(){ int x = 5;
 ```
 
 ## Dedup
-see `dedup-search.txt`; local hits: ['#328', '#10', '#258', '#277', '#447']
+see `dedup-search.txt`; local hits: ['#10', '#328', '#277', '#279', '#704']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1622 — reference it, do not re-file.

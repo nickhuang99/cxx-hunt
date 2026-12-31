@@ -23,3 +23,6 @@ see `dedup-search.txt`; local hits: ['#10', '#109', '#121', '#147', '#170']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1620 — reference it, do not re-file.

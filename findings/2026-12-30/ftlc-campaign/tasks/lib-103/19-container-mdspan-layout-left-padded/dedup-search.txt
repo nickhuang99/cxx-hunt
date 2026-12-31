@@ -2,15 +2,21 @@ dedup search for lib-103/19-container-mdspan-layout-left-padded
 feature: std::layout_left_padded
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=7)
-   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression (score=7)
-   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=6)
-   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class (score=6)
-   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=6)
-   #147 [closed] A concept with the same name as a class template of an outer namespace is not found in `template<C T>` (score=6)
-   #208 [closed] Linking: an archive member made from an assembly file is left out (score=6)
-   #215 [closed] Crash (signal 11) on the address of a const global with a flexible array member of pointers (score=6)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=2)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=2)
+   #36 [closed] C++: elaborated class-template specialization rejected in a template argument (score=2)
+   #51 [closed] x64-linux: `dup3`, `waitid`, `sendfile`, `renameat`, the `*64` file functions and other names are missing from the system headers (score=2)
+   #54 [open] A protected member alias template is rejected in the template parameter list of a derived class's member template (score=2)
+   #55 [closed] `>>` is not split after `typename N::X<..., bool` in a template parameter list (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue layout_left_padded ftlc
-   status: curl-rc=7 
+2) GitHub API search layout_left_padded
+   status: ok(-4) total=None
+
+3) family query on GitHub API: layout_left_padded
+   total=1
+   #1350 [open] C++26: std::layout_left_padded / layout_right_padded missing from <mdspan> (P2642R6)
+
+KNOWN FAMILY: #1350 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

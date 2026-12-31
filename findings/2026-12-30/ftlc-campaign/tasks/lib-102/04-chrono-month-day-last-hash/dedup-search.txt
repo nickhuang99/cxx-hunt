@@ -2,15 +2,22 @@ dedup search for lib-102/04-chrono-month-day-last-hash
 feature: std::hash<std::chrono::month_day_last>
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #443 [open] Linking: a gtest TestWithParam constructor cannot see an anonymous-namespace helper when its file comes before gtest-all.cc (score=7)
-   #213 [closed] Two C++ files: a namespace alias on the last line of a header is missing in the second file (score=6)
-   #2 [closed] FTLC 0.4.22 skips a second include's #else across translation units and repeatedly processes guarded Boost headers (score=5)
-   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=5)
-   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=5)
-   #221 [closed] Missing `tolower_l`, `isalpha_l`, `strcoll_l` and other `_l` functions (score=5)
-   #253 [open] Linking: a name from a header is undeclared in the third file when a header it includes tests its own macro (score=5)
-   #404 [closed] Wrong code: `template <> struct std::hash<W>` specializes a global template `hash` of the program, or is rejected if `hash` is something else (score=5)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #112 [closed] `abs` of a `std::chrono::duration` is rejected when `<cmath>` is also included (score=2)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=2)
+   #730 [closed] `std::format` prints `?` instead of throwing `std::format_error` for invalid chrono month/weekday names (score=2)
+   #753 [open] `std::chrono::parse` mis-handles field width for `%F` and `%S` (score=2)
+   #754 [open] `std::format` rejects valid chrono format strings that are only literal text (score=2)
+   #768 [open] `std::chrono::parse` rejects month/weekday names followed by other letters instead of consuming the matching name (score=2)
+   #776 [open] `std::chrono::parse` succeeds when format flags contain information the target type cannot represent (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue hash<chrono::month_day_last> ftlc
-   status: curl-rc=7 
+2) GitHub API search chrono month_day_last
+   status: ok(-4) total=0
+
+3) family query on GitHub API: chrono hash
+   total=2
+   #1342 [open] C++26: std::hash has no specialization for std::chrono value classes (P2592R3, rejects-valid)
+   #701 [open] `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+
+KNOWN FAMILY: #1342 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

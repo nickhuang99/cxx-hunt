@@ -19,7 +19,10 @@ int main(){ std::chrono::year_month_day d{std::chrono::year{2024}, std::chrono::
 ```
 
 ## Dedup
-see `dedup-search.txt`; local hits: ['#443', '#753', '#778', '#2', '#26']
+see `dedup-search.txt`; local hits: ['#10', '#753', '#778', '#112', '#279']
 
 ## Expected
 ftlc should match gcc/clang behaviour for this member in `-std=c++26`.
+
+## Known family
+Matches existing issue #1342 — reference it, do not re-file.

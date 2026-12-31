@@ -7,7 +7,7 @@
 7	std::hash<std::filesystem::path>	N/A (C++17)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904
 8	<cerrno> header	N/A (C header)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=897316929176
 9	<complex> header	N/A	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=2219b669f6ac
-10	<debugging> header	P2546R5	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: collect2: error: ld returned 1 exit status | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/10-header-debugging/case.cpp:3:13: error: use of undeclared identifier 'is_debugger_present'
+10	<debugging> header	P2546R5	0	0	1	false	DIFF	gcc/clang 接受 ftlc 拒: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/10-header-debugging/case.cpp:3:13: error: use of undeclared identifier 'is_debugger_present' ; gcc/clang linked with -lstdc++exp (libstdc++exp static lib required for C++26 <debugging>/locale::encoding)
 11	<forward_list>	N3337 23.3.4	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=7805a58bc9b1
 12	<future> header	N/A (C++11 header)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=84bc3da1b3e3
 13	Standard library header <hazard_pointer>	P2530R3 (C++26)	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/13-header-hazard-pointer/case.cpp:1:10: fatal error: hazard_pointer: No such file or directory | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/13-header-hazard-pointer/case.cpp:1:2: error: 'hazard_pointer' file not found
@@ -17,4 +17,4 @@
 17	<random> header (C++26 additions)	P2075R6 etc.	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=9f94f756379f
 18	<rcu> header	P2545R4	1	1	1	false	拒绝	三方均拒 gcc=1 clang=1 ftlc=1 ; gcc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/18-header-rcu/case.cpp:1:10: fatal error: rcu: No such file or directory | ftlc: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/18-header-rcu/case.cpp:1:2: error: 'rcu' file not found
 19	<regex> header	N/A (C++11 header)	0	0	0	true	支持	三方同编译同运行 rc=0 stdout md5=b026324c6904
-20	<simd> header	P1928R15	0	0	1	false	ftlc-unsupported	gcc/clang 接受 ftlc 缺头/文件: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/20-header-simd/case.cpp:1:2: error: 'simd' file not found
+20	<simd> header	P1928R15	0	0	1	false	ftlc-unsupported	known #937 (C++26 <simd> header missing) ; gcc/clang 接受 ftlc 缺头/文件: /home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-campaign/tasks/lib-105/20-header-simd/case.cpp:1:2: error: 'simd' file not found

@@ -17,3 +17,8 @@ date: 2026-12-31
    #411 [open] OpenMP feature request: compile parallel regions and worksharing loops in native mode
    #79 [open] Add first-class Windows (x64) support
    #218 [closed] Linking many C files is slow: each file preprocesses the same headers again (C++ files share them)
+
+3) family query on GitHub API: std::simd
+   total=None
+
+KNOWN FAMILY: #937 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)

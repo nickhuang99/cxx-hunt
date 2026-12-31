@@ -1,0 +1,18 @@
+dedup search for lib-106/04-io-basic-fstream-native-handle
+feature: std::basic_fstream::native_handle
+date: 2026-12-31
+
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=4)
+   #258 [closed] C++: a namespace member named `string_view` stops `std::basic_string_view<C>` from matching `std::string_view` (score=3)
+   #279 [open] x64-linux: `s6_addr32`, `getsubopt`, `getservbyname_r`, `<linux/capability.h>`, `<linux/aio_abi.h>` and other names are missing from the system headers (score=3)
+   #412 [closed] `std::function<int>` is rejected when only named, and `std::function<int() const>` is treated as defined (score=3)
+   #445 [open] P1689r5 scan omits named module providers, imports and partitions (score=3)
+   #684 [closed] C++ rejects inherited vector iterator types and qualified calls through an intermediate base (score=3)
+   #852 [closed] `basic_filebuf::overflow(eof)` does not consume pending output and breaks unbuffered output (score=3)
+   #1135 [open] C++23 file streams: char filebuf ignores installed codecvt conversion facet (score=3)
+
+2) GitHub API search repo:rysana-os/ftlc is:issue basic_fstream native_handle
+   status: ok(-4) total=0
+
+KNOWN FAMILY: #1345 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue native_handle)

@@ -2,15 +2,21 @@ dedup search for lib-103/20-container-mdspan-layout-right-padded
 feature: std::layout_right_padded
 date: 2026-12-31
 
-1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json, 1274 issues) keyword hits:
-   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=7)
-   #451 [open] C++26 static reflection: enumerate non-static members and splice one into an expression (score=7)
-   #26 [closed] Wrong code: `lib::S::T` inside a namespace also named `S` finds that namespace's `T` (score=6)
-   #46 [closed] `Q::strong_ordering` resolves to the built-in `std` type, not to `Q`'s own class (score=6)
-   #129 [closed] Early alias of a forward-declared class template affects name lookup in its base (score=6)
-   #147 [closed] A concept with the same name as a class template of an outer namespace is not found in `template<C T>` (score=6)
-   #215 [closed] Crash (signal 11) on the address of a const global with a flexible array member of pointers (score=6)
-   #217 [open] Wrong code when a program has C and C++ files: a static member function callback is not called when a struct member has another name in C++ (Mbed TLS) (score=6)
+1) local issue snapshot (/home/nick/workspace/01a2cbce-a31a-7b02-816d-12f5f523ccf6/findings/2026-12-30/ftlc-issue-quality/issues-2026-12-30.json) keyword hits:
+   #1 [closed] FTLC 0.4.22 crashes on a local constexpr mask in a captureless generic lambda (score=3)
+   #10 [closed] FTLC 0.4.22 fails to compile matrix products with Eigen 5: `std::is_base_of` instantiates an unrelated base (score=3)
+   #791 [open] `std::submdspan` always returns `layout_stride` instead of preserving `layout_right`/`layout_left` (score=3)
+   #808 [open] Default-constructed `std::layout_stride::mapping` leaves strides zero instead of `layout_right` strides (score=3)
+   #1233 [open] C++17: ftlc accepts std::pair construction from std::tuple (C++23 P2321R2 constructor leaks into C++17) (score=3)
+   #17 [closed] Overload resolution is ambiguous after conversion to a mutable pointer (score=2)
+   #29 [closed] `std::span<const T* const>` cannot be constructed from a range of `T*` (score=2)
+   #32 [closed] 0.4.22: reverse_iterator type mismatch, optional::operator= addressof ambiguity with Boost.Unordered, missing Elf32 types, rejected -fmodule-only, zlib/unwind gaps (score=2)
 
-2) GitHub API search repo:rysana-os/ftlc is:issue layout_right_padded ftlc
-   status: curl-rc=7 
+2) GitHub API search layout_right_padded
+   status: ok(-4) total=None
+
+3) family query on GitHub API: layout_left_padded
+   total=1
+   #1350 [open] C++26: std::layout_left_padded / layout_right_padded missing from <mdspan> (P2642R6)
+
+KNOWN FAMILY: #1350 (GitHub API search 2026-12-31: repo:rysana-os/ftlc is:issue)
