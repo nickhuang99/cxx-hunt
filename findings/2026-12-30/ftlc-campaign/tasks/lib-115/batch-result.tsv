@@ -1,0 +1,20 @@
+1	std::common_type<std::basic_const_iterator>	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+2	std::common_type<std::basic_const_iterator> (dup page)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical ; duplicate page within batch — aspect: common_with concept check
+3	iter_move(std::basic_const_iterator<Iter>)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+4	iter_move(std::basic_const_iterator<Iter>) (dup page)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical ; duplicate page within batch — aspect: iter_move type is const T&&
+5	operator+, operator-(std::basic_const_iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b039e1926876 identical
+6	operator+(difference_type, basic_const_iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 3e49d46d6c57 identical ; duplicate page within batch — aspect: n + it and it - n forms
+7	operator<,<=,>,>= (std::basic_const_iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 1830c4e23634 identical
+8	operator< mixed with base iterator	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical ; duplicate page within batch — aspect: mixed comparison basic_const_iterator vs int*
+9	operator-(std::basic_const_iterator)	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 7805a58bc9b1 identical
+10	std::const_iterator alias	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+11	std::const_sentinel	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 fa1c53cfad89 identical
+12	std::make_const_iterator	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 4439a7a296ee identical
+13	std::make_const_sentinel	P2278R4 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b026324c6904 identical
+14	std::allocation_result	P0401R6 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 a25d337c4bc3 identical
+15	std::allocator_traits	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 ac9e0dd82478 identical
+16	std::allocator_traits<Alloc>::allocate	C++11	0	0	0	true	支持	3-way cc=0 run=0 md5 b75cbbdbf799 identical
+17	std::allocator_traits<Alloc>::allocate_at_least	P0401R6 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 b75cbbdbf799 identical
+18	std::allocator_traits<Alloc>::allocate_at_least (dup page)	P0401R6 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 401be239b8c9 identical ; duplicate page within batch — aspect: allocate_at_least on vector flush / value check
+19	std::allocator<T>::allocate	N3337 (C++11)	0	0	0	true	支持	3-way cc=0 run=0 md5 84bc3da1b3e3 identical
+20	std::allocator<T>::allocate_at_least	P0401R6 (C++23)	0	0	0	true	支持	3-way cc=0 run=0 md5 c56036fe6ed0 identical
