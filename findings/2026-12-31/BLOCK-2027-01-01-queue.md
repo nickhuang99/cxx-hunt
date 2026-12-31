@@ -114,3 +114,10 @@ int main(){ v x; return x.g(c()); }
 - 查重 repo：`at_impl` 0、`boost::fusion` 0、`no matching member function for call` 无同根（#1807 是返回函数指针的成员模板、#1521/#1398 是标准库视图成员）。
 - **待发前补**：三版本复测 + godbolt 短链；**已晋升为可发 Q5**：0.5.8/0.5.9/0.5.10 均 rc=1，godbolt 短链 https://godbolt.org/z/hasc9rso5（g162/clang2318 编译成功）；正文草稿 /tmp/d19/issue_q5.md（26 行）。
 - 后台：扫描因 bash 超时 2 次被带断（进程随 bash 进程组被杀），已改用 job 通道（job-1）续跑，已 457/2162。
+
+## 扫描渐进归类（2027-01-01 03:0x CST，643/2162）
+- thread-macro 148（#2184 已知，占 ftlc 拒 180 的 82%）。
+- real_concept cannot convert 7 + `cannot convert 'T' to 'double'` 2（spherical_harmonic.hpp:40、ellint_rj.hpp:161）→ 与 Q6 同根（using std::fabs/ADL 家族），不另开。
+- `ellint_1/ellint_2/ellint_d ambiguous` 4 → 与 Q4（alias/typename 双声明）同根，不另开（ellint_1.hpp:784 return boost::math::ellint_1(k, phi, policies::policy<>()) 与 math_fwd.hpp:450 的 promote_args_t vs typename promote_args<> 双声明）。
+- fusion at_impl 11+ → Q5。
+- 4096 嵌套 3（multiprecision，ftlc 限制，非 bug）；gmp.h 缺 1（环境）。
