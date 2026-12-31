@@ -1,0 +1,10 @@
+# 11-io-ifstream-close — io/basic ifstream/close (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=80af1ea649e6e67edd2e0ed08bc98bb0 out='is_open=0\n'
+clang_run_rc=0 md5=80af1ea649e6e67edd2e0ed08bc98bb0 out='is_open=0\n'
+ftlc_run_rc=0 md5=80af1ea649e6e67edd2e0ed08bc98bb0 out='is_open=0\n'
+run_same=true
+# verdict: 支持
+# note: ifstream::close then is_open false | io-ifstream-close; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 80af1ea649e6
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

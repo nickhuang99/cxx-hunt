@@ -1,0 +1,9 @@
+# GitHub dedup — local full issues cache (1612 issues, collected 2026-12-30)
+# source: /home/nick/.gopi/sessions/01a2c69f-8c6a-7471-ac1f-43c27ec1522e/issues_all.json
+# keys: mbrtoc8 c8rtomb char8_t cuchar
+total 5
+  #16 closed C++17 treats a UTF-8 literal as char8_t instead of char
+  #701 open `<version>`: 43 feature-test macros are not defined and 15 have an older value, although the features work
+  #1136 open C++23 filesystem::path rejects a valid char8_t string_view source
+  #1215 open ftlc gives u8'a' type char8_t under -std=c++17 (should be char per N4267 / [lex.ccon])
+  #1246 open C++11: char16_t character literal outside BMP (u'\U0001F600') accepted

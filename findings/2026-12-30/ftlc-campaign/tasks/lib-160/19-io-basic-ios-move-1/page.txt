@@ -1,0 +1,2 @@
+io/basic ios/move	C++11
+basic_ios is not move-constructible (deleted copy ctor), move-assign only

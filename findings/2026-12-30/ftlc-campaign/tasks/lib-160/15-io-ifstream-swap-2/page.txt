@@ -1,0 +1,2 @@
+io/basic ifstream/swap	C++11
+ifstream::swap twice restores both

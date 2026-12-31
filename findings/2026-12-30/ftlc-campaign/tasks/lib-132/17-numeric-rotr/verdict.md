@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/numeric/rotr.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；P0896R4
+- **规范**：cppref；cppref C++20
 - **标准命令**：`-std=c++20 -O0`（三方一律）
 - **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
   - gcc run=0 md5=7e9899ef6160a5263d61d0214af76821 ; clang run=0 md5=7e9899ef6160a5263d61d0214af76821 ; ftlc run=0 md5=7e9899ef6160a5263d61d0214af76821

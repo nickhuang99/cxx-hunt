@@ -1,0 +1,2 @@
+regex/error type	C++11
+regex_constants::error_type values

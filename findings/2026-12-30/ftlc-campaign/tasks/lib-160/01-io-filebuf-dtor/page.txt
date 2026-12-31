@@ -1,0 +1,2 @@
+io/basic filebuf/~basic filebuf	C++11
+filebuf destructor closes open file

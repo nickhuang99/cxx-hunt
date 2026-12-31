@@ -1,0 +1,20 @@
+01-numeric-valarray-swap2	numeric/valarray/swap2	C++11	0	0	0	true	支持	swap(valarray&, valarray&) | numeric-valarray-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 54d3363c78b5
+02-regex-header	regex	C++11	0	0	0	true	支持	regex_search finds match position | regex-header; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 c1d598926fa6
+03-regex-basic-regex	regex/basic regex	C++11	0	0	0	true	支持	basic_regex compile + flags | regex-basic-regex; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9a9820d09e8a
+04-regex-basic-regex-swap2	regex/basic regex/swap2	C++11	0	0	0	true	支持	swap(basic_regex&, basic_regex&) | regex-basic-regex-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 4439a7a296ee
+05-regex-ecmascript	regex/ecmascript	C++11	0	0	0	true	支持	ECMAScript grammar backreference | regex-ecmascript; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8c95393e5e87
+06-regex-error-type	regex/error type	C++11	0	0	0	true	支持	regex_constants::error_type values | regex-error-type; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 edd279c6902f
+07-regex-match-flag-type	regex/match flag type	C++11	0	0	0	true	支持	match_flag_type match_not_bol | regex-match-flag-type; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2a4e6f6d262c
+08-regex-match-results	regex/match results	C++11	0	0	0	true	支持	match_results for smatch size/ready/prefix/suffix | regex-match-results; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f24766e86c16
+09-regex-match-results-swap2	regex/match results/swap2	C++11	0	0	0	true	支持	swap(match_results&, match_results&) | regex-match-results-swap2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b62f262914d8
+10-regex-regex-error	regex/regex error	C++11	0	0	0	true	支持	regex_error thrown on invalid pattern | regex-regex-error; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bf1b278c7618
+11-regex-iterator	regex/regex iterator	C++11	0	0	0	true	支持	sregex_iterator iterates all matches | regex-iterator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1a99d47657b0
+12-regex-match-1	regex/regex match	C++11	0	0	0	true	支持	regex_match full match with group | regex-match-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 438f4fc4827f
+13-regex-replace	regex/regex replace	C++11	0	0	0	true	支持	regex_replace replaces all occurrences | regex-replace; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 388971a61eda
+14-regex-search	regex/regex search	C++11	0	0	0	true	支持	regex_search finds substring | regex-search; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 bf650a1e6592
+15-regex-token-iterator	regex/regex token iterator	C++11	0	0	0	true	支持	sregex_token_iterator splits on comma | regex-token-iterator; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 1a99d47657b0
+16-regex-traits	regex/regex traits	C++11	1	1	1	n/a	拒绝	regex_traits<char> length / equivalent / translate | regex-traits; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-184/16-regex-traits/case.cpp:6:75: error: no member function named 'equivalent' in 'std::regex_traits<char>'
+17-regex-sub-match	regex/sub match	C++11	0	0	0	true	支持	sub_match members matched/length/first/second | regex-sub-match; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2566f6a55f3d
+18-regex-syntax-option-type	regex/syntax option type	C++11	0	0	0	true	支持	syntax_option_type ECMAScript flag default and explicit (extended grammar -> issue #727) | regex-syntax-option-type; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 8d324f568316
+19-std-decay-copy	standard library/decay-copy	C++23	1	1	1	n/a	拒绝	decay_copy is C++23; probed under C++11 | std-decay-copy; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-184/19-std-decay-copy/case.cpp:5:17: error: use of undeclared identifier 'ranges'
+20-string-basic-string-begin	string/basic string/begin	C++11	0	0	0	true	支持	basic_string::begin / end iteration | string-basic-string-begin; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 50f98101cb1f

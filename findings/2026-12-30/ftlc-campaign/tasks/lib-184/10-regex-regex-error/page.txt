@@ -1,0 +1,2 @@
+regex/regex error	C++11
+regex_error thrown on invalid pattern

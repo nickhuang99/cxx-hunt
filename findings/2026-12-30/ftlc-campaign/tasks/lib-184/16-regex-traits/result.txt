@@ -1,0 +1,10 @@
+# 16-regex-traits — regex/regex traits (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="tasks/lib-184/16-regex-traits/case.cpp:6:75: error: 'class std::__cxx11::regex_traits<char>' has no member named 'equivalent'"
+clang_cc=1 err="tasks/lib-184/16-regex-traits/case.cpp:6:75: error: no member named 'equivalent' in 'std::regex_traits<char>'"
+ftlc_cc=1 err="tasks/lib-184/16-regex-traits/case.cpp:6:75: error: no member function named 'equivalent' in 'std::regex_traits<char>'"
+run_same=n/a
+# verdict: 拒绝
+# note: regex_traits<char> length / equivalent / translate | regex-traits; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-184/16-regex-traits/case.cpp:6:75: error: no member function named 'equivalent' in 'std::regex_traits<char>'
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

@@ -9,4 +9,4 @@
   - gcc run=0 md5=6530074a2d9fa3e02fc1bc3a4ffc89c4 ; clang run=0 md5=6530074a2d9fa3e02fc1bc3a4ffc89c4 ; ftlc run=0 md5=6530074a2d9fa3e02fc1bc3a4ffc89c4
 - **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
 - **备注**：std::erase / std::erase_if on basic_string
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic ; 沙盒 /home/nick/.gopi/sessions/01a2cbce-b043-7b79-89ee-2cd60401a3e4/sb-zw94axfl
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic ; 沙盒 /home/nick/.gopi/sessions/01a2cbce-b043-7b79-89ee-2cd60401a3e4/sb-ydps7iij

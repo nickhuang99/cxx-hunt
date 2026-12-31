@@ -1,0 +1,2 @@
+io/basic ifstream/operator=	C++11
+ifstream move assignment

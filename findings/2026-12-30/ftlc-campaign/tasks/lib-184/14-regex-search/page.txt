@@ -1,0 +1,2 @@
+regex/regex search	C++11
+regex_search finds substring

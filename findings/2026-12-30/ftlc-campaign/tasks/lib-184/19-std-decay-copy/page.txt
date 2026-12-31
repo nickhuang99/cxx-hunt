@@ -1,0 +1,2 @@
+standard library/decay-copy	C++23
+decay_copy is C++23; probed under C++11

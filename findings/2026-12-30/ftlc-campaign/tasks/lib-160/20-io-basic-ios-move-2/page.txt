@@ -1,0 +1,2 @@
+io/basic ios/move	C++11
+basic_ios protected move assignment via derived class

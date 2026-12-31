@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/numeric/rotl.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；P0896R4
+- **规范**：cppref；cppref C++20
 - **标准命令**：`-std=c++20 -O0`（三方一律）
 - **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
   - gcc run=0 md5=c5032cc230b343a00c3612f0711d98c5 ; clang run=0 md5=c5032cc230b343a00c3612f0711d98c5 ; ftlc run=0 md5=c5032cc230b343a00c3612f0711d98c5

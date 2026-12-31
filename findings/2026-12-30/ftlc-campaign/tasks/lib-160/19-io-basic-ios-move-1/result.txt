@@ -1,0 +1,10 @@
+# 19-io-basic-ios-move-1 — io/basic ios/move (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=1 clang_cc=1 ftlc_cc=1
+gcc_cc=1 err="tasks/lib-160/19-io-basic-ios-move-1/case.cpp:7:27: error: use of deleted function 'std::basic_ios<_CharT, _Traits>::basic_ios(const std::basic_ios<_CharT, _Traits>&) [with _CharT = char; _Traits = std::char_traits<char>"
+clang_cc=1 err="tasks/lib-160/19-io-basic-ios-move-1/case.cpp:7:12: error: call to deleted constructor of 'std::ios' (aka 'basic_ios<char>')"
+ftlc_cc=1 err="tasks/lib-160/19-io-basic-ios-move-1/case.cpp:7:12: error: call to deleted copy constructor of 'std::ios'"
+run_same=n/a
+# verdict: 拒绝
+# note: basic_ios is not move-constructible (deleted copy ctor), move-assign only | io-basic-ios-move-1; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-160/19-io-basic-ios-move-1/case.cpp:7:12: error: call to deleted copy constructor of 'std::ios'
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

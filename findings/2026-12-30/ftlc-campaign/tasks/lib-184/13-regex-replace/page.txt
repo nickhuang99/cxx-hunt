@@ -1,0 +1,2 @@
+regex/regex replace	C++11
+regex_replace replaces all occurrences

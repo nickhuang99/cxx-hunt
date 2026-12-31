@@ -1,0 +1,2 @@
+io/basic fstream/basic fstream	C++11
+fstream construct+open for read/write

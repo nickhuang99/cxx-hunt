@@ -1,0 +1,2 @@
+regex/basic regex/swap2	C++11
+swap(basic_regex&, basic_regex&)

@@ -1,0 +1,2 @@
+regex/regex traits	C++11
+regex_traits<char> length / equivalent / translate

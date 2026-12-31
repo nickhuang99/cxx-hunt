@@ -1,0 +1,2 @@
+numeric/valarray/swap2	C++11
+swap(valarray&, valarray&)

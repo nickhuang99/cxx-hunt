@@ -1,0 +1,20 @@
+01-io-filebuf-dtor	io/basic filebuf/~basic filebuf	C++11	0	0	0	true	支持	filebuf destructor closes open file | io-filebuf-dtor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d61a32f92e2f
+02-io-fstream-ctor	io/basic fstream/basic fstream	C++11	0	0	0	true	支持	fstream construct+open for read/write | io-fstream-ctor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 df314d1e2493
+03-io-fstream-close	io/basic fstream/close	C++11	0	0	0	true	支持	fstream::close then is_open false | io-fstream-close; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 9206393a9e48
+04-io-fstream-operator-assign-1	io/basic fstream/operator=	C++11	0	0	0	true	支持	fstream move assignment | io-fstream-operator-assign-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 d53adc6df56d
+05-io-fstream-operator-assign-2	io/basic fstream/operator=	C++11	0	0	0	true	支持	fstream move assign from open stream keeps contents | io-fstream-operator-assign-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e05843f991a4
+06-io-fstream-swap-1	io/basic fstream/swap	C++11	0	0	0	true	支持	fstream::swap member | io-fstream-swap-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2dc28a6a75aa
+07-io-fstream-swap-2	io/basic fstream/swap	C++11	0	0	0	true	支持	fstream::swap twice restores | io-fstream-swap-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fe41ec5bbd63
+08-io-fstream-swap2-1	io/basic fstream/swap2	C++11	0	0	0	true	支持	free swap(fstream&, fstream&) | io-fstream-swap2-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2dc28a6a75aa
+09-io-fstream-swap2-2	io/basic fstream/swap2	C++11	0	0	0	true	支持	free swap on two open fstreams | io-fstream-swap2-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 648ff46ced9e
+10-io-ifstream-ctor	io/basic ifstream/basic ifstream	C++11	0	0	0	true	支持	ifstream ctor opens file for read | io-ifstream-ctor; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 b75aa167f24a
+11-io-ifstream-close	io/basic ifstream/close	C++11	0	0	0	true	支持	ifstream::close then is_open false | io-ifstream-close; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 80af1ea649e6
+12-io-ifstream-operator-assign-1	io/basic ifstream/operator=	C++11	0	0	0	true	支持	ifstream move assignment | io-ifstream-operator-assign-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 5cb7d80b0f4c
+13-io-ifstream-operator-assign-2	io/basic ifstream/operator=	C++11	0	0	0	true	支持	ifstream move assign discards previous | io-ifstream-operator-assign-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3cb169d83057
+14-io-ifstream-swap-1	io/basic ifstream/swap	C++11	0	0	0	true	支持	ifstream::swap member | io-ifstream-swap-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2dc28a6a75aa
+15-io-ifstream-swap-2	io/basic ifstream/swap	C++11	0	0	0	true	支持	ifstream::swap twice restores both | io-ifstream-swap-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 fe41ec5bbd63
+16-io-ifstream-swap2-1	io/basic ifstream/swap2	C++11	0	0	0	true	支持	free swap(ifstream&, ifstream&) | io-ifstream-swap2-1; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 2dc28a6a75aa
+17-io-ifstream-swap2-2	io/basic ifstream/swap2	C++11	0	0	0	true	支持	free swap on two open ifstreams | io-ifstream-swap2-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 648ff46ced9e
+18-io-basic-ios-init	io/basic ios/init	C++11	0	0	0	true	支持	ios_base::Init object makes std::cout usable | io-basic-ios-init; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 3a962417bc5c
+19-io-basic-ios-move-1	io/basic ios/move	C++11	1	1	1	n/a	拒绝	basic_ios is not move-constructible (deleted copy ctor), move-assign only | io-basic-ios-move-1; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-160/19-io-basic-ios-move-1/case.cpp:7:12: error: call to deleted copy constructor of 'std::ios'
+20-io-basic-ios-move-2	io/basic ios/move	C++11	1	1	1	n/a	拒绝	basic_ios protected move assignment via derived class | io-basic-ios-move-2; 三方 cc≠0 同拒：gcc rc=1 clang rc=1 ftlc rc=1；ftlc 首错: tasks/lib-160/20-io-basic-ios-move-2/case.cpp:8:3: error: call to deleted copy assignment operator of 'std::basic_ios<ch

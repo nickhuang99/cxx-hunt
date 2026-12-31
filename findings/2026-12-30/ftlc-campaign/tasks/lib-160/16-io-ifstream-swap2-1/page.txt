@@ -1,0 +1,2 @@
+io/basic ifstream/swap2	C++11
+free swap(ifstream&, ifstream&)

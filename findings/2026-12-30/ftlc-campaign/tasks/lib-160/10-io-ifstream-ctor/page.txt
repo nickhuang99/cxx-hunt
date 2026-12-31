@@ -1,0 +1,2 @@
+io/basic ifstream/basic ifstream	C++11
+ifstream ctor opens file for read

@@ -9,4 +9,4 @@
   - gcc run=0 md5=93aeef0296b924ca39461dc15f913e8d ; clang run=0 md5=93aeef0296b924ca39461dc15f913e8d ; ftlc run=0 md5=93aeef0296b924ca39461dc15f913e8d
 - **用例**：`case.cpp`；复现命令 `cmd.txt`；完整输出 `result.txt`
 - **备注**：wcsrtombs converts wide string to narrow (C locale)
-- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic ; 沙盒 /home/nick/.gopi/sessions/01a2cbce-b043-7b79-89ee-2cd60401a3e4/sb-zw94axfl
+- **环境**：ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; Linux 5.15.0-185-generic ; 沙盒 /home/nick/.gopi/sessions/01a2cbce-b043-7b79-89ee-2cd60401a3e4/sb-ydps7iij

@@ -1,0 +1,2 @@
+io/basic ifstream/close	C++11
+ifstream::close then is_open false

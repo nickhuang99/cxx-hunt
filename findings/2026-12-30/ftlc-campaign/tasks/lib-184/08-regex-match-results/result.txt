@@ -1,0 +1,10 @@
+# 08-regex-match-results — regex/match results (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=f24766e86c16d741501b98992f0e3c83 out='ready=1 size=1 prefix=a suffix=c\n'
+clang_run_rc=0 md5=f24766e86c16d741501b98992f0e3c83 out='ready=1 size=1 prefix=a suffix=c\n'
+ftlc_run_rc=0 md5=f24766e86c16d741501b98992f0e3c83 out='ready=1 size=1 prefix=a suffix=c\n'
+run_same=true
+# verdict: 支持
+# note: match_results for smatch size/ready/prefix/suffix | regex-match-results; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 f24766e86c16
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

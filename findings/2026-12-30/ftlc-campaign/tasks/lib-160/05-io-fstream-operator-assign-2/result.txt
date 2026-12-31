@@ -1,0 +1,10 @@
+# 05-io-fstream-operator-assign-2 — io/basic fstream/operator= (C++11)
+# three-way: -std=c++11 -O0; ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ headers)
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=e05843f991a449122bd2e46d5b511292 out='b_is_open=1\n'
+clang_run_rc=0 md5=e05843f991a449122bd2e46d5b511292 out='b_is_open=1\n'
+ftlc_run_rc=0 md5=e05843f991a449122bd2e46d5b511292 out='b_is_open=1\n'
+run_same=true
+# verdict: 支持
+# note: fstream move assign from open stream keeps contents | io-fstream-operator-assign-2; gcc=clang=ftlc cc=0 run=0 stdout 一致 md5 e05843f991a4
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8 ; uname -sr: Linux 5.15.0-185-generic

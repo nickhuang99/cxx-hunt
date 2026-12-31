@@ -1,0 +1,2 @@
+io/basic fstream/operator=	C++11
+fstream move assignment

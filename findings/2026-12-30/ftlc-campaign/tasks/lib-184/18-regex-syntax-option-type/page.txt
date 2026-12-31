@@ -1,0 +1,2 @@
+regex/syntax option type	C++11
+syntax_option_type ECMAScript flag default and explicit (extended grammar -> issue #727)

@@ -3,7 +3,7 @@
 **判定：支持**
 
 - **cppreference 页**：`/mnt/sda3/diabloforum/cpp-20250209/en/cpp/numeric/random.html`（本地镜像 /mnt/sda3/diabloforum/cpp-20250209/en/cpp/）
-- **规范**：cppref；P0896R4
+- **规范**：cppref；cppref C++20
 - **标准命令**：`-std=c++20 -O0`（三方一律）
 - **实测**：gcc cc=0 / clang cc=0 / ftlc cc=0 ; run_same=true
   - gcc run=0 md5=6d7fce9fee471194aa8b5b6e47267f03 ; clang run=0 md5=6d7fce9fee471194aa8b5b6e47267f03 ; ftlc run=0 md5=6d7fce9fee471194aa8b5b6e47267f03
