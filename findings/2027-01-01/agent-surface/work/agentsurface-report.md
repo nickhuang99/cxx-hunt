@@ -50,3 +50,10 @@ $ ./logtool /nope.log → cannot open /nope.log，rc=1
 ```
 对比 g++ 16.2.0：`g++ -O3` 1.88 s（冷）、`g++ -O3 -O0` 1.12 s；ftlc `-O3` 0.09 s、`-O0` 0.04 s（**~20x / ~25x**）；产物 gcc 42128 B 动态链接（依赖 libstdc++.so.6），ftlc 52864 B 静态无依赖。运行输出与退出码三例与 gcc 版逐字节一致。
 体感（L2 心得）：① 最顺的是「一条命令出静态单文件」与 `ftlc run` 的秒级增量——不用 Makefile/链接器路径/`-lstdc++`，Agent 不会卡在编译链路；② 唯一卡点是 `ftl-ts` 在本机因 12 GiB RLIMIT_AS 预留直接起不来（与 ftlc 本体无关，但要给 Agent 用 TS 需要更大地址空间或调小 arena）；③ `--diagnostics-format=json` 的 fixit 带 `applies` 字样很贴心，但拼写类不给自动修，Agent 仍要自己改一行。与 gcc 比：短生命周期的小工具/探针/校验脚本，ftlc 省事（20x 冷编译 + 零依赖产物 + JSON 诊断）；只有需要系统头/预编译库/系统 ABI 的既有项目才回到 gcc。
+
+## 4. 插件 × Agent 工具组合（05:18 CST 追加）
+`work/scan.cpp` + `work/cfg.toml`：工具把配置（`name`/`top`/`level`）用 data 插件在**编译期**读成 `constexpr`（`__load("cfg.toml")`），再照常解析参数+读日志。
+- 用 **ftlc-plugins**（含 data 插件）：`ftlc-plugins -O2 -o scan scan.cpp` → 0.095 s，50432 B 静态 ELF；`./scan sample.log` → `logscan: lines=5 / ERROR=3 INFO=1 WARN=1 / 2 ERROR disk full / 1 ERROR timeout`，rc=0；无参数 rc=2，缺文件 rc=1。
+- 用**无插件 ftlc 0.5.10** 编同一文件：明确报错 `no plugin of this ftlc reads '.toml' files: without one a file loads only as bytes, not as 'Cfg' (FTLC built with plugins reads .json, .csv and .toml)` → 说明插件是独立的编译器构建，诊断可读且给出替代。
+- 用 g++ 编同一文件：rc=1（`__load` 是插件语法），正是设计预期（配置必须在编译期，不是运行期 parse）。
+- 体感：插件把「读配置→解析→校验」从运行期搬到编译期，工具二进制里没有 TOML 解析器；代价是必须用 `ftlc-plugins` 这个自建二进制（官方 ftlc 不带插件）。
