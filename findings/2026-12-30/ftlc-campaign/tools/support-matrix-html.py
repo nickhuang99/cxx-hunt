@@ -373,9 +373,12 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
       '<span class="un">— Not tested</span></div>')
     a('<p class="sub">判定口径：只以实测行为为准 —— 测试通过=支持；测试没通过（未实现或有 bug 均算）=不支持；'
       '未测留白。语言特性与库成员页两层，来源 cppreference 特性/成员表（本地镜像 2025-02-09）与三方实测'
-      '（ftlc / gcc 16.2.0 / clang 23.1.8）。复算命令：'
-      '<code>python3 tools/lang-coverage.py</code> · <code>python3 tools/lib-untested.py</code> · '
-      '<code>python3 tools/support-matrix-html.py</code></p>')
+      '（ftlc / gcc 16.2.0 / clang 23.1.8）。</p>')
+    a('<p class="sub" id="howto-recompute"><b>How to reproduce / 如何复算</b>：'
+      '<code>python3 findings/2026-12-30/ftlc-campaign/tools/lang-coverage.py</code> · '
+      '<code>python3 findings/2026-12-30/ftlc-campaign/tools/lib-untested.py</code> · '
+      '<code>python3 findings/2026-12-30/ftlc-campaign/tools/support-matrix-html.py</code>'
+      '（run from the cxx-hunt repo root）</p>')
     a('<div class="stats">')
     a(f'<div><b>Language features</b><br>{lang_ok}/{n_lang} supported · {lang_no} not supported · {lang_un} untested</div>')
     a(f'<div><b>Library member pages</b><br>{lib_ok + lib_no}/{n_lib} tested ({lib_ok} supported, {lib_no} not) · {lib_un} untested</div>')
@@ -411,7 +414,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
             note = (f['note'] or '')
             iss = issues_html(note)
             short = esc(note[:400])
-            a(f'<td class="note">{short}{(" " + iss) if iss else ""}</td>')
+            ver = '0.5.9 x64 · ' if cls != 'untested' else ''
+            a(f'<td class="note">{ver}{short}{(" " + iss) if iss else ""}</td>')
             a('</tr>')
         a('</tbody></table></div>')
 
@@ -445,7 +449,8 @@ footer{max-width:1400px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
             a(f'<td>{esc(t)}</td>')
             a(f'<td class="c {cls}">{g} {esc(vtxt)}</td>')
             iss = issues_html(note)
-            a(f'<td class="note">{esc(note[:300])}{(" " + iss) if iss else ""}</td>')
+            ver = '0.5.9 x64 · ' if cls in ('ok', 'no') else ''
+            a(f'<td class="note">{ver}{esc(note[:300])}{(" " + iss) if iss else ""}</td>')
             a('</tr>')
         a('</tbody></table></div>')
     a('</div>')
