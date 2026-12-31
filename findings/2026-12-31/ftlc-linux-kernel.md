@@ -73,3 +73,20 @@ int main(void) {
   - 5 `file-scope asm: "\0" after a string`（已开 **#1894**）
   - 1 `.skip` directive not supported（`lib/check_signature.c`，arch/x86/include/asm/page_64.h:87，与 #1890/#1895 同族 asm 指令不支持；未新开，可归到 asm 指令家族）
 - 结论：kernel 线走到 **asm 指令支持层**（`.pushsection`/`.skip`/`~imm`/`"\0"` 拼接）与 **named address space**；要越过这层需要 ftlc 支持 GNU as 指令或 shim 掉；尚未触及 C 语义层。第三轮的 4 类归因与之前一致（#1890/#1894/#1895 已覆盖 31 中的 24）。
+
+
+## 9. 第四轮（01:3xZ）：shim 绕过 asm 层 → 600 文件扫描 + 第一个 C 语义层真 bug
+- shim（`/tmp/t1204/kshim3/inc`）：autoconf.h 去 SMP/IBT/X86_5LEVEL/RETHUNK/NAMED_AS；`linux/export.h` 空 EXPORT_SYMBOL 宏；`asm/arch_hweight.h` 用 `__builtin_popcount*`。
+- 600 个 `lib/` + `mm/` .c：**一致过 64 / 双方失败 473 / ftlc 拒 gcc 过 59 / ftlc 过 gcc 拒 4（全 TIMEOUT）**。
+- 59 个 rejects-valid 归因：
+  - 44 `cannot assemble this inline assembly: undefined label '__SCT__preempt_...'`（preempt.h 的 `asm goto` + jump label，ftlc 不认 `__SCT__` 标签；**未单独新开**，属 asm 家族）
+  - 7 `.skip`（同 #1890/#1895 家族）
+  - 3 `instruction 'outb' is not supported`（io.h:22）
+  - 2 `operand type mismatch for 'cmpxchg'`（cmpxchg-emu.c:41 / llist.c:33 cmpxchgb）
+  - 2 `.pushsection`（#1895）
+  - **1 `use of undeclared identifier '__builtin_has_attribute'`（lib/earlycpio.c:129）→ 第一个 C 语言层（非汇编）真 bug！**
+- **新 issue #1923**（godbolt https://godbolt.org/z/7x4r94bdT，comment 8240615874，C 模式 cg162/cclang2318 复核 rc=0）：
+  `__has_builtin(__builtin_has_attribute)` 求值为 **true**，但实际用 `__builtin_has_attribute(x, aligned)` 却报未声明 —— 两者自相矛盾（gcc 真支持；clang 的 `__has_builtin` 为 false 走 #else 分支）。最小 7 行 hb3.c。
+  内核上下文：`include/linux/compiler_types.h:451-455` 的 `__annotated(var, attr)` 宏；`lib/earlycpio.c:129` 用 `__annotated(...)`。
+- godbolt 坑（已记）：C 模式须用 `cg162` / `cclang2318`（C 编译器 id 带 c 前缀），`g162` 是 C++ 编译器会无视 `-std=gnu11`。
+- 结论：asm 层挡掉后，kernel 线第一次摸到 C 语义层（#1923），且是 `__has_builtin` 与实现不一致类。下一步可继续 shim outb/cmpxchg/asm goto 拿更多 C 语义层结果。
