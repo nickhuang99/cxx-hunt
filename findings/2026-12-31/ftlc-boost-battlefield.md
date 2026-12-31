@@ -202,3 +202,18 @@
 - uuid 3 个全是 `std::auto_ptr`（环境性）。
 - Boost 累计 **29 库 2976 .cpp**（2844 + 132）。
 - 今日 FTLC issue 累计 **18 条**（+ #1997）。
+
+
+## 19. 第十二轮（03:1x–03:5xZ）：format 7 / stl_interfaces 14 / qvm 135 / gil 203
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 双方拒 |
+|---|---|---|---|---|---|
+| format | 7 | 0 | 7 | 0 | 0 |
+| stl_interfaces | 14 | 9 | 4 | 1 | 0 |
+| qvm | 135 | 37 | 90 | 0 | 8 |
+| gil | 203 | 49 | 30 | 0 | 124 |
+
+- **qvm 90 个 → 新 issue #2000**（godbolt https://godbolt.org/z/heK6j4vec，comment 8242946211）：`template<class T, T> struct yes; template<class V> yes<int (*)(V&), &tr::f> check(int)` 当 `tr::f` 返回 void（类型不匹配）时，gcc/clang SFINAE 丢弃该重载 → `ref<M>::value == 0`，**ftlc 却匹配成功 value==1**（最小 10 行）。真实命中：Boost.QVM `mat_traits.hpp:43 mat_write_element_ref<M>` 用的正是这个探针，于是把「write_element 返回 void」误判为「返回引用」，`WriteElementRef=true` 分支被选中，`write_element_idx` 只给了 4 参版本，90/135 个 test 报 `no overload of 'write_element_idx' takes 3 arguments` / `no matching member template`；gcc/clang 全部编过。
+- **format 7 个 → 新 issue #2001**（godbolt https://godbolt.org/z/xWTn3sEon，comment 8242952692）：`using N::format; format f = format("x");` → ftlc `cannot convert 'std::string' to 'format' in initialization`（把 `format("x")` 当成库里的 `std::format`），gcc/clang rc=0。`format f("x")` / `{...}` 都行，只有拷贝初始化这一形态挂；任何类型名 `format`（哪怕不带 include）都触发，`B b = B("x")` 不触发。属 #91「标准库在全局命名空间」家族，已在 Dedup 里写明可合并。
+- stl_interfaces 4 个 reject：3 个 `expressions or statements nested deeper than 4096 levels`（bidirectional/random_access/static_vec/static_vec_noncopyable 的 iterator_interface 1092 行、sequence_container_interface 349 行）→ 已归 known **#1962**（jsoncons 4096 层限）；另 1 个 `compile_sfinae_path_mutable_iterator.cpp` ftlc 过 gcc 拒（三方 rc：ftlc=0 gcc=1 clang=1，gcc 报 incomplete type 'iterator<node>' in type_traits）—— 是 ftlc 过宽，未最小化，待查。
+- gil 30 个 reject-two 类别：25 个 `call to 'semantic_at_c' is ambiguous`（color_base_algorithm.hpp:262，命中 `kth_semantic_element_reference_type` + `const` 两重载在模板实参依赖下），4 个 `a class template placeholder declares no reference`（promote_integral.hpp:172），1 个 `png.h not found`（环境）。`semantic_at_c` 歧义我复现到 15 行最小例子 gil5.cpp 但**尚未收敛到无 Boost 头**（ami1/ami2 的替身都三方一致），未提 issue，列候选。
+- Boost 累计 **33 库 3336 .cpp**（2976 + 360）。今日 FTLC issue 累计 **20 条**（+ #2000 #2001）。
