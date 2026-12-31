@@ -362,4 +362,4 @@
 - charconv/test_boost_json_values.cpp:218 → **#2182**（`int d(N::L<int>::x);` expected ')' but found '::'；与既有 #1959 同根因，已关 #2182 并把非依赖最小式补进 #1959 评论 8248482191）
 - callable_traits 4 条：`using traits = function;` 报 undeclared identifier 'function'（`function<Return(Args...)>` 特化内 `using traits = function;`）——未最小化
 - function/std_bind_portable.cpp：`std::bind1st` undeclared（ftlc 无 auto_ptr/register 类，C++23 后 API 移除属预期？gcc -std=c++23 仍接受 → 疑属于 docs 的 deliberate differences，未提 issue）
-- 今日新 issue 3 条：#2181、#2183、#2184（#2182 为重复已关）；今日我方 issue 合计 36（API 实测）
+- 今日新 issue 4 条：#2181、#2182（重复 #1959 已关）、#2183、#2184；今日我方 issue 合计 37（API 实测）
