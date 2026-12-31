@@ -1,20 +1,20 @@
-01-numeric-math-ilogb	std::ilogb	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-numeric-math-isfinite	std::isfinite	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-numeric-math-isgreater	std::isgreater	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-numeric-math-isgreaterequal	std::isgreaterequal	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-numeric-math-isinf	std::isinf	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-numeric-math-isless	std::isless	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-numeric-math-islessequal	std::islessequal	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-numeric-math-islessgreater	std::islessgreater	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-numeric-math-isnan	std::isnan	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-numeric-math-isnormal	std::isnormal	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-numeric-math-isunordered	std::isunordered	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-numeric-math-ldexp	std::ldexp	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-numeric-math-ldexp	std::ldexp	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-numeric-math-lgamma	std::lgamma	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-numeric-math-lgamma	std::lgamma	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-numeric-math-logb	std::logb	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-numeric-math-logb	std::logb	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-numeric-math-modf	std::modf	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-numeric-math-modf	std::modf	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-numeric-math-nearbyint	std::nearbyint, std::nearbyintf, std::nearbyintl	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-numeric-math-ilogb	std::ilogb	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=ilogb=3
+02-numeric-math-isfinite	std::isfinite	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=one=1 inf=0 nan=0
+03-numeric-math-isgreater	std::isgreater	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=isgreater_eq=0 nan=0 eq2=0
+04-numeric-math-isgreaterequal	std::isgreaterequal	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=isgreaterequal_eq=1 nan=0 eq2=1
+05-numeric-math-isinf	std::isinf	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=inf=1 one=0 nan=0
+06-numeric-math-isless	std::isless	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=isless_eq=0 nan=0 eq2=0
+07-numeric-math-islessequal	std::islessequal	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=islessequal_eq=1 nan=0 eq2=1
+08-numeric-math-islessgreater	std::islessgreater	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=islessgreater_eq=0 nan=0 eq2=0
+09-numeric-math-isnan	std::isnan	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=nan=1 one=0
+10-numeric-math-isnormal	std::isnormal	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=one=1 zero=0 inf=0
+11-numeric-math-isunordered	std::isunordered	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=nn=0 nan=1
+12-numeric-math-ldexp	std::ldexp	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=ldexp=6.000000000000
+13-numeric-math-ldexp	std::ldexp	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=ldexp=6.000000000000
+14-numeric-math-lgamma	std::lgamma	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=lgamma=-0.120782237635
+15-numeric-math-lgamma	std::lgamma	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=lgamma=-0.120782237635
+16-numeric-math-logb	std::logb	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=logb=3.000000000000
+17-numeric-math-logb	std::logb	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=logb=3.000000000000
+18-numeric-math-modf	std::modf	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=ip=2.000000000000 fp=0.750000000000
+19-numeric-math-modf	std::modf	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=ip=2.000000000000 fp=0.750000000000
+20-numeric-math-nearbyint	std::nearbyint, std::nearbyintf, std::nearbyintl	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=a=2.000000000000 b=-2.000000000000
