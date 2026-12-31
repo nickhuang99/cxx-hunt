@@ -93,3 +93,24 @@ int main(){ a::b::T t; auto r = g(t); (void)r; }
 - 真实命中：Boost.Math `real_concept` 测试 7 例 `cannot convert 'boost::math::concepts::real_concept' to 'double'`（roots.hpp:620 / airy.hpp / beta.hpp / zeta.hpp / bessel.hpp / polygamma.hpp 等）。
 - godbolt 短链 https://godbolt.org/z/4nobcjxPr （g162 + clang2318 rc=0）。
 - 查重：repo 内 “using std::fabs” 0、“fabs” 8 条相近（#1782 own overload of fabs/sqrt/sin + integer；#1786 exp10 clash；#1781 std::fabs("a")）均不同根（#1782 是 own overload + 整型实参），**可发：Q6**。
+
+## Q5 fusion at_impl 最小化进展（2027-01-01 02:5x CST）
+- 已缩到 8 行可复现（/tmp/d19/q5t.cpp 版本 T/V 以下形态）：
+```cpp
+#include <cstddef>
+template<std::size_t J> struct store { typedef int t; };
+template<std::size_t J> store<J> f(store<J>*);
+struct v {
+    template<std::size_t J> using store_at = decltype(f<J>((store<J>*)0));
+    template<class J> typename store_at<J::value>::t& g(J) { return *(int*)0; }
+};
+struct c { static constexpr std::size_t value = 0; };
+int main(){ v x; return x.g(c()); }
+```
+- ftlc 0.5.10 rc=1 `no matching member function for call to 'g(c)'`；gcc 16.2.0 rc=0、clang 23.1.8 rc=0（仅 warning）。
+- 机理：alias template `store_at` 以 `decltype(f<J>(...))` 定义后再用 `store_at<J::value>::t` 作返回类型 → 调用时 SFINAE/替换失败（成员模板被丢弃）；把 `store_at` 换成直接 `store<J::value>` 或换成 `typename ...` 别名都 rc=0。与 Boost.Fusion `vector_data::at_impl` 的真实写法同构（`store_at = decltype(store_at_impl<J>(static_cast<vector_data*>(nullptr)))` + `typename store_at<J::value>::elem_type& at_impl(J)`）。
+- 真实命中：`boost::fusion::vector<int,char>::base::at_impl`（/tmp/d19/fu.cpp 4 行：`begin(v)` + `deref(it)` → `at_impl.hpp:53 no member function named 'at_impl'`）、spirit 大量测试。
+- 0.5.8/0.5.9/0.5.10 均 rc=1（未逐个复测 0.5.8/9 的此项，待发前补）。
+- 查重 repo：`at_impl` 0、`boost::fusion` 0、`no matching member function for call` 无同根（#1807 是返回函数指针的成员模板、#1521/#1398 是标准库视图成员）。
+- **待发前补**：三版本复测 + godbolt 短链；目前还是候选（Q5），解禁后若时间够补进队列。
+- 后台：扫描因 bash 超时 2 次被带断（进程随 bash 进程组被杀），已改用 job 通道（job-1）续跑，已 457/2162。
