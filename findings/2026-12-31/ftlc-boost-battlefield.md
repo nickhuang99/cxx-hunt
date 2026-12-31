@@ -294,3 +294,17 @@
   - **最小复现**：后置声明加默认模板参数 + `{}` 实参 → ftlc rc=1 `no matching function`，gcc 16.2 / clang 23.1.8 rc=0。**新 issue #2107**（godbolt https://godbolt.org/z/he7c3sKod，comment 8245558174）。
   - 变体矩阵：早给默认(0/0/0)、显式实参(0/0/0)、单声明(0/0/0)都对；只有「晚给默认 + {}」错。
 - 今日（12-31）FTLC issue 我方新增 **3 条**：#2008、#2013、#2094、#2107 中的 #2094/#2107 属本轮（今天前两轮 #2008/#2013）。全仓 API 今日 206 条（13:2x 实测）。
+
+## 23. 第十六轮（13:44–14:1x CST）：compute 157 / serialization 122 / unordered 106 / metaparse 103 / safe_numerics 94 / histogram 94 / url 92（共 768 个 .cpp）
+- compute 157：154 双方拒 / 3 双方过 → 0 DIFF。
+- url 92：76 双方拒 / 16 双方过 → 0 DIFF。
+- serialization 122：94/19，9 DIFF；主因 `extended_type_info_no_rtti.hpp:89 static_assert(0 == sizeof(T))`（未 export 类型的预期断言，非缺陷）、`basic_xml_iarchive.hpp:78 load_override`（同 #2108 protected 访问族）、`slist` 已移除。
+- unordered 106：88/6，12 DIFF；主因 `concurrent_node_set.hpp:950 table_` private 访问（friend `operator==` 模板定义于类外）、`invoke_swap` 无匹配、`is_nothrow_move_assignable` 等。**待二分**（下一轮）。
+- metaparse 103：96/1，6 DIFF → 已定位为 `BOOST_MPL_ASSERT((...))` 展开时 `expected an expression but found ')'`，与 `get_result<apply_wrap2<keyword<...>>>::type` 有关（单独 typedef 成立，inside assert 失败）。**待二分**。
+- safe_numerics 94：3 双方拒 / 15 双方过 / 76 DIFF → 单一根因：`checked_result_operations.hpp:67` `const enum flag {..., count} m_flag;` 的枚举常量 `count` 经 `value_type::count` 找不到 → **新 issue #2109**（godbolt https://godbolt.org/z/r6arWbKGe，comment 8245892229）。
+- histogram 94：24 双方拒 / 26 双方过 / 44 DIFF，主因 `basic_xml_iarchive.hpp:78 load_override`（= #2108 族）、`std_ostream.hpp:18 vector` 未声明（测试自带头，非库 bug）。
+- 另 **新 issue #2108**（`this->B::f(this->m)` 派生类里调 protected 基类成员被误报，godbolt https://godbolt.org/z/zEf5qGYjo，comment 8245834590）。
+
+### 12-31 今日 issue 计数（API 14:1x 实测）
+- 我方 author:nickhuang99 created:2026-12-31 = **28** 条（#1890…#2109）；全仓 created:2026-12-31 = **236**；占比 11.9%。
+- 今日两条新（本轮）：#2108、#2109。#2107/#2094 为上一轮。
