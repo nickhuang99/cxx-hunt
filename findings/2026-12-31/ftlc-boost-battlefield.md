@@ -164,6 +164,6 @@
 | container_hash | 78 | 77 | 0 | 0 | 1 |
 | multiprecision | — | 251 个 test .cpp，单文件编译极重（数百次模板实例化），4 线程扫描 30 分钟未完，为免占满宿主已 kill（job-1） | — | — | — |
 
-- **iterator 1 个 accepts-invalid 候选**：`lvalue_concept_fail.cpp` — ftlc rc=0，gcc rc=1（`invalid const_cast of an rvalue`，`iterator_concepts.hpp:89`）。这是 negative test（boost concept check 用 const_cast 故意失败触发断言）；ftlc 未诊断该 const_cast → 同类于 #1924 的 const 检查漏检家族。**未开 issue**（待判断是否属 #1924 同根/是否值得单独报）。
+- **iterator 1 个 accepts-invalid 候选**：`lvalue_concept_fail.cpp` — ftlc rc=0，gcc rc=1（`invalid const_cast of an rvalue`，`iterator_concepts.hpp:89`）。这是 negative test（boost concept check 用 const_cast 故意失败触发断言）；**已最小化并新开 #1963**（godbolt https://godbolt.org/z/PWo8c7PqP，comment 8241846155）：`template<class T> void f() { const_cast<int&>(int{}); } int main(){ f<int>(); }` ftlc rc=0、gcc/clang rc=1；非模板同式 ftlc 正确报错 → 根因=函数模板体内非依赖表达式实例化时未做语义检查（与 #1924 不同根：那是返回类型转换丢 const）。
 - algorithm 42 个全是 `std::auto_ptr`（环境性 -std=c++23）；container_hash 全一致（77/78 通过）。
 - Boost 累计扫 **21 库 2630 个 .cpp**（2453 + iterator 50 + algorithm 49 + container_hash 78）。
