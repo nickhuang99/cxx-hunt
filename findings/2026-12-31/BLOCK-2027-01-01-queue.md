@@ -183,3 +183,9 @@ int main(){ return pmr::x; }
 - 4 行：`#include <vector>` + `namespace std { int g(){ return (int)sizeof(vector<int>); } }` + `int main(){ return std::g(); }` → ftlc 0.5.8/9/10 rc=1 `use of undeclared identifier 'vector'`；gcc 16.2.0 / clang 22.1.8 rc=0；`std::vector<int>` 限定写法 rc=0；空的 `namespace std { }` 就够破坏；`string` 同。
 - godbolt https://godbolt.org/z/oT4vnzKoY （200）；命中 Boost.Histogram `libs/histogram/test/std_ostream.hpp:18`（18+ 测试）。
 - 已合并进 /tmp/d19/comment_91.md（第二条 witness），与 pmr 那条一起作为 #91 评论发出。**不占 BLOCK 队列**。
+
+## 第三轮 Boost 0.5.10 扫描收官（2027-01-01 04:13 CST）
+- 6 库 439 .cpp（url 92 / graph 113 / histogram 94 / outcome 49 / units 48 / yap 43），job-2 退出 0：ftlc 过 **217（49.4%）**｜双方过 217｜ftlc 败 gcc 过 80｜双方败 142｜无超时。
+- 80 例归类：**reopen std 13（#91 第二 witness，已并进 /tmp/d19/comment_91.md，godbolt oT4vnzKoY）**；yap transform.hpp:237 9；histogram.hpp 9；histogram detect.hpp `no overload of ref takes 0 arguments` 8（试缩 r1–r8 均 rc=0，无法在无 Boost 环境稳定缩出，暂记）；xml_iarchive load_override 4；iterator_categories 2；其它 35 逐条看过（outcome 4096 嵌套 2、xpressive protected 2、graph parameter/deduced key_type 3、units to_string ambiguous 1、histogram 若干构造诊断等）→ **无第七个干净新根因**。
+- **BLOCK 队列仍 6 条（Q1/Q3/Q4/Q5/Q6/Q7）+ #91 评论（两 witness：pmr + reopen std）+ #1905 归并**。
+- Boost 0.5.10 累计三轮 **30 库 2914 .cpp**（2162 + 313 + 439）。
