@@ -341,3 +341,7 @@
 - 另观察：`boost::hof::apply(&X_ref::f, std::ref(x))` 单独使用（不比较）ftlc 直接报 `a variadic argument of type 'int(X_ref*) X_ref::*' is not supported by FTLC yet`（未支持项，非 bug 类，记录不报）。
 - hof 剩余 2 条：`construct.cpp` 已由 #2143 覆盖；`combine.cpp` 同 #2143（`boost/hof/construct.hpp:165`）；`is_invocable.cpp:115` 同 #2143；`placeholders.cpp:461/469` 是 `static_assert` 里 constexpr 调用被 ftlc 判非恒常（warning static-assert-unchecked 同一族），待下一轮定性。
 - 今日我方 issue：29 → 33（API 实测 33 条：#1890… #2151，本轮新增 #2142/#2143/#2144/#2151 共 4 条；全仓同日 265）。
+
+## 29. parameter mp_front 二分化简结论（16:5x CST）
+- 把 Boost.Parameter 的 `make_deduced_list` 形状抽成 `mp_if<mp_empty<L>, mp_identity<int>, mp_front<L>>`（不依赖 Boost）后，**ftlc 与 gcc/clang 三家同报** `no type named 'type' in 'mp_front_impl<mp_list<>>'`——说明该 mp11 写法本身在标准下就是急切替换，不是 ftlc 独有缺陷；`mp_eval_if` 版本三家均 rc=0。
+- 因此 Boost.Parameter 的 37 DIFF 根因不是「dependent builtin trait」也不是 mp11 官方写法，而是 ftlc 在 `parameters<...>` 实例化时**更早**实例化了 `make_deduced_list<mp_list<>>`（与 #92「class templates are instantiated when named」同一族），**尚不能给出自包含最小复现**，按诚实原则不提 issue，仅记录线索「ftlc 对 make_deduced_list<mp_list<>> 的实例化时机早于 gcc/clang；-DBOOST_PARAMETER_CAN_USE_MP11=0 无效（仍走 mp11 路径）」。
