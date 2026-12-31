@@ -57,3 +57,8 @@ $ ./logtool /nope.log → cannot open /nope.log，rc=1
 - 用**无插件 ftlc 0.5.10** 编同一文件：明确报错 `no plugin of this ftlc reads '.toml' files: without one a file loads only as bytes, not as 'Cfg' (FTLC built with plugins reads .json, .csv and .toml)` → 说明插件是独立的编译器构建，诊断可读且给出替代。
 - 用 g++ 编同一文件：rc=1（`__load` 是插件语法），正是设计预期（配置必须在编译期，不是运行期 parse）。
 - 体感：插件把「读配置→解析→校验」从运行期搬到编译期，工具二进制里没有 TOML 解析器；代价是必须用 `ftlc-plugins` 这个自建二进制（官方 ftlc 不带插件）。
+
+## 5. `--diff-opt` 与诊断面补充（05:20 CST）
+- `ftlc --diff-opt ub1.cpp`（越界读 `a[3]`）：`diff-opt: -O0 and -O3 differ (usually undefined behavior in the program): standard output differs at line 1 (6 vs 2 bytes): -O0: 32766 / -O3: 0`；对无 UB 的 `ok1.cpp`：`diff-opt: -O0 and -O3 agree (5 bytes of output, exit 0)`。与 docs/agents.md 的 "a difference usually means undefined behavior" **一致**，Agent 自检 UB 的现成工具。
+- `ftlc help all` 的 diagnostics 段核实：`--diagnostics-format=json`、`-ferror-limit=N`、`--fix`、`--fix-dry-run`、`--all-candidates`、`--lib-frames`、`--raw-diagnostics`；默认开启的警告 60+ 项（unused-variable/return-type/parentheses/array-bounds/…），`-Wall` 加 17 项、`-Wextra` 加 1 项、`-Wperf` 4 项。exit status 0/1/2/4 与实测一致。
+- `--cache`/`--cache=off`/`--cache=stats`/`--cache=clear`、`FTLC_CACHE=1`、`FTLC_JOBS`、`FTLC_UNIT_JOBS`、`FTLC_RUN_CACHE_MAX`、`FTLC_CACHE_DIR`/`FTLC_CACHE_SIZE` 等 env 与文档一致（读 help 核实，未逐条实测）。
