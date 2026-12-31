@@ -47,3 +47,15 @@
 - optional 4 个 ftlc 过 gcc 拒：全是 `optional_test_fail_*.cpp` 负例（Boost 设计为编译失败）；21 个两边都拒。
 - mpl 3 个失败同一形态：`BOOST_MPL_ASSERT_RELATION(1, <, 5)` 宏展开里 `boost::mpl::assertion_failed<...>` 的 `expected ')' but found '::'`（mpl/assert.hpp:339）—— 与 #1897 同为「复杂 template-id/qualified-id 解析」区，下一轮最小化。
 - variant2 1 个：`variant_alternative<0, void>` 实例化时机（variant.hpp:151，`no type named 'type'`），下一轮复核。
+
+
+## 7. 第三轮（09:5x）：core / describe
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| core | 262 | 226 | 8 | 2 | 26 |
+| describe | 49 | 44 | 1 | 1 | 3 |
+
+- **core 8 个 rejects-valid**：6 个是 `std::auto_ptr` 未声明（`-std=c++23` 下 std::auto_ptr 已移除，`-DBOOST_NO_AUTO_PTR=1` 可绕，非 ftlc bug；与 VCMI 线同）；1 个 type_name_test abstract-type；1 个 **span_constructible_test.cpp → 新 issue #1899**（comment 8239234406）：`impl("x", (void(*)(std::is_copy_assignable<boost::span<int,4>>))0)` 触发 `boost/core/span.hpp:277 use of undeclared identifier 'span'`；static_assert / 三元里同一 trait rc=0；g++/clang rc=0。core 2 个 ftlc 过 gcc 拒 = `checked_delete_fail*.cpp` 负例。
+- **describe 1 个 rejects-valid → 新 issue #1904**（godbolt https://godbolt.org/z/n3s3EcT47，comment 8239256987）：`mfn<X, int (int)>(&X::g)` 在类同时有成员函数 + static 重载时 ftlc 选错模板（报 `no matching function ... no conversion from 'int (X::*)()' to 'int (X::*)(int)'`）；g++16.2 / clang22 rc=0。Boost.Describe `BOOST_DESCRIBE_STRUCT` 的 overloaded 测试就是该形状（`detail/pp_utilities.hpp:88`）。最小 14 行 ov5.cpp。
+- describe 1 个 accepts-invalid：`nested_enum_fail.cpp`。
+- 累计已扫 7 库 946 个 test .cpp；新增 issue 共 6 条（#1891 #1892 #1897 #1898 #1899 #1904）+ 2 个已知族评论（#410 / #1408）。
