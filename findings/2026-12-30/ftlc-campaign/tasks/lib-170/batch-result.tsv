@@ -1,20 +1,20 @@
-01-numeric-fenv-fe-exceptions	FE_DIVBYZERO / FE_INEXACT / FE_INVALID / FE_OVERFLOW / FE_UNDERFLOW / FE_ALL_EXCEPT	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-numeric-fenv-fe-round	FE_DOWNWARD / FE_TONEAREST / FE_TOWARDZERO / FE_UPWARD	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-numeric-fenv-feclearexcept	std::feclearexcept	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-numeric-fenv-feenv	std::fegetenv / std::fesetenv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-numeric-fenv-feexceptflag	std::fegetexceptflag / std::fesetexceptflag	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-numeric-fenv-feholdexcept	std::feholdexcept	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-numeric-fenv-feraiseexcept	std::feraiseexcept	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-numeric-fenv-feround	std::fegetround / std::fesetround	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-numeric-fenv-fetestexcept	std::fetestexcept	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-numeric-fenv-feupdateenv	std::feupdateenv	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-numeric-math-acos	std::acos	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-numeric-math-acosh	std::acosh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-numeric-math-acosh	std::acosh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-numeric-math-asin	std::asin	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-numeric-math-asinh	std::asinh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-numeric-math-asinh	std::asinh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-numeric-math-atan	std::atan	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-numeric-math-atan2	std::atan2, std::atan2f, std::atan2l	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-numeric-math-atanh	std::atanh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-numeric-math-atanh	std::atanh	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-numeric-fenv-fe-exceptions	FE_DIVBYZERO / FE_INEXACT / FE_INVALID / FE_OVERFLOW / FE_UNDERFLOW / FE_ALL_EXCEPT	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=got=1 clear=1
+02-numeric-fenv-fe-round	FE_DOWNWARD / FE_TONEAREST / FE_TOWARDZERO / FE_UPWARD	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=up=1 down=1 default_nearest=1
+03-numeric-fenv-feclearexcept	std::feclearexcept	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=rc=0 before=1 after=0
+04-numeric-fenv-feenv	std::fegetenv / std::fesetenv	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=get=0 set=0 restored=1
+05-numeric-fenv-feexceptflag	std::fegetexceptflag / std::fesetexceptflag	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=get=0 set=0 restored=1
+06-numeric-fenv-feholdexcept	std::feholdexcept	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=rc=0 cleared=1 restored=1
+07-numeric-fenv-feraiseexcept	std::feraiseexcept	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=rc=0 both=1
+08-numeric-fenv-feround	std::fegetround / std::fesetround	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=towardzero=1 restored=1
+09-numeric-fenv-fetestexcept	std::fetestexcept	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=underflow_only=1 none=0
+10-numeric-fenv-feupdateenv	std::feupdateenv	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=rc=0 inexact_kept=1
+11-numeric-math-acos	std::acos	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=acos=1.047197551197
+12-numeric-math-acosh	std::acosh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=acosh=1.316957896925
+13-numeric-math-acosh	std::acosh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=acosh=1.316957896925
+14-numeric-math-asin	std::asin	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=asin=0.523598775598
+15-numeric-math-asinh	std::asinh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=asinh=1.443635475179
+16-numeric-math-asinh	std::asinh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=asinh=1.443635475179
+17-numeric-math-atan	std::atan	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=atan=0.463647609001
+18-numeric-math-atan2	std::atan2, std::atan2f, std::atan2l	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=q1=0.463647609001 q2=2.677945044589
+19-numeric-math-atanh	std::atanh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=atanh=0.549306144334
+20-numeric-math-atanh	std::atanh	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=atanh=0.549306144334

@@ -1,3 +1,11 @@
-# 01-numeric-fenv-fe-exceptions
-verdict=not_run
-reason=three-way run not completed within the session budget (host load average > 400; per-page compile+run under contention)
+# 01-numeric-fenv-fe-exceptions — FE_DIVBYZERO / FE_INEXACT / FE_INVALID / FE_OVERFLOW / FE_UNDERFLOW / FE_ALL_EXCEPT (C++11 (N3337))
+# 三方实测：-std=c++11 -O0；ftlc 0.5.9 official FTLC_NOCACHE=1 / gcc 16.2.0 / clang 22.1.8 (gcc16 libstdc++ 头) / LD_LIBRARY_PATH=/mnt/sda1/gccdev/install/lib64
+cmd: see cmd.txt
+gcc_cc=0 clang_cc=0 ftlc_cc=0
+gcc_run_rc=0 md5=4c6d9d8fb92b22ef17c0f25b14b0e75d out='got=1 clear=1\n'
+clang_run_rc=0 md5=4c6d9d8fb92b22ef17c0f25b14b0e75d out='got=1 clear=1\n'
+ftlc_run_rc=0 md5=4c6d9d8fb92b22ef17c0f25b14b0e75d out='got=1 clear=1\n'
+run_same=true
+# verdict: 支持
+# note: not_run: three-way run not completed in budget
+env: ftlc 0.5.9 (x64-linux) / g++ (GCC) 16.2.0 / clang version 22.1.8

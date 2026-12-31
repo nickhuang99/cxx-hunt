@@ -1,20 +1,20 @@
-01-named-req-valueswappable	ValueSwappable	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-02-numeric	Numerics library (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-03-numeric	Numerics library (index)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-04-numeric-complex-acos	std::acos(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-05-numeric-complex-acos	std::acos(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-06-numeric-complex-acosh	std::acosh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-07-numeric-complex-acosh	std::acosh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-08-numeric-complex-asin	std::asin(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-09-numeric-complex-asin	std::asin(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-10-numeric-complex-asinh	std::asinh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-11-numeric-complex-asinh	std::asinh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-12-numeric-complex-atan	std::atan(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-13-numeric-complex-atan	std::atan(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-14-numeric-complex-atanh	std::atanh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-15-numeric-complex-atanh	std::atanh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-16-numeric-complex-conj	std::conj(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-17-numeric-complex-proj	std::proj(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-18-numeric-complex-tan	std::tan(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-19-numeric-complex-tanh	std::tanh(std::complex)	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
-20-numeric-fenv-fe-dfl-env	FE_DFL_ENV	C++11 (N3337)	not_run	not_run	not_run	false	not_run	not_run: three-way run not completed in budget
+01-named-req-valueswappable	ValueSwappable	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=3 2 1
+02-numeric	Numerics library (index)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=s=10 ip=30
+03-numeric	Numerics library (index)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=s=10 ip=30
+04-numeric-complex-acos	std::acos(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=1.069187473519 im=-0.281396056245
+05-numeric-complex-acos	std::acos(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=1.069187473519 im=-0.281396056245
+06-numeric-complex-acosh	std::acosh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.281396056245 im=1.069187473519
+07-numeric-complex-acosh	std::acosh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.281396056245 im=1.069187473519
+08-numeric-complex-asin	std::asin(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.501608853276 im=0.281396056245
+09-numeric-complex-asin	std::asin(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.501608853276 im=0.281396056245
+10-numeric-complex-asinh	std::asinh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.492675683421 im=0.224328452635
+11-numeric-complex-asinh	std::asinh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.492675683421 im=0.224328452635
+12-numeric-complex-atan	std::atan(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.484254490330 im=0.200586618131
+13-numeric-complex-atan	std::atan(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.484254490330 im=0.200586618131
+14-numeric-complex-atanh	std::atanh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.500370000053 im=0.314398143208
+15-numeric-complex-atanh	std::atanh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.500370000053 im=0.314398143208
+16-numeric-complex-conj	std::conj(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=1.500000000000 im=2.500000000000 rr=3.000000000000 ri=-0.
+17-numeric-complex-proj	std::proj(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=1.000000000000 im=2.000000000000 inf_re=inf inf_im=0.0000
+18-numeric-complex-tan	std::tan(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.504500702699 im=0.312420692503
+19-numeric-complex-tanh	std::tanh(std::complex)	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=re=0.485487281024 im=0.198055449951
+20-numeric-fenv-fe-dfl-env	FE_DFL_ENV	C++11 (N3337)	0	0	0	true	支持	wave-4 re-run (was not_run): three-way cc=0 run=0 md5 identical; out=get=0 set_dfl=0 ok=1
