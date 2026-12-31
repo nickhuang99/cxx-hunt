@@ -154,3 +154,16 @@
 - smart_ptr 1 个 accept（pointer_cast_dy_fail2）是 negative test 期望报错、ftlc 报了不同类型 → 不算缺陷。
 - boost 线累计扫 **18 库 2540 个 .cpp**（+ smart_ptr 288/type_index 13/type_erasure 60/any 40/variant 33/tuple 8/sort 11/align 16/endian 35 = 504 → 1949+504=2453）→ 更正：2453。
 - 今日 FTLC issue 累计 **13 条**：#1890 #1891 #1892 #1894 #1895 #1897 #1898 #1899 #1904 #1905 #1915 #1923 #1924 #1925 = 14 条（含 #1923 kernel `__builtin_has_attribute`）→ 14 条。
+
+
+## 16. 第九轮（02:1xZ）：iterator 50 / algorithm 49 / container_hash 78 / multiprecision（中止）
+| 库 | 测试 | 一致过 | ftlc 拒 gcc 过 | ftlc 过 gcc 拒 | 两边拒 |
+|---|---|---|---|---|---|
+| iterator | 50 | 32 | 8 | 1 | 9 |
+| algorithm | 49 | 1 | 42 | 1 | 5 |
+| container_hash | 78 | 77 | 0 | 0 | 1 |
+| multiprecision | — | 251 个 test .cpp，单文件编译极重（数百次模板实例化），4 线程扫描 30 分钟未完，为免占满宿主已 kill（job-1） | — | — | — |
+
+- **iterator 1 个 accepts-invalid 候选**：`lvalue_concept_fail.cpp` — ftlc rc=0，gcc rc=1（`invalid const_cast of an rvalue`，`iterator_concepts.hpp:89`）。这是 negative test（boost concept check 用 const_cast 故意失败触发断言）；ftlc 未诊断该 const_cast → 同类于 #1924 的 const 检查漏检家族。**未开 issue**（待判断是否属 #1924 同根/是否值得单独报）。
+- algorithm 42 个全是 `std::auto_ptr`（环境性 -std=c++23）；container_hash 全一致（77/78 通过）。
+- Boost 累计扫 **21 库 2630 个 .cpp**（2453 + iterator 50 + algorithm 49 + container_hash 78）。
