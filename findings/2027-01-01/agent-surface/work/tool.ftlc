@@ -1,0 +1,3 @@
+#!/usr/bin/env -S ftlc run
+#include <cstdio>
+int main(int argc, char** argv){ std::printf("tool args=%d\n", argc); return 0; }
