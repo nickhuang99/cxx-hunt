@@ -1,0 +1,56 @@
+{
+ "cpp/container/multiset": {
+  "file": "ex01_multiset.cpp",
+  "form": "C",
+  "output": "size = 4 (duplicates kept)\n1 1 2 3 \ncount(1) = 2\nafter erasing one 1, size = 3",
+  "raw_has_example": true,
+  "raw_bytes": 5795,
+  "revid": 193900,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/unordered_multimap": {
+  "file": "ex02_unordered_multimap.cpp",
+  "form": "C",
+  "output": "size = 3\ncount(2) = 2\nb c ",
+  "raw_has_example": true,
+  "raw_bytes": 7307,
+  "revid": 193901,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/unordered_multimap/insert": {
+  "file": "ex03_unordered_multimap_insert.cpp",
+  "form": "C",
+  "output": "size = 3, count(1) = 2",
+  "raw_has_example": true,
+  "raw_bytes": 4049,
+  "revid": 193902,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/unordered_multiset": {
+  "file": "ex04_unordered_multiset.cpp",
+  "form": "C",
+  "output": "size = 4\ncount(1) = 2\ncount(9) = 0",
+  "raw_has_example": true,
+  "raw_bytes": 6626,
+  "revid": 193903,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/unordered_multiset/insert": {
+  "file": "ex05_unordered_multiset_insert.cpp",
+  "form": "C",
+  "output": "inserted 2 -> 2, size = 3",
+  "raw_has_example": true,
+  "raw_bytes": 2884,
+  "revid": 193904,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/vector_bool/reference": {
+  "file": "ex06_vector_bool_reference.cpp",
+  "form": "C",
+  "output": "r = true\nv[1] = false",
+  "raw_has_example": true,
+  "raw_bytes": 6200,
+  "revid": 193905,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
