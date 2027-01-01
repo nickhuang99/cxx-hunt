@@ -1,0 +1,74 @@
+{
+ "cpp/iterator/move_iterator/move_iterator": {
+  "file": "ex01_move_iterator_ctor.cpp",
+  "form": "C",
+  "output": "default == default: true\n*first (as rvalue ref, not moved yet): 'alpha'\ntaken:     'alpha'\nsrc[0] now: '' (empty / moved-from)",
+  "raw_has_example": true,
+  "raw_bytes": 2578,
+  "revid": 193808,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/iterator/move_iterator/operator-": {
+  "file": "ex02_move_iterator_sub.cpp",
+  "form": "C",
+  "output": "last - first = 5\nfirst - first = 0",
+  "raw_has_example": true,
+  "raw_bytes": 1260,
+  "revid": 193810,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/iterator/move_sentinel/operator=": {
+  "file": "ex03_move_sentinel_assign.cpp",
+  "form": "C",
+  "output": "a.base() == b.base(): true\na == end(): true",
+  "raw_has_example": true,
+  "raw_bytes": 1235,
+  "revid": 193811,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/iterator/move_sentinel/base": {
+  "file": "ex04_move_sentinel_base.cpp",
+  "form": "C",
+  "output": "s.base() == v.end(): true",
+  "raw_has_example": true,
+  "raw_bytes": 835,
+  "revid": 193813,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/ctype_char/classic_table": {
+  "file": "ex06_ctype_char_classic_table.cpp",
+  "form": "C",
+  "output": "classic_table() is non-null: true\nisalpha('z'): true\nisalpha('9'): false\nisspace(' '): true",
+  "raw_has_example": true,
+  "raw_bytes": 1366,
+  "revid": 193816,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/ctype_char/ctype": {
+  "file": "ex07_ctype_char_ctor.cpp",
+  "form": "C",
+  "output": "ct.is(space, 'x') = true\nct.is(space, 'a') = false\ndefault ctype is(space, 'a') = false",
+  "raw_has_example": true,
+  "raw_bytes": 2111,
+  "revid": 193817,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/ctype_char/is": {
+  "file": "ex08_ctype_char_is.cpp",
+  "form": "C",
+  "output": "is(alpha, '7') = false\nis(alpha, 'a') = true\nrange: alpha? true false false",
+  "raw_has_example": true,
+  "raw_bytes": 2977,
+  "revid": 193819,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/ctype_char/table": {
+  "file": "ex05_ctype_char_table.cpp",
+  "form": "C",
+  "output": "table_size = 256\\ntable is non-null: true\\ntbl['a'] & alpha:  true\\ntbl['1'] & digit:  true",
+  "raw_has_example": true,
+  "raw_bytes": 1388,
+  "revid": 193814,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
