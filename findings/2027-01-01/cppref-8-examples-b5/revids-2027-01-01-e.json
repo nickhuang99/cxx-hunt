@@ -1,0 +1,90 @@
+{
+ "cpp/thread/shared_future/shared_future": {
+  "revid": 193699,
+  "timestamp": "2027-01-01T04:05:54Z",
+  "user": "Nickhuang99",
+  "revid_before": 161222,
+  "file": "ex01_shared_future.cpp",
+  "form": "B",
+  "output": "t2: hello\nt1: hello\ndefault shared_future valid = false",
+  "render_first_line": true,
+  "parse_len": 43383
+ },
+ "cpp/thread/thread/operator=": {
+  "revid": 193700,
+  "timestamp": "2027-01-01T04:06:20Z",
+  "user": "Nickhuang99",
+  "revid_before": 161284,
+  "file": "ex02_thread_operator_assign.cpp",
+  "form": "B",
+  "output": "b.joinable() before = false\na.joinable() after move-assign = false\nb.joinable() after move-assign = true\nworker thread\njoined",
+  "render_first_line": true,
+  "parse_len": 42015
+ },
+ "cpp/atomic/atomic_flag/test_and_set": {
+  "revid": 193701,
+  "timestamp": "2027-01-01T04:06:44Z",
+  "user": "Nickhuang99",
+  "revid_before": 193100,
+  "file": "ex03_atomic_flag_test_and_set.cpp",
+  "form": "B",
+  "output": "first  test_and_set(): false\nsecond test_and_set(): true\nafter clear: test_and_set(): false\nyet again:   test_and_set(): true",
+  "render_first_line": true,
+  "parse_len": 41428
+ },
+ "cpp/atomic/atomic/atomic": {
+  "revid": 193702,
+  "timestamp": "2027-01-01T04:07:10Z",
+  "user": "Nickhuang99",
+  "revid_before": 193214,
+  "file": "ex04_atomic_atomic.cpp",
+  "form": "B",
+  "output": "a = 42\nb = 42, c = 42\nstd::atomic<int> is copy-constructible: 0",
+  "render_first_line": true,
+  "parse_len": 54641
+ },
+ "cpp/atomic/atomic/operator_T": {
+  "revid": 193703,
+  "timestamp": "2027-01-01T04:07:36Z",
+  "user": "Nickhuang99",
+  "revid_before": 193111,
+  "file": "ex05_atomic_operator_T.cpp",
+  "form": "B",
+  "output": "a = 7 (operator T) == a.load() 1\nafter a = 11: 11",
+  "render_first_line": true,
+  "parse_len": 48150
+ },
+ "cpp/thread/packaged_task/swap": {
+  "revid": 193704,
+  "timestamp": "2027-01-01T04:08:08Z",
+  "user": "Nickhuang99",
+  "revid_before": 191685,
+  "file": "ex06_packaged_task_swap.cpp",
+  "form": "B",
+  "output": "f1 = 1, f2 = 2",
+  "render_first_line": true,
+  "parse_len": 40346
+ },
+ "cpp/thread/packaged_task/valid": {
+  "revid": 193705,
+  "timestamp": "2027-01-01T04:08:33Z",
+  "user": "Nickhuang99",
+  "revid_before": 191683,
+  "file": "ex07_packaged_task_valid.cpp",
+  "form": "B",
+  "output": "empty.valid() = false\ntask.valid()  = true\nafter task():   7",
+  "render_first_line": true,
+  "parse_len": 38774
+ },
+ "cpp/thread/future_error/future_error": {
+  "revid": 193706,
+  "timestamp": "2027-01-01T04:08:59Z",
+  "user": "Nickhuang99",
+  "revid_before": 160543,
+  "file": "ex08_future_error_future_error.cpp",
+  "form": "B",
+  "output": "caught future_error: std::future_error: Future already retrieved (code: Future already retrieved)\ncopy.what() == e.what(): true\nmade: Broken promise",
+  "render_first_line": true,
+  "parse_len": 40612
+ }
+}
