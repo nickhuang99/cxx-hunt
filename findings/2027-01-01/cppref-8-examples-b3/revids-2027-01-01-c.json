@@ -1,0 +1,90 @@
+{
+ "cpp/thread/unique_lock/unlock": {
+  "revid": 193683,
+  "timestamp": "2027-01-01T03:32:44Z",
+  "user": "Nickhuang99",
+  "revid_before": 175271,
+  "file": "ex01_unique_lock_unlock.cpp",
+  "form": "A",
+  "output": "owns_lock before unlock: true\nowns_lock after unlock: false",
+  "render_first_line": true,
+  "parse_len": 40701
+ },
+ "cpp/thread/shared_lock/try_lock": {
+  "revid": 193684,
+  "timestamp": "2027-01-01T03:33:11Z",
+  "user": "Nickhuang99",
+  "revid_before": 161227,
+  "file": "ex02_shared_lock_try_lock.cpp",
+  "form": "A",
+  "output": "try_lock while exclusively locked: false\ntry_lock after unlock: true",
+  "render_first_line": true,
+  "parse_len": 47936
+ },
+ "cpp/thread/shared_lock/release": {
+  "revid": 193685,
+  "timestamp": "2027-01-01T03:33:37Z",
+  "user": "Nickhuang99",
+  "revid_before": 161233,
+  "file": "ex03_shared_lock_release.cpp",
+  "form": "A",
+  "output": "owns_lock before release: true\nrelease returned &m: true, owns_lock now: false\nmutex unlocked by caller",
+  "render_first_line": true,
+  "parse_len": 41910
+ },
+ "cpp/thread/barrier/wait": {
+  "revid": 193686,
+  "timestamp": "2027-01-01T03:34:00Z",
+  "user": "Nickhuang99",
+  "revid_before": 161105,
+  "file": "ex04_barrier_wait.cpp",
+  "form": "A",
+  "output": "first arrive\ncompletion step\nsecond arrive\nwait(tok2) returned\nwait(tok1) returned",
+  "render_first_line": true,
+  "parse_len": 41484
+ },
+ "cpp/thread/barrier/arrive_and_drop": {
+  "revid": 193687,
+  "timestamp": "2027-01-01T03:34:26Z",
+  "user": "Nickhuang99",
+  "revid_before": 132840,
+  "file": "ex05_barrier_arrive_and_drop.cpp",
+  "form": "A",
+  "output": "two participants dropped\ncompletion step\nphase 1 done\ncompletion step\nphase 2 done",
+  "render_first_line": true,
+  "parse_len": 38600
+ },
+ "cpp/thread/scoped_lock/scoped_lock": {
+  "revid": 193688,
+  "timestamp": "2027-01-01T03:34:51Z",
+  "user": "Nickhuang99",
+  "revid_before": 161219,
+  "file": "ex06_scoped_lock.cpp",
+  "form": "B",
+  "output": "a=2000 b=2000",
+  "render_first_line": true,
+  "parse_len": 42617
+ },
+ "cpp/thread/latch/count_down": {
+  "revid": 193689,
+  "timestamp": "2027-01-01T03:35:15Z",
+  "user": "Nickhuang99",
+  "revid_before": 161157,
+  "file": "ex07_latch_count_down.cpp",
+  "form": "B",
+  "output": "count_down 1\ncount_down 2\nwait returned",
+  "render_first_line": true,
+  "parse_len": 37739
+ },
+ "cpp/thread/latch/wait": {
+  "revid": 193690,
+  "timestamp": "2027-01-01T03:35:41Z",
+  "user": "Nickhuang99",
+  "revid_before": 161159,
+  "file": "ex08_latch_wait.cpp",
+  "form": "B",
+  "output": "value = 42",
+  "render_first_line": true,
+  "parse_len": 36975
+ }
+}
