@@ -84,7 +84,9 @@
   "file": "ex08_time_point_round.cpp",
   "form": "C",
   "output": "1234ms -> round<seconds>:   1 s\n1234ms -> round<0.1s>:      1.2 s\n1500ms -> round<seconds>:   2 s",
-  "render_first_line": false,
-  "parse_len": 49709
+  "parse_len": 49709,
+  "render_first_line_rawhtml": false,
+  "render_first_line": true,
+  "render_note": "raw HTML has &lt;seconds&gt; escaped; unescaped+tag-stripped parse text contains \"1234ms -> round<seconds>:   1 s\" (verified)"
  }
 }
