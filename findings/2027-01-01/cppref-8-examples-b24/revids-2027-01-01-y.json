@@ -1,0 +1,74 @@
+{
+ "cpp/string/wide/wctrans": {
+  "file": "ex01_wctrans.cpp",
+  "form": "C",
+  "output": "A a\nunknown mapping name -> null",
+  "raw_has_example": true,
+  "raw_bytes": 1629,
+  "revid": 193906,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/filesystem_error/filesystem_error": {
+  "file": "ex02_filesystem_error.cpp",
+  "form": "C",
+  "output": "filesystem error: open failed: No such file or directory\ncode == no_such_file_or_directory: 1\npath1 = a.txt",
+  "raw_has_example": true,
+  "raw_bytes": 2969,
+  "revid": 193907,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/recursive_directory_iterator/increment": {
+  "file": "ex03_rdi_increment.cpp",
+  "form": "C",
+  "output": "0 a.txt recursion_pending=1\n0 sub recursion_pending=1",
+  "raw_has_example": true,
+  "raw_bytes": 2791,
+  "revid": 193908,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/recursive_directory_iterator/pop": {
+  "file": "ex04_rdi_pop.cpp",
+  "form": "C",
+  "output": "depth 0: sub\ndepth 1: b.txt\nafter pop() == end: true",
+  "raw_has_example": true,
+  "raw_bytes": 1656,
+  "revid": 193909,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/locale/facet": {
+  "file": "ex05_locale_facet.cpp",
+  "form": "C",
+  "output": "is upper('A'): true\nhas_facet<collate<char>>: true\nhas_facet<num_put<char>>: true",
+  "raw_has_example": true,
+  "raw_bytes": 2484,
+  "revid": 193910,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/numeric/random/discard_block_engine": {
+  "file": "ex06_discard_block_engine.cpp",
+  "form": "C",
+  "output": "3499211612 3890346734\n1608637542",
+  "raw_has_example": true,
+  "raw_bytes": 2451,
+  "revid": 193911,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/numeric/random/independent_bits_engine": {
+  "file": "ex07_independent_bits_engine.cpp",
+  "form": "C",
+  "output": "56422 15795",
+  "raw_has_example": true,
+  "raw_bytes": 2060,
+  "revid": 193912,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/numeric/random/subtract_with_carry_engine": {
+  "file": "ex08_subtract_with_carry_engine.cpp",
+  "form": "C",
+  "output": "3513247 6126184\n16393200",
+  "raw_has_example": true,
+  "raw_bytes": 4331,
+  "revid": 193913,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
