@@ -1,0 +1,74 @@
+{
+ "cpp/utility/functional/bit_or_void": {
+  "file": "ex01_bit_or_void.cpp",
+  "form": "C",
+  "output": "5 | 3 = 7\nbor(8, 1) = 9",
+  "raw_has_example": true,
+  "raw_bytes": 1443,
+  "revid": 193891,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/functional/bit_xor_void": {
+  "file": "ex02_bit_xor_void.cpp",
+  "form": "C",
+  "output": "5 ^ 3 = 6\nbxor(7, 7) = 0",
+  "raw_has_example": true,
+  "raw_bytes": 1421,
+  "revid": 193892,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/functional/logical_not_void": {
+  "file": "ex03_logical_not_void.cpp",
+  "form": "C",
+  "output": "false\ntrue\nfalse",
+  "raw_has_example": true,
+  "raw_bytes": 1421,
+  "revid": 193893,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/functional/logical_or_void": {
+  "file": "ex04_logical_or_void.cpp",
+  "form": "C",
+  "output": "true\nfalse",
+  "raw_has_example": true,
+  "raw_bytes": 1479,
+  "revid": 193894,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/functional/ranges/greater_equal": {
+  "file": "ex05_ranges_greater_equal.cpp",
+  "form": "C",
+  "output": "true\ntrue\nfalse\nge(2, 2.0): true",
+  "raw_has_example": true,
+  "raw_bytes": 2092,
+  "revid": 193895,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/memory/make_obj_using_allocator": {
+  "file": "ex06_make_obj_using_allocator.cpp",
+  "form": "C",
+  "output": "p = (3, 4)",
+  "raw_has_example": true,
+  "raw_bytes": 1405,
+  "revid": 193896,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/memory/uninitialized_construct_using_allocator": {
+  "file": "ex07_uninitialized_construct_using_allocator.cpp",
+  "form": "C",
+  "output": "p = (3, 4)",
+  "raw_has_example": true,
+  "raw_bytes": 1850,
+  "revid": 193897,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/multimap": {
+  "file": "ex08_multimap.cpp",
+  "form": "C",
+  "output": "count(2) = 2\n1:a 2:b 2:c \nb c ",
+  "raw_has_example": true,
+  "raw_bytes": 6247,
+  "revid": 193898,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
