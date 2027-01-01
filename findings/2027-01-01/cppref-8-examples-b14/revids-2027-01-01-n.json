@@ -1,0 +1,69 @@
+{
+ "cpp/iterator/move_iterator/operator_arith": {
+  "file": "ex01_move_iterator_arith.cpp",
+  "form": "C",
+  "output": "after += 2: *it = 'cc'\nafter -= 1: *it = 'bb'\nit + 1 -> 'cc'\nit - 1 -> 'aa'\n(it + 2) - (it) = 2",
+  "raw_has_example": true,
+  "raw_bytes": 2659,
+  "revid": 193827,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/iterator/move_iterator/operator-2": {
+  "file": "ex02_move_iterator_sentinel_sub.cpp",
+  "form": "C",
+  "output": "last - first (as sentinel - iterator): 3\nfirst - last (as iterator - sentinel): -3",
+  "raw_has_example": true,
+  "raw_bytes": 1716,
+  "revid": 193828,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/iterator/move_iterator/operator_cmp2": {
+  "file": "ex03_move_iterator_sentinel_eq.cpp",
+  "form": "C",
+  "output": "it == end:   false\nend == it:   false\nafter ++ twice, it == end: true",
+  "raw_has_example": true,
+  "raw_bytes": 1522,
+  "revid": 193829,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/string/basic_string/stoul": {
+  "file": "ex04_basic_string_stoul.cpp",
+  "form": "C",
+  "output": "stoul(\"1234abc\") = 1234, pos = 4\nstoul(\"0xFF\", base 0) = 255\nstoull(max) = 18446744073709551615\ninvalid_argument for non-numeric input",
+  "raw_has_example": true,
+  "raw_bytes": 3381,
+  "revid": 193830,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/memory/allocator_traits/allocate": {
+  "file": "ex06_allocator_traits_allocate.cpp",
+  "form": "C",
+  "output": "allocate(3) returned non-null: true\nallocate(2, hint) returned non-null: true",
+  "raw_has_example": true,
+  "raw_bytes": 2580,
+  "revid": 193832,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/memory/allocator_traits/deallocate": {
+  "file": "ex07_allocator_traits_deallocate.cpp",
+  "form": "C",
+  "output": "p[0] = 42\ndeallocate() done",
+  "raw_has_example": true,
+  "raw_bytes": 1169,
+  "revid": 193833,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/memory/allocator_traits/destroy": {
+  "file": "ex08_allocator_traits_destroy.cpp",
+  "form": "C",
+  "output": "p->v = 7\n~S(7)\ndestroyed and deallocated",
+  "raw_has_example": true,
+  "raw_bytes": 1713,
+  "revid": 193834,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/basic_syncbuf": {
+  "revid": 193831,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
