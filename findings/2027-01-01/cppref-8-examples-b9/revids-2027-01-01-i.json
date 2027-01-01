@@ -66,6 +66,9 @@
   "revid": 193735,
   "form": "B",
   "file": "ex05_char_traits_assign.cpp",
-  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)",
+  "raw_has_example": true,
+  "raw_bytes": 1337,
+  "raw_note": "raw checked after submit: 1337B, contains ===Example=== and output line"
  }
 }
