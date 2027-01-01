@@ -1,0 +1,74 @@
+{
+ "cpp/regex/basic_regex/imbue": {
+  "file": "ex01_basic_regex_imbue.cpp",
+  "form": "C",
+  "output": "match before imbue: true\nlocale: C\nlocale after imbue: C\nmatch after imbue+assign: true",
+  "raw_has_example": true,
+  "raw_bytes": 1579,
+  "revid": 193914,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_iterator/operator_cmp": {
+  "file": "ex02_regex_iterator_cmp.cpp",
+  "form": "C",
+  "output": "false\nmatches: 3\nafter loop it == end: true",
+  "raw_has_example": true,
+  "raw_bytes": 1731,
+  "revid": 193915,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/sub_match/compare": {
+  "file": "ex03_sub_match_compare.cpp",
+  "form": "C",
+  "output": "compare(\"hello\") == 0: 1\ncompare(\"world\") < 0:  1\nm[1].str(): hello",
+  "raw_has_example": true,
+  "raw_bytes": 2193,
+  "revid": 193916,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/sub_match/operator_cmp": {
+  "file": "ex04_sub_match_cmp.cpp",
+  "form": "C",
+  "output": "m[1] == m[2]: false\nm[1] != m[2]: true\nm[1] < m[2]: true\nm[0] == \"abc def\": true",
+  "raw_has_example": true,
+  "raw_bytes": 13777,
+  "revid": 193917,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_traits/getloc": {
+  "file": "ex05_regex_traits_getloc.cpp",
+  "form": "C",
+  "output": "locale: C\nafter imbue: C",
+  "raw_has_example": true,
+  "raw_bytes": 1002,
+  "revid": 193918,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_traits/transform": {
+  "file": "ex06_regex_traits_transform.cpp",
+  "form": "C",
+  "output": "key length = 5\nkey[0]==key[1]: false",
+  "raw_has_example": true,
+  "raw_bytes": 2039,
+  "revid": 193919,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_traits/translate": {
+  "file": "ex07_regex_traits_translate.cpp",
+  "form": "C",
+  "output": "translate('a') == 'a': 1\ntranslate_nocase('A') == translate_nocase('a'): 1",
+  "raw_has_example": true,
+  "raw_bytes": 1286,
+  "revid": 193920,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_traits/imbue": {
+  "file": "ex08_regex_traits_imbue.cpp",
+  "form": "C",
+  "output": "initial locale: C\nafter imbue:    C\nisctype('a', alnum): true\nisctype('1', alnum): true",
+  "raw_has_example": true,
+  "raw_bytes": 1494,
+  "revid": 193921,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
