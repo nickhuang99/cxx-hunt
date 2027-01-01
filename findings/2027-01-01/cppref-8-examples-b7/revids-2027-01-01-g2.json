@@ -1,0 +1,46 @@
+{
+ "cpp/utility/functional/negate": {
+  "revid": 193719,
+  "timestamp": "2027-01-01T04:37:21Z",
+  "user": "Nickhuang99",
+  "revid_before": 184746,
+  "file": "ex01_functional_negate.cpp",
+  "form": "B",
+  "output": "neg(5) = -5\n-neg(5) = 5\nnegate<int>{}(10) = -10",
+  "render_first_line": true,
+  "parse_len": 72476
+ },
+ "cpp/utility/functional/not_equal_to": {
+  "revid": 193720,
+  "timestamp": "2027-01-01T04:37:48Z",
+  "user": "Nickhuang99",
+  "revid_before": 184753,
+  "file": "ex02_functional_not_equal_to.cpp",
+  "form": "B",
+  "output": "neq(1, 1) = false\nneq(1, 2) = true\nnot_equal_to<int>{}(3, 4) = true",
+  "render_first_line": true,
+  "parse_len": 77630
+ },
+ "cpp/utility/functional/less_equal": {
+  "revid": 193721,
+  "timestamp": "2027-01-01T04:38:14Z",
+  "user": "Nickhuang99",
+  "revid_before": 173636,
+  "file": "ex03_functional_less_equal.cpp",
+  "form": "B",
+  "output": "le(1, 2) = true\nle(2, 2) = true\nle(3, 2) = false",
+  "render_first_line": true,
+  "parse_len": 77034
+ },
+ "cpp/utility/functional/greater_equal": {
+  "revid": 193722,
+  "timestamp": "2027-01-01T04:38:42Z",
+  "user": "Nickhuang99",
+  "revid_before": 173635,
+  "file": "ex04_functional_greater_equal.cpp",
+  "form": "B",
+  "output": "ge(3, 2) = true\nge(2, 2) = true\nge(1, 2) = false",
+  "render_first_line": true,
+  "parse_len": 77099
+ }
+}

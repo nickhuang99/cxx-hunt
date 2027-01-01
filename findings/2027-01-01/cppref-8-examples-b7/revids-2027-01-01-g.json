@@ -1,0 +1,46 @@
+{
+ "cpp/memory/pointer_traits/pointer_to": {
+  "revid": 193715,
+  "timestamp": "2027-01-01T04:35:32Z",
+  "user": "Nickhuang99",
+  "revid_before": 190448,
+  "file": "ex05_pointer_traits_pointer_to.cpp",
+  "form": "B",
+  "output": "*p = 42\n*f.p = 42\np == &x: true",
+  "render_first_line": true,
+  "parse_len": 50128
+ },
+ "cpp/utility/functional/equal_to": {
+  "revid": 193716,
+  "timestamp": "2027-01-01T04:35:56Z",
+  "user": "Nickhuang99",
+  "revid_before": 184752,
+  "file": "ex06_equal_to.cpp",
+  "form": "B",
+  "output": "eq(1, 1) = true\neq(1, 2) = false\neq(\"ab\"s, \"ab\"s) = true\nequal_to<int>{}(3, 3) = true",
+  "render_first_line": true,
+  "parse_len": 79377
+ },
+ "cpp/utility/functional/greater": {
+  "revid": 193717,
+  "timestamp": "2027-01-01T04:36:24Z",
+  "user": "Nickhuang99",
+  "revid_before": 173633,
+  "file": "ex07_greater.cpp",
+  "form": "B",
+  "output": "gt(3, 2) = true\ngt(2, 3) = false\ngt(2, 2) = false\nsorted descending: 3 2 1",
+  "render_first_line": true,
+  "parse_len": 79272
+ },
+ "cpp/utility/functional/plus": {
+  "revid": 193718,
+  "timestamp": "2027-01-01T04:36:50Z",
+  "user": "Nickhuang99",
+  "revid_before": 184744,
+  "file": "ex08_plus.cpp",
+  "form": "B",
+  "output": "add(2, 3) = 5\nadd(std::string(\"a\"), \"b\") = ab\nplus<int>{}(10, 20) = 30",
+  "render_first_line": true,
+  "parse_len": 74550
+ }
+}
