@@ -1,0 +1,52 @@
+{
+ "cpp/thread/stop_source/stop_source": {
+  "revid": 193670,
+  "timestamp": "2027-01-01T03:06:28Z",
+  "user": "Nickhuang99",
+  "revid_before": 189449,
+  "file": "ex01_stop_source_stop_source.cpp",
+  "output": "a: stop_possible=true stop_requested=false\nb: stop_possible=false\na == c: true\nafter move: a.stop_possible=false d == c: true",
+  "render_first_line": true,
+  "parse_len": 46867
+ },
+ "cpp/thread/stop_token/stop_token": {
+  "revid": 193671,
+  "timestamp": "2027-01-01T03:06:53Z",
+  "user": "Nickhuang99",
+  "revid_before": 161275,
+  "file": "ex02_stop_token_stop_token.cpp",
+  "output": "empty: stop_possible=false stop_requested=false\ncopy == moved: true\ntok after move: stop_possible=false",
+  "render_first_line": true,
+  "parse_len": 41829
+ },
+ "cpp/thread/stop_callback/stop_callback": {
+  "revid": 193672,
+  "timestamp": "2027-01-01T03:07:19Z",
+  "user": "Nickhuang99",
+  "revid_before": 189926,
+  "file": "ex03_stop_callback_stop_callback.cpp",
+  "output": "requesting stop...\ncallback on request_stop\nalready requested\ndone",
+  "render_first_line": true,
+  "parse_len": 44500
+ },
+ "cpp/thread/stop_callback/~stop_callback": {
+  "revid": 193673,
+  "timestamp": "2027-01-01T03:07:43Z",
+  "user": "Nickhuang99",
+  "revid_before": 161247,
+  "file": "ex04_stop_callback_dtor.cpp",
+  "output": "callback registered\ncallback calls after destruction: 0",
+  "render_first_line": true,
+  "parse_len": 35759
+ },
+ "cpp/atomic/atomic_ref/operator_arith": {
+  "revid": 193674,
+  "timestamp": "2027-01-01T03:08:07Z",
+  "user": "Nickhuang99",
+  "revid_before": 193114,
+  "file": "ex05_atomic_ref_operator_arith.cpp",
+  "output": "++ref  -> 11 (value 11)\nref--  -> 11 (value 10)\n--ref  -> 9 (value 9)\nref++  -> 9 (value 10)",
+  "render_first_line": false,
+  "parse_len": 57409
+ }
+}
