@@ -1,0 +1,219 @@
+# 203 页 example 的 `|p=true` 机械套用清单（2027-01-02 00:3xZ，本地整理，未做任何 cppref 写入）
+
+依据：28 个 submit 脚本（/tmp/submit_0101*.py 全部含 `|p=true\n}}`）→ 203 页全部被加了 p=true。Cubbi 2026-12-27 与 2027-01-01 两帖：p=true 只应在输出真的可能不同（实现/平台/随机/地址）时才加；他实测「76 例里 59 例不需要」，随后「204 例」。
+
+## 分类（按源码静态启发式，待解封后逐页复核）
+
+| 类 | 页数 | 处理 |
+|---|---|---|
+| 输出完全确定（**建议删 p=true**）| 164 | 解封后逐页把 `\|p=true` 删掉 |
+| 输出可能依实现/平台（**保留 p=true**）| 39 | 不动 |
+
+### A. 建议删 p=true（164 页）
+
+- cpp/thread/stop_source/stop_source (revid 193670)
+- cpp/thread/stop_token/stop_token (revid 193671)
+- cpp/thread/stop_callback/stop_callback (revid 193672)
+- cpp/thread/stop_callback/~stop_callback (revid 193673)
+- cpp/atomic/atomic_ref/operator_arith (revid 193674)
+- cpp/error/exception/exception (revid 193739)
+- cpp/error/exception/operator= (revid 193740)
+- cpp/error/exception/what (revid 193741)
+- cpp/error/logic_error (revid 193742)
+- cpp/error/runtime_error (revid 193743)
+- cpp/error/error_code/error_code (revid 193744)
+- cpp/error/error_condition/error_condition (revid 193745)
+- cpp/io/basic_ios/move (revid 193750)
+- cpp/io/basic_ios/swap (revid 193751)
+- cpp/io/basic_ios/init (revid 193752)
+- cpp/io/basic_stringbuf/view (revid 193753)
+- cpp/io/basic_iostream/basic_iostream (revid 193754)
+- cpp/io/ios_base/Init (revid 193755)
+- cpp/io/basic_osyncstream/rdbuf (revid 193778)
+- cpp/io/basic_osyncstream/~basic_osyncstream (revid 193779)
+- cpp/io/basic_syncbuf/emit (revid 193781)
+- cpp/io/basic_syncbuf/get_wrapped (revid 193782)
+- cpp/io/basic_syncbuf/set_emit_on_sync (revid 193789)
+- cpp/io/basic_syncbuf/sync (revid 193791)
+- cpp/io/manip/emit_on_flush (revid 193792)
+- cpp/io/manip/flush_emit (revid 193794)
+- cpp/iterator/move_iterator/move_iterator (revid 193808)
+- cpp/iterator/move_iterator/operator- (revid 193810)
+- cpp/iterator/move_sentinel/operator= (revid 193811)
+- cpp/iterator/move_sentinel/base (revid 193813)
+- cpp/iterator/move_iterator/operator_arith (revid 193827)
+- cpp/iterator/move_iterator/operator-2 (revid 193828)
+- cpp/iterator/move_iterator/operator_cmp2 (revid 193829)
+- cpp/string/basic_string/stoul (revid 193830)
+- cpp/memory/allocator_traits/allocate (revid 193832)
+- cpp/memory/allocator_traits/deallocate (revid 193833)
+- cpp/memory/allocator_traits/destroy (revid 193834)
+- cpp/io/basic_syncbuf/basic_syncbuf (revid 193831)
+- cpp/io/basic_syncbuf/operator= (revid 193835)
+- cpp/io/basic_syncbuf/~basic_syncbuf (revid 193836)
+- cpp/io/basic_syncbuf/get_allocator (revid 193837)
+- cpp/utility/compare/compare_partial_order_fallback (revid 193838)
+- cpp/utility/compare/compare_strong_order_fallback (revid 193839)
+- cpp/container/multiset/insert (revid 193842)
+- cpp/filesystem/directory_entry/directory_entry (revid 193843)
+- cpp/filesystem/directory_entry/refresh (revid 193844)
+- cpp/filesystem/file_status/file_status (revid 193845)
+- cpp/filesystem/file_status/type (revid 193846)
+- cpp/filesystem/filesystem_error/operator= (revid 193847)
+- cpp/filesystem/directory_iterator/increment (revid 193848)
+- cpp/filesystem/directory_iterator/directory_iterator (revid 193849)
+- cpp/filesystem/directory_entry/operator= (revid 193850)
+- cpp/regex/basic_regex/assign (revid 193851)
+- cpp/regex/basic_regex/flags (revid 193852)
+- cpp/regex/basic_regex/swap (revid 193854)
+- cpp/regex/match_results/swap (revid 193855)
+- cpp/regex/regex_error/operator= (revid 193856)
+- cpp/regex/match_results/swap2 (revid 193857)
+- cpp/regex/match_results/length (revid 193858)
+- cpp/thread/jthread/~jthread (revid 193859)
+- cpp/thread/promise/swap (revid 193860)
+- cpp/thread/shared_future/get (revid 193861)
+- cpp/thread/shared_lock/mutex (revid 193862)
+- cpp/thread/unique_lock/mutex (revid 193863)
+- cpp/thread/unique_lock/release (revid 193864)
+- cpp/thread/future_error/operator= (revid 193865)
+- cpp/thread/packaged_task/operator= (revid 193866)
+- cpp/thread/future/share (revid 193867)
+- cpp/thread/shared_lock/try_lock_for (revid 193869)
+- cpp/thread/unique_lock/try_lock_for (revid 193871)
+- cpp/thread/shared_timed_mutex/lock_shared (revid 193873)
+- cpp/thread/shared_mutex/unlock_shared (revid 193874)
+- cpp/thread/future_errc (revid 193875)
+- cpp/thread/shared_lock/swap (revid 193876)
+- cpp/thread/shared_timed_mutex/try_lock_shared (revid 193877)
+- cpp/thread/shared_timed_mutex/try_lock_shared_for (revid 193878)
+- cpp/thread/shared_timed_mutex/unlock_shared (revid 193880)
+- cpp/utility/functional/logical_and_void (revid 193883)
+- cpp/utility/functional/bit_not_void (revid 193884)
+- cpp/utility/functional/ranges/equal_to (revid 193885)
+- cpp/utility/functional/ranges/less (revid 193886)
+- cpp/utility/functional/reference_wrapper/deduction_guides (revid 193887)
+- cpp/utility/variadic/va_list (revid 193888)
+- cpp/utility/functional/ranges/not_equal_to (revid 193889)
+- cpp/utility/functional/ranges/less_equal (revid 193890)
+- cpp/utility/functional/bit_or_void (revid 193891)
+- cpp/utility/functional/bit_xor_void (revid 193892)
+- cpp/utility/functional/logical_not_void (revid 193893)
+- cpp/utility/functional/logical_or_void (revid 193894)
+- cpp/utility/functional/ranges/greater_equal (revid 193895)
+- cpp/memory/make_obj_using_allocator (revid 193896)
+- cpp/container/multimap (revid 193898)
+- cpp/container/multiset (revid 193900)
+- cpp/container/vector_bool/reference (revid 193905)
+- cpp/string/wide/wctrans (revid 193906)
+- cpp/filesystem/filesystem_error/filesystem_error (revid 193907)
+- cpp/filesystem/recursive_directory_iterator/increment (revid 193908)
+- cpp/filesystem/recursive_directory_iterator/pop (revid 193909)
+- cpp/numeric/random/subtract_with_carry_engine (revid 193913)
+- cpp/regex/regex_iterator/operator_cmp (revid 193915)
+- cpp/regex/sub_match/compare (revid 193916)
+- cpp/regex/sub_match/operator_cmp (revid 193917)
+- cpp/regex/regex_traits/transform (revid 193919)
+- cpp/regex/regex_traits/translate (revid 193920)
+- cpp/regex/regex_traits/translate_nocase (revid 193922)
+- cpp/memory/uses_allocator_construction_args (revid 193924)
+- cpp/io/basic_streambuf/basic_streambuf (revid 193925)
+- cpp/io/basic_filebuf/overflow (revid 193926)
+- cpp/iterator/indirectly_readable_traits (revid 193923)
+- cpp/memory/shared_ptr/atomic (revid 193927)
+- cpp/experimental/observer_ptr (revid 193928)
+- cpp/experimental/negation (revid 193929)
+- cpp/thread/unique_lock/unlock (revid 193683)
+- cpp/thread/shared_lock/release (revid 193685)
+- cpp/thread/barrier/wait (revid 193686)
+- cpp/thread/barrier/arrive_and_drop (revid 193687)
+- cpp/thread/latch/count_down (revid 193689)
+- cpp/thread/promise/promise (revid 193692)
+- cpp/thread/future/future (revid 193693)
+- cpp/atomic/atomic_flag/atomic_flag (revid 193694)
+- cpp/atomic/atomic_flag/clear (revid 193695)
+- cpp/atomic/atomic/store (revid 193697)
+- cpp/chrono/time_point/round (revid 193698)
+- cpp/atomic/atomic_flag/test_and_set (revid 193701)
+- cpp/atomic/atomic/atomic (revid 193702)
+- cpp/atomic/atomic/operator_T (revid 193703)
+- cpp/thread/packaged_task/swap (revid 193704)
+- cpp/thread/packaged_task/valid (revid 193705)
+- cpp/thread/future_error/future_error (revid 193706)
+- cpp/chrono/duration/min (revid 193707)
+- cpp/chrono/duration_values (revid 193708)
+- cpp/memory/allocator/allocate (revid 193709)
+- cpp/memory/weak_ptr/operator= (revid 193710)
+- cpp/thread/latch/try_wait (revid 193713)
+- cpp/thread/latch/max (revid 193714)
+- cpp/utility/functional/equal_to (revid 193716)
+- cpp/utility/functional/greater (revid 193717)
+- cpp/utility/functional/plus (revid 193718)
+- cpp/utility/functional/negate (revid 193719)
+- cpp/utility/functional/not_equal_to (revid 193720)
+- cpp/utility/functional/less_equal (revid 193721)
+- cpp/utility/functional/greater_equal (revid 193722)
+- cpp/utility/functional/divides (revid 193723)
+- cpp/utility/functional/multiplies (revid 193724)
+- cpp/utility/functional/minus (revid 193725)
+- cpp/utility/functional/modulus (revid 193726)
+- cpp/utility/functional/bit_and (revid 193727)
+- cpp/utility/functional/bit_or (revid 193728)
+- cpp/utility/functional/bit_xor (revid 193729)
+- cpp/utility/functional/logical_and (revid 193730)
+- cpp/string/char_traits/compare (revid 193731)
+- cpp/string/char_traits/find (revid 193732)
+- cpp/string/char_traits/copy (revid 193733)
+- cpp/string/char_traits/move (revid 193734)
+- cpp/string/char_traits/to_char_type (revid 193736)
+- cpp/string/char_traits/to_int_type (revid 193737)
+- cpp/string/char_traits/eof (revid 193738)
+- cpp/string/char_traits/assign (revid 193735)
+- cpp/thread/stop_source/stop_requested (revid 193675)
+- cpp/thread/stop_source/stop_possible (revid 193676)
+- cpp/thread/shared_lock/unlock (revid 193678)
+- cpp/thread/barrier/arrive (revid 193679)
+- cpp/ranges/view_interface/front (revid 193680)
+- cpp/ranges/view_interface/size (revid 193681)
+
+### B. 保留 p=true（39 页，带标记）
+
+- cpp/io/basic_ios/narrow (revid 193761) — 标记: locale
+- cpp/io/basic_ios/widen (revid 193749) — 标记: locale
+- cpp/io/streamoff (revid 193756) — 标记: size
+- cpp/locale/ctype_char/classic_table (revid 193816) — 标记: locale
+- cpp/locale/ctype_char/ctype (revid 193817) — 标记: locale
+- cpp/locale/ctype_char/is (revid 193819) — 标记: locale
+- cpp/locale/ctype_char/table (revid 193814) — 标记: locale
+- cpp/locale/wstring_convert/state (revid 193840) — 标记: locale
+- cpp/locale/wbuffer_convert/state (revid 193841) — 标记: locale
+- cpp/regex/basic_regex/getloc (revid 193853) — 标记: locale
+- cpp/thread/promise/set_exception_at_thread_exit (revid 193868) — 标记: thread
+- cpp/thread/shared_lock/try_lock_until (revid 193870) — 标记: clock
+- cpp/thread/unique_lock/try_lock_until (revid 193872) — 标记: clock
+- cpp/thread/shared_timed_mutex/try_lock_shared_until (revid 193879) — 标记: clock
+- cpp/atomic/atomic_flag_wait (revid 193881) — 标记: thread
+- cpp/atomic/atomic_flag_notify_one (revid 193882) — 标记: thread
+- cpp/memory/uninitialized_construct_using_allocator (revid 193897) — 标记: address,size
+- cpp/container/unordered_multimap (revid 193901) — 标记: unordered
+- cpp/container/unordered_multimap/insert (revid 193902) — 标记: unordered
+- cpp/container/unordered_multiset (revid 193903) — 标记: unordered
+- cpp/container/unordered_multiset/insert (revid 193904) — 标记: unordered
+- cpp/locale/locale/facet (revid 193910) — 标记: locale
+- cpp/numeric/random/discard_block_engine (revid 193911) — 标记: random
+- cpp/numeric/random/independent_bits_engine (revid 193912) — 标记: random
+- cpp/regex/basic_regex/imbue (revid 193914) — 标记: locale
+- cpp/regex/regex_traits/getloc (revid 193918) — 标记: locale
+- cpp/regex/regex_traits/imbue (revid 193921) — 标记: locale
+- cpp/thread/shared_lock/try_lock (revid 193684) — 标记: thread
+- cpp/thread/scoped_lock/scoped_lock (revid 193688) — 标记: thread
+- cpp/thread/latch/wait (revid 193690) — 标记: thread
+- cpp/thread/thread/id (revid 193691) — 标记: clock,thread
+- cpp/atomic/atomic/load (revid 193696) — 标记: thread
+- cpp/thread/shared_future/shared_future (revid 193699) — 标记: thread
+- cpp/thread/thread/operator= (revid 193700) — 标记: thread
+- cpp/thread/latch/arrive_and_wait (revid 193712) — 标记: thread
+- cpp/locale/moneypunct (revid 193711) — 标记: locale
+- cpp/memory/pointer_traits/pointer_to (revid 193715) — 标记: address
+- cpp/thread/shared_mutex/try_lock_shared (revid 193677) — 标记: thread
+- cpp/container/mdspan/default_accessor (revid 193682) — 标记: misc
