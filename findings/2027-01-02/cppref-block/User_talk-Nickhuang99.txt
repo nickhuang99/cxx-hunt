@@ -1,0 +1,21 @@
+==HTML escape sequences==
+Hi, could you please not add spurious HTML escape sequences? Several of your recent edits replaced <code><</code> with <code>&amp;lt;</code> and <code>&</code> with <code>&amp;amp;</code> in existing wikitext (titles, declarations, prose), for example:
+* [[Special:Diff/192611]] (cpp/chrono/time_point/common_type)
+* [[Special:Diff/192612]] (cpp/atomic/atomic_ref/fetch_sub)
+* [[Special:Diff/192613]] (cpp/chrono/time_point/operator_arith)
+* [[Special:Diff/192614]] (cpp/chrono/time_point/operator_inc_dec)
+* [[Special:Diff/192615]] (cpp/atomic/atomic_notify_all)
+The pages render the same, but the source becomes harder to read and edit. Wikitext takes <code><</code> and <code>&</code> as-is in these places.
+
+--[[User:Cubbi|Cubbi]] ([[User talk:Cubbi|talk]]) 00:07, 24 December 2026 (UTC)
+
+==Possible output==
+Thank you for all the new examples! One request: please don't add {{tt|<nowiki>|p=true</nowiki>}} to an {{tl|example}} unless the output can really differ between runs or implementations. Readers take that as a statement about the code: it says the result is not guaranteed. When the output is in fact fully determined, this creates a false impression. Many of the recent examples print the same thing everywhere, and "Possible output" made them look unreliable or read as a warning that the text depends on the locale, the platform or the library implementation. A reader may then avoid perfectly portable code or look settings that do not exist.
+--[[User:Cubbi|Cubbi]] ([[User talk:Cubbi|talk]]) 22:31, 27 December 2026 (UTC)
+
+: FYI it's still happening. Today you posted 76 examples of varying quality and correctness, but all of them had p=true, of which 59 did not need it. --[[User:Cubbi|Cubbi]] ([[User talk:Cubbi|talk]]) 06:30, 1 January 2027 (UTC)
+
+:: now it's 204 such examples in an 8 hour window, I'm restricting you to Talk pages for now. --[[User:Cubbi|Cubbi]] ([[User talk:Cubbi|talk]]) 14:57, 1 January 2027 (UTC)
+
+== Examples: show use, not library unit tests ==
+One more request: please don't write examples that are effectively library unit tests (calling a function and printing each result next to its expected value). That's just re-stating what the page already said. Programmers look for an example to see when and how to use the feature in their own code, so show it in a situation where it is the natural tool. I rewrote some of your recent examples in that way. [[User:Cubbi|Cubbi]] ([[User talk:Cubbi|talk]]) 22:52, 27 December 2026 (UTC)
