@@ -1,0 +1,9 @@
+case	std	gcc11	gcc12	gcc16	clang13	clang14	clang15	clang16	clang17	clang22	gcc16_run
+ex01_error_code_category.cpp	c++23	0	0	0	0	0	0	0	0	0	0
+ex02_error_code_clear.cpp	c++23	0	0	0	0	0	0	0	0	0	0
+ex03_error_code_message.cpp	c++23	0	0	0	0	0	0	0	0	0	0
+ex04_error_code_operator_bool.cpp	c++23	0	0	0	0	0	0	0	0	0	0
+ex05_error_code_value.cpp	c++23	0	0	0	0	0	0	0	0	0	0
+ex06_atomic_fetch_fmaximum.cpp	c++26	1	1	0	1	1	1	1	1	1	0
+ex07_atomic_fetch_fminimum.cpp	c++26	1	1	0	1	1	1	1	1	1	0
+ex08_atomic_fetch_fminimum_num.cpp	c++26	1	1	0	1	1	1	1	1	1	0
