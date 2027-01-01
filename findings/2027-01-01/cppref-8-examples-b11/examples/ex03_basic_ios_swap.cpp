@@ -2,6 +2,8 @@
 #include <sstream>
 #include <streambuf>
 
+// my_ios exposes the protected basic_ios interface for the example
+// (basic_ios::swap is protected)
 struct my_ios : std::basic_ios<char>
 {
     void init_buf(std::streambuf* buf) { init(buf); }

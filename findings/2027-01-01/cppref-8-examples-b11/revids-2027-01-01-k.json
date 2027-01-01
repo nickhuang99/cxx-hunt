@@ -1,0 +1,74 @@
+{
+ "cpp/io/basic_ios/widen": {
+  "file": "ex01_basic_ios_widen.cpp",
+  "form": "B",
+  "output": "widen('a') == L'a': true\nwiden('a') as int: 97",
+  "raw_has_example": true,
+  "raw_bytes": 1124,
+  "revid": 193749,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_ios/move": {
+  "file": "ex02_basic_ios_move.cpp",
+  "form": "B",
+  "output": "b.rdbuf() == nullptr: true\na.rdbuf() == &buf:   true\nb.eof():              true\na.tie() == nullptr:   true\nb.eof() == a.eof():   true",
+  "raw_has_example": true,
+  "raw_bytes": 2250,
+  "revid": 193750,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_ios/swap": {
+  "file": "ex03_basic_ios_swap.cpp",
+  "form": "B",
+  "output": "a.rdbuf() still &buf1: true\nb.rdbuf() still &buf2: true\na.eof() after swap:    false\nb.eof() after swap:    true",
+  "raw_has_example": true,
+  "raw_bytes": 1744,
+  "revid": 193751,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_ios/init": {
+  "file": "ex04_basic_ios_init.cpp",
+  "form": "B",
+  "output": "rdbuf() == &buf:      true\ntie() == nullptr:     true\ngood():               true\nexceptions() == 0:    true\nflags() == skipws|dec:true\nprecision() == 6:     true\nwidth() == 0:         true\nfill() == widen(' '): true",
+  "raw_has_example": true,
+  "raw_bytes": 2849,
+  "revid": 193752,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_stringbuf/view": {
+  "file": "ex05_stringbuf_view.cpp",
+  "form": "B",
+  "output": "view() = 'hello world' (size 11)\nafter sputn: '!!!lo world'",
+  "raw_has_example": true,
+  "raw_bytes": 2354,
+  "revid": 193753,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_iostream/basic_iostream": {
+  "file": "ex06_basic_iostream.cpp",
+  "form": "B",
+  "output": "rdbuf() == &buf: true\ngcount() == 0:   true\nround-trip through the stream buffer: 42\nstd::iostream is copy-constructible: false",
+  "raw_has_example": true,
+  "raw_bytes": 2516,
+  "revid": 193754,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/ios_base/Init": {
+  "file": "ex07_ios_base_Init.cpp",
+  "form": "B",
+  "output": "static_user constructed (std::cout is already usable)\nbasic_ostringstream works too",
+  "raw_has_example": true,
+  "raw_bytes": 2902,
+  "revid": 193755,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/streamoff": {
+  "file": "ex08_streamoff.cpp",
+  "form": "B",
+  "output": "sizeof(streamoff) = 8\nstreamoff(-1) < 0: true\nchar at offset 3: d\ntellg() == 4: true",
+  "raw_has_example": true,
+  "raw_bytes": 2104,
+  "revid": 193756,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
