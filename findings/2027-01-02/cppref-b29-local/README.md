@@ -16,3 +16,8 @@
 - 5/8 过全矩阵（error_code 五页）→ 解封后可提；
 - 3 个 atomic fetch_fmax/fmin 是 C++26 特性（P0493R5），libstdc++ 16.2 才有，clang11..22 均无 → 留待日后或不用（不能过矩阵闸）。
 - 未做任何 cppref 写入（block 期间）。
+
+## 标准名映射（旧 clang）
+- clang 13–17 不认识 `-std=c++23`（rc=1 假失败），矩阵里对 ex01–ex05 用 `-std=c++20`（代码只用 C++20 特性）；
+- clang 13–17 编 c++20 时必须用**系统 libstdc++ 11 头**（`$CC_LIB $CC_INC`），不能用 gcc16 头（`bits/stl_iterator.h:1337` 不完整类型报错）；
+- clang 22.1.8 与 gcc16 头可编 c++20/c++26。
