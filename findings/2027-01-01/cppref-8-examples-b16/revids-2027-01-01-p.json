@@ -1,0 +1,74 @@
+{
+ "cpp/filesystem/directory_entry/directory_entry": {
+  "file": "ex01_directory_entry_ctor.cpp",
+  "form": "C",
+  "output": "default path empty: true\nd1.path() == '.': true\nbad path, ec set: true, path: ''",
+  "raw_has_example": true,
+  "raw_bytes": 2115,
+  "revid": 193843,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/directory_entry/refresh": {
+  "file": "ex03_directory_entry_refresh.cpp",
+  "form": "C",
+  "output": "exists:      true\nis_directory:true\nstatus type == directory: true",
+  "raw_has_example": true,
+  "raw_bytes": 2247,
+  "revid": 193844,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/file_status/file_status": {
+  "file": "ex04_file_status_ctor.cpp",
+  "form": "C",
+  "output": "default type == none: true\ns1 type == regular: true\ns1 has owner_read:  true",
+  "raw_has_example": true,
+  "raw_bytes": 1869,
+  "revid": 193845,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/file_status/type": {
+  "file": "ex05_file_status_type.cpp",
+  "form": "C",
+  "output": "type is character: true\ntype is fifo: true",
+  "raw_has_example": true,
+  "raw_bytes": 1107,
+  "revid": 193846,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/filesystem_error/operator=": {
+  "file": "ex06_filesystem_error_assign.cpp",
+  "form": "C",
+  "output": "what() equal after assign: true\ncode(): No such file or directory",
+  "raw_has_example": true,
+  "raw_bytes": 1507,
+  "revid": 193847,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/directory_iterator/increment": {
+  "file": "ex07_directory_iterator_increment.cpp",
+  "form": "C",
+  "output": "at end: false\nincrement(ec): ec = Success\nafter ++it, at end: true",
+  "raw_has_example": true,
+  "raw_bytes": 1786,
+  "revid": 193848,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/directory_iterator/directory_iterator": {
+  "file": "ex08_directory_iterator_ctor.cpp",
+  "form": "C",
+  "output": "default is end: true\nconstructed dir, ec clear: true\nat end: false\nbad path -> ec set: true, equals end: true",
+  "raw_has_example": true,
+  "raw_bytes": 3905,
+  "revid": 193849,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/filesystem/directory_entry/operator=": {
+  "file": "ex02_directory_entry_assign.cpp",
+  "form": "C",
+  "output": "after copy assign, a.path() == b.path(): true\nafter move assign, a.path() == '/tmp': true",
+  "raw_has_example": true,
+  "raw_bytes": 1471,
+  "revid": 193850,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
