@@ -1,0 +1,90 @@
+{
+ "cpp/thread/thread/id": {
+  "revid": 193691,
+  "timestamp": "2027-01-01T03:44:08Z",
+  "user": "Nickhuang99",
+  "revid_before": 161282,
+  "file": "ex01_thread_id.cpp",
+  "form": "B",
+  "output": "default-constructed id == id{}: true\nmain id != worker id: true\ndefault id != main id: true",
+  "render_first_line": true,
+  "parse_len": 50211
+ },
+ "cpp/thread/promise/promise": {
+  "revid": 193692,
+  "timestamp": "2027-01-01T03:44:33Z",
+  "user": "Nickhuang99",
+  "revid_before": 161206,
+  "file": "ex02_promise_promise.cpp",
+  "form": "A",
+  "output": "p3 set 42\np1 after move: std::future_error: No associated state",
+  "render_first_line": true,
+  "parse_len": 41948
+ },
+ "cpp/thread/future/future": {
+  "revid": 193693,
+  "timestamp": "2027-01-01T03:44:57Z",
+  "user": "Nickhuang99",
+  "revid_before": 161132,
+  "file": "ex03_future_future.cpp",
+  "form": "B",
+  "output": "f1.valid() = false\nf2.valid() after move = false\nf3.valid() = true\nf3.get() = 7",
+  "render_first_line": true,
+  "parse_len": 40458
+ },
+ "cpp/atomic/atomic_flag/atomic_flag": {
+  "revid": 193694,
+  "timestamp": "2027-01-01T03:45:20Z",
+  "user": "Nickhuang99",
+  "revid_before": 161431,
+  "file": "ex04_atomic_flag_atomic_flag.cpp",
+  "form": "B",
+  "output": "first test_and_set was: false\nsecond test_and_set was: true",
+  "render_first_line": true,
+  "parse_len": 39919
+ },
+ "cpp/atomic/atomic_flag/clear": {
+  "revid": 193695,
+  "timestamp": "2027-01-01T03:45:43Z",
+  "user": "Nickhuang99",
+  "revid_before": 193096,
+  "file": "ex05_atomic_flag_clear.cpp",
+  "form": "B",
+  "output": "test_and_set: false\ntest_and_set again: true\nafter clear, test_and_set: false",
+  "render_first_line": true,
+  "parse_len": 43830
+ },
+ "cpp/atomic/atomic/load": {
+  "revid": 193696,
+  "timestamp": "2027-01-01T03:46:10Z",
+  "user": "Nickhuang99",
+  "revid_before": 193105,
+  "file": "ex06_atomic_load.cpp",
+  "form": "B",
+  "output": "loaded value = 42",
+  "render_first_line": true,
+  "parse_len": 50771
+ },
+ "cpp/atomic/atomic/store": {
+  "revid": 193697,
+  "timestamp": "2027-01-01T03:46:36Z",
+  "user": "Nickhuang99",
+  "revid_before": 193117,
+  "file": "ex07_atomic_store.cpp",
+  "form": "B",
+  "output": "initial: 0\nafter store(7, relaxed): 7\nafter store(9, release): 9",
+  "render_first_line": true,
+  "parse_len": 51375
+ },
+ "cpp/chrono/time_point/round": {
+  "revid": 193698,
+  "timestamp": "2027-01-01T03:47:02Z",
+  "user": "Nickhuang99",
+  "revid_before": 159670,
+  "file": "ex08_time_point_round.cpp",
+  "form": "C",
+  "output": "1234ms -> round<seconds>:   1 s\n1234ms -> round<0.1s>:      1.2 s\n1500ms -> round<seconds>:   2 s",
+  "render_first_line": false,
+  "parse_len": 49709
+ }
+}
