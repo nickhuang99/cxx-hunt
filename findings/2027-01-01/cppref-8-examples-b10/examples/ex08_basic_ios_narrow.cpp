@@ -10,8 +10,9 @@ int main()
     std::cout << "narrow(L'a', '?') = '" << a << "'\n";
 
     // if no conversion can be performed, dfault is returned
-    char c = std::wcout.narrow(L'\u4e2d', '?');   // not representable in the "C" locale
-    std::cout << "narrow(L'\\u4e2d', '?') == '?': " << std::boolalpha << (c == '?') << '\n';
-    char d = std::wcout.narrow(L'\u4e2d', '#');
+    wchar_t wc = static_cast<wchar_t>(0x4e2d);   // not representable in the "C" locale
+    char c = std::wcout.narrow(wc, '?');
+    std::cout << "narrow(0x4e2d, '?') == '?': " << std::boolalpha << (c == '?') << '\n';
+    char d = std::wcout.narrow(wc, '#');
     std::cout << "with dfault '#': " << (d == '#') << '\n';
 }

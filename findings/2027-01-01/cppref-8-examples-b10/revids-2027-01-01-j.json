@@ -61,5 +61,14 @@
   "raw_bytes": 2623,
   "revid": 193745,
   "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_ios/narrow": {
+  "file": "ex08_basic_ios_narrow.cpp",
+  "form": "B",
+  "revid": 193761,
+  "revid_source": "action=history wgCurRevisionId",
+  "raw_has_example": true,
+  "raw_bytes": 1728,
+  "note": "first succeeded only after replacing L'\\u4e2d escape with static_cast<wchar_t>(0x4e2d) (WAF rejected \\u escapes with Apache 403)"
  }
 }
