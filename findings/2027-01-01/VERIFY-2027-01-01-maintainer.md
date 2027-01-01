@@ -30,3 +30,19 @@
 ---
 
 结论：5 条全部仅记录，未代答；#1854 的 retest 建议我方本地已实测（const 版本两家 rc=0），确认 maintainer 论点成立（原例 non-const 转换在 const 元素上不可调）。
+
+---
+
+# 2027-01-01T04:32Z 轮（jrysana 批量 close，unread ftlc 4 → 已读标记 0）
+
+jrysana 在 04:32:24–04:32:37Z 用**同一段模板话**关闭 4 条（closed completed, closed_by jrysana）：
+> The behavior in this example is either permitted by the standard or outside its guarantees. We don't intend to guarantee compatibility with GCC or Clang in such cases. Closing as out of scope. Thanks for the report!
+
+| issue | 作者 | 我们的评论 | 关闭时间 |
+|---|---|---|---|
+| #1878 `sizeof(std::optional<I>)` compiles for incomplete I | bedair81 | 8238669592（nickhuang99 复现评论） | 04:32:36Z |
+| #1496 `std::set<int>::emplace("text")` accepted | nickhuang99（我方） | 8267674933（0.5.10 复测） | 04:32:34Z |
+| #2181 user-declared `std::get` in namespace std ignored | nickhuang99（我方） | 8248435890（0.5.9 复现） | 04:32:32Z |
+| #1702 own `sqrtf`/`fabsf`/`floor`/`copysign` with `__builtin_` | bedair81 | 8233169861（0.5.8 复现） | 04:32:24Z |
+
+**处理**：仅知悉，不代答（按 §26 对外反馈纪律 + PM 2026-12-31 裁定「不多轮攀附」）。其中我方 2 条（#1496、#2181）被定性 "out of scope, don't intend to guarantee compatibility with GCC/Clang" —— 属维护者明确表态（by design 类），**同族不再新发此类 issue**（注：这类「ftlc 接受但 gcc/clang 拒」的诊断缺失类报告，维护者今天起统一回 out-of-scope；后续报 bug 优先报 wrong-code/ICE 类）。
