@@ -1,0 +1,92 @@
+{
+ "cpp/chrono/duration/min": {
+  "revid": 193707,
+  "timestamp": "2027-01-01T04:21:50Z",
+  "user": "Nickhuang99",
+  "revid_before": 161546,
+  "file": "ex01_duration_min.cpp",
+  "form": "B",
+  "output": "milliseconds::min() = -9223372036854775808 (== numeric_limits<rep>::min(): true)\nmilliseconds::max() = 9223372036854775807 (== numeric_limits<rep>::max(): true)\nmin() < max(): true",
+  "render_first_line": true,
+  "parse_len": 45667,
+  "render_first_line_rawhtml": false
+ },
+ "cpp/chrono/duration_values": {
+  "revid": 193708,
+  "timestamp": "2027-01-01T04:22:16Z",
+  "user": "Nickhuang99",
+  "revid_before": 161577,
+  "file": "ex02_duration_values.cpp",
+  "form": "B",
+  "output": "duration_values<int>::zero() = 0\nduration_values<int>::min()  = -2147483648\nduration_values<int>::max()  = 2147483647\nmilliseconds::zero().count() = 0",
+  "render_first_line": true,
+  "parse_len": 66274,
+  "render_first_line_rawhtml": false
+ },
+ "cpp/memory/allocator/allocate": {
+  "revid": 193709,
+  "timestamp": "2027-01-01T04:22:43Z",
+  "user": "Nickhuang99",
+  "revid_before": 184777,
+  "file": "ex03_allocator_allocate.cpp",
+  "form": "B",
+  "output": "hello world\ndeallocated",
+  "render_first_line": true,
+  "parse_len": 54594
+ },
+ "cpp/memory/weak_ptr/operator=": {
+  "revid": 193710,
+  "timestamp": "2027-01-01T04:23:12Z",
+  "user": "Nickhuang99",
+  "revid_before": 184276,
+  "file": "ex04_weak_ptr_operator_assign.cpp",
+  "form": "B",
+  "output": "w1 use_count: 1\nw2 expired after move: true\nw3 lock: hello\nw1 expired after reset: true",
+  "render_first_line": true,
+  "parse_len": 54157
+ },
+ "cpp/thread/latch/arrive_and_wait": {
+  "revid": 193712,
+  "timestamp": "2027-01-01T04:24:21Z",
+  "user": "Nickhuang99",
+  "revid_before": 161160,
+  "file": "ex06_latch_arrive_and_wait.cpp",
+  "form": "B",
+  "output": "main arrives\nworker arrives\nworker proceeds\nmain done",
+  "render_first_line": true,
+  "parse_len": 38428
+ },
+ "cpp/thread/latch/try_wait": {
+  "revid": 193713,
+  "timestamp": "2027-01-01T04:24:45Z",
+  "user": "Nickhuang99",
+  "revid_before": 161158,
+  "file": "ex07_latch_try_wait.cpp",
+  "form": "B",
+  "output": "try_wait at count 2: false\ntry_wait at count 1: false\ntry_wait at count 0: true",
+  "render_first_line": true,
+  "parse_len": 38023
+ },
+ "cpp/thread/latch/max": {
+  "revid": 193714,
+  "timestamp": "2027-01-01T04:25:10Z",
+  "user": "Nickhuang99",
+  "revid_before": 161161,
+  "file": "ex08_latch_max.cpp",
+  "form": "B",
+  "output": "latch::max() = 2147483647\na latch constructed with count 1 counted down\ntry_wait: true",
+  "render_first_line": true,
+  "parse_len": 35570
+ },
+ "cpp/locale/moneypunct": {
+  "revid": 193711,
+  "timestamp": "2027-01-01T04:23:38Z",
+  "user": "Nickhuang99",
+  "revid_before": 160077,
+  "file": "ex05_moneypunct.cpp",
+  "form": "B",
+  "output": "decimal_point: '.'\nthousands_sep: ','\nfrac_digits:   0\ncurr_symbol:   ''\npositive_sign: ''\ngrouping:      0",
+  "render_first_line": true,
+  "render_note": "first run submitted 193711 and was killed before write-back; revid cross-checked via API"
+ }
+}
