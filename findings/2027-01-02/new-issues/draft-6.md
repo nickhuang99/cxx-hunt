@@ -13,3 +13,13 @@
    rc: ftlc 1 (static_assert failed) · gcc 0 · clang 0 · godbolt https://godbolt.org/z/qPTscq9db
 6. **overloaded{std::bind_front(f1,1), std::bind_front(f2,2)} call ambiguous**（libstdc++ PR 116038，bind_front 闭包 operator() 推导/重载解析）
    rc: ftlc 1 ("call to 'operator()' is ambiguous") · gcc 0 · clang 0 · godbolt https://godbolt.org/z/x8zq3h4KE
+
+## 追加候选 #7（libstdc++ bind/cv_quals_3）
+7. **std::is_bind_expression_v<const volatile bind wrapper> 为 false**（cv 限定的 bind 表达式应仍是 bind expression，[func.bind.isbind]）
+   ```cpp
+   #include <functional>
+   struct X { void operator()() {} };
+   int main(){ volatile auto b1 = std::bind(X()); static_assert(std::is_bind_expression<decltype(b1)>::value); }
+   ```
+   rc: ftlc 1 (static_assert failed) · gcc 0 · clang 0. godbolt https://godbolt.org/z/PG5b8K416
+   （同 cv_quals_3：const 也失败。）
