@@ -46,3 +46,14 @@ jrysana 在 04:32:24–04:32:37Z 用**同一段模板话**关闭 4 条（closed 
 | #1702 own `sqrtf`/`fabsf`/`floor`/`copysign` with `__builtin_` | bedair81 | 8233169861（0.5.8 复现） | 04:32:24Z |
 
 **处理**：仅知悉，不代答（按 §26 对外反馈纪律 + PM 2026-12-31 裁定「不多轮攀附」）。其中我方 2 条（#1496、#2181）被定性 "out of scope, don't intend to guarantee compatibility with GCC/Clang" —— 属维护者明确表态（by design 类），**同族不再新发此类 issue**（注：这类「ftlc 接受但 gcc/clang 拒」的诊断缺失类报告，维护者今天起统一回 out-of-scope；后续报 bug 优先报 wrong-code/ICE 类）。
+
+---
+
+# 2027-01-01T04:48Z 轮（jrysana 再关 2 条，unread ftlc 2 → 已读标记 0）
+
+| issue | 标题 | 作者 | 关闭 | 关闭评论 |
+|---|---|---|---|---|
+| #1804 | Wrong code: pointer to empty struct moves by 1 byte in C although sizeof 0 | bedair81 | 04:47:57Z closed completed | jrysana（04:48:20Z 通知）：已 close completed |
+| #1697 | range-based for over size-0 array runs once per element | bedair81 | 04:47:55Z closed completed | jrysana：「Closing in favor of #1586, where we'll track compatibility with zero-sized structures and arrays」 |
+
+**处理**：仅知悉不代答。#1697 明确说归到 #1586（zero-sized struct/array 兼容性跟踪 issue）下 —— 说明 zero-size 类是维护者在单一 issue 跟踪的族，后续不要再开同族 issue。
