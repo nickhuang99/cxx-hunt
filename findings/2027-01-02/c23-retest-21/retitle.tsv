@@ -1,0 +1,12 @@
+1313	200	True	C++: string literal with an incomplete universal-character-name (\u004) accepted => C++23: string literal with an incomplete universal-character-name (\u004) accepted
+1314	200	True	C++: surrogate \uD800 in an ordinary string literal accepted (P1854R4) => C++23: surrogate \uD800 in an ordinary string literal accepted (P1854R4)
+1316	200	True	C++: constexpr static_cast from void* to non-similar pointer accepted (P2738R1) => C++23: constexpr static_cast from void* to non-similar pointer accepted (P2738R1)
+1317	200	True	C++: static_assert accepts a plain const char* pointer as message (P2741R3) => C++23: static_assert accepts a plain const char* pointer as message (P2741R3)
+1318	200	True	C++: duplicate '_' function parameters accepted (P2169R4 exemption must not apply) => C++23: duplicate '_' function parameters accepted (P2169R4 exemption must not apply)
+1321	200	True	C++: use of a deleted destructor accepted (S s; with ~S() = delete) => C++23: use of a deleted destructor accepted (S s; with ~S() = delete)
+1323	200	True	C++: constexpr placement new missing transparent-replaceability checks (P2747R2) => C++23: constexpr placement new missing transparent-replaceability checks (P2747R2)
+1326	200	True	C++: structured-binding pack accepted outside a template (P1061R10) => C++23: structured-binding pack accepted outside a template (P1061R10)
+1333	200	True	C++: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false condition => C++23: variadic assert() accepted by ftlc (P2264R7) while gcc/clang libc assert rejects, and no abort on false condition
+1343	200	True	C++: std::projected<int*, int> accepted without constraints (P2538R1) => C++23: std::projected<int*, int> accepted without constraints (P2538R1)
+1359	200	True	C++: std::atomic<const int> accepted (P3323R1 cv-qualified atomic) => C++23: std::atomic<const int> accepted (P3323R1 cv-qualified atomic)
+1620	200	True	C++: a constrained placeholder whose concept-id is not declared is accepted (`Nope auto x = 1;`) => C++23: a constrained placeholder whose concept-id is not declared is accepted (`Nope auto x = 1;`)

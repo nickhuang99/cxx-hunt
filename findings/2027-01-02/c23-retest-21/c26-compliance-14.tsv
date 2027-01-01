@@ -1,0 +1,15 @@
+number	std_old	ftlc_cpp23	gcc_cpp23	clang_cpp23	verdict	note
+1313	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (ftlc accepts \u004); retitled C++23
+1314	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (surrogate \uD800); retitled C++23
+1316	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (constexpr static_cast void*); retitled C++23
+1317	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (static_assert const char* msg); retitled C++23
+1318	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (duplicate _ params); retitled C++23
+1321	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (deleted dtor); retitled C++23
+1323	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (constexpr placement new); retitled C++23
+1326	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (structured-binding pack); retitled C++23
+1333	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (variadic assert); retitled C++23
+1343	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (projected<int*,int>); retitled C++23
+1359	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (atomic<const int>); retitled C++23
+1620	-std=c++26	0	1	1	compliant-keep	C++23 also reproduces (Nope auto x); retitled C++23
+1577	c++20(+also26)	0	1	1	compliant-keep	body primary -std=c++20; C++23 also reproduces; body lists also c++26; no retitle
+1636	-std=c++23(+also26)	0	1	1	compliant-keep	primary -std=c++23; c++26 mention only as "also"; no retitle
