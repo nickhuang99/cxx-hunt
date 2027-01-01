@@ -1,0 +1,74 @@
+{
+ "cpp/thread/jthread/~jthread": {
+  "file": "ex01_jthread_dtor.cpp",
+  "form": "C",
+  "output": "worker saw stop request\njthread destroyed (stop requested and joined)",
+  "raw_has_example": true,
+  "raw_bytes": 1360,
+  "revid": 193859,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/promise/swap": {
+  "file": "ex02_promise_swap.cpp",
+  "form": "C",
+  "output": "p2 (after swap) value = 1\np1 (after swap) value = 2",
+  "raw_has_example": true,
+  "raw_bytes": 899,
+  "revid": 193860,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_future/get": {
+  "file": "ex03_shared_future_get.cpp",
+  "form": "C",
+  "output": "first  get(): 42\nsecond get(): 42\nv after fr.get() = 8: 8",
+  "raw_has_example": true,
+  "raw_bytes": 2143,
+  "revid": 193861,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_lock/mutex": {
+  "file": "ex04_shared_lock_mutex.cpp",
+  "form": "C",
+  "output": "lk.mutex() == &m: true\nempty.mutex() == nullptr: true",
+  "raw_has_example": true,
+  "raw_bytes": 963,
+  "revid": 193862,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/unique_lock/mutex": {
+  "file": "ex05_unique_lock_mutex.cpp",
+  "form": "C",
+  "output": "lk.mutex() == &m: true\nempty.mutex() == nullptr: true",
+  "raw_has_example": true,
+  "raw_bytes": 904,
+  "revid": 193863,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/unique_lock/release": {
+  "file": "ex06_unique_lock_release.cpp",
+  "form": "C",
+  "output": "owns_lock before release: true\nrelease() == &m: true\nlk.mutex() == nullptr: true\nm unlocked by caller",
+  "raw_has_example": true,
+  "raw_bytes": 1388,
+  "revid": 193864,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/future_error/operator=": {
+  "file": "ex07_future_error_assign.cpp",
+  "form": "C",
+  "output": "what() equal after assign: true\ncode() == broken_promise: true",
+  "raw_has_example": true,
+  "raw_bytes": 1435,
+  "revid": 193865,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/packaged_task/operator=": {
+  "file": "ex08_packaged_task_assign.cpp",
+  "form": "C",
+  "output": "packaged_task is copy-assignable: false\npackaged_task is move-assignable: true\nafter move assign, b() -> 1",
+  "raw_has_example": true,
+  "raw_bytes": 2099,
+  "revid": 193866,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
