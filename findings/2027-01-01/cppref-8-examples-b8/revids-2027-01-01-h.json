@@ -1,0 +1,90 @@
+{
+ "cpp/utility/functional/divides": {
+  "revid": 193723,
+  "timestamp": "2027-01-01T04:46:44Z",
+  "user": "Nickhuang99",
+  "revid_before": 184748,
+  "file": "ex01_j_divides.cpp",
+  "form": "B",
+  "output": "3 / 2 = 1\n7 / 2 = 3\n7.0 / 2.0 = 3.5",
+  "render_first_line": true,
+  "parse_len": 73780
+ },
+ "cpp/utility/functional/multiplies": {
+  "revid": 193724,
+  "timestamp": "2027-01-01T04:47:08Z",
+  "user": "Nickhuang99",
+  "revid_before": 184747,
+  "file": "ex02_j_multiplies.cpp",
+  "form": "B",
+  "output": "mul(3, 4) = 12\nmultiplies<int>{}(5, 6) = 30",
+  "render_first_line": true,
+  "parse_len": 73319
+ },
+ "cpp/utility/functional/minus": {
+  "revid": 193725,
+  "timestamp": "2027-01-01T04:47:33Z",
+  "user": "Nickhuang99",
+  "revid_before": 184745,
+  "file": "ex03_j_minus.cpp",
+  "form": "B",
+  "output": "sub(5, 3) = 2\nsub(3, 5) = -2",
+  "render_first_line": true,
+  "parse_len": 72835
+ },
+ "cpp/utility/functional/modulus": {
+  "revid": 193726,
+  "timestamp": "2027-01-01T04:47:58Z",
+  "user": "Nickhuang99",
+  "revid_before": 184749,
+  "file": "ex04_j_modulus.cpp",
+  "form": "B",
+  "output": "mod(17, 5) = 2\nmod(10, 5) = 0",
+  "render_first_line": true,
+  "parse_len": 75036
+ },
+ "cpp/utility/functional/bit_and": {
+  "revid": 193727,
+  "timestamp": "2027-01-01T04:48:24Z",
+  "user": "Nickhuang99",
+  "revid_before": 184755,
+  "file": "ex05_j_bit_and.cpp",
+  "form": "B",
+  "output": "bit_and(0b1100, 0b1010) = 8\nbit_and(6, 3) = 2",
+  "render_first_line": true,
+  "parse_len": 73953
+ },
+ "cpp/utility/functional/bit_or": {
+  "revid": 193728,
+  "timestamp": "2027-01-01T04:48:50Z",
+  "user": "Nickhuang99",
+  "revid_before": 184756,
+  "file": "ex06_j_bit_or.cpp",
+  "form": "B",
+  "output": "bit_or(0b1100, 0b1010) = 14\nbit_or(6, 3) = 7",
+  "render_first_line": true,
+  "parse_len": 73906
+ },
+ "cpp/utility/functional/bit_xor": {
+  "revid": 193729,
+  "timestamp": "2027-01-01T04:49:16Z",
+  "user": "Nickhuang99",
+  "revid_before": 184757,
+  "file": "ex07_j_bit_xor.cpp",
+  "form": "B",
+  "output": "bit_xor(0b1100, 0b1010) = 6\nbit_xor(6, 3) = 5",
+  "render_first_line": true,
+  "parse_len": 73927
+ },
+ "cpp/utility/functional/logical_and": {
+  "revid": 193730,
+  "timestamp": "2027-01-01T04:49:42Z",
+  "user": "Nickhuang99",
+  "revid_before": 184754,
+  "file": "ex08_j_logical_and.cpp",
+  "form": "B",
+  "output": "la(true, true)  = true\nla(true, false) = false\nla(false, false) = false",
+  "render_first_line": true,
+  "parse_len": 73846
+ }
+}
