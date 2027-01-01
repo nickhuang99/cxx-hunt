@@ -1,0 +1,74 @@
+{
+ "cpp/thread/future/share": {
+  "file": "ex01_future_share.cpp",
+  "form": "C",
+  "output": "c1.get() = 42, c2.get() = 42\nf.valid() after share(): false",
+  "raw_has_example": true,
+  "raw_bytes": 1619,
+  "revid": 193867,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/promise/set_exception_at_thread_exit": {
+  "file": "ex02_promise_set_exception_at_thread_exit.cpp",
+  "form": "C",
+  "output": "thread about to exit (state not ready yet)\nfuture.get() threw: boom",
+  "raw_has_example": true,
+  "raw_bytes": 2176,
+  "revid": 193868,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_lock/try_lock_for": {
+  "file": "ex03_shared_lock_try_lock_for.cpp",
+  "form": "C",
+  "output": "try_lock_for succeeded: true\nowns_lock: true\nsecond shared lock acquired: true",
+  "raw_has_example": true,
+  "raw_bytes": 2730,
+  "revid": 193869,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_lock/try_lock_until": {
+  "file": "ex04_shared_lock_try_lock_until.cpp",
+  "form": "C",
+  "output": "try_lock_until succeeded: true\nowns_lock: true",
+  "raw_has_example": true,
+  "raw_bytes": 2499,
+  "revid": 193870,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/unique_lock/try_lock_for": {
+  "file": "ex05_unique_lock_try_lock_for.cpp",
+  "form": "C",
+  "output": "try_lock_for succeeded: true\nowns_lock: true\nsecond try_lock_for succeeded: false",
+  "raw_has_example": true,
+  "raw_bytes": 2656,
+  "revid": 193871,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/unique_lock/try_lock_until": {
+  "file": "ex06_unique_lock_try_lock_until.cpp",
+  "form": "C",
+  "output": "try_lock_until succeeded: true\nowns_lock: true",
+  "raw_has_example": true,
+  "raw_bytes": 2327,
+  "revid": 193872,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_timed_mutex/lock_shared": {
+  "file": "ex07_shared_timed_mutex_lock_shared.cpp",
+  "form": "C",
+  "output": "shared ownership acquired with lock_shared()\nexclusive lock acquired: true\nexclusive lock released",
+  "raw_has_example": true,
+  "raw_bytes": 2293,
+  "revid": 193873,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_mutex/unlock_shared": {
+  "file": "ex08_shared_mutex_unlock_shared.cpp",
+  "form": "C",
+  "output": "shared lock held\nshared lock released\nwriter locked: true",
+  "raw_has_example": true,
+  "raw_bytes": 1528,
+  "revid": 193874,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
