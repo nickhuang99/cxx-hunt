@@ -75,3 +75,9 @@
 4. **旧 clang 标准写法**：`-std=c++23` 在 clang 13–17 是解析错误（rc=1 假失败）——矩阵脚本要按编译器映射标准名，否则误判。
 5. **查重 API**：`GET /search/issues?q=repo:rysana-os/ftlc is:issue "<关键词>"`，每条候选 3 个关键词（英文短语 + 条款号 + 上游 PR 号）；今日 8 条全部 0 命中才发。
 6. **提交间隔 ≥8s**（今日用 12s），每次 201 后立刻回读 issue 状态确认 open。
+
+## L3 追加（02:1x CST，ftlc 0.5.11 重扫 libstdc++ testsuite 50 条 DIFF 的最小化结果）
+9. **t9** `is_swappable_v<optional<C>>` 为 true（C 的 swap 被 delete）— ftlc 1 / gcc 0 / clang 0；[optional.specalg]/1 约束 `is_reference_v<T> || (is_move_constructible_v<T> && is_swappable_v<T>)`；libstdc++ `std/optional:2203-2207`（LWG 2748/2766 的 `= delete` 重载）。godbolt https://godbolt.org/z/joGY5jbEe
+10. **t10** `is_swappable_v<variant<C>>` 为 true（同形）— [variant.specalg]/1；libstdc++ `std/variant:1398-1404` + `:1408-1411`。godbolt https://godbolt.org/z/djzedjszM
+11. **t11** `unique_ptr<void>::operator*` 不 SFINAE（`noexcept(*declval<unique_ptr<void>&>())` 良构）— [unique.ptr.single.observers]/1「Constraints: `*declval<pointer>()` is a well-formed expression」；libstdc++ `bits/unique_ptr.h:455-464` 注释 LWG 4324。godbolt https://godbolt.org/z/1G8GeanMz
+- **剔除 2 条假阳性（重要方法学）**：`bind_front` 的 noexcept（PR 97101）与 `optional::operator=(U&&)` conversion 的 noexcept 都是 libstdc++ 的 QoI 加强——cppreference 2026-12-02 镜像的 [func.bind.partial] / [optional.assign] **没有** noexcept 要求，所以 ftlc 缺它不算违背标准，不发 issue。教训：testsuite 的 static_assert 是「gcc 的实现期望」，未必是标准条文；每条先回条文再定。
