@@ -1,0 +1,82 @@
+{
+ "cpp/thread/stop_source/stop_requested": {
+  "revid": 193675,
+  "timestamp": "2027-01-01T03:18:16Z",
+  "user": "Nickhuang99",
+  "revid_before": 189463,
+  "file": "ex01_stop_requested.cpp",
+  "output": "before request_stop: stop_requested = false\nafter  request_stop: stop_requested = true\nno stop-state: stop_requested = false",
+  "render_first_line": true,
+  "parse_len": 39062
+ },
+ "cpp/thread/stop_source/stop_possible": {
+  "revid": 193676,
+  "timestamp": "2027-01-01T03:18:40Z",
+  "user": "Nickhuang99",
+  "revid_before": 189421,
+  "file": "ex02_stop_possible.cpp",
+  "output": "default-constructed: stop_possible = true\nafter request_stop:  stop_possible = true\nno stop-state:       stop_possible = false",
+  "render_first_line": true,
+  "parse_len": 38564
+ },
+ "cpp/thread/shared_mutex/try_lock_shared": {
+  "revid": 193677,
+  "timestamp": "2027-01-01T03:19:04Z",
+  "user": "Nickhuang99",
+  "revid_before": 132662,
+  "file": "ex03_try_lock_shared.cpp",
+  "output": "try_lock_shared while exclusively locked: false\ntry_lock_shared after unlock: true",
+  "render_first_line": true,
+  "parse_len": 44944
+ },
+ "cpp/thread/shared_lock/unlock": {
+  "revid": 193678,
+  "timestamp": "2027-01-01T03:19:28Z",
+  "user": "Nickhuang99",
+  "revid_before": 161230,
+  "file": "ex04_shared_lock_unlock.cpp",
+  "output": "owns_lock before unlock: true\nowns_lock after unlock: false",
+  "render_first_line": true,
+  "parse_len": 41345
+ },
+ "cpp/thread/barrier/arrive": {
+  "revid": 193679,
+  "timestamp": "2027-01-01T03:20:00Z",
+  "user": "Nickhuang99",
+  "revid_before": 173032,
+  "file": "ex05_barrier_arrive.cpp",
+  "output": "arrive() returned\nphase 1 completion step\narrive(1) returned\nwait returned",
+  "render_first_line": true,
+  "parse_len": 40665
+ },
+ "cpp/ranges/view_interface/front": {
+  "revid": 193680,
+  "timestamp": "2027-01-01T03:20:25Z",
+  "user": "Nickhuang99",
+  "revid_before": 191535,
+  "file": "ex06_view_interface_front.cpp",
+  "output": "sr.front() = 1",
+  "render_first_line": true,
+  "parse_len": 54299
+ },
+ "cpp/ranges/view_interface/size": {
+  "revid": 193681,
+  "timestamp": "2027-01-01T03:20:51Z",
+  "user": "Nickhuang99",
+  "revid_before": 193644,
+  "file": "ex07_view_interface_size.cpp",
+  "output": "sr.size() = 4",
+  "render_first_line": true,
+  "parse_len": 57410
+ },
+ "cpp/container/mdspan/default_accessor": {
+  "revid": 193682,
+  "timestamp": "2027-01-01T03:21:18Z",
+  "user": "Nickhuang99",
+  "revid_before": 174148,
+  "file": "ex08_mdspan_default_accessor.cpp",
+  "output": "m[2] = 30\naccessor: 10 20 30 40 ",
+  "render_first_line": true,
+  "parse_len": 43056
+ }
+}
