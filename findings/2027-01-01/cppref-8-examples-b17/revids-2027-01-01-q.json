@@ -1,0 +1,74 @@
+{
+ "cpp/regex/basic_regex/assign": {
+  "file": "ex01_basic_regex_assign.cpp",
+  "form": "C",
+  "output": "r2 matches 'bbb': true\nr1 matches 'bbb': false\nafter copy assign, r1 matches 'bbb': true",
+  "raw_has_example": true,
+  "raw_bytes": 3557,
+  "revid": 193851,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/basic_regex/flags": {
+  "file": "ex02_basic_regex_flags.cpp",
+  "form": "C",
+  "output": "a.flags() == ECMAScript: true\nb has icase bit: true\nb matches 'X': true",
+  "raw_has_example": true,
+  "raw_bytes": 1035,
+  "revid": 193852,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/basic_regex/getloc": {
+  "file": "ex03_basic_regex_getloc.cpp",
+  "form": "C",
+  "output": "getloc() == std::locale(): true\ngetloc().name() = \"C\"",
+  "raw_has_example": true,
+  "raw_bytes": 1091,
+  "revid": 193853,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/basic_regex/swap": {
+  "file": "ex04_basic_regex_swap.cpp",
+  "form": "C",
+  "output": "a now matches 'bbb': true\nb now matches 'aaa': true",
+  "raw_has_example": true,
+  "raw_bytes": 922,
+  "revid": 193854,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/match_results/swap": {
+  "file": "ex05_match_results_swap.cpp",
+  "form": "C",
+  "output": "after swap: m1='world', m2='hello'",
+  "raw_has_example": true,
+  "raw_bytes": 941,
+  "revid": 193855,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/regex_error/operator=": {
+  "file": "ex06_regex_error_assign.cpp",
+  "form": "C",
+  "output": "what() equal after assign: true\ncode() == complexity: true",
+  "raw_has_example": true,
+  "raw_bytes": 1140,
+  "revid": 193856,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/match_results/swap2": {
+  "file": "ex07_match_results_swap2.cpp",
+  "form": "C",
+  "output": "after std::swap: m1='beta', m2='alpha'",
+  "raw_has_example": true,
+  "raw_bytes": 1289,
+  "revid": 193857,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/regex/match_results/length": {
+  "file": "ex08_match_results_length.cpp",
+  "form": "C",
+  "output": "length(0) = 10\nlength(1) = 4 (2027)\nlength(2) = 2 (01)\nlength(3) = 2 (01)",
+  "raw_has_example": true,
+  "raw_bytes": 1577,
+  "revid": 193858,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
