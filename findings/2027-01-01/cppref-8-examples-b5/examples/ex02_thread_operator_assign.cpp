@@ -13,8 +13,10 @@ int main()
     std::thread b;                 // not joinable
     std::cout << std::boolalpha
               << "b.joinable() before = " << b.joinable() << '\n';
+
     b = std::move(a);              // move assignment: a becomes empty
     std::cout << "a.joinable() after move-assign = " << a.joinable() << '\n'
               << "b.joinable() after move-assign = " << b.joinable() << '\n';
     b.join();
+    std::cout << "joined\n";
 }
