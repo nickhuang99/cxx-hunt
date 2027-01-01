@@ -1,1 +1,18 @@
-{}
+{
+ "cpp/experimental/observer_ptr": {
+  "file": "ex01_observer_ptr.cpp",
+  "form": "C",
+  "output": "*p = 5\np.get() == &x: 1\noperator bool: 1\nmake_observer: 5\nhash(p) == hash of same pointer: 1\nafter release, empty: true",
+  "raw_has_example": true,
+  "raw_bytes": 3267,
+  "revid": 193928
+ },
+ "cpp/experimental/negation": {
+  "file": "ex02_negation.cpp",
+  "form": "C",
+  "output": "negation<true_type>::value  = false\nnegation<false_type>::value = true\nnegation<is_void<int>>::value = true\nnegation<is_void<void>>::value = false",
+  "raw_has_example": true,
+  "raw_bytes": 2151,
+  "revid": 193929
+ }
+}
