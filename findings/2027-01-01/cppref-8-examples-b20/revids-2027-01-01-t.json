@@ -1,0 +1,74 @@
+{
+ "cpp/thread/future_errc": {
+  "file": "ex01_future_errc.cpp",
+  "form": "C",
+  "output": "broken_promise -> \"Broken promise\"\nvalue non-zero: true\ncategory name: future\nno_state != broken_promise: true",
+  "raw_has_example": true,
+  "raw_bytes": 2798,
+  "revid": 193875,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_lock/swap": {
+  "file": "ex02_shared_lock_swap.cpp",
+  "form": "C",
+  "output": "a.mutex() == &m2: true\nb.mutex() == &m1: true",
+  "raw_has_example": true,
+  "raw_bytes": 980,
+  "revid": 193876,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_timed_mutex/try_lock_shared": {
+  "file": "ex03_shared_timed_mutex_try_lock_shared.cpp",
+  "form": "C",
+  "output": "try_lock_shared: true\ntwo shared acquisitions: true, true",
+  "raw_has_example": true,
+  "raw_bytes": 1799,
+  "revid": 193877,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_timed_mutex/try_lock_shared_for": {
+  "file": "ex04_shared_timed_mutex_try_lock_shared_for.cpp",
+  "form": "C",
+  "output": "try_lock_shared_for(50ms): true\ntry_lock_shared_for(0ms): true",
+  "raw_has_example": true,
+  "raw_bytes": 2726,
+  "revid": 193878,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_timed_mutex/try_lock_shared_until": {
+  "file": "ex05_shared_timed_mutex_try_lock_shared_until.cpp",
+  "form": "C",
+  "output": "try_lock_shared_until: true\ntry_lock_shared_until(past): true",
+  "raw_has_example": true,
+  "raw_bytes": 2603,
+  "revid": 193879,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/thread/shared_timed_mutex/unlock_shared": {
+  "file": "ex06_shared_timed_mutex_unlock_shared.cpp",
+  "form": "C",
+  "output": "shared ownership held\nshared ownership released\nexclusive lock acquired: true",
+  "raw_has_example": true,
+  "raw_bytes": 1544,
+  "revid": 193880,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/atomic/atomic_flag_wait": {
+  "file": "ex07_atomic_flag_wait.cpp",
+  "form": "C",
+  "output": "waiter saw flag cleared\nflag.test() == false: true",
+  "raw_has_example": true,
+  "raw_bytes": 3196,
+  "revid": 193881,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/atomic/atomic_flag_notify_one": {
+  "file": "ex08_atomic_flag_notify_one.cpp",
+  "form": "C",
+  "output": "waiter woke up\nflag.test() == true: true",
+  "raw_has_example": true,
+  "raw_bytes": 1937,
+  "revid": 193882,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
