@@ -1,0 +1,74 @@
+{
+ "cpp/io/basic_osyncstream/rdbuf": {
+  "file": "ex01_osyncstream_rdbuf.cpp",
+  "form": "C",
+  "output": "before emit: target=''\nafter emit:  target='hello'",
+  "raw_has_example": true,
+  "raw_bytes": 988,
+  "revid": 193778,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_osyncstream/~basic_osyncstream": {
+  "file": "ex02_osyncstream_dtor.cpp",
+  "form": "C",
+  "output": "inside scope: target=''\nafter scope:  target='buffered output'",
+  "raw_has_example": true,
+  "raw_bytes": 912,
+  "revid": 193779,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/emit": {
+  "file": "ex03_syncbuf_emit.cpp",
+  "form": "C",
+  "output": "before emit: target=''\nemit() returned true\nafter emit:  target='abc'",
+  "raw_has_example": true,
+  "raw_bytes": 2353,
+  "revid": 193781,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/get_wrapped": {
+  "file": "ex04_syncbuf_get_wrapped.cpp",
+  "form": "C",
+  "output": "get_wrapped() == &target: true\nget_wrapped() == nullptr: false",
+  "raw_has_example": true,
+  "raw_bytes": 954,
+  "revid": 193782,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/set_emit_on_sync": {
+  "file": "ex05_syncbuf_set_emit_on_sync.cpp",
+  "form": "C",
+  "output": "emit_on_sync=false, after pubsync: target=''\nemit_on_sync=true,  after pubsync: target='data'",
+  "raw_has_example": true,
+  "raw_bytes": 1299,
+  "revid": 193789,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/sync": {
+  "file": "ex06_syncbuf_sync.cpp",
+  "form": "C",
+  "output": "after pubsync (default policy): target=''\nafter emit:                     target='xyz'",
+  "raw_has_example": true,
+  "raw_bytes": 1594,
+  "revid": 193791,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/manip/emit_on_flush": {
+  "file": "ex07_manip_emit_on_flush.cpp",
+  "form": "C",
+  "output": "default: target empty: true\nafter emit_on_flush + flush: target='noemit_on_flush text'",
+  "raw_has_example": true,
+  "raw_bytes": 1837,
+  "revid": 193792,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/manip/flush_emit": {
+  "file": "ex08_manip_flush_emit.cpp",
+  "form": "C",
+  "output": "target='flushed and emitted'",
+  "raw_has_example": true,
+  "raw_bytes": 1239,
+  "revid": 193794,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
