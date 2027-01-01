@@ -1,0 +1,74 @@
+{
+ "cpp/io/basic_syncbuf/operator=": {
+  "file": "ex01_syncbuf_assign.cpp",
+  "form": "C",
+  "output": "t1 (a's old target, emitted by operator=): 'from-a'\na.get_wrapped() == &t2: true\nb.get_wrapped() == nullptr: true",
+  "raw_has_example": true,
+  "raw_bytes": 2097,
+  "revid": 193835,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/~basic_syncbuf": {
+  "file": "ex02_syncbuf_dtor.cpp",
+  "form": "C",
+  "output": "inside scope: target=''\nafter scope:  target='pending'",
+  "raw_has_example": true,
+  "raw_bytes": 1068,
+  "revid": 193836,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/io/basic_syncbuf/get_allocator": {
+  "file": "ex03_syncbuf_get_allocator.cpp",
+  "form": "C",
+  "output": "get_allocator() == alloc: true",
+  "raw_has_example": true,
+  "raw_bytes": 917,
+  "revid": 193837,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/compare/compare_partial_order_fallback": {
+  "file": "ex04_compare_partial_order_fallback.cpp",
+  "form": "C",
+  "output": "(1 <=> 2) < 0: true\n(2 <=> 2) == 0: true\n(3 <=> 2) > 0: true",
+  "raw_has_example": true,
+  "raw_bytes": 3246,
+  "revid": 193838,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/utility/compare/compare_strong_order_fallback": {
+  "file": "ex05_compare_strong_order_fallback.cpp",
+  "form": "C",
+  "output": "5 vs 3: o == strong_ordering::greater: true\n5 vs 5: equal: true",
+  "raw_has_example": true,
+  "raw_bytes": 2785,
+  "revid": 193839,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/wstring_convert/state": {
+  "file": "ex06_wstring_convert_state.cpp",
+  "form": "C",
+  "output": "bytes = 'hi'\nstate() is in the initial state (mbsinit): true",
+  "raw_has_example": true,
+  "raw_bytes": 1298,
+  "revid": 193840,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/locale/wbuffer_convert/state": {
+  "file": "ex07_wbuffer_convert_state.cpp",
+  "form": "C",
+  "output": "abc\nstate initial: true",
+  "raw_has_example": true,
+  "raw_bytes": 1073,
+  "revid": 193841,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/container/multiset/insert": {
+  "file": "ex08_multiset_insert.cpp",
+  "form": "C",
+  "output": "elements (7): 0 1 1 2 3 3 3",
+  "raw_has_example": true,
+  "raw_bytes": 3814,
+  "revid": 193842,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
