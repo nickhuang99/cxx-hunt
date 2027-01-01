@@ -1,0 +1,71 @@
+{
+ "cpp/string/char_traits/compare": {
+  "file": "ex01_char_traits_compare.cpp",
+  "form": "B",
+  "output": "compare(abc, abc) = 0\ncompare(abc, abd) < 0: true\ncompare(abd, abc) > 0: true",
+  "raw_has_example": true,
+  "raw_bytes": 1781,
+  "revid": 193731,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/find": {
+  "file": "ex02_char_traits_find.cpp",
+  "form": "B",
+  "output": "find('l') index = 2\nfind('z') == nullptr: true",
+  "raw_has_example": true,
+  "raw_bytes": 1290,
+  "revid": 193732,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/copy": {
+  "file": "ex03_char_traits_copy.cpp",
+  "form": "B",
+  "output": "copy result = hello\nreturned dst: true",
+  "raw_has_example": true,
+  "raw_bytes": 1755,
+  "revid": 193733,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/move": {
+  "file": "ex04_char_traits_move.cpp",
+  "form": "B",
+  "output": "after move: aabcdf",
+  "raw_has_example": true,
+  "raw_bytes": 1535,
+  "revid": 193734,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/to_char_type": {
+  "file": "ex06_char_traits_to_char_type.cpp",
+  "form": "B",
+  "output": "to_int_type('A') = 65\nto_char_type(...) = A",
+  "raw_has_example": true,
+  "raw_bytes": 1048,
+  "revid": 193736,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/to_int_type": {
+  "file": "ex07_char_traits_to_int_type.cpp",
+  "form": "B",
+  "output": "to_int_type('x') = 120\nto_int_type('y') = 121\na < b: true",
+  "raw_has_example": true,
+  "raw_bytes": 1126,
+  "revid": 193737,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/eof": {
+  "file": "ex08_char_traits_eof.cpp",
+  "form": "B",
+  "output": "eof() = -1\nnot_eof(eof()) != eof(): true\nnot_eof('A') == to_int_type('A'): true",
+  "raw_has_example": true,
+  "raw_bytes": 1556,
+  "revid": 193738,
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ },
+ "cpp/string/char_traits/assign": {
+  "revid": 193735,
+  "form": "B",
+  "file": "ex05_char_traits_assign.cpp",
+  "revid_source": "action=history wgCurRevisionId (API 403 at 05:2xZ; history page is the same wiki)"
+ }
+}
