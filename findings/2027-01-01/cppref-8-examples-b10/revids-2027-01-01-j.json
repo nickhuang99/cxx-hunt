@@ -1,0 +1,65 @@
+{
+ "cpp/error/exception/exception": {
+  "file": "ex01_exception_ctor.cpp",
+  "form": "B",
+  "output": "what() is non-null: true\ncopy has same what(): true",
+  "raw_has_example": true,
+  "raw_bytes": 2065,
+  "revid": 193739,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/exception/operator=": {
+  "file": "ex02_exception_operator_assign.cpp",
+  "form": "B",
+  "output": "strcmp(what(), other.what()) == 0: true\nafter assigning custom: std::exception",
+  "raw_has_example": true,
+  "raw_bytes": 1709,
+  "revid": 193740,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/exception/what": {
+  "file": "ex03_exception_what.cpp",
+  "form": "B",
+  "output": "caught std::exception, what() = std::exception\nwhat() pointer is valid until the exception is destroyed",
+  "raw_has_example": true,
+  "raw_bytes": 1361,
+  "revid": 193741,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/logic_error": {
+  "file": "ex04_logic_error.cpp",
+  "form": "B",
+  "output": "logic_error: precondition violated",
+  "raw_has_example": true,
+  "raw_bytes": 1682,
+  "revid": 193742,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/runtime_error": {
+  "file": "ex05_runtime_error.cpp",
+  "form": "B",
+  "output": "runtime_error: device not responding\nas std::exception: caught through the std::exception base",
+  "raw_has_example": true,
+  "raw_bytes": 2603,
+  "revid": 193743,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/error_code/error_code": {
+  "file": "ex06_error_code_ctor.cpp",
+  "form": "B",
+  "output": "default: value=0, message='Success'\n2/generic: value=2, message='No such file or directory'\nfrom io_errc::stream: value=1, message='iostream error'",
+  "raw_has_example": true,
+  "raw_bytes": 2797,
+  "revid": 193744,
+  "revid_source": "action=history wgCurRevisionId"
+ },
+ "cpp/error/error_condition/error_condition": {
+  "file": "ex07_error_condition_ctor.cpp",
+  "form": "B",
+  "output": "default: value=0, Success\n2/generic: value=2, No such file or directory\nfrom enum: value=2, No such file or directory",
+  "raw_has_example": true,
+  "raw_bytes": 2623,
+  "revid": 193745,
+  "revid_source": "action=history wgCurRevisionId"
+ }
+}
