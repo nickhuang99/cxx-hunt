@@ -1,0 +1,48 @@
+{
+ "cpp/regex/regex_traits/translate_nocase": {
+  "file": "ex01_regex_translate_nocase.cpp",
+  "form": "C",
+  "output": "translate_nocase('A') == translate_nocase('a'): true\ntranslate_nocase('a') == translate_nocase('a'): true",
+  "raw_has_example": true,
+  "raw_bytes": 1634,
+  "revid": 193922
+ },
+ "cpp/memory/uses_allocator_construction_args": {
+  "file": "ex03_uses_allocator_construction_args.cpp",
+  "form": "C",
+  "output": "tuple size = 1\nfirst value = 5",
+  "raw_has_example": true,
+  "raw_bytes": 9728,
+  "revid": 193924
+ },
+ "cpp/io/basic_streambuf/basic_streambuf": {
+  "file": "ex04_basic_streambuf_ctor.cpp",
+  "form": "C",
+  "output": "copied data: abc\nfirst char via sbumpc: 97",
+  "raw_has_example": true,
+  "raw_bytes": 2151,
+  "revid": 193925
+ },
+ "cpp/io/basic_filebuf/overflow": {
+  "file": "ex05_basic_filebuf_overflow.cpp",
+  "form": "C",
+  "output": "file content: hello overflow",
+  "raw_has_example": true,
+  "raw_bytes": 3187,
+  "revid": 193926
+ },
+ "cpp/iterator/indirectly_readable_traits": {
+  "file": null,
+  "form": "C",
+  "raw_bytes": 4913,
+  "raw_has_example": true,
+  "revid": 193923
+ },
+ "cpp/memory/shared_ptr/atomic": {
+  "file": null,
+  "form": "C",
+  "raw_bytes": 7786,
+  "raw_has_example": true,
+  "revid": 193927
+ }
+}
